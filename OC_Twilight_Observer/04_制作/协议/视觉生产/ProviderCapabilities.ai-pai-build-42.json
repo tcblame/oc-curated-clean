@@ -1,0 +1,253 @@
+{
+  "schema": "twilight.visual-provider-capabilities/v1",
+  "provider_id": "ai-pai-build-42",
+  "model": "gpt-image-2.5",
+  "balance_endpoint": "/balance",
+  "operations": {
+    "generate": {"method": "POST", "endpoint": "/images/generations"},
+    "edit": {"method": "POST", "endpoint": "/images/edits"}
+  },
+  "request": {
+    "method": "POST",
+    "content_type": "application/json",
+    "required_fields": ["model", "prompt", "n", "size", "response_format"],
+    "reference_field": "referenceImages",
+    "reference_encoding": "data-uri",
+    "max_reference_images": 1,
+    "reference_limits": {
+      "documented_max_reference_images": null,
+      "observed_request_accepted_max_reference_images": 1,
+      "stable_production_max_reference_images": 1,
+      "tested_reference_counts": [1, 2, 4],
+      "repeatability_trials": {
+        "single_reference_successes_observed_minimum": 2,
+        "multi_reference_attempts": 2,
+        "multi_reference_successes": 0
+      },
+      "production_adoption": "single-reference-only",
+      "last_verified_at": "2026-08-17T03:03:33+08:00",
+      "probe_sources": [
+        "04_制作/能力探针/多参考图上限/审核/请求审计_v001.jsonl",
+        "04_制作/能力探针/多参考图上限/审核/请求审计_v002.jsonl",
+        "04_制作/能力探针/多参考图上限/审核/请求审计_v006.jsonl",
+        "04_制作/日志/生成日志.md"
+      ],
+      "interpretation": "这是生成端点 JSON/referenceImages data URI 兼容档案；文档没有声明参考图字段或数量上限，因此 documented_max 为 null。2/4 张旧 data URI 失败，12 张 multipart 猜测也返回 400；这些只说明当前两种未被文档确认的多图合同不可采用，不能外推为服务端统一上限。"
+    },
+    "response_format": "url",
+    "quality": {"field": "quality", "values": ["standard", "hd"]}
+  },
+  "edit_request": {
+    "method": "POST",
+    "content_type": "multipart/form-data",
+    "required_fields": ["model", "prompt", "images", "n", "size", "response_format"],
+    "reference_field": "images",
+    "reference_encoding": "multipart",
+    "max_reference_images": 10,
+    "max_image_bytes": 20971520,
+    "reference_limits": {
+      "documented_max_reference_images": 10,
+      "observed_request_accepted_max_reference_images": 10,
+      "stable_production_max_reference_images": 0,
+      "tested_reference_counts": [2, 4, 10],
+      "repeatability_trials": {
+        "single_reference_successes_observed_minimum": 0,
+        "multi_reference_attempts": 5,
+        "multi_reference_successes": 4
+      },
+      "production_adoption": "multi-reference-experimental",
+      "last_verified_at": "2026-08-17T11:39:24+08:00",
+      "probe_sources": [
+        "04_制作/能力探针/多参考图上限/审核/请求审计_v003.jsonl",
+        "04_制作/能力探针/多参考图上限/审核/请求审计_v004.jsonl",
+        "04_制作/能力探针/多参考图上限/审核/请求审计_v005.jsonl",
+        "04_制作/能力探针/多参考图上限/审核/请求审计_v007.jsonl",
+        "04_制作/能力探针/多参考图上限/审核/请求审计_v008.jsonl",
+        "04_制作/能力探针/多参考图上限/审核/原尺寸多参考图连贯成图复测记录_20260817.md",
+        "04_制作/能力探针/多参考图上限/审核/正确接口_multipart复测记录_20260817.md"
+      ],
+      "interpretation": "文档上限仍为10张、单张20 MB；2/4/10 张 256 PNG 和一轮 10 张原尺寸文件均取得模型原图，因此请求层观察上限至少为10。10张原尺寸总计9,904,541字节成功、16,324,008字节失败，但两轮同时改变了来源与Prompt，暂只能记录为总请求体量的边界假设；v008像素审核因左手动作镜像而blocked，稳定生产上限仍为未知，以0表示未知而非不支持。"
+    },
+    "response_format": "url",
+    "quality": {"field": "quality", "values": ["auto", "low", "medium", "high"]}
+  },
+  "async": {
+    "supported": false,
+    "polling_endpoint": null,
+    "webhook": false
+  },
+  "mask": {
+    "supported": false,
+    "field": null
+  },
+  "result_lookup": {
+    "supported": false,
+    "endpoint": null
+  },
+  "idempotency": {
+    "supported": false,
+    "header": null
+  },
+  "response": {
+    "success_status_codes": [200],
+    "mode": "single-url",
+    "result_url_path": "data[0].url",
+    "revised_prompt_path": "data[0].revised_prompt",
+    "request_id_headers": ["x-request-id", "request-id", "openai-request-id"]
+  },
+  "output": {
+    "requested_size_control": "requested-but-not-guaranteed",
+    "actual_size_source": "downloaded-image-metadata",
+    "drift_detection": "record-only"
+  },
+  "evidence": {
+    "official": [
+      {
+        "evidence_kind": "provider-documentation",
+        "source": "04_制作/工具/自助生图/AI-PAI图片API_build-42.md",
+        "source_sha256": "9421C182E63CEEC50DEC66B695C3EF7A499D0B472DEF38165986DEC65DE4F7AD",
+        "claims": [
+          "build-42 文档列出生成端点 /v1/images/generations 和编辑端点 /v1/images/edits。",
+          "生成接口文档没有声明 referenceImages 字段或参考图数量上限；编辑接口文档声明 multipart image/images 最多 10 张、单张最大 20MB。",
+          "文档示例的成功结果位于 data[0].url。"
+        ],
+        "verification_status": "verified-local",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "provider-documentation",
+        "source": "04_制作/工具/自助生图/AI-PAI图片API_build-42.md",
+        "source_sha256": "9421C182E63CEEC50DEC66B695C3EF7A499D0B472DEF38165986DEC65DE4F7AD",
+        "claims": [
+          "文档没有确认幂等键、轮询、Webhook 或按 request_id 查询结果能力。"
+        ],
+        "verification_status": "verified-local",
+        "adoption_status": "adopted"
+      }
+    ],
+    "proxy_observed": [
+      {
+        "evidence_kind": "proxy-observation",
+        "source": "04_制作/日志/生成日志.md",
+        "source_sha256": "DE4B5D98F5D4FD166AF7C8EAB4EEB36C9A6CD38CD318AAE1EF4950E031D89C0D",
+        "claims": [
+          "单个 PNG/JPEG data URI 曾多次成功；多 data URI 曾返回参数或 Base64 解析错误，因此本项目只发送一张参考板。",
+          "请求 1024x1024 时曾收到 1254x1254 JPEG；请求尺寸与实际尺寸必须分别记录，不能默认为相等。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "request-audit",
+        "source": "04_制作/能力探针/多参考图上限/审核/请求审计_v001.jsonl",
+        "source_sha256": "06A5983D1DA6D0ECBB8E10487F7FF458DF87FEE6EED787F5B4253B0105595ABE",
+        "claims": [
+          "四张独立 256×256 PNG data URI 请求返回 HTTP 500，结构化错误为图片 base64 数据不正确，分类为不可重试 request-parameter-error。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "request-audit",
+        "source": "04_制作/能力探针/多参考图上限/审核/请求审计_v002.jsonl",
+        "source_sha256": "A8A42DFB13B3173BBCD6E8AF6EFBAEE56C6608CE6ECA5651C913FE398FFF805D",
+        "claims": [
+          "两张独立 256×256 PNG data URI 请求返回 HTTP 500，结构化错误为图片 base64 数据不正确，分类为不可重试 request-parameter-error；没有模型原图。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "request-audit",
+        "source": "04_制作/能力探针/多参考图上限/审核/请求审计_v003.jsonl",
+        "source_sha256": "14CF6FF817237659904C10DFC0575A03463DC66D37092C158136BB42F57E5DBC",
+        "claims": [
+          "两张独立 PNG 以 /images/edits multipart 重复 images 文件字段发送，base64_used=false，HTTP 200 返回 URL 并下载模型原图。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "request-audit",
+        "source": "04_制作/能力探针/多参考图上限/审核/请求审计_v004.jsonl",
+        "source_sha256": "DAA9AC83A39E98099B471489BE6EC32317FACC2CE6F764E48168AE44CC5F99BA",
+        "claims": [
+          "四张独立 PNG 以 /images/edits multipart 重复 images 文件字段发送，base64_used=false，HTTP 200 返回 URL 并下载模型原图。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "request-audit",
+        "source": "04_制作/能力探针/多参考图上限/审核/请求审计_v005.jsonl",
+        "source_sha256": "B7558B83714586E70FBB58A3CD3AC681936AD405248CAE30F192BC5E168FFEDF",
+        "claims": [
+          "十张独立 PNG 以 /images/edits multipart 重复 images 文件字段发送，base64_used=false，HTTP 200 返回 URL 并下载模型原图。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "local-image-measurement",
+        "source": "04_制作/能力探针/多参考图上限/审核/正确接口_multipart复测记录_20260817.md",
+        "source_sha256": "718D93AC75BA09BC9A2D583AE768463FC705D2A42E407329AF7CDAADD8730EC9",
+        "claims": [
+          "复测报告区分生成旧 Base64 路线与编辑 multipart 路线，并明确稳定生产上限尚未建立。"
+        ],
+        "verification_status": "verified-local",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "request-audit",
+        "source": "04_制作/能力探针/多参考图上限/审核/请求审计_v006.jsonl",
+        "source_sha256": "C955806A7228E363D832665E5A8C7F23384D895990E652F9A66BB8681F187238",
+        "claims": [
+          "12 张原始来源以 /images/generations 实验性 multipart 重复 images 字段发送，base64_used=false，HTTP 400 invalid_request，没有 URL 或模型原图；生成端 multipart 字段仍未被文档确认。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "request-audit",
+        "source": "04_制作/能力探针/多参考图上限/审核/请求审计_v007.jsonl",
+        "source_sha256": "0CA9089F57490508FEECB2E849A4EBE369DC5516C425BB57CF446ED3B2063FCD",
+        "claims": [
+          "10 张原始来源以 /images/edits multipart 重复 images 字段发送，base64_used=false，输入总字节数 16,324,008，HTTP 400；该轮没有模型原图。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "request-audit",
+        "source": "04_制作/能力探针/多参考图上限/审核/请求审计_v008.jsonl",
+        "source_sha256": "F7F38E3F608F7E7C507ED0EEB952DF62E73CA4122F4D0365540335261E49D328",
+        "claims": [
+          "10 张原始来源以 /images/edits multipart 重复 images 字段发送，base64_used=false，输入总字节数 9,904,541，HTTP 200 返回 URL 并下载 1254×1254 PNG；像素审核因左手动作镜像 blocked。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "local-image-measurement",
+        "source": "04_制作/能力探针/多参考图上限/审核/原尺寸多参考图连贯成图复测记录_20260817.md",
+        "source_sha256": "CC75DDDB6B010C52BFEF095D38459199A3EE7C0D660904A38EB0348880B2728B",
+        "claims": [
+          "原尺寸路线报告将请求合同接受、总字节数边界假设、Q版印花读取和手性关系失败分开记录，未把一次 HTTP 200 宣称为稳定一致性。"
+        ],
+        "verification_status": "verified-local",
+        "adoption_status": "adopted"
+      },
+      {
+        "evidence_kind": "proxy-observation",
+        "source": "04_制作/工具/自助生图/运行日志/模型列表_20260929.json",
+        "source_sha256": "05867DC2E10FC1E2DE065CFA0E4923A5D7DD5122948B6A4B263CDBC9DEF18D50",
+        "claims": [
+          "2026-09-29 通过默认端点 https://aipais.de/v1/models 实测 HTTP 200；当前中转返回 gpt-image-2(Sub)、gpt-image-2、gpt-image-2.5、gpt-image-2.5-flare 和 gpt-image-2.5-sunburst，其中 sunburst 当前仅开放 1k。",
+          "Provider 历史能力档案继续以 gpt-image-2.5 作为兼容基线；新任务默认模型由视觉生产策略切换为 gpt-image-2.5-sunburst，直连适配器接受该当前默认别名，历史任务仍可按原模型恢复。"
+        ],
+        "verification_status": "verified-proxy",
+        "adoption_status": "adopted"
+      }
+    ]
+  }
+}

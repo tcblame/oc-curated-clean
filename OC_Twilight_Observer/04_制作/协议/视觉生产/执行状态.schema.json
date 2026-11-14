@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://twilight-observer.local/schemas/ExecutionState.schema.json",
+  "title": "Twilight visual execution state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "state_file",
+    "revision",
+    "state",
+    "base_state",
+    "model_call_allowed",
+    "model_call_in_flight",
+    "authorization_status",
+    "authorization_evidence",
+    "model_review_verdict",
+    "user_verdict",
+    "user_verdict_evidence",
+    "current_delivery_state",
+    "attempts_completed",
+    "last_stage",
+    "conflicts",
+    "binding",
+    "binding_sha256",
+    "projections",
+    "created_at",
+    "updated_at",
+    "events"
+  ],
+  "properties": {
+    "schema": {"const": "twilight.visual-execution-state/v1"},
+    "state_file": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "state": {
+      "enum": ["DESIGN", "READY", "GENERATED", "REVIEWED", "CLOSED", "RECONCILIATION_REQUIRED"]
+    },
+    "base_state": {"enum": ["DESIGN", "READY", "GENERATED", "REVIEWED", "CLOSED"]},
+    "model_call_allowed": {"type": "boolean"},
+    "model_call_in_flight": {"type": "boolean"},
+    "authorization_status": {"enum": ["confirmed", "absent", "conflicted"]},
+    "authorization_evidence": {"type": ["string", "null"]},
+    "model_review_verdict": {"enum": ["not_run", "passed", "blocked"]},
+    "user_verdict": {"enum": ["not_provided", "accepted", "rejected", "mixed"]},
+    "user_verdict_evidence": {"type": ["string", "null"]},
+    "current_delivery_state": {"enum": ["pending", "accepted", "rejected-not-delivered"]},
+    "attempts_completed": {"type": "integer", "minimum": 0},
+    "last_stage": {"type": "string", "minLength": 1},
+    "conflicts": {"type": "array", "items": {"type": "string"}},
+    "binding": {"type": "object"},
+    "binding_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "projections": {
+      "type": "object",
+      "required": ["task_file", "preflight_file", "output_path"],
+      "properties": {
+        "task_file": {"type": "string"},
+        "task_sha256": {"type": ["string", "null"]},
+        "preflight_file": {"type": "string", "minLength": 1},
+        "preflight_sha256": {"type": ["string", "null"]},
+        "output_path": {"type": "string", "minLength": 1},
+        "output_sha256": {"type": ["string", "null"]},
+        "review_file": {"type": ["string", "null"]},
+        "review_sha256": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "action", "to", "reason", "actor", "revision"],
+        "properties": {
+          "at": {"type": "string", "format": "date-time"},
+          "action": {"type": "string", "minLength": 1},
+          "from": {"type": ["string", "null"]},
+          "to": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "actor": {"type": "string", "minLength": 1},
+          "revision": {"type": "integer", "minimum": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "twilight.visual-task-spec/v1",
+  "task_id": "SXXX.deliverable",
+  "version": "v001",
+  "quality_bar": "overall-usable",
+  "user_intent": {
+    "goal": "替换为用户本轮批准的具体画面目标",
+    "non_goals": [],
+    "success_test": ["替换为从完整原图可判断的整体成功条件"]
+  },
+  "approval_evidence": [
+    {"path": "02_故事/替换为当前故事/审核/用户批准.md", "kind": "user-feedback", "claim": "替换为真实批准证据所支持的本轮要求"}
+  ],
+  "request_contract": {
+    "evidence_path": "02_故事/替换为当前故事/审核/用户批准.md",
+    "required_references": [],
+    "preserve": [],
+    "changes": []
+  },
+  "prompt_design": {
+    "profile": "natural-structured-v1",
+    "subject": {
+      "identity": [],
+      "count": [],
+      "appearance": [],
+      "proportions": [],
+      "outfit": [],
+      "accessories": []
+    },
+    "world_context": {
+      "world_id": "寻常人间",
+      "canon_refs": [
+        "01_设定/世界观/世界观设定.md",
+        "01_设定/世界观/世界资产规则.md"
+      ],
+      "rules": [
+        "和平、当代、低魔；普通生活物件符合现实使用与受力。"
+      ],
+      "forbidden_drift": [
+        "未经批准的魔法光效、赛博结构、夸张神器外观或额外世界体系。"
+      ]
+    },
+    "scene": {
+      "setting": [],
+      "time": [],
+      "background_anchors": [],
+      "lighting": [],
+      "palette": [],
+      "atmosphere": []
+    },
+    "space_geometry": {
+      "floor_plan": [],
+      "fixed_structures": [],
+      "screen_anchors": [],
+      "camera_axis_180": [],
+      "vanishing_point": [],
+      "light_direction": [],
+      "movable_objects": [],
+      "allowed_spatial_changes": [],
+      "forbidden_spatial_changes": []
+    },
+    "camera": {
+      "position": "",
+      "orientation": "",
+      "lens": "",
+      "framing": "",
+      "height": ""
+    },
+    "iteration": {
+      "baseline_required": false,
+      "change_scope": "multi-variable",
+      "variable_id": "",
+      "regression_checks": []
+    },
+    "reference_evidence": [],
+    "continuity": {
+      "invariants": [],
+      "state_chain": [],
+      "per_panel": []
+    },
+    "text": [],
+    "avoid": [],
+    "high_risk_boundaries": [],
+    "reference_coverage_gaps": [],
+    "uncertainties": []
+  },
+  "panels": [
+    {"panel_id": "P1", "summary": "替换为这一视图或分镜的机位、动作与表情"}
+  ],
+  "must_show": [
+    {"id": "CORE-001", "description": "替换为一项真正不能错的核心可见要求", "source": "当前用户批准要求", "severity": "hard", "severity_reason": "该项缺失会使用户核心目标不成立"}
+  ],
+  "production": {
+    "directory": "02_故事/替换为当前故事",
+    "filename": "替换为图片中文名称.png",
+    "composition": "替换为整体构图，四格任务明确完整2×2页面",
+    "mode": "generate",
+    "method": "single-pass",
+    "size": "1024x1024",
+    "size_tier": "1k",
+    "max_model_requests": 3,
+    "references": []
+  }
+}

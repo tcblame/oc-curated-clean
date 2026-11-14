@@ -1,0 +1,80 @@
+{
+  "schema": "twilight.visual-provider-capabilities/v1",
+  "provider_id": "boft-4k",
+  "model": "gpt-image-2",
+  "supported_modes": ["generate"],
+  "manual_only": true,
+  "balance_endpoint": null,
+  "operations": {
+    "generate": {"method": "POST", "endpoint": "/images/generations"},
+    "edit": {"method": "POST", "endpoint": "/images/edits"}
+  },
+  "request": {
+    "method": "POST",
+    "content_type": "application/json",
+    "required_fields": ["model", "prompt", "n", "size", "resolution", "quality", "response_format"],
+    "reference_field": "referenceImages",
+    "reference_encoding": "data-uri",
+    "max_reference_images": 0,
+    "fixed_fields": {"resolution": "4K"},
+    "quality": {"field": "quality", "values": ["low", "medium", "high"]},
+    "reference_limits": {
+      "documented_max_reference_images": 0,
+      "observed_request_accepted_max_reference_images": 0,
+      "stable_production_max_reference_images": 0,
+      "tested_reference_counts": [0],
+      "repeatability_trials": {
+        "single_reference_successes_observed_minimum": 0,
+        "multi_reference_attempts": 0,
+        "multi_reference_successes": 0
+      },
+      "production_adoption": "not-allowed",
+      "last_verified_at": "2026-09-22T00:00:00-04:00",
+      "probe_sources": ["user-provided-BOFT-documentation"],
+      "interpretation": "BOFT 文档只为本 4K 生成渠道登记文本生成字段；参考图能力未在本档案中启用。"
+    },
+    "response_format": "url"
+  },
+  "edit_request": {
+    "method": "POST",
+    "content_type": "multipart/form-data",
+    "required_fields": ["model", "prompt", "image", "n", "size", "response_format"],
+    "reference_field": "image",
+    "reference_encoding": "multipart",
+    "max_reference_images": 1,
+    "max_image_bytes": 20971520,
+    "reference_limits": {
+      "documented_max_reference_images": null,
+      "observed_request_accepted_max_reference_images": 0,
+      "stable_production_max_reference_images": 0,
+      "tested_reference_counts": [0],
+      "repeatability_trials": {
+        "single_reference_successes_observed_minimum": 0,
+        "multi_reference_attempts": 0,
+        "multi_reference_successes": 0
+      },
+      "production_adoption": "not-allowed",
+      "last_verified_at": "2026-09-22T00:00:00-04:00",
+      "probe_sources": ["user-provided-BOFT-documentation"],
+      "interpretation": "本候选 Provider 尚未把 BOFT 图像编辑能力纳入正式生产路线。"
+    },
+    "response_format": "url"
+  },
+  "async": {"supported": false, "polling_endpoint": null, "webhook": false},
+  "mask": {"supported": false, "field": null},
+  "result_lookup": {"supported": false, "endpoint": null},
+  "idempotency": {"supported": false, "header": null},
+  "response": {
+    "success_status_codes": [200],
+    "mode": "single-url",
+    "result_url_path": "data[0].url",
+    "revised_prompt_path": "data[0].revised_prompt",
+    "request_id_headers": ["x-request-id", "request-id", "openai-request-id"]
+  },
+  "output": {
+    "requested_size_control": "requested-but-not-guaranteed",
+    "actual_size_source": "downloaded-image-metadata",
+    "drift_detection": "record-only"
+  },
+  "evidence": {"official": [], "proxy_observed": []}
+}

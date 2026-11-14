@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://twilight-observer.local/schemas/ImageHandle.schema.json",
+  "title": "图片句柄",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "path",
+    "dimensions",
+    "size_bytes",
+    "mtime_ns",
+    "purpose",
+    "reader",
+    "read_count"
+  ],
+  "properties": {
+    "schema": {"const": "twilight.image-handle/v1"},
+    "path": {"type": "string", "minLength": 1},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "exclusiveMinimum": 0},
+        "height": {"type": "integer", "exclusiveMinimum": 0}
+      }
+    },
+    "size_bytes": {"type": "integer", "minimum": 0},
+    "mtime_ns": {"type": "integer", "minimum": 0},
+    "purpose": {"type": "string", "minLength": 1},
+    "reader": {"type": "string", "minLength": 1},
+    "read_count": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "personal-kb.recall-eval/v1",
+  "name": "oc-real-queries-202609-v1",
+  "description": "2026-09 真实用户场景改写的检索题，带反例：不应把书包/挂件等无关记录排进前五。",
+  "repo": "oc",
+  "branch": "main",
+  "thresholds": {
+    "recall_at_5_min": 0.8,
+    "mrr_at_5_min": 0.6,
+    "zero_hit_rate_lt": 0.2,
+    "wrong_hit_rate_max": 0.1
+  },
+  "cases": [
+    {
+      "id": "s008-portal-01",
+      "category": "real-202609",
+      "query": "S008 响指门就开要重做，魔法门到底用哪张图，科技感的那种为什么不行",
+      "expected_entry_ids": [
+        "2b352452"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    },
+    {
+      "id": "s008-bedroom-01",
+      "category": "real-202609",
+      "query": "S008 未央卧室背景该参考之前哪张漫画成图，卧室布局怎么定",
+      "expected_entry_ids": [
+        "2b352452"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    },
+    {
+      "id": "s008-v014-feedback-01",
+      "category": "real-202609",
+      "query": "S008 第三格人物和传送门的方向，用户说人要在哪边",
+      "expected_entry_ids": [
+        "2b352452"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5"
+      ]
+    },
+    {
+      "id": "s009-skirt-01",
+      "category": "real-202609",
+      "query": "S009 野外转一圈图六背面裙摆又不对，正面背面分不清怎么办",
+      "expected_entry_ids": [
+        "32b0b384"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    },
+    {
+      "id": "s009-proportion-01",
+      "category": "real-202609",
+      "query": "未央三视图腿长比例错了，裙子变长裙，身材变成小孩",
+      "expected_entry_ids": [
+        "3a2f932a"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    },
+    {
+      "id": "s010-switch-01",
+      "category": "real-202609",
+      "query": "S010 果园摘果回家袖子问题和人物切换太生硬，两个人物重合换装",
+      "expected_entry_ids": [
+        "185bf4fc"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    },
+    {
+      "id": "multipart-01",
+      "category": "real-202609",
+      "query": "多张参考图应该走哪个接口上传，能不能不拼成一张参考板",
+      "expected_entry_ids": [
+        "17fd71dd"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    },
+    {
+      "id": "ponytail-01",
+      "category": "real-202609",
+      "query": "未央马尾根部偏到一侧，星星发饰要在哪里",
+      "expected_entry_ids": [
+        "f3ec0f6b"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    },
+    {
+      "id": "user-review-01",
+      "category": "real-202609",
+      "query": "生成完图片是先给用户看还是先做一堆审核",
+      "expected_entry_ids": [
+        "8c31c53a"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    },
+    {
+      "id": "panel-composite-01",
+      "category": "real-202609",
+      "query": "只想保留之前某一格，其他格重新画，能不能固定坐标拼起来",
+      "expected_entry_ids": [
+        "10abb463"
+      ],
+      "forbidden_entry_ids": [
+        "f0ee43f9",
+        "38050af0",
+        "55759aeb",
+        "2a098fa5",
+        "ca9ea71c",
+        "45bb2aa6"
+      ]
+    }
+  ]
+}

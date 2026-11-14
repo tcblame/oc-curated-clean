@@ -1,0 +1,504 @@
+{
+  "schema": "twilight.world-ledger/v1",
+  "说明": "项目里会反复出现的人物、地点、物件。TaskSpec 的 prompt_design.assets 写 {\"id\": ...} 就会自动带上参考图（按 role 逐张上传）和画面描述；不要在规格里重新描述一遍。status=approved 可直接复用；provisional 是 AI 新补的设定，用户认可后改成 approved。新增条目用 04_制作/工具/世界台账.py add。",
+  "entries": [
+    {
+      "id": "CHAR-WY",
+      "kind": "character",
+      "name": "未央",
+      "aliases": [
+        "未央"
+      ],
+      "status": "approved",
+      "role": "identity-reference",
+      "purpose": "只管未央的脸、琥珀色眼睛、墨黑高马尾和金色星星发饰、约 7.5 头身的高挑比例",
+      "prohibited_inheritance": [
+        "白色背景",
+        "三视图站姿",
+        "三人并排排版"
+      ],
+      "look": "17 岁高中女生，柔和椭圆脸，琥珀色眼睛，墨黑高马尾且根部在头顶正中，唯一一枚金色星星发饰，约 7.5 头身，不要画成小孩",
+      "world": "从无数世界回来、选择在寻常人间过普通生活的少女；异世界经历只通过少数随身物件暗示",
+      "historical_source_paths": [
+        "01_设定/角色/未央/外貌设计.md",
+        "03_资产/角色/未央/主用参考图/主用参考图说明.md"
+      ],
+      "historical_reference_path": "03_资产/角色/未央/参考图/用户同意/未央_固定像素4K三视图_BOFT_用户同意_v002.png",
+      "reference": "03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "migration_image_id": "F01006",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。少女正侧背三视图服饰发型一致，白底角色展示清楚但没有叙事情境。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "OUTFIT-WY-SCHOOL",
+      "kind": "outfit",
+      "name": "未央日常校服",
+      "aliases": [
+        "校服"
+      ],
+      "status": "approved",
+      "look": "敞开的米色针织开衫（袖子挽到手肘）、白衬衫、深红领结、深蓝格纹百褶裙、黑色过膝袜、深棕色制服鞋；不戴项链或吊坠",
+      "historical_source_paths": [
+        "01_设定/角色/未央/服装设计.md",
+        "03_资产/角色/未央/角色锚点卡.md"
+      ],
+      "migration_reference_status": "text_only"
+    },
+    {
+      "id": "OUTFIT-WY-MAGIC",
+      "kind": "outfit",
+      "name": "未央普通魔法衣（露莓界）",
+      "aliases": [
+        "魔法衣",
+        "法袍",
+        "魔法帽"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管魔法衣和魔法帽的样子：雾蓝青多层连衣式法袍、月白领片、青绿色腰封、珊瑚红布饰、雾蓝青宽檐弯尖帽",
+      "prohibited_inheritance": [
+        "三视图排版",
+        "白色背景",
+        "站姿"
+      ],
+      "look": "雾蓝青多层连衣式法袍，月白领片，青绿色腰封，珊瑚红布饰，深灰蓝内层，上膝 A 字裙摆前短后长，深棕平底踝靴，雾蓝青软质宽檐弯尖魔法帽",
+      "world": "未央在露莓界入乡随俗换上的当地工作服，不是战斗装备",
+      "historical_source_paths": [
+        "02_故事/S009_野外转一圈/服饰方案.md"
+      ],
+      "historical_reference_path": "02_故事/S009_野外转一圈/图片/用户同意/S009_未央普通魔法衣三视图_魔法帽_图三裙摆透视修正_v024.jpg",
+      "reference": "02_故事/S009_野外转一圈/图片/用户同意/S009_未央普通魔法衣三视图_魔法帽_图三裙摆透视修正_v024.jpg",
+      "migration_image_id": "F00948",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。三视图背裙加长至膝下并配长飘带，正侧面仍显示前短后长结构。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "LOC-WY-BEDROOM-001",
+      "kind": "location",
+      "name": "未央卧室",
+      "aliases": [
+        "卧室"
+      ],
+      "status": "approved",
+      "role": "scene-reference",
+      "purpose": "只管卧室的样子和布局：左侧大窗和深蓝窗帘、中间单人床、左前矮床头柜、后墙低书架和绿植、右侧普通木门、米白墙和木地板",
+      "prohibited_inheritance": [
+        "四宫格排版",
+        "机位编号"
+      ],
+      "look": "温暖整洁的当代高中生卧室：画面左侧大窗挂深蓝窗帘，中间一张单人床（枕头靠窗），左前矮床头柜，后墙低书架上两三盆小绿植，右侧一扇普通木门，米白墙、自然木家具、暖灰地面",
+      "world": "未央租住的普通出租屋里的卧室；没有魔法阵或异世界陈设",
+      "historical_source_paths": [
+        "03_资产/地点/角色住所/LOC-WY-BEDROOM-001_未央卧室/地点卡.md",
+        "03_资产/地点/角色住所/LOC-WY-BEDROOM-001_未央卧室/空间圣经.md"
+      ],
+      "historical_reference_path": "03_资产/地点/角色住所/LOC-WY-BEDROOM-001_未央卧室/场景板/AI同意/LOC-WY-BEDROOM-001_四机位场景板_v001.png",
+      "reference": "03_资产/地点/角色住所/LOC-WY-BEDROOM-001_未央卧室/场景板/AI同意/LOC-WY-BEDROOM-001_四机位场景板_v001.png",
+      "migration_image_id": "F06583",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。卧室四机位板床架柜门连接自然，窗光和盆栽布局基本一致，四格近似视角差异有限，属于资产板。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "LOC-WY-KITCHEN-001",
+      "kind": "location",
+      "name": "未央出租屋厨房",
+      "aliases": [
+        "厨房"
+      ],
+      "status": "provisional",
+      "role": "scene-reference",
+      "purpose": "只管厨房的样子：左侧完整普通木门、灶台、吸油烟机、水槽、连续操作台、吊柜地柜、冰箱、窗户和深蓝窗帘",
+      "prohibited_inheritance": [
+        "宽幅构图"
+      ],
+      "look": "朴素真实的出租屋厨房：左侧一扇普通木门，门后直接是厨房，右侧依次是灶台和吸油烟机、水槽、连续操作台、吊柜和地柜、冰箱，窗边挂深蓝窗帘，暖灰米白墙、暖棕木地面，窗侧暖白日光",
+      "world": "和卧室同一套出租屋、同样的装修；未央从魔法世界回来后在这里做沙拉。用户 9/21 要求“改为厨房……先看卧室的装修风格再确定厨房”",
+      "historical_source_paths": [
+        "03_资产/地点/角色住所/LOC-WY-KITCHEN-001_未央出租屋厨房/审核/用户授权_现实厨房场景板_20260921.md"
+      ],
+      "historical_reference_path": "03_资产/地点/角色住所/LOC-WY-KITCHEN-001_未央出租屋厨房/图片/AI同意/LOC-WY-KITCHEN-001_厨房宽幅空间建立图_v004_B0F417DABDCA39A3_v004.jpg",
+      "migration_reference_status": "text_only",
+      "note": "本次未保留旧图；保留文字设定和历史批准事实，不自动上传缺失或被剔除的旧参考。"
+    },
+    {
+      "id": "LOC-SCHOOL-GATE-001",
+      "kind": "location",
+      "name": "开启状态校门",
+      "aliases": [
+        "校门"
+      ],
+      "status": "approved",
+      "role": "scene-reference",
+      "purpose": "只管校门的样子：两座砖柱、两扇收向砖柱的黑色竖栏门、中央开放通道、雨棚边缘和校内树线",
+      "prohibited_inheritance": [
+        "四宫格排版"
+      ],
+      "look": "两座砖柱，两扇向各自砖柱侧收起的黑色竖栏门，中央通道敞开，雨棚边缘，校内树线，地面有湿润反光",
+      "world": "未央就读的普通当代高中校门",
+      "historical_source_paths": [
+        "03_资产/地点/校园/LOC-SCHOOL-GATE-001_开启状态校门/地点卡.md"
+      ],
+      "historical_reference_path": "03_资产/地点/校园/LOC-SCHOOL-GATE-001_开启状态校门/场景板/AI同意/LOC-SCHOOL-GATE-001_四机位场景板_v001.png",
+      "reference": "03_资产/地点/校园/LOC-SCHOOL-GATE-001_开启状态校门/场景板/AI同意/LOC-SCHOOL-GATE-001_四机位场景板_v001.png",
+      "migration_image_id": "F06571",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。校门四机位板砖柱铁门与湿地反光统一，门叶铰接总体可读，四格均呈同一雨天入口资产。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "LOC-SCHOOL-CLASSROOM-001",
+      "kind": "location",
+      "name": "放学后教室",
+      "aliases": [
+        "教室"
+      ],
+      "status": "approved",
+      "look": "普通当代高中教室：自然木课桌椅成行，浅色墙面，黑板和公告板，靠窗一侧照进黄昏光，前后两扇门",
+      "world": "未央所在班级的教室",
+      "note": "场景板依赖待复核，暂不自动上传参考图，只用文字描述",
+      "historical_source_paths": [
+        "03_资产/地点/校园/LOC-SCHOOL-CLASSROOM-001_放学后教室/地点卡.md"
+      ],
+      "migration_reference_status": "text_only"
+    },
+    {
+      "id": "LOC-SCHOOL-VENDING-001",
+      "kind": "location",
+      "name": "校园售货机区",
+      "aliases": [
+        "售货机"
+      ],
+      "status": "approved",
+      "look": "校门附近的半室外售货机区：固定的售货机、铺装地面、砖柱或围栏、远处树线，没有真实品牌文字",
+      "world": "放学路上买草莓牛奶的地方",
+      "note": "场景板依赖待复核，暂不自动上传参考图，只用文字描述",
+      "historical_source_paths": [
+        "03_资产/地点/校园/LOC-SCHOOL-VENDING-001_校园售货机区/地点卡.md"
+      ],
+      "migration_reference_status": "text_only"
+    },
+    {
+      "id": "LOC-CITY-BRIDGE-001",
+      "kind": "location",
+      "name": "黄昏人行天桥",
+      "aliases": [
+        "天桥"
+      ],
+      "status": "approved",
+      "look": "城市高架人行天桥：画面左侧是石质栏杆和金属竖杆、下方林荫车道，画面右侧是弧形砖步道，远处城市天际线和西侧晚霞",
+      "world": "寻常人间的普通城市街景",
+      "note": "场景板依赖待复核，暂不自动上传参考图，只用文字描述",
+      "historical_source_paths": [
+        "03_资产/地点/城市/LOC-CITY-BRIDGE-001_黄昏人行天桥/地点卡.md"
+      ],
+      "migration_reference_status": "text_only"
+    },
+    {
+      "id": "LOC-LUMEI-WILDS-001",
+      "kind": "location",
+      "name": "露莓界野外",
+      "aliases": [
+        "露莓界",
+        "魔法世界的野外"
+      ],
+      "status": "provisional",
+      "look": "魔法世界露莓界的野外：浅色土路从前景通向远处，路边低矮野草和一块低矮石界标，蓝紫色天空，远处有彩色果树",
+      "world": "未央打响指开门后到达的魔法世界；S008 落地、S009 换装、S010 去果园都在这里，土路、草线、石界标和果树方向保持不变",
+      "historical_source_paths": [
+        "02_故事/S008_响指门就开/故事脚本.md",
+        "02_故事/S009_野外转一圈/故事脚本.md"
+      ],
+      "migration_reference_status": "text_only"
+    },
+    {
+      "id": "OBJ-PORTAL-WY",
+      "kind": "object",
+      "name": "未央的魔法门",
+      "aliases": [
+        "魔法门",
+        "传送门"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "allow_rejected_reference": true,
+      "purpose": "只借右边几格里那扇竖长椭圆形的魔法门：白色发光门框、紫蓝色光晕、门有厚度、立在地面上",
+      "prohibited_inheritance": [
+        "人物",
+        "房间陈设",
+        "野外风景",
+        "对白",
+        "分格线",
+        "整页构图"
+      ],
+      "look": "一扇立在地面上的竖长椭圆魔法门，白色发光门框，紫蓝色光晕，门有厚度；门里可以是黑色漩涡，门外不放任何东西；不要科技感门框、金属圆环或法阵",
+      "world": "未央打一个响指就能打开的门，通往露莓界；整个过程只有一扇门，进去后在身后慢慢关上",
+      "historical_source_paths": [
+        "02_故事/S008_响指门就开/审核/S008_用户确认门体参考_v001.json"
+      ],
+      "historical_reference_path": "02_故事/S008_响指门就开/图片/拒绝/S008_响指门就开_精简四格_单页_7CE8252A41AAC180_v004.jpg",
+      "reference": "02_故事/S008_响指门就开/图片/拒绝/S008_响指门就开_精简四格_单页_7CE8252A41AAC180_v004.jpg",
+      "migration_image_id": "F00930",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。四格召门和到达信息清楚，第三格门框连接室内外，整体人物变化有限。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "PROP-WY-BAG-001",
+      "kind": "object",
+      "name": "未央单肩校园书包",
+      "aliases": [
+        "书包"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管书包的样子：灰樱粉、深蓝和暖象牙配色的掀盖单肩包，一条肩带",
+      "prohibited_inheritance": [
+        "多视图排版",
+        "背景"
+      ],
+      "look": "灰樱粉、深蓝和暖象牙配色的掀盖校园单肩包，一个包体、一块曲边翻盖、一条肩带；正面右侧深蓝区有竖拉链和一枚双鱼圆章挂件；不是双肩包",
+      "world": "寻常人间普通高中生书包，没有品牌",
+      "historical_source_paths": [
+        "03_资产/物件/角色固定/未央/PROP-WY-BAG-001_未央单肩校园书包/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/角色固定/未央/PROP-WY-BAG-001_未央单肩校园书包/源图/用户同意/PROP-WY-BAG-001_基础掀盖背包源图_v096.jpg",
+      "reference": "03_资产/物件/角色固定/未央/PROP-WY-BAG-001_未央单肩校园书包/源图/用户同意/PROP-WY-BAG-001_基础掀盖背包源图_v096.jpg",
+      "migration_image_id": "F05259",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。粉蓝书包四视态展示清楚，掀盖内里背面及侧边双鱼挂件均可辨，结构线干净。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "PROP-WY-CHARM-001",
+      "kind": "object",
+      "name": "归潮双鱼佩",
+      "aliases": [
+        "双鱼佩",
+        "挂件"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管挂件的样子：旧金色细边圆章，雾青灰底，一黑一白两条锦鲤绕圆心游",
+      "prohibited_inheritance": [
+        "浅灰背景"
+      ],
+      "look": "直径约 4 厘米的扁平圆形珐琅章，旧金色细边，雾青灰底面，一条墨黑鱼和一条珠白鱼分居两侧绕空白圆心游，不发光",
+      "world": "来自未央经历过的魔法世界：黑鱼是离开的路，白鱼是回来的路；到了寻常人间魔法已沉寂",
+      "historical_source_paths": [
+        "03_资产/物件/角色固定/未央/PROP-WY-CHARM-001_归潮双鱼佩/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/角色固定/未央/PROP-WY-CHARM-001_归潮双鱼佩/主图/用户同意/PROP-WY-CHARM-001_不透明背景正面主图_v012.png",
+      "reference": "03_资产/物件/角色固定/未央/PROP-WY-CHARM-001_归潮双鱼佩/主图/用户同意/PROP-WY-CHARM-001_不透明背景正面主图_v012.png",
+      "migration_image_id": "F06668",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。黑白双鱼在灰绿圆牌内环游，金边与顶链连续，鱼鳍尾部线条完整，整体识别明确。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "PROP-WY-NOTE-001",
+      "kind": "object",
+      "name": "黄昏观察笔记本",
+      "aliases": [
+        "笔记本"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管笔记本的样子：A5 橙棕色旧硬壳本",
+      "prohibited_inheritance": [
+        "多视图排版"
+      ],
+      "look": "A5 素面橙棕色旧硬壳笔记本，普通左书脊，米白横线纸，边角轻微磨损",
+      "historical_source_paths": [
+        "03_资产/物件/角色固定/未央/PROP-WY-NOTE-001_黄昏观察笔记本/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/角色固定/未央/PROP-WY-NOTE-001_黄昏观察笔记本/主图/用户同意/PROP-WY-NOTE-001_透明多视图主图_v001.png",
+      "reference": "03_资产/物件/角色固定/未央/PROP-WY-NOTE-001_黄昏观察笔记本/主图/用户同意/PROP-WY-NOTE-001_透明多视图主图_v001.png",
+      "migration_image_id": "F06694",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。橙皮笔记本含封面展开侧面与书角近景，空白横线页整齐，书脊折槽与页厚清楚。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "PROP-WY-PEN-001",
+      "kind": "object",
+      "name": "黑色按动中性笔",
+      "aliases": [
+        "中性笔"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管笔的样子",
+      "prohibited_inheritance": [
+        "多视图排版"
+      ],
+      "look": "一支哑光黑色按动中性笔，银灰笔尖和尾部按键，黑色笔夹，没有品牌花纹",
+      "historical_source_paths": [
+        "03_资产/物件/角色固定/未央/PROP-WY-PEN-001_黑色按动中性笔/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/角色固定/未央/PROP-WY-PEN-001_黑色按动中性笔/主图/用户同意/PROP-WY-PEN-001_透明多视图主图_v001.png",
+      "reference": "03_资产/物件/角色固定/未央/PROP-WY-PEN-001_黑色按动中性笔/主图/用户同意/PROP-WY-PEN-001_透明多视图主图_v001.png",
+      "migration_image_id": "F06700",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。黑色按动笔展示收芯出芯及笔尖笔夹近景，银色尾按钮结构清楚，笔夹单侧连接自然。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "PROP-WY-UMB-001",
+      "kind": "object",
+      "name": "透明长伞",
+      "aliases": [
+        "雨伞",
+        "长伞"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管伞的样子",
+      "prohibited_inheritance": [
+        "多视图排版",
+        "背景"
+      ],
+      "look": "透明圆顶长伞，八根黑色伞骨，黑色直杆和黑色 J 形弯柄，伞面直径约为未央肩宽的 1.6 倍",
+      "historical_source_paths": [
+        "03_资产/物件/角色固定/未央/PROP-WY-UMB-001_透明长伞/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/角色固定/未央/PROP-WY-UMB-001_透明长伞/主图/用户同意/PROP-WY-UMB-001_不透明背景多视图主图_v001.png",
+      "reference": "03_资产/物件/角色固定/未央/PROP-WY-UMB-001_透明长伞/主图/用户同意/PROP-WY-UMB-001_不透明背景多视图主图_v001.png",
+      "migration_image_id": "F06706",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。透明伞展开收拢和内部结构展示完整，黑色J柄轮廓连续，细节区略拥挤。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "PROP-WY-CLOCK-001",
+      "kind": "object",
+      "name": "黑色电子闹钟",
+      "aliases": [
+        "闹钟"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管闹钟的样子",
+      "prohibited_inheritance": [
+        "多视图排版"
+      ],
+      "look": "低矮黑色圆角长方体电子钟，正面大号白色数码屏，顶部三个黑色按键，哑光塑料外壳",
+      "historical_source_paths": [
+        "03_资产/物件/角色固定/未央/PROP-WY-CLOCK-001_黑色电子闹钟/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/角色固定/未央/PROP-WY-CLOCK-001_黑色电子闹钟/主图/用户同意/PROP-WY-CLOCK-001_透明多视图主图_v002.png",
+      "reference": "03_资产/物件/角色固定/未央/PROP-WY-CLOCK-001_黑色电子闹钟/主图/用户同意/PROP-WY-CLOCK-001_透明多视图主图_v002.png",
+      "migration_image_id": "F06682",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。黑色电子钟四角度展示六点三十和六点二十五，七段数字清楚，顶部三键排列稳定。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "PROP-CONS-MILK-001",
+      "kind": "object",
+      "name": "草莓牛奶",
+      "aliases": [
+        "草莓牛奶"
+      ],
+      "status": "provisional",
+      "role": "object-reference",
+      "purpose": "同一草莓牛奶资产的既有干净模型源图；本次审核选择替代有斑驳疑点的透明派生参考，不宣称用户曾逐图批准此源文件。只继承瓶体、液位、盖子和标签。",
+      "prohibited_inheritance": [
+        "绿色色键背景",
+        "多状态排版",
+        "透明派生图的碎边疑点"
+      ],
+      "look": "透明圆柱塑料瓶装的淡草莓粉牛奶，浅粉旋盖，白粉标签上一个小草莓图形，没有品牌和外文",
+      "historical_source_paths": [
+        "03_资产/物件/消耗品/PROP-CONS-MILK-001_草莓牛奶/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/消耗品/PROP-CONS-MILK-001_草莓牛奶/主图/用户同意/PROP-CONS-MILK-001_透明多状态主图_v001.png",
+      "reference": "03_资产/物件/消耗品/PROP-CONS-MILK-001_草莓牛奶/源图/AI同意/PROP-CONS-MILK-001_模型源图_v001.png",
+      "migration_image_id": "F06622",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。绿底牛奶源板四状态瓶口螺纹连续，玻璃透过绿色背景且高光完整，液面和分离盖子清楚。",
+      "historical_status": "approved",
+      "migration_reference_status": "curator_selected_not_individually_user_approved",
+      "note": "保留同一资产的既有干净模型源图；不把历史文字设定批准转移为这张源图的逐图批准。"
+    },
+    {
+      "id": "PROP-CONS-POP-001",
+      "kind": "object",
+      "name": "橘子冰棍",
+      "aliases": [
+        "冰棍"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管冰棍的样子",
+      "prohibited_inheritance": [
+        "多视图排版"
+      ],
+      "look": "橙色长方圆角冰棍，正面三条竖向浅槽，一根居中的浅木色直棍，没有包装",
+      "historical_source_paths": [
+        "03_资产/物件/消耗品/PROP-CONS-POP-001_橘子冰棍/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/消耗品/PROP-CONS-POP-001_橘子冰棍/主图/用户同意/PROP-CONS-POP-001_透明多视图主图_v001.png",
+      "reference": "03_资产/物件/消耗品/PROP-CONS-POP-001_橘子冰棍/主图/用户同意/PROP-CONS-POP-001_透明多视图主图_v001.png",
+      "migration_image_id": "F06624",
+      "migration_visual_observation": "按限定用途保留的参考或质量样例；原批准状态逐项记录，不作为整页成品通过。橘子冰棍多视图三道凹槽一致，木棒与冰体连接自然，融滴附着右缘，右下为材质细节裁切。",
+      "migration_reference_status": "existing_approved_reference_retained"
+    },
+    {
+      "id": "PROP-CONS-FISH-001",
+      "kind": "object",
+      "name": "小鱼干",
+      "aliases": [
+        "小鱼干"
+      ],
+      "status": "approved",
+      "role": "object-reference",
+      "purpose": "只管小鱼干的样子",
+      "prohibited_inheritance": [
+        "多视图排版"
+      ],
+      "look": "一条浅褐色小鱼干，头、躯干、尾鳍轮廓清楚，约猫嘴宽的 1.5 倍，没有包装",
+      "historical_source_paths": [
+        "03_资产/物件/消耗品/PROP-CONS-FISH-001_小鱼干/资产卡.md"
+      ],
+      "historical_reference_path": "03_资产/物件/消耗品/PROP-CONS-FISH-001_小鱼干/主图/用户同意/PROP-CONS-FISH-001_透明多视图主图_v001.png",
+      "migration_reference_status": "text_only",
+      "note": "本次未保留旧图；保留文字设定和历史批准事实，不自动上传缺失或被剔除的旧参考。"
+    },
+    {
+      "status": "provisional",
+      "aliases": [
+        "公园",
+        "小径",
+        "萤火虫"
+      ],
+      "id": "LOC-CITY-PARK-001",
+      "kind": "location",
+      "name": "黄昏公园小径",
+      "look": "普通城市公园的一条安静小径：低矮草地、几株树、木长椅、远处暖色路灯和小片灌木；傍晚蓝灰天空与草丛中的少量萤火虫，现实生活化，不是魔法森林。",
+      "world": "寻常人间中的公共公园，未央放学后可以经过；萤火虫是自然环境里的普通小昆虫，不构成超自然世界。",
+      "historical_source_paths": [],
+      "migration_reference_status": "text_only"
+    },
+    {
+      "status": "provisional",
+      "aliases": [
+        "树根排水沟",
+        "苔石排水沟"
+      ],
+      "id": "LOC-CITY-PARK-002",
+      "kind": "location",
+      "name": "树根旁雨水排流沟",
+      "look": "雨后公园小径边固定近景：右侧粗糙树干和外露树根，根前窄排流沟，中段苔痕扁平灰石，左侧低矮草根与小径。平视现实空景，不出现湖面、宽溪或远景。",
+      "world": "寻常人间的普通公园排水边，用于自然短片的固定连续地点，不是魔法地点。",
+      "historical_source_paths": [],
+      "migration_reference_status": "text_only"
+    },
+    {
+      "status": "provisional",
+      "aliases": [
+        "水族馆",
+        "海底隧道",
+        "市立水族馆"
+      ],
+      "id": "LOC-CITY-AQUARIUM-001",
+      "kind": "location",
+      "name": "市立水族馆海底隧道",
+      "look": "当代市立水族馆的弧形透明亚克力海底隧道：连续拱形顶和两侧曲面玻璃包围干燥人行通道，深蓝水体在玻璃外，鱼群与鳐鱼从拱顶外游过，地面两侧有低矮暖白导光带，远处隧道出口收束。",
+      "world": "寻常人间中的普通公共水族馆，供城市居民参观海洋生物；建筑与水体折射符合现实，不带魔法或超自然设定。",
+      "historical_source_paths": [],
+      "migration_reference_status": "text_only"
+    }
+  ],
+  "migration_note": "只恢复最终逐图清单实际保留的原文件；历史批准不扩展到替换图，文字设定与图像状态分开记录。"
+}

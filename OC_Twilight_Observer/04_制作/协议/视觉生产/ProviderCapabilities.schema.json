@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://twilight-observer.local/schemas/ProviderCapabilities.schema.json",
+  "title": "寻常人间视觉 Provider 能力档案",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "provider_id",
+    "model",
+    "operations",
+    "request",
+    "edit_request",
+    "async",
+    "mask",
+    "result_lookup",
+    "idempotency",
+    "response",
+    "output",
+    "evidence"
+  ],
+  "properties": {
+    "schema": {"const": "twilight.visual-provider-capabilities/v1"},
+    "provider_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "model": {"type": "string", "minLength": 1},
+    "supported_modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"enum": ["generate", "edit"]},
+      "uniqueItems": true
+    },
+    "manual_only": {"type": "boolean"},
+    "balance_endpoint": {
+      "type": ["string", "null"],
+      "pattern": "^/[^\\s]*$",
+      "description": "余额查询相对 /v1 的路径；未被供应商文档声明时填 null，客户端不会猜测端点。"
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generate", "edit"],
+      "properties": {
+        "generate": {"$ref": "#/$defs/operation"},
+        "edit": {"$ref": "#/$defs/operation"}
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "content_type",
+        "required_fields",
+        "reference_field",
+        "reference_encoding",
+        "max_reference_images",
+        "reference_limits",
+        "response_format"
+      ],
+      "properties": {
+        "method": {"const": "POST"},
+        "content_type": {"const": "application/json"},
+        "required_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "reference_field": {"type": "string", "minLength": 1},
+        "reference_encoding": {"enum": ["data-uri", "base64", "multipart"]},
+        "max_reference_images": {"type": "integer", "minimum": 0, "maximum": 32},
+        "fixed_fields": {
+          "type": "object",
+          "additionalProperties": {"type": "string", "minLength": 1}
+        },
+        "quality": {"$ref": "#/$defs/qualityContract"},
+        "reference_limits": {"$ref": "#/$defs/referenceLimits"},
+        "response_format": {"type": "string", "minLength": 1}
+      }
+    },
+    "edit_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "content_type",
+        "required_fields",
+        "reference_field",
+        "reference_encoding",
+        "max_reference_images",
+        "max_image_bytes",
+        "reference_limits",
+        "response_format"
+      ],
+      "properties": {
+        "method": {"const": "POST"},
+        "content_type": {"const": "multipart/form-data"},
+        "required_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "reference_field": {"enum": ["image", "images"]},
+        "reference_encoding": {"const": "multipart"},
+        "max_reference_images": {"type": "integer", "minimum": 1, "maximum": 32},
+        "max_image_bytes": {"type": "integer", "minimum": 1},
+        "quality": {"$ref": "#/$defs/qualityContract"},
+        "reference_limits": {"$ref": "#/$defs/referenceLimits"},
+        "response_format": {"type": "string", "minLength": 1}
+      }
+    },
+    "async": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "polling_endpoint", "webhook"],
+      "properties": {
+        "supported": {"type": "boolean"},
+        "polling_endpoint": {"type": ["string", "null"]},
+        "webhook": {"type": "boolean"}
+      }
+    },
+    "mask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "field"],
+      "properties": {
+        "supported": {"type": "boolean"},
+        "field": {"type": ["string", "null"]}
+      }
+    },
+    "result_lookup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "endpoint"],
+      "properties": {
+        "supported": {"type": "boolean"},
+        "endpoint": {"type": ["string", "null"]}
+      }
+    },
+    "idempotency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "header"],
+      "properties": {
+        "supported": {"type": "boolean"},
+        "header": {"type": ["string", "null"]}
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "success_status_codes",
+        "mode",
+        "result_url_path",
+        "revised_prompt_path",
+        "request_id_headers"
+      ],
+      "properties": {
+        "success_status_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "integer", "minimum": 200, "maximum": 399},
+          "uniqueItems": true
+        },
+        "mode": {"enum": ["single-url", "single-base64", "multiple-url", "multiple-base64"]},
+        "result_url_path": {"type": ["string", "null"]},
+        "revised_prompt_path": {"type": ["string", "null"]},
+        "request_id_headers": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_size_control", "actual_size_source", "drift_detection"],
+      "properties": {
+        "requested_size_control": {
+          "enum": ["provider-guaranteed", "requested-but-not-guaranteed", "unknown"]
+        },
+        "actual_size_source": {"enum": ["downloaded-image-metadata", "response-metadata", "unknown"]},
+        "drift_detection": {"enum": ["reject", "record-only", "none"]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["official", "proxy_observed"],
+      "properties": {
+        "official": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "proxy_observed": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+      }
+    }
+  },
+  "$defs": {
+    "qualityContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "values"],
+      "properties": {
+        "field": {"type": "string", "minLength": 1},
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        }
+      }
+    },
+    "referenceLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documented_max_reference_images",
+        "observed_request_accepted_max_reference_images",
+        "stable_production_max_reference_images",
+        "tested_reference_counts",
+        "repeatability_trials",
+        "production_adoption",
+        "last_verified_at",
+        "probe_sources",
+        "interpretation"
+      ],
+      "properties": {
+        "documented_max_reference_images": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 32
+        },
+        "observed_request_accepted_max_reference_images": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "stable_production_max_reference_images": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "tested_reference_counts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "integer", "minimum": 0, "maximum": 32},
+          "uniqueItems": true
+        },
+        "repeatability_trials": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "single_reference_successes_observed_minimum",
+            "multi_reference_attempts",
+            "multi_reference_successes"
+          ],
+          "properties": {
+            "single_reference_successes_observed_minimum": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "multi_reference_attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "multi_reference_successes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "production_adoption": {
+          "enum": [
+            "not-allowed",
+            "single-reference-only",
+            "multi-reference-experimental",
+            "multi-reference-adopted"
+          ]
+        },
+        "last_verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "probe_sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 16
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "endpoint"],
+      "properties": {
+        "method": {"const": "POST"},
+        "endpoint": {"type": "string", "pattern": "^/"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_kind",
+        "source",
+        "source_sha256",
+        "claims",
+        "verification_status",
+        "adoption_status"
+      ],
+      "properties": {
+        "evidence_kind": {
+          "enum": [
+            "provider-documentation",
+            "github-upstream",
+            "proxy-observation",
+            "request-audit",
+            "local-image-measurement"
+          ]
+        },
+        "source": {"type": "string", "minLength": 1},
+        "source_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "claims": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "verification_status": {
+          "enum": ["unverified", "mechanically-fetched", "verified-local", "verified-proxy"]
+        },
+        "adoption_status": {"enum": ["not-adopted", "candidate", "adopted"]}
+      }
+    }
+  }
+}

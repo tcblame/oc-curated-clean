@@ -1,0 +1,158 @@
+{
+  "schema": "personal-kb.recall-eval/v1",
+  "name": "oc-natural-language-recall-20260806-v2",
+  "description": "固定自然语言盲测集。期望 ID 只作为标签，不会传给检索器；每条查询均来自当前可验证记录的语义改写。",
+  "repo": "oc",
+  "branch": "main",
+  "thresholds": {
+    "recall_at_5_min": 0.85,
+    "mrr_at_5_min": 0.70,
+    "zero_hit_rate_lt": 0.10
+  },
+  "cases": [
+    {
+      "id": "disconnect-01",
+      "category": "api-delivery",
+      "query": "图片生成请求耗时很久后提示服务器断开，但中转站已经扣费，怎么判断远端有没有生成、要不要直接重试？",
+      "expected_entry_ids": ["a566943c"]
+    },
+    {
+      "id": "disconnect-02",
+      "category": "api-delivery",
+      "query": "接口返回 502 或连接超时，本地没有文件；什么证据才算图像任务真正交付成功？",
+      "expected_entry_ids": ["a566943c"]
+    },
+    {
+      "id": "pixel-review-01",
+      "category": "review",
+      "query": "提示词和检查表都写对了，是否就能宣布图片通过，还是必须看模型返回的原图像素？",
+      "expected_entry_ids": ["ad1ff503"]
+    },
+    {
+      "id": "pixel-review-02",
+      "category": "review",
+      "query": "AI 审核全是是，用户却指出画面功能不对，旧的通过结论应该怎么处理？",
+      "expected_entry_ids": ["ad1ff503"]
+    },
+    {
+      "id": "geometry-route-01",
+      "category": "geometry",
+      "query": "归潮双鱼佩的两个鱼形要求绕圆心严格旋转半周并逐点对应，文字强调多轮仍然重画，下一步该换什么方法？",
+      "expected_entry_ids": ["ca9ea71c"]
+    },
+    {
+      "id": "geometry-route-02",
+      "category": "geometry",
+      "query": "精确对称饰品连续两次几何不一致，还应继续增加自然语言约束吗？",
+      "expected_entry_ids": ["ca9ea71c"]
+    },
+    {
+      "id": "charm-approval-01",
+      "category": "asset-state",
+      "query": "归潮双鱼佩现在究竟哪一个版本可以作为普通装饰使用？",
+      "expected_entry_ids": ["45bb2aa6"]
+    },
+    {
+      "id": "charm-approval-02",
+      "category": "asset-state",
+      "query": "鱼形挂件虽然还有几何偏差，用户是否已经接受某版并允许故事继续使用？",
+      "expected_entry_ids": ["45bb2aa6"]
+    },
+    {
+      "id": "necklace-01",
+      "category": "asset-state",
+      "query": "未央的银色跃迁钥匙项链现在还要继续重设计吗，还是已经被用户退役？",
+      "expected_entry_ids": ["f3e79a67"]
+    },
+    {
+      "id": "necklace-02",
+      "category": "asset-state",
+      "query": "深红领结已经是唯一胸前点缀，还能把旧项链或其他替代吊坠重新加回角色图吗？",
+      "expected_entry_ids": ["f3e79a67"]
+    },
+    {
+      "id": "bag-state-01",
+      "category": "bag-asset",
+      "query": "未央新书包的包面、Q版人物三视图和透明多视图主图目前分别以哪一版为准？",
+      "expected_entry_ids": ["f0ee43f9", "55759aeb"]
+    },
+    {
+      "id": "bag-state-02",
+      "category": "bag-asset",
+      "query": "樱雾轻瓣书包上唯一伸手求抱抱的 Q 版图案，后续应锁定哪些已经批准的资产？",
+      "expected_entry_ids": ["f0ee43f9"]
+    },
+    {
+      "id": "flap-01",
+      "category": "bag-topology",
+      "query": "书包盖片能在爆炸图里拆下来摆开吗，还是必须一直缝在后墙上转动？",
+      "expected_entry_ids": ["38050af0"]
+    },
+    {
+      "id": "flap-02",
+      "category": "bag-topology",
+      "query": "书包翻盖掀到背面时，根部与后壁之间能不能留装配间距或回装线？",
+      "expected_entry_ids": ["38050af0"]
+    },
+    {
+      "id": "prompt-saturation-01",
+      "category": "route-change",
+      "query": "复杂产品的多格结构连续两轮修一处坏一处，还能只靠改写提示词继续抽版本吗？",
+      "expected_entry_ids": ["5c849080"]
+    },
+    {
+      "id": "prompt-saturation-02",
+      "category": "route-change",
+      "query": "图像模型做精确铰接、尺寸和部件归属反复失败，生产路线应怎样换？",
+      "expected_entry_ids": ["5c849080"]
+    },
+    {
+      "id": "organizer-01",
+      "category": "bag-visibility",
+      "query": "为了同时看见书包前内袋和后套袋，可以在真实粉色前墙挖一个展示窗口吗？",
+      "expected_entry_ids": ["766bef6a"]
+    },
+    {
+      "id": "organizer-02",
+      "category": "bag-visibility",
+      "query": "内衬 organizer 被遮挡时，怎样展示才不会给产品多造一个洞或第二层外壳？",
+      "expected_entry_ids": ["766bef6a"]
+    },
+    {
+      "id": "requirements-01",
+      "category": "requirements",
+      "query": "角色数量、画面文字和交付版式还没确认，能直接开始正式生成吗？",
+      "expected_entry_ids": ["528d4b80"]
+    },
+    {
+      "id": "requirements-02",
+      "category": "requirements",
+      "query": "模型忠实画出了一个后来才发现目标错误的设计，这应该归因给用户还是需求规格阶段？",
+      "expected_entry_ids": ["528d4b80"]
+    },
+    {
+      "id": "coverage-01",
+      "category": "reference-coverage",
+      "query": "参考图只给了物体长相，却没展示承重、铰接和遮挡关系，这算参考覆盖完整吗？",
+      "expected_entry_ids": ["af744313"]
+    },
+    {
+      "id": "coverage-02",
+      "category": "reference-coverage",
+      "query": "复杂动作和空间连接只写在提示词里、没有模型可见的关系板，调用前应该怎么判？",
+      "expected_entry_ids": ["af744313"]
+    },
+    {
+      "id": "release-source-01",
+      "category": "kb-release",
+      "query": "发布 Personal KB 到 GitHub 时，应从临时副本还是当前实际安装的 Skill 同步？",
+      "expected_entry_ids": ["e1b74a88"]
+    },
+    {
+      "id": "release-source-02",
+      "category": "kb-release",
+      "query": "visual-production 分支的发布工作树固定在哪里，外层仓库 main 是否参与？",
+      "expected_entry_ids": ["e1b74a88"]
+    }
+  ]
+}

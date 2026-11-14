@@ -1,0 +1,109 @@
+{
+  "schema": "twilight.visual-prompt-package/v1",
+  "task_id": "PROP-EXAMPLE-001.structure-sheet",
+  "prompt_version": "v001",
+  "workflow_id": "new-canvas",
+  "quality_bar": "overall-usable",
+  "scope_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scope_anchors": [
+    "PROP-EXAMPLE-001",
+    "multi-panel-topology",
+    "permanent-hinge"
+  ],
+  "approved_function_card": {
+    "path": "03_资产/物件/示例/审核/批准功能卡_v001.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference_roles": [
+    {
+      "image_id": "Image 1",
+      "path": "03_资产/物件/示例/参考图/AI同意/组件拓扑板_v001.png",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "role": "geometry-guide",
+      "approved": true,
+      "prohibited_inheritance": []
+    }
+  ],
+  "design_spec": {
+    "mode": "production",
+    "story_state": "user-approved-story",
+    "world_state": {
+      "world_id": "寻常人间",
+      "canon_version": "",
+      "canon_refs": [
+        "01_设定/世界观/世界观设定.md",
+        "01_设定/世界观/世界资产规则.md"
+      ],
+      "provisional_ids": [],
+      "conflict_checked": true
+    },
+    "style_profile": {
+      "id": "style-profile-example-v001",
+      "status": "user_accepted",
+      "line_language": "",
+      "palette": "",
+      "lighting": "",
+      "allowed_variation": "line-color-light only",
+      "cannot_change": ["character identity", "object topology", "story beats", "text"]
+    },
+    "deliverable": "one complete structure sheet",
+    "only_allowed_change": "show approved states without changing product topology",
+    "target_lock": {
+      "status": "confirmed",
+      "user_goal": "Show the requested product state as one coherent object, not as an exploded or reinterpreted structure.",
+      "approved_direction": "Use only the current user-approved object and relationship direction.",
+      "non_goals": [
+        "detached components",
+        "unapproved extra openings",
+        "a different product interpretation"
+      ],
+      "success_test": [
+        "The complete object is immediately readable.",
+        "Each required connection is visible and continuous.",
+        "No forbidden extra component or state is visible."
+      ]
+    }
+  },
+  "image_prompt": "Replace this value with the exact contents of prompt_file.",
+  "image_prompt_sha256": "11FB5F639C2FED89FB4949D165D55BFECEA2CE5083160F8BEC21393E96D08D26",
+  "high_risk_boundaries": [
+    "The permanent hinge must never read as a detachable part."
+  ],
+  "reference_coverage_gaps": [],
+  "execution_carrier": "geometry",
+  "carrier_artifacts": [
+    {
+      "path": "03_资产/物件/示例/提示词/模型提示词_v001.txt",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "role": "prompt"
+    },
+    {
+      "path": "03_资产/物件/示例/参考图/AI同意/组件拓扑板_v001.png",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "role": "geometry-guide"
+    }
+  ],
+  "binary_checks": [
+    {
+      "id": "CHK-HINGE-01",
+      "question": "原图是否把翻盖与后壁画成不可分的永久铰接总成？",
+      "pass_condition": "根部、中段和左右两端均连续连接，且不存在拆卸间距或独立翻盖。",
+      "function_requirement_ids": [
+        "FUNC-HINGE-01"
+      ],
+      "evidence_source": "model-original-pixels",
+      "severity": "hard"
+    },
+    {
+      "id": "CHK-DETAIL-01",
+      "question": "原图中的局部细节是否整体可辨认？",
+      "pass_condition": "局部细节整体可辨认；线条数量、位置或微小形状差异只作为软问题记录，不影响主体功能判断。",
+      "function_requirement_ids": [
+        "FUNC-HINGE-01"
+      ],
+      "evidence_source": "model-original-pixels",
+      "severity": "soft"
+    }
+  ],
+  "uncertainties": []
+}

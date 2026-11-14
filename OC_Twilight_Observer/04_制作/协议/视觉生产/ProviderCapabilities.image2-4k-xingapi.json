@@ -1,0 +1,94 @@
+{
+  "schema": "twilight.visual-provider-capabilities/v1",
+  "provider_id": "image2-4k-xingapi",
+  "model": "gpt-image-2",
+  "supported_modes": ["generate"],
+  "manual_only": true,
+  "operations": {
+    "generate": {"method": "POST", "endpoint": "/images/generations"},
+    "edit": {"method": "POST", "endpoint": "/images/edits"}
+  },
+  "request": {
+    "method": "POST",
+    "content_type": "application/json",
+    "required_fields": ["model", "prompt", "n", "size", "size_tier", "response_format"],
+    "reference_field": "referenceImages",
+    "reference_encoding": "data-uri",
+    "max_reference_images": 1,
+    "fixed_fields": {"size_tier": "4k"},
+    "reference_limits": {
+      "documented_max_reference_images": null,
+      "observed_request_accepted_max_reference_images": 1,
+      "stable_production_max_reference_images": 1,
+      "tested_reference_counts": [1],
+      "repeatability_trials": {
+        "single_reference_successes_observed_minimum": 0,
+        "multi_reference_attempts": 0,
+        "multi_reference_successes": 0
+      },
+      "production_adoption": "single-reference-only",
+      "last_verified_at": "2026-08-31T00:00:00+08:00",
+      "probe_sources": ["user-provided-channel-configuration"],
+      "interpretation": "4K 渠道已登记为候选路线；首次正式调用前仍需验证模型、size_tier 和实际返回像素。"
+    },
+    "response_format": "url"
+  },
+  "edit_request": {
+    "method": "POST",
+    "content_type": "multipart/form-data",
+    "required_fields": ["model", "prompt", "images", "n", "size", "response_format"],
+    "reference_field": "images",
+    "reference_encoding": "multipart",
+    "max_reference_images": 1,
+    "max_image_bytes": 20971520,
+    "reference_limits": {
+      "documented_max_reference_images": null,
+      "observed_request_accepted_max_reference_images": 0,
+      "stable_production_max_reference_images": 0,
+      "tested_reference_counts": [0],
+      "repeatability_trials": {
+        "single_reference_successes_observed_minimum": 0,
+        "multi_reference_attempts": 0,
+        "multi_reference_successes": 0
+      },
+      "production_adoption": "not-allowed",
+      "last_verified_at": "2026-08-31T00:00:00+08:00",
+      "probe_sources": ["user-provided-channel-configuration"],
+      "interpretation": "本渠道只登记 generate；edit 未经验证并由 supported_modes 明确禁止。"
+    },
+    "response_format": "url"
+  },
+  "async": {
+    "supported": false,
+    "polling_endpoint": null,
+    "webhook": false
+  },
+  "mask": {
+    "supported": false,
+    "field": null
+  },
+  "result_lookup": {
+    "supported": false,
+    "endpoint": null
+  },
+  "idempotency": {
+    "supported": false,
+    "header": null
+  },
+  "response": {
+    "success_status_codes": [200],
+    "mode": "single-url",
+    "result_url_path": "data[0].url",
+    "revised_prompt_path": "data[0].revised_prompt",
+    "request_id_headers": ["x-request-id", "request-id", "openai-request-id"]
+  },
+  "output": {
+    "requested_size_control": "requested-but-not-guaranteed",
+    "actual_size_source": "downloaded-image-metadata",
+    "drift_detection": "record-only"
+  },
+  "evidence": {
+    "official": [],
+    "proxy_observed": []
+  }
+}

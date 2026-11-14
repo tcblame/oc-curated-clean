@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://twilight-observer.local/schemas/AgentImageReceipt.schema.json",
+  "title": "子 Agent 图片摘要回执",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "image_path",
+    "purpose",
+    "dimensions",
+    "verdict",
+    "hard_checks",
+    "soft_notes",
+    "evidence_coordinates"
+  ],
+  "properties": {
+    "image_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!data:)(?!.*;base64,).+$"
+    },
+    "purpose": {"type": "string", "minLength": 1, "maxLength": 300},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "exclusiveMinimum": 0},
+        "height": {"type": "integer", "exclusiveMinimum": 0}
+      }
+    },
+    "verdict": {"enum": ["pass", "fail", "blocked", "unknown"]},
+    "hard_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "result"],
+        "properties": {
+          "check_id": {"type": "string", "minLength": 1},
+          "result": {"enum": ["pass", "fail", "unknown"]},
+          "evidence_coordinate": {"$ref": "#/$defs/coordinate"},
+          "note": {"type": "string", "maxLength": 500}
+        }
+      }
+    },
+    "soft_notes": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    },
+    "evidence_coordinates": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/coordinate"}
+    }
+  },
+  "$defs": {
+    "coordinate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": {"type": "integer", "minimum": 0},
+        "y": {"type": "integer", "minimum": 0},
+        "width": {"type": "integer", "exclusiveMinimum": 0},
+        "height": {"type": "integer", "exclusiveMinimum": 0}
+      }
+    }
+  }
+}

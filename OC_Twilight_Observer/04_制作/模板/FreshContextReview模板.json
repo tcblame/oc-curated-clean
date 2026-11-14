@@ -1,0 +1,42 @@
+{
+  "schema": "twilight.fresh-context-visual-review/v2",
+  "fresh_context": true,
+  "prompt_visible": false,
+  "quality_bar": "overall-usable",
+  "original_image": {
+    "path": "03_资产/物件/示例/源图/模型原图_v001.png",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "role": "model-original"
+  },
+  "approved_function_card": {
+    "path": "03_资产/物件/示例/审核/批准功能卡_v001.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "role": "approved-function-card"
+  },
+  "results": [
+    {
+      "check_id": "CHK-HINGE-01",
+      "result": "pass",
+      "visible_evidence": "主体结构在完整模型原图中清楚可辨。"
+    },
+    {
+      "check_id": "CHK-DETAIL-01",
+      "result": "fail",
+      "visible_evidence": "局部线条数量与参考图略有差异；主体结构和用途仍可直接辨认，该项按软问题记录。"
+    }
+  ],
+  "image_read_budget": {
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "full_image_reads": [
+      {
+        "read_id": "full-001",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "check_ids": ["CHK-HINGE-01", "CHK-DETAIL-01"],
+        "coordinates": null
+      }
+    ],
+    "grid_crops": [],
+    "micro_crops": []
+  },
+  "verdict": "passed"
+}

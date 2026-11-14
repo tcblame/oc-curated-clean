@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://twilight-observer.local/schemas/MemoryApplication.schema.json",
+  "title": "寻常人间视觉 MemoryApplication",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task_id",
+    "prompt_version",
+    "retrieval_receipt",
+    "current_scope",
+    "applications",
+    "pre_generation_assertions",
+    "route_gate"
+  ],
+  "properties": {
+    "schema": {
+      "const": "twilight.visual-memory-application/v1"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+    },
+    "prompt_version": {
+      "type": "string",
+      "pattern": "^v[0-9]{3,}$"
+    },
+    "retrieval_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "retrieval_id"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/projectPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "retrieval_id": {
+          "$ref": "#/$defs/retrievalId"
+        }
+      }
+    },
+    "current_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchors",
+        "fingerprint",
+        "verified_at"
+      ],
+      "properties": {
+        "anchors": {
+          "$ref": "#/$defs/anchors"
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/sha256"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "applications": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/application"
+      }
+    },
+    "pre_generation_assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "target",
+          "rule",
+          "value",
+          "case_sensitive",
+          "source_entry_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "target": {
+            "const": "image_prompt"
+          },
+          "rule": {
+            "enum": [
+              "forbid-literal",
+              "require-literal"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_sensitive": {
+            "type": "boolean"
+          },
+          "source_entry_id": {
+            "$ref": "#/$defs/entryId"
+          }
+        }
+      }
+    },
+    "route_gate": {
+      "$ref": "#/$defs/routeGate"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "retrievalId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "entryId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "projectPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?!/)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\/$).+$"
+    },
+    "anchors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 160
+      },
+      "uniqueItems": true
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "role"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/projectPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "role",
+        "verified_claim"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/projectPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "role": {
+          "enum": [
+            "current-canon",
+            "current-approved-function-card",
+            "current-user-feedback",
+            "current-pixel-audit",
+            "current-asset-registry",
+            "current-approved-asset"
+          ]
+        },
+        "verified_claim": {
+          "type": "string",
+          "minLength": 8
+        }
+      }
+    },
+    "carrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "artifacts",
+        "fingerprint"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "prompt",
+            "reference",
+            "edit",
+            "geometry",
+            "staged",
+            "review-only"
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/sha256"
+        },
+        "change_summary": {
+          "type": "string",
+          "minLength": 8
+        }
+      }
+    },
+    "applicationCarrier": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "adoption": {
+                "enum": [
+                  "used-locate",
+                  "used-decide",
+                  "used-fix",
+                  "used-write"
+                ]
+              }
+            },
+            "required": [
+              "adoption"
+            ]
+          },
+          "then": {
+            "properties": {
+              "hit_status": {
+                "const": "ready"
+              }
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/carrier"
+        },
+        {
+          "type": "object",
+          "required": [
+            "change_summary"
+          ],
+          "properties": {
+            "change_summary": {
+              "type": "string",
+              "minLength": 8
+            }
+          }
+        }
+      ]
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry_id",
+        "adoption",
+        "hit_status",
+        "reason"
+      ],
+      "properties": {
+        "entry_id": {
+          "$ref": "#/$defs/entryId"
+        },
+        "adoption": {
+          "enum": [
+            "used-locate",
+            "used-decide",
+            "used-fix",
+            "used-write",
+            "not-used"
+          ]
+        },
+        "hit_status": {
+          "enum": [
+            "ready",
+            "needs_recheck",
+            "conflict",
+            "not-applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 8
+        },
+        "current_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "application_carrier": {
+          "$ref": "#/$defs/applicationCarrier"
+        },
+        "before_artifact": {
+          "$ref": "#/$defs/artifact"
+        },
+        "after_artifact": {
+          "$ref": "#/$defs/artifact"
+        },
+        "binary_check_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "adoption": {
+                "const": "used-fix"
+              }
+            },
+            "required": [
+              "adoption"
+            ]
+          },
+          "then": {
+            "required": [
+              "current_evidence",
+              "application_carrier",
+              "before_artifact",
+              "after_artifact",
+              "binary_check_ids"
+            ]
+          }
+        }
+      ]
+    },
+    "routeGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "failure_family",
+        "consecutive_failures",
+        "previous_version",
+        "current_version",
+        "prompt_only_allowed",
+        "previous_carrier",
+        "current_carrier",
+        "carrier_changed"
+      ],
+      "properties": {
+        "failure_family": {
+          "type": "string",
+          "minLength": 3
+        },
+        "consecutive_failures": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "previous_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^v[0-9]{3,}$"
+        },
+        "current_version": {
+          "type": "string",
+          "pattern": "^v[0-9]{3,}$"
+        },
+        "prompt_only_allowed": {
+          "type": "boolean"
+        },
+        "previous_carrier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/carrier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "current_carrier": {
+          "$ref": "#/$defs/carrier"
+        },
+        "carrier_changed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

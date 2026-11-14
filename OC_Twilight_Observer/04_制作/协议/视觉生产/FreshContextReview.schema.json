@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://twilight-observer.local/schemas/FreshContextReview.schema.json",
+  "title": "寻常人间独立像素审核",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "fresh_context",
+    "prompt_visible",
+    "original_image",
+    "approved_function_card",
+    "results",
+    "verdict"
+  ],
+  "properties": {
+    "schema": {"enum": ["twilight.fresh-context-visual-review/v1", "twilight.fresh-context-visual-review/v2"]},
+    "fresh_context": {"const": true},
+    "prompt_visible": {"const": false},
+    "quality_bar": {
+      "enum": ["overall-usable", "strict"]
+    },
+    "original_image": {"$ref": "#/$defs/artifact"},
+    "approved_function_card": {"$ref": "#/$defs/artifact"},
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "result", "visible_evidence"],
+        "properties": {
+          "check_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+          "result": {"enum": ["pass", "fail"]},
+          "visible_evidence": {"type": "string", "minLength": 4}
+        }
+      }
+    },
+    "verdict": {"enum": ["passed", "blocked"]},
+    "image_read_budget": {"$ref": "#/$defs/image_read_budget"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"schema": {"const": "twilight.fresh-context-visual-review/v2"}}},
+      "then": {"required": ["image_read_budget"]},
+      "else": {"not": {"required": ["image_read_budget"]}}
+    }
+  ],
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "role"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?![A-Za-z]:)(?!/)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\/$).+$"
+        },
+        "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "role": {"type": "string", "minLength": 1}
+      }
+    },
+    "image_read_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_sha256", "full_image_reads", "grid_crops", "micro_crops"],
+      "properties": {
+        "source_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "full_image_reads": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "allOf": [
+              {"$ref": "#/$defs/image_read"},
+              {"properties": {"coordinates": {"const": null}}}
+            ]
+          }
+        },
+        "grid_crops": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "allOf": [
+              {"$ref": "#/$defs/image_read"},
+              {"properties": {"coordinates": {"$ref": "#/$defs/crop_coordinates"}}}
+            ]
+          }
+        },
+        "micro_crops": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "allOf": [
+              {"$ref": "#/$defs/image_read"},
+              {"properties": {"coordinates": {"$ref": "#/$defs/crop_coordinates"}}}
+            ]
+          }
+        },
+        "image_handle": {
+          "$ref": "#/$defs/image_handle"
+        }
+      }
+    },
+    "image_read": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read_id", "source_sha256", "check_ids", "coordinates"],
+      "properties": {
+        "read_id": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9._-]+$"},
+        "source_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "check_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"}
+        },
+        "coordinates": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/crop_coordinates"}
+          ]
+        }
+      }
+    },
+    "crop_coordinates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": {"type": "integer", "minimum": 0},
+        "y": {"type": "integer", "minimum": 0},
+        "width": {"type": "integer", "exclusiveMinimum": 0},
+        "height": {"type": "integer", "exclusiveMinimum": 0}
+      }
+    },
+    "image_handle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "path",
+        "dimensions",
+        "size_bytes",
+        "mtime_ns",
+        "purpose",
+        "reader",
+        "read_count"
+      ],
+      "properties": {
+        "schema": {"const": "twilight.image-handle/v1"},
+        "path": {"type": "string", "minLength": 1},
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": {"type": "integer", "exclusiveMinimum": 0},
+            "height": {"type": "integer", "exclusiveMinimum": 0}
+          }
+        },
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "mtime_ns": {"type": "integer", "minimum": 0},
+        "purpose": {"type": "string", "minLength": 1},
+        "reader": {"type": "string", "minLength": 1},
+        "read_count": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+      }
+    }
+  }
+}

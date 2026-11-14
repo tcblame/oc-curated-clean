@@ -1,0 +1,1998 @@
+{
+  "schema_version": "1.0",
+  "task": "逐页复刻原作证据分析；仅像素阅读与文字整理，不调用模型",
+  "source": {
+    "title": "哲和朱鸢的带娃日常？！2",
+    "url": "https://www.bilibili.com/video/BV1ciW665ELr",
+    "video_path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原视频.mp4",
+    "duration_seconds": 92.577,
+    "resolution": [
+      720,
+      960
+    ],
+    "aspect_ratio": "3:4",
+    "page_registry": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作页面登记.json",
+    "per_second_difference_evidence": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/逐秒变化.json"
+  },
+  "scope": {
+    "full_image_reader": "reference_visual",
+    "original_full_views": 15,
+    "original_full_views_per_file": 1,
+    "parent_full_views": 0,
+    "diagnostic_crops_read": 2,
+    "diagnostic_registry": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/诊断裁切登记.json",
+    "sha_policy": "沿用页面登记已有SHA；未重算；按路径、大小、mtime核对",
+    "kb_used": false,
+    "model_called": false,
+    "project_files_changed": false,
+    "git_commit_performed": false
+  },
+  "page_count_verdict": {
+    "distinct_story_pages": 15,
+    "total_visible_panels": 15,
+    "panel_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "separate_cover_pages": 0,
+    "separate_end_cards": 0,
+    "extra_animation_pages": 0,
+    "first_page": "床上三人依偎的剧情开场插画，有旁白，无标题封面",
+    "last_page": "家庭背影离场及三段对白的剧情收束插画，不是独立片尾卡",
+    "important": "全部为每页一幅的整页彩色剧情插画；第7页装饰边框不分格，第10页左右心理色域和锯齿裂纹不分格，第11页动态人物前后层次不分格。不可改成15页四格漫画。"
+  },
+  "temporal_verification": {
+    "method": "读取93项逐秒差值，并对全视频执行ffmpeg select=gt(scene,0.25),showinfo；无图片输出",
+    "detected_changes": 14,
+    "cut_start_seconds": [
+      0,
+      6.125,
+      13.083312,
+      20.125,
+      27.125,
+      33.958312,
+      39.833312,
+      45.416688,
+      51.208312,
+      57.5,
+      63,
+      69,
+      74.541687,
+      80.541687,
+      86.125
+    ],
+    "max_noncut_per_second_difference": 1.681,
+    "min_cut_per_second_difference_excluding_initial": 67.429,
+    "conclusion": "14个显著画面切换加起始画面，共15页；无另一个显著整页切换。各提取中点处于对应稳定展示段。段内小幅像素变化不能算新页或新分镜。",
+    "time_precision_note": "页面登记的整数秒区间是抽取桶；本文件source_interval_seconds采用ffmpeg检测出的精确切换时间。"
+  },
+  "coordinate_system": {
+    "bbox": "[x0,y0,x1,y1]，以整张720×960为1×1；整页边界精确，场景氛围分区仅目测近似",
+    "reading": "页面1→15；每页只有P1；对白按各页intra_panel_text_reading_order"
+  },
+  "style": {
+    "medium": "高完成度彩色动漫数字插画，细轮廓线与柔和厚涂／渐变阴影结合",
+    "palette": "白底大留白为主，蓝黑橙制服对比，灰银男发，粉色亲情爱心与暖色脸红；局部绿色青衣、紫色简的动势",
+    "rendering": "细致发丝与橙色挑染、反光眼睛、金属配件与衣料褶皱；人物面部柔和，儿童比例明显",
+    "text": "黑色中文粗字，白底细黑边椭圆气泡；喊话使用锯齿气泡；可有红蓝黄效果符号",
+    "composition": "纵向3:4整页；人物组合居中或按叙事左右分区，背景多数以氛围留白代替完整场景",
+    "not_story_content": "右上淡色Bilibili/视频水印及压缩痕迹不计对白、分格或剧情道具，不应误植成漫画情节",
+    "style_origin": "未据画面猜测作者或生产工具"
+  },
+  "cast_identity_policy": {
+    "source_roles": [
+      "哲／父亲",
+      "朱鸢／母亲",
+      "小鸢／女儿",
+      "铃／姑姑",
+      "青衣／同事",
+      "简／同事"
+    ],
+    "allowed": "主Agent可依用户约定保留源角色或更换人物；如更换必须保持所有家庭／同事关系、每页人数、布局与动作对应",
+    "excluded": "不使用未央，不自动混入项目Canon；儿童仅普通家庭育儿与玩耍情节",
+    "source_inconsistency_note": "原作本身有父亲围裙与外出服切换、女儿白裙与小警服切换、圆筒便当与黑金方便当切换。不可把这些差异当作漏分析而统一抹除。"
+  },
+  "global_hard_conditions": [
+    "15页顺序与15个单画面一一对应",
+    "3:4纵幅，全页构图，禁止擅加内部面板",
+    "每页角色数量、角色身份关系、左右位置、景别、身体朝向与关键动作对应",
+    "每页对白内容和气泡归属对应；不清字明确标uncertain，不依据语境补造",
+    "第10页发现家人→第11页飞扑未接稳→第12页已抱住，三个动作阶段必须分别保留",
+    "第13页冷杯贴脸、第14页坐椅吃饭与击掌、第15页肩骑背影必须保留",
+    "源图有普通亲情动作、逗孩子、肩骑与同事玩闹，不扩展其他情节",
+    "只依据本文件与源图；未见的支撑物、食物具体菜式和被挡手势不补造成事实"
+  ],
+  "known_uncertainties": [
+    {
+      "page": 4,
+      "check_id": "TEXT-P04-COFFEE",
+      "description": "咖啡名为“究极冰[uncertain]感咖啡”；冰与感之间是源图方框状不明字形，局部裁切仍无法辨认。"
+    },
+    {
+      "page": 6,
+      "check_id": "PROP-P06-CUP-LETTER",
+      "description": "杯身装饰金字的具体字形不确定；不是对白，不按语境补字。"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "page_type": "剧情开场整页插画（无标题封面字样）",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "平视偏俯视的三人床上中近景，身体由左上向右下斜向叠放",
+          "setting": "白色床铺、松软枕头与被子，纯白留白；粉红空心爱心散落",
+          "characters": [
+            {
+              "role": "哲／父亲",
+              "appearance": "银灰短发，灰蓝眼；黑灰菱格开衫、金边、白衬衫、黄领带、灰条纹袖口；耳机挂胸前",
+              "position": "左侧至下方，头在左上",
+              "orientation": "仰躺略侧身朝右，脸朝右下",
+              "action": "一手搭在朱鸢头上，另一手落在画面下方被面",
+              "expression": "睁眼温柔微笑"
+            },
+            {
+              "role": "朱鸢／母亲",
+              "appearance": "黑长高马尾带橙色挑染与小辫，灰色发箍；蓝色白条制服、灰肩甲、黑腰背装备",
+              "position": "中右，头依父亲胸前",
+              "orientation": "侧躺朝左下",
+              "action": "闭眼依偎父亲，手抓父亲领口",
+              "expression": "安睡、面颊红"
+            },
+            {
+              "role": "小鸢／女儿",
+              "appearance": "黑发橙挑染，花朵发饰与小辫；白淡粉花纹蕾丝连衣裙",
+              "position": "中下，横向蜷卧母亲身前",
+              "orientation": "头朝右、躯干向左下",
+              "action": "抱住母亲身躯，熟睡",
+              "expression": "闭眼张小嘴、脸红"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "旁白",
+              "text": "新艾利都的清晨，总是在最柔软的梦境中苏醒。而我，已经拥有了整个世界。",
+              "owner": "哲的第一人称旁白",
+              "location": "右上放射边椭圆框"
+            },
+            {
+              "kind": "拟声",
+              "text": "ZZz…",
+              "owner": "小鸢",
+              "location": "左中，女儿头左上"
+            }
+          ],
+          "composition_hard": [
+            "三人依偎同床",
+            "父亲左上、母亲右上中部、孩子中下横卧的叠放关系",
+            "右上旁白，白床与粉色爱心"
+          ],
+          "uncertain": [
+            "父亲搭头的手及下方手的具体左右手归属不强行判定"
+          ]
+        }
+      ],
+      "continuity": "建立父母女儿的家庭关系与幸福晨起。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第01页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        0,
+        6.125
+      ],
+      "extraction_bucket_seconds": [
+        0,
+        6
+      ],
+      "visible_cast_count": {
+        "main_humans": 3,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "右上旁白→三人同床主画面；左侧ZZz为睡眠效果字",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "三人依偎同床",
+        "父亲左上、母亲右上中部、孩子中下横卧的叠放关系",
+        "右上旁白，白床与粉色爱心"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第01页.png",
+        "size": 708268,
+        "mtime_ns": 1794622407000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "6a868323ed3b9838890b3f6877fefeda2146306effd1922e4b49711213f33f34",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 2,
+      "page_type": "无分框整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "接近平视的三人全身／大半身纵幅，低处女儿被两侧成年人包围",
+          "setting": "白色抽象背景，秋叶与少量闪光符号，不显示具体室内结构",
+          "characters": [
+            {
+              "role": "哲／父亲",
+              "appearance": "银灰发；黑金边开衫、白衬衣、黄领带、灰色破洞长裤，胸前耳机",
+              "position": "左半边，自上至下",
+              "orientation": "俯身朝右下",
+              "action": "一手提着蓝白外套，另一手轻抚女儿头顶",
+              "expression": "温柔、轻微微笑"
+            },
+            {
+              "role": "朱鸢／母亲",
+              "appearance": "黑橙高马尾、灰发箍；蓝白制服、PUBSEC胸牌、黑手套、黑短裤、黑腿甲与大腿枪套",
+              "position": "右侧单膝下蹲",
+              "orientation": "向左俯身面对女儿",
+              "action": "用黑手套的手托触女儿脸颊，安慰女儿",
+              "expression": "歉疚又疼爱，眉略垂"
+            },
+            {
+              "role": "小鸢／女儿",
+              "appearance": "黑橙双侧束发、熊头发饰；浅粉熊图案连帽连体睡衣，后背大蝴蝶结，脚底熊爪图案",
+              "position": "下中偏左",
+              "orientation": "侧背朝观众，脸转向右上",
+              "action": "双手搂母亲屈起的腿，紧贴母亲不放",
+              "expression": "仰脸张嘴哭，流泪，眉委屈"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "去吧，家里有我，注意安全，朱鸢长官。",
+              "owner": "哲",
+              "location": "左上气泡，尾指哲"
+            },
+            {
+              "kind": "对白",
+              "text": "抱歉宝贝，今天特勤组有大案子。乖乖在家听爸爸和姑姑的话，晚上回来给你带幸运星甜甜圈，好不好？",
+              "owner": "朱鸢",
+              "location": "右上大气泡，尾指母亲"
+            },
+            {
+              "kind": "对白",
+              "text": "妈妈今天不可以不去抓坏人吗？小鸢想和妈妈一起玩……",
+              "owner": "小鸢",
+              "location": "左下气泡，尾指孩子"
+            }
+          ],
+          "composition_hard": [
+            "父左母右低身夹孩子",
+            "女儿抱住母亲弯膝大腿哭泣",
+            "父亲手在孩子头上、外套在左侧",
+            "右上母亲气泡占较大面积"
+          ],
+          "uncertain": [
+            "手套对脸动作可见为托触，无法确认是否擦泪"
+          ]
+        }
+      ],
+      "continuity": "朱鸢准备出门办案，女儿不愿分开，父亲留家照顾。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第02页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        6.125,
+        13.083312
+      ],
+      "extraction_bucket_seconds": [
+        6,
+        13
+      ],
+      "visible_cast_count": {
+        "main_humans": 3,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上父亲→右上母亲→左下女儿",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "父左母右低身夹孩子",
+        "女儿抱住母亲弯膝大腿哭泣",
+        "父亲手在孩子头上、外套在左侧",
+        "右上母亲气泡占较大面积"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第02页.png",
+        "size": 845440,
+        "mtime_ns": 1794622407000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "625fad81c5b272267521923fd333c4895b18a49d520e3511f0a028ea087f1c88",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 3,
+      "page_type": "无分框整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "平视略俯的坐姿双人全身景；左侧手臂上举形成高点",
+          "setting": "Random Play录像店地毯，脚边多盒录像带，左后成叠录像带；白色背景",
+          "characters": [
+            {
+              "role": "铃／姑姑",
+              "appearance": "蓝紫短发、橙色发夹，绿眼；黑长袖印字上衣、米色橙边短背心、灰短裙、橙格纹内层、黑及膝袜、橙袜口、厚底运动鞋、耳机与饰件",
+              "position": "左侧坐地",
+              "orientation": "正面略朝右",
+              "action": "一手高举穿18号球衣的兔耳邦布，另一手向左前方摊开表演",
+              "expression": "一眼眨眼、张嘴笑，活泼"
+            },
+            {
+              "role": "邦布玩偶",
+              "appearance": "白色兔耳机械玩偶，黑橙18号球衣、像素墨镜",
+              "position": "上中，被铃举起",
+              "orientation": "正面",
+              "action": "围着黄色旋转线与星星，表现托举旋转",
+              "expression": "墨镜遮眼"
+            },
+            {
+              "role": "小鸢／女儿",
+              "appearance": "黑橙高束长发、花朵与白绒球饰；白粉花朵蕾丝连衣裙、白花边短袜、浅粉搭带鞋",
+              "position": "右侧坐地，双膝并拢抬起",
+              "orientation": "身朝前，头朝右上",
+              "action": "紧抱朱鸢制服形象的Q版玩偶",
+              "expression": "心事重重，眉垂小嘴，非开心大笑"
+            },
+            {
+              "role": "朱鸢Q版玩偶",
+              "appearance": "黑橙发、蓝黑制服，小圆头短身",
+              "position": "女儿双臂中，右中",
+              "orientation": "正面略左",
+              "action": "被孩子抱紧",
+              "expression": "半垂眼"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "看！姑姑给你表演邦布托马斯回旋！邦布炸弹投掷！开不开心？",
+              "owner": "铃",
+              "location": "左上气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "开心……但是小鸢还是想妈妈，妈妈现在在对抗以骸吗？",
+              "owner": "小鸢",
+              "location": "右上气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "哥！你女儿中了“没有妈妈就会枯萎”的毒了，快来救场！",
+              "owner": "铃，呼喊画外哲",
+              "location": "左下气泡"
+            }
+          ],
+          "composition_hard": [
+            "姑姑左侧坐地举邦布，女儿右侧抱母亲玩偶蜷坐",
+            "上方邦布旋转线与星星",
+            "下方Random Play地毯与录像带",
+            "女儿头上感叹号和乱线团"
+          ],
+          "uncertain": []
+        }
+      ],
+      "continuity": "朱鸢已离开；姑姑尝试用邦布逗女儿，但女儿继续思念母亲。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第03页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        13.083312,
+        20.125
+      ],
+      "extraction_bucket_seconds": [
+        13,
+        20
+      ],
+      "visible_cast_count": {
+        "main_humans": 2,
+        "background_humans": 0,
+        "nonhuman_or_toys": 2
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上姑姑→右上女儿→左下姑姑呼喊",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "姑姑左侧坐地举邦布，女儿右侧抱母亲玩偶蜷坐",
+        "上方邦布旋转线与星星",
+        "下方Random Play地毯与录像带",
+        "女儿头上感叹号和乱线团"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第03页.png",
+        "size": 896522,
+        "mtime_ns": 1794622408000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "d60bcd8c678848136fd1d0e2f07166d9b9934a79901afe49bb405950dd428910",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 4,
+      "page_type": "无分框整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "平视偏近的父女二人半身；父亲后上方、女儿前下方，两件食物道具左右分置",
+          "setting": "白背景，冰晶、红辣椒、蒸汽、闪光和黄色兴奋线",
+          "characters": [
+            {
+              "role": "哲／父亲",
+              "appearance": "银灰发，浅灰细条纹衬衣，深灰围裙、金属黄肩扣，围裙上黄花标记和笔袋，腰挂黄白格布",
+              "position": "上方占大部分",
+              "orientation": "俯身朝画面前下",
+              "action": "左画面手举冰咖啡杯，右画面手提三层便当桶",
+              "expression": "微笑提议"
+            },
+            {
+              "role": "小鸢／女儿",
+              "appearance": "黑橙长发，白蕾丝花朵头饰，白粉花朵蕾丝裙与胸前大蝴蝶结，双腕花边",
+              "position": "前景下方，脸在中央偏下",
+              "orientation": "正面略朝上",
+              "action": "双拳高举欢呼",
+              "expression": "眼中星光、张嘴大笑、脸红"
+            }
+          ],
+          "props": [
+            {
+              "name": "冰咖啡",
+              "position": "左上至中左",
+              "detail": "大透明塑料杯、透明拱盖、黑吸管、深色咖啡与大冰块，卡其杯套印黄色花形logo，杯壁水珠"
+            },
+            {
+              "name": "三层便当桶",
+              "position": "右中",
+              "detail": "米金色金属三层圆桶、两侧搭扣、顶部提手、黑金蝴蝶结，红色火焰标记、黄色花徽与城市剪影贴饰"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "妈妈工作很辛苦！我们去给妈妈送她最喜欢的究极冰[uncertain]感咖啡和特制辣味便当，好不好？",
+              "owner": "哲",
+              "location": "右上气泡",
+              "uncertain": "“究极冰”与“感咖啡”之间为一个显示不清的方框状字符，不能据图确认具体汉字"
+            },
+            {
+              "kind": "对白",
+              "text": "好耶！去治安局抓妈妈！",
+              "owner": "小鸢",
+              "location": "右下气泡"
+            }
+          ],
+          "composition_hard": [
+            "父亲在后方举两件食物，咖啡左便当右",
+            "女儿前景举双拳兴奋",
+            "冰晶对咖啡、辣椒与热气对便当"
+          ],
+          "uncertain": [
+            "咖啡名称的一字不清"
+          ],
+          "text_diagnostic": "TEXT-P04-COFFEE：裁切后仍是方框状不明字形，保留uncertain，不能据语义补字。"
+        }
+      ],
+      "continuity": "父亲改穿围裙，提出带咖啡和辣便当前往治安局见妈妈。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第04页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        20.125,
+        27.125
+      ],
+      "extraction_bucket_seconds": [
+        20,
+        27
+      ],
+      "visible_cast_count": {
+        "main_humans": 2,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "右上父亲→右下女儿",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "父亲在后方举两件食物，咖啡左便当右",
+        "女儿前景举双拳兴奋",
+        "冰晶对咖啡、辣椒与热气对便当"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第04页.png",
+        "size": 903959,
+        "mtime_ns": 1794622408000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "e327cf63216ceab5850c2ac75bd0a305c6d7bf210cfcfd1fe91bcf0978ca1c91",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 5,
+      "page_type": "无分框整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "低机位、接近平视儿童的纵向全身景，女儿前右大、父亲后左高",
+          "setting": "治安局现代高大厅，光滑反光石砖地面、竖向墙柱、右侧前台与蓝色电脑屏幕、绿植；背景左侧一男一女制服人员、右侧柜台后一名深发工作人员。右墙花徽及“新艾利都治安局／NEW ERIDU PUBLIC SECURITY BUREAU”标识",
+          "characters": [
+            {
+              "role": "哲／父亲",
+              "appearance": "恢复黑金边开衫、白衬衫、黄领带、耳机、灰破洞长裤、棕灰运动鞋",
+              "position": "左后方",
+              "orientation": "俯身向前右，看女儿",
+              "action": "一手食指竖在嘴前示意小声，另一手提三层便当桶向前走",
+              "expression": "柔和提醒"
+            },
+            {
+              "role": "小鸢／女儿",
+              "appearance": "黑橙长马尾，花朵发饰；超大蓝色警帽、蓝白制服、黑手套、黑短裤、腰带、腿甲、蓝黑厚鞋，小型朱鸢制服",
+              "position": "右前景全身",
+              "orientation": "身体向右前迈步，脸看向右上",
+              "action": "一手叉腰，另一手平伸食指向右上指，前脚大步高抬，脚掌红色鞋底朝观众",
+              "expression": "得意、张嘴发号施令，眉挺"
+            },
+            {
+              "role": "背景制服工作人员",
+              "appearance": "左后一男一女、右后柜台后一名深发工作人员，均为小比例环境人物",
+              "position": "远景左边及右侧柜台",
+              "orientation": "大致面朝大厅",
+              "action": "左侧两人看向父女，右侧人员在柜台后",
+              "expression": "左侧可见笑意，右侧细节不清"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "嘘，小声点哦，长官，不要打扰到其他治安官叔叔阿姨办案。",
+              "owner": "哲",
+              "location": "左上圆气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "刑侦特勤组下属分队长小鸢，进入压制模式！随时待命！",
+              "owner": "小鸢",
+              "location": "右上锯齿喊话气泡"
+            },
+            {
+              "kind": "背景标识",
+              "text": "新艾利都治安局\nNEW ERIDU PUBLIC SECURITY BUREAU",
+              "owner": "环境",
+              "location": "右上至中右墙面"
+            }
+          ],
+          "composition_hard": [
+            "低机位大步走的迷你警员在前右，父亲提便当并嘘声在后左",
+            "前脚鞋底朝镜头",
+            "大厅地面倒影、右侧治安局墙标与前台",
+            "女儿身后夸张火焰线、脚边花朵与跳跃弧线"
+          ],
+          "uncertain": []
+        }
+      ],
+      "continuity": "父女来到治安局；女儿由花裙换为完整小号蓝色警员制服，父亲恢复外出服。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第05页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        27.125,
+        33.958312
+      ],
+      "extraction_bucket_seconds": [
+        27,
+        34
+      ],
+      "visible_cast_count": {
+        "main_humans": 2,
+        "background_humans": 3,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上父亲提醒→右上女儿喊话；墙面标识属于环境",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "低机位大步走的迷你警员在前右，父亲提便当并嘘声在后左",
+        "前脚鞋底朝镜头",
+        "大厅地面倒影、右侧治安局墙标与前台",
+        "女儿身后夸张火焰线、脚边花朵与跳跃弧线"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第05页.png",
+        "size": 917360,
+        "mtime_ns": 1794622408000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "dd24fba219d0f68423194439dddef6c50b423411a7370b84b6eb95e2646a57f3",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 6,
+      "page_type": "无分框整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "平视的成人与儿童全身／近全身双人景，青衣左高、孩子右矮",
+          "setting": "白色留白背景，左边灰绿色竹叶剪影，底部浅灰地面与轻微倒影，无明确办公家具",
+          "characters": [
+            {
+              "role": "青衣／女治安官",
+              "appearance": "深绿短刘海与两束极长双马尾、绿色棱叶饰、金圆扣；黑灰无袖制服、青绿细节、黑手套、金属护臂、腰侧装备、黑色机械腿甲",
+              "position": "左侧，占约2/3宽",
+              "orientation": "弯腰朝右下看孩子",
+              "action": "双手捧着深绿大保温杯，杯口向上冒白汽",
+              "expression": "平和、温柔微笑"
+            },
+            {
+              "role": "小鸢／女儿",
+              "appearance": "黑橙双侧长马尾，花朵与橙色发绳；白色短袖多层荷叶连衣裙，胸肩带有黑灰制服式小带与兔子章",
+              "position": "右下",
+              "orientation": "侧身朝左，仰头看青衣",
+              "action": "双手在胸前相合握起",
+              "expression": "好奇张小嘴，眼睛睁大，头旁橙色问号"
+            }
+          ],
+          "props": [
+            {
+              "name": "保温杯",
+              "position": "中左青衣手中",
+              "detail": "绿色金边大圆杯，杯身金色茶文化汉字与装饰（具体字形uncertain），蒸汽上升"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "邂逅相遇，适我愿兮。这不是咱们特勤组家属院的两位贵客吗？小家伙，来视察工作？",
+              "owner": "青衣",
+              "location": "左上气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "青衣阿姨，你的杯子里在冒烟，是隐藏的以太武器吗？",
+              "owner": "小鸢",
+              "location": "右上气泡"
+            },
+            {
+              "kind": "道具字",
+              "text": "uncertain（杯身大金色汉字）",
+              "owner": "保温杯",
+              "location": "青衣手中杯身",
+              "uncertain": "杯身倾斜且手指遮挡，不确定是否为茶、清或其他字，不按上下文补字"
+            }
+          ],
+          "composition_hard": [
+            "青衣左侧弯腰持冒汽绿杯，女儿右下仰头双手合起",
+            "青衣极长绿色双马尾和黑机械腿",
+            "白底左侧竹影",
+            "女儿本页穿白裙而非上一页蓝制服"
+          ],
+          "uncertain": [
+            "原作对白把父女称两位贵客，但父亲本页画面中不可见；不能额外补画父亲",
+            "保温杯装饰汉字具体字形不确定，不影响对白和动作对应"
+          ]
+        }
+      ],
+      "continuity": "到访途中与青衣交流；父亲在本页画外，女儿又恢复白色裙装。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第06页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        33.958312,
+        39.833312
+      ],
+      "extraction_bucket_seconds": [
+        34,
+        40
+      ],
+      "visible_cast_count": {
+        "main_humans": 2,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上青衣→右上女儿",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "青衣左侧弯腰持冒汽绿杯，女儿右下仰头双手合起",
+        "青衣极长绿色双马尾和黑机械腿",
+        "白底左侧竹影",
+        "女儿本页穿白裙而非上一页蓝制服"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第06页.png",
+        "size": 669166,
+        "mtime_ns": 1794622408000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "a46c2d51ebce29ffad032291fb6a3cdbe2f1871c42bb44fdaaa475b1bce36bc9",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 7,
+      "page_type": "带装饰外边框的整页剧情插画（外边框不构成分格）",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "平视偏近，青衣左下蹲、女儿右下坐，父亲后右上俯身探入，三角构图",
+          "setting": "米白背景、左上竹叶，四边金棕色中式回纹细框，底角祥云，顶部卷轴横幅；底部绿色大保温杯",
+          "characters": [
+            {
+              "role": "青衣",
+              "appearance": "深绿双马尾与棱叶发饰，黑灰青绿制服、手套护臂和机械腿",
+              "position": "左下蹲坐",
+              "orientation": "朝右下的孩子",
+              "action": "双手扶着小绿杯递到女儿嘴边",
+              "expression": "认真平静、张口劝说"
+            },
+            {
+              "role": "小鸢",
+              "appearance": "黑橙双马尾，白花发饰；白色荷叶边连衣裙、兔子袖章、黑灰胸肩带与橙领带",
+              "position": "右下坐着，裙摆铺开",
+              "orientation": "朝左上",
+              "action": "双手抱住小杯，伸舌散热",
+              "expression": "眼眶含泪，双颊红，头顶红热气线"
+            },
+            {
+              "role": "哲",
+              "appearance": "银灰发，浅灰条纹衬衣、深色金扣围裙（与第4页同类）",
+              "position": "右后上方",
+              "orientation": "从后俯身朝左下",
+              "action": "一只手向前摊开制止／劝阻",
+              "expression": "汗滴、眉皱、张嘴焦急"
+            }
+          ],
+          "props": [
+            {
+              "name": "茶杯",
+              "position": "中央偏下两人手间",
+              "detail": "深绿小杯，杯口白色热汽"
+            },
+            {
+              "name": "大保温杯",
+              "position": "左下前景",
+              "detail": "绿色金边，竹纹、大金“清”字，金属盖口"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "横幅",
+              "text": "养生之道，包治百病",
+              "owner": "装饰标题",
+              "location": "最上方中式卷轴"
+            },
+            {
+              "kind": "对白",
+              "text": "俗话说，水能载舟，亦能覆舟。但100度的开水，能抚平一切焦躁。年轻人要注意养生，还是多喝热水吧。",
+              "owner": "青衣",
+              "location": "左上大圆气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "青衣前辈……她还是个孩子，这流程就算了吧。",
+              "owner": "哲",
+              "location": "右上圆气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "呼呼……好烫！小鸢还是喜欢爸爸做的冰咖啡！",
+              "owner": "小鸢",
+              "location": "右下圆气泡"
+            },
+            {
+              "kind": "道具字",
+              "text": "清",
+              "owner": "前景保温杯",
+              "location": "左下"
+            }
+          ],
+          "composition_hard": [
+            "左青衣右女儿共扶热杯，父亲后上方伸手劝阻",
+            "上方养生卷轴、竹影与中式细边框",
+            "女孩伸舌、红热气与眼泪"
+          ],
+          "uncertain": [
+            "顶部卷轴文字部分受视频水印覆盖，但主体字可辨"
+          ]
+        }
+      ],
+      "continuity": "接第6页的热茶，青衣让孩子尝热水，父亲介入；父亲又穿围裙，依原作记录。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第07页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        39.833312,
+        45.416688
+      ],
+      "extraction_bucket_seconds": [
+        40,
+        45
+      ],
+      "visible_cast_count": {
+        "main_humans": 3,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "顶部卷轴→左上青衣→右上父亲→右下女儿",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "左青衣右女儿共扶热杯，父亲后上方伸手劝阻",
+        "上方养生卷轴、竹影与中式细边框",
+        "女孩伸舌、红热气与眼泪"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第07页.png",
+        "size": 952069,
+        "mtime_ns": 1794622409000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "44b8994b780be74776c1915cf70f16bc35f441f06be50f2612f17278654a7bdf",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 8,
+      "page_type": "无分框整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "近全身纵幅，父亲右半为主；简从左上倒挂／横卧探头到父亲肩边，女儿左下仰望",
+          "setting": "白底配紫色烟雾旋线、下右蓝色锐角速度线，无具体室内家具",
+          "characters": [
+            {
+              "role": "简／简·杜",
+              "appearance": "深灰黑短发、尖鼠耳，青绿眼；灰绿毛领夹克、肩章AB、红领带、黑短裤与皮带、棕色破洞长袜、厚底靴、黑露指手套、红指甲；长鼠尾末端有金属刃",
+              "position": "上左至中左，倒置身体上半部从高处探入，脸在父亲左肩边",
+              "orientation": "头朝右看哲，弯曲双腿抬至上方",
+              "action": "手臂搭在父亲肩上，嘴叼红棒棒糖，身体俯贴到肩边",
+              "expression": "半垂眼、狡黠挑逗微笑"
+            },
+            {
+              "role": "哲",
+              "appearance": "黑金开衫、白衬衣、黄领带、耳机、灰裤",
+              "position": "中右至底部",
+              "orientation": "身朝前，头转左看简",
+              "action": "一手抬到肩前作回应手势，另一手提黑色长方圆角便当盒",
+              "expression": "略尴尬但保持笑容"
+            },
+            {
+              "role": "小鸢",
+              "appearance": "黑橙高束长发；白灰花纹蕾丝连衣裙、黑领结、橙带、花边手腕",
+              "position": "左下",
+              "orientation": "朝右上看简",
+              "action": "两手抓父亲衣服侧面",
+              "expression": "大眼张嘴、惊讶好奇"
+            }
+          ],
+          "props": [
+            {
+              "name": "便当盒",
+              "position": "下中偏右，父亲提着",
+              "detail": "黑紫圆角长方双层盒，金色边线与提手，花朵、海浪纹，前面橙白绳结与流苏；与第4—5页圆桶不同"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "哟——这不是我们朱大队长的心头肉吗？怎么，查岗查到刑侦特勤组来了？要不要我给你透露点帮派的情报呀？",
+              "owner": "简",
+              "location": "左上大气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "简小姐说笑了，作为普通市民，我只是来给妻子送个午餐。",
+              "owner": "哲",
+              "location": "右下气泡"
+            }
+          ],
+          "composition_hard": [
+            "简上左倒置贴到父亲肩边，父亲右侧转头，女儿左下拉衣服",
+            "弯曲鼠尾占右上留白",
+            "父亲手提黑金方便当盒",
+            "紫烟与蓝色速度线分列两侧"
+          ],
+          "uncertain": [
+            "简身体悬空动作没有明确可见支撑物，不新增栏杆或吊架"
+          ]
+        }
+      ],
+      "continuity": "简介入并打趣父亲；本页便当盒造型与前页不同，保留原作事实。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第08页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        45.416688,
+        51.208312
+      ],
+      "extraction_bucket_seconds": [
+        45,
+        51
+      ],
+      "visible_cast_count": {
+        "main_humans": 3,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上简→右下父亲",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "简上左倒置贴到父亲肩边，父亲右侧转头，女儿左下拉衣服",
+        "弯曲鼠尾占右上留白",
+        "父亲手提黑金方便当盒",
+        "紫烟与蓝色速度线分列两侧"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第08页.png",
+        "size": 886625,
+        "mtime_ns": 1794622409000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "b3e511198ae1afec83043e639d3c5a7eaa0404e395e88bcecf565550301adfc2",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 9,
+      "page_type": "无分框整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "低处双人近景，简左前大、女儿右前小，青衣右上后景中景",
+          "setting": "白底，少量蒸汽、黄色闪光、手边夸张符号；左上鼠尾弯曲并有摇动弧线",
+          "characters": [
+            {
+              "role": "简",
+              "appearance": "短深灰黑发、尖鼠耳、金色亮眼，灰绿毛领夹克、AB肩章，黑露指手套、红指甲，棕色破洞丝袜",
+              "position": "左前景蹲身",
+              "orientation": "面对右侧孩子",
+              "action": "双手捏住孩子左右脸颊向中间挤／向两侧拉软肉",
+              "expression": "兴奋大笑，眼睛星状高光，脸红"
+            },
+            {
+              "role": "小鸢",
+              "appearance": "黑橙马尾、白花头饰；白灰荷叶裙、黑灰胸带、橙带和兔子袖章",
+              "position": "右下坐／蹲，身体朝前",
+              "orientation": "脸朝左前且被捏扁",
+              "action": "双手张开向外推拒，脸被简两手夹挤",
+              "expression": "闭眼皱眉、嘴唇挤成小尖形，满脸红，头侧汗滴"
+            },
+            {
+              "role": "青衣",
+              "appearance": "绿双马尾、黑灰青绿无袖制服",
+              "position": "右上后方",
+              "orientation": "正面略朝左",
+              "action": "端绿色“清”字杯在嘴边喝茶",
+              "expression": "半垂眼、淡定旁观"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "哇哦——简直就是个迷你版的朱鸢！这手感也太好了吧！比朱队长那张冷冰冰的脸好捏多了！小家伙，叫声好听的，姐姐给你糖吃。",
+              "owner": "简",
+              "location": "左上大气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "善，年轻人就要勇于尝试新的事物，加油挣扎吧。",
+              "owner": "青衣",
+              "location": "右上气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "放开窝……窝要用以太鹿弹射击你惹……火力压制！",
+              "owner": "小鸢",
+              "location": "右下气泡"
+            },
+            {
+              "kind": "拟声／效果字",
+              "text": "Q弹!!",
+              "owner": "被捏的脸颊",
+              "location": "上中，简和女儿头之间"
+            }
+          ],
+          "composition_hard": [
+            "简双手捏女儿双颊，孩子张手挣扎",
+            "青衣后方右上喝茶旁观",
+            "Q弹效果字、汗滴、星眼与鼠尾摇动弧线",
+            "父亲本页画外，不补画"
+          ],
+          "uncertain": [],
+          "text_diagnostic": "TEXT-P09-CHILD：局部裁切确认原图写作“以太鹿弹”，按源图保留，不纠正为其他字。"
+        }
+      ],
+      "continuity": "简把注意力转到女儿，捏脸逗她；青衣旁观喝茶。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第09页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        51.208312,
+        57.5
+      ],
+      "extraction_bucket_seconds": [
+        51,
+        58
+      ],
+      "visible_cast_count": {
+        "main_humans": 3,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上简→右上青衣→右下女儿；中间Q弹为效果字",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "简双手捏女儿双颊，孩子张手挣扎",
+        "青衣后方右上喝茶旁观",
+        "Q弹效果字、汗滴、星眼与鼠尾摇动弧线",
+        "父亲本页画外，不补画"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第09页.png",
+        "size": 834654,
+        "mtime_ns": 1794622409000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "9dc0c0bc99150b77cf4cafe8b73aae45a9eae02d52e0c5572ce20fe2e93466f4",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 10,
+      "page_type": "单画面，左右心理色域分区；不是两个有边框的独立漫画格",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "平视到略低机位的四人全身景，家人组左后、朱鸢右前；母亲大步突然停下",
+          "setting": "白背景。左半粉红云团、爱心和小花，右半蓝色闪电与尖锐线；中间粉色锯齿裂缝区分氛围，但无分格边框",
+          "characters": [
+            {
+              "role": "哲",
+              "appearance": "银灰发，黑金开衫、黄领带、灰破洞裤、棕灰鞋与耳机",
+              "position": "最左后方全身",
+              "orientation": "朝前略右看妻子",
+              "action": "一手抬到胸前领带，另一手在下方",
+              "expression": "温和微笑"
+            },
+            {
+              "role": "小鸢",
+              "appearance": "黑橙发、白花发饰；白灰多层花边裙、黑胸蝴蝶结、兔子小挂包、白花边袜、黑搭带鞋",
+              "position": "左下前于父亲",
+              "orientation": "朝前右，仰脸",
+              "action": "双手合在胸前，靠近简",
+              "expression": "开心笑，一眼闭起"
+            },
+            {
+              "role": "简",
+              "appearance": "黑短发尖鼠耳，灰绿毛领外套、黑短裤、破洞丝袜、厚底靴，鼠尾",
+              "position": "左中，弯腰贴近女儿",
+              "orientation": "头朝左下对孩子",
+              "action": "一手贴近孩子脸侧／喂近手边小物，另一手环到孩子肩边",
+              "expression": "亲昵微笑",
+              "uncertain": "简手边是否拿糖看不清，不能确定补画糖"
+            },
+            {
+              "role": "朱鸢",
+              "appearance": "黑橙高马尾、灰发箍、蓝白制服、黑手套、黑短裤、腿甲、蓝黑大靴、腰装备",
+              "position": "右半前景全身",
+              "orientation": "身向前走、头猛转左看家人",
+              "action": "双手抱着一大叠文件夹，迈出的前脚朝左下，文件和纸张掉落",
+              "expression": "眼睛震惊近螺旋状，张嘴，额汗，红色感叹号"
+            }
+          ],
+          "props": [
+            {
+              "name": "文件资料",
+              "position": "母亲胸前与中下方空中",
+              "detail": "多层灰黑米色文件夹，粉黄索引便签，掉落一册深灰文件及数张白纸"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "关于青狮帮残党的行动轨迹必须再次排查……等、等等？！哲？！小鸢？！你们怎么会在治安局？！",
+              "owner": "朱鸢",
+              "location": "最上方横跨中右的大锯齿气泡，尾朝朱鸢"
+            }
+          ],
+          "composition_regions": [
+            {
+              "bbox": [
+                0,
+                0.12,
+                0.58,
+                0.95
+              ],
+              "purpose": "粉色家人和简的欢乐组"
+            },
+            {
+              "bbox": [
+                0.57,
+                0.16,
+                1,
+                1
+              ],
+              "purpose": "蓝色闪电中的朱鸢震惊组"
+            }
+          ],
+          "composition_hard": [
+            "三人左、母亲右的强烈情绪对照",
+            "中间粉色锯齿分界而非新格",
+            "母亲抱文件转头，落下文件，前脚红鞋底朝镜头",
+            "简弯腰贴近女儿"
+          ],
+          "uncertain": [
+            "简手边的小物无法清楚辨识"
+          ]
+        }
+      ],
+      "continuity": "朱鸢抱文件出现，发现丈夫女儿与简相处，震惊停步。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第10页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        57.5,
+        63
+      ],
+      "extraction_bucket_seconds": [
+        58,
+        63
+      ],
+      "visible_cast_count": {
+        "main_humans": 4,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "顶部单个大气泡按文字顺序，从工作话题转为惊叫",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "三人左、母亲右的强烈情绪对照",
+        "中间粉色锯齿分界而非新格",
+        "母亲抱文件转头，落下文件，前脚红鞋底朝镜头",
+        "简弯腰贴近女儿"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第10页.png",
+        "size": 904142,
+        "mtime_ns": 1794622409000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "56c7f9b5d3095695f229cf753c7495786226ce551e9b25be5dab267b7e26bac6",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 11,
+      "page_type": "无分框动态整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "夸张广角低机位对角构图，朱鸢右前巨大，女儿左上飞扑，远处简和哲左下",
+          "setting": "白底，大量粉色斜向放射速度线、爱心、星星，满画面飞散文件纸张",
+          "characters": [
+            {
+              "role": "小鸢",
+              "appearance": "黑橙双侧高束发，花饰与大蝴蝶结；蓬松白粉蕾丝裙、兔子挂包、白花边袜、黑亮搭带鞋",
+              "position": "左上至中左，腾空横向",
+              "orientation": "头和双臂向右，双腿向左后弯起",
+              "action": "飞扑向母亲，双手并拢作手指枪瞄向母亲",
+              "expression": "兴奋大笑、眼亮，周围粉爱心"
+            },
+            {
+              "role": "朱鸢",
+              "appearance": "蓝白制服、PUBSEC胸甲、黑手套、腰带与大型腿甲；黑橙马尾",
+              "position": "右前景，从下左腿向上右头呈斜线",
+              "orientation": "身体后仰，头看左上飞来的孩子",
+              "action": "双臂张开、两手伸向孩子准备接住，原抱的文件洒落",
+              "expression": "慌张脸红、张口大喊、汗滴与双感叹号"
+            },
+            {
+              "role": "简",
+              "appearance": "黑短发、鼠耳、毛领灰绿夹克、黑短裤、破洞丝袜、靴、尾",
+              "position": "远景左下",
+              "orientation": "朝右上",
+              "action": "一手伸向扑出的孩子",
+              "expression": "笑、神态轻松"
+            },
+            {
+              "role": "哲",
+              "appearance": "银灰发，黑金开衫、黄领带",
+              "position": "远景中左，简右后",
+              "orientation": "看向母女",
+              "action": "一手举到后脑勺",
+              "expression": "闭眼笑，略无奈"
+            }
+          ],
+          "props": [
+            {
+              "name": "飞散文件",
+              "position": "前景右下、中央与四周",
+              "detail": "深灰文件夹、黄色粉色索引、打印纸，多张重叠透视飞出"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "不许动！放弃抵抗！你已经被小鸢的爱包围了！",
+              "owner": "小鸢",
+              "location": "左上锯齿气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "哎呀！小祖宗，小心点，别摔着了！这里是局里啊！",
+              "owner": "朱鸢",
+              "location": "右上锯齿气泡"
+            }
+          ],
+          "composition_hard": [
+            "女儿左上横飞，母亲右前后仰张臂接，动作连线呈左上到右下",
+            "手指枪、爱心星星，后景简和父亲",
+            "掉落纸张与文件大幅占前景",
+            "本页是扑出而未落稳的瞬间"
+          ],
+          "uncertain": []
+        }
+      ],
+      "continuity": "女儿离开简身边扑向朱鸢；朱鸢丢散文件准备接抱。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第11页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        63,
+        69
+      ],
+      "extraction_bucket_seconds": [
+        63,
+        69
+      ],
+      "visible_cast_count": {
+        "main_humans": 4,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上女儿→右上母亲",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "女儿左上横飞，母亲右前后仰张臂接，动作连线呈左上到右下",
+        "手指枪、爱心星星，后景简和父亲",
+        "掉落纸张与文件大幅占前景",
+        "本页是扑出而未落稳的瞬间"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第11页.png",
+        "size": 1079281,
+        "mtime_ns": 1794622410000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "fcbb4133abef0fef162eb6a556b7e332266c81bf02eb5709cb8308db4291d83f",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 12,
+      "page_type": "无分框多人整页剧情插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "平视中近全身群像，母女居中最大，简左、青衣右，底部前景围观者后脑与手机遮挡",
+          "setting": "白色背景，母女周围粉爱心，母亲头顶象征怒气的沸腾小锅、红色蒸汽团与恼怒符号，前景围观者用手机拍照",
+          "characters": [
+            {
+              "role": "朱鸢",
+              "appearance": "黑橙高马尾、灰发箍，蓝白制服、黑手套、黑短裤与腿甲、大腰设备",
+              "position": "中间最大",
+              "orientation": "身体朝前略右，头转左",
+              "action": "双臂把女儿抱在胸前／腰侧，一手托住孩子裙下腿部",
+              "expression": "满脸通红、眉紧、咬牙张嘴，尴尬恼羞，眼呈紧张螺旋样"
+            },
+            {
+              "role": "小鸢",
+              "appearance": "黑橙长发、白花饰；白色多层蕾丝裙、白花边袜、黑搭带鞋",
+              "position": "母亲怀中偏右",
+              "orientation": "面向母亲左上",
+              "action": "双臂绕住母亲脖子，双腿弯起，一只脚朝右下外伸",
+              "expression": "闭眼张嘴笑，亲密贴脸"
+            },
+            {
+              "role": "简",
+              "appearance": "黑短发鼠耳，灰绿毛领外套、红领带、黑短裤与破洞丝袜",
+              "position": "左边",
+              "orientation": "脸朝右上看母女",
+              "action": "双臂交叉抱胸",
+              "expression": "半垂眼、张嘴戏谑笑，旁边音乐符号"
+            },
+            {
+              "role": "青衣",
+              "appearance": "绿色长双马尾、青绿黑灰短制服、黑手套、金链配件、腿环；腹部可见",
+              "position": "右边",
+              "orientation": "脸略朝左",
+              "action": "端黑绿花徽保温杯在嘴边",
+              "expression": "闭眼淡定喝茶"
+            },
+            {
+              "role": "围观治安人员",
+              "appearance": "仅见下沿三名人物头肩：左黑棕发、中蓝发、右棕发戴深色警帽",
+              "position": "底部前景",
+              "orientation": "背对观众面向母女",
+              "action": "左下／中下伸出双手拿手机横向拍照，屏幕中可见母女；右侧人笑着围观",
+              "expression": "多数脸被裁切，右侧可见笑脸"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "哎呀呀，这就是我们“精益求精、未尝一败”的朱大队长吗？怎么在女儿面前连枪都拿不稳了？录像机呢？我要把这一幕拍下来！",
+              "owner": "简",
+              "location": "左上圆气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "你……你们别看了！今天的报告写完了吗？！回去工作！！",
+              "owner": "朱鸢",
+              "location": "上中锯齿气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "前辈的从容，在亲情面前，亦如冰雪消融。此乃人之常情，善哉，善哉。",
+              "owner": "青衣",
+              "location": "右上圆气泡"
+            }
+          ],
+          "composition_hard": [
+            "母女居中抱紧、左简抱胸笑、右青衣喝茶",
+            "母亲头顶沸腾锅为漫画怒气象征",
+            "底部围观后脑与拍摄手机，手机里有母女缩影",
+            "孩子悬起的双脚与母亲托抱动作"
+          ],
+          "uncertain": [
+            "底边围观者局部重叠，明确可辨为三组头部，拿手机者与左边头部的身体归属不完全清楚"
+          ]
+        }
+      ],
+      "continuity": "女儿已被接住，母亲抱着她；同事围观打趣并拍摄，母亲害羞赶人。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第12页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        69,
+        74.541687
+      ],
+      "extraction_bucket_seconds": [
+        69,
+        75
+      ],
+      "visible_cast_count": {
+        "main_humans": 4,
+        "background_humans": 3,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上简→上中母亲→右上青衣",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "母女居中抱紧、左简抱胸笑、右青衣喝茶",
+        "母亲头顶沸腾锅为漫画怒气象征",
+        "底部围观后脑与拍摄手机，手机里有母女缩影",
+        "孩子悬起的双脚与母亲托抱动作"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第12页.png",
+        "size": 946113,
+        "mtime_ns": 1794622410000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "174248392b45633c1d05df78eab7e5c3429f57143dcf0407b6e4d5dbc3438ac4",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 13,
+      "page_type": "无分框家庭亲密整页插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "三人亲密中近景，父亲左上俯身，母亲右半抱孩子，女儿中下；脸部形成紧密三角",
+          "setting": "白背景及满幅粉红玫瑰、飘落花瓣、粉色爱心与星光，下方两角大花簇",
+          "characters": [
+            {
+              "role": "哲",
+              "appearance": "银灰发，黑金开衫、白领衬衣、黄领带、金肩带与耳机",
+              "position": "左上至左中",
+              "orientation": "俯身向右下，靠近妻子额头",
+              "action": "手持冰咖啡轻贴妻子脸颊，同时手指托在她面颊旁",
+              "expression": "温柔垂眼微笑"
+            },
+            {
+              "role": "朱鸢",
+              "appearance": "黑橙高马尾、灰发箍、蓝白PUBSEC制服、金星肩甲",
+              "position": "右侧",
+              "orientation": "仰脸朝左上看丈夫",
+              "action": "怀抱女儿，脸颊贴着丈夫递来的冷饮杯",
+              "expression": "满脸红、眼睛湿亮、嘴微张，额侧小汗滴，害羞"
+            },
+            {
+              "role": "小鸢",
+              "appearance": "黑橙长发，白花与黄丝带头饰，白色多层荷叶蕾丝连衣裙",
+              "position": "中下前景",
+              "orientation": "朝前略右靠母亲",
+              "action": "抱着母亲胸腰，夹在父母中间",
+              "expression": "闭眼张嘴大笑"
+            }
+          ],
+          "props": [
+            {
+              "name": "冰咖啡",
+              "position": "右中朱鸢脸颊旁",
+              "detail": "透明杯、透明拱盖、黑吸管、深咖啡与冰、黄色花徽；杯外水珠"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "知道你容易紧张，特意给你带了降温的。工作辛苦了，我优秀的朱鸢长官。",
+              "owner": "哲",
+              "location": "左上圆气泡"
+            },
+            {
+              "kind": "对白",
+              "text": "谢谢……你总是这么惯着我，同事都在看呢……",
+              "owner": "朱鸢",
+              "location": "右上圆气泡"
+            }
+          ],
+          "composition_hard": [
+            "父亲左上俯身递冷饮贴母亲右侧脸，母亲右侧抱女儿",
+            "孩子下方居中笑，三人的脸近距离围成三角",
+            "两底角粉玫瑰与花瓣爱心包围",
+            "亲密家庭氛围，不扩展为其他动作"
+          ],
+          "uncertain": [
+            "父亲具体哪只手拿咖啡不强制判断"
+          ]
+        }
+      ],
+      "continuity": "父亲送出降温冰咖啡，安慰因同事围观而害羞的妻子。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第13页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        74.541687,
+        80.541687
+      ],
+      "extraction_bucket_seconds": [
+        75,
+        81
+      ],
+      "visible_cast_count": {
+        "main_humans": 3,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上父亲→右上母亲",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "父亲左上俯身递冷饮贴母亲右侧脸，母亲右侧抱女儿",
+        "孩子下方居中笑，三人的脸近距离围成三角",
+        "两底角粉玫瑰与花瓣爱心包围",
+        "亲密家庭氛围，不扩展为其他动作"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第13页.png",
+        "size": 968945,
+        "mtime_ns": 1794622410000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "f3fb4477035104de87e6c9f739473f51c0556ba315df5e7760f79b6dcd2561b5",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 14,
+      "page_type": "无分框办公室聚餐整页插画",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "平视五人群像中近全身，母亲居中坐办公椅，父亲后右，青衣后左，简前左，女儿前中右",
+          "setting": "白色简化办公室背景，深灰高背转椅占中右；右下桌角有叠书、笔筒铅笔与盒子；零星淡金圆光点",
+          "characters": [
+            {
+              "role": "朱鸢",
+              "appearance": "黑橙高马尾、灰发箍，蓝白PUBSEC制服、肩甲、黑腿甲",
+              "position": "中央坐在高背办公椅",
+              "orientation": "身体正面略右，脸微抬",
+              "action": "一手举筷子把食物送到嘴边，怀抱／腿上坐着女儿",
+              "expression": "眼眯起、面颊红、嘴鼓起进食，略不好意思"
+            },
+            {
+              "role": "哲",
+              "appearance": "银灰发、黑金开衫、黄领带、耳机与金背带",
+              "position": "后右上方，从椅背上方俯身",
+              "orientation": "看向妻子",
+              "action": "一手轻摸／整理妻子侧头马尾根部头发",
+              "expression": "温柔微笑"
+            },
+            {
+              "role": "青衣",
+              "appearance": "绿色双马尾、黑青绿制服、黑手套",
+              "position": "后左上方",
+              "orientation": "正面略朝右",
+              "action": "一手持深色花徽保温杯，另一手抬到下巴前",
+              "expression": "闭眼微笑"
+            },
+            {
+              "role": "简",
+              "appearance": "短黑发尖鼠耳、灰绿毛领夹克、AB肩章、黑露指手套红指甲、棕破洞丝袜",
+              "position": "前左蹲／坐",
+              "orientation": "脸向右看孩子",
+              "action": "举手与孩子击掌",
+              "expression": "闭眼张嘴笑"
+            },
+            {
+              "role": "小鸢",
+              "appearance": "黑橙长发，白花黄丝带头饰，蓬松白灰花纹蕾丝连衣裙、白花边袜",
+              "position": "下中偏右，坐母亲大腿前侧",
+              "orientation": "转向左面的简",
+              "action": "双手举起，与简的手掌相迎击掌",
+              "expression": "闭眼张嘴大笑"
+            }
+          ],
+          "props": [
+            {
+              "name": "饭食／便当",
+              "position": "母亲腹部前方局部被孩子遮住",
+              "detail": "可见浅灰餐盒或托盘边、少量黄色食物，母亲使用细筷；不补设满桌菜"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "下次来之前先发个短信嘛，被她们看到我这副样子，以后我在特勤组还怎么带队伍……",
+              "owner": "朱鸢",
+              "location": "左上大气泡，尾指母亲"
+            },
+            {
+              "kind": "对白",
+              "text": "可是，你看青衣前辈和简，似乎都很喜欢小鸢呢。稍微放松一下，没关系的。",
+              "owner": "哲",
+              "location": "右上气泡"
+            }
+          ],
+          "composition_hard": [
+            "母亲居中坐椅吃便当，父亲后右摸头发",
+            "女儿坐母亲腿上，和左前简击掌",
+            "青衣后左喝茶微笑",
+            "右下桌角书本笔筒提供办公室锚点"
+          ],
+          "uncertain": [
+            "简与孩子击掌处手掌局部重叠，准确左右手归属不强制判定",
+            "便当内容被遮挡，不能确认具体菜式"
+          ]
+        }
+      ],
+      "continuity": "众人在办公室放松，朱鸢吃送来的午餐，简与女儿相处，父亲劝妻子放心。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第14页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        80.541687,
+        86.125
+      ],
+      "extraction_bucket_seconds": [
+        81,
+        86
+      ],
+      "visible_cast_count": {
+        "main_humans": 5,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上母亲→右上父亲",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "母亲居中坐椅吃便当，父亲后右摸头发",
+        "女儿坐母亲腿上，和左前简击掌",
+        "青衣后左喝茶微笑",
+        "右下桌角书本笔筒提供办公室锚点"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第14页.png",
+        "size": 907766,
+        "mtime_ns": 1794622410000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "7ebedab0d057bede0cfc011e3e0aa03c9564abb1ba969ffb21ef7b45fc7c8b4f",
+        "full_view_count": 1
+      }
+    },
+    {
+      "page": 15,
+      "page_type": "剧情收束整页插画（非独立片尾卡）",
+      "panel_count": 1,
+      "panels": [
+        {
+          "id": "P1",
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "reading_order": 1,
+          "camera": "远景全身背面，三人从下方向远处亮光行走，家庭群体在中下偏右，顶部大面积对白留白",
+          "setting": "极简白色明亮背景，右下金色夕阳铺地，长长的三人合影投向左下／前景；无建筑",
+          "characters": [
+            {
+              "role": "哲／父亲",
+              "appearance": "灰发背影，深色挽袖上衣、白内搭下摆、灰棕长裤、深鞋",
+              "position": "中下偏左",
+              "orientation": "背对观众向远处前方走",
+              "action": "让女儿骑在自己肩上，手臂垂低／扶在身侧",
+              "expression": "背面不可见"
+            },
+            {
+              "role": "小鸢／女儿",
+              "appearance": "黑橙高束发与蝴蝶结，白粉蓬松花边裙",
+              "position": "父亲肩上，中上区域",
+              "orientation": "背对观众",
+              "action": "骑坐父亲肩上，一只手举起圆形旋纹棒棒糖",
+              "expression": "背面不可见"
+            },
+            {
+              "role": "朱鸢／母亲",
+              "appearance": "黑橙长马尾；浅灰／淡粉翻领衬衣、灰棕长裤、黑鞋，侧肩棕色小包，腰后浅色系带蝴蝶结；无警服盔甲",
+              "position": "中下偏右，与父亲并行",
+              "orientation": "背对观众，头靠向父亲左肩／上臂",
+              "action": "挽靠丈夫，侧身贴近一起走",
+              "expression": "背面不可见"
+            }
+          ],
+          "props": [
+            {
+              "name": "棒棒糖",
+              "position": "孩子举高的画面左侧手",
+              "detail": "小圆盘状棕橙螺旋糖，短棒；旁有黄色亮线"
+            }
+          ],
+          "texts": [
+            {
+              "kind": "对白",
+              "text": "妈妈，明天小鸢还可以来治安局抓你吗？",
+              "owner": "小鸢",
+              "location": "左上圆气泡，尾向骑肩女儿"
+            },
+            {
+              "kind": "对白",
+              "text": "不行哦，因为明天……妈妈休假，一天都陪着你们。",
+              "owner": "朱鸢",
+              "location": "右上大气泡，尾向母亲"
+            },
+            {
+              "kind": "对白",
+              "text": "那看来，明天轮到我们被朱大队长‘逮捕’了。",
+              "owner": "哲",
+              "location": "左中圆气泡，尾向父亲"
+            }
+          ],
+          "composition_hard": [
+            "背影父左母右，女儿骑父亲肩，举糖在左上",
+            "母亲便服斜靠父亲",
+            "大面积白留白与上方三气泡",
+            "右下暖金光、长影斜投左下，温暖离场收尾"
+          ],
+          "uncertain": [
+            "父亲是否具体握住孩子脚被身体遮挡，不补画明确手势"
+          ]
+        }
+      ],
+      "continuity": "一家三口离开治安局，母亲换便服；以明天休假陪家人的对白结束。",
+      "source_image": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第15页.png",
+      "source_dimensions": [
+        720,
+        960
+      ],
+      "source_interval_seconds": [
+        86.125,
+        92.577
+      ],
+      "extraction_bucket_seconds": [
+        86,
+        92.577
+      ],
+      "visible_cast_count": {
+        "main_humans": 3,
+        "background_humans": 0,
+        "nonhuman_or_toys": 0
+      },
+      "panel_reading_order": [
+        "P1"
+      ],
+      "intra_panel_text_reading_order": "左上女儿→右上母亲→左中父亲",
+      "panel_geometry": "单一整页，归一化[x0,y0,x1,y1]=[0,0,1,1]；画内留白、标题卷轴和心理色域不另外计格",
+      "per_page_acceptance": [
+        "只生成本页单个整页画面，不增加2×2或条漫内格",
+        "按本页人数、前后左右关系、机位、主动作、气泡归属逐项对应",
+        "保留本页服装和道具的实际状态，跨页差异以各页源图为准",
+        "背影父左母右，女儿骑父亲肩，举糖在左上",
+        "母亲便服斜靠父亲",
+        "大面积白留白与上方三气泡",
+        "右下暖金光、长影斜投左下，温暖离场收尾"
+      ],
+      "source_identity": {
+        "path": "/mnt/d/th/oc/OC_Twilight_Observer/02_故事/漫画复刻_20261114_哲和朱鸢2/原作/原作第15页.png",
+        "size": 318309,
+        "mtime_ns": 1794622410000000000,
+        "dimensions": [
+          720,
+          960
+        ],
+        "sha256": "41f1106560d64ab6364f9b61380c35a064c3dbfb5131994fa11b502bd14fcc91",
+        "full_view_count": 1
+      }
+    }
+  ]
+}

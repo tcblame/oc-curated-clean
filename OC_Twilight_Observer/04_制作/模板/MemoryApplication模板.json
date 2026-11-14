@@ -1,0 +1,110 @@
+{
+  "schema": "twilight.visual-memory-application/v1",
+  "task_id": "PROP-EXAMPLE-001.structure-sheet",
+  "prompt_version": "v001",
+  "retrieval_receipt": {
+    "path": "03_资产/物件/示例/审核/KB检索回执_v001.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "retrieval_id": "00000000000000000000000000000000"
+  },
+  "current_scope": {
+    "anchors": [
+      "PROP-EXAMPLE-001",
+      "multi-panel-topology",
+      "permanent-hinge"
+    ],
+    "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+    "verified_at": "2026-08-03T00:00:00+08:00"
+  },
+  "applications": [
+    {
+      "entry_id": "1234abcd",
+      "adoption": "used-fix",
+      "hit_status": "ready",
+      "reason": "当前证据确认同一失败家族仍适用，并改变了本轮执行载体。",
+      "current_evidence": [
+        {
+          "path": "03_资产/物件/示例/审核/用户纠错_v001.md",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "role": "current-user-feedback",
+          "verified_claim": "该组件只能绕永久缝合边转动，不能作为独立部件拆下。"
+        }
+      ],
+      "application_carrier": {
+        "type": "geometry",
+        "artifacts": [
+          {
+            "path": "03_资产/物件/示例/提示词/模型提示词_v001.txt",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "role": "prompt"
+          },
+          {
+            "path": "03_资产/物件/示例/参考图/AI同意/组件拓扑板_v001.png",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "role": "geometry-guide"
+          }
+        ],
+        "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+        "change_summary": "把只有文字约束的方案改为模型可见的组件拓扑板。"
+      },
+      "before_artifact": {
+        "path": "03_资产/物件/示例/提示词/旧方案_v000.txt",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "role": "prompt-only-plan"
+      },
+      "after_artifact": {
+        "path": "03_资产/物件/示例/参考图/AI同意/组件拓扑板_v001.png",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "role": "geometry-guide"
+      },
+      "binary_check_ids": [
+        "CHK-HINGE-01"
+      ]
+    }
+  ],
+  "pre_generation_assertions": [
+    {
+      "id": "ASSERT-HINGE-01",
+      "target": "image_prompt",
+      "rule": "forbid-literal",
+      "value": "one detached decorative flap",
+      "case_sensitive": false,
+      "source_entry_id": "1234abcd"
+    }
+  ],
+  "route_gate": {
+    "failure_family": "detached-flap-affordance",
+    "consecutive_failures": 2,
+    "previous_version": "v000",
+    "current_version": "v001",
+    "prompt_only_allowed": false,
+    "previous_carrier": {
+      "type": "prompt",
+      "artifacts": [
+        {
+          "path": "03_资产/物件/示例/提示词/旧方案_v000.txt",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "role": "prompt"
+        }
+      ],
+      "fingerprint": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "current_carrier": {
+      "type": "geometry",
+      "artifacts": [
+        {
+          "path": "03_资产/物件/示例/提示词/模型提示词_v001.txt",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "role": "prompt"
+        },
+        {
+          "path": "03_资产/物件/示例/参考图/AI同意/组件拓扑板_v001.png",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "role": "geometry-guide"
+        }
+      ],
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "carrier_changed": true
+  }
+}
