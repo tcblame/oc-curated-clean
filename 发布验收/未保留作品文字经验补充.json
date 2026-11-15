@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-15",
+  "base_commit": "285f923d508c80a87e2dbae96193f9bbb71903f9",
+  "scope": "仅新库文字经验补充；没有查看图片、生成或编辑图片；原始审核JSON保留不改。",
+  "source": "image-decisions.json",
+  "field_validation": {
+    "all_image_records": 7212,
+    "unselected_records": 7037,
+    "unselected_with_reason_and_lesson": 7037,
+    "ordinary_unselected": 5848,
+    "ordinary_scored_4": 5604,
+    "different_unselected_lesson_wordings": 6823
+  },
+  "text_search": {
+    "scope": "普通未选且评分4/5的记录，只检索lesson字段",
+    "categories": [
+      {
+        "topic": "构图与空间",
+        "keywords": [
+          "引导",
+          "框景",
+          "纵深",
+          "透视"
+        ],
+        "matching_records": 151
+      },
+      {
+        "topic": "光线与焦点",
+        "keywords": [
+          "光源",
+          "冷暖",
+          "逆光",
+          "视线"
+        ],
+        "matching_records": 295
+      },
+      {
+        "topic": "静景与留白",
+        "keywords": [
+          "留白",
+          "安静",
+          "静态",
+          "克制"
+        ],
+        "matching_records": 192
+      },
+      {
+        "topic": "材质与接触",
+        "keywords": [
+          "材质",
+          "接触",
+          "水痕",
+          "褶皱"
+        ],
+        "matching_records": 400
+      },
+      {
+        "topic": "交流与反应",
+        "keywords": [
+          "交流",
+          "互动",
+          "回应",
+          "反应"
+        ],
+        "matching_records": 247
+      },
+      {
+        "topic": "铺垫与余韵",
+        "keywords": [
+          "铺垫",
+          "余韵",
+          "递进",
+          "收束"
+        ],
+        "matching_records": 45
+      }
+    ],
+    "limit": "类别可以重叠；关键词提及量不是缺陷率、生成成功率或独立经验数量。全量字段与检索核对不等于全量人工语义复核。"
+  },
+  "reviewed_problem_records": [
+    "F00084",
+    "F00280",
+    "F00478",
+    "F00489",
+    "F00612",
+    "F00626",
+    "F00822",
+    "F00868",
+    "F00942",
+    "F01653",
+    "F01654",
+    "F01713",
+    "F01902",
+    "F02077",
+    "F02739",
+    "F02929",
+    "F03611",
+    "F04016",
+    "F04156",
+    "F04353",
+    "F04440",
+    "F04482",
+    "F04787",
+    "F04808",
+    "F04821",
+    "F04993",
+    "F05864",
+    "F05888",
+    "F06201",
+    "F06883",
+    "F06884",
+    "F07199",
+    "F07200"
+  ],
+  "added_representative_positive_ids": [
+    "F03614",
+    "F04024",
+    "F03769",
+    "F01940",
+    "F04751",
+    "F04898"
+  ],
+  "added_problem_or_uncertainty_discussion_ids": [
+    "F00612",
+    "F00478",
+    "F00822"
+  ],
+  "shared_reference": ".agents/skills/visual-production/references/精选文字经验.md",
+  "updated_reference_evidence": {
+    "all_image_ids": 40,
+    "unselected_image_ids": 23,
+    "exact_reason_quotes_verified": 37,
+    "historical_source_paths_checked": true,
+    "unselected_image_links": 0
+  },
+  "important_limits": {
+    "ordinary_work_is_not_automatically_a_failure": true,
+    "F00478": "原木门倒影判断不能推广成木材不能反光；本轮未验证表面涂层或设定，只保留条件化检查思路。",
+    "F00822": "朝镜头纸面空白不足以证明角色无图可读；原DROP保留，信息表达疑点不升级为结构硬错。",
+    "prompt_efficacy": "没有同题对照，不能宣称这些文字方法提升模型稳定性或成功率。"
+  },
+  "integration": "现有visual-production入口明确普通未选作品的正面复用与道具功能；comic-story-production经原有同一经验页读取节拍、静景与余韵补充。",
+  "image_views": 0,
+  "model_calls": 0,
+  "old_repo_mutations": 0,
+  "proof_scope": "本记录不写入自身提交号；本次提交和远端一致性在提交推送后核对，并在聊天交付。",
+  "validation": {
+    "visual_skill_frontmatter": "passed",
+    "local_skill_links": 46,
+    "exact_reason_quotes": 37,
+    "new_text_credential_scan": "no_pending_matches",
+    "change_scope": "两个既有Skill文字文件及本次核验JSON；没有新增图片或压缩包。"
+  }
+}
