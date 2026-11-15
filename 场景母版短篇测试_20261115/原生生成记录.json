@@ -3,14 +3,46 @@
   "budget_id": "scene-master-story-20261115",
   "route": "MODEL_FULL_PAGE",
   "provider": "OpenAI built-in imagegen",
-  "state": "prepared",
+  "state": "partial_pending_user_review",
   "planned_requests": 6,
-  "attempts_used": 0,
+  "attempts_used": 1,
   "budget_unlimited": true,
   "authorization": "用户本主题已授权完成前不用提问、次数不限；本轮要求换剧情并试场景母版。",
   "reference_strategy": "空景一张；第1页上传空景；第2—5页上传同一空景和固定第1页人物来源。",
-  "attempts": [],
-  "outputs": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "page": 0,
+      "state": "generated",
+      "started_at": "2026-11-15T11:18:46.722304+00:00",
+      "prompt_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/提示词/场景母版_提示词.txt",
+      "prompt_sha256": "b5a5448a32d0aece5dafc7ffbeef82a233fa54b98a61946d5d4072591713f611",
+      "reference_images": [],
+      "pure_text": true,
+      "completed_at": "2026-11-15T11:19:31.309639+00:00",
+      "tool_output_path": "/mnt/c/Users/15875/.codex/generated_images/01a1dd9d-8934-7391-9732-231bfb950c8f/exec-199fd173-7f60-4725-997a-b22ea5f0c7a9.png",
+      "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/场景母版_正面.png"
+    }
+  ],
+  "outputs": [
+    {
+      "page": 0,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/场景母版_正面.png",
+      "purpose": "场景候选母版",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "size": 1840145,
+      "mtime_ns": 1794741558000000000,
+      "sha256": "edc78246817a83d425d111440fd2deed6b77a64f9a15214a6bc261e157c73587",
+      "parent_full_views": 1,
+      "view_evidence": "imagegen工具返回自动展示，未再次view_image",
+      "rough_check": "粗看：左侧一扇墨绿长窗、中央竖分隔形成两块玻璃；右侧单层水平木搁板及两支撑；下方墨绿咖啡机、后工作台与柜体；前景平直深木台面和奶油竖饰板，左侧晨光。无人物文字。作为本轮候选母版，未获用户裁决，不代表自由机位一致性通过。",
+      "user_review_state": "pending",
+      "reference_eligibility": "本轮候选，不是用户批准或Canon"
+    }
+  ],
   "user_review_state": "pending",
   "skill_baseline": "e0e8501",
   "video": false
