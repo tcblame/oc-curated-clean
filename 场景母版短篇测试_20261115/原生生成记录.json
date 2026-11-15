@@ -3,7 +3,7 @@
   "budget_id": "scene-master-story-20261115",
   "route": "MODEL_FULL_PAGE",
   "provider": "OpenAI built-in imagegen",
-  "state": "partial_pending_user_review",
+  "state": "generation_complete_pending_user_review",
   "planned_requests": 6,
   "attempts_used": 6,
   "budget_unlimited": true,
@@ -290,5 +290,21 @@
   ],
   "user_review_state": "pending",
   "skill_baseline": "e0e8501",
-  "video": false
+  "video": false,
+  "generation_complete": true,
+  "generated_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "generated_scene_masters": 1,
+  "missing_pages": [],
+  "safety_rejections": 0,
+  "parent_view_image_calls": 0,
+  "image_review_mode": "父Agent在imagegen返回时各粗看一次；无正式盲审，无再次view_image",
+  "scope_limit": "只验证低复杂咖啡店、一个正面机位、5张连续单格页；未验证新机位/严格几何/像素不变，未获用户接受。",
+  "scene_finding": "可见的窗框分隔、搁板及支撑、咖啡机与柜台主结构接近同一母版；台面边缘有微变，遮挡区域未验证。",
+  "prop_finding": "第1页袋口较计划提前打开；后续杯布位置、纸袋宽度、面包纹样漂移；不能称整篇连续性全通过。"
 }
