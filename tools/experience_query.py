@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Search archived text by original path or read its sanitized complete body."""
+"""Query image decisions or search archived text without opening image files."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 
@@ -12,17 +13,47 @@ def records(root, kind):
                 yield json.loads(line)
 
 
+def image_evidence(root, image_id):
+    image_id = image_id.upper()
+    if not re.fullmatch(r'F[0-9]{5}', image_id):
+        raise SystemExit('图片ID格式应为 F 加五位数字，例如 F00070。')
+    decisions = json.loads((root / 'image-decisions.json').read_text(encoding='utf-8'))
+    matches = [row for row in decisions['images'] if row['id'] == image_id]
+    if len(matches) != 1:
+        raise SystemExit(f'未找到唯一图片ID：{image_id}')
+    retained = json.loads((root / 'curated-images.json').read_text(encoding='utf-8'))
+    files = [row for row in retained if row['id'] == image_id]
+    if len(files) != int(matches[0]['selected']):
+        raise SystemExit(f'图片ID的保留状态与文件清单不一致：{image_id}')
+    current_file = None
+    if files:
+        path = files[0]['path']
+        current_file = {'path': path, 'exists': (root / path).is_file(),
+                        'asset_kind': files[0]['asset_kind']}
+    return {'id': image_id, 'evidence_file': 'image-decisions.json',
+            'observation': matches[0], 'retained_file': current_file,
+            'original_source_is_historical': True,
+            'note': '只读取JSON文字与文件存在性；审核判断不是本次看图结论，保留不等于用户批准。'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--find', help='原始路径包含的文字')
     group.add_argument('--read', help='精确原始路径，输出对应完整正文')
     group.add_argument('--grep', help='正文包含的文字，输出关联原始路径')
+    group.add_argument('--image-id', help='图片ID对应的审核文字、历史来源及实际保留路径；不读取图片')
     parser.add_argument('--archive', help='同名文件限定来源ZIP')
     parser.add_argument('--limit', type=int, default=30)
     args = parser.parse_args()
     assert args.limit > 0
-    root = Path(__file__).resolve().parents[1] / 'experience'
+    repository = Path(__file__).resolve().parents[1]
+    if args.image_id is not None:
+        if args.archive:
+            parser.error('--archive 只用于历史文字来源，不能与 --image-id 合用。')
+        print(json.dumps(image_evidence(repository, args.image_id), ensure_ascii=False, indent=2))
+        return
+    root = repository / 'experience'
     matched = set()
     if args.grep is not None:
         for row in records(root, 'bodies'):
