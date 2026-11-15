@@ -212,7 +212,11 @@
       "parent_full_views": 1,
       "view_evidence": "imagegen工具自动展示；未再次view_image",
       "state": "pending_user_review",
-      "rough_check": "粗看：指定一句对白清楚，黄书签与红门同现，母亲惊喜反应可辨。动作偏差：女孩更像指向已放在书内的书签，夹入的动作不明显；母亲眼睛较前页偏大、脸更幼态，须交用户判断连续性。发束仍集中。"
+      "rough_check": "粗看：一句对白、食指与书签接触、母亲回应可辨，发束集中。按实际发送文本复核，指定的静止阶段就是书签已放妥、食指轻按，不应因未展示放入过程判为动作偏差。母亲眼睛较前页大、脸更幼态，仍是连续性疑点。",
+      "rough_check_history": [
+        "粗看：指定一句对白清楚，黄书签与红门同现，母亲惊喜反应可辨。动作偏差：女孩更像指向已放在书内的书签，夹入的动作不明显；母亲眼睛较前页偏大、脸更幼态，须交用户判断连续性。发束仍集中。"
+      ],
+      "text_recheck_correction": "归档时回查原提示词第4段纠正粗看标准；未重新读取图片。放书签过程不在本静止瞬间的验收范围。"
     },
     {
       "page": 5,
@@ -231,10 +235,31 @@
       "rough_check": "粗看：无对白页保持安静，女孩在左扶手旁双手拿毯、毯尾垂地，母亲在右侧观察，合起的绿绘本和黄书签在左坐垫，状态转换清楚。发束集中；脸型及针织纹理有页间变化，待用户裁决。"
     }
   ],
-  "state": "partial_pending_user_review",
+  "state": "generation_attempts_complete_with_missing_pages",
   "story_title": "明天再敲门",
   "planned_pages": 9,
   "design_author": "/root/short_comic_skill_tryout",
   "skill_revision": "7d69b78",
-  "parent_prompt_modified": false
+  "parent_prompt_modified": false,
+  "generated_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "missing_pages": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "full_story_image_delivery_complete": false,
+  "generation_attempts_complete": true,
+  "user_review_state": "pending",
+  "parent_view_image_calls": 0,
+  "reference_disclosure": "实际上传参考图为空；9次均纯文字生成",
+  "safety_retries": 0,
+  "scope_limit": "本轮子Agent独立编写故事与Prompt；父Agent预先指定每页单格3:4。不能据此证明Skill自行选对页数、所有版式或长篇能力。",
+  "media": "静态漫画，未生成动态视频"
 }
