@@ -1,0 +1,79 @@
+{
+  "source_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第02页_v002_原图.png",
+  "result_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/模型原图/第03页_v003_上一页接续原图.png",
+  "dimensions": [
+    1086,
+    1448
+  ],
+  "counter": {
+    "check_id": "COUNTER-Y-01",
+    "source_y": [
+      1092,
+      1091
+    ],
+    "result_y": [
+      1092,
+      1092
+    ],
+    "delta_y": [
+      0,
+      1
+    ],
+    "method": "未遮挡左右边条亮度的持续木色→浅色饰板跃变，0起算",
+    "limit": "只检查左右两条边条，不等于整张柜台或三维支撑验收"
+  },
+  "patch_matches": [
+    {
+      "check_id": "CUP-01",
+      "source_roi": [
+        829,
+        1003,
+        928,
+        1090
+      ],
+      "mae_at_original_position_0_to_255": 4.354,
+      "best_patch_translation_dx_dy": [
+        0,
+        0
+      ],
+      "mae_at_best_translation_0_to_255": 4.354,
+      "search_radius_px": 24,
+      "limit": "完整预定矩形块的RGB平均绝对差搜索，含背景且允许重绘；不是物件轮廓位移或合格证据"
+    },
+    {
+      "check_id": "CLOTH-01",
+      "source_roi": [
+        913,
+        1026,
+        1054,
+        1090
+      ],
+      "mae_at_original_position_0_to_255": 6.771,
+      "best_patch_translation_dx_dy": [
+        0,
+        0
+      ],
+      "mae_at_best_translation_0_to_255": 6.771,
+      "search_radius_px": 24,
+      "limit": "完整预定矩形块的RGB平均绝对差搜索，含背景且允许重绘；不是物件轮廓位移或合格证据"
+    },
+    {
+      "check_id": "BAG-LOWER-01",
+      "source_roi": [
+        278,
+        1008,
+        444,
+        1089
+      ],
+      "mae_at_original_position_0_to_255": 5.843,
+      "best_patch_translation_dx_dy": [
+        0,
+        0
+      ],
+      "mae_at_best_translation_0_to_255": 5.843,
+      "search_radius_px": 24,
+      "limit": "完整预定矩形块的RGB平均绝对差搜索，含背景且允许重绘；不是物件轮廓位移或合格证据"
+    }
+  ],
+  "limit": "ROI像素差和位移匹配只作辅助；颜色或重绘可导致差异，低差异也不证明三维支撑成立。物件整体仍以工具返回原图的一次粗看判断，待用户裁决。"
+}

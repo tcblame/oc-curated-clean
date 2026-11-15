@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等你吃早饭 · 第2→3页</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe7;color:#332d25;font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px}h1{font-size:24px;margin:0 0 8px}p{margin:8px 0 16px}.tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:16px 0}input[type=range]{width:min(440px,65vw)}button{font:inherit;border:1px solid #b8ac9c;border-radius:6px;background:#fffaf3;padding:6px 14px;cursor:pointer}.stage{position:relative;max-width:760px;margin:auto;overflow:hidden;background:#ded5c9;aspect-ratio:1086/1448}.stage img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.after{clip-path:inset(0 0 0 var(--split,50%))}.divider{position:absolute;left:var(--split,50%);top:0;bottom:0;border-left:2px solid #fff;pointer-events:none}.tag{position:absolute;top:12px;padding:3px 9px;background:#fffc;border-radius:4px;font-size:14px}.old{left:12px}.new{right:12px}.regions{position:absolute;inset:0;pointer-events:none;display:none}.regions.visible{display:block}.region{position:absolute;border:2px dashed #007f83;background:#00a9b511}.region span{position:absolute;bottom:100%;left:0;font-size:12px;background:#fffdf6;padding:0 3px;white-space:nowrap}.side{display:none;grid-template-columns:1fr 1fr;gap:12px}.side img{width:100%;display:block}.caption{font-size:14px;color:#6a5c4c}.side figcaption{margin-bottom:6px}.side figure{margin:0}.side-mode .stage{display:none}.side-mode .side{display:grid}.side-mode .overlay-controls{display:none}a{color:#326970}footer{margin:22px 0}.metrics{max-width:760px;margin:18px auto}
+</style>
+<main id="main">
+<h1>等你吃早饭 · 第 2→3 页</h1>
+<p>同一张第2页直接编辑下一步：阿禾拿起一个面包，小满松手。一次模型调用。</p>
+<div class="tools"><button id="mode">并排看</button><label class="overlay-controls">前后对照 <input id="split" type="range" min="0" max="100" value="50" aria-label="前后画面分界"></label><label class="overlay-controls"><input id="regions" type="checkbox">标出对照区</label></div>
+<div class="stage" id="stage">
+<img src="../柜台高度修正_20261115/模型原图/第02页_v002_原图.png" alt="作为编辑输入的第2页，未获用户批准">
+<img class="after" src="模型原图/第03页_v003_上一页接续原图.png" alt="此次生成的第3页，待用户裁决">
+<div class="divider"></div><span class="tag old">原第2页</span><span class="tag new">新第3页</span>
+<div class="regions" id="boxes">
+<div class="region" style="left:76.335%;top:69.268%;width:9.116%;height:6.008%"><span>杯</span></div>
+<div class="region" style="left:84.07%;top:70.856%;width:12.983%;height:4.42%"><span>布</span></div>
+<div class="region" style="left:25.599%;top:69.613%;width:15.285%;height:5.594%"><span>袋下部</span></div>
+</div></div>
+<div class="side"><figure><figcaption>原第2页</figcaption><img src="../柜台高度修正_20261115/模型原图/第02页_v002_原图.png" alt="原第2页"></figure><figure><figcaption>新第3页</figcaption><img src="模型原图/第03页_v003_上一页接续原图.png" alt="新第3页"></figure></div>
+<div class="metrics"><p>粗看：杯、布、袋未见明显搬位，取面包和对白完成。柜台左右边条分别偏移 0、1 px。预定杯、布、袋下部矩形区域的像素匹配最佳位移均为 [0, 0]；画面细节仍有重绘。</p><p class="caption">匹配含背景，只是辅助位置证据，不能证明物件轮廓、三维支撑或整页全部合格。源图原有摆放疑点仍保留，当前只是一次接续试验，整组漫画未重新通过。</p><a href="结果与结论.md">完整记录</a> · <a href="位置测量.json">测量数据</a> · <a href="第03页_v003_上一页接续提示词.txt">实际提示词</a></div>
+<footer class="caption">这里展示两张实际模型原图，未生成裁切或合成图片。以用户裁决为准。</footer>
+</main>
+<script>
+const stage=document.getElementById('stage');
+document.getElementById('split').addEventListener('input',e=>stage.style.setProperty('--split',e.target.value+'%'));
+document.getElementById('regions').addEventListener('change',e=>document.getElementById('boxes').classList.toggle('visible',e.target.checked));
+document.getElementById('mode').addEventListener('click',e=>{const side=document.getElementById('main').classList.toggle('side-mode');e.target.textContent=side?'拖动对照':'并排看';});
+</script>
+</html>
