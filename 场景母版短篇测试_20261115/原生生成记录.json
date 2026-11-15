@@ -5,7 +5,7 @@
   "provider": "OpenAI built-in imagegen",
   "state": "partial_pending_user_review",
   "planned_requests": 6,
-  "attempts_used": 1,
+  "attempts_used": 2,
   "budget_unlimited": true,
   "authorization": "用户本主题已授权完成前不用提问、次数不限；本轮要求换剧情并试场景母版。",
   "reference_strategy": "空景一张；第1页上传空景；第2—5页上传同一空景和固定第1页人物来源。",
@@ -22,6 +22,30 @@
       "completed_at": "2026-11-15T11:19:31.309639+00:00",
       "tool_output_path": "/mnt/c/Users/15875/.codex/generated_images/01a1dd9d-8934-7391-9732-231bfb950c8f/exec-199fd173-7f60-4725-997a-b22ea5f0c7a9.png",
       "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/场景母版_正面.png"
+    },
+    {
+      "attempt": 2,
+      "page": 1,
+      "state": "generated",
+      "started_at": "2026-11-15T11:19:35.524166+00:00",
+      "prompt_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/提示词/第01页_提示词.txt",
+      "prompt_sha256": "d6e711b4199d2eba3e42a87e7d917fa8a511277339b07abb1df18e439bdcd08a",
+      "reference_images": [
+        {
+          "order": 1,
+          "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/场景母版_正面.png",
+          "role": "edit-target",
+          "controls": "背景、透视、画幅、固定物件、早晨光向",
+          "does_not_copy": "不继承无人物状态，允许新增人物与临时物件遮挡、接触阴影",
+          "source_status": "AI粗看后本轮临时参考，待用户裁决",
+          "source_size": 1840145,
+          "source_mtime_ns": 1794741558000000000
+        }
+      ],
+      "pure_text": false,
+      "completed_at": "2026-11-15T11:20:42.439995+00:00",
+      "tool_output_path": "/mnt/c/Users/15875/.codex/generated_images/01a1dd9d-8934-7391-9732-231bfb950c8f/exec-bf28eb4f-92f7-4ddf-b547-09a1910fbf4b.png",
+      "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/第01页_原图.png"
     }
   ],
   "outputs": [
@@ -39,6 +63,23 @@
       "parent_full_views": 1,
       "view_evidence": "imagegen工具返回自动展示，未再次view_image",
       "rough_check": "粗看：左侧一扇墨绿长窗、中央竖分隔形成两块玻璃；右侧单层水平木搁板及两支撑；下方墨绿咖啡机、后工作台与柜体；前景平直深木台面和奶油竖饰板，左侧晨光。无人物文字。作为本轮候选母版，未获用户裁决，不代表自由机位一致性通过。",
+      "user_review_state": "pending",
+      "reference_eligibility": "本轮候选，不是用户批准或Canon"
+    },
+    {
+      "page": 1,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/第01页_原图.png",
+      "purpose": "漫画页面模型原图",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "size": 1987032,
+      "mtime_ns": 1794741630000000000,
+      "sha256": "2467c3c37381f91e185dbcfdc2546b26a9a3d61e214bf85b861aca405c511cc1",
+      "parent_full_views": 1,
+      "view_evidence": "imagegen工具返回自动展示，未再次view_image",
+      "rough_check": "粗看：加入人物后，长窗两玻璃、右搁板及支撑、咖啡机、后柜和前台的可见位置形状与母版接近，左窗晨光延续；被人物遮住的部分未验证。两位成年女性左右/服装、杯布接触与两句对白清楚，发束集中。纸袋袋口已明显敞开，较本页闭口意图提前，但未露出食物；记录为物件状态偏差，待用户裁决。",
       "user_review_state": "pending",
       "reference_eligibility": "本轮候选，不是用户批准或Canon"
     }
