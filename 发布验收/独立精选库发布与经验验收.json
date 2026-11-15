@@ -1,0 +1,184 @@
+{
+  "schema": "oc-curated.publication-and-text-experience/v1",
+  "date": "2026-11-15",
+  "scope": "只修改和发布 /mnt/d/th/oc-curated；只用文字、JSON、提示词与反馈，不重新看图。",
+  "starting_state": {
+    "branch": "codex/curated",
+    "commit": "d0f373f8c1faf482206519906fe33bdc800dedfa",
+    "worktree_clean": true,
+    "staged_changes": false,
+    "remote_configured": false,
+    "github_account": "tcblame",
+    "target_repository_check": "认证账号下GraphQL无法解析，REST返回404；之后创建成功且确认为空私有仓库。"
+  },
+  "deliverables": {
+    "query_commit": "46ec93a",
+    "experience_commit": "591f615cefd842895b40bcd11dd1151cb2762ba7",
+    "skills_updated": [
+      ".agents/skills/comic-story-production/SKILL.md",
+      ".agents/skills/visual-production/SKILL.md"
+    ],
+    "shared_reference": ".agents/skills/visual-production/references/精选文字经验.md",
+    "new_skill_created": false,
+    "query_tool": "tools/experience_query.py --image-id F00070",
+    "separate_retrieval_system_created": false
+  },
+  "text_evidence_validation": {
+    "referenced_image_ids": 31,
+    "exact_reason_quotes_verified": 28,
+    "skill_markdown_links_verified": 45,
+    "explicit_anchor_links_verified": 2,
+    "unselected_image_links": 0,
+    "historical_paths_verified_against_original_source": true,
+    "page_count_evidence": "原作逐页分析：15页、每页1格；仅作为本次复刻事实。",
+    "dialogue_evidence": "第2页原文、说话人和父亲→母亲→女儿读序核验；未补造气泡归属错误案例。",
+    "source_detail_conflict": "F06270审核概述称接住，详细逐页分析明确飞扑未接稳；页表依据更详细的动作阶段，并同时披露概述差异。",
+    "skill_frontmatter_validation": "两个既有Skill均经skill-creator quick_validate.py校验通过。"
+  },
+  "experience_content": {
+    "positive": [
+      "构图与空间连接",
+      "可追溯光源与动作",
+      "克制静景",
+      "视线与道具互动",
+      "接触痕迹与织物材质"
+    ],
+    "comic": [
+      "铺垫、发现、行动、交流、反应和余韵",
+      "不为少页压缩故事",
+      "复刻保留指定页数、格数和版式"
+    ],
+    "problem_checks": [
+      "肢体归属与手物接触",
+      "镜像动作一致性",
+      "动物附肢",
+      "跨格时间与物件状态",
+      "对白字面、归属和版面分别检查"
+    ],
+    "selection_counts": {
+      "retained": 175,
+      "model_original": 135,
+      "limited_references_and_samples": 40,
+      "not_retained": 7037,
+      "ordinary_not_selected": 5848,
+      "ordinary_scored_4_of_5": 5604,
+      "not_selected_reference": 1135,
+      "reviewed_as_problem": 33,
+      "uncertain": 19,
+      "provenance_unverified": 2
+    },
+    "evidence_types_separated": [
+      "历史审核观察",
+      "主观审美",
+      "本轮提出的待验证方法"
+    ],
+    "unverified_methods": [
+      "正向空间与光线描述是否提高生成成功率",
+      "增加定向检查、换参考或简化遮挡是否降低失败率",
+      "扩大留白或调整原创分页能否改善排字",
+      "分开动作阶段是否使模型更稳定，单格整页是否优于多格"
+    ],
+    "promoted_to_mandatory_model_rules": false
+  },
+  "query_behavior_validation": {
+    "retained_model_ids": [
+      "F00070",
+      "f00576"
+    ],
+    "retained_reference_id": "F06260",
+    "history_only_ids": [
+      "F00001",
+      "F04353",
+      "F06280"
+    ],
+    "invalid_path_like_id_rejected": true,
+    "unknown_id_rejected": true,
+    "image_id_with_archive_rejected": true,
+    "existing_find_read_grep_real_queries_passed": true,
+    "image_bytes_read": false,
+    "image_hashes_recomputed": false
+  },
+  "publication_preflight": {
+    "verified_content_commit": "591f615cefd842895b40bcd11dd1151cb2762ba7",
+    "reachable_commits_at_scan": 4,
+    "independent_root_commit": "081bb9663092bf9e5c6271bb78a71e2f53dc8691",
+    "object_alternates": false,
+    "shallow_repository": false,
+    "image_paths_each_reachable_commit": 175,
+    "image_sizes_match_existing_manifest": true,
+    "unselected_images_in_history": 0,
+    "archives_or_split_packages_in_history": 0,
+    "tracked_env_files": 0,
+    "reachable_blob_count": 591,
+    "largest_blob": {
+      "path": "experience/bodies-0001.jsonl",
+      "bytes": 16777204
+    },
+    "blobs_at_or_above_100_MiB": 0,
+    "new_images_or_archives_added": false
+  },
+  "credential_scan": {
+    "scanned_unique_text_blobs": 412,
+    "scanned_text_bytes": 381969920,
+    "categories": [
+      "service_token",
+      "private_key",
+      "aws_access_key",
+      "bearer_token",
+      "assigned_credential",
+      "embedded_media"
+    ],
+    "pending_findings": [],
+    "public_google_devsite_config_identifiers": {
+      "occurrences": 9,
+      "unique": 9,
+      "source_path": "OC_Twilight_Observer/临时文件/官方研究原文_20260813/google-imagen.html",
+      "body_id": "d4177ab7448c7efba53ac9aa6509b7228ac0ab1d9b920a120cd9ed16afd76aad",
+      "canonical_url": "https://ai.google.dev/gemini-api/docs/imagen",
+      "classification": "官方公开文档HTML的DevSite前端配置标识，非本项目配置的认证凭据；仅此正文及此类别按来源单列，不展示标识值。"
+    },
+    "scope_limit": "静态特征扫描与来源核验；未测试凭据有效性，不保证覆盖所有未知格式秘密。"
+  },
+  "publication": {
+    "url": "https://github.com/tcblame/oc-curated",
+    "name_with_owner": "tcblame/oc-curated",
+    "is_private_after_creation": true,
+    "is_empty_after_creation": true,
+    "branch": "codex/curated",
+    "initial_push_status": "success",
+    "verified_content_branch_commit": "591f615cefd842895b40bcd11dd1151cb2762ba7",
+    "verification_methods": [
+      "GitHub repository API",
+      "GitHub branch API",
+      "git ls-remote origin refs/heads/codex/curated"
+    ],
+    "is_private_after_content_push": true,
+    "is_empty_after_content_push": false,
+    "default_branch": "codex/curated",
+    "local_content_commit_equals_remote": true
+  },
+  "operation_boundaries": {
+    "subagents_used": false,
+    "full_image_views": 0,
+    "diagnostic_image_views": 0,
+    "image_generation_or_editing_calls": 0,
+    "image_content_files_changed": 0,
+    "old_repo_file_mutations_performed": 0,
+    "old_repo_pushes": 0,
+    "old_repo_history_rewrites": 0,
+    "force_pushes": 0,
+    "old_repo_head_before": "28f1fd262e690e8c922a57d37e86d69f0259d6af",
+    "old_repo_head_after_readonly_check": "28f1fd262e690e8c922a57d37e86d69f0259d6af",
+    "old_repo_remaining_changes": "既有 未央_用户原图_oc图_输入源.png:Zone.Identifier 暂存删除与同名未跟踪项；未触碰。",
+    "kb_storage_writes": 0
+  },
+  "proof_scope": "经验与发布前扫描绑定内容提交；本记录自身提交及最终远端一致性在最后一次推送后单独核对，避免自引用提交号。旧迁移记录保留当时的未发布状态，不改写历史事实。",
+  "record_closeout": {
+    "files_to_commit": [
+      "README.md",
+      "发布验收/独立精选库发布与经验验收.json"
+    ],
+    "content_worktree_clean_before_record": true,
+    "final_verification": "本记录提交后再次正常推送，再以远端分支SHA、GitHub私有性和git status核对；最终SHA回报在本次聊天，避免记录自引用。"
+  }
+}
