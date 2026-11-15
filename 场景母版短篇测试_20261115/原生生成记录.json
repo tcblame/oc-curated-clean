@@ -3,7 +3,7 @@
   "budget_id": "scene-master-story-20261115",
   "route": "MODEL_FULL_PAGE",
   "provider": "OpenAI built-in imagegen",
-  "state": "counter_revision_partial_pending_user_review",
+  "state": "counter_revision_complete_pending_user_review",
   "planned_requests": 6,
   "attempts_used": 12,
   "budget_unlimited": true,
@@ -390,7 +390,8 @@
       "view_evidence": "imagegen工具返回自动展示，未再次view_image",
       "rough_check": "粗看：窗框双玻璃、搁板支撑、咖啡机和后柜保持同店造型与左右关系；前台边缘有轻微位置/厚度变化，不是原像素锁。两个人物发型衣服与第1页接近。纸袋已在左台面，两个面包露出；杯布已放右台面；一句对白与说话人清楚，动作状态成立。",
       "user_review_state": "pending",
-      "reference_eligibility": "本轮候选，不是用户批准或Canon"
+      "reference_eligibility": "本轮候选，不是用户批准或Canon",
+      "sequence_geometry_state": "original_sequence_rejected_by_user_for_counter_height"
     },
     {
       "page": 3,
@@ -407,7 +408,8 @@
       "view_evidence": "imagegen工具返回自动展示，未再次view_image",
       "rough_check": "粗看：固定窗、搁板/支撑、咖啡机及后柜延续母版，未见新增固定家具。台面边缘高度与厚度仍有微变。阿禾拿一个面包、袋中剩一个，店员接受暂停的对白清楚。杯布留在右台面但较第2页更靠右，未做到临时道具精确定位；面包纹样变化。身份与发束整体接近。",
       "user_review_state": "pending",
-      "reference_eligibility": "本轮候选，不是用户批准或Canon"
+      "reference_eligibility": "本轮候选，不是用户批准或Canon",
+      "sequence_geometry_state": "original_sequence_rejected_by_user_for_counter_height"
     },
     {
       "page": 4,
@@ -424,7 +426,8 @@
       "view_evidence": "imagegen工具返回自动展示，未再次view_image",
       "rough_check": "粗看：窗口与右侧设备、搁板、光向仍延续同一母版，未见房间布局重建。两人各持一个完整面包，纸袋空置，先上方阿禾问、再下方小满答，字面与归属可辨。面包由第3页划纹外观变成芝麻圆面包，是道具外观漂移；杯布仍有位置微变。人物身份与发束接近，第4页阿禾表情确有变化。",
       "user_review_state": "pending",
-      "reference_eligibility": "本轮候选，不是用户批准或Canon"
+      "reference_eligibility": "本轮候选，不是用户批准或Canon",
+      "sequence_geometry_state": "original_sequence_rejected_by_user_for_counter_height"
     },
     {
       "page": 5,
@@ -441,7 +444,8 @@
       "view_evidence": "imagegen工具返回自动展示，未再次view_image",
       "rough_check": "粗看：无字收尾成立，两人各持有一个带咬口的面包，朋友咀嚼/微笑与店员放松回应可辨。固定窗口、搁板、咖啡机及后柜仍接近母版，遮挡区域未验证；前台台面边缘仍有微变。纸袋变宽，杯布比上一页更靠中间，未锁定临时物件位置。两人脸发衣服接近固定第1页来源。",
       "user_review_state": "pending",
-      "reference_eligibility": "本轮候选，不是用户批准或Canon"
+      "reference_eligibility": "本轮候选，不是用户批准或Canon",
+      "sequence_geometry_state": "original_sequence_rejected_by_user_for_counter_height"
     },
     {
       "page": 5,
@@ -494,7 +498,8 @@
         "tolerance_px": 5,
         "passed": true
       },
-      "user_review_state": "pending"
+      "user_review_state": "pending",
+      "selection_state": "intermediate_not_selected"
     },
     {
       "page": 5,
@@ -547,7 +552,8 @@
         "tolerance_px": 5,
         "passed": true
       },
-      "user_review_state": "pending"
+      "user_review_state": "pending",
+      "selection_state": "candidate_for_user_review"
     },
     {
       "page": 2,
@@ -600,7 +606,8 @@
         "tolerance_px": 5,
         "passed": true
       },
-      "user_review_state": "pending"
+      "user_review_state": "pending",
+      "selection_state": "candidate_for_user_review"
     },
     {
       "page": 3,
@@ -653,7 +660,8 @@
         "tolerance_px": 5,
         "passed": true
       },
-      "user_review_state": "pending"
+      "user_review_state": "pending",
+      "selection_state": "candidate_for_user_review"
     },
     {
       "page": 4,
@@ -706,7 +714,8 @@
         "tolerance_px": 5,
         "passed": true
       },
-      "user_review_state": "pending"
+      "user_review_state": "pending",
+      "selection_state": "intermediate_not_selected"
     },
     {
       "page": 4,
@@ -759,10 +768,11 @@
         "tolerance_px": 5,
         "passed": true
       },
-      "user_review_state": "pending"
+      "user_review_state": "pending",
+      "selection_state": "candidate_for_user_review"
     }
   ],
-  "user_review_state": "revision_requested_counter_height",
+  "user_review_state": "pending_revised_sequence",
   "skill_baseline": "e0e8501",
   "video": false,
   "generation_complete": true,
@@ -779,7 +789,7 @@
   "parent_view_image_calls": 0,
   "image_review_mode": "父Agent在imagegen返回时各粗看一次；无正式盲审，无再次view_image",
   "scope_limit": "只验证低复杂咖啡店、一个正面机位、5张连续单格页；未验证新机位/严格几何/像素不变，未获用户接受。",
-  "scene_finding": "用户否定柜台高度连续性；第2—5页相对第1页前沿下移约27—56px，COUNTER-Y-01失败。旧称微变的AI判断被纠正。",
+  "scene_finding": "原版柜台前沿相对第1页下移27—56px，用户否定成立。固定完整第1页编辑后的所选序列，左右前沿相对基准最大偏移1px；仅该项测量通过，人物支撑/道具及整体质量仍待用户裁决。",
   "prop_finding": "第1页袋口较计划提前打开；后续杯布位置、纸袋宽度、面包纹样漂移；不能称整篇连续性全通过。",
   "user_feedback": [
     {
@@ -817,5 +827,119 @@
     "tolerance_px": 5,
     "no_reference_chaining": true,
     "attempts_used_before_revision": 6
+  },
+  "revision_attempts_used": 6,
+  "candidate_delivery": [
+    {
+      "page": 1,
+      "version": 1,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/第01页_原图.png"
+    },
+    {
+      "page": 2,
+      "version": 2,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第02页_v002_原图.png"
+    },
+    {
+      "page": 3,
+      "version": 2,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第03页_v002_原图.png"
+    },
+    {
+      "page": 4,
+      "version": 3,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第04页_v003_原图.png"
+    },
+    {
+      "page": 5,
+      "version": 3,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第05页_v003_原图.png"
+    }
+  ],
+  "counter_check_summary": {
+    "check_id": "COUNTER-Y-01",
+    "baseline_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/第01页_原图.png",
+    "baseline_y": [
+      1092,
+      1092
+    ],
+    "tolerance_px": 5,
+    "original_max_shift_px": 56,
+    "selected_max_shift_px": 1,
+    "measurement_passed": true,
+    "user_acceptance": "pending",
+    "rows": [
+      {
+        "page": 1,
+        "selected_version": 1,
+        "old_front_y": [
+          1092,
+          1092
+        ],
+        "selected_front_y": [
+          1092,
+          1092
+        ],
+        "max_shift_from_baseline": 0,
+        "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/模型原图/第01页_原图.png"
+      },
+      {
+        "page": 2,
+        "selected_version": 2,
+        "old_front_y": [
+          1133,
+          1133
+        ],
+        "selected_front_y": [
+          1092,
+          1091
+        ],
+        "max_shift_from_baseline": 1,
+        "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第02页_v002_原图.png"
+      },
+      {
+        "page": 3,
+        "selected_version": 2,
+        "old_front_y": [
+          1126,
+          1126
+        ],
+        "selected_front_y": [
+          1092,
+          1092
+        ],
+        "max_shift_from_baseline": 0,
+        "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第03页_v002_原图.png"
+      },
+      {
+        "page": 4,
+        "selected_version": 3,
+        "old_front_y": [
+          1119,
+          1118
+        ],
+        "selected_front_y": [
+          1092,
+          1092
+        ],
+        "max_shift_from_baseline": 0,
+        "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第04页_v003_原图.png"
+      },
+      {
+        "page": 5,
+        "selected_version": 3,
+        "old_front_y": [
+          1148,
+          1148
+        ],
+        "selected_front_y": [
+          1092,
+          1092
+        ],
+        "max_shift_from_baseline": 0,
+        "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第05页_v003_原图.png"
+      }
+    ],
+    "scope": "只验证当前画幅左右无遮挡边条的木前沿/浅色饰板交界；不是整幅像素锁、三维高度测量或整图质量验收。"
   }
 }
