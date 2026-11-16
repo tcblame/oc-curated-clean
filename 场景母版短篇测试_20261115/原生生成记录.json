@@ -3,9 +3,9 @@
   "budget_id": "scene-master-story-20261115",
   "route": "MODEL_FULL_PAGE",
   "provider": "OpenAI built-in imagegen",
-  "state": "repairing_customer_side_occlusion_in_current_three_pages",
+  "state": "customer_side_occlusion_repair_generating",
   "planned_requests": 6,
-  "attempts_used": 16,
+  "attempts_used": 17,
   "budget_unlimited": true,
   "authorization": "用户本主题已授权完成前不用提问、次数不限；本轮要求换剧情并试场景母版。",
   "reference_strategy": "空景一张；第1页上传空景；第2—5页上传同一空景和固定第1页人物来源。",
@@ -454,6 +454,34 @@
       "completed_at": "2026-11-16T01:42:05.246405+00:00",
       "tool_output_path": "/mnt/c/Users/15875/.codex/generated_images/01a1dd9d-8934-7391-9732-231bfb950c8f/exec-267d9acb-e77b-4442-91ef-bf1342327c7f.png",
       "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第03页_v004_原图.png"
+    },
+    {
+      "attempt": 17,
+      "page": 2,
+      "version": 4,
+      "state": "generated",
+      "started_at": "2026-11-16T02:02:22.639508+00:00",
+      "prompt_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/提示词/第02页_v004_提示词.txt",
+      "prompt_sha256": "6fc5bfeceaca7f6d98bca89327ef5a16adffe7861e2b7b4344efb4ae2864e4c5",
+      "reference_images": [
+        {
+          "order": 1,
+          "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第02页_v003_原图.png",
+          "role": "edit-target",
+          "controls": "上一张完整画面中的身份、背景机位、柜台后沿/前沿/厚度；修复后页续画还控制人体遮挡和既有静止物品位置",
+          "does_not_copy": "不继承橘衣人物右腰被柜台前沿切入的错误；只修顾客侧遮挡与手臂连接",
+          "source_status": "用户已指出第2页橘衣人物空间错误，仅作修复输入，非批准底图",
+          "source_size": 1865849,
+          "source_mtime_ns": 1794793110000000000
+        }
+      ],
+      "pure_text": false,
+      "method": "customer-side-occlusion-structural-edit",
+      "authorization": "承接用户已授权修复前三页，最新反馈：图二的身子和桌子还有问题呢，左侧橘衣人物",
+      "planned_output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png",
+      "completed_at": "2026-11-16T02:04:05.473682+00:00",
+      "tool_output_path": "/mnt/c/Users/15875/.codex/generated_images/01a1dd9d-8934-7391-9732-231bfb950c8f/exec-cba5e1df-084f-4782-8a89-2ceb50b785b0.png",
+      "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png"
     }
   ],
   "outputs": [
@@ -1110,6 +1138,33 @@
       "user_review_state": "pending",
       "selection_state": "needs_revalidation_after_predecessor_rejection",
       "interim_decision": "ineligible_until_predecessor_repaired"
+    },
+    {
+      "page": 2,
+      "version": 4,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png",
+      "purpose": "橘衣顾客遮挡修复与接续模型原图",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "size": 1830148,
+      "mtime_ns": 1794794597000000000,
+      "sha256": "a9cfc2d9c61419d2b90f250ac7359a3283e4a23708f135be0787b57540ce4956",
+      "parent_full_views": 1,
+      "view_evidence": "内置imagegen工具自动展示一次；未额外view_image",
+      "rough_check": {
+        "hard_failure": false,
+        "customer_side_occlusion": "粗看：小满右腰轮廓和裤腰重新连续，上衣的右侧轮廓经过柜台前沿时由衣料挡住木沿，原来纸袋下方横插入腰部的木条明显消退；下身位置作了小幅调整，仍为柜台前的顾客侧站姿。",
+        "shopkeeper_side_occlusion": "阿禾仍在柜台后，绿色围裙下部被台面后沿遮住，前臂在台面上，未见回退到原穿台状态。",
+        "action_and_props": "小满双手扶袋，袋内两个面包；杯柄朝右，折布在杯右侧，位置粗看保持。手臂远侧部分被袋和身体遮挡，无法完整验指。",
+        "counter_scene_text": "柜台边线、厚度、背景和唯一对白那我等你。粗看保持；没有为了修腰抬高柜台。",
+        "remaining_notes": "人物近侧腰髋轮廓有调整，需用户判断自然度；袋底和杯底靠近前沿的原有支撑余量疑点仍保留。",
+        "limit": "父Agent工具原图粗看1次，非正式盲审或完整三维验收；仅允许本轮临时续画，不代表用户接受。"
+      },
+      "user_review_state": "pending",
+      "selection_state": "three_page_trial_pending_user_review",
+      "interim_decision": "eligible_as_temporary_next_page_input"
     }
   ],
   "user_review_state": "sequence_rejected_prop_continuity",
@@ -1224,7 +1279,7 @@
     "no_reference_chaining": true,
     "attempts_used_before_revision": 6
   },
-  "revision_attempts_used": 10,
+  "revision_attempts_used": 11,
   "candidate_delivery": [],
   "counter_check_summary": {
     "check_id": "COUNTER-Y-01",
@@ -1342,42 +1397,27 @@
   "overall_sequence_passed": false,
   "generation_policy_after_feedback": "本轮只诊断和记录，不新增调用；不再同义改词或把部分通过作为整组完成。固定状态参考与区域保留路线尚未完成验证。",
   "latest_experiment": {
-    "folder": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116",
-    "scope": "修复并接续第1/2/3页",
-    "authorization": "对呀，修复一下然后再次尝试，这次还是123页",
-    "planned_primary_requests": 3,
-    "attempts_used": 3,
+    "folder": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116",
+    "scope": "保留第1页，修复橘衣遮挡第2页并接续第3页",
+    "authorization": "承接用户已授权修复前三页，最新反馈：图二的身子和桌子还有问题呢，左侧橘衣人物",
+    "planned_primary_requests": 2,
+    "attempts_used": 1,
     "attempts": [
-      14,
-      15,
-      16
+      17
     ],
-    "state": "page_2_rejected_customer_side_occlusion",
+    "state": "page_generated_pending_next_step",
     "whole_sequence_passed": false,
     "outputs": [
-      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第01页_v002_原图.png",
-      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第02页_v003_原图.png",
-      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第03页_v004_原图.png"
-    ],
-    "user_review_state": "pending",
-    "result_record": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/交付与检查.md",
-    "comparison_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/三页连读与对照.html",
-    "measurement_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/连续性测量.json",
-    "remaining_notes": [
-      "第1页纸袋口仍较明显敞开，未充分轻拢合",
-      "第2/3页杯底、袋底靠近台面前沿，支撑余量偏窄",
-      "父Agent粗看，未进行独立正式审核或用户裁决"
-    ],
-    "latest_feedback_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/用户反馈.json"
+      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png"
+    ]
   },
   "current_call_policy": {
-    "authorization": "对呀，修复一下然后再次尝试，这次还是123页",
+    "authorization": "承接用户已授权修复前三页，最新反馈：图二的身子和桌子还有问题呢，左侧橘衣人物",
     "scope_pages": [
-      1,
       2,
       3
     ],
-    "planned_primary_requests": 3,
+    "planned_primary_requests": 2,
     "no_fourth_or_fifth_page": true,
     "do_not_continue_failed_source": true,
     "prior_single_trial_closed_at_attempt": 13
@@ -1397,6 +1437,35 @@
       "measurement_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/位置测量.json",
       "user_review_state": "partial_positive_continuity_with_body_counter_concern",
       "latest_feedback_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/人物柜台遮挡诊断_20261116/用户反馈.json"
+    },
+    {
+      "folder": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116",
+      "scope": "修复并接续第1/2/3页",
+      "authorization": "对呀，修复一下然后再次尝试，这次还是123页",
+      "planned_primary_requests": 3,
+      "attempts_used": 3,
+      "attempts": [
+        14,
+        15,
+        16
+      ],
+      "state": "page_2_rejected_customer_side_occlusion",
+      "whole_sequence_passed": false,
+      "outputs": [
+        "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第01页_v002_原图.png",
+        "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第02页_v003_原图.png",
+        "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第03页_v004_原图.png"
+      ],
+      "user_review_state": "pending",
+      "result_record": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/交付与检查.md",
+      "comparison_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/三页连读与对照.html",
+      "measurement_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/连续性测量.json",
+      "remaining_notes": [
+        "第1页纸袋口仍较明显敞开，未充分轻拢合",
+        "第2/3页杯底、袋底靠近台面前沿，支撑余量偏窄",
+        "父Agent粗看，未进行独立正式审核或用户裁决"
+      ],
+      "latest_feedback_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/用户反馈.json"
     }
   ],
   "current_reference_strategy": "第1页编辑原第1页修正人体遮挡；第2页编辑新第1页；第3页编辑新第2页；每次实际上传唯一完整底图，实际清单见attempt14/15/16。"
