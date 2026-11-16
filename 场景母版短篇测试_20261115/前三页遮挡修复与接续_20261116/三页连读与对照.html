@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等你吃早饭 · 修正后的前三页</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4eee5;color:#352c24;font:16px/1.6 system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:24px}h1{margin:0;font-size:26px}p{margin:8px 0 18px}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0}button{font:inherit;background:#fffaf3;border:1px solid #baad9a;border-radius:6px;padding:7px 14px;cursor:pointer}button.active{background:#52624e;color:#fff;border-color:#52624e}a{color:#386b66}.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pages.read{grid-template-columns:minmax(0,760px);justify-content:center}figure{margin:0}figcaption{margin-bottom:6px}figure img{display:block;width:100%;height:auto}.comparison{display:none;max-width:760px;margin:auto}.slider{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.slider input{width:min(440px,68vw)}.stage{position:relative;width:100%;aspect-ratio:1086/1448;overflow:hidden;--split:50%}.stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}.after{clip-path:inset(0 0 0 var(--split))}.line{position:absolute;top:0;bottom:0;left:var(--split);border-left:2px solid white;pointer-events:none}.label{position:absolute;top:10px;background:#fffdf1dd;padding:3px 9px;border-radius:4px;font-size:14px}.label.left{left:10px}.label.right{right:10px}.note{font-size:14px;color:#6c5b49}.footer{margin-top:24px;border-top:1px solid #d8cbb9;padding-top:16px}@media(max-width:720px){main{padding:14px}.pages{gap:7px}.pages figcaption{font-size:13px}button{padding:6px 10px}}
+</style>
+<main>
+<h1>等你吃早饭</h1>
+<p>修正后的第 1—3 页。先修人物与柜台的遮挡，再逐页接续动作。</p>
+<nav aria-label="查看方式">
+<button class="active" data-mode="side">三页并排</button><button data-mode="read">逐页连读</button><button data-mode="repair">第1页修复前后</button><button data-mode="continuity">第2→3页接续</button>
+</nav>
+<div class="pages" id="pages">
+<figure><figcaption>1 · 吃早饭了吗？</figcaption><a href="模型原图/第01页_v002_原图.png"><img src="模型原图/第01页_v002_原图.png" alt="第1页：小满持纸袋，阿禾擦杯；台面遮住阿禾围裙下部"></a></figure>
+<figure><figcaption>2 · 那我等你。</figcaption><a href="模型原图/第02页_v003_原图.png"><img src="模型原图/第02页_v003_原图.png" alt="第2页：纸袋内两个面包，杯布放下，人物站在柜台后方"></a></figure>
+<figure><figcaption>3 · 好，先歇五分钟。</figcaption><a href="模型原图/第03页_v004_原图.png"><img src="模型原图/第03页_v004_原图.png" alt="第3页：阿禾拿一个面包，袋中一个，杯布保留原位置"></a></figure>
+</div>
+<div class="comparison" id="comparison">
+<div class="slider"><label for="split">拖动分界</label><input id="split" type="range" min="0" max="100" value="50"><span id="description">左侧修复前，右侧修复后。</span></div>
+<div class="stage" id="stage"><img id="before" src="../模型原图/第01页_原图.png" alt="第1页修复前"><img id="after" class="after" src="模型原图/第01页_v002_原图.png" alt="第1页修复后"><div class="line"></div><span class="label left" id="leftLabel">修复前</span><span class="label right" id="rightLabel">修复后</span></div>
+</div>
+<div class="footer">
+<p>粗看三页未再出现围裙下部嵌入台面的错误；柜台边条保持在约 1 px 差异内。第2→3页的杯、布未见明显搬位，纸袋下部有细微重绘。</p>
+<p class="note">仍保留两点：第1页纸袋口较敞开；第2/3页物品靠近台面前沿，支撑余量偏窄。三页待你裁决。这里直接显示实际模型原图，没有生成合成图片。</p>
+<a href="交付与检查.md">原图、参考和实际提示词</a> · <a href="连续性测量.json">辅助测量</a>
+</div>
+</main>
+<script>
+const pages=document.getElementById('pages'),comparison=document.getElementById('comparison'),stage=document.getElementById('stage');
+const variants={repair:{a:'../模型原图/第01页_原图.png',b:'模型原图/第01页_v002_原图.png',left:'修复前',right:'修复后',description:'看绿围裙的腰腹与台面遮挡。'},continuity:{a:'模型原图/第02页_v003_原图.png',b:'模型原图/第03页_v004_原图.png',left:'第2页',right:'第3页',description:'看杯、布、袋底的位置及取面包后的遮挡。'}};
+document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
+ const mode=button.dataset.mode,variant=variants[mode];
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b===button));
+ pages.style.display=variant?'none':'grid';pages.classList.toggle('read',mode==='read');comparison.style.display=variant?'block':'none';
+ if(variant){document.getElementById('before').src=variant.a;document.getElementById('before').alt=variant.left;document.getElementById('after').src=variant.b;document.getElementById('after').alt=variant.right;document.getElementById('leftLabel').textContent=variant.left;document.getElementById('rightLabel').textContent=variant.right;document.getElementById('description').textContent=variant.description;}
+}));
+document.getElementById('split').addEventListener('input',event=>stage.style.setProperty('--split',event.target.value+'%'));
+</script>
+</html>

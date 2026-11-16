@@ -1,0 +1,100 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "version": 2,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第01页_v002_原图.png",
+      "rear_edge_y": [
+        979,
+        979
+      ],
+      "wood_to_cream_front_edge_y": [
+        1092,
+        1092
+      ],
+      "body_occlusion": "父Agent工具原图粗看：腰腹/围裙下部由台面后沿遮住，未见原嵌台错误；非像素自动判定"
+    },
+    {
+      "page": 2,
+      "version": 3,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第02页_v003_原图.png",
+      "rear_edge_y": [
+        979,
+        979
+      ],
+      "wood_to_cream_front_edge_y": [
+        1092,
+        1092
+      ],
+      "body_occlusion": "父Agent工具原图粗看：腰腹/围裙下部由台面后沿遮住，未见原嵌台错误；非像素自动判定"
+    },
+    {
+      "page": 3,
+      "version": 4,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第03页_v004_原图.png",
+      "rear_edge_y": [
+        980,
+        980
+      ],
+      "wood_to_cream_front_edge_y": [
+        1091,
+        1091
+      ],
+      "body_occlusion": "父Agent工具原图粗看：腰腹/围裙下部由台面后沿遮住，未见原嵌台错误；非像素自动判定"
+    }
+  ],
+  "edge_methods": {
+    "rear": "x=468..491/1062..1083未遮挡边条，在y950..1010取RGB均值最大负梯度；仅对当前机位墙/柜身→台面过渡使用",
+    "front": "与旧COUNTER-Y-01相同，未遮挡左右边条的木色→奶油白饰面正梯度；该坐标含前沿木饰面，不是纯桌面厚度",
+    "coordinates": "0起算"
+  },
+  "page_2_to_3_matches": [
+    {
+      "check_id": "CUP-01",
+      "source_roi": [
+        800,
+        982,
+        902,
+        1061
+      ],
+      "best_patch_translation_dx_dy": [
+        0,
+        0
+      ],
+      "mae_at_original_position_0_to_255": 7.768,
+      "mae_at_best_translation_0_to_255": 7.768
+    },
+    {
+      "check_id": "CLOTH-01",
+      "source_roi": [
+        903,
+        1000,
+        1049,
+        1062
+      ],
+      "best_patch_translation_dx_dy": [
+        0,
+        0
+      ],
+      "mae_at_original_position_0_to_255": 5.899,
+      "mae_at_best_translation_0_to_255": 5.899
+    },
+    {
+      "check_id": "BAG-LOWER-01",
+      "source_roi": [
+        282,
+        977,
+        447,
+        1068
+      ],
+      "best_patch_translation_dx_dy": [
+        0,
+        -1
+      ],
+      "mae_at_original_position_0_to_255": 14.194,
+      "mae_at_best_translation_0_to_255": 13.669
+    }
+  ],
+  "patch_method": "第3页生成前冻结的完整矩形区域，在目标图±24px搜索RGB平均绝对差最小值；含背景，不是物件轮廓位移",
+  "limit": "边条和矩形匹配只辅助连续性；不能证明三维支撑、人体遮挡、全图相同或用户接受。没有生成裁切或修改图片。"
+}
