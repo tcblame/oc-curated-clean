@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-16",
+  "request": "袋子出现在手上这些问题，你也没修复啊，那看来这种表现形式还是不合适？你去搜索ai漫画都应该怎么做？分镜图？",
+  "scope": "外部资料调研和制作建议，不生图、不改Skill、不启用或更换服务",
+  "generation_requests_this_turn": 0,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "StudioBinder: What is a Storyboard?",
+      "url": "https://www.studiobinder.com/blog/what-is-a-storyboard/",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-comic-storyboard.txt",
+      "verified_sections": [
+        "STORYBOARD DEFINITION",
+        "What is a storyboard?"
+      ],
+      "supports": "分镜用有序画格预演动作、构图、对白与镜头；粗略画法也能发挥预演作用。",
+      "does_not_establish": "电影分镜定义不能直接证明某种AI漫画流程必然成功。"
+    },
+    {
+      "id": "S2",
+      "title": "Krita AI Handbook: Control Layers",
+      "url": "https://docs.interstice.cloud/control-layers/",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-comic-krita.html",
+      "verified_sections": [
+        "Reference images",
+        "Structural images",
+        "Scribble / Line Art / Depth / Pose"
+      ],
+      "supports": "区分外观参考与结构输入：参考允许偏离；线稿、涂鸦、边缘、深度、姿势等用于更直接的空间引导，结构图与画布对应。",
+      "does_not_establish": "更强的结构引导不等于手、接触和几何自动完全正确。"
+    },
+    {
+      "id": "S3",
+      "title": "Hugging Face Diffusers: ControlNet",
+      "url": "https://huggingface.co/docs/diffusers/using-diffusers/controlnet",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-comic-controlnet.html",
+      "verified_sections": [
+        "ControlNet",
+        "Multi-ControlNet"
+      ],
+      "supports": "以边缘、深度或姿势图引导布局，可以组合多种结构控制。",
+      "does_not_establish": "当前内置imagegen未暴露ControlNet参数，不能把上传草图称为实际调用了ControlNet。"
+    },
+    {
+      "id": "S4",
+      "title": "Hugging Face Diffusers: IP-Adapter",
+      "url": "https://huggingface.co/docs/diffusers/using-diffusers/ip_adapter",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-comic-ip_adapter.html",
+      "verified_sections": [
+        "IP-Adapter",
+        "Structural control"
+      ],
+      "supports": "外观参考与结构控制分工不同；文档示范把IP-Adapter与深度ControlNet组合。",
+      "does_not_establish": "维持角色外观不等于已经解决柜台前后关系、纸袋落位或持物状态。"
+    },
+    {
+      "id": "S5",
+      "title": "Krita AI Handbook: Regions",
+      "url": "https://docs.interstice.cloud/regions/",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-comic-regions.html",
+      "verified_sections": [
+        "Introduction",
+        "Composition"
+      ],
+      "supports": "分区提示词把内容分配给区域，但文档明确分区不强制主体形状，也不保证主体出现；构图仍应结合草图、线稿或深度。",
+      "does_not_establish": "仅给每个对象画一个框或写区域文字不能当作几何锁。"
+    },
+    {
+      "id": "S6",
+      "title": "Krita AI Handbook: Selection Fill",
+      "url": "https://docs.interstice.cloud/selections/",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-comic-selections.html",
+      "verified_sections": [
+        "Generation mode",
+        "Fill",
+        "Context area"
+      ],
+      "supports": "选区重绘结合周围上下文，可在传统绘画与生成内容间迭代。",
+      "does_not_establish": "局部生成不保证复杂前后景交互完全正确；本轮没有实施局部重绘或换服务。"
+    },
+    {
+      "id": "S7",
+      "title": "OpenAI official image generation documentation",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-openai-image-doc.html",
+      "verified_sections": [
+        "Limitations",
+        "Edit images with masks"
+      ],
+      "supports": "官方列出跨次生成一致性与精确构图的局限；文档中的mask也作为引导，不保证完全精确遵循轮廓。",
+      "does_not_establish": "不能从官方API文档推断当前内置工具暴露了mask、ControlNet、seed或可指定的底层模型。"
+    },
+    {
+      "id": "S8",
+      "title": "StoryDiffusion: Consistent Self-Attention for Long-Range Image and Video Generation",
+      "url": "https://arxiv.org/abs/2405.01434",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-comic-storydiffusion.html",
+      "verified_sections": [
+        "Abstract"
+      ],
+      "supports": "论文把连续图像内容一致性视为专门研究问题，用一致性注意力改善，不是只要求每页相同文字。",
+      "does_not_establish": "2024年论文仅作方向说明，不代表2026年最新最佳方法，也不保证本故事物理支撑。"
+    },
+    {
+      "id": "S9",
+      "title": "StoryDiffusion official repository",
+      "url": "https://github.com/HVision-NKU/StoryDiffusion",
+      "fetched_url": "https://raw.githubusercontent.com/HVision-NKU/StoryDiffusion/main/README.md",
+      "status": 200,
+      "evidence_cache": "/tmp/oc-comic-storydiffusion_workflow.txt",
+      "verified_sections": [
+        "Comics generation",
+        "How to use"
+      ],
+      "supports": "项目确有漫画生成Notebook和Gradio演示，区别于泛化工具营销描述。",
+      "does_not_establish": "没有运行演示或评测成图，本轮不据此承诺效果。"
+    }
+  ],
+  "research_method": "通用搜索结果未形成可用证据后，直接读取官方工具文档、研究原文与项目仓库并交叉核对；未运行其中工具。",
+  "search_limitations": [
+    "Bing多词查询返回偏离主题的结果，未采用",
+    "Google返回脚本跳转页，DuckDuckGo出现验证，未采用",
+    "Adobe故事板产品页403，未引用"
+  ],
+  "conclusion": "应先改变生产控制方式，而不能仅根据这批失败判定连续单格叙事形式不适用。分镜草图是必要的预演候选，但单独增加一张分镜参考不保证精确空间或道具状态。",
+  "recommendations": [
+    {
+      "stage": "脚本与状态",
+      "action": "先把故事分为稳定且容易读懂的瞬间，为每页列持有者、数量、落点、接触与遮挡；不是把所有动作塞入一张。",
+      "status": "建议，未改写既有正式页表"
+    },
+    {
+      "stage": "粗分镜预演",
+      "action": "先画三页低细节分镜并排看，先画清柜台前后沿、人物体块、手臂路径、纸袋底、杯布和气泡留白；最终仍按三页输出。",
+      "status": "建议，未生成分镜图"
+    },
+    {
+      "stage": "身份和结构分工",
+      "action": "人物参考管脸、发型和服装；每页草图管动作与物件关系。姿势骨架只覆盖人体，仍需柜台、袋底、遮挡线和接触结构。",
+      "status": "技术原理有文档支持，本项目未验证新流程"
+    },
+    {
+      "stage": "逐格精绘与局部修整",
+      "action": "先确认草图再精绘；存在缺陷时优先限于相应区域修整，有条件时用线稿/深度等实际结构控制。固定背景或物件确需不变时，可评估保留原像素的分层制作。",
+      "status": "候选路线；本轮未切换工具、合成或执行"
+    },
+    {
+      "stage": "排版与验收",
+      "action": "检查每个人物的前后关系、上下身/手臂连接、袋底支撑、持物者和数量，再核对对白和连续性；固定物件位置数值不替代空间关系判断。",
+      "status": "检查建议，未声称自动审核已解决"
+    }
+  ],
+  "proposed_three_page_states": [
+    {
+      "page": 1,
+      "visible_state": "小满手持纸袋，阿禾擦杯；近侧身体挡住柜台、远侧身体被柜台遮住。"
+    },
+    {
+      "page": 2,
+      "visible_state": "纸袋已独立站稳在桌面，袋内2个面包；小满双手完全离袋，露出袋底接触线，避免扶袋口仍像拿袋；杯布已落桌。"
+    },
+    {
+      "page": 3,
+      "visible_state": "阿禾手中1个面包、袋内1个；纸袋仍独立落桌，杯布与袋底留在原位。"
+    }
+  ],
+  "proposal_status": "建议而非已授权的新画面变更；未写入正式页表、未调用模型验证",
+  "current_tool_boundary": "内置imagegen当前只向本会话暴露自然语言和参考图输入等有限参数，未暴露ControlNet、OpenPose、深度控制或精确mask锁；草图作普通参考仍为软约束。",
+  "alternative_form_consideration": "若继续此类日常漫画，可根据叙事用建立镜头、中景、动作近景和反应镜头分担信息；需要交代接触时保留手与支撑面完整信息。不是为了隐藏错误而裁掉关系，也不要求所有漫画固定同一景别。",
+  "not_established": [
+    "没有证明该流程必然成功",
+    "没有证明换成分镜图就能避免持物和穿插错误",
+    "没有证明这批失败完全由某个提示词或模型单独导致",
+    "没有将论文演示当作本项目效果验收"
+  ]
+}
