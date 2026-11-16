@@ -3,7 +3,7 @@
   "budget_id": "scene-master-story-20261115",
   "route": "MODEL_FULL_PAGE",
   "provider": "OpenAI built-in imagegen",
-  "state": "three_page_occlusion_repair_generated_pending_user_review",
+  "state": "repairing_customer_side_occlusion_in_current_three_pages",
   "planned_requests": 6,
   "attempts_used": 16,
   "budget_unlimited": true,
@@ -1071,9 +1071,18 @@
         "identity_scene": "身份、发型轮廓、窗/搁板/咖啡机、机位与晨光粗看保持。",
         "limit": "父Agent工具原图一次粗看，未获用户批准；桌面物品以本页实际位置作为第3页测试输入，不把本页位置疑点自动消除。"
       },
-      "user_review_state": "pending",
-      "selection_state": "three_page_trial_pending_user_review",
-      "interim_decision": "eligible_as_temporary_next_page_input"
+      "user_review_state": "rejected_customer_side_occlusion",
+      "selection_state": "not_accepted_due_customer_side_occlusion",
+      "interim_decision": "ineligible_due_customer_side_occlusion",
+      "additional_diagnostics": [
+        {
+          "check_id": "CUSTOMER-COUNTER-OCCLUSION-01",
+          "finding": "纸袋下方右腰处木前沿切入橘衣，但下摆/裤子又挡住柜台正面；顾客侧应由身体挡住柜台，方向与阿禾相反",
+          "additional_parent_full_views": 1,
+          "reason_for_reread": "用户指出橘衣人物漏检",
+          "evidence_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/复核记录.md"
+        }
+      ]
     },
     {
       "page": 3,
@@ -1099,8 +1108,8 @@
         "limit": "工具展示原图一次粗看，非完整几何或逐像素验收；三页全部待用户裁决。"
       },
       "user_review_state": "pending",
-      "selection_state": "three_page_trial_pending_user_review",
-      "interim_decision": "eligible_as_temporary_next_page_input"
+      "selection_state": "needs_revalidation_after_predecessor_rejection",
+      "interim_decision": "ineligible_until_predecessor_repaired"
     }
   ],
   "user_review_state": "sequence_rejected_prop_continuity",
@@ -1177,6 +1186,24 @@
       "generation_this_turn": 0,
       "next_method_status": "仅提出先修正完整底图遮挡的方向，未执行或验证",
       "record_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/人物柜台遮挡诊断_20261116/复核记录.md"
+    },
+    {
+      "recorded_at": "2026-11-16T10:01:08.926337+08:00",
+      "user_statement": "图二的身子和桌子还有问题呢，左侧橘衣人物",
+      "scope": "新第2页v003左侧橘衣小满的身体与柜台空间关系",
+      "decision": "page_2_rejected_customer_side_occlusion",
+      "check_id": "CUSTOMER-COUNTER-OCCLUSION-01",
+      "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第02页_v003_原图.png",
+      "finding": "纸袋下方右腰处木前沿切入橘衣，但下摆/裤子又挡住柜台正面；顾客侧应由身体挡住柜台，方向与阿禾相反",
+      "evidence_roi_approx": [
+        270,
+        1040,
+        345,
+        1150
+      ],
+      "evidence_limit": "原图一次补充复核人工估读；未读取其他页面，不扩成所有页面同一处错误",
+      "parent_additional_full_views": 1,
+      "record_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/复核记录.md"
     }
   ],
   "scene_finding_history": [
@@ -1325,7 +1352,7 @@
       15,
       16
     ],
-    "state": "three_page_repair_pending_user_review",
+    "state": "page_2_rejected_customer_side_occlusion",
     "whole_sequence_passed": false,
     "outputs": [
       "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/前三页遮挡修复与接续_20261116/模型原图/第01页_v002_原图.png",
@@ -1340,7 +1367,8 @@
       "第1页纸袋口仍较明显敞开，未充分轻拢合",
       "第2/3页杯底、袋底靠近台面前沿，支撑余量偏窄",
       "父Agent粗看，未进行独立正式审核或用户裁决"
-    ]
+    ],
+    "latest_feedback_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/用户反馈.json"
   },
   "current_call_policy": {
     "authorization": "对呀，修复一下然后再次尝试，这次还是123页",
