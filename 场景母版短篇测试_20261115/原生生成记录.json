@@ -3,7 +3,7 @@
   "budget_id": "scene-master-story-20261115",
   "route": "MODEL_FULL_PAGE",
   "provider": "OpenAI built-in imagegen",
-  "state": "customer_side_trial_repairing_page_3_bag_position",
+  "state": "page_2_customer_occlusion_candidate_page_3_prop_continuity_unresolved",
   "planned_requests": 6,
   "attempts_used": 19,
   "budget_unlimited": true,
@@ -1229,7 +1229,7 @@
         "limit": "父Agent工具原图粗看1次，非正式盲审或完整三维验收；仅允许本轮临时续画，不代表用户接受。"
       },
       "user_review_state": "pending",
-      "selection_state": "three_page_trial_pending_user_review",
+      "selection_state": "page_2_repair_candidate_pending_user_review",
       "interim_decision": "eligible_as_temporary_next_page_input"
     },
     {
@@ -1256,7 +1256,7 @@
         "limit": "父Agent工具原图粗看1次，非正式盲审。"
       },
       "user_review_state": "pending",
-      "selection_state": "three_page_trial_pending_user_review",
+      "selection_state": "failed_prop_continuity_not_delivered_as_passed",
       "interim_decision": "ineligible_due_hard_failure"
     },
     {
@@ -1282,7 +1282,7 @@
         "limit": "父Agent工具原图粗看1次，非正式盲审；不得称前三页已经整体修好。"
       },
       "user_review_state": "pending",
-      "selection_state": "three_page_trial_pending_user_review",
+      "selection_state": "failed_prop_continuity_not_delivered_as_passed",
       "interim_decision": "ineligible_due_hard_failure"
     }
   ],
@@ -1526,13 +1526,24 @@
       18,
       19
     ],
-    "state": "hard_failure_stop_for_revision",
+    "state": "page_2_pending_user_review_page_3_failed",
     "whole_sequence_passed": false,
     "outputs": [
       "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png",
       "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v005_原图.png",
       "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v006_原图.png"
-    ]
+    ],
+    "user_review_state": "pending_page_2_only",
+    "accepted_by_user": false,
+    "main_result_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png",
+    "failed_outputs": [
+      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v005_原图.png",
+      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v006_原图.png"
+    ],
+    "result_record": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/修复结果与未完成项.md",
+    "comparison_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/第2页前后对照与三页现状.html",
+    "measurement_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/纸袋连续性测量.json",
+    "stop_reason": "第3页纸袋落位连续两次失败，停止同义补丁；没有合格第3页，不扩成整体通过。"
   },
   "current_call_policy": {
     "authorization": "承接用户已授权修复前三页，最新反馈：图二的身子和桌子还有问题呢，左侧橘衣人物",
