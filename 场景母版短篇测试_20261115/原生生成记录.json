@@ -3,9 +3,9 @@
   "budget_id": "scene-master-story-20261115",
   "route": "MODEL_FULL_PAGE",
   "provider": "OpenAI built-in imagegen",
-  "state": "page_2_customer_occlusion_candidate_page_3_prop_continuity_unresolved",
+  "state": "three_page_rough_storyboard_generated_pending_user_review",
   "planned_requests": 6,
-  "attempts_used": 19,
+  "attempts_used": 20,
   "budget_unlimited": true,
   "authorization": "用户本主题已授权完成前不用提问、次数不限；本轮要求换剧情并试场景母版。",
   "reference_strategy": "空景一张；第1页上传空景；第2—5页上传同一空景和固定第1页人物来源。",
@@ -548,6 +548,31 @@
       "completed_at": "2026-11-16T02:15:35.669601+00:00",
       "tool_output_path": "/mnt/c/Users/15875/.codex/generated_images/01a1dd9d-8934-7391-9732-231bfb950c8f/exec-19043dda-3d9c-4b02-8f64-baa9e7308fdd.png",
       "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v006_原图.png"
+    },
+    {
+      "attempt": 20,
+      "page": null,
+      "covers_pages": [
+        1,
+        2,
+        3
+      ],
+      "asset_kind": "storyboard_board",
+      "version": 1,
+      "state": "generated",
+      "started_at": "2026-11-16T02:50:36.655176+00:00",
+      "spec_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/三页粗分镜试验_20261116/TaskSpec_三页粗分镜_v001.json",
+      "spec_sha256": "28d7e9ab9773933399cfefbc33ffa6c14f90e9317e2fd1a6538625b87d134f74",
+      "prompt_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/三页粗分镜试验_20261116/实际提示词_粗分镜_v001.txt",
+      "prompt_sha256": "0e8f89995b8b7a1ad957863b359294d196a399c888e68c6e4111eab93de7ed29",
+      "reference_images": [],
+      "pure_text": true,
+      "method": "fresh-three-panel-thumbnail-storyboard",
+      "authorization": "用户：可以，按照这种再试试呢。承接先粗分镜验收、暂不精绘的建议。",
+      "requested_layout": "横向9:4，左中右3个等大竖向3:4画格，实际尺寸以返回为准",
+      "completed_at": "2026-11-16T02:54:12.232552+00:00",
+      "tool_output_path": "/mnt/c/Users/15875/.codex/generated_images/01a1dd9d-8934-7391-9732-231bfb950c8f/exec-26207c36-1e1a-45f9-9ec6-8e9dafbf396c.png",
+      "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/三页粗分镜试验_20261116/模型原图/三页粗分镜_v001_原图.png"
     }
   ],
   "outputs": [
@@ -1284,6 +1309,32 @@
       "user_review_state": "pending",
       "selection_state": "failed_prop_continuity_not_delivered_as_passed",
       "interim_decision": "ineligible_due_hard_failure"
+    },
+    {
+      "page": null,
+      "covers_pages": [
+        1,
+        2,
+        3
+      ],
+      "asset_kind": "storyboard_board",
+      "version": 1,
+      "path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/三页粗分镜试验_20261116/模型原图/三页粗分镜_v001_原图.png",
+      "purpose": "三页预演的三格粗分镜模型原图，非最终三页",
+      "dimensions": [
+        1881,
+        836
+      ],
+      "size": 1907495,
+      "mtime_ns": 1794797522000000000,
+      "sha256": "c8169b5aa2f7c48c13721cddce6150358f894eb1b7000a2d233d7a60f42ee019",
+      "parent_full_views": 1,
+      "view_evidence": "内置imagegen自动展示一次；未再次view_image",
+      "rough_check_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/三页粗分镜试验_20261116/粗看记录.json",
+      "rough_check": "第二格袋子独立支撑、双手与袋分离可读；第一格持袋擦杯、第三格一手面包袋中一个，三段状态及对白粗看清楚。另只托袋手、柜台端头和画外身体未完整验证。",
+      "user_review_state": "pending",
+      "selection_state": "rough_storyboard_only_not_final_pages",
+      "reference_eligibility": "本轮分镜候选，未经用户批准，不自动作精绘结构依据。"
     }
   ],
   "user_review_state": "sequence_rejected_prop_continuity",
@@ -1524,46 +1575,27 @@
   "overall_sequence_passed": false,
   "generation_policy_after_feedback": "本轮只诊断和记录，不新增调用；不再同义改词或把部分通过作为整组完成。固定状态参考与区域保留路线尚未完成验证。",
   "latest_experiment": {
-    "folder": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116",
-    "scope": "保留第1页，修复橘衣遮挡第2页并接续第3页",
-    "authorization": "承接用户已授权修复前三页，最新反馈：图二的身子和桌子还有问题呢，左侧橘衣人物",
-    "planned_primary_requests": 2,
-    "attempts_used": 3,
+    "folder": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/三页粗分镜试验_20261116",
+    "scope": "只生成三格粗分镜板，左中右对应第1/2/3页；不精绘",
+    "authorization": "可以，按照这种再试试呢",
+    "planned_primary_requests": 1,
+    "attempts_used": 1,
     "attempts": [
-      17,
-      18,
-      19
+      20
     ],
-    "state": "page_2_pending_user_review_page_3_failed",
+    "state": "rough_storyboard_generated_pending_user_review",
+    "pure_text": true,
     "whole_sequence_passed": false,
-    "outputs": [
-      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png",
-      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v005_原图.png",
-      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v006_原图.png"
-    ],
-    "user_review_state": "pending_page_2_only",
-    "accepted_by_user": false,
-    "main_result_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png",
-    "failed_outputs": [
-      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v005_原图.png",
-      "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v006_原图.png"
-    ],
-    "result_record": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/修复结果与未完成项.md",
-    "comparison_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/第2页前后对照与三页现状.html",
-    "measurement_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/纸袋连续性测量.json",
-    "stop_reason": "第3页纸袋落位连续两次失败，停止同义补丁；没有合格第3页，不扩成整体通过。"
+    "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/三页粗分镜试验_20261116/模型原图/三页粗分镜_v001_原图.png",
+    "rough_check_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/三页粗分镜试验_20261116/粗看记录.json",
+    "user_review_state": "pending"
   },
   "current_call_policy": {
-    "authorization": "承接用户已授权修复前三页，最新反馈：图二的身子和桌子还有问题呢，左侧橘衣人物",
-    "scope_pages": [
-      2,
-      3
-    ],
-    "planned_primary_requests": 2,
-    "no_fourth_or_fifth_page": true,
-    "do_not_continue_failed_source": true,
-    "prior_single_trial_closed_at_attempt": 13,
-    "additional_repair_requests": 1
+    "authorization": "可以，按照这种再试试呢",
+    "scope": "粗分镜预演三页，不自动精绘",
+    "planned_primary_requests": 1,
+    "attempts_used": 1,
+    "no_fourth_or_fifth_page": true
   },
   "experiment_history": [
     {
@@ -1609,6 +1641,36 @@
         "父Agent粗看，未进行独立正式审核或用户裁决"
       ],
       "latest_feedback_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/用户反馈.json"
+    },
+    {
+      "folder": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116",
+      "scope": "保留第1页，修复橘衣遮挡第2页并接续第3页",
+      "authorization": "承接用户已授权修复前三页，最新反馈：图二的身子和桌子还有问题呢，左侧橘衣人物",
+      "planned_primary_requests": 2,
+      "attempts_used": 3,
+      "attempts": [
+        17,
+        18,
+        19
+      ],
+      "state": "page_2_pending_user_review_page_3_failed",
+      "whole_sequence_passed": false,
+      "outputs": [
+        "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png",
+        "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v005_原图.png",
+        "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v006_原图.png"
+      ],
+      "user_review_state": "pending_page_2_only",
+      "accepted_by_user": false,
+      "main_result_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第02页_v004_原图.png",
+      "failed_outputs": [
+        "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v005_原图.png",
+        "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/模型原图/第03页_v006_原图.png"
+      ],
+      "result_record": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/修复结果与未完成项.md",
+      "comparison_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/第2页前后对照与三页现状.html",
+      "measurement_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/橘衣人物遮挡复核_20261116/纸袋连续性测量.json",
+      "stop_reason": "第3页纸袋落位连续两次失败，停止同义补丁；没有合格第3页，不扩成整体通过。"
     }
   ],
   "current_reference_strategy": "第1页编辑原第1页修正人体遮挡；第2页编辑新第1页；第3页编辑新第2页；每次实际上传唯一完整底图，实际清单见attempt14/15/16。",
