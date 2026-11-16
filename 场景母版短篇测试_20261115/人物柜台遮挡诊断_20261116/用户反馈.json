@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-11-16T09:27:24.769627+08:00",
+  "user_statement": "这下确实对了，但是绿围裙的人感觉不太对，怎么感觉像是被嵌进了桌子？之前的图就生错了？",
+  "scope": "第2页v002→第3页v003单次接续结果；绿围裙人物与台面遮挡",
+  "user_assessment": {
+    "positive_scope": "本次接续的局部正向评价，不扩成整页或整组通过",
+    "concern": "绿围裙人物像嵌进桌子，询问是否源图已有"
+  },
+  "check_id": "BODY-COUNTER-OCCLUSION-01",
+  "ai_finding": "hard_spatial_failure_in_source_and_result",
+  "source_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第02页_v002_原图.png",
+  "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/模型原图/第03页_v003_上一页接续原图.png",
+  "evidence": {
+    "coordinates": "0起算，人工估读，非像素测量",
+    "table_rear_edge_y_approx": 980,
+    "table_top_front_edge_y_approx": 1060,
+    "apron_conflict_roi_approx": [
+      615,
+      980,
+      825,
+      1045
+    ],
+    "description": "腰部/围裙下部跨过台面后沿，在桌面中间截断，前后遮挡冲突；输入已有，输出继承"
+  },
+  "review_mode": "用户指出漏检后父Agent每图完整补充复核一次，无独立盲审",
+  "not_covered": "未核对更早第1页或所有历史版本，不将单个前沿或物品指标作为整页空间验收",
+  "decision": "not_usable_body_counter_occlusion",
+  "generation_this_turn": 0,
+  "next_method_status": "仅提出先修正完整底图遮挡的方向，未执行或验证",
+  "record_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/人物柜台遮挡诊断_20261116/复核记录.md"
+}

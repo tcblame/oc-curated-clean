@@ -3,7 +3,7 @@
   "budget_id": "scene-master-story-20261115",
   "route": "MODEL_FULL_PAGE",
   "provider": "OpenAI built-in imagegen",
-  "state": "single_transition_trial_pending_user_review_sequence_unresolved",
+  "state": "unresolved_body_counter_occlusion_in_predecessor_and_trial",
   "planned_requests": 6,
   "attempts_used": 13,
   "budget_unlimited": true,
@@ -642,8 +642,18 @@
         "passed": true
       },
       "user_review_state": "pending",
-      "selection_state": "not_accepted_for_sequence_delivery",
-      "sequence_review_state": "rejected_by_user_for_prop_continuity"
+      "selection_state": "not_accepted_due_body_counter_occlusion",
+      "sequence_review_state": "rejected_by_user_for_prop_continuity",
+      "additional_diagnostics": [
+        {
+          "date": "2026-11-16",
+          "check_id": "BODY-COUNTER-OCCLUSION-01",
+          "finding": "hard_spatial_failure_in_source_and_result",
+          "evidence_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/人物柜台遮挡诊断_20261116/复核记录.md",
+          "reason_for_reread": "用户新指出人体嵌台漏检",
+          "additional_parent_full_views": 1
+        }
+      ]
     },
     {
       "page": 3,
@@ -824,8 +834,8 @@
       "parent_full_views": 1,
       "view_evidence": "imagegen工具自动展示一次，未再次view_image",
       "rough_check": "粗看：杯、布、袋未见明显搬位；柜台左右边条差0/1px；阿禾托一个未咬面包、袋内可见一个；小满近侧手已松开搭柜台、远侧手遮挡。新对白与尾指向正确。人物身份发型、背景机位接近；存在细节重绘，原图摆放疑点仍保留。待用户裁决，不是整组通过。",
-      "user_review_state": "pending",
-      "selection_state": "single_transition_test_only",
+      "user_review_state": "partial_positive_continuity_with_body_counter_concern",
+      "selection_state": "not_accepted_due_body_counter_occlusion",
       "method": "previous-page-edit",
       "predecessor_page": 2,
       "predecessor_version": 2,
@@ -905,7 +915,17 @@
         "text": "好，先歇五分钟。气泡尾指阿禾",
         "global": "身份、发型、背景和机位粗看接近，细节重绘",
         "limit": "一次接续，无长链或同条件对照；源图既有疑点继承；矩形匹配不等于物件轮廓或整页合格"
-      }
+      },
+      "additional_diagnostics": [
+        {
+          "date": "2026-11-16",
+          "check_id": "BODY-COUNTER-OCCLUSION-01",
+          "finding": "hard_spatial_failure_in_source_and_result",
+          "evidence_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/人物柜台遮挡诊断_20261116/复核记录.md",
+          "reason_for_reread": "用户新指出人体嵌台漏检",
+          "additional_parent_full_views": 1
+        }
+      ]
     }
   ],
   "user_review_state": "sequence_rejected_prop_continuity",
@@ -951,6 +971,37 @@
       "decision": "sequence_rejected_prop_continuity",
       "meaning": "柜台边线的局部测量不能替代整组验收；当前未修好，不能继续称整组可用。",
       "not_decided": "未将用户对连续性的否定扩展为人物设计、剧情或每页全部内容均被否定。"
+    },
+    {
+      "recorded_at": "2026-11-16T09:27:24.769627+08:00",
+      "user_statement": "这下确实对了，但是绿围裙的人感觉不太对，怎么感觉像是被嵌进了桌子？之前的图就生错了？",
+      "scope": "第2页v002→第3页v003单次接续结果；绿围裙人物与台面遮挡",
+      "user_assessment": {
+        "positive_scope": "本次接续的局部正向评价，不扩成整页或整组通过",
+        "concern": "绿围裙人物像嵌进桌子，询问是否源图已有"
+      },
+      "check_id": "BODY-COUNTER-OCCLUSION-01",
+      "ai_finding": "hard_spatial_failure_in_source_and_result",
+      "source_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/柜台高度修正_20261115/模型原图/第02页_v002_原图.png",
+      "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/模型原图/第03页_v003_上一页接续原图.png",
+      "evidence": {
+        "coordinates": "0起算，人工估读，非像素测量",
+        "table_rear_edge_y_approx": 980,
+        "table_top_front_edge_y_approx": 1060,
+        "apron_conflict_roi_approx": [
+          615,
+          980,
+          825,
+          1045
+        ],
+        "description": "腰部/围裙下部跨过台面后沿，在桌面中间截断，前后遮挡冲突；输入已有，输出继承"
+      },
+      "review_mode": "用户指出漏检后父Agent每图完整补充复核一次，无独立盲审",
+      "not_covered": "未核对更早第1页或所有历史版本，不将单个前沿或物品指标作为整页空间验收",
+      "decision": "not_usable_body_counter_occlusion",
+      "generation_this_turn": 0,
+      "next_method_status": "仅提出先修正完整底图遮挡的方向，未执行或验证",
+      "record_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/人物柜台遮挡诊断_20261116/复核记录.md"
     }
   ],
   "scene_finding_history": [
@@ -1094,12 +1145,14 @@
     "attempts_used": 1,
     "attempt": 13,
     "scope": "同一故事第2页v002→第3页v003，仅一次调用",
-    "state": "single_transition_roughly_preserved_pending_user_review",
+    "state": "not_usable_body_counter_occlusion",
     "whole_sequence_passed": false,
     "output_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/模型原图/第03页_v003_上一页接续原图.png",
     "result_record": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/结果与结论.md",
     "comparison_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/两页对照.html",
-    "measurement_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/位置测量.json"
+    "measurement_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/上一页接续单次测试_20261115/位置测量.json",
+    "user_review_state": "partial_positive_continuity_with_body_counter_concern",
+    "latest_feedback_path": "/mnt/d/th/oc-curated/场景母版短篇测试_20261115/人物柜台遮挡诊断_20261116/用户反馈.json"
   },
   "current_call_policy": {
     "authorized_attempts": 1,
