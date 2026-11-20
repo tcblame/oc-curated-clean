@@ -1,0 +1,74 @@
+{
+  "recorded_at": "2026-11-16T11:35:49.830720+08:00",
+  "authorization": "把1,3做了，2只做默认用linux工具，其他的不用。",
+  "runtime": {
+    "os": "Linux",
+    "release": "6.18.33.2-microsoft-standard-WSL2",
+    "shell": "/bin/bash",
+    "wsl_distro": "Ubuntu-24.04"
+  },
+  "configurations": [
+    {
+      "path": "/mnt/c/Users/15875/.codex/config.toml",
+      "desktop": {
+        "runCodexInWindowsSubsystemForLinux": true,
+        "integratedTerminalShell": "wsl"
+      },
+      "sandbox_mode": "danger-full-access",
+      "approval_policy": "never",
+      "modified": false
+    },
+    {
+      "path": "/home/tcblame/.codex/config.toml",
+      "desktop": {
+        "runCodexInWindowsSubsystemForLinux": true,
+        "integratedTerminalShell": "wsl"
+      },
+      "sandbox_mode": "danger-full-access",
+      "approval_policy": "never",
+      "modified": false
+    }
+  ],
+  "settings_ui": {
+    "integrated_terminal_shell": "WSL",
+    "agent_environment_evidence": "desktop配置为true，当前实际运行在Ubuntu-24.04；未切换、未重启"
+  },
+  "global_rules": {
+    "path": "/mnt/c/Users/15875/.codex/AGENTS.md",
+    "patch": "/mnt/d/th/oc-curated/WSL默认与图片路径修复_20261116/全局规则修改.patch",
+    "original_eof": "原文件无换行；补丁上下文统一为带末尾换行"
+  },
+  "image_path_check": {
+    "raw_tool_path": "C:\\Users\\15875\\.codex\\generated_images\\01a1dd9d-8934-7391-9732-231bfb950c8f\\exec-26207c36-1e1a-45f9-9ec6-8e9dafbf396c.png",
+    "normalized_path": "/mnt/c/Users/15875/.codex/generated_images/01a1dd9d-8934-7391-9732-231bfb950c8f/exec-26207c36-1e1a-45f9-9ec6-8e9dafbf396c.png",
+    "size_bytes": 1907495,
+    "mtime_ns": 1794797522658365200,
+    "dimensions": [
+      1881,
+      836
+    ],
+    "file_readable": true,
+    "image_modified": false,
+    "sha_recomputed": false
+  },
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/tcblame/.local/share/oc-visual-runtime/.venv/bin/python OC_Twilight_Observer/04_制作/工具/test_输出图片路径清单.py -v",
+    "passed": 5,
+    "skipped": 1,
+    "skip_reason": "精选仓库未包含历史固定坐标拼接.py；新增路径回归全部通过"
+  },
+  "client_gallery": {
+    "known_error": "ENOENT，客户端曾将 /C:/Users/... 误拼为 WSL UNC + C盘路径",
+    "signed_client_modified": false,
+    "historical_gallery_entries_modified": false,
+    "selection_recovery_verified": false,
+    "scope_limit": "路径已规范化、可读，旧图库按钮尚未验证恢复；不宣称客户端已彻底修复",
+    "ui_retest_status": "用户按物理Escape停止Computer Use；已停止界面操作，未验证旧图库按钮恢复"
+  },
+  "subagent_decision": "单Agent，无新参考图或原图完整读取需求",
+  "generation_calls": 0,
+  "full_image_reads": 0,
+  "restart_performed": false,
+  "permission_or_interop_change": false,
+  "official_source": "https://learn.chatgpt.com/docs/windows/windows-app"
+}
