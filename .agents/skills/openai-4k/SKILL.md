@@ -5,9 +5,11 @@ description: 用 OpenAI 官方 Images API 直接生成或编辑 4K 原始像素�
 
 # OpenAI 官方 4K
 
-显式调用时使用 [官方 4K 运行器](scripts/render.py)。默认是 `gpt-image-2.6-sunburst`、`3840x2160`、`high`、`png`、`n=1`、`opaque`。竖图用 `2160x3840`。请求发送到 `https://api.openai.com/v1`，输出保留官方接口返回的原始文件字节和实测尺寸。[OpenAI 图像生成指南](https://developers.openai.com/api/docs/guides/image-generation)
+自助入口在 [OpenAI官方4K直连生图.py](../../../OC_Twilight_Observer/04_制作/工具/自助生图/OpenAI官方4K直连生图.py)，与 AI-PAI、BOFT、LLMFree 位于同一目录，共用 [官方 4K 运行器](scripts/render.py)。默认是 `gpt-image-2.6-sunburst`、`3840x2160`、`high`、`png`、`n=1`、`opaque`。竖图用 `2160x3840`。请求发送到 `https://api.openai.com/v1`，输出保留官方接口返回的原始文件字节和实测尺寸。[OpenAI 图像生成指南](https://developers.openai.com/api/docs/guides/image-generation)
 
 从仓库根目录运行，项目的 `.env.private/.env.local` 提供 `OPENAI_API_KEY`。使用 WSL Linux 路径。项目内的视觉任务先读 [项目规则](../../../AGENTS.md) 及对应视觉子项目的规则，按任务情况复用 [visual-production](../visual-production/SKILL.md) 的提示词、参考职责、调用预算和审核约定。
+
+查选模型、画质、思考深度、分辨率、透明背景或编辑限制时，读取 [官方参数手册](references/官方参数.md)。手册含默认值、模型快照与生命周期、完整 CLI 对照、请求示例，以及 SVG/GIF 等官方高级能力。Sunburst / Flare 的 `complexity` 控制渲染前规划量，官方默认 `high`，渲染画质由 `quality` 控制。
 
 1. 单幅沿用已有提示词，项目多格任务继续以 TaskSpec 为源。用 `--dry-run` 核对模型、尺寸、画质、实际参考图顺序和请求路径。参数和可选值见 [官方 API 参数](references/官方参数.md)。
 2. 实际生成前向用户展示提示词绝对路径和实际参考清单，逐张说明职责和不继承项。无参考时明示纯文字生成。预检通过后，在已授权的张数和预算内使用 `--execute`。重复传 `--image` 会走编辑接口，`--mask` 作用于第一张引用图。

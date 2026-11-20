@@ -34,9 +34,11 @@ PNG_HEADER = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
 
 
 def parse_size(value):
+    if value == "auto":
+        return value
     match = re.fullmatch(r"([0-9]{1,4})x([0-9]{1,4})", value)
     if not match:
-        raise argparse.ArgumentTypeError("使用 WIDTHxHEIGHT，例如 3840x2160。")
+        raise argparse.ArgumentTypeError("使用 auto 或 WIDTHxHEIGHT，例如 3840x2160。")
     width, height = map(int, match.groups())
     if (
         min(width, height) == 0
@@ -56,15 +58,15 @@ def parse_args():
     mode.add_argument("--execute", action="store_true", help="发送一次图片请求。")
     mode.add_argument("--dry-run", action="store_true", help="预检和显示请求参数。")
     mode.add_argument("--check-model", action="store_true", help="查询所选模型的官方元数据。")
-    parser.add_argument("--model", choices=MODELS, default=DEFAULT_MODEL)
-    parser.add_argument("--size", type=parse_size, default="3840x2160")
-    parser.add_argument("--quality", choices=("low", "medium", "high", "xhigh", "max", "auto"), default="high")
-    parser.add_argument("--complexity", choices=("low", "medium", "high"), help="Sunburst 和 Flare 的画面规划计算量。")
-    parser.add_argument("--n", type=int, choices=range(1, 11), default=1)
-    parser.add_argument("--background", choices=("auto", "opaque", "transparent"), default="opaque")
-    parser.add_argument("--output-format", choices=("png", "jpeg", "webp"), default="png")
+    parser.add_argument("--model", choices=MODELS, default=DEFAULT_MODEL, help="官方模型 ID，默认 gpt-image-2.6-sunburst。")
+    parser.add_argument("--size", type=parse_size, default="3840x2160", help="默认 3840x2160；auto 由模型选择实际尺寸。")
+    parser.add_argument("--quality", choices=("low", "medium", "high", "xhigh", "max", "auto"), default="high", help="渲染画质，默认 high；xhigh/max 适用于 Sunburst 和 Flare。")
+    parser.add_argument("--complexity", choices=("low", "medium", "high"), help="Sunburst 和 Flare 渲染前的规划量，官方默认 high。")
+    parser.add_argument("--n", type=int, choices=range(1, 11), default=1, help="生成张数，默认 1，最大 10。")
+    parser.add_argument("--background", choices=("auto", "opaque", "transparent"), default="opaque", help="背景，默认 opaque；透明背景使用 PNG/WebP，GPT-Image-2 为预览支持。")
+    parser.add_argument("--output-format", choices=("png", "jpeg", "webp"), default="png", help="静态图片格式，默认 png。")
     parser.add_argument("--output-compression", type=int, help="JPEG 和 WebP 的压缩参数，范围 0 至 100。")
-    parser.add_argument("--moderation", choices=("auto", "low"), help="纯文字生成时的内容检查级别。")
+    parser.add_argument("--moderation", choices=("auto", "low"), help="生成或编辑的内容检查级别，官方默认 auto。")
     parser.add_argument("--safety-identifier", help="可选的稳定匿名标识，最多 128 个字符。")
     prompt = parser.add_mutually_exclusive_group()
     prompt.add_argument("--prompt", help="直接输入提示词。")
@@ -84,16 +86,14 @@ def parse_args():
         parser.error("一次编辑最多接收 16 张输入图。")
     if args.mask and not args.image:
         parser.error("--mask 需要至少一张 --image。")
-    if args.moderation and args.image:
-        parser.error("本入口的 --moderation 用于纯文字生成。")
     if args.safety_identifier and len(args.safety_identifier) > 128:
         parser.error("--safety-identifier 最多 128 个字符。")
     if args.output_compression is not None and (
         args.output_format == "png" or not 0 <= args.output_compression <= 100
     ):
         parser.error("--output-compression 只适用于 JPEG 和 WebP，范围 0 至 100。")
-    if args.background == "transparent" and (args.output_format == "jpeg" or args.model in GPT_IMAGE_2):
-        parser.error("透明输出需要支持透明背景的模型，以及 PNG 或 WebP。")
+    if args.background == "transparent" and args.output_format == "jpeg":
+        parser.error("透明输出需要 PNG 或 WebP。")
     if args.model in GPT_IMAGE_2 and (args.quality in {"xhigh", "max"} or args.complexity):
         parser.error("此模型支持 low、medium、high 和 auto 质量。")
     return args
@@ -141,6 +141,8 @@ def prepare(args):
     prompt = prompt_file.read_text(encoding="utf-8") if prompt_file else args.prompt
     if not prompt or not prompt.strip():
         raise ValueError("提示词为空。")
+    if len(prompt) > 32_000:
+        raise ValueError("官方 Images API 的提示词最多 32000 个字符。")
 
     images = [check_input(path, 50 * 1024**2, MIME_TYPES) for path in args.image]
     mask = check_input(args.mask, 4 * 1024**2, (".png",)) if args.mask else None
@@ -151,7 +153,7 @@ def prepare(args):
 
     settings = {
         "model": args.model,
-        "size": "x".join(map(str, args.size)),
+        "size": args.size if args.size == "auto" else "x".join(map(str, args.size)),
         "quality": args.quality,
         "n": args.n,
         "background": args.background,
@@ -214,7 +216,7 @@ def save_images(response, paths, output_format, requested_size):
         outputs.append({
             "path": str(path),
             "size": f"{width}x{height}",
-            "size_matches": (width, height) == requested_size,
+            "size_matches": requested_size == "auto" or (width, height) == requested_size,
         })
     return outputs
 
