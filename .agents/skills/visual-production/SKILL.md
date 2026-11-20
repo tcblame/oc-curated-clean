@@ -7,6 +7,8 @@ description: 在 OC_Twilight_Observer 中整理生图提示词、生图、复刻
 
 本项目图片生成与编辑默认使用内置 `imagegen`，按 `OC_Twilight_Observer/04_制作/原生生图显式路线.md` 保存真实调用；这是用户 2026-11-14 的正式决定，不再另问是否选择原生。简单插画保存一份自然语言 Prompt，多格结构以 TaskSpec 为设计真源。用户明确指定 AI-PAI 时才编译 PromptPackage 并使用接口工作流；不伪造其回执，不叠加第二份完整 Prompt。
 
+用户明确要求 OpenAI 官方 4K 时，使用 [openai-4k](../openai-4k/SKILL.md) 发出官方 Images API 请求，沿用本项目的提示词、实际参考清单和审核约定。
+
 ## 何时使用
 
 用户提到自然语言画面需求、提示词润色、生图、编辑图片、四格/多格、参考图、模型原图、PromptPackage、TaskSpec、像素审核或视觉资产时，先确认当前目录是否包含 `OC_Twilight_Observer/AGENTS.md`。包含时使用本 Skill；项目外的图片请求才转给通用 `imagegen`。
