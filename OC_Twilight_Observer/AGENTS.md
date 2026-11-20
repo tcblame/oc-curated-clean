@@ -40,8 +40,8 @@
 - 有故事序列的漫画在构思分镜或定页表时主动读取 [漫画叙事与分镜](../.agents/skills/comic-visual-storytelling/SKILL.md)，彩色与黑白均适用；无故事序列的单幅插画不触发。仅当本篇明确选用纸本黑白，或用户明确要求忠实复刻纸本黑白供图时，再读取 [纸本黑白画面模块](../.agents/skills/paper-ink-comic-storytelling/SKILL.md)；仍以漫画总流程为主，不因此自动生图或复刻。
 - 用户明确要求组合既有面板才走 `PANEL_COMPOSITE`：先冻结 P1–P4 原像素来源与坐标，未冻结不合成、不调用模型；语义冲突标 `UNRESOLVED`。
 - Provider 未实现的 mask、区域保持、种子等能力不得靠 Prompt 声称支持。
-- 密钥只从本机已忽略配置或当前进程读取，不输出、不写仓库；下载不带鉴权、不跟随重定向。
-- 解释器固定 `/home/tcblame/.local/share/oc-visual-runtime/.venv/bin/python`（Windows 用核验过的项目 `.venv/Scripts/python.exe`），不用裸 python。本项目不配置 Hook。
+- 密钥按各工具已登记的配置来源读取，运行日志和聊天输出隐藏实际值。OpenAI 官方 4K 工具按用户 2026-11-21 的要求内置已确认复用的 Key，供本私有仓库的授权云端环境使用，本机忽略配置可覆盖该值。其他服务沿用各自的本机已忽略配置或当前进程配置。下载不带鉴权、不跟随重定向。
+- 本机 WSL 解释器固定 `/home/tcblame/.local/share/oc-visual-runtime/.venv/bin/python`，Windows 用核验过的项目 `.venv/Scripts/python.exe`。云端使用所在运行环境已核验依赖的 Python。项目不配置 Hook。
 
 ## 额度与停止条件
 
