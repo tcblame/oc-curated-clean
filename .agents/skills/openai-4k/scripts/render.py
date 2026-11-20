@@ -66,7 +66,9 @@ def parse_args():
     parser.add_argument("--output-compression", type=int, help="JPEG 和 WebP 的压缩参数，范围 0 至 100。")
     parser.add_argument("--moderation", choices=("auto", "low"), help="纯文字生成时的内容检查级别。")
     parser.add_argument("--safety-identifier", help="可选的稳定匿名标识，最多 128 个字符。")
-    parser.add_argument("--prompt-file", type=Path, help="UTF-8 提示词文件。")
+    prompt = parser.add_mutually_exclusive_group()
+    prompt.add_argument("--prompt", help="直接输入提示词。")
+    prompt.add_argument("--prompt-file", type=Path, help="UTF-8 提示词文件。")
     parser.add_argument("--image", type=Path, action="append", default=[], help="按实际顺序重复传入编辑底图和参考图。")
     parser.add_argument("--mask", type=Path, help="作用于首张输入图的透明 PNG 遮罩。")
     parser.add_argument("--output-dir", type=Path, help="模型原图的目标文件夹。")
@@ -74,8 +76,8 @@ def parse_args():
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error("--timeout 必须大于 0。")
-    if not args.check_model and not args.prompt_file:
-        parser.error("生成或预检需要 --prompt-file。")
+    if not args.check_model and args.prompt is None and args.prompt_file is None:
+        parser.error("生成或预检需要 --prompt 或 --prompt-file。")
     if args.execute and not args.output_dir:
         parser.error("--execute 需要 --output-dir。")
     if len(args.image) > 16:
@@ -135,10 +137,10 @@ def check_input(path, limit, formats):
 
 
 def prepare(args):
-    prompt_file = args.prompt_file.resolve(strict=True)
-    prompt = prompt_file.read_text(encoding="utf-8")
-    if not prompt.strip():
-        raise ValueError("提示词文件为空。")
+    prompt_file = args.prompt_file.resolve(strict=True) if args.prompt_file else None
+    prompt = prompt_file.read_text(encoding="utf-8") if prompt_file else args.prompt
+    if not prompt or not prompt.strip():
+        raise ValueError("提示词为空。")
 
     images = [check_input(path, 50 * 1024**2, MIME_TYPES) for path in args.image]
     mask = check_input(args.mask, 4 * 1024**2, (".png",)) if args.mask else None
@@ -233,7 +235,7 @@ def main():
                     print_json({
                         "endpoint": API_URL + endpoint,
                         "parameters": settings,
-                        "prompt_file": str(prompt_file),
+                        "prompt_file": str(prompt_file) if prompt_file else None,
                         "images": [str(path) for path in images],
                         "mask": str(mask) if mask else None,
                         "mode": "dry-run",
