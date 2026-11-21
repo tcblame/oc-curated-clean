@@ -15,23 +15,32 @@ def records(root, kind):
 
 def image_evidence(root, image_id):
     image_id = image_id.upper()
-    if not re.fullmatch(r'F[0-9]{5}', image_id):
-        raise SystemExit('图片ID格式应为 F 加五位数字，例如 F00070。')
-    decisions = json.loads((root / 'image-decisions.json').read_text(encoding='utf-8'))
-    matches = [row for row in decisions['images'] if row['id'] == image_id]
+    if re.fullmatch(r'F[0-9]{5}', image_id):
+        evidence_files = [root / 'image-decisions.json']
+    elif re.fullmatch(r'N[0-9]{8}_[0-9]{3}', image_id):
+        evidence_files = sorted((root / '精选收录记录').glob(f'{image_id[1:9]}_*.json'))
+    else:
+        raise SystemExit('图片ID示例为 F00070 或 N20261121_006。')
+
+    matches = []
+    for evidence_file in evidence_files:
+        decisions = json.loads(evidence_file.read_text(encoding='utf-8'))
+        matches.extend((evidence_file, row) for row in decisions['images'] if row['id'] == image_id)
     if len(matches) != 1:
         raise SystemExit(f'未找到唯一图片ID：{image_id}')
+
+    evidence_file, observation = matches[0]
     retained = json.loads((root / 'curated-images.json').read_text(encoding='utf-8'))
     files = [row for row in retained if row['id'] == image_id]
-    if len(files) != int(matches[0]['selected']):
+    if len(files) != int(observation['selected']):
         raise SystemExit(f'图片ID的保留状态与文件清单不一致：{image_id}')
     current_file = None
     if files:
         path = files[0]['path']
         current_file = {'path': path, 'exists': (root / path).is_file(),
                         'asset_kind': files[0]['asset_kind']}
-    return {'id': image_id, 'evidence_file': 'image-decisions.json',
-            'observation': matches[0], 'retained_file': current_file,
+    return {'id': image_id, 'evidence_file': evidence_file.relative_to(root).as_posix(),
+            'observation': observation, 'retained_file': current_file,
             'original_source_is_historical': True,
             'note': '只读取JSON文字与文件存在性；审核判断不是本次看图结论，保留不等于用户批准。'}
 

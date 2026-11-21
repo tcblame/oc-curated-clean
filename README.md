@@ -1,6 +1,6 @@
 # 寻常人间 · 精简工作库
 
-[精选画廊](精选画廊.md) · [漫画质量与节奏样例](漫画质量与节奏样例.md) · [当前参考与样例](当前参考与样例.md) · [逐图判断](image-decisions.json) · [可复用文字经验](.agents/skills/visual-production/references/精选文字经验.md) · [完整文字经验索引](experience/index.json)
+[精选画廊](精选画廊.md) · [漫画质量与节奏样例](漫画质量与节奏样例.md) · [当前参考与样例](当前参考与样例.md) · [迁移逐图判断](image-decisions.json) · [可复用文字经验](.agents/skills/visual-production/references/精选文字经验.md) · [完整文字经验索引](experience/index.json)
 
 本库以新 Git 历史保存精选模型原图、必要身份和物件参考、连续漫画样例，以及原项目的设定、提示词、反馈和问题经验。没有复制旧对象库；没有 ZIP、分卷和审核临时图。
 
