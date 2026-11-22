@@ -1,0 +1,119 @@
+{
+  "story_title": "给小鱼留一格",
+  "date": "2026-11-22",
+  "timezone": "UTC+08:00",
+  "page_count": 2,
+  "panel_count": 6,
+  "dialogue": false,
+  "decision": "KEEP",
+  "reviewer": "assistant",
+  "reason": "未央把近灯的圆尾纸偶往幕推，过大的圆尾影缩小，原本被它挨住的叉尾影留出了空隙。复修左右影子向灯轴内收、以及第一页近灯实体的位置。",
+  "handoff_commit": "9c5aed7f6cf498e501bb683a59126e8483b3272f",
+  "checks": [
+    "两页各三格从上至下，从两张实际拟交 PNG 逐格首读及独立复核，无对白或页码。",
+    "一盏居中绿铜灯和正对木幕后框，左蓝贴条、右夹及人物两种衣袖固定。按圆尾和叉尾分别核左右、尺寸、握杆与光道。",
+    "P1 中下格复修近灯圆尾实偶与握点，末格维持圆尾大影顶到叉尾鱼头；P2 前两格复修左偶朝幕的位移与右叉影向外、左影缩小，末格连位置。",
+    "两 PNG 以模型原始字节提交，保留原图和中间稿，逐图核尺寸、SHA-256、Git blob。"
+  ],
+  "known_limitations": "1024×1536 模型原始页图，非原生 4K。投影位置、虚边与缩放按手绘和相对幕框估测，不作精密光线图；出画及别的纸影遮住的部分不量。",
+  "page_review": [
+    {
+      "id": "N20261122_044",
+      "page": 1,
+      "reviewed_version": "repair_shadow_1122/p1_optics_c.png",
+      "model_output": "exec-0405f9b0-9860-4fe6-a2f6-0f37e70fa33b.png",
+      "width": 1024,
+      "height": 1536,
+      "panels": [
+        "暖窗侧，同一张木桌、正中圆灯、木幕、右夹和左贴条；未央浅袖握带圆尾的纸偶，白袖同伴右持叉尾；两人准备伸入光道。",
+        "更近的桌面镜头：圆尾在灯壳前方近处，浅袖捏住独一细木杆，右纸偶在幕旁；大影从裁去的幕上部露出下沿，不补猜看不见的轮廓。",
+        "圆尾实纸偶靠近灯且尾边过中心光轴，叉尾仍在幕后侧右；圆影在幕上大到两影暗部相接，圆尾右缘挨着叉尾影头，叉尾尖仍露，右夹和一盏灯实在其位。"
+      ]
+    },
+    {
+      "id": "N20261122_045",
+      "page": 2,
+      "reviewed_version": "repair_shadow_1122/p2_optics_c.png",
+      "model_output": "exec-4da38848-4bd0-4784-b0bc-0f6c94f27f2e.png",
+      "width": 1024,
+      "height": 1536,
+      "panels": [
+        "从同一灯后看，两类实纸偶各由一手握住、圆尾比上页已离灯向前，左影眼明确偏左，右叉影眼偏右；大影已缩，幕中亮处分开。",
+        "浅袖手与圆尾杆更靠幕边和左侧，圆尾幕影由约 120 像素缩至约 65 像素，露出更宽亮缝；右实鱼、白袖及右幕叉影的大小与落点基本固定。",
+        "只拍同一木幕与右夹，左圆尾小、右叉尾较大，两影都左向且各具尾形与眼点；中间亮幕清楚，不凭旁白。"
+      ]
+    }
+  ],
+  "page_revisions": [
+    {
+      "id": "N20261122_044",
+      "previous_id": "N20261121_012",
+      "base_commit": "1dcbb29be134316d3ded24b5df43ff827493c35a",
+      "previous_blob": "b5444f32745b620d3c93d122f369c71988822b06",
+      "previous_sha256": "3276024d103033ebb4a6b4f17ce41f56236b7ea6532f48045593135e30e13799",
+      "description": "局修第 1 页第 2、3 格近灯实纸偶及握点和第 3 格相接影子，保留右夹、灯与人物关系。"
+    },
+    {
+      "id": "N20261122_045",
+      "previous_id": "N20261121_013",
+      "base_commit": "1dcbb29be134316d3ded24b5df43ff827493c35a",
+      "previous_blob": "72ea6a6f9cbba473273cebe2a54b88bef712b682",
+      "previous_sha256": "60b2148564ef2ee51063dcaf0012ae4f9c357aa1ee8de2b6a26570e84ff8bca9",
+      "description": "第 2 页第 1、2 格修对应幕影落点及左实偶走位；第 3 格幕布近景同步右叉影位置。"
+    }
+  ],
+  "images": [
+    {
+      "id": "N20261122_044",
+      "decision": "KEEP",
+      "visual_decision": "KEEP",
+      "score": 4,
+      "reason": "未央把近灯的圆尾纸偶往幕推，过大的圆尾影缩小，原本被它挨住的叉尾影留出了空隙。复修左右影子向灯轴内收、以及第一页近灯实体的位置。",
+      "region": "全页；两页顺读",
+      "lesson": "先固定单灯、幕后框、夹具和不动的叉尾纸偶，再比较左右纸影各自落点及圆尾实偶靠幕前后的大小。",
+      "selected": true,
+      "asset_kind": "model_original",
+      "original_source": "repair_shadow_1122/p1_optics_c.png",
+      "original_job": "未央漫画创作_给小鱼留一格_投影复修",
+      "source": "repair_shadow_1122/p1_optics_c.png",
+      "destination": "精选作品/N20261122_044.png",
+      "path": "精选作品/N20261122_044.png",
+      "sha256": "bb0795dc5aac2dd7ba8f2da454d1bf1c8638349d2e118db23c692309c8b06f7c",
+      "blob": "074fc0f0e233bd8fb33e0d87396fe71af58c0938",
+      "bytes": 1973252,
+      "story_title": "给小鱼留一格",
+      "story_page": 1,
+      "story_page_count": 2,
+      "review_date": "2026-11-22",
+      "reviewer": "assistant",
+      "user_acceptance": "用户确认撤出旧版并授权修订后整篇复核收录；不代表用户验收本版本。",
+      "known_limitations": "1024×1536 模型原始页图，非原生 4K。投影位置、虚边与缩放按手绘和相对幕框估测，不作精密光线图；出画及别的纸影遮住的部分不量。"
+    },
+    {
+      "id": "N20261122_045",
+      "decision": "KEEP",
+      "visual_decision": "KEEP",
+      "score": 4,
+      "reason": "未央把近灯的圆尾纸偶往幕推，过大的圆尾影缩小，原本被它挨住的叉尾影留出了空隙。复修左右影子向灯轴内收、以及第一页近灯实体的位置。",
+      "region": "全页；两页顺读",
+      "lesson": "先固定单灯、幕后框、夹具和不动的叉尾纸偶，再比较左右纸影各自落点及圆尾实偶靠幕前后的大小。",
+      "selected": true,
+      "asset_kind": "model_original",
+      "original_source": "repair_shadow_1122/p2_optics_c.png",
+      "original_job": "未央漫画创作_给小鱼留一格_投影复修",
+      "source": "repair_shadow_1122/p2_optics_c.png",
+      "destination": "精选作品/N20261122_045.png",
+      "path": "精选作品/N20261122_045.png",
+      "sha256": "c7e002e5d50e011e082d024810daed1b4ee50873c1d199b98fd10d8060cc9e87",
+      "blob": "195f9a4a1ba5f43e52b00e5c6c627e66c12db69a",
+      "bytes": 1981433,
+      "story_title": "给小鱼留一格",
+      "story_page": 2,
+      "story_page_count": 2,
+      "review_date": "2026-11-22",
+      "reviewer": "assistant",
+      "user_acceptance": "用户确认撤出旧版并授权修订后整篇复核收录；不代表用户验收本版本。",
+      "known_limitations": "1024×1536 模型原始页图，非原生 4K。投影位置、虚边与缩放按手绘和相对幕框估测，不作精密光线图；出画及别的纸影遮住的部分不量。"
+    }
+  ]
+}
