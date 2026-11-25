@@ -34,6 +34,11 @@ def check_manifest(data: dict) -> list[str]:
     stories = {s["story_id"] for s in data["stories"]}
     images = {i["image_id"] for i in data["images"]}
     for image in data["images"]:
+        if not isinstance(image.get("dot_reviews", []), list) or any(not isinstance(r, dict) for r in image.get("dot_reviews", [])):
+            errors.append(f'{image["image_id"]}: 审核记录必须为对象列表')
+        for field in ("review_batch", "main_review", "release_decision"):
+            if image.get(field) is not None and not isinstance(image[field], dict):
+                errors.append(f'{image["image_id"]}: {field}必须为对象')
         if image.get("story_id") and image["story_id"] not in stories:
             errors.append(f'{image["image_id"]}: 故事不存在')
         if image.get("source_base_image_id") and image["source_base_image_id"] not in images:
@@ -69,24 +74,56 @@ def identity_errors(image: dict, root: Path) -> list[str]:
     return []
 
 
+def context_errors(review: dict) -> list[str]:
+    errors = []
+    if not isinstance(review.get("context_mode"), str) or review["context_mode"] not in {"fresh_subagent", "fresh_session"}:
+        errors.append("缺少独立子Agent或新会话的审核上下文")
+    if any(not isinstance(review.get(k), str) or not review[k].strip() for k in ("context_id", "context_evidence")):
+        errors.append("缺少实际独立上下文ID及创建/隔离凭据")
+    if any(review.get(key) is not False for key in ("history_inherited", "memory_attached", "previous_reviews_visible", "kb_used")):
+        errors.append("未证明审核未继承历史、记忆、上一轮结论或KB")
+    return errors
+
+
 def review_errors(image: dict) -> list[str]:
     version = image.get("version")
     digest = (image.get("identity") or {}).get("sha256")
+    batch = image.get("review_batch") or {}
+    batch_id = batch.get("batch_id")
+    if not (batch_id and batch.get("image_version") == version and batch.get("image_sha256") == digest
+            and batch.get("execution_mode") == "continuous_until_complete"):
+        return ["缺少绑定当前版本的连续完整审核批次，不能跨批次累计五轮"]
     reviews = image.get("dot_reviews", [])
-    current = [r for r in reviews if r.get("image_version") == version and r.get("image_sha256") == digest]
+    current = [r for r in reviews if r.get("image_version") == version and r.get("image_sha256") == digest
+               and r.get("batch_id") == batch_id]
     errors = []
-    passed = [r for r in current if r.get("reviewer") == "Dot" and r.get("outcome") == "pass"
-              and r.get("opened_image") is True and r.get("reviewed_at")
-              and r.get("evidence") and r.get("observations")]
-    rounds = {r.get("round") for r in passed if isinstance(r.get("round"), int)}
-    if not set(range(1, 6)).issubset(rounds):
-        errors.append("当前版本不足五轮完整的Dot实际审图记录")
-    if not FOCUSES.issubset({r.get("focus") for r in passed}):
-        errors.append("五轮检查范围不完整")
-    if len({r["evidence"] for r in passed}) < 5:
-        errors.append("不足五份独立图像读取证据")
-    if any(r.get("outcome") != "pass" for r in current):
-        errors.append("当前版本仍有未通过或未知的审核结论")
+    if batch.get("status") != "completed" or not batch.get("completed_at"):
+        errors.append("当前连续审核批次尚未完成，不能使用以前的五轮放行")
+    numbers = [r.get("round") for r in current]
+    if any(type(n) is not int or n < 1 for n in numbers) or len(set(numbers)) != len(numbers):
+        return errors + ["审核轮次缺失或重复"]
+    ordered = sorted(current, key=lambda r: r["round"])
+    if [r["round"] for r in ordered] != list(range(1, len(ordered) + 1)):
+        errors.append("当前批次轮次不连续")
+    if len(ordered) < 5:
+        errors.append("当前连续批次不足五轮，不能用旧批次补齐")
+    contexts, context_evidence, reads = set(), set(), set()
+    for review in ordered:
+        errors += [f'第{review["round"]}轮: {e}' for e in context_errors(review)]
+        contexts.add(review.get("context_id") if isinstance(review.get("context_id"), str) else None)
+        context_evidence.add(review.get("context_evidence") if isinstance(review.get("context_evidence"), str) else None)
+        reads.add(review.get("evidence") if isinstance(review.get("evidence"), str) else None)
+        if not (review.get("reviewer") and review.get("reviewer_role") == "independent_reviewer"
+                and review.get("opened_image") is True and review.get("reviewed_at")
+                and review.get("evidence") and review.get("observations")):
+            errors.append(f'第{review["round"]}轮缺少实际独立审图记录')
+    if len(contexts) != len(ordered) or len(context_evidence) != len(ordered) or len(reads) != len(ordered):
+        errors.append("多轮复用了上下文、隔离凭据或图像读取证据")
+    clean = ordered[-5:]
+    if any(r.get("outcome") != "pass" for r in clean):
+        errors.append("最新连续五轮仍有未通过或未知结论")
+    if not FOCUSES.issubset({r.get("focus") for r in clean}):
+        errors.append("最新连续五轮检查范围不完整")
     return errors
 
 
@@ -96,12 +133,31 @@ def main_review_errors(image: dict) -> list[str]:
             and review.get("opened_image") is True and review.get("evidence")
             and review.get("reviewed_at") and review.get("observations")
             and review.get("image_version") == image.get("version")
-            and review.get("image_sha256") == (image.get("identity") or {}).get("sha256")):
+            and review.get("image_sha256") == (image.get("identity") or {}).get("sha256")
+            and review.get("batch_id") == (image.get("review_batch") or {}).get("batch_id")):
         return ["缺少主Agent对当前版本的实际复核"]
-    return []
+    errors = context_errors(review)
+    if not review.get("actual_reader"):
+        errors.append("缺少主Agent终审的实际读图负责人")
+    batch = image.get("review_batch") or {}
+    latest_round = max((r.get("round", 0) for r in image.get("dot_reviews", [])
+                        if r.get("batch_id") == batch.get("batch_id") and type(r.get("round")) is int), default=0)
+    if review.get("reviewed_through_round") != latest_round:
+        errors.append("主Agent终审未覆盖当前批次最新轮次")
+    contexts = {r.get("context_id") for r in image.get("dot_reviews", []) if r.get("batch_id") == batch.get("batch_id") and isinstance(r.get("context_id"), str)}
+    if review.get("context_id") in contexts:
+        errors.append("主Agent终审复用了五轮中的上下文")
+    decision = image.get("release_decision") or {}
+    if not (decision.get("reviewer") == "main" and decision.get("decision") == "approved"
+            and decision.get("batch_id") == batch.get("batch_id") and decision.get("image_version") == image.get("version")
+            and decision.get("image_sha256") == (image.get("identity") or {}).get("sha256")
+            and decision.get("reviewed_through_round") == latest_round
+            and decision.get("reviewed_at") and decision.get("evidence") and decision.get("observations")):
+        errors.append("缺少主Agent针对当前完整批次的明确图片放行")
+    return errors
 
 
-def image_gate(data: dict, image: dict, root: Path, *, require_main: bool = False) -> list[str]:
+def image_gate(data: dict, image: dict, root: Path, *, require_main: bool = True) -> list[str]:
     errors = identity_errors(image, root) + review_errors(image)
     for issue in data.get("issues", []):
         if image["image_id"] not in issue.get("image_ids", []):
@@ -110,6 +166,13 @@ def image_gate(data: dict, image: dict, root: Path, *, require_main: bool = Fals
         if not (resolved.get("status") == "resolved" and resolved.get("verified_version") == image.get("version")
                 and resolved.get("evidence")):
             errors.append(f'{issue["issue_id"]}: 问题或疑点尚未在当前版本验证解决')
+    batch_id = (image.get("review_batch") or {}).get("batch_id")
+    issues = {i["issue_id"] for i in data.get("issues", [])}
+    for review in image.get("dot_reviews", []):
+        if review.get("batch_id") == batch_id and review.get("image_version") == image.get("version") and review.get("outcome") != "pass":
+            linked = review.get("issue_ids", [])
+            if not linked or any(i not in issues for i in linked):
+                errors.append("未通过的轮次缺少可追溯的问题条目")
     if require_main:
         errors += main_review_errors(image)
     return errors
@@ -172,13 +235,17 @@ def staged_gate(data: dict, root: Path) -> list[str]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
-    parser.add_argument("--gate", choices=["staged", "4k", "final"])
+    parser.add_argument("--gate", choices=["staged", "dot-review", "4k", "final"])
     parser.add_argument("--story")
+    parser.add_argument("--image")
     args = parser.parse_args(argv)
     data = json.loads(args.manifest.read_text(encoding="utf-8"))
     errors = check_manifest(data)
     if not errors and args.gate == "staged":
         errors += staged_gate(data, ROOT)
+    elif not errors and args.gate == "dot-review":
+        image = next((i for i in data["images"] if i["image_id"] == args.image), None)
+        errors += image_gate(data, image, ROOT, require_main=False) if image else ["找不到待核对图片"]
     elif not errors and args.gate in {"4k", "final"}:
         errors += story_gate(data, args.story or "", ROOT, final=args.gate == "final")
     print(json.dumps({"ok": not errors, "gate": args.gate or "structure",

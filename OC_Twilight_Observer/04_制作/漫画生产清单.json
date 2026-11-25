@@ -26,25 +26,27 @@
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
       "first_run_verified": false,
       "observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
-      "runtime_registration_verified": true
+      "runtime_registration_verified": true,
+      "approval_policy": "fresh_final_review_and_explicit_main_release_before_any_image_git"
     },
     "dot": {
       "name": "持续创作未央漫画",
       "frequency": "hourly",
-      "status": "hourly_generation_and_rereview_saved_reopened_verified",
+      "status": "continuous_five_round_task_saved_reopened_verified",
       "chat_messages_sent": 0,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot每小时生成与复核更新_20261125.json",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/连续五轮独立审图配置核验_20261125.json",
       "observed_task_row": "持续创作未央漫画今天 12:43每小时",
-      "mode": "generate_repair_and_rereview_each_hour",
+      "mode": "continuous_five_round_batches",
       "rereview_policy": {
-        "each_trigger": "generate_or_repair_and_rereview_current_images",
-        "scope": "all_readable_current_manifest_image_versions",
-        "include_after_five_passes": true,
-        "continue_without_new_generation": true,
-        "exclude_superseded_or_archived": true,
-        "preserve_previous_review_evidence": true,
-        "new_issue_reopens_release_gate": true,
-        "unfinished_coverage": "resume_cursor_next_trigger_without_claiming_full_review",
+        "execution_mode": "continuous_until_complete",
+        "minimum_clean_rounds": 5,
+        "fresh_context_each_round": true,
+        "no_attached_memory": true,
+        "main_approval_required_before_image_git": true,
+        "no_one_round_per_hour": true,
+        "completed_versions_reaudit": "new_complete_batch_only_when_requested",
+        "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
+        "interruption_policy": "resume_same_incomplete_batch_after_actual_interruption_only",
         "first_execution_verified": false
       }
     }
@@ -54,16 +56,26 @@
   "story_text_owner": "DeepSeek",
   "story_instruction": "尽量有人味，说人话，贴合现实",
   "review_record_fields": [
+    "batch_id",
     "round",
-    "focus",
     "reviewer",
+    "reviewer_role",
     "reviewed_at",
     "image_version",
     "image_sha256",
+    "context_mode",
+    "context_id",
+    "context_evidence",
+    "history_inherited",
+    "memory_attached",
+    "previous_reviews_visible",
+    "kb_used",
     "opened_image",
     "evidence",
+    "focus",
     "observations",
-    "outcome"
+    "outcome",
+    "issue_ids"
   ],
   "review_focuses": [
     "identity_outfit",
@@ -171,7 +183,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第01页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-FOURLEGS-P02",
@@ -194,7 +208,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第02页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-FOURLEGS-P03",
@@ -217,7 +233,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第03页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-FOURLEGS-P04",
@@ -240,7 +258,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第04页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-FOURLEGS-P05",
@@ -263,7 +283,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第05页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-FOURLEGS-P06",
@@ -286,7 +308,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第06页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-THREEBRANCHES-P01",
@@ -309,7 +333,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第01页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-THREEBRANCHES-P02",
@@ -332,7 +358,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第02页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-THREEBRANCHES-P03",
@@ -355,7 +383,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第03页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-THREEBRANCHES-P04",
@@ -378,7 +408,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第04页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-THREEBRANCHES-P05",
@@ -401,7 +433,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第05页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-THREEBRANCHES-P06",
@@ -424,7 +458,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第06页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     },
     {
       "image_id": "DS20261124-THREEBRANCHES-P07",
@@ -447,7 +483,9 @@
       },
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第07页_提示词_v001.txt",
-      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
+      "review_batch": null,
+      "release_decision": null
     }
   ],
   "issues": [
@@ -877,7 +915,19 @@
     "five_round_execution": "not_yet_verified",
     "4k_review_transport": "not_yet_verified",
     "unreviewed_images_in_git": "forbidden",
-    "hourly_rereview_execution": "not_yet_verified"
+    "hourly_rereview_execution": "not_yet_verified",
+    "fresh_context_review_execution": "not_yet_verified",
+    "main_review_transport": "not_yet_verified"
   },
-  "hourly_review_cycles": []
+  "hourly_review_cycles": [],
+  "review_policy": {
+    "execution_mode": "continuous_until_complete",
+    "minimum_clean_rounds": 5,
+    "fresh_context_each_round": true,
+    "no_attached_memory": true,
+    "main_approval_required_before_image_git": true,
+    "no_one_round_per_hour": true,
+    "completed_versions_reaudit": "new_complete_batch_only_when_requested",
+    "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md"
+  }
 }

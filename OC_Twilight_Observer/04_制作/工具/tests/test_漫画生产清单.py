@@ -23,13 +23,30 @@ class GateTests(unittest.TestCase):
                       "identity": {"bytes": stat.st_size, "sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
                                    "host": socket.gethostname(), "mtime_ns": stat.st_mtime_ns},
                       "dot_reviews": []}
+        self.image["review_batch"] = {"batch_id": "batch-v2", "image_version": "v2",
+            "image_sha256": self.image["identity"]["sha256"], "execution_mode": "continuous_until_complete",
+            "status": "completed", "completed_at": "2026-11-25T09:00:00+08:00"}
         for number, focus in enumerate(sorted(gate.FOCUSES), 1):
-            self.image["dot_reviews"].append({"round": number, "focus": focus, "reviewer": "Dot",
+            self.image["dot_reviews"].append({"round": number, "focus": focus, "reviewer": f"fixture-agent-{number}",
+                "reviewer_role": "independent_reviewer", "batch_id": "batch-v2", **self.fresh_context(number),
                 "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
                 "opened_image": True, "reviewed_at": "2026-11-25T09:00:00+08:00",
                 "evidence": f"fixture-read-{number}", "observations": "fixture only", "outcome": "pass"})
+        self.image["main_review"] = {"reviewer": "main", "actual_reader": "fixture-final-agent", "outcome": "pass",
+            "batch_id": "batch-v2", "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
+            "opened_image": True, "evidence": "fixture-final-read", "reviewed_at": "2026-11-25T09:00:00+08:00",
+            "observations": "fixture only", "reviewed_through_round": 5, **self.fresh_context("final")}
+        self.image["release_decision"] = {"reviewer": "main", "decision": "approved", "batch_id": "batch-v2",
+            "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
+            "reviewed_at": "2026-11-25T09:00:00+08:00", "evidence": "fixture-main-approval", "observations": "fixture only", "reviewed_through_round": 5}
         self.data = {"schema_version": 1, "stories": [{"story_id": "story", "page_count": 1, "base_image_ids": ["page"], "final_4k_image_ids": []}],
                      "images": [self.image], "issues": []}
+
+    @staticmethod
+    def fresh_context(number):
+        return {"context_mode": "fresh_subagent", "context_id": f"fixture-context-{number}",
+                "context_evidence": f"fixture-spawn-{number}", "history_inherited": False,
+                "memory_attached": False, "previous_reviews_visible": False, "kb_used": False}
 
     def test_complete_records_allow_base_image_gate_but_do_not_claim_visual_review(self):
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
@@ -52,6 +69,7 @@ class GateTests(unittest.TestCase):
         self.assertTrue(gate.image_gate(self.data, self.image, self.root))
 
     def test_4k_requires_independent_main_review_and_complete_story(self):
+        self.image["main_review"] = None
         self.assertTrue(gate.story_gate(self.data, "story", self.root))
         self.assertTrue(gate.story_gate(self.data, "story", self.root, final=True))
 
@@ -60,6 +78,70 @@ class GateTests(unittest.TestCase):
         self.assertTrue(gate.image_gate(self.data, self.image, self.root))
         self.data["images"].append(copy.deepcopy(self.image))
         self.assertTrue(gate.check_manifest(self.data))
+
+    def test_previous_batch_five_passes_cannot_complete_new_batch(self):
+        self.image["review_batch"]["batch_id"] = "new-batch"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_running_batch_and_hourly_accumulation_do_not_allow_commit(self):
+        self.image["review_batch"]["status"] = "running"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        self.image["review_batch"]["status"] = "completed"
+        self.image["review_batch"]["execution_mode"] = "one_round_per_hour"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_reusing_a_context_with_different_read_ids_is_rejected(self):
+        for review in self.image["dot_reviews"]:
+            review["context_id"] = "shared-context"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_memory_history_or_previous_verdict_exposure_blocks_review(self):
+        for field in ["history_inherited", "memory_attached", "previous_reviews_visible", "kb_used"]:
+            with self.subTest(field=field):
+                self.image["dot_reviews"][0][field] = True
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+                self.image["dot_reviews"][0][field] = False
+
+    def test_claiming_fresh_context_without_creation_evidence_is_rejected(self):
+        self.image["dot_reviews"][0]["context_evidence"] = ""
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_five_passes_are_not_main_approval(self):
+        self.image["release_decision"] = None
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root, require_main=False), [])
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_main_approval_cannot_refer_to_another_batch_or_reuse_worker_context(self):
+        self.image["release_decision"]["batch_id"] = "old-batch"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        self.image["release_decision"]["batch_id"] = "batch-v2"
+        self.image["main_review"]["context_id"] = self.image["dot_reviews"][0]["context_id"]
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_resolved_uncertainty_keeps_history_and_requires_five_new_clean_rounds(self):
+        self.image["dot_reviews"][0].update(outcome="fail", issue_ids=["uncertainty"])
+        self.data["issues"] = [{"issue_id": "uncertainty", "image_ids": ["page"], "resolutions": {
+            "page": {"status": "resolved", "verified_version": "v2", "evidence": "fixture-resolution"}}}]
+        for n, focus in enumerate(sorted(gate.FOCUSES), 6):
+            review = copy.deepcopy(self.image["dot_reviews"][n-6])
+            review.update(round=n, focus=focus, reviewer=f"fixture-agent-{n}", outcome="pass",
+                          evidence=f"fixture-read-{n}", **self.fresh_context(n))
+            review.pop("issue_ids", None)
+            self.image["dot_reviews"].append(review)
+        self.image["main_review"]["reviewed_through_round"] = 10
+        self.image["release_decision"]["reviewed_through_round"] = 10
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+
+    def test_main_cannot_reuse_approval_given_before_additional_round(self):
+        review = copy.deepcopy(self.image["dot_reviews"][0])
+        review.update(round=6, focus=self.image["dot_reviews"][0]["focus"],
+                      evidence="fixture-read-6", **self.fresh_context(6))
+        self.image["dot_reviews"].append(review)
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_unlocated_failed_round_is_not_silently_ignored(self):
+        self.image["dot_reviews"][0]["outcome"] = "fail"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
 
 
 if __name__ == "__main__":
