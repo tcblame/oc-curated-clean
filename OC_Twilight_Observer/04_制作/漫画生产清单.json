@@ -779,7 +779,7 @@
   "handoffs": [
     {
       "handoff_id": "DOT-DAILY-PILOT-20261125",
-      "state": "published_waiting_for_scheduled_dot_pull",
+      "state": "dot_received_visual_preflight_blocked",
       "story_ids": [
         "DS20261124-FOURLEGS",
         "DS20261124-THREEBRANCHES"
@@ -796,7 +796,69 @@
         "readback_verified_text_files": 52,
         "new_images_uploaded": 0
       },
-      "dot_actual_pull_verified": false
+      "dot_actual_pull_verified": false,
+      "dot_readback": {
+        "verified": true,
+        "at_utc": "2026-11-25T03:41:47.893Z",
+        "source_commit": "aa6dcaa6ba03774557492be48d289505b56afa71",
+        "transport": "existing_authorized_github_connector",
+        "git_pull_executed": false,
+        "source_blobs": [
+          {
+            "path": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/故事正文_DS原文_v002.md",
+            "blob": "b85d19b3ed433eac7fb47fd6285759f7572d8cd9"
+          },
+          {
+            "path": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/完整分镜_v002.md",
+            "blob": "5d376fe8fb6dd9cf325b60a49e0e43d13d3e68b1"
+          },
+          {
+            "path": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+            "blob": "cc3dba5519c0fcff838ccfd107a75c8e76559de7"
+          },
+          {
+            "path": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/故事正文_DS原文_v002.md",
+            "blob": "1113c8bbbc9f769ee5e8ec2f7ece736bc97d5fd1"
+          },
+          {
+            "path": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/完整分镜_v002.md",
+            "blob": "40335150becc6e141218434bc6e26238cc23571c"
+          },
+          {
+            "path": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+            "blob": "0d054597d11be6f016ad9088f269566f68a25fd1"
+          },
+          {
+            "path": ".agents/skills/comic-story-production/SKILL.md",
+            "blob": "57629e8e2385d68fb18d7bf9806b06da4f6aa878"
+          },
+          {
+            "path": ".agents/skills/comic-visual-storytelling/SKILL.md",
+            "blob": "d4e38bb25f56e520ef400cac850c54c53e13c14d"
+          },
+          {
+            "path": ".agents/skills/visual-production/SKILL.md",
+            "blob": "bb6335b8f585da8f46486f90864fa060f4f04db9"
+          },
+          {
+            "path": "OC_Twilight_Observer/04_制作/原生生图显式路线.md",
+            "blob": "bc6e552aefb1fa9d0b46f674266a4a3d880c4767"
+          }
+        ],
+        "visual_status": "wardrobe_prompt_prepared_no_call",
+        "new_model_requests": 0,
+        "dot_review_rounds": 0,
+        "blocking_items": [
+          {
+            "scope": "first_wardrobe_render",
+            "detail": "清单登记历史调用19次；两篇共享DS_TWO_STORIES_20261124，清单所指原生调用事实.jsonl未同步，未能核验可用剩余额度。请主Agent提供可读取的调用事实与批准总额（或明确本轮可新增次数）。"
+          },
+          {
+            "scope": "page_renders",
+            "detail": "参考清单的场景母版是主Agent本地WSL路径，未找到可读的交接文件；还未用其他图替代。"
+          }
+        ]
+      }
     }
   ],
   "runtime_limits": {
