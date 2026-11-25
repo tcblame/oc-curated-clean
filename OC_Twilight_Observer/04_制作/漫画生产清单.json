@@ -934,7 +934,88 @@
     "hourly_rereview_execution": "not_yet_verified",
     "fresh_context_review_execution": "not_yet_verified",
     "main_review_transport": "not_yet_verified",
-    "review_then_stories_execution": "not_yet_verified"
+    "review_then_stories_execution": "not_yet_verified",
+    "manual_trial_20261125T053457Z": {
+      "trial_request_message_id": "Sentinel_32c8f5f954a8819196f419fab7f2f911",
+      "entry": "existing_task_run_now_then_verified_matching_automation_wake",
+      "automation": {
+        "id": "6afd0ba7d8a88191b83d92a7b29a86d8",
+        "task_thread_id": "6afc4ddd-d83c-8191-accc-6475b0e89039",
+        "context_version": "9f61736f9f3224adadd3f33c5de2d23d6a6699733abd435411dcd2bfde44306a",
+        "request_accepted": true,
+        "request_receipt": "Immediate run requested. The saved schedule is unchanged.",
+        "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-25T05:34:57.662085+00:00",
+        "observed_last_run_time": "2026-11-25T05:35:00.461782+00:00",
+        "execution_id": null,
+        "execution_id_note": "即时调用返回任务ID与已受理，不返回execution_id；随后收到同任务同版本触发。"
+      },
+      "source_commit": "41ff7c2ec51064b9c97b7fedc0ed3c1c0abe4926",
+      "recorded_at_utc": "2026-11-25T05:35:52.382Z",
+      "tool_capabilities": {
+        "collaboration_list_agents": {
+          "returned_agents": [
+            {
+              "agent_name": "/root",
+              "agent_status": "running"
+            }
+          ]
+        },
+        "collaboration_spawn_agent": {
+          "available": true,
+          "option": "fork_turns=none",
+          "history_scope": "不复制父对话轮次",
+          "no_memory_attestation": "接口没有可验证的 memory_attached=false 回执；未创建实际审图上下文，不能将其记为验证通过"
+        },
+        "durable_create_thread": {
+          "available": true,
+          "option": "fork_turns=none",
+          "user_visible": true,
+          "used": false,
+          "reason": "并非可证明无附加记忆的后台审图会话；未创建用户侧任务"
+        },
+        "view_image": {
+          "available": true,
+          "used_for_current_image": false
+        }
+      },
+      "asset_check": {
+        "current_page_entries": 13,
+        "current_paths": 0,
+        "current_wardrobe_candidates": 0,
+        "legacy_wsl_paths_readable": 0,
+        "legacy_wsl_paths_checked": 13,
+        "workspace_exact_filename_matches": 0,
+        "repo_tree_truncated": false,
+        "scene_masters": "未找到",
+        "legacy_request_log": "NOT_FOUND",
+        "new_render_budget_verified": false,
+        "readonly_review_constrained_by_render_budget": false
+      },
+      "result": "blocked_no_current_image; fresh_review_context_unverified",
+      "actual_agents_or_sessions_created": 0,
+      "actual_independent_visual_rounds": 0,
+      "round_evidence": [],
+      "new_generations": 0,
+      "gate": {
+        "dot_review_p01": {
+          "exit_code": 1,
+          "tool_receipt": "e9accf",
+          "ok": false,
+          "gate": "dot-review",
+          "stories": 2,
+          "images": 13,
+          "errors": [
+            "缺少当前图片路径或版本",
+            "缺少绑定当前版本的连续完整审核批次，不能跨批次累计五轮",
+            "LEGACY-001: 问题或疑点尚未在当前版本验证解决"
+          ],
+          "visual_quality_verified_by_this_tool": false
+        },
+        "staged_image": "not_run_no_eligible_image"
+      },
+      "image_publication": false,
+      "next": "先提供并登记一张当前真实原图与批准参考/逐字验收材料；用有不附带历史及记忆的可核验隔离回执的入口执行五轮。已有图只读审查不等新增生图额度。"
+    }
   },
   "hourly_review_cycles": [],
   "review_policy": {
