@@ -79,9 +79,33 @@ def context_errors(review: dict) -> list[str]:
     if not isinstance(review.get("context_mode"), str) or review["context_mode"] not in {"fresh_subagent", "fresh_session"}:
         errors.append("缺少独立子Agent或新会话的审核上下文")
     if any(not isinstance(review.get(k), str) or not review[k].strip() for k in ("context_id", "context_evidence")):
-        errors.append("缺少实际独立上下文ID及创建/隔离凭据")
-    if any(review.get(key) is not False for key in ("history_inherited", "memory_attached", "previous_reviews_visible", "kb_used")):
-        errors.append("未证明审核未继承历史、记忆、上一轮结论或KB")
+        errors.append("缺少实际独立上下文ID及创建凭据")
+    # 用户允许环境自动附带记忆；如实登记暴露情况，不把有记忆等同于未审核。
+    for key in ("history_inherited", "memory_attached", "previous_reviews_visible"):
+        if key not in review or (review[key] is not None and type(review[key]) is not bool):
+            errors.append(f"{key}须如实记录为true、false或null（未知）")
+    if review.get("kb_used") is not False:
+        errors.append("审图worker不得主动检索KB或旧审图报告")
+    return errors
+
+
+def critical_review_errors(review: dict) -> list[str]:
+    errors = []
+    if (review.get("decision_basis") != "current_image_and_acceptance"
+            or review.get("prior_verdict_used_as_evidence") is not False):
+        errors.append("必须依据当前画面与验收资料判断，不能沿用前轮通过结论")
+    checks = review.get("challenge_checks")
+    if not isinstance(checks, list) or not checks:
+        return errors + ["缺少主动质疑及反证检查记录"]
+    for check in checks:
+        if not isinstance(check, dict) or any(not isinstance(check.get(k), str) or not check[k].strip()
+                for k in ("question", "location", "observation")):
+            errors.append("反证检查须写明质疑、位置及本轮实际画面依据")
+            continue
+        if not isinstance(check.get("result"), str) or check["result"] not in {"pass", "fail", "uncertain"}:
+            errors.append("反证检查结果须为pass、fail或uncertain")
+        if review.get("outcome") == "pass" and check.get("result") != "pass":
+            errors.append("本轮仍有失败或疑点，不能判为通过")
     return errors
 
 
@@ -110,6 +134,7 @@ def review_errors(image: dict) -> list[str]:
     contexts, context_evidence, reads = set(), set(), set()
     for review in ordered:
         errors += [f'第{review["round"]}轮: {e}' for e in context_errors(review)]
+        errors += [f'第{review["round"]}轮: {e}' for e in critical_review_errors(review)]
         contexts.add(review.get("context_id") if isinstance(review.get("context_id"), str) else None)
         context_evidence.add(review.get("context_evidence") if isinstance(review.get("context_evidence"), str) else None)
         reads.add(review.get("evidence") if isinstance(review.get("evidence"), str) else None)
@@ -118,7 +143,7 @@ def review_errors(image: dict) -> list[str]:
                 and review.get("evidence") and review.get("observations")):
             errors.append(f'第{review["round"]}轮缺少实际独立审图记录')
     if len(contexts) != len(ordered) or len(context_evidence) != len(ordered) or len(reads) != len(ordered):
-        errors.append("多轮复用了上下文、隔离凭据或图像读取证据")
+        errors.append("多轮复用了上下文、创建凭据或图像读取证据")
     clean = ordered[-5:]
     if any(r.get("outcome") != "pass" for r in clean):
         errors.append("最新连续五轮仍有未通过或未知结论")
@@ -136,7 +161,7 @@ def main_review_errors(image: dict) -> list[str]:
             and review.get("image_sha256") == (image.get("identity") or {}).get("sha256")
             and review.get("batch_id") == (image.get("review_batch") or {}).get("batch_id")):
         return ["缺少主Agent对当前版本的实际复核"]
-    errors = context_errors(review)
+    errors = context_errors(review) + critical_review_errors(review)
     if not review.get("actual_reader"):
         errors.append("缺少主Agent后续复核的实际读图负责人")
     batch = image.get("review_batch") or {}

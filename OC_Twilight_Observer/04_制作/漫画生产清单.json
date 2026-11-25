@@ -39,7 +39,7 @@
       ],
       "previous_observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
       "previous_runtime_registration_verified": true,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot五轮后提交与复核后写作配置核验_20261125.json",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/允许记忆并主动质疑配置核验_20261125.json",
       "runtime_registration_verified": false,
       "configuration_readback_verified": true,
       "name": "未央复核后十篇故事与4K"
@@ -47,25 +47,29 @@
     "dot": {
       "name": "持续创作未央漫画",
       "frequency": "hourly",
-      "status": "dot_five_then_git_saved_reopened_verified",
+      "status": "active_challenge_task_saved_reopened_verified",
       "chat_messages_sent": 0,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot五轮后提交与复核后写作配置核验_20261125.json",
-      "observed_task_row": "持续创作未央漫画今天 13:43每小时",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/允许记忆并主动质疑配置核验_20261125.json",
+      "observed_task_row": "持续创作未央漫画今天 14:43每小时",
       "mode": "continuous_five_round_batches",
       "rereview_policy": {
         "execution_mode": "continuous_until_complete",
         "minimum_clean_rounds": 5,
         "fresh_context_each_round": true,
-        "no_attached_memory": true,
+        "no_attached_memory": false,
         "main_approval_required_before_image_git": false,
         "no_one_round_per_hour": true,
         "completed_versions_reaudit": "new_complete_batch_only_when_requested",
         "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
         "interruption_policy": "resume_same_incomplete_batch_after_actual_interruption_only",
         "first_execution_verified": false,
-        "image_git_decider": "Dot_after_five_clean_independent_rounds_and_resolved_issues"
+        "image_git_decider": "Dot_after_five_clean_independent_rounds_and_resolved_issues",
+        "memory_policy": "ambient_memory_allowed_record_exposure",
+        "decision_basis": "current_image_and_acceptance",
+        "active_challenge_required": true,
+        "prior_verdict_used_as_evidence": false
       },
-      "runtime_status": "actual_trial_failed_memory_isolation_and_clean_session_startup",
+      "runtime_status": "native_active_challenge_review_resume_pending",
       "runtime_validation": {
         "report": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/09_主Agent实跑验收.md",
         "source_dot_commit": "4f15f6acc3143c66e7de867128d272b7fbf00010",
@@ -106,7 +110,10 @@
     "focus",
     "observations",
     "outcome",
-    "issue_ids"
+    "issue_ids",
+    "decision_basis",
+    "prior_verdict_used_as_evidence",
+    "challenge_checks"
   ],
   "review_focuses": [
     "identity_outfit",
@@ -943,11 +950,11 @@
     }
   ],
   "runtime_limits": {
-    "five_round_execution": "failed_trial_qualified_rounds_0_of_5",
+    "five_round_execution": "active_challenge_trial_not_yet_verified",
     "4k_review_transport": "not_yet_verified",
     "unreviewed_images_in_git": "forbidden",
     "hourly_rereview_execution": "not_yet_verified",
-    "fresh_context_review_execution": "failed_spawn_injected_memory_and_clean_cli_startup_blocked",
+    "fresh_context_review_execution": "ambient_memory_no_longer_blocks_native_new_agents",
     "main_review_transport": "not_yet_verified",
     "review_then_stories_execution": "not_yet_verified",
     "manual_trial_20261125T053457Z": {
@@ -1514,19 +1521,24 @@
       "image_commit": null,
       "prior_records_preserved": true
     },
-    "last_main_runtime_audit": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/09_主Agent实跑验收.md"
+    "last_main_runtime_audit": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/09_主Agent实跑验收.md",
+    "memory_free_cli_required": false
   },
   "hourly_review_cycles": [],
   "review_policy": {
     "execution_mode": "continuous_until_complete",
     "minimum_clean_rounds": 5,
     "fresh_context_each_round": true,
-    "no_attached_memory": true,
+    "no_attached_memory": false,
     "main_approval_required_before_image_git": false,
     "no_one_round_per_hour": true,
     "completed_versions_reaudit": "new_complete_batch_only_when_requested",
     "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
-    "image_git_decider": "Dot_after_five_clean_independent_rounds_and_resolved_issues"
+    "image_git_decider": "Dot_after_five_clean_independent_rounds_and_resolved_issues",
+    "memory_policy": "ambient_memory_allowed_record_exposure",
+    "decision_basis": "current_image_and_acceptance",
+    "active_challenge_required": true,
+    "prior_verdict_used_as_evidence": false
   },
   "daily_production_policy": {
     "sequence": [

@@ -32,11 +32,11 @@ class GateTests(unittest.TestCase):
                 "reviewer_role": "independent_reviewer", "batch_id": "batch-v2", **self.fresh_context(number),
                 "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
                 "opened_image": True, "reviewed_at": "2026-11-25T09:00:00+08:00",
-                "evidence": f"fixture-read-{number}", "observations": "fixture only", "outcome": "pass"})
+                "evidence": f"fixture-read-{number}", "observations": "fixture only", "outcome": "pass", **self.critical_check()})
         self.image["main_review"] = {"reviewer": "main", "actual_reader": "fixture-final-agent", "outcome": "pass",
             "batch_id": "batch-v2", "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
             "opened_image": True, "evidence": "fixture-final-read", "reviewed_at": "2026-11-25T09:00:00+08:00",
-            "observations": "fixture only", "reviewed_through_round": 5, **self.fresh_context("final")}
+            "observations": "fixture only", "reviewed_through_round": 5, **self.fresh_context("final"), **self.critical_check()}
         self.image["release_decision"] = None
         self.data = {"schema_version": 1, "stories": [{"story_id": "story", "page_count": 1, "base_image_ids": ["page"], "final_4k_image_ids": []}],
                      "images": [self.image], "issues": []}
@@ -46,6 +46,12 @@ class GateTests(unittest.TestCase):
         return {"context_mode": "fresh_subagent", "context_id": f"fixture-context-{number}",
                 "context_evidence": f"fixture-spawn-{number}", "history_inherited": False,
                 "memory_attached": False, "previous_reviews_visible": False, "kb_used": False}
+
+    @staticmethod
+    def critical_check():
+        return {"decision_basis": "current_image_and_acceptance", "prior_verdict_used_as_evidence": False,
+                "challenge_checks": [{"question": "fixture countercheck", "location": "panel 1",
+                                      "observation": "fixture only, no visual quality asserted", "result": "pass"}]}
 
     def test_complete_records_allow_base_image_gate_but_do_not_claim_visual_review(self):
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
@@ -94,12 +100,37 @@ class GateTests(unittest.TestCase):
             review["context_id"] = "shared-context"
         self.assertTrue(gate.image_gate(self.data, self.image, self.root))
 
-    def test_memory_history_or_previous_verdict_exposure_blocks_review(self):
-        for field in ["history_inherited", "memory_attached", "previous_reviews_visible", "kb_used"]:
+    def test_ambient_memory_or_visible_prior_verdict_does_not_block_actual_review(self):
+        for field in ["history_inherited", "memory_attached", "previous_reviews_visible"]:
             with self.subTest(field=field):
-                self.image["dot_reviews"][0][field] = True
-                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+                for value in (True, None):
+                    self.image["dot_reviews"][0][field] = value
+                    self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
                 self.image["dot_reviews"][0][field] = False
+
+    def test_active_kb_lookup_and_false_context_metadata_are_rejected(self):
+        self.image["dot_reviews"][0]["kb_used"] = True
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        self.image["dot_reviews"][0]["kb_used"] = False
+        self.image["dot_reviews"][0]["memory_attached"] = "false"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_agreeing_with_prior_pass_without_current_basis_is_rejected(self):
+        self.image["dot_reviews"][0]["prior_verdict_used_as_evidence"] = True
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_challenge_requires_current_picture_location_and_observation(self):
+        self.image["dot_reviews"][0]["challenge_checks"] = []
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        self.image["dot_reviews"][0].update(self.critical_check())
+        self.image["dot_reviews"][0]["challenge_checks"][0]["observation"] = ""
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_pass_cannot_ignore_failed_or_uncertain_countercheck(self):
+        for result in ("fail", "uncertain"):
+            with self.subTest(result=result):
+                self.image["dot_reviews"][0]["challenge_checks"][0]["result"] = result
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
 
     def test_claiming_fresh_context_without_creation_evidence_is_rejected(self):
         self.image["dot_reviews"][0]["context_evidence"] = ""
