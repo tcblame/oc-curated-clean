@@ -31,10 +31,22 @@
     "dot": {
       "name": "持续创作未央漫画",
       "frequency": "hourly",
-      "status": "new_description_saved_reopened_verified",
+      "status": "hourly_generation_and_rereview_saved_reopened_verified",
       "chat_messages_sent": 0,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/日更漫画任务配置核验_20261125.json",
-      "observed_task_row": "持续创作未央漫画今天 11:43每小时"
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot每小时生成与复核更新_20261125.json",
+      "observed_task_row": "持续创作未央漫画今天 12:43每小时",
+      "mode": "generate_repair_and_rereview_each_hour",
+      "rereview_policy": {
+        "each_trigger": "generate_or_repair_and_rereview_current_images",
+        "scope": "all_readable_current_manifest_image_versions",
+        "include_after_five_passes": true,
+        "continue_without_new_generation": true,
+        "exclude_superseded_or_archived": true,
+        "preserve_previous_review_evidence": true,
+        "new_issue_reopens_release_gate": true,
+        "unfinished_coverage": "resume_cursor_next_trigger_without_claiming_full_review",
+        "first_execution_verified": false
+      }
     }
   },
   "quality_priority": true,
@@ -864,6 +876,8 @@
   "runtime_limits": {
     "five_round_execution": "not_yet_verified",
     "4k_review_transport": "not_yet_verified",
-    "unreviewed_images_in_git": "forbidden"
-  }
+    "unreviewed_images_in_git": "forbidden",
+    "hourly_rereview_execution": "not_yet_verified"
+  },
+  "hourly_review_cycles": []
 }

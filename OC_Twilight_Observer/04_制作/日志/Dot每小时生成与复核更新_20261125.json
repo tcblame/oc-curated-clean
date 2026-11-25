@@ -1,0 +1,49 @@
+{
+  "change_id": "DOT-HOURLY-REREVIEW-20261125",
+  "confirmed_date": "2026-11-25",
+  "user_requirement": "复核可以一直复核，把原每小时生成漫画任务改成对照清单生成并重新审核一遍",
+  "before": {
+    "frequency": "1",
+    "task_row": "持续创作未央漫画今天 12:43每小时",
+    "name": "持续创作未央漫画",
+    "description_chars": 1835
+  },
+  "after": {
+    "frequency_after": "1",
+    "description_chars": 2238,
+    "saved_reopened_matches": true,
+    "activation_changed": false,
+    "chat_messages_sent": 0,
+    "new_task_created": false,
+    "name": "持续创作未央漫画",
+    "actual_hourly_review_execution_verified": false,
+    "hourly_schedule_preserved": true,
+    "manual_run_triggered": false,
+    "parent_model_calls": 0,
+    "task_row_after": "持续创作未央漫画今天 12:43每小时"
+  },
+  "task_template": "OC_Twilight_Observer/04_制作/模板/Dot漫画创作任务补充.md",
+  "policy": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
+  "source_of_production_state": "OC_Twilight_Observer/04_制作/漫画生产清单.json",
+  "verification_scope": "仅已保存任务说明的独立回读与每小时频率；不是执行过图片复核的证明",
+  "normalization": "编辑器会折叠换行，逐个非空白字符一致；不宣称段落换行完全保留",
+  "existing_five_round_release_gate_retained": true,
+  "new_hourly_review_records_written": 0,
+  "prior_unrelated_change_preserved": "OC_Twilight_Observer/04_制作/经验/生图经验.jsonl",
+  "requirement_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/用户要求与分工.md",
+  "remote_manifest_merge": {
+    "source_commit": "cd7f00e466ab81e7e914330cb8ec98b722292d94",
+    "preserved_unchanged_collections": [
+      "images",
+      "issues",
+      "stories",
+      "characters",
+      "handoffs"
+    ],
+    "preserved_other_schedules": [
+      "stories",
+      "main_review"
+    ],
+    "only_current_dot_configuration_changed": true
+  }
+}
