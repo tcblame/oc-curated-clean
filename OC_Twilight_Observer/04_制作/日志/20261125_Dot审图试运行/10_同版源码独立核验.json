@@ -1,0 +1,54 @@
+[
+  {
+    "path": "codex-rs/runtime-agent-instance/src/installation_id.rs",
+    "tag": "rust-v0.172.0-alpha.2",
+    "blob_matches": true,
+    "html_url": "https://github.com/openai/codex/blob/rust-v0.172.0-alpha.2/codex-rs/runtime-agent-instance/src/installation_id.rs",
+    "excerpt": [
+      "14: use tokio::fs;",
+      "15: use uuid::Uuid;",
+      "16: ",
+      "17: const INSTALLATION_ID_FILENAME: &str = \"installation_id\";",
+      "18: ",
+      "19: pub async fn resolve_installation_id(codex_home: &AbsolutePathBuf) -> Result<String> {",
+      "20:     let path = codex_home.join(INSTALLATION_ID_FILENAME);",
+      "21:     fs::create_dir_all(codex_home).await?;",
+      "22:     tokio::task::spawn_blocking(move || {",
+      "23:         let mut options = OpenOptions::new();",
+      "24:         options.read(true).write(true).create(true);",
+      "25: ",
+      "26:         #[cfg(unix)]",
+      "27:         {",
+      "28:             options.mode(0o644);",
+      "29:         }",
+      "30: ",
+      "31:         let mut file = options.open(&path)?;",
+      "32:         file.lock_shared()?;"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server/src/in_process.rs",
+    "tag": "rust-v0.172.0-alpha.2",
+    "blob_matches": true,
+    "html_url": "https://github.com/openai/codex/blob/rust-v0.172.0-alpha.2/codex-rs/app-server/src/in_process.rs",
+    "excerpt": [
+      "537:     let auth_manager = bootstrap::configure(",
+      "538:         &config_manager,",
+      "539:         &mut args.config,",
+      "540:         args.enable_codex_api_key_env,",
+      "541:     )",
+      "542:     .await?;",
+      "543:     let channel_capacity = args.channel_capacity.max(1);",
+      "544:     let installation_id = resolve_installation_id(&args.config.codex_home).await?;",
+      "545:     let (client_tx, mut client_rx) = mpsc::channel::<InProcessClientMessage>(channel_capacity);",
+      "546:     let (event_tx, event_rx) = mpsc::channel::<InProcessServerEvent>(channel_capacity);",
+      "547:     let thread_permissions_reader = ThreadPermissionsReader::default();",
+      "548:     let thread_manager = Arc::clone(&thread_permissions_reader.thread_manager);",
+      "549: ",
+      "550:     let runtime_handle = tokio::spawn(async move {",
+      "551:         let (outgoing_tx, outgoing_rx) = mpsc::channel::<OutgoingEnvelope>(channel_capacity);",
+      "552:         let runtime_auth_slot = args",
+      "553:             .config"
+    ]
+  }
+]
