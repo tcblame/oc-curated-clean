@@ -23,9 +23,10 @@ class GateTests(unittest.TestCase):
         self.image = {"image_id": "page", "story_id": "story", "version": "v2", "path": image.name,
                       "identity": {"bytes": stat.st_size, "sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
                                    "host": socket.gethostname(), "mtime_ns": stat.st_mtime_ns},
-                      "dot_reviews": []}
+                      "dot_reviews": [], "dot_repairs": []}
         self.image["review_batch"] = {"batch_id": "batch-v2", "image_version": "v2",
-            "image_sha256": self.image["identity"]["sha256"], "execution_mode": "continuous_until_complete",
+            "image_sha256": self.image["identity"]["sha256"], "execution_mode": "continuous_review_repair",
+            "start_image_version": "v2", "start_image_sha256": self.image["identity"]["sha256"], "budget_id": "fixture-budget",
             "status": "completed", "completed_at": "2026-11-25T09:00:00+08:00"}
         for number, focus in enumerate(sorted(gate.FOCUSES), 1):
             self.image["dot_reviews"].append({"round": number, "focus": focus, "reviewer": f"fixture-agent-{number}",
@@ -33,6 +34,7 @@ class GateTests(unittest.TestCase):
                 "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
                 "opened_image": True, "reviewed_at": "2026-11-25T09:00:00+08:00",
                 "evidence": f"fixture-read-{number}", "observations": "fixture only", "outcome": "pass", **self.critical_check()})
+        self.image["dot_repairs"] = [self.no_repair(r) for r in self.image["dot_reviews"]]
         self.image["main_review"] = {"reviewer": "main", "actual_reader": "fixture-final-agent", "outcome": "pass",
             "batch_id": "batch-v2", "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
             "opened_image": True, "evidence": "fixture-final-read", "reviewed_at": "2026-11-25T09:00:00+08:00",
@@ -52,6 +54,35 @@ class GateTests(unittest.TestCase):
         return {"decision_basis": "current_image_and_acceptance", "prior_verdict_used_as_evidence": False,
                 "challenge_checks": [{"question": "fixture countercheck", "location": "panel 1",
                                       "observation": "fixture only, no visual quality asserted", "result": "pass"}]}
+
+    @staticmethod
+    def no_repair(review):
+        return {"batch_id": review["batch_id"], "round": review["round"], "action": "no_repair_needed",
+                "input_version": review["image_version"], "input_sha256": review["image_sha256"],
+                "output_version": review["image_version"], "output_sha256": review["image_sha256"],
+                "review_evidence": review["evidence"], "completed_at": review["reviewed_at"],
+                "evidence": f"fixture-no-repair-{review['round']}"}
+
+    def first_round_image_repair(self):
+        old_digest = self.image["identity"]["sha256"]
+        file = self.root / self.image["path"]
+        file.write_bytes(b"repaired fixture, still no visual quality asserted")
+        stat = file.stat()
+        digest = hashlib.sha256(file.read_bytes()).hexdigest()
+        self.image.update(version="v3", identity={"bytes": stat.st_size, "sha256": digest,
+                          "host": socket.gethostname(), "mtime_ns": stat.st_mtime_ns})
+        self.image["review_batch"].update(image_version="v3", image_sha256=digest)
+        self.image["dot_reviews"][0].update(outcome="fail", issue_ids=["repair-target"])
+        self.image["dot_reviews"][0]["challenge_checks"][0]["result"] = "fail"
+        for r in self.image["dot_reviews"][1:]:
+            r.update(image_version="v3", image_sha256=digest)
+        self.image["dot_repairs"] = [self.no_repair(r) for r in self.image["dot_reviews"]]
+        self.image["dot_repairs"][0].update(action="repaired", target="image", output_version="v3",
+            output_sha256=digest, tool="imagegen", tool_receipt="fixture-model-call", prompt_path="fixture.txt",
+            budget_id="fixture-budget", addressed_issue_ids=["repair-target"], evidence="fixture-repair")
+        self.data["issues"] = [{"issue_id": "repair-target", "image_ids": ["page"], "resolutions": {
+            "page": {"status": "resolved", "verified_version": "v3", "evidence": "fixture-final-review"}}}]
+        return old_digest
 
     def test_complete_records_allow_base_image_gate_but_do_not_claim_visual_review(self):
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
@@ -148,17 +179,75 @@ class GateTests(unittest.TestCase):
         self.image["main_review"]["context_id"] = self.image["dot_reviews"][0]["context_id"]
         self.assertTrue(gate.story_gate(self.data, "story", self.root))
 
-    def test_resolved_uncertainty_keeps_history_and_requires_five_new_clean_rounds(self):
+    def test_acceptance_repair_keeps_failed_history_without_resetting_five_rounds(self):
         self.image["dot_reviews"][0].update(outcome="fail", issue_ids=["uncertainty"])
+        self.image["dot_repairs"][0].update(action="repaired", target="acceptance",
+            source_revision_before="brief-v1", source_revision_after="brief-v2",
+            addressed_issue_ids=["uncertainty"], evidence="fixture-source-correction")
         self.data["issues"] = [{"issue_id": "uncertainty", "image_ids": ["page"], "resolutions": {
             "page": {"status": "resolved", "verified_version": "v2", "evidence": "fixture-resolution"}}}]
-        for n, focus in enumerate(sorted(gate.FOCUSES), 6):
-            review = copy.deepcopy(self.image["dot_reviews"][n-6])
-            review.update(round=n, focus=focus, reviewer=f"fixture-agent-{n}", outcome="pass",
-                          evidence=f"fixture-read-{n}", **self.fresh_context(n))
-            review.pop("issue_ids", None)
-            self.image["dot_reviews"].append(review)
-        self.image["main_review"]["reviewed_through_round"] = 10
+        self.assertEqual(len(self.image["dot_reviews"]), 5)
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+
+    def test_image_repair_advances_next_input_without_resetting_rounds(self):
+        self.first_round_image_repair()
+        self.assertEqual(len(self.image["dot_reviews"]), 5)
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+
+    def test_missing_repair_record_blocks_next_round(self):
+        self.image["dot_repairs"].pop(0)
+        self.assertTrue(gate.review_errors(self.image))
+
+    def test_next_round_cannot_review_image_from_before_repair(self):
+        old_digest = self.first_round_image_repair()
+        self.image["dot_reviews"][1].update(image_version="v2", image_sha256=old_digest)
+        self.assertTrue(gate.review_errors(self.image))
+
+    def test_image_repair_requires_actual_model_receipt(self):
+        self.first_round_image_repair()
+        self.image["dot_repairs"][0].pop("tool_receipt")
+        self.assertTrue(gate.review_errors(self.image))
+
+    def test_next_review_must_wait_until_repair_finished(self):
+        self.image["dot_repairs"][0]["completed_at"] = "2026-11-25T09:00:01+08:00"
+        self.assertTrue(gate.review_errors(self.image))
+
+    def test_fifth_round_repair_cannot_release_unreviewed_new_image(self):
+        review = self.image["dot_reviews"][-1]
+        review.update(outcome="fail")
+        review["challenge_checks"][0]["result"] = "fail"
+        digest = hashlib.sha256(b"unreviewed final fixture").hexdigest()
+        self.image["dot_repairs"][-1].update(action="repaired", target="image", output_version="v3",
+            output_sha256=digest, tool="imagegen", tool_receipt="fixture-last-repair", prompt_path="fixture.txt",
+            budget_id="fixture-budget", addressed_issue_ids=["last-issue"])
+        self.image["version"] = "v3"
+        self.image["identity"]["sha256"] = digest
+        self.image["review_batch"].update(image_version="v3", image_sha256=digest)
+        self.assertTrue(any("最后修改" in e for e in gate.review_errors(self.image)))
+
+    def test_extra_review_can_confirm_fifth_repair_without_restarting_five_rounds(self):
+        last = self.image["dot_reviews"][-1]
+        last.update(outcome="fail", issue_ids=["last-repair"])
+        last["challenge_checks"][0]["result"] = "fail"
+        file = self.root / self.image["path"]
+        file.write_bytes(b"last repaired fixture, no visual assertion")
+        stat = file.stat()
+        digest = hashlib.sha256(file.read_bytes()).hexdigest()
+        self.image.update(version="v3", identity={"bytes": stat.st_size, "sha256": digest,
+            "host": socket.gethostname(), "mtime_ns": stat.st_mtime_ns})
+        self.image["review_batch"].update(image_version="v3", image_sha256=digest)
+        self.image["dot_repairs"][-1].update(action="repaired", target="image", output_version="v3",
+            output_sha256=digest, tool="imagegen", tool_receipt="fixture-last-call", prompt_path="fixture.txt",
+            budget_id="fixture-budget", addressed_issue_ids=["last-repair"])
+        review = copy.deepcopy(last)
+        review.update(round=6, image_version="v3", image_sha256=digest, outcome="pass",
+                      evidence="fixture-read-6", **self.fresh_context(6), **self.critical_check())
+        review.pop("issue_ids")
+        self.image["dot_reviews"].append(review)
+        self.image["dot_repairs"].append(self.no_repair(review))
+        self.data["issues"] = [{"issue_id": "last-repair", "image_ids": ["page"], "resolutions": {
+            "page": {"status": "resolved", "verified_version": "v3", "evidence": "fixture-read-6"}}}]
+        self.assertEqual(len(self.image["dot_reviews"]), 6)
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
 
     def test_later_main_review_must_cover_additional_round(self):
@@ -166,6 +255,7 @@ class GateTests(unittest.TestCase):
         review.update(round=6, focus=self.image["dot_reviews"][0]["focus"],
                       evidence="fixture-read-6", **self.fresh_context(6))
         self.image["dot_reviews"].append(review)
+        self.image["dot_repairs"].append(self.no_repair(review))
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
         self.assertTrue(gate.story_gate(self.data, "story", self.root))
 

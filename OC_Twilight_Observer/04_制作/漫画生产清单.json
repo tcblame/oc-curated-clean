@@ -39,7 +39,7 @@
       ],
       "previous_observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
       "previous_runtime_registration_verified": true,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/允许记忆并主动质疑配置核验_20261125.json",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/逐轮审后修复配置核验_20261125.json",
       "runtime_registration_verified": false,
       "configuration_readback_verified": true,
       "name": "未央复核后十篇故事与4K"
@@ -47,14 +47,13 @@
     "dot": {
       "name": "持续创作未央漫画",
       "frequency": "hourly",
-      "status": "active_challenge_task_saved_reopened_verified",
+      "status": "review_repair_task_saved_reopened_verified",
       "chat_messages_sent": 0,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/允许记忆并主动质疑配置核验_20261125.json",
-      "observed_task_row": "持续创作未央漫画今天 14:43每小时",
-      "mode": "continuous_five_round_batches",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/逐轮审后修复配置核验_20261125.json",
+      "observed_task_row": "持续创作未央漫画今天 16:43每小时",
+      "mode": "continuous_review_repair",
       "rereview_policy": {
-        "execution_mode": "continuous_until_complete",
-        "minimum_clean_rounds": 5,
+        "execution_mode": "continuous_review_repair",
         "fresh_context_each_round": true,
         "no_attached_memory": false,
         "main_approval_required_before_image_git": false,
@@ -63,31 +62,46 @@
         "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
         "interruption_policy": "resume_same_incomplete_batch_after_actual_interruption_only",
         "first_execution_verified": false,
-        "image_git_decider": "Dot_after_five_clean_independent_rounds_and_resolved_issues",
+        "image_git_decider": "Dot_after_at_least_five_review_repair_rounds_final_image_pass_and_resolved_issues",
         "memory_policy": "ambient_memory_allowed_record_exposure",
         "decision_basis": "current_image_and_acceptance",
         "active_challenge_required": true,
-        "prior_verdict_used_as_evidence": false
+        "prior_verdict_used_as_evidence": false,
+        "first_execution_scope": "new_contract_pending_actual_review_repair_cycles",
+        "minimum_review_repair_rounds": 5,
+        "repair_before_next_review": true,
+        "reset_after_image_repair": false,
+        "latest_output_requires_actual_review": true,
+        "no_repair_only_after_actual_pass": true
       },
-      "runtime_status": "native_active_challenge_review_resume_pending",
+      "runtime_status": "review_repair_cycles_pending_actual_execution",
       "runtime_validation": {
-        "report": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/09_主Agent实跑验收.md",
-        "source_dot_commit": "4f15f6acc3143c66e7de867128d272b7fbf00010",
-        "existing_task_run_now_verified": true,
-        "task_id": "6afd0ba7d8a88191b83d92a7b29a86d8",
-        "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-25T05:34:57.662085+00:00",
-        "actual_independent_agents_created": 1,
-        "qualified_rounds": 0,
+        "review_repair_cycles_verified": false,
         "required_rounds": 5,
+        "actual_new_cycles": 0,
         "image_commits_observed": 0,
-        "zip_original_identity_verified": true,
-        "production_workflow_verified": false,
-        "schedule_changed": false
-      }
+        "previous_readonly_trial_not_counted": true,
+        "status": "pending_actual_execution_of_new_contract"
+      },
+      "runtime_validation_history": [
+        {
+          "report": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/09_主Agent实跑验收.md",
+          "source_dot_commit": "4f15f6acc3143c66e7de867128d272b7fbf00010",
+          "existing_task_run_now_verified": true,
+          "task_id": "6afd0ba7d8a88191b83d92a7b29a86d8",
+          "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-25T05:34:57.662085+00:00",
+          "actual_independent_agents_created": 1,
+          "qualified_rounds": 0,
+          "required_rounds": 5,
+          "image_commits_observed": 0,
+          "zip_original_identity_verified": true,
+          "production_workflow_verified": false,
+          "schedule_changed": false
+        }
+      ]
     }
   },
   "quality_priority": true,
-  "minimum_dot_review_rounds_per_current_version": 5,
   "story_text_owner": "DeepSeek",
   "story_instruction": "尽量有人味，说人话，贴合现实",
   "review_record_fields": [
@@ -857,7 +871,7 @@
         "formal_review_completed": false,
         "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
       },
-      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v003_审修.json",
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第01页_提示词_v001.txt",
       "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
       "review_batch": {
@@ -908,7 +922,11 @@
       "height": 1536,
       "trial_only": true,
       "transport": "off_git_verified_zip_original",
-      "release_eligible": false
+      "release_eligible": false,
+      "baseline_layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "repair_preparation_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第01页审修分镜说明_v003.md",
+      "next_action": "Start a new continuous_review_repair batch from verified original, round1 audit with v003 inputs then actually repair before round2; keep historical readonly trial unchanged",
+      "dot_repairs": []
     },
     {
       "image_id": "DS20261124-FOURLEGS-P02",
@@ -1775,10 +1793,30 @@
           }
         ]
       }
+    },
+    {
+      "handoff_id": "DOT-P01-REVIEW-REPAIR-20261125",
+      "scope": "DS20261124-FOURLEGS-P01",
+      "state": "text_prepared_actual_repairs_pending",
+      "task_id": "DS_TWO_STORIES_20261124",
+      "budget_id": "DS_TWO_STORIES_20261124",
+      "budget_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/审核/原生调用预算.json",
+      "complete_request_fact_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/审核/原生调用历史合并_20261125.jsonl",
+      "historical_fact_sources": [
+        "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/审核/原生调用事实.jsonl",
+        "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/审核/漫画_v002/原生调用事实.jsonl"
+      ],
+      "historical_requests_verified": 19,
+      "new_image_edit_allowance": 5,
+      "total_authorized_requests": 24,
+      "images_uploaded": 0,
+      "image_calls_started": 0,
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v003_审修.json",
+      "old_readonly_rounds_counted_as_new_cycles": false
     }
   ],
   "runtime_limits": {
-    "five_round_execution": "active_challenge_trial_executed_5_image_not_released",
+    "five_round_execution": "historical_readonly_five_not_review_repair_cycles",
     "4k_review_transport": "not_yet_verified",
     "unreviewed_images_in_git": "forbidden",
     "hourly_rereview_execution": "not_yet_verified",
@@ -2436,23 +2474,28 @@
           "visual_quality_verified_by_this_tool": false
         }
       }
-    }
+    },
+    "review_repair_execution": "not_yet_verified"
   },
   "hourly_review_cycles": [],
   "review_policy": {
-    "execution_mode": "continuous_until_complete",
-    "minimum_clean_rounds": 5,
+    "execution_mode": "continuous_review_repair",
     "fresh_context_each_round": true,
     "no_attached_memory": false,
     "main_approval_required_before_image_git": false,
     "no_one_round_per_hour": true,
     "completed_versions_reaudit": "new_complete_batch_only_when_requested",
     "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
-    "image_git_decider": "Dot_after_five_clean_independent_rounds_and_resolved_issues",
+    "image_git_decider": "Dot_after_at_least_five_review_repair_rounds_final_image_pass_and_resolved_issues",
     "memory_policy": "ambient_memory_allowed_record_exposure",
     "decision_basis": "current_image_and_acceptance",
     "active_challenge_required": true,
-    "prior_verdict_used_as_evidence": false
+    "prior_verdict_used_as_evidence": false,
+    "minimum_review_repair_rounds": 5,
+    "repair_before_next_review": true,
+    "reset_after_image_repair": false,
+    "latest_output_requires_actual_review": true,
+    "no_repair_only_after_actual_pass": true
   },
   "daily_production_policy": {
     "sequence": [
@@ -2471,5 +2514,35 @@
     "unreadable_due_images_block_review_completion": true,
     "empty_due_scope_may_complete_after_check": true
   },
-  "daily_cycles": []
+  "daily_cycles": [],
+  "repair_record_fields": [
+    "batch_id",
+    "round",
+    "input_version",
+    "input_sha256",
+    "output_version",
+    "output_sha256",
+    "review_evidence",
+    "completed_at",
+    "evidence",
+    "action",
+    "addressed_issue_ids",
+    "target",
+    "tool",
+    "tool_receipt",
+    "prompt_path",
+    "budget_id",
+    "source_revision_before",
+    "source_revision_after"
+  ],
+  "repair_record_optional_fields": "action-specific: no_repair_needed has unchanged identity; image repair requires tool/receipt/prompt/budget; acceptance correction requires actual source revisions",
+  "minimum_dot_review_repair_rounds_per_batch": 5,
+  "review_scope_clarifications": [
+    {
+      "effective_date": "2026-11-25",
+      "scope": "DS20261124-FOURLEGS-P01",
+      "source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v003_审修.json",
+      "rule": "DS wording unchanged; no P05 invented bag-support or P06 shoe-putting action; P04 both white ankle socks remain, no compulsory bare heel; P03 thermos and P04 balloon require actual pixel repair/verification"
+    }
+  ]
 }

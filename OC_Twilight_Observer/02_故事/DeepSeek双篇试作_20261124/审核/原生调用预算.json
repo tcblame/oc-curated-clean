@@ -1,0 +1,82 @@
+{
+  "task_id": "DS_TWO_STORIES_20261124",
+  "budget_id": "DS_TWO_STORIES_20261124",
+  "authorization_quote": "让ds给你讲故事，特别是对话什么的，你只负责拆为分镜和生图，做两份给我看看",
+  "authorization_date": "2026-11-24",
+  "story_api_calls_completed": 6,
+  "model": "deepseek-flash",
+  "image_provider": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "planned_deliverables": [
+    {
+      "story": "四条腿",
+      "source_version": "v002",
+      "pages": 6,
+      "panels": 36
+    },
+    {
+      "story": "三枝",
+      "source_version": "v002",
+      "pages": 7,
+      "panels": 42
+    }
+  ],
+  "authorized_image_attempts": 24,
+  "image_attempts_started": 19,
+  "image_outputs_completed": 19,
+  "remaining_image_attempts": 5,
+  "status": "p01_review_repair_authorized_pending_native_calls",
+  "notes": "两篇13页和4张场景母版共17次已完成；同一任务旧稿2次合计19次，无重复生图。页数与合辑完成，已知成图差异随稿交用户裁决，不称硬项全部通过。",
+  "previous_v001_plan": [
+    {
+      "story": "四条腿",
+      "pages": 1,
+      "panels": 8
+    },
+    {
+      "story": "三枝",
+      "pages": 1,
+      "panels": 8
+    }
+  ],
+  "scene_plates_planned": 4,
+  "extensions": [
+    {
+      "date": "2026-11-24",
+      "additional_attempts": 17,
+      "new_cumulative_authorized_total": 19,
+      "basis": "用户明确要求按已认可新版篇幅完成对应完整漫画；数量由完整页表的13页与4张必要场景母版推导，每项一次，不虚称用户逐字报了17这个数字。",
+      "user_quote": "这种挺好的啊，你再根据篇幅去分镜，分镜之后做成对应篇幅的漫画",
+      "evidence": "漫画_v002/用户确认_新版故事与完整漫画.json",
+      "prior_feedback_reconciliation": "此前旧稿退回所对应的默认追加额度包含在本次完整制作范围内，不重复叠加、计费或重置任务ID。"
+    },
+    {
+      "date": "2026-11-25",
+      "additional_attempts": 5,
+      "new_cumulative_authorized_total": 24,
+      "basis": "按本次用户要求当前页执行五轮审修、每轮最多一次原生编辑推导；用户没有逐字报API次数。本额度仅当前第01页既有稿返修，不用于生成新故事/人物/其他页，不强制用完。",
+      "user_quote": "应该是每完成一轮都要执行一次修复，然后继续完成审核，直到5轮结束",
+      "scope_image_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "provider": "OpenAI built-in imagegen",
+      "previous_total_verified_from": [
+        "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/审核/原生调用事实.jsonl",
+        "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/审核/漫画_v002/原生调用事实.jsonl"
+      ],
+      "new_calls_started_at_authorization": 0
+    }
+  ],
+  "current_design_panels": 79,
+  "observed_model_panels": 82,
+  "review_repair_scope": {
+    "image_ids": [
+      "DS20261124-FOURLEGS-P01"
+    ],
+    "max_new_native_attempts": 5,
+    "history_merged_ledger": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/审核/原生调用历史合并_20261125.jsonl",
+    "historical_attempts_verified": 19,
+    "rewrite_history_or_reset_budget": false,
+    "new_image_requests_are_real_only": true
+  }
+}

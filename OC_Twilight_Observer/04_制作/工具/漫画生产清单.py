@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -34,8 +35,9 @@ def check_manifest(data: dict) -> list[str]:
     stories = {s["story_id"] for s in data["stories"]}
     images = {i["image_id"] for i in data["images"]}
     for image in data["images"]:
-        if not isinstance(image.get("dot_reviews", []), list) or any(not isinstance(r, dict) for r in image.get("dot_reviews", [])):
-            errors.append(f'{image["image_id"]}: 审核记录必须为对象列表')
+        for field in ("dot_reviews", "dot_repairs"):
+            if not isinstance(image.get(field, []), list) or any(not isinstance(r, dict) for r in image.get(field, [])):
+                errors.append(f'{image["image_id"]}: {field}必须为对象列表')
         for field in ("review_batch", "main_review", "release_decision"):
             if image.get(field) is not None and not isinstance(image[field], dict):
                 errors.append(f'{image["image_id"]}: {field}必须为对象')
@@ -109,46 +111,110 @@ def critical_review_errors(review: dict) -> list[str]:
     return errors
 
 
+def review_time(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return result if result.tzinfo is not None else None
+    except ValueError:
+        return None
+
+
 def review_errors(image: dict) -> list[str]:
-    version = image.get("version")
-    digest = (image.get("identity") or {}).get("sha256")
     batch = image.get("review_batch") or {}
     batch_id = batch.get("batch_id")
-    if not (batch_id and batch.get("image_version") == version and batch.get("image_sha256") == digest
-            and batch.get("execution_mode") == "continuous_until_complete"):
-        return ["缺少绑定当前版本的连续完整审核批次，不能跨批次累计五轮"]
-    reviews = image.get("dot_reviews", [])
-    current = [r for r in reviews if r.get("image_version") == version and r.get("image_sha256") == digest
-               and r.get("batch_id") == batch_id]
-    errors = []
-    if batch.get("status") != "completed" or not batch.get("completed_at"):
-        errors.append("当前连续审核批次尚未完成，不能使用以前的五轮放行")
-    numbers = [r.get("round") for r in current]
+    digest = (image.get("identity") or {}).get("sha256")
+    if not (batch_id and batch.get("image_version") == image.get("version")
+            and batch.get("image_sha256") == digest
+            and batch.get("execution_mode") == "continuous_review_repair"):
+        return ["缺少当前图的连续审修批次；五份未返修的旧图报告不能放行"]
+    ordered = [r for r in image.get("dot_reviews", []) if r.get("batch_id") == batch_id]
+    repairs = [r for r in image.get("dot_repairs", []) if r.get("batch_id") == batch_id]
+    numbers = [r.get("round") for r in ordered]
     if any(type(n) is not int or n < 1 for n in numbers) or len(set(numbers)) != len(numbers):
-        return errors + ["审核轮次缺失或重复"]
-    ordered = sorted(current, key=lambda r: r["round"])
+        return ["审核轮次缺失或重复"]
+    ordered.sort(key=lambda r: r["round"])
+    errors = []
     if [r["round"] for r in ordered] != list(range(1, len(ordered) + 1)):
-        errors.append("当前批次轮次不连续")
+        errors.append("当前审修批次轮次不连续")
     if len(ordered) < 5:
-        errors.append("当前连续批次不足五轮，不能用旧批次补齐")
-    contexts, context_evidence, reads = set(), set(), set()
+        errors.append("当前批次不足五轮审修，改图不重置轮次但不能借旧批次补齐")
+    if batch.get("status") != "completed" or not batch.get("completed_at"):
+        errors.append("当前审修批次未完成")
+    repair_numbers = [r.get("round") for r in repairs]
+    if (any(type(n) is not int or n < 1 for n in repair_numbers)
+            or len(set(repair_numbers)) != len(repair_numbers)
+            or set(repair_numbers) != set(numbers)):
+        errors.append("每轮必须对应一份实际修复、无需修复或阻塞记录")
+    repair_map = {r["round"]: r for r in repairs if type(r.get("round")) is int}
+    version, sha = batch.get("start_image_version"), batch.get("start_image_sha256")
+    if not version or not sha:
+        errors.append("缺少审修链起始图片版本及身份")
+    contexts, creations, reads = set(), set(), set()
+    previous_fix_time = None
     for review in ordered:
-        errors += [f'第{review["round"]}轮: {e}' for e in context_errors(review)]
-        errors += [f'第{review["round"]}轮: {e}' for e in critical_review_errors(review)]
+        n = review["round"]
+        errors += [f"第{n}轮: {e}" for e in context_errors(review) + critical_review_errors(review)]
         contexts.add(review.get("context_id") if isinstance(review.get("context_id"), str) else None)
-        context_evidence.add(review.get("context_evidence") if isinstance(review.get("context_evidence"), str) else None)
+        creations.add(review.get("context_evidence") if isinstance(review.get("context_evidence"), str) else None)
         reads.add(review.get("evidence") if isinstance(review.get("evidence"), str) else None)
         if not (review.get("reviewer") and review.get("reviewer_role") == "independent_reviewer"
-                and review.get("opened_image") is True and review.get("reviewed_at")
-                and review.get("evidence") and review.get("observations")):
-            errors.append(f'第{review["round"]}轮缺少实际独立审图记录')
-    if len(contexts) != len(ordered) or len(context_evidence) != len(ordered) or len(reads) != len(ordered):
+                and review.get("opened_image") is True and review.get("evidence") and review.get("observations")):
+            errors.append(f"第{n}轮缺少实际独立审图记录")
+        if not isinstance(review.get("outcome"), str) or review["outcome"] not in {"pass", "fail", "uncertain"}:
+            errors.append(f"第{n}轮结论无效")
+        if (review.get("image_version"), review.get("image_sha256")) != (version, sha):
+            errors.append(f"第{n}轮没有审上一轮修复后的图，不能继续审旧版本")
+        seen_at = review_time(review.get("reviewed_at"))
+        if seen_at is None or (previous_fix_time is not None and seen_at < previous_fix_time):
+            errors.append(f"第{n}轮必须在上一轮修复完成后实际审图")
+        repair = repair_map.get(n)
+        if repair is None:
+            continue
+        fixed_at = review_time(repair.get("completed_at"))
+        if (fixed_at is None or (seen_at is not None and fixed_at < seen_at)
+                or not repair.get("evidence") or repair.get("review_evidence") != review.get("evidence")):
+            errors.append(f"第{n}轮缺少绑定本轮审图的真实修复完成凭据")
+        if (repair.get("input_version"), repair.get("input_sha256")) != (version, sha):
+            errors.append(f"第{n}轮修复输入版本与审图不一致")
+        output = repair.get("output_version"), repair.get("output_sha256")
+        action = repair.get("action")
+        if action == "repaired":
+            if not repair.get("addressed_issue_ids"):
+                errors.append(f"第{n}轮返修未关联本轮问题")
+            if repair.get("target") == "image":
+                if (not all(isinstance(x, str) and x.strip() for x in output)
+                        or output[0] == version or output[1] == sha
+                        or not all(repair.get(k) for k in ("tool", "tool_receipt", "prompt_path", "budget_id"))
+                        or not batch.get("budget_id") or repair.get("budget_id") != batch["budget_id"]):
+                    errors.append(f"第{n}轮缺少实际改图、新版身份、提示词或模型调用凭据")
+            elif repair.get("target") == "acceptance":
+                if (output != (version, sha) or not repair.get("source_revision_before")
+                        or not repair.get("source_revision_after")
+                        or repair["source_revision_before"] == repair["source_revision_after"]):
+                    errors.append(f"第{n}轮资料修正必须有真实前后版本，不能冒充像素返修")
+            else:
+                errors.append(f"第{n}轮修复目标须为image或acceptance")
+        elif action == "no_repair_needed":
+            if review.get("outcome") != "pass" or output != (version, sha):
+                errors.append(f"第{n}轮有问题或改了图，不能记无需修复")
+        else:
+            errors.append(f"第{n}轮修复尚未完成，不能跳过修复进入下一轮")
+        version, sha = output
+        previous_fix_time = fixed_at
+    if len(contexts) != len(ordered) or len(creations) != len(ordered) or len(reads) != len(ordered):
         errors.append("多轮复用了上下文、创建凭据或图像读取证据")
-    clean = ordered[-5:]
-    if any(r.get("outcome") != "pass" for r in clean):
-        errors.append("最新连续五轮仍有未通过或未知结论")
-    if not FOCUSES.issubset({r.get("focus") for r in clean}):
-        errors.append("最新连续五轮检查范围不完整")
+    if not FOCUSES.issubset({r.get("focus") for r in ordered if isinstance(r.get("focus"), str)}):
+        errors.append("本批次五类审核范围未覆盖")
+    if (version, sha) != (image.get("version"), digest):
+        errors.append("审修链最终输出不是当前图片")
+    if ordered:
+        last = ordered[-1]
+        last_fix = repair_map.get(last["round"], {})
+        if (last.get("outcome") != "pass" or last_fix.get("action") != "no_repair_needed"
+                or (last.get("image_version"), last.get("image_sha256")) != (image.get("version"), digest)):
+            errors.append("最后修改后的当前图尚未实际复核通过，不能凭第五轮返修后直接提交")
     return errors
 
 
@@ -176,7 +242,7 @@ def main_review_errors(image: dict) -> list[str]:
 
 
 def image_gate(data: dict, image: dict, root: Path, *, require_main: bool = False) -> list[str]:
-    # Dot完成五轮即可提交；主Agent后续复核仅用于基础页进入4K等后续阶段。
+    # Dot至少完成五轮审修且最终版实际复核通过才可提交；主Agent之后复核。
     errors = identity_errors(image, root) + review_errors(image)
     for issue in data.get("issues", []):
         if image["image_id"] not in issue.get("image_ids", []):
@@ -188,7 +254,7 @@ def image_gate(data: dict, image: dict, root: Path, *, require_main: bool = Fals
     batch_id = (image.get("review_batch") or {}).get("batch_id")
     issues = {i["issue_id"] for i in data.get("issues", [])}
     for review in image.get("dot_reviews", []):
-        if review.get("batch_id") == batch_id and review.get("image_version") == image.get("version") and review.get("outcome") != "pass":
+        if review.get("batch_id") == batch_id and review.get("outcome") != "pass":
             linked = review.get("issue_ids", [])
             if not linked or any(i not in issues for i in linked):
                 errors.append("未通过的轮次缺少可追溯的问题条目")
