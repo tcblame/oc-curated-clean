@@ -83,7 +83,12 @@
         "previous_readonly_trial_not_counted": true,
         "status": "completed_with_passing_current_version",
         "actual_new_reviews": 5,
-        "actual_image_calls": 2
+        "actual_image_calls": 2,
+        "source_dot_commit": "401418fbf23c57c163612fcda1582bdd7800fb07",
+        "main_execution_evidence_report": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/12_逐轮审修/04_实际执行验收.md",
+        "main_execution_evidence_checks": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/12_逐轮审修/03_主Agent实际审修独立核验.json",
+        "main_evidence_checked_at": "2026-11-25T08:46:26.077327+00:00",
+        "main_visual_review_performed": false
       },
       "runtime_validation_history": [
         {
@@ -225,7 +230,9 @@
       "path": "在制/四条腿/P01/P01_edit2.png",
       "identity": {
         "bytes": 2710155,
-        "sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d"
+        "sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+        "host": "tcblame",
+        "mtime_ns": 1795596351999738300
       },
       "dot_reviews": [
         {
@@ -1379,16 +1386,17 @@
         "reason": "Verified continuous audit/repair",
         "atomic_submission_scope": "single_in_production_base_page_not_gallery_or_4k",
         "published_path": "在制/四条腿/P01/P01_edit2.png",
-        "main_followup": "independent main Agent visual review pending"
+        "main_followup": "independent main Agent visual review pending",
+        "image_git_commit": "401418fbf23c57c163612fcda1582bdd7800fb07"
       },
       "width": 1024,
       "height": 1536,
       "trial_only": false,
-      "transport": "off_git_verified_zip_original",
+      "transport": "git_verified_current_page",
       "release_eligible": true,
       "baseline_layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "repair_preparation_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第01页审修分镜说明_v003.md",
-      "next_action": "Passed current page. Publish single in-production page after gates; main Agent independently reviews afterward. Whole-story and 4K not yet accepted.",
+      "next_action": "Await later independent main visual review of the committed current page; other pages and whole-story 4K remain pending",
       "dot_repairs": [
         {
           "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
@@ -2534,7 +2542,7 @@
     }
   ],
   "runtime_limits": {
-    "five_round_execution": "historical_readonly_five_not_review_repair_cycles",
+    "five_round_execution": "verified_P01_five_actual_review_repair_cycles_2_native_edits_final_pass",
     "4k_review_transport": "not_yet_verified",
     "unreviewed_images_in_git": "forbidden",
     "hourly_rereview_execution": "not_yet_verified",
@@ -3193,7 +3201,8 @@
         }
       }
     },
-    "review_repair_execution": "verified_pass"
+    "review_repair_execution": "verified_pass",
+    "production_image_release": "one_in_production_page_committed_by_Dot_after_gates; main_visual_review_whole_story_and_4k_pending"
   },
   "hourly_review_cycles": [],
   "review_policy": {

@@ -1,0 +1,133 @@
+{
+  "observed_at": "2026-11-25T08:46:26.077327+00:00",
+  "source_dot_commit": "401418fbf23c57c163612fcda1582bdd7800fb07",
+  "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+  "minimum_rounds": 5,
+  "actual_reviews": 5,
+  "actual_repair_stages": 5,
+  "actual_native_edits": 2,
+  "passing_reviews": 3,
+  "rounds": [
+    {
+      "round": 1,
+      "reviewer": "/root/fourlegs_repair_r1",
+      "fresh_fork_none": true,
+      "opened_image_at": "2026-11-25T08:22:59.134Z",
+      "review_reported_at": "2026-11-25T08:22:59.134Z",
+      "input_version": "v002_legacy_trial_readonly",
+      "outcome": "fail",
+      "repair_action": "repaired",
+      "repair_completed_at": "2026-11-25T08:26:38.754Z",
+      "output_version": "v003_r01",
+      "challenge_checks": 7,
+      "ambient_memory": true
+    },
+    {
+      "round": 2,
+      "reviewer": "/root/fourlegs_repair_r2",
+      "fresh_fork_none": true,
+      "opened_image_at": "2026-11-25T08:27:17.989Z",
+      "review_reported_at": "2026-11-25T08:28:23.840Z",
+      "input_version": "v003_r01",
+      "outcome": "fail",
+      "repair_action": "repaired",
+      "repair_completed_at": "2026-11-25T08:30:07.541Z",
+      "output_version": "v003_r02",
+      "challenge_checks": 7,
+      "ambient_memory": true
+    },
+    {
+      "round": 3,
+      "reviewer": "/root/fourlegs_repair_r3",
+      "fresh_fork_none": true,
+      "opened_image_at": "2026-11-25T08:30:44.549Z",
+      "review_reported_at": "2026-11-25T08:31:34.438Z",
+      "input_version": "v003_r02",
+      "outcome": "pass",
+      "repair_action": "no_repair_needed",
+      "repair_completed_at": "2026-11-25T08:31:48.715Z",
+      "output_version": "v003_r02",
+      "challenge_checks": 6,
+      "ambient_memory": true
+    },
+    {
+      "round": 4,
+      "reviewer": "/root/fourlegs_repair_r4",
+      "fresh_fork_none": true,
+      "opened_image_at": "2026-11-25T08:32:12.981Z",
+      "review_reported_at": "2026-11-25T08:33:09.752Z",
+      "input_version": "v003_r02",
+      "outcome": "pass",
+      "repair_action": "no_repair_needed",
+      "repair_completed_at": "2026-11-25T08:33:24.820Z",
+      "output_version": "v003_r02",
+      "challenge_checks": 6,
+      "ambient_memory": true
+    },
+    {
+      "round": 5,
+      "reviewer": "/root/fourlegs_repair_r5",
+      "fresh_fork_none": true,
+      "opened_image_at": "2026-11-25T08:33:45.820Z",
+      "review_reported_at": "2026-11-25T08:34:44.771Z",
+      "input_version": "v003_r02",
+      "outcome": "pass",
+      "repair_action": "no_repair_needed",
+      "repair_completed_at": "2026-11-25T08:34:59.966Z",
+      "output_version": "v003_r02",
+      "challenge_checks": 6,
+      "ambient_memory": true
+    }
+  ],
+  "version_chain_valid": true,
+  "review_after_actual_previous_repair_valid": true,
+  "creation_records_distinct_and_fork_none": true,
+  "review_errors": [],
+  "image_identity_errors": [],
+  "final_image": {
+    "path": "/mnt/d/th/oc-curated/在制/四条腿/P01/P01_edit2.png",
+    "version": "v003_r02",
+    "bytes": 2710155,
+    "mtime_ns": 1795596351999738300,
+    "sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "purpose": "Dot通过的模型返修在制页；等待主Agent后续独立视觉复核，非4K"
+  },
+  "final_output_really_read_in_rounds": [
+    3,
+    4,
+    5
+  ],
+  "main_visual_review_performed": false,
+  "parent_full_image_reads": 0,
+  "dot_producer_preflight_reads": 2,
+  "historical_readonly_five_not_counted": true,
+  "pixel_quality_certified_by_this_evidence_audit": false,
+  "intermediate_images_committed": false,
+  "new_image_files_in_source_commit": [
+    "在制/四条腿/P01/P01_edit2.png"
+  ],
+  "local_dot_review_gate": {
+    "exit_code": 0,
+    "result": {
+      "ok": true,
+      "gate": "dot-review",
+      "stories": 2,
+      "images": 13,
+      "errors": [],
+      "visual_quality_verified_by_this_tool": false
+    }
+  },
+  "budget": {
+    "task_id": "DS_TWO_STORIES_20261124",
+    "budget_id": "DS_TWO_STORIES_20261124",
+    "authorized_image_attempts": 24,
+    "image_attempts_started": 21,
+    "image_outputs_completed": 21,
+    "remaining_image_attempts": 3
+  },
+  "ledger_events": 42
+}
