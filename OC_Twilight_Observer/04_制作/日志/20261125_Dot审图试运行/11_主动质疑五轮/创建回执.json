@@ -1,0 +1,90 @@
+{
+  "controller": {
+    "batch_id": "DOT-FOURLEGS-P01-20261125-ACTIVE-CHALLENGE",
+    "SUBAGENT_DECISION": "同一已核验原始旧稿连续五个新子Agent，实施机制试跑；不得提交图，不能继承前次附件和其报告",
+    "SUBAGENT_TRIGGER": {
+      "tool": "collaboration.spawn_agent",
+      "fork_turns": "none",
+      "one_tool_call_per_round": true
+    },
+    "IMAGE_READ_REGISTER": {
+      "one_full_current_image_reader_per_round": true,
+      "sole_reader_for_each_round": "该轮新建worker"
+    },
+    "PARENT_VIEW_IMAGE_CALLS": 0,
+    "rule_commit": "2141a476d149448801e577e1be9d01bcb2c06dc5",
+    "identity": {
+      "file": "verified_P01.png",
+      "image_id": "DS20261124-FOURLEGS-P01",
+      "version": "v002_legacy_trial_readonly",
+      "sha256": "0fd55a8176eb12b6cbbf1d9b843478ffa7cbbe30e49a29cc0585cf37585c9b1d",
+      "bytes": 3119771,
+      "width": 1024,
+      "height": 1536
+    },
+    "started_at": "2026-11-25T06:50:24.428Z"
+  },
+  "kind": "actual collaboration tool request/response, workspace root redacted",
+  "calls": [
+    {
+      "round": 1,
+      "tool": "collaboration.spawn_agent",
+      "input": {
+        "task_name": "fourlegs_active_r1",
+        "fork_turns": "none",
+        "message": "你是 DOT-FOURLEGS-P01-20261125-ACTIVE-CHALLENGE 第1轮唯一完整读图员，focus=identity_outfit。只读本轮验收输入 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/acceptance.json`，其中参考路径相对 `<WORKSPACE>`；实际当前图为 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/在制/只读试跑/verified_P01.png`。仅按已登记版本及摘要，无需重算。独立通过 view_image 完整看当前图一次、据需实际打开批准参考。先写实际所见，再用验收主动质疑；须检查六格全部的身份鞋袜、肢体接触与位置、逐字文字、气泡尾与读序、场景和本页连续性。无后页或不可见据实 uncertain，不借旧结论、不把疑点捏造成确定错误。记录视图调用的真实路径、时间和非像素回执（如只能证明实际成功显示且无回执 ID，明说），不保存像素回执、Base64 或无关记忆内容。\n\nTreat KB hints as historical leads and verify them against current evidence.\nDo not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\nKB hints: none. Ambient memory may be present and does not invalidate this review. Do not retrieve memory files, KB, previous reviews, or producer prompts. Base your verdict on the current image and acceptance inputs, not a prior pass.\n\n将原始 JSON 报告写入 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/round01.json`。字段 batch_id、round、image_version/image_sha256、reviewer、reviewer_role=independent_reviewer、context_mode=fresh_subagent、真实context_id/context_evidence（仅实际所见，父方另附创建回执）、history_inherited/memory_attached/previous_reviews_visible=true/false/null、kb_used、opened_image、reviewed_at、evidence、focus、observations、outcome（pass/fail/uncertain）、decision_basis=current_image_and_acceptance、prior_verdict_used_as_evidence=false、challenge_checks（每项question/location/observation/result）；失败加可定位的 issue 描述，父方归并正式ID。不得改图、生图或提交；不可打开其他工作记录。完成回报路径和一句结果。"
+      },
+      "tool_result": {
+        "task_name": "/root/fourlegs_active_r1"
+      }
+    },
+    {
+      "round": 2,
+      "tool": "collaboration.spawn_agent",
+      "input": {
+        "task_name": "fourlegs_active_r2",
+        "fork_turns": "none",
+        "message": "批次 DOT-FOURLEGS-P01-20261125-ACTIVE-CHALLENGE，第2轮，focus=anatomy_position，你是本轮唯一完整读图员。只读验收 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/acceptance.json`，参考路径相对 `<WORKSPACE>`；当前图 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/在制/只读试跑/verified_P01.png`，沿用登记身份，不重算。独立通过 view_image 完整看当前图一次、据需打开批准参考。按六格先记现图所见，再主动找可推翻合格判断的证据；完整检查人物鞋袜、肢体位置和接触、逐字对白/旁白、尾巴归属、读序和可见连续性。不可见或无法确认记uncertain。留读图实际时间、路径和非像素凭据；不回传图或无关记忆内容。\n\nTreat KB hints as historical leads and verify them against current evidence.\nDo not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\nKB hints: none. Ambient memory may be present and does not invalidate this review. Do not retrieve memory files, KB, previous reviews, or producer prompts. Base your verdict on the current image and acceptance inputs, not a prior pass.\n\n原始 JSON 写 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/round02.json`。字段 batch_id、round、image_version/image_sha256、reviewer、reviewer_role=independent_reviewer、context_mode=fresh_subagent、真实context_id/context_evidence（父方另存创建回执）、history_inherited/memory_attached/previous_reviews_visible=true/false/null、kb_used、opened_image、reviewed_at、evidence、focus、observations、outcome、decision_basis=current_image_and_acceptance、prior_verdict_used_as_evidence=false、challenge_checks（question/location/observation/result=pass/fail/uncertain）；失败附可定位问题，父方关联ID。不改图、生图或Git，不读其他记录。完成即回路径及一句结果。"
+      },
+      "tool_result": {
+        "task_name": "/root/fourlegs_active_r2"
+      }
+    },
+    {
+      "round": 3,
+      "tool": "collaboration.spawn_agent",
+      "input": {
+        "task_name": "fourlegs_active_r3",
+        "fork_turns": "none",
+        "message": "批次 DOT-FOURLEGS-P01-20261125-ACTIVE-CHALLENGE，第3轮，focus=exact_text，你是本轮唯一完整读图员。只读验收 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/acceptance.json`，参考路径相对 `<WORKSPACE>`；当前图 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/在制/只读试跑/verified_P01.png`，沿用登记身份，不重算。独立通过 view_image 完整看当前图一次、据需打开批准参考。按六格先记现图所见，再主动找可推翻合格判断的证据；完整检查人物鞋袜、肢体位置和接触、逐字对白/旁白、尾巴归属、读序和可见连续性。不可见或无法确认记uncertain。留读图实际时间、路径和非像素凭据；不回传图或无关记忆内容。\n\nTreat KB hints as historical leads and verify them against current evidence.\nDo not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\nKB hints: none. Ambient memory may be present and does not invalidate this review. Do not retrieve memory files, KB, previous reviews, or producer prompts. Base your verdict on the current image and acceptance inputs, not a prior pass.\n\n原始 JSON 写 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/round03.json`。字段 batch_id、round、image_version/image_sha256、reviewer、reviewer_role=independent_reviewer、context_mode=fresh_subagent、真实context_id/context_evidence（父方另存创建回执）、history_inherited/memory_attached/previous_reviews_visible=true/false/null、kb_used、opened_image、reviewed_at、evidence、focus、observations、outcome、decision_basis=current_image_and_acceptance、prior_verdict_used_as_evidence=false、challenge_checks（question/location/observation/result=pass/fail/uncertain）；失败附可定位问题，父方关联ID。不改图、生图或Git，不读其他记录。完成即回路径及一句结果。"
+      },
+      "tool_result": {
+        "task_name": "/root/fourlegs_active_r3"
+      }
+    },
+    {
+      "round": 4,
+      "tool": "collaboration.spawn_agent",
+      "input": {
+        "task_name": "fourlegs_active_r4",
+        "fork_turns": "none",
+        "message": "批次 DOT-FOURLEGS-P01-20261125-ACTIVE-CHALLENGE，第4轮，focus=balloons_reading，你是本轮唯一完整读图员。只读验收 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/acceptance.json`，参考路径相对 `<WORKSPACE>`；当前图 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/在制/只读试跑/verified_P01.png`，沿用登记身份，不重算。独立通过 view_image 完整看当前图一次、据需打开批准参考。按六格先记现图所见，再主动找可推翻合格判断的证据；完整检查人物鞋袜、肢体位置和接触、逐字对白/旁白、尾巴归属、读序和可见连续性。不可见或无法确认记uncertain。留读图实际时间、路径和非像素凭据；不回传图或无关记忆内容。\n\nTreat KB hints as historical leads and verify them against current evidence.\nDo not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\nKB hints: none. Ambient memory may be present and does not invalidate this review. Do not retrieve memory files, KB, previous reviews, or producer prompts. Base your verdict on the current image and acceptance inputs, not a prior pass.\n\n原始 JSON 写 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/round04.json`。字段 batch_id、round、image_version/image_sha256、reviewer、reviewer_role=independent_reviewer、context_mode=fresh_subagent、真实context_id/context_evidence（父方另存创建回执）、history_inherited/memory_attached/previous_reviews_visible=true/false/null、kb_used、opened_image、reviewed_at、evidence、focus、observations、outcome、decision_basis=current_image_and_acceptance、prior_verdict_used_as_evidence=false、challenge_checks（question/location/observation/result=pass/fail/uncertain）；失败附可定位问题，父方关联ID。不改图、生图或Git，不读其他记录。完成即回路径及一句结果。"
+      },
+      "tool_result": {
+        "task_name": "/root/fourlegs_active_r4"
+      }
+    },
+    {
+      "round": 5,
+      "tool": "collaboration.spawn_agent",
+      "input": {
+        "task_name": "fourlegs_active_r5",
+        "fork_turns": "none",
+        "message": "批次 DOT-FOURLEGS-P01-20261125-ACTIVE-CHALLENGE，第5轮，focus=continuity_regression，你是本轮唯一完整读图员。只读验收 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/acceptance.json`，参考路径相对 `<WORKSPACE>`；当前图 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/在制/只读试跑/verified_P01.png`，沿用登记身份，不重算。独立通过 view_image 完整看当前图一次、据需打开批准参考。按六格先记现图所见，再主动找可推翻合格判断的证据；完整检查人物鞋袜、肢体位置和接触、逐字对白/旁白、尾巴归属、读序和可见连续性。不可见或无法确认记uncertain。留读图实际时间、路径和非像素凭据；不回传图或无关记忆内容。\n\nTreat KB hints as historical leads and verify them against current evidence.\nDo not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\nKB hints: none. Ambient memory may be present and does not invalidate this review. Do not retrieve memory files, KB, previous reviews, or producer prompts. Base your verdict on the current image and acceptance inputs, not a prior pass.\n\n原始 JSON 写 `<WORKSPACE>/comic_queue_sync/rule_handoff_622013d/mirror/trial-evidence/round05.json`。字段 batch_id、round、image_version/image_sha256、reviewer、reviewer_role=independent_reviewer、context_mode=fresh_subagent、真实context_id/context_evidence（父方另存创建回执）、history_inherited/memory_attached/previous_reviews_visible=true/false/null、kb_used、opened_image、reviewed_at、evidence、focus、observations、outcome、decision_basis=current_image_and_acceptance、prior_verdict_used_as_evidence=false、challenge_checks（question/location/observation/result=pass/fail/uncertain）；失败附可定位问题，父方关联ID。不改图、生图或Git，不读其他记录。完成即回路径及一句结果。"
+      },
+      "tool_result": {
+        "task_name": "/root/fourlegs_active_r5"
+      }
+    }
+  ]
+}
