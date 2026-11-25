@@ -1,0 +1,91 @@
+{
+  "user_annotation_id": "abc5bef8-3db1-485a-8782-6cd80c8a89e1",
+  "effective_date": "2026-11-25",
+  "observed_at_utc": "2026-11-25T09:41:36.896547+00:00",
+  "contract": {
+    "primary_review_repair_rounds": 5,
+    "max_repair_round": 5,
+    "review_after_each_edit": "immediate_full_image_new_agent",
+    "final_same_version_consecutive_full_passes": 3,
+    "extra_checks_after_five": "confirmation_only_no_more_repair",
+    "unfixed_after_five": "abandon_current_presentation_wait_next_day_main_description_iteration",
+    "same_day_new_batch_cannot_bypass": true,
+    "next_day_timezone": "Asia/Shanghai",
+    "story_or_characters_abandoned": false,
+    "main_presign_required": false,
+    "budget_reset": false
+  },
+  "code_commits": [
+    "e67924f",
+    "6a460ee"
+  ],
+  "tests": {
+    "passed": 44,
+    "command": "python3 -m unittest discover -s OC_Twilight_Observer/04_制作/工具/tests -p test_漫画生产清单.py",
+    "covers": [
+      "under_three_current_passes",
+      "old_version_passes",
+      "partial_review",
+      "repair_after_five",
+      "failed_confirmation_after_five",
+      "same_day_batch_rename",
+      "next_day_main_real_description_revision",
+      "new_review_after_description_iteration",
+      "Asia_Shanghai_calendar_boundary"
+    ]
+  },
+  "existing_P01_revalidation": {
+    "exit_code": 0,
+    "result": {
+      "ok": true,
+      "gate": "dot-review",
+      "stories": 2,
+      "images": 13,
+      "errors": [],
+      "visual_quality_verified_by_this_tool": false
+    },
+    "version": "v003_r02",
+    "final_pass_rounds": [
+      3,
+      4,
+      5
+    ],
+    "actual_review_records_modified": false,
+    "new_review_agents": 0,
+    "new_image_reads": 0
+  },
+  "dot_task": {
+    "manual_run_triggered": false,
+    "new_task_created": false,
+    "activation_changed": false,
+    "duplicate_scheduler_windows": 1,
+    "readback_scope": "existing task opened afresh; description/name/frequency plus refreshed task rows",
+    "actual_hourly_review_execution_verified": false,
+    "name": "持续创作未央漫画",
+    "task_row_after": "持续创作未央漫画今天 17:43每小时",
+    "frequency_after": "1",
+    "saved_reopened_matches": true,
+    "description_chars": 3573,
+    "parent_model_calls": 0,
+    "chat_messages_sent": 0,
+    "hourly_schedule_preserved": true
+  },
+  "main_09_config": {
+    "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
+    "prompt_matches_template": true,
+    "description_iteration_before_DS_stories": true,
+    "non_prompt_fields_preserved": true,
+    "status": "ACTIVE",
+    "rrule": "FREQ=DAILY;BYHOUR=9;BYMINUTE=0;BYSECOND=0",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "max",
+    "standalone_20_status": "PAUSED",
+    "new_automation_created": false,
+    "actual_next_day_iteration_run": false
+  },
+  "new_story_calls": 0,
+  "new_image_calls": 0,
+  "five_failed_rounds_abandon_branch_actually_run": false,
+  "next_day_iteration_actually_run": false,
+  "source_of_current_visual_evidence": "401418fbf23c57c163612fcda1582bdd7800fb07 preserved; new settings do not relabel prior evidence"
+}

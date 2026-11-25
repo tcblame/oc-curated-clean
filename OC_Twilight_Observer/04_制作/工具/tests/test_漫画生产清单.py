@@ -52,6 +52,7 @@ class GateTests(unittest.TestCase):
     @staticmethod
     def critical_check():
         return {"decision_basis": "current_image_and_acceptance", "prior_verdict_used_as_evidence": False,
+                "review_scope": "full_image", "checked_categories": sorted(gate.FOCUSES),
                 "challenge_checks": [{"question": "fixture countercheck", "location": "panel 1",
                                       "observation": "fixture only, no visual quality asserted", "result": "pass"}]}
 
@@ -63,7 +64,7 @@ class GateTests(unittest.TestCase):
                 "review_evidence": review["evidence"], "completed_at": review["reviewed_at"],
                 "evidence": f"fixture-no-repair-{review['round']}"}
 
-    def first_round_image_repair(self):
+    def image_repair_in_round(self, number=1):
         old_digest = self.image["identity"]["sha256"]
         file = self.root / self.image["path"]
         file.write_bytes(b"repaired fixture, still no visual quality asserted")
@@ -72,12 +73,12 @@ class GateTests(unittest.TestCase):
         self.image.update(version="v3", identity={"bytes": stat.st_size, "sha256": digest,
                           "host": socket.gethostname(), "mtime_ns": stat.st_mtime_ns})
         self.image["review_batch"].update(image_version="v3", image_sha256=digest)
-        self.image["dot_reviews"][0].update(outcome="fail", issue_ids=["repair-target"])
-        self.image["dot_reviews"][0]["challenge_checks"][0]["result"] = "fail"
-        for r in self.image["dot_reviews"][1:]:
+        self.image["dot_reviews"][number - 1].update(outcome="fail", issue_ids=["repair-target"])
+        self.image["dot_reviews"][number - 1]["challenge_checks"][0]["result"] = "fail"
+        for r in self.image["dot_reviews"][number:]:
             r.update(image_version="v3", image_sha256=digest)
         self.image["dot_repairs"] = [self.no_repair(r) for r in self.image["dot_reviews"]]
-        self.image["dot_repairs"][0].update(action="repaired", target="image", output_version="v3",
+        self.image["dot_repairs"][number - 1].update(action="repaired", target="image", output_version="v3",
             output_sha256=digest, tool="imagegen", tool_receipt="fixture-model-call", prompt_path="fixture.txt",
             budget_id="fixture-budget", addressed_issue_ids=["repair-target"], evidence="fixture-repair")
         self.data["issues"] = [{"issue_id": "repair-target", "image_ids": ["page"], "resolutions": {
@@ -190,7 +191,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
 
     def test_image_repair_advances_next_input_without_resetting_rounds(self):
-        self.first_round_image_repair()
+        self.image_repair_in_round()
         self.assertEqual(len(self.image["dot_reviews"]), 5)
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
 
@@ -199,12 +200,12 @@ class GateTests(unittest.TestCase):
         self.assertTrue(gate.review_errors(self.image))
 
     def test_next_round_cannot_review_image_from_before_repair(self):
-        old_digest = self.first_round_image_repair()
+        old_digest = self.image_repair_in_round()
         self.image["dot_reviews"][1].update(image_version="v2", image_sha256=old_digest)
         self.assertTrue(gate.review_errors(self.image))
 
     def test_image_repair_requires_actual_model_receipt(self):
-        self.first_round_image_repair()
+        self.image_repair_in_round()
         self.image["dot_repairs"][0].pop("tool_receipt")
         self.assertTrue(gate.review_errors(self.image))
 
@@ -225,30 +226,117 @@ class GateTests(unittest.TestCase):
         self.image["review_batch"].update(image_version="v3", image_sha256=digest)
         self.assertTrue(any("最后修改" in e for e in gate.review_errors(self.image)))
 
-    def test_extra_review_can_confirm_fifth_repair_without_restarting_five_rounds(self):
-        last = self.image["dot_reviews"][-1]
-        last.update(outcome="fail", issue_ids=["last-repair"])
-        last["challenge_checks"][0]["result"] = "fail"
-        file = self.root / self.image["path"]
-        file.write_bytes(b"last repaired fixture, no visual assertion")
-        stat = file.stat()
-        digest = hashlib.sha256(file.read_bytes()).hexdigest()
-        self.image.update(version="v3", identity={"bytes": stat.st_size, "sha256": digest,
-            "host": socket.gethostname(), "mtime_ns": stat.st_mtime_ns})
-        self.image["review_batch"].update(image_version="v3", image_sha256=digest)
-        self.image["dot_repairs"][-1].update(action="repaired", target="image", output_version="v3",
-            output_sha256=digest, tool="imagegen", tool_receipt="fixture-last-call", prompt_path="fixture.txt",
-            budget_id="fixture-budget", addressed_issue_ids=["last-repair"])
-        review = copy.deepcopy(last)
-        review.update(round=6, image_version="v3", image_sha256=digest, outcome="pass",
-                      evidence="fixture-read-6", **self.fresh_context(6), **self.critical_check())
-        review.pop("issue_ids")
+    def append_current_pass(self):
+        number = len(self.image["dot_reviews"]) + 1
+        review = copy.deepcopy(self.image["dot_reviews"][-1])
+        review.update(round=number, image_version=self.image["version"], image_sha256=self.image["identity"]["sha256"],
+                      outcome="pass", evidence=f"fixture-read-{number}",
+                      **self.fresh_context(number), **self.critical_check())
+        review.pop("issue_ids", None)
         self.image["dot_reviews"].append(review)
         self.image["dot_repairs"].append(self.no_repair(review))
-        self.data["issues"] = [{"issue_id": "last-repair", "image_ids": ["page"], "resolutions": {
-            "page": {"status": "resolved", "verified_version": "v3", "evidence": "fixture-read-6"}}}]
-        self.assertEqual(len(self.image["dot_reviews"]), 6)
+
+    def test_fifth_repair_needs_three_confirmation_reviews_without_more_repairs(self):
+        self.image_repair_in_round(5)
+        self.append_current_pass()
+        self.assertTrue(any("连续三次" in e for e in gate.image_gate(self.data, self.image, self.root)))
+        self.append_current_pass()
+        self.assertTrue(any("连续三次" in e for e in gate.image_gate(self.data, self.image, self.root)))
+        self.append_current_pass()
+        self.assertEqual(len(self.image["dot_reviews"]), 8)
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+
+    def test_last_version_cannot_borrow_old_passes_for_its_three_passes(self):
+        for repaired_in in (3, 4):
+            with self.subTest(repaired_in=repaired_in):
+                self.setUp()
+                self.image_repair_in_round(repaired_in)
+                self.assertTrue(any("连续三次" in e for e in gate.image_gate(self.data, self.image, self.root)))
+
+    def test_round_two_repair_then_three_full_current_passes_can_commit(self):
+        self.image_repair_in_round(2)
+        self.image["main_review"] = None
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+
+    def test_acceptance_change_also_resets_final_confirmation_streak(self):
+        self.image["dot_reviews"][3].update(outcome="fail")
+        self.image["dot_repairs"][3].update(action="repaired", target="acceptance",
+            source_revision_before="brief-v1", source_revision_after="brief-v2",
+            addressed_issue_ids=["uncertainty"], evidence="fixture-source-correction")
+        self.assertTrue(any("连续三次" in e for e in gate.review_errors(self.image)))
+
+    def test_sixth_repair_is_forbidden_even_when_followed_by_three_passes(self):
+        self.append_current_pass()
+        self.image_repair_in_round(6)
+        for _ in range(3):
+            self.append_current_pass()
+        self.assertTrue(any("五轮返修上限" in e for e in gate.image_gate(self.data, self.image, self.root)))
+
+    def test_problem_in_confirmation_after_five_abandons_the_approach(self):
+        self.append_current_pass()
+        self.image["dot_reviews"][-1]["outcome"] = "uncertain"
+        self.image["dot_repairs"][-1]["action"] = "blocked"
+        self.assertTrue(any("当前展示方案必须废弃" in e for e in gate.review_errors(self.image)))
+
+    def test_partial_review_is_not_a_full_confirmation_pass(self):
+        self.image["dot_reviews"][-1]["review_scope"] = "balloons_only"
+        self.assertTrue(any("完整审核" in e for e in gate.review_errors(self.image)))
+        self.image["dot_reviews"][-1]["review_scope"] = "full_image"
+        self.image["dot_reviews"][-1]["checked_categories"] = ["balloons_reading"]
+        self.assertTrue(any("五类验收项" in e for e in gate.review_errors(self.image)))
+
+    def test_abandoned_presentation_cannot_be_published_with_old_passes(self):
+        self.image["review_batch"]["presentation_status"] = "abandoned"
+        self.assertTrue(any("已废弃" in e for e in gate.review_errors(self.image)))
+
+    def next_day_iteration(self):
+        iteration = {"status": "description_ready", "iterated_by": "main",
+            "abandoned_at": "2026-11-25T17:00:00+08:00", "iterated_at": "2026-11-26T09:00:00+08:00",
+            "abandoned_batch_id": "abandoned-batch", "source_revision_before": "description-v1",
+            "source_revision_after": "description-v2", "evidence": "fixture-next-day-description"}
+        self.image["presentation_iteration"] = iteration
+        self.image["review_batch"].update(description_source_revision=iteration["source_revision_after"],
+            description_iteration_evidence=iteration["evidence"])
+        for review, repair in zip(self.image["dot_reviews"], self.image["dot_repairs"]):
+            review["reviewed_at"] = "2026-11-26T10:00:00+08:00"
+            repair["completed_at"] = review["reviewed_at"]
+        return iteration
+
+    def test_pending_description_iteration_cannot_be_bypassed_by_new_batch_id(self):
+        self.next_day_iteration()["status"] = "pending"
+        self.assertTrue(any("等待次日" in e for e in gate.review_errors(self.image)))
+
+    def test_same_day_description_change_cannot_restart_abandoned_presentation(self):
+        self.next_day_iteration()["iterated_at"] = "2026-11-25T19:00:00+08:00"
+        self.assertTrue(any("不能当日换名重跑" in e for e in gate.review_errors(self.image)))
+
+    def test_next_day_main_description_revision_allows_new_presentation(self):
+        self.next_day_iteration()
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+
+    def test_old_reviews_cannot_be_reused_after_next_day_description_revision(self):
+        self.next_day_iteration()
+        self.image["dot_reviews"][0]["reviewed_at"] = "2026-11-25T18:00:00+08:00"
+        self.assertTrue(any("描述实际修订后" in e for e in gate.review_errors(self.image)))
+
+    def test_future_dated_iteration_cannot_approve_earlier_reviews(self):
+        self.next_day_iteration()["iterated_at"] = "2026-11-27T09:00:00+08:00"
+        self.assertTrue(any("未来修订日期" in e for e in gate.review_errors(self.image)))
+
+    def test_iteration_requires_actual_changed_description_and_main_ownership(self):
+        iteration = self.next_day_iteration()
+        iteration["source_revision_after"] = iteration["source_revision_before"]
+        self.assertTrue(gate.review_errors(self.image))
+        iteration["source_revision_after"] = "description-v2"
+        iteration["iterated_by"] = "Dot"
+        self.assertTrue(gate.review_errors(self.image))
+
+    def test_next_day_means_asia_shanghai_calendar_day(self):
+        iteration = self.next_day_iteration()
+        iteration.update(abandoned_at="2026-11-25T15:50:00Z", iterated_at="2026-11-25T16:10:00Z")
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        iteration.update(abandoned_at="2026-11-24T20:00:00Z", iterated_at="2026-11-25T01:00:00Z")
+        self.assertTrue(any("不能当日换名重跑" in e for e in gate.review_errors(self.image)))
 
     def test_later_main_review_must_cover_additional_round(self):
         review = copy.deepcopy(self.image["dot_reviews"][0])
