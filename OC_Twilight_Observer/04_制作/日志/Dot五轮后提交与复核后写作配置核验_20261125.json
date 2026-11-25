@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-25",
+  "verified_at": "2026-11-25T12:59:36.579149+08:00",
+  "user_correction": "Dot后台连续五轮，每轮无历史上下文，全过且问题解决即可Git；主Agent之后复核，审完再DS十篇。",
+  "route": "非图片任务",
+  "code_commit": "f3a6fa3949fc29cde8f08e164e9eac6837eb428a",
+  "dot_existing_task": {
+    "frequency_after": "1",
+    "description_chars": 2053,
+    "saved_reopened_matches": true,
+    "activation_changed": false,
+    "chat_messages_sent": 0,
+    "new_task_created": false,
+    "name": "持续创作未央漫画",
+    "actual_hourly_review_execution_verified": false,
+    "hourly_schedule_preserved": true,
+    "manual_run_triggered": false,
+    "parent_model_calls": 0,
+    "task_row_after": "持续创作未央漫画今天 13:43每小时"
+  },
+  "native_task_configurations": [
+    {
+      "id": "weiyang-daily-stories",
+      "name": "未央每日十篇故事与分镜",
+      "status": "PAUSED",
+      "rrule": "FREQ=DAILY;BYHOUR=20;BYMINUTE=0;BYSECOND=0",
+      "model_preserved": true,
+      "reasoning_preserved": true,
+      "direct_config_write": true,
+      "parsed_readback_matches": true,
+      "prompt_matches_template": true,
+      "runtime_dispatch_verified": false,
+      "manual_run_triggered": false
+    },
+    {
+      "id": "weiyang-daily-review",
+      "name": "未央复核后十篇故事与4K",
+      "status": "ACTIVE",
+      "rrule": "FREQ=DAILY;BYHOUR=9;BYMINUTE=0;BYSECOND=0",
+      "model_preserved": true,
+      "reasoning_preserved": true,
+      "direct_config_write": true,
+      "parsed_readback_matches": true,
+      "prompt_matches_template": true,
+      "runtime_dispatch_verified": false,
+      "manual_run_triggered": false
+    }
+  ],
+  "sequence": [
+    "Dot五轮独立审核",
+    "Dot提交图片",
+    "主Agent后续复核",
+    "DS十篇及主Agent分镜",
+    "文字Git交接"
+  ],
+  "gate_regression_tests": {
+    "passed": 19,
+    "includes": [
+      "Dot五轮可在无main_review或release_decision时通过真实暂存入口",
+      "不足五轮、复用上下文或未解决问题仍拦截",
+      "基础图后续复核后可4K；新4K五轮通过不加主Agent预先签字"
+    ]
+  },
+  "production_records_preserved": true,
+  "actual_reviews_added": 0,
+  "new_images_uploaded": 0,
+  "DS_story_calls": 0,
+  "parent_image_model_calls": 0,
+  "subagents_spawned": 0,
+  "visual_execution_verified": false,
+  "review_then_stories_execution_verified": false,
+  "unrelated_existing_changes_preserved": [
+    "OC_Twilight_Observer/04_制作/经验/生图经验.jsonl"
+  ],
+  "private_evidence_dir": "/home/tcblame/.local/share/new-oc-audits/20261125-dot-five-before-main",
+  "dot_raw_receipt": "/mnt/c/Users/15875/AppData/Local/Temp/oc-dot-five-before-main-20261125/现场更新回执.json"
+}

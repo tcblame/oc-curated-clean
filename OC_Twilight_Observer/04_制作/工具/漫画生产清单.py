@@ -138,26 +138,20 @@ def main_review_errors(image: dict) -> list[str]:
         return ["缺少主Agent对当前版本的实际复核"]
     errors = context_errors(review)
     if not review.get("actual_reader"):
-        errors.append("缺少主Agent终审的实际读图负责人")
+        errors.append("缺少主Agent后续复核的实际读图负责人")
     batch = image.get("review_batch") or {}
     latest_round = max((r.get("round", 0) for r in image.get("dot_reviews", [])
                         if r.get("batch_id") == batch.get("batch_id") and type(r.get("round")) is int), default=0)
     if review.get("reviewed_through_round") != latest_round:
-        errors.append("主Agent终审未覆盖当前批次最新轮次")
+        errors.append("主Agent复核未覆盖当前批次最新轮次")
     contexts = {r.get("context_id") for r in image.get("dot_reviews", []) if r.get("batch_id") == batch.get("batch_id") and isinstance(r.get("context_id"), str)}
     if review.get("context_id") in contexts:
-        errors.append("主Agent终审复用了五轮中的上下文")
-    decision = image.get("release_decision") or {}
-    if not (decision.get("reviewer") == "main" and decision.get("decision") == "approved"
-            and decision.get("batch_id") == batch.get("batch_id") and decision.get("image_version") == image.get("version")
-            and decision.get("image_sha256") == (image.get("identity") or {}).get("sha256")
-            and decision.get("reviewed_through_round") == latest_round
-            and decision.get("reviewed_at") and decision.get("evidence") and decision.get("observations")):
-        errors.append("缺少主Agent针对当前完整批次的明确图片放行")
+        errors.append("主Agent复核复用了五轮中的上下文")
     return errors
 
 
-def image_gate(data: dict, image: dict, root: Path, *, require_main: bool = True) -> list[str]:
+def image_gate(data: dict, image: dict, root: Path, *, require_main: bool = False) -> list[str]:
+    # Dot完成五轮即可提交；主Agent后续复核仅用于基础页进入4K等后续阶段。
     errors = identity_errors(image, root) + review_errors(image)
     for issue in data.get("issues", []):
         if image["image_id"] not in issue.get("image_ids", []):
@@ -188,12 +182,14 @@ def story_gate(data: dict, story_id: str, root: Path, *, final: bool = False) ->
     errors = []
     if len(ids) != story.get("page_count") or len(ids) != len(set(ids)):
         return ["整篇最新页图未齐或页号重复"]
+    if final:
+        errors += story_gate(data, story_id, root)
     for iid in ids:
         image = images.get(iid)
         if not image:
             errors.append(f"{iid}: 图片未登记")
             continue
-        errors += [f"{iid}: {e}" for e in image_gate(data, image, root, require_main=True)]
+        errors += [f"{iid}: {e}" for e in image_gate(data, image, root, require_main=not final)]
         if final:
             width, height = image.get("width", 0), image.get("height", 0)
             if image.get("kind") != "4k" or max(width, height) < 3840 or image.get("render_method") != "model_rerender":

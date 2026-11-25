@@ -11,43 +11,59 @@
   "schedule": {
     "timezone": "Asia/Shanghai",
     "stories": {
-      "time": "20:00",
+      "time": null,
       "count": 10,
-      "status": "runtime_schedule_visible_after_direct_config_write",
+      "status": "independent_20:00_paused_and_chained_after_review_config_readback_verified",
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-stories/automation.toml",
       "first_run_verified": false,
-      "observed_task_row": "未央每日十篇故事与分镜今天 20时每天 20:00",
-      "runtime_registration_verified": true
+      "previous_independent_time": "20:00",
+      "trigger": "after_actual_main_review_completed",
+      "orchestrator_config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
+      "previous_observed_task_row": "未央每日十篇故事与分镜今天 20时每天 20:00",
+      "previous_runtime_registration_verified": true,
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot五轮后提交与复核后写作配置核验_20261125.json",
+      "runtime_registration_verified": false,
+      "configuration_readback_verified": true
     },
     "main_review": {
       "time": "09:00",
       "coverage": "all_previous_day_and_older_unresolved",
-      "status": "runtime_schedule_visible_after_direct_config_write",
+      "status": "review_then_stories_09:00_config_readback_verified",
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
       "first_run_verified": false,
-      "observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
-      "runtime_registration_verified": true,
-      "approval_policy": "fresh_final_review_and_explicit_main_release_before_any_image_git"
+      "approval_policy": "independent_review_after_dot_image_git",
+      "sequence": [
+        "main_review_committed_images",
+        "DS_ten_stories_and_main_storyboards",
+        "eligible_true_4k"
+      ],
+      "previous_observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
+      "previous_runtime_registration_verified": true,
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot五轮后提交与复核后写作配置核验_20261125.json",
+      "runtime_registration_verified": false,
+      "configuration_readback_verified": true,
+      "name": "未央复核后十篇故事与4K"
     },
     "dot": {
       "name": "持续创作未央漫画",
       "frequency": "hourly",
-      "status": "continuous_five_round_task_saved_reopened_verified",
+      "status": "dot_five_then_git_saved_reopened_verified",
       "chat_messages_sent": 0,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/连续五轮独立审图配置核验_20261125.json",
-      "observed_task_row": "持续创作未央漫画今天 12:43每小时",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot五轮后提交与复核后写作配置核验_20261125.json",
+      "observed_task_row": "持续创作未央漫画今天 13:43每小时",
       "mode": "continuous_five_round_batches",
       "rereview_policy": {
         "execution_mode": "continuous_until_complete",
         "minimum_clean_rounds": 5,
         "fresh_context_each_round": true,
         "no_attached_memory": true,
-        "main_approval_required_before_image_git": true,
+        "main_approval_required_before_image_git": false,
         "no_one_round_per_hour": true,
         "completed_versions_reaudit": "new_complete_batch_only_when_requested",
         "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
         "interruption_policy": "resume_same_incomplete_batch_after_actual_interruption_only",
-        "first_execution_verified": false
+        "first_execution_verified": false,
+        "image_git_decider": "Dot_after_five_clean_independent_rounds_and_resolved_issues"
       }
     }
   },
@@ -917,7 +933,8 @@
     "unreviewed_images_in_git": "forbidden",
     "hourly_rereview_execution": "not_yet_verified",
     "fresh_context_review_execution": "not_yet_verified",
-    "main_review_transport": "not_yet_verified"
+    "main_review_transport": "not_yet_verified",
+    "review_then_stories_execution": "not_yet_verified"
   },
   "hourly_review_cycles": [],
   "review_policy": {
@@ -925,9 +942,28 @@
     "minimum_clean_rounds": 5,
     "fresh_context_each_round": true,
     "no_attached_memory": true,
-    "main_approval_required_before_image_git": true,
+    "main_approval_required_before_image_git": false,
     "no_one_round_per_hour": true,
     "completed_versions_reaudit": "new_complete_batch_only_when_requested",
-    "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md"
-  }
+    "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
+    "image_git_decider": "Dot_after_five_clean_independent_rounds_and_resolved_issues"
+  },
+  "daily_production_policy": {
+    "sequence": [
+      "dot_five_independent_rounds",
+      "dot_image_git",
+      "later_main_review",
+      "DS_ten_stories",
+      "main_storyboards_text_git"
+    ],
+    "main_review_schedule": "09:00 Asia/Shanghai",
+    "story_count": 10,
+    "standalone_story_schedule_enabled": false,
+    "cycle_registry": "daily_cycles",
+    "idempotency_key": "Asia/Shanghai date + cycle_id",
+    "review_may_finish_with_recorded_rework": true,
+    "unreadable_due_images_block_review_completion": true,
+    "empty_due_scope_may_complete_after_check": true
+  },
+  "daily_cycles": []
 }

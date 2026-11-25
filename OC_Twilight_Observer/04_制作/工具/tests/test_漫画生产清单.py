@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 from pathlib import Path
 import socket
+import subprocess
 import tempfile
 import unittest
 
@@ -36,9 +37,7 @@ class GateTests(unittest.TestCase):
             "batch_id": "batch-v2", "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
             "opened_image": True, "evidence": "fixture-final-read", "reviewed_at": "2026-11-25T09:00:00+08:00",
             "observations": "fixture only", "reviewed_through_round": 5, **self.fresh_context("final")}
-        self.image["release_decision"] = {"reviewer": "main", "decision": "approved", "batch_id": "batch-v2",
-            "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
-            "reviewed_at": "2026-11-25T09:00:00+08:00", "evidence": "fixture-main-approval", "observations": "fixture only", "reviewed_through_round": 5}
+        self.image["release_decision"] = None
         self.data = {"schema_version": 1, "stories": [{"story_id": "story", "page_count": 1, "base_image_ids": ["page"], "final_4k_image_ids": []}],
                      "images": [self.image], "issues": []}
 
@@ -106,17 +105,17 @@ class GateTests(unittest.TestCase):
         self.image["dot_reviews"][0]["context_evidence"] = ""
         self.assertTrue(gate.image_gate(self.data, self.image, self.root))
 
-    def test_five_passes_are_not_main_approval(self):
-        self.image["release_decision"] = None
-        self.assertEqual(gate.image_gate(self.data, self.image, self.root, require_main=False), [])
-        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+    def test_dot_five_passes_allow_commit_before_later_main_review(self):
+        self.image["main_review"] = None
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        self.assertTrue(gate.story_gate(self.data, "story", self.root))
 
-    def test_main_approval_cannot_refer_to_another_batch_or_reuse_worker_context(self):
-        self.image["release_decision"]["batch_id"] = "old-batch"
-        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
-        self.image["release_decision"]["batch_id"] = "batch-v2"
+    def test_later_main_review_cannot_refer_to_another_batch_or_reuse_worker_context(self):
+        self.image["main_review"]["batch_id"] = "old-batch"
+        self.assertTrue(gate.story_gate(self.data, "story", self.root))
+        self.image["main_review"]["batch_id"] = "batch-v2"
         self.image["main_review"]["context_id"] = self.image["dot_reviews"][0]["context_id"]
-        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        self.assertTrue(gate.story_gate(self.data, "story", self.root))
 
     def test_resolved_uncertainty_keeps_history_and_requires_five_new_clean_rounds(self):
         self.image["dot_reviews"][0].update(outcome="fail", issue_ids=["uncertainty"])
@@ -129,15 +128,39 @@ class GateTests(unittest.TestCase):
             review.pop("issue_ids", None)
             self.image["dot_reviews"].append(review)
         self.image["main_review"]["reviewed_through_round"] = 10
-        self.image["release_decision"]["reviewed_through_round"] = 10
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
 
-    def test_main_cannot_reuse_approval_given_before_additional_round(self):
+    def test_later_main_review_must_cover_additional_round(self):
         review = copy.deepcopy(self.image["dot_reviews"][0])
         review.update(round=6, focus=self.image["dot_reviews"][0]["focus"],
                       evidence="fixture-read-6", **self.fresh_context(6))
         self.image["dot_reviews"].append(review)
-        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        self.assertTrue(gate.story_gate(self.data, "story", self.root))
+
+    def test_staged_gate_allows_dot_reviewed_image_without_main_signature(self):
+        import json
+        self.image["main_review"] = None
+        manifest = self.root / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(json.dumps(self.data), encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "--", self.image["path"], str(manifest.relative_to(self.root))], cwd=self.root, check=True)
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+        self.image["dot_reviews"].pop()
+        manifest.write_text(json.dumps(self.data), encoding="utf-8")
+        subprocess.run(["git", "add", "--", str(manifest.relative_to(self.root))], cwd=self.root, check=True)
+        self.assertTrue(gate.staged_gate(self.data, self.root))
+
+    def test_final_4k_needs_dot_five_but_no_new_main_signature(self):
+        final = copy.deepcopy(self.image)
+        final.update(image_id="page-4k", kind="4k", width=4096, height=4096,
+                     render_method="model_rerender", source_base_image_id="page", main_review=None)
+        self.data["images"].append(final)
+        self.data["stories"][0]["final_4k_image_ids"] = ["page-4k"]
+        self.assertEqual(gate.story_gate(self.data, "story", self.root, final=True), [])
+        self.image["main_review"] = None
+        self.assertTrue(gate.story_gate(self.data, "story", self.root, final=True))
 
     def test_unlocated_failed_round_is_not_silently_ignored(self):
         self.image["dot_reviews"][0]["outcome"] = "fail"
