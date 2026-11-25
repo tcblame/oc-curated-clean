@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """只发布已本地提交的明确文字文件；远端有独立改动时拒绝覆盖。"""
 import argparse
+import base64
+import hashlib
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
 REPO = "tcblame/oc-curated"
 BRANCH = "codex/curated"
-TEXT_SUFFIXES = {".md", ".txt", ".json", ".jsonl", ".py", ".toml"}
+TEXT_SUFFIXES = {".md", ".txt", ".json", ".jsonl", ".py", ".ps1", ".toml"}
+WINDOWS_POWERSHELL = Path("/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe")
 
 
 def git(*args, check=True, data=None):
@@ -18,12 +22,19 @@ def git(*args, check=True, data=None):
 
 
 def api(endpoint, *, method="GET", body=None):
+    # 本机WSL上传连续失败，同一blob经Windows原生HTTP验证成功；只切换网络上传。
+    if method != "GET" and WINDOWS_POWERSHELL.is_file():
+        return windows_api(endpoint, method=method, body=body)
     cmd = ["gh", "api", f"repos/{REPO}/{endpoint}", "--method", method]
-    encoded = None
-    if body is not None:
-        cmd += ["--input", "-"]
-        encoded = json.dumps(body, ensure_ascii=False).encode("utf-8")
-    result = subprocess.run(cmd, input=encoded, capture_output=True, timeout=90)
+    # 临时文件保存精确JSON，中文以标准JSON转义传输，不依赖stdin编码。
+    with tempfile.TemporaryDirectory(prefix="oc-git-text-") as directory:
+        if body is not None:
+            payload = Path(directory) / "body.json"
+            payload.write_text(json.dumps(body, ensure_ascii=True), encoding="ascii")
+            if json.loads(payload.read_text(encoding="ascii")) != body:
+                raise ValueError("GitHub请求正文往返不一致")
+            cmd += ["--input", str(payload)]
+        result = subprocess.run(cmd, capture_output=True, timeout=90)
     if result.returncode:
         try:
             error = json.loads(result.stdout)
@@ -35,6 +46,40 @@ def api(endpoint, *, method="GET", body=None):
         details = re.sub(r"\b(?:github_pat_|gh[pousr]_|sk-)[A-Za-z0-9_-]+", "[REDACTED]", details)
         raise RuntimeError(f"GitHub操作失败：{method} {endpoint}；{details}；未核验远端前不称已同步")
     return json.loads(result.stdout)
+
+
+def windows_api(endpoint, *, method, body):
+    token = subprocess.run(["gh", "auth", "token", "--hostname", "github.com"],
+                           capture_output=True, check=True, text=True).stdout.strip()
+    if not token:
+        raise RuntimeError("没有当前已授权GitHub凭据")
+    packet = {"url": f"https://api.github.com/repos/{REPO}/{endpoint}", "method": method, "body": body, "token": token}
+    script = Path(__file__).with_name("GitHub本机HTTP传输.ps1").read_text(encoding="utf-8")
+    result = subprocess.run([str(WINDOWS_POWERSHELL), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script],
+                            input=json.dumps(packet, ensure_ascii=True).encode("ascii"), capture_output=True, timeout=40)
+    if result.returncode:
+        raise RuntimeError("Windows本机HTTP进程失败；不输出凭据或原始异常")
+    reply = json.loads(result.stdout.decode("utf-8-sig"))
+    if not 200 <= reply.get("status", 0) < 300:
+        try:
+            message = str(json.loads(reply.get("body", "{}")).get("message", ""))[:240].replace(token, "[REDACTED]")
+        except (ValueError, AttributeError):
+            message = "响应未完成，先核实原请求"
+        raise RuntimeError(f'Windows GitHub请求失败：{method} {endpoint}；HTTP {reply.get("status")}；{message}')
+    return json.loads(reply["body"]) if reply.get("body") else {}
+
+
+def make_tree_entries(changes):
+    """先登记逐文件blob并核对字节身份，树请求只携带小型SHA索引。"""
+    entries = []
+    for change in changes:
+        content = change["content"].encode("utf-8")
+        expected = hashlib.sha1(b"blob " + str(len(content)).encode("ascii") + b"\0" + content).hexdigest()
+        blob = api("git/blobs", method="POST", body={"content": base64.b64encode(content).decode("ascii"), "encoding": "base64"})
+        if blob.get("sha") != expected:
+            raise RuntimeError("远端文字blob与本地已提交字节不一致：" + change["path"])
+        entries.append({"path": change["path"], "mode": change["mode"], "type": "blob", "sha": expected})
+    return entries
 
 
 def main():
@@ -84,7 +129,8 @@ def main():
         result.update(mode="dry_run" if not args.execute else "already_synced")
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
-    new_tree = api("git/trees", method="POST", body={"base_tree": parent["tree"]["sha"], "tree": changes})
+    entries = make_tree_entries(changes)
+    new_tree = api("git/trees", method="POST", body={"base_tree": parent["tree"]["sha"], "tree": entries})
     commit = api("git/commits", method="POST", body={"message": args.message, "tree": new_tree["sha"], "parents": [remote]})
     api("git/refs/heads/codex/curated", method="PATCH", body={"sha": commit["sha"], "force": False})
     actual = api("branches/codex%2Fcurated")["commit"]["sha"]
