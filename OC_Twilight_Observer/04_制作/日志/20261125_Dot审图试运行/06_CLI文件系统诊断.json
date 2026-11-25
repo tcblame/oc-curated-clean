@@ -1,0 +1,62 @@
+{
+  "same_trial": "runtime_limits.manual_trial_20261125T053457Z",
+  "request_message_id": "Sentinel_c1bdde5a708c81918a786ee63b80af8d",
+  "basis": "c90438875e879169bfafd9e66e7bd5011b491c03",
+  "recorded_at_utc": "2026-11-25T06:04:42.182Z",
+  "attachment": "reused verified ZIP identity, no image opened or digest recomputed",
+  "strace": {
+    "version": "6.13",
+    "scope": "file-related startup calls and stack traces only, excludes read/write buffers and network",
+    "args": "-f -k -qq -s 512 -e trace=mkdir,mkdirat,open,openat,openat2,creat,symlink,symlinkat,rename,renameat,renameat2,unlink,unlinkat,flock,fcntl",
+    "cli_argv": "codex exec --strict-config --ignore-user-config --ephemeral --skip-git-repo-check --sandbox read-only --json -C /tmp/fourlegs-review-jK0Ohq -c memories.use_memories=false -c memories.generate_memories=false -i /tmp/fourlegs-review-jK0Ohq/current.png -i /tmp/fourlegs-review-jK0Ohq/weiyang.png -i /tmp/fourlegs-review-jK0Ohq/friend_a.png -- -",
+    "exit_code": 1,
+    "stderr": "strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted\nstrace: ptrace(PTRACE_TRACEME, ...): Operation not permitted\nstrace: PTRACE_SETOPTIONS: Operation not permitted\nstrace: cleanup: waitpid(-1, __WALL): No child processes\n",
+    "syscall_trace_bytes": 0,
+    "events_bytes": 0,
+    "first_cli_erofs_or_eacces": null,
+    "call_stack": null,
+    "process_start_confirmed": false,
+    "tool_receipt": "d66c0a"
+  },
+  "metadata": {
+    "codex_home_mount_read_only": true,
+    "installation_id_exists": false,
+    "method": "findmnt on managed Codex home; os.statvfs and os.lstat on installation_id; no O_CREAT probe, no read of its contents",
+    "probe_receipt": "e67d6d"
+  },
+  "official_exact_source": [
+    {
+      "path": "codex-rs/exec/src/lib.rs",
+      "blob": "2907eb56cbd55459d935c63e5d73128a00ae465a",
+      "line": 1116,
+      "meaning": "CLI reports generic initialization error"
+    },
+    {
+      "path": "codex-rs/app-server/src/in_process.rs",
+      "blob": "b1d2b8575d5464f025b19790dfc01b7af734ccbc",
+      "line": 544,
+      "meaning": "start_uninitialized awaits resolve_installation_id on Codex home before channels are created; bootstrap precedes it"
+    },
+    {
+      "path": "codex-rs/runtime-agent-instance/src/installation_id.rs",
+      "blob": "aad3102f47faff469319fc131d2a78e6a9c37f2f",
+      "lines": "16–29",
+      "meaning": "Unconditionally targets CODEX_HOME/installation_id and opens it read/write with create before locking; not SQLite, diagnostic logs, PATH aliases or auth file."
+    },
+    {
+      "path": "codex-rs/config/src/config_toml.rs",
+      "blob": "c485a2e61413539987610a378836b22142cb92b4",
+      "lines": "389–396",
+      "meaning": "Separate sqlite_home and log_dir config fields do not relocate installation ID."
+    }
+  ],
+  "source_tag": "rust-v0.172.0-alpha.2",
+  "maintainer_reference": "https://github.com/openai/codex/issues/51293",
+  "conclusion": "Confirmed an unavoidable startup write barrier at $CODEX_HOME/installation_id for this build and mount. The first syscall that failed in the earlier process cannot be established: ptrace was denied and bootstrap happens before this mandatory open. The PATH alias warning is nonfatal; it also appears under successful --version. Redirecting logs or SQLite cannot resolve this barrier. No supported scoped installation-ID redirect found in the exact source.",
+  "directed_repair_retry": false,
+  "verified_sessions": 0,
+  "visual_rounds": 0,
+  "images_staged_or_committed": false,
+  "run_now_repeated": false,
+  "fork_repeated": false
+}
