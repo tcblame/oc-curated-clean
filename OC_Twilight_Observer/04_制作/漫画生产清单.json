@@ -61,27 +61,29 @@
         "completed_versions_reaudit": "new_complete_batch_only_when_requested",
         "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
         "interruption_policy": "resume_same_incomplete_batch_after_actual_interruption_only",
-        "first_execution_verified": false,
+        "first_execution_verified": true,
         "image_git_decider": "Dot_after_at_least_five_review_repair_rounds_final_image_pass_and_resolved_issues",
         "memory_policy": "ambient_memory_allowed_record_exposure",
         "decision_basis": "current_image_and_acceptance",
         "active_challenge_required": true,
         "prior_verdict_used_as_evidence": false,
-        "first_execution_scope": "new_contract_pending_actual_review_repair_cycles",
+        "first_execution_scope": "verified_current_P01_five_review_repair_cycles_main_review_pending",
         "minimum_review_repair_rounds": 5,
         "repair_before_next_review": true,
         "reset_after_image_repair": false,
         "latest_output_requires_actual_review": true,
         "no_repair_only_after_actual_pass": true
       },
-      "runtime_status": "review_repair_cycles_pending_actual_execution",
+      "runtime_status": "verified_P01_review_repair_gates_passed",
       "runtime_validation": {
-        "review_repair_cycles_verified": false,
+        "review_repair_cycles_verified": true,
         "required_rounds": 5,
-        "actual_new_cycles": 0,
-        "image_commits_observed": 0,
+        "actual_new_cycles": 5,
+        "image_commits_observed": 1,
         "previous_readonly_trial_not_counted": true,
-        "status": "pending_actual_execution_of_new_contract"
+        "status": "completed_with_passing_current_version",
+        "actual_new_reviews": 5,
+        "actual_image_calls": 2
       },
       "runtime_validation_history": [
         {
@@ -219,13 +221,11 @@
       "story_id": "DS20261124-FOURLEGS",
       "page": 1,
       "kind": "comic",
-      "version": "v002_legacy_trial_readonly",
-      "path": "在制/只读试跑/verified_P01.png",
+      "version": "v003_r02",
+      "path": "在制/四条腿/P01/P01_edit2.png",
       "identity": {
-        "bytes": 3119771,
-        "sha256": "0fd55a8176eb12b6cbbf1d9b843478ffa7cbbe30e49a29cc0585cf37585c9b1d",
-        "width": 1024,
-        "height": 1536
+        "bytes": 2710155,
+        "sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d"
       },
       "dot_reviews": [
         {
@@ -859,10 +859,443 @@
             "TRIAL-FOURLEGS-P01-P06-SHOE",
             "TRIAL-FOURLEGS-P01-P05-BAG"
           ]
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 1,
+          "image_version": "v002_legacy_trial_readonly",
+          "image_sha256": "0fd55a8176eb12b6cbbf1d9b843478ffa7cbbe30e49a29cc0585cf37585c9b1d",
+          "reviewer": "/root/fourlegs_repair_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/fourlegs_repair_r1",
+          "history_inherited": null,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-25T08:22:59.134Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round01.raw.json @ 2026-11-25T08:22:59.134Z (view_image, one full-page read)",
+          "focus": "identity_outfit",
+          "observations": [
+            "全页见题名「四条腿」，四排[2,1,2,1]共六格。课室内两格接到校门外四格；同排左到右。未央黑色高马尾、发根金星、琥珀眼，与批准身份一致；本页米针织开衫、红领结、白衬衣、蓝格裙、深长袜和棕鞋可追踪。友人灰紫齐颌短波波头、刘海与灰紫眼，与N025画右人相符；本页为藏蓝浅条纹外套覆灰连帽卫衣、深灰百褶裙和白帆布鞋，没有套用旧绿开衫、深袜或棕靴。",
+            "P1（x12–541 y70–446）左未央回头、手握靠镜一侧的肩包带；右友人低头，右手执笔接触摊开的纸，左手压在右页缘。按上/左至下/右见「短发，走不走？」「等我画完这条腿。」尾分别向两个人；纸上草图很小，未据此精确计腿。",
+            "P2（x552–1013 y70–446）左未央俯看，右友人抬眼笑；纸页上清楚见圆头、左右手臂与分叉双腿。上左「你画的是狗？」后右下「是你。」，尾各指向本格左右人。",
+            "P3（x12–1013 y456–830）左未央在树边立定回身，粉单肩包在外侧近髋；右友人从门口走近，灰帽衫、半开藏蓝外套、深灰裙、双白短袜及白鞋可见。先左上旁白「下午五点半，二中大门口像开了闸。」后依次左高「你能不能走快点？」、右低「你腿长了不起啊。」气泡分别向两人，门上「二中」允许。包边只辨认出圆挂件，未见合格的保温杯。",
+            "P4（x12–550 y840–1150）未央蹲低看鞋，友人弯身扶在伸出的腿上。左上「你脚怎么了？」尾向未央，右上「新鞋。」尾回指友人，右下「磨后跟，破皮了。」接读，未见指给未央的尾。画左前伸的右脚脚踝和后跟显露皮肤、红点，无白袜口；承重侧仍有白袜和白鞋。前伸鞋底近水平贴地，没有清楚的略抬效果。",
+            "P5（x561–1013 y840–1150）未央左侧近景略无奈地侧看，友人灰紫短发、灰帽及藏蓝肩在右缘；未央气泡「你早上来的时候还跟我吹这鞋多好看。」准确且有清楚尾；画外脚、手不扣。",
+            "P6（x12–1013 y1159–1528）同一校门和树，友人右侧左右手掌朝上，未央左侧半睁侧目，双方对看；短发女孩开口带笑。上泡「好看和好穿是两码事。」后下泡「跟找男朋友一个道理。」两泡尾向右侧，不分给未央。两人脚画外，不要求补鞋动作。仅审本页连续性。"
+          ],
+          "outcome": "fail",
+          "issue_codes": [
+            "P03_THERMOS_NOT_IDENTIFIABLE",
+            "P04_RIGHT_WHITE_SOCK_MISSING",
+            "P04_RIGHT_SHOE_LIFT_NOT_SHOWN"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "challenge_checks": [
+            {
+              "question": "是否为错人或误用N025旧衣装？",
+              "location": "P1 (155,145)/(370,276)；P2 (700,224)/(862,247)；P3 (313,580)/(677,646)；P4 (153,913)/(346,919)；P5 (701,983)/(971,966)；P6 (298,1270)/(697,1270)",
+              "observation": "未央金星高马尾、琥珀眼；友人灰紫齐颌头发，且眼型/虹膜与参考相符。格间可追踪米开衫红蝴蝶结和灰帽配藏蓝外套，不出现N025旧绿开衫和棕靴。P5友人脸仅边缘，单格眼睛无法判定，发型和衣装仍衔接。",
+              "result": "pass"
+            },
+            {
+              "question": "右手执笔、肩带上肩、纸上腿数有无镜像或多肢？",
+              "location": "P1 (148,239)/(352,365)/(388,390)；P2 (730,401)/(818,421)",
+              "observation": "P1友人面向镜头，执笔手位于她身体右侧，另一手压纸；包带明确过未央近侧肩、手扣在带上。P1纸面小，不能据此精确确认火柴人未完成腿数；P2清楚是两臂两腿，未见真人手臂复制。",
+              "result": "pass"
+            },
+            {
+              "question": "包侧的圆物是不是足够清楚的保温杯？",
+              "location": "P3 (306–320,658–685)，对照P1 (209–228,357–389)",
+              "observation": "可见在包边的小圆亮面物，其上像连接件；未见可分辨杯盖/短段圆柱杯身由侧兜露出，替代读法仍是圆挂件。",
+              "result": "fail"
+            },
+            {
+              "question": "前伸脚白袜是否只是短至鞋口不可见？",
+              "location": "P4 (295–330,1086–1120) 对照 (387–409,1074–1097)；P3 (644,791)/(704,784)",
+              "observation": "红点与连续肤色从小腿到右后跟可见；无袜口、无白袜覆盖，另一脚白袜口清楚，上一格两脚均有。按规格右袜不得脱除或消失。",
+              "result": "fail"
+            },
+            {
+              "question": "右脚有无略抬，仅左脚稳落地？",
+              "location": "P4 (240–332,1113–1137) 对照 (374–414,1113–1135)",
+              "observation": "右白鞋伸出但外底近乎平置且与地面阴影贴合，未见右脚离地或倾起的清楚证据；左鞋着地。",
+              "result": "fail"
+            },
+            {
+              "question": "是否有对白误字、越序或归错角色，尤其P4和P6？",
+              "location": "P1 (279,128)/(453,176)；P2 (810,115)/(948,175)；P3 (139,516)/(418,523)/(573,568)；P4 (227,882)/(460,886)/(491,961)；P5 (848,913)；P6 (490,1230)/(489,1345)",
+              "observation": "逐字读得上述12句及1旁白，均与验收一致；P4新鞋泡有回指友人的清晰尾，第二句靠右延续，符合至少一尾；P6两泡在相同气泡轴线依上后下读且同向友人。",
+              "result": "pass"
+            },
+            {
+              "question": "末格表情与摊手是否错读，是否需要验证画外鞋？",
+              "location": "P6 (285–350,1253–1318)/(653–698,1251–1318)/(470–564,1415–1450)/(845–939,1407–1456)",
+              "observation": "未央半睁侧目、友人耸肩摊两掌，视线方向相接；友人嘴像张嘴带笑，牙齿细节不够突出，不据此判额外动作欠缺。脚完全画外。",
+              "result": "pass"
+            }
+          ],
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round01.creation.json : /root/fourlegs_repair_r1",
+          "normalization": "Raw untouched apart from path protection. Legacy result prose mapped to enums for the three explicit blocking findings; P1 fine artwork and tiny P6 teeth are optional/normal visibility, not a new blocker; opened_image path normalized to true; empty kb_used list means false.",
+          "issue_ids": [
+            "TRIAL-FOURLEGS-P01-P03-CUP",
+            "TRIAL-FOURLEGS-P01-P04-FOOT",
+            "P01-REPAIR-P04_RIGHT_SHOE_LIFT_NOT_SHOWN"
+          ]
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 2,
+          "image_version": "v003_r01",
+          "image_sha256": "440daf68e7e9c8850338dd9c308a0c2cc85f6408cd729c39dd579f0e43973d23",
+          "reviewer": "/root/fourlegs_repair_r2",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/fourlegs_repair_r2",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round02.creation.json : /root/fourlegs_repair_r2",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-25T08:28:23.840Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round02.raw.json @ 2026-11-25T08:28:23.840Z (view_image, one full-page read)",
+          "focus": "anatomy_position",
+          "observations": [
+            "P01_G1_BAG_RIGHT_SHOULDER：第1格包带落在未央右肩，违反左肩动作。",
+            "P01_G3_BAG_RIGHT_HIP：第3格包挂在未央右髋，违反左髋位置。",
+            "第4格抬解剖右脚、左脚落地及白鞋短袜连续合格；杯盖与杯身清楚；文字及气泡归属无须改。"
+          ],
+          "outcome": "fail",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "challenge_checks": [
+            {
+              "question": "第1格未央是否把包带拨上解剖左肩？",
+              "location": "第1格 x125–212 y190–330",
+              "observation": "可见肩带沿着靠镜头的肩头落下，未央朝画面右且背部露向左，近侧是解剖右；手确实抓带，但带落在右肩。",
+              "result": "fail",
+              "issue_code": "P01_G1_BAG_RIGHT_SHOULDER"
+            },
+            {
+              "question": "第1格友人右手持笔，第一格与第2格草图能接上？",
+              "location": "第1格 x326–444 y340–401；第2格 x650–856 y340–444",
+              "observation": "友人正向镜头时画左的右手持笔接触纸面，另一手压纸；火柴人此时有一条已伸出的腿线、笔尖在另一腿的接续区；第2格可辨双臂双腿，笔仍在女孩手中。",
+              "result": "pass"
+            },
+            {
+              "question": "第3格是否为左髋挂包，杯不是悬珠？",
+              "location": "第3格 x260–338 y560–725",
+              "observation": "人物朝画面右，胸前在画面右侧可见，画面左侧近镜头的肩/肘和包带连下至近侧髋，故包挂解剖右髋；对侧（画面右）袜口的白花纹也与未央左腿识别相合。杯盖和短杯身从紧贴包体的侧兜露出，杯本身合格。",
+              "result": "fail",
+              "issue_code": "P01_G3_BAG_RIGHT_HIP"
+            },
+            {
+              "question": "第3格走路腿的轮廓是否缠接，鞋袜是否统一？",
+              "location": "第3格 x622–725 y697–818",
+              "observation": "短发女孩从右向左跨步，两腿交叠但轮廓连续到各自白短袜和帆布鞋；未央两只棕鞋踩地，没有多脚。",
+              "result": "pass"
+            },
+            {
+              "question": "第4格到底抬哪只脚，白袜是否仍穿好？",
+              "location": "第4格 x246–415 y965–1137",
+              "observation": "三分之四朝向中右膝在画面左，弯起而手搭膝侧，小腿、袜口、鞋连续；左腿在画面右垂下，鞋底触地，抬鞋下方有分离阴影。双白短袜与白鞋齐全，未见先行创可贴；未央面向其鞋屈膝蹲看，自身后腿/手的局部遮挡不另扣。",
+              "result": "pass"
+            },
+            {
+              "question": "第5、6格视线与手势是否足以成立，是否要求脚入镜？",
+              "location": "第5格 x650–797 y970–1060；第6格 x463–938 y1398–1494",
+              "observation": "第5格未央抬眼向右，友人侧背在右边缘。第6格友人向左说话，两前臂连到朝上的手掌，未央看回去并略侧眼；两格正常裁切，无需脚入镜。",
+              "result": "pass"
+            },
+            {
+              "question": "有换脸换衣、气泡错人、文本漏改或分镜数量问题吗？",
+              "location": "全页，按 1–6 格",
+              "observation": "黑长高马尾、星饰和琥珀眼对应未央；灰紫短波波头与眼型对应 N025 右友人。未央校服组合延续，友人半开藏蓝外套叠灰帽衫配深灰裙、白鞋袜，不套旧衣。4排 2/1/2/1；旁白及12句逐字、标点、同格阅读先后相符，各尾归对应人物，第4格两句均归友人。教室笔记本及校门人行道连续。",
+              "result": "pass"
+            }
+          ],
+          "issue_ids": [
+            "P01-REPAIR-BAG-LEFT-SIDE"
+          ]
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 3,
+          "image_version": "v003_r02",
+          "image_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "reviewer": "/root/fourlegs_repair_r3",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/fourlegs_repair_r3",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round03.creation.json : /root/fourlegs_repair_r3",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-25T08:31:34.438Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round03.raw.json @ 2026-11-25T08:31:34.438Z (view_image, one full-page read)",
+          "focus": "exact_text",
+          "observations": {
+            "exact_transcription_by_panel": [
+              {
+                "panel": 1,
+                "dialogue": [
+                  "短发，走不走？",
+                  "等我画完这条腿。"
+                ],
+                "speakers": [
+                  "未央",
+                  "短发女孩"
+                ]
+              },
+              {
+                "panel": 2,
+                "dialogue": [
+                  "你画的是狗？",
+                  "是你。"
+                ],
+                "speakers": [
+                  "未央",
+                  "短发女孩"
+                ]
+              },
+              {
+                "panel": 3,
+                "caption": "下午五点半，二中大门口像开了闸。",
+                "dialogue": [
+                  "你能不能走快点？",
+                  "你腿长了不起啊。"
+                ],
+                "speakers": [
+                  "未央",
+                  "短发女孩"
+                ]
+              },
+              {
+                "panel": 4,
+                "dialogue": [
+                  "你脚怎么了？",
+                  "新鞋。",
+                  "磨后跟，破皮了。"
+                ],
+                "speakers": [
+                  "未央",
+                  "短发女孩",
+                  "短发女孩"
+                ]
+              },
+              {
+                "panel": 5,
+                "dialogue": [
+                  "你早上来的时候还跟我吹这鞋多好看。"
+                ],
+                "speakers": [
+                  "未央"
+                ]
+              },
+              {
+                "panel": 6,
+                "dialogue": [
+                  "好看和好穿是两码事。",
+                  "跟找男朋友一个道理。"
+                ],
+                "speakers": [
+                  "短发女孩",
+                  "短发女孩"
+                ]
+              }
+            ],
+            "comparison": "实际转录跨气泡内换行拼接，不改字或标点；12句和旁白与 v003 一致。气泡顺序按有上下错落的水平行阅读，格4两句短发答语以同组归属。仅核本页，不验跨页或声称独立新衣装图已完成。"
+          },
+          "outcome": "pass",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "challenge_checks": [
+            {
+              "question": "4排6格、12句是否有错字漏标点或误读校牌？",
+              "location": "全页；格3旁白 x27–255/y477–554，校牌 x807–872/y525–552",
+              "observation": "实录逐句与验收相符；二中校牌是背景字，非额外对白；标题四条腿。",
+              "result": "pass"
+            },
+            {
+              "question": "未央背包、短发画画是否左右手镜反？第一格草图是否与紧接的完成图冲突？",
+              "location": "格1 x48–478/y200–439；格2 x554–1007/y155–443",
+              "observation": "未央画面右手臂对应自身左手，握左肩蓝带；短发画面左手握笔对应自身右手，另一手按本，低头落笔。第一格页上小线迹、笔尖与角度不足以稳数每条细线，未见可辨识的先完成图；格2完稿明确一圆头、两臂两腿；未央俯近、短发抬眼微笑。",
+              "result": "pass"
+            },
+            {
+              "question": "第3格保温杯是不是只有悬挂珠？人物与鞋袜有没有断续？",
+              "location": "格3 x260–727/y502–828，侧袋约 x330–342/y640–667",
+              "observation": "树下未央左肩深蓝带接左髋粉包，与格1、4同款；侧兜上有浅色圆柱杯盖及短段杯身，和兜有包覆接触。友人来自校门、迈步及双手插兜；外套露灰帽衫，双脚白短袜白帆布鞋。",
+              "result": "pass"
+            },
+            {
+              "question": "第4格抬的是不是自己的右脚、另一脚接地？有没有袜子消失或提前贴创可贴？",
+              "location": "格4 x249–433/y960–1131",
+              "observation": "正面偏转人物画左腿对应自身右腿，抬膝伸鞋，鞋底与影子有空隙；画右自身左脚落地。两袜有明确白袜口，双白鞋未脱，无提前贴片。未央俯低朝朋友脚看；新鞋气泡明显指短发，下一泡紧邻其下并无尾巴指未央。",
+              "result": "pass"
+            },
+            {
+              "question": "近景和结尾是否有可见人物／动作冲突？",
+              "location": "格5 x557–1010/y842–1147；格6 x90–952/y1167–1526",
+              "observation": "未央在左抬眼，短发右缘朝她；结尾短发面向未央张口笑着摊开二掌，未央侧视带无奈，两尾均向短发。未见额外穿鞋动作；末两格鞋在画外符合口径。",
+              "result": "pass"
+            },
+            {
+              "question": "两人是否沿用批准身份却误套旧友人鞋袜衣装？",
+              "location": "全页，主要以格2、3、4、6对照",
+              "observation": "两参考分别核黑高马尾金星琥珀眼及灰紫齐颌短波波、侧刘海；未央奶黄开衫、白衬衣、红结、蓝格裙、黑长袜棕鞋相续；短发灰帽衫、半开藏蓝条纹外套和深灰裙，未混入旧绿衫与深袜棕靴。",
+              "result": "pass"
+            }
+          ],
+          "issue_ids": []
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 4,
+          "image_version": "v003_r02",
+          "image_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "reviewer": "/root/fourlegs_repair_r4",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/fourlegs_repair_r4",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round04.creation.json : /root/fourlegs_repair_r4",
+          "history_inherited": null,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-25T08:33:09.752Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round04.raw.json @ 2026-11-25T08:33:09.752Z (view_image, one full-page read)",
+          "focus": "balloons_reading",
+          "observations": [
+            "【1】左未央黑高马尾金星、奶黄开衫红结蓝格裙，左肩包带和粉包在手边；右友人灰紫波波头，低头用右手执笔，另一手在本上。小本未完成的线稿受笔手遮挡，未见与下一格冲突。",
+            "【2】左未央俯身，右友人抬眼带笑，仍执笔；纸上笑脸火柴人一横两臂及两条分开的腿，无无关印字。",
+            "【3】树下左未央等、右友人从校门方向迈步，二中和离校学生为背景。粉包挂未央左髋，侧兜上露出带横向分界的乳白杯盖及短杯身。友人外套半开、灰卫衣、深灰褶裙、两白袜两白鞋，未央黑长袜及棕鞋。",
+            "【4】未央在左蹲俯视；友人右膝在画左屈起，一手扶小腿，抬鞋与地面阴影分离，左鞋落地。双白短袜均在且同色、同型白帆布鞋，后跟被袜鞋遮住且没有贴片。粉包侧兜杯与第1、3格一致。",
+            "【5】未央左近景抬眼，友人右缘背侧收听；可见头发、校服层次、包带仍连贯，脚和包身正常出框。",
+            "【6】友人在右耸肩双手掌心向上，未央在左侧眼回应；两人同服，脚正常画外。四排2/1/2/1，标题和对白/旁白无错字异写、额外言语。"
+          ],
+          "outcome": "pass",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "challenge_checks": [
+            {
+              "question": "第1格先问后答是否被气泡水平对置或尾向颠倒？",
+              "location": "P1 x216–528 y81–245",
+              "observation": "「短发，走不走？」居左上，左下尾向未央；「等我画完这条腿。」右下、尾向低头执笔的短发女孩。",
+              "result": "pass"
+            },
+            {
+              "question": "第2格狗问句是否读给短发、回答给未央？",
+              "location": "P2 x725–996 y75–229",
+              "observation": "「你画的是狗？」居左上，尾向左未央；「是你。」居右下，尾向右友人，无交叉。",
+              "result": "pass"
+            },
+            {
+              "question": "第3格旁白、催促、回嘴能否顺读；杯是否只是圆珠？",
+              "location": "P3 x26–649 y476–620；x327–342 y643–672",
+              "observation": "左旁白「下午五点半，二中大门口像开了闸。」；随后较高的「你能不能走快点？」尾向左，较低的「你腿长了不起啊。」尾向右。杯为侧袋内有横线分隔的短柱，不是圆珠。",
+              "result": "pass"
+            },
+            {
+              "question": "第4格两句友人气泡未连在一起，是否误读为未央或失去归属？",
+              "location": "P4 x171–548 y843–1006；友人两尾尖约x415/y918和x418/y952",
+              "observation": "左上「你脚怎么了？」尾尖紧邻未央。右侧「新鞋。」在上，独立尾落友人肩侧；下方「磨后跟，破皮了。」也有向左的小尖尾，直接落在同一友人的深蓝袖部，不延伸到未央。局部放大确认并非无尾孤泡；即使没有连泡线，两尾直接把两句归到同一个人。",
+              "result": "pass"
+            },
+            {
+              "question": "第5格大泡靠近右侧肩背会否抢走说话人？",
+              "location": "P5 x760–938 y846–995",
+              "observation": "「你早上来的时候还跟我吹这鞋多好看。」尾尖约x800/y991明确向左下的未央，不向右侧友人。",
+              "result": "pass"
+            },
+            {
+              "question": "第6格两个中心泡是否同人，第二泡尾是否错误左指？",
+              "location": "P6 x392–600 y1174–1394",
+              "observation": "「好看和好穿是两码事。」在上，尾往右下；「跟找男朋友一个道理。」在下，右侧尖尾约x600/y1327而非左侧。上下及两尾都支持由右侧摊手友人连说。",
+              "result": "pass"
+            }
+          ],
+          "issue_ids": []
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 5,
+          "image_version": "v003_r02",
+          "image_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "reviewer": "/root/fourlegs_repair_r5",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/fourlegs_repair_r5",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.creation.json : /root/fourlegs_repair_r5",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-25T08:34:44.771Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)",
+          "focus": "continuity_regression",
+          "observations": [
+            "第1格（x11–541,y69–447）：未央画左回头、握左肩深蓝包带，粉包侧兜杯盖和短杯身可见；友人画右低头用右手执笔，纸上小人仍在落笔。两泡由左上到右下归各自角色，「短发，走不走？」「等我画完这条腿。」",
+            "第2格（x550–1013,y69–447）：未央从左探身，短发友人右侧抬眼轻笑，手仍持笔；桌上同类线圈本，小人两臂两腿清楚。近景未带入包体，非消失。「你画的是狗？」「是你。」尾巴归属正确。",
+            "第3格（x11–1013,y455–831）：画左未央在树下，画右友人从二中门口侧走近，少量女学生离校。粉包在未央左髋，x335,y649可见露出侧兜的浅色杯盖和短段杯身；友人是半开藏蓝外套、灰卫衣、深灰裙、白短袜与白帆布鞋。旁白「下午五点半，二中大门口像开了闸。」先于「你能不能走快点？」「你腿长了不起啊。」",
+            "第4格（x11–550,y840–1150）：未央在左蹲俯看鞋，右侧友人俯身手近小腿，前抬右脚，左脚稳落地；x250–416,y1050–1134两脚仍穿白短袜及白帆布鞋，未提前露伤或带创可贴。粉包随蹲姿落低（x14–102,y1065–1138），深蓝带及侧兜杯仍在。「你脚怎么了？」「新鞋。」「磨后跟，破皮了。」短发友人两泡相邻，第一泡有清楚指向友人的尾巴，第二泡无反指。",
+            "第5格（x560–1013,y840–1150）：未央左侧抬眼，带略无奈的眉眼；右缘露出友人短发和同一藏蓝肩/灰帽。未央深蓝包带仍在，包与鞋均在裁切外。「你早上来的时候还跟我吹这鞋多好看。」尾指未央。",
+            "第6格（x11–1013,y1159–1527）：左未央半眯眼斜看右侧友人，友人笑着轻耸肩并双手摊掌，手与袖口衔接，脚在裁切外，无另画穿鞋动作；未央左肩仍有同一深蓝带。树、暖灰墙/人行空间和右侧校门栏杆延续。「好看和好穿是两码事。」「跟找男朋友一个道理。」上下两泡均指友人。"
+          ],
+          "outcome": "pass",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "challenge_checks": [
+            {
+              "question": "是不是换了人物、衣服或混回旧客串衣鞋？",
+              "location": "全页；第2格两脸及第3/4格衣鞋",
+              "observation": "未央黑高马尾、金星与琥珀眼，友人灰紫齐下颌短波波头、侧刘海与参考一致；友人当页灰帽藏蓝外套与白袜白鞋始终相符，无旧绿开衫、深袜棕靴。",
+              "result": "pass"
+            },
+            {
+              "question": "笔、本或线画进度是否重置，手是否不接笔？",
+              "location": "第1格x305–443,y317–411 → 第2格x650–856,y338–443",
+              "observation": "第1格右手落笔、桌面小线画未清楚呈两条分叉腿；第2格镜头推到本子，执笔手与本仍在，两条线腿与两臂清楚。",
+              "result": "pass"
+            },
+            {
+              "question": "背带换肩、杯变挂件或蹲下时凭空掉了？",
+              "location": "第1格x173–260,y202–410 → 第3格x319–368,y569–680 → 第4格x13–119,y1021–1140 → 第5/6格肩部",
+              "observation": "同一深蓝带、粉包角色图案和浅色侧兜杯；第3格远景能见杯盖与短柱形杯身，第4格改侧视且包降到地面高度；第5/6格保留肩带，包本体出框。",
+              "result": "pass"
+            },
+            {
+              "question": "抬错脚、袜消失、鞋换型或后续出现未经交代穿鞋？",
+              "location": "第3格x621–725,y704–819 → 第4格x249–416,y964–1136 → 第5/6格",
+              "observation": "第4格从小腿连到抬起的右脚与落地左脚，两脚都有白短袜袜口及白色系带帆布鞋；之后只切上身，无相反鞋袜状态或穿鞋动作。",
+              "result": "pass"
+            },
+            {
+              "question": "镜头移动是否把校门、树和两人方位反转？",
+              "location": "第1/2格教室；第3–6格户外",
+              "observation": "相邻教室格桌椅、窗光一致；室外远景树左、门右，反应近景仅见墙/树影，末格恢复树左门右；主角左右关系不变。",
+              "result": "pass"
+            },
+            {
+              "question": "有没有错字、额外对白、逆序或说话人错误？",
+              "location": "六格全部文字区",
+              "observation": "四排2/1/2/1；逐字核对12句及第3格旁白，标点吻合；第4格同人两答的首泡指向友人且下泡无反指，第6格双尾均向右。校名二中为允许背景字。",
+              "result": "pass"
+            }
+          ],
+          "issue_ids": []
         }
       ],
       "main_review": null,
-      "state": "legacy_trial_review_failed_waiting_replacement",
+      "state": "dot_pass_pending_main_review",
       "legacy_evidence": {
         "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/四条腿/四条腿_第01页_模型原图_v002.png",
         "width": 1024,
@@ -875,58 +1308,215 @@
       "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第01页_提示词_v001.txt",
       "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
       "review_batch": {
-        "batch_id": "DOT-FOURLEGS-P01-20261125-ACTIVE-CHALLENGE",
-        "image_version": "v002_legacy_trial_readonly",
-        "image_sha256": "0fd55a8176eb12b6cbbf1d9b843478ffa7cbbe30e49a29cc0585cf37585c9b1d",
-        "execution_mode": "continuous_until_complete",
-        "status": "completed",
-        "completed_at": "2026-11-25T06:58:44.215Z",
-        "purpose": "legacy_readonly_mechanism_trial_not_release_candidate",
-        "review_count": 5,
-        "passing_review_count": 0,
-        "outcome": "failed",
-        "reviewer_context_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/创建回执.json",
-        "SUBAGENT_DECISION": "new native worker each round; ambient memory permitted but not evidence",
-        "SUBAGENT_TRIGGER": "five actual collaboration.spawn_agent calls, fork_turns=none",
+        "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+        "source_commit": "123c05efce1dacaa3d91c0783e2d7213ca7fffed",
+        "image_id": "DS20261124-FOURLEGS-P01",
+        "start_image_version": "v002_legacy_trial_readonly",
+        "start_image_sha256": "0fd55a8176eb12b6cbbf1d9b843478ffa7cbbe30e49a29cc0585cf37585c9b1d",
+        "original_bytes": 3119771,
+        "execution_mode": "continuous_review_repair",
+        "task_id": "DS_TWO_STORIES_20261124",
+        "budget_id": "DS_TWO_STORIES_20261124",
+        "historical_attempts": 19,
+        "max_new_attempts": 5,
+        "SUBAGENT_DECISION": "Fresh native subagent every round; no previous reports; ambient memory allowed and recorded, not evidence.",
+        "SUBAGENT_TRIGGER": "User requested actual serial repair after each failed independent review, then review actual output.",
+        "acceptance": {
+          "TaskSpec_blob": "01c7fb3aec260cabc901c857b4b772c9709999b2",
+          "page_projection_blob": "1ccae97ed02029222200a629840ffab7f5bd0be2",
+          "wardrobe_blob": "291c966ac7916466d736af91aaca6936d157803a",
+          "weiyang_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+          "friend_identity_blob": "1037b031edb0136e1ed2d188aa84a15c234c1909"
+        },
+        "skills": {
+          "comic-story-production": "57629e8e2385d68fb18d7bf9806b06da4f6aa878",
+          "comic-visual-storytelling": "d4e38bb25f56e520ef400cac850c54c53e13c14d",
+          "visual-production": "bb6335b8f585da8f46486f90864fa060f4f04db9",
+          "native_route": "bc6e552aefb1fa9d0b46f674266a4a3d880c4767",
+          "operation_card": "8b102d6c5e61392abad25ef916487af5f60b8fb4"
+        },
         "IMAGE_READ_REGISTER": [
           {
             "round": 1,
-            "reviewer": "/root/fourlegs_active_r1",
-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round01.json @ 2026-11-25T06:49:29Z (single full-page tool read in /root/fourlegs_active_r1)"
+            "reviewer": "/root/fourlegs_repair_r1",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round01.raw.json @ 2026-11-25T08:22:59.134Z (view_image, one full-page read)"
           },
           {
             "round": 2,
-            "reviewer": "/root/fourlegs_active_r2",
-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round02.json @ 2026-11-25T06:50:58Z (single full-page tool read in /root/fourlegs_active_r2)"
+            "reviewer": "/root/fourlegs_repair_r2",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round02.raw.json @ 2026-11-25T08:28:23.840Z (view_image, one full-page read)"
           },
           {
             "round": 3,
-            "reviewer": "/root/fourlegs_active_r3",
-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round03.json @ 2026-11-25T06:52:48.009Z (single full-page tool read in /root/fourlegs_active_r3)"
+            "reviewer": "/root/fourlegs_repair_r3",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round03.raw.json @ 2026-11-25T08:31:34.438Z (view_image, one full-page read)"
           },
           {
             "round": 4,
-            "reviewer": "/root/fourlegs_active_r4",
-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round04.json @ 2026-11-25T06:55:00Z (single full-page tool read in /root/fourlegs_active_r4)"
+            "reviewer": "/root/fourlegs_repair_r4",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round04.raw.json @ 2026-11-25T08:33:09.752Z (view_image, one full-page read)"
           },
           {
             "round": 5,
-            "reviewer": "/root/fourlegs_active_r5",
-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round05.json @ 2026-11-25T06:57:00Z (single full-page tool read in /root/fourlegs_active_r5)"
+            "reviewer": "/root/fourlegs_repair_r5",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)"
           }
         ],
-        "PARENT_VIEW_IMAGE_CALLS": 0
+        "PARENT_VIEW_IMAGE_CALLS": 2,
+        "parent_read_purpose": "Producer preflight for native image edits only; no independent review credit",
+        "image_version": "v003_r02",
+        "image_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+        "status": "completed",
+        "actual_new_reviews": 5,
+        "actual_repair_stages": 5,
+        "passing_reviews": 3,
+        "next_action": "Passed current page. Publish single in-production page after gates; main Agent independently reviews afterward. Whole-story and 4K not yet accepted.",
+        "completed_at": "2026-11-25T08:34:59.966Z"
       },
-      "release_decision": null,
+      "release_decision": {
+        "eligible": true,
+        "image_submitted": true,
+        "reason": "Verified continuous audit/repair",
+        "atomic_submission_scope": "single_in_production_base_page_not_gallery_or_4k",
+        "published_path": "在制/四条腿/P01/P01_edit2.png",
+        "main_followup": "independent main Agent visual review pending"
+      },
       "width": 1024,
       "height": 1536,
-      "trial_only": true,
+      "trial_only": false,
       "transport": "off_git_verified_zip_original",
-      "release_eligible": false,
+      "release_eligible": true,
       "baseline_layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "repair_preparation_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第01页审修分镜说明_v003.md",
-      "next_action": "Start a new continuous_review_repair batch from verified original, round1 audit with v003 inputs then actually repair before round2; keep historical readonly trial unchanged",
-      "dot_repairs": []
+      "next_action": "Passed current page. Publish single in-production page after gates; main Agent independently reviews afterward. Whole-story and 4K not yet accepted.",
+      "dot_repairs": [
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 1,
+          "input_version": "v002_legacy_trial_readonly",
+          "input_sha256": "0fd55a8176eb12b6cbbf1d9b843478ffa7cbbe30e49a29cc0585cf37585c9b1d",
+          "output_version": "v003_r01",
+          "output_sha256": "440daf68e7e9c8850338dd9c308a0c2cc85f6408cd729c39dd579f0e43973d23",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round01.raw.json @ 2026-11-25T08:22:59.134Z (view_image, one full-page read)",
+          "addressed_issue_ids": [
+            "TRIAL-FOURLEGS-P01-P03-CUP",
+            "TRIAL-FOURLEGS-P01-P04-FOOT",
+            "P01-REPAIR-P04_RIGHT_SHOE_LIFT_NOT_SHOWN"
+          ],
+          "action": "repaired",
+          "target": "image",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/attempt20.finish.json",
+          "completed_at": "2026-11-25T08:26:38.754Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/attempt20.finish.json",
+          "budget_id": "DS_TWO_STORIES_20261124",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/P01_round01_edit_prompt.txt"
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 2,
+          "input_version": "v003_r01",
+          "input_sha256": "440daf68e7e9c8850338dd9c308a0c2cc85f6408cd729c39dd579f0e43973d23",
+          "output_version": "v003_r02",
+          "output_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round02.raw.json @ 2026-11-25T08:28:23.840Z (view_image, one full-page read)",
+          "addressed_issue_ids": [
+            "P01-REPAIR-BAG-LEFT-SIDE"
+          ],
+          "action": "repaired",
+          "target": "image",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/attempt21.finish.json",
+          "completed_at": "2026-11-25T08:30:07.541Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/attempt21.finish.json",
+          "budget_id": "DS_TWO_STORIES_20261124",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/P01_round02_edit_prompt.txt"
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 3,
+          "input_version": "v003_r02",
+          "input_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "output_version": "v003_r02",
+          "output_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round03.raw.json @ 2026-11-25T08:31:34.438Z (view_image, one full-page read)",
+          "addressed_issue_ids": [],
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-25T08:31:48.715Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round03.no_repair.json"
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 4,
+          "input_version": "v003_r02",
+          "input_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "output_version": "v003_r02",
+          "output_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round04.raw.json @ 2026-11-25T08:33:09.752Z (view_image, one full-page read)",
+          "addressed_issue_ids": [],
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-25T08:33:24.820Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round04.no_repair.json"
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 5,
+          "input_version": "v003_r02",
+          "input_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "output_version": "v003_r02",
+          "output_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)",
+          "addressed_issue_ids": [],
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-25T08:34:59.966Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.no_repair.json"
+        }
+      ],
+      "review_batch_history": [
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-ACTIVE-CHALLENGE",
+          "image_version": "v002_legacy_trial_readonly",
+          "image_sha256": "0fd55a8176eb12b6cbbf1d9b843478ffa7cbbe30e49a29cc0585cf37585c9b1d",
+          "execution_mode": "continuous_until_complete",
+          "status": "completed",
+          "completed_at": "2026-11-25T06:58:44.215Z",
+          "purpose": "legacy_readonly_mechanism_trial_not_release_candidate",
+          "review_count": 5,
+          "passing_review_count": 0,
+          "outcome": "failed",
+          "reviewer_context_evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/创建回执.json",
+          "SUBAGENT_DECISION": "new native worker each round; ambient memory permitted but not evidence",
+          "SUBAGENT_TRIGGER": "five actual collaboration.spawn_agent calls, fork_turns=none",
+          "IMAGE_READ_REGISTER": [
+            {
+              "round": 1,
+              "reviewer": "/root/fourlegs_active_r1",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round01.json @ 2026-11-25T06:49:29Z (single full-page tool read in /root/fourlegs_active_r1)"
+            },
+            {
+              "round": 2,
+              "reviewer": "/root/fourlegs_active_r2",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round02.json @ 2026-11-25T06:50:58Z (single full-page tool read in /root/fourlegs_active_r2)"
+            },
+            {
+              "round": 3,
+              "reviewer": "/root/fourlegs_active_r3",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round03.json @ 2026-11-25T06:52:48.009Z (single full-page tool read in /root/fourlegs_active_r3)"
+            },
+            {
+              "round": 4,
+              "reviewer": "/root/fourlegs_active_r4",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round04.json @ 2026-11-25T06:55:00Z (single full-page tool read in /root/fourlegs_active_r4)"
+            },
+            {
+              "round": 5,
+              "reviewer": "/root/fourlegs_active_r5",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/round05.json @ 2026-11-25T06:57:00Z (single full-page tool read in /root/fourlegs_active_r5)"
+            }
+          ],
+          "PARENT_VIEW_IMAGE_CALLS": 0
+        }
+      ]
     },
     {
       "image_id": "DS20261124-FOURLEGS-P02",
@@ -1237,8 +1827,14 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "第4格磨红处偏外踝，右后跟的位置不够明确；下一页改取能看清后跟后侧的镜头",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第01页_原生生成记录.json"
     },
@@ -1573,13 +2169,27 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "旧稿试跑未解决：第3格",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/问题定位.json",
       "severity": "uncertain",
       "source_review_rounds": [
         1
+      ],
+      "continuous_review_observations": [
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 1,
+          "observed_code": "P03_THERMOS_NOT_IDENTIFIABLE",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round01.raw.json"
+        }
       ]
     },
     {
@@ -1589,8 +2199,14 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "旧稿试跑未解决：第4格下半部，尤其画面中左前伸白鞋；第4格左下偏中央，约 (305,1103)；第4格左下偏中央，约 (327,1117)；第3格右下双踝 → 第4格右侧两脚，x241–415/y1070–1140；第4格脚位；P3女孩双足 → P4 女孩画面左侧前伸鞋口；P4 约 x240–415 y972–1137；第3格右下→第4格下缘，约x240–415/y1075–1140；第4格下方侧视白鞋, 约 x240–330/y1085–1140",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/问题定位.json",
       "severity": "fail",
@@ -1600,6 +2216,14 @@
         3,
         4,
         5
+      ],
+      "continuous_review_observations": [
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 1,
+          "observed_code": "P04_RIGHT_WHITE_SOCK_MISSING",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round01.raw.json"
+        }
       ]
     },
     {
@@ -1609,8 +2233,14 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "旧稿试跑未解决：第5格右缘、第6格腰线以下",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read); v003 current-page acceptance/whole-story continuity remains separate"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/问题定位.json",
       "severity": "uncertain",
@@ -1625,8 +2255,14 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "旧稿试跑未解决：第1–6格，尤其第4格右下「磨后跟，破皮了。」；第4格右中，「磨后跟，破皮了。」左沿；第4格右边下泡（约 x436–549, y919–1007）；P4 右下第三泡「磨后跟，破皮了。」；第4格右侧最低气泡",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/问题定位.json",
       "severity": "fail",
@@ -1645,8 +2281,14 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "旧稿试跑未解决：第1–6格及跨页边界",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read); v003 current-page acceptance/whole-story continuity remains separate"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/问题定位.json",
       "severity": "uncertain",
@@ -1661,8 +2303,14 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "旧稿试跑未解决：第1/3格肩髋、第4格两膝至脚；第3格右上门楣；第3格双脚至第4格左下露红脚（约 x240–332, y1080–1134）",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/问题定位.json",
       "severity": "fail",
@@ -1678,8 +2326,14 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "旧稿试跑未解决：第6格下边缘；第6格下边框；P6 下边裁切；第6格下边框（y≈1527）",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read); v003 current-page acceptance/whole-story continuity remains separate"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/问题定位.json",
       "severity": "fail",
@@ -1697,8 +2351,14 @@
         "DS20261124-FOURLEGS-P01"
       ],
       "description": "旧稿试跑未解决：第5格右边缘及未央视线；第1、3、5格；P1 捕捉包肩; P5 右边缘；第5格右下角",
-      "state": "open",
-      "resolutions": {},
+      "state": "resolved",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read); v003 current-page acceptance/whole-story continuity remains separate"
+        }
+      },
       "owner": "Dot",
       "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_Dot审图试运行/11_主动质疑五轮/问题定位.json",
       "severity": "uncertain",
@@ -1707,6 +2367,64 @@
         3,
         4,
         5
+      ]
+    },
+    {
+      "issue_id": "P01-REPAIR-P04_RIGHT_SHOE_LIFT_NOT_SHOWN",
+      "source": "Dot current continuous review-repair",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "state": "resolved",
+      "owner": "Dot",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)"
+        }
+      },
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round01.raw.json",
+      "description": "P04_RIGHT_SHOE_LIFT_NOT_SHOWN",
+      "continuous_review_observations": [
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 1,
+          "observed_code": "P04_RIGHT_SHOE_LIFT_NOT_SHOWN",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round01.raw.json"
+        }
+      ]
+    },
+    {
+      "issue_id": "P01-REPAIR-BAG-LEFT-SIDE",
+      "source": "Dot current continuous review-repair",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "state": "resolved",
+      "owner": "Dot",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "resolved",
+          "verified_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round05.raw.json @ 2026-11-25T08:34:44.771Z (view_image, one full-page read)"
+        }
+      },
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round02.raw.json",
+      "description": "P01_G1_BAG_RIGHT_SHOULDER",
+      "continuous_review_observations": [
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 2,
+          "observed_code": "P01_G1_BAG_RIGHT_SHOULDER",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round02.raw.json"
+        },
+        {
+          "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+          "round": 2,
+          "observed_code": "P01_G3_BAG_RIGHT_HIP",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round02.raw.json"
+        }
       ]
     }
   ],
@@ -1810,7 +2528,7 @@
       "new_image_edit_allowance": 5,
       "total_authorized_requests": 24,
       "images_uploaded": 0,
-      "image_calls_started": 0,
+      "image_calls_started": 2,
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v003_审修.json",
       "old_readonly_rounds_counted_as_new_cycles": false
     }
@@ -2475,7 +3193,7 @@
         }
       }
     },
-    "review_repair_execution": "not_yet_verified"
+    "review_repair_execution": "verified_pass"
   },
   "hourly_review_cycles": [],
   "review_policy": {
