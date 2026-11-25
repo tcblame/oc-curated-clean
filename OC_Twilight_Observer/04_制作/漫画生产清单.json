@@ -1,0 +1,799 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-25",
+  "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
+  "repository": {
+    "name": "tcblame/oc-curated",
+    "branch": "codex/curated",
+    "transport": "git_or_existing_authorized_github_connection",
+    "force_push": false
+  },
+  "schedule": {
+    "timezone": "Asia/Shanghai",
+    "stories": {
+      "time": "20:00",
+      "count": 10,
+      "status": "runtime_schedule_visible_after_direct_config_write",
+      "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-stories/automation.toml",
+      "first_run_verified": false,
+      "observed_task_row": "未央每日十篇故事与分镜今天 20时每天 20:00",
+      "runtime_registration_verified": true
+    },
+    "main_review": {
+      "time": "09:00",
+      "coverage": "all_previous_day_and_older_unresolved",
+      "status": "runtime_schedule_visible_after_direct_config_write",
+      "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
+      "first_run_verified": false,
+      "observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
+      "runtime_registration_verified": true
+    },
+    "dot": {
+      "name": "持续创作未央漫画",
+      "frequency": "hourly",
+      "status": "new_description_saved_reopened_verified",
+      "chat_messages_sent": 0,
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/日更漫画任务配置核验_20261125.json",
+      "observed_task_row": "持续创作未央漫画今天 11:43每小时"
+    }
+  },
+  "quality_priority": true,
+  "minimum_dot_review_rounds_per_current_version": 5,
+  "story_text_owner": "DeepSeek",
+  "story_instruction": "尽量有人味，说人话，贴合现实",
+  "review_record_fields": [
+    "round",
+    "focus",
+    "reviewer",
+    "reviewed_at",
+    "image_version",
+    "image_sha256",
+    "opened_image",
+    "evidence",
+    "observations",
+    "outcome"
+  ],
+  "review_focuses": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "characters": [
+    {
+      "character_id": "WEIYANG",
+      "folder": "OC_Twilight_Observer/03_资产/角色/未央",
+      "approved_identity_reference": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "identity_status": "user_approved_existing_reference",
+      "story_wardrobe_status": "retain_story_spec_and_verify_full_body"
+    },
+    {
+      "character_id": "FRIEND-A",
+      "folder": "OC_Twilight_Observer/03_资产/角色/友人A",
+      "identity_source": "精选作品/N20261121_025.png",
+      "identity_source_scope": "画右灰紫短波波头女性友人，不继承原场景和旧衣装",
+      "wardrobe_card": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261124_校服卫衣/服装卡.md",
+      "wardrobe_status": "awaiting_dot_full_body_reference_and_five_rounds",
+      "reference_image_ids": []
+    }
+  ],
+  "stories": [
+    {
+      "story_id": "DS20261124-FOURLEGS",
+      "title": "四条腿",
+      "batch_date": "2026-11-24",
+      "text_owner": "DeepSeek",
+      "source_story": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/故事正文_DS原文_v002.md",
+      "text_status": "user_accepted_20261124_do_not_rewrite",
+      "storyboard": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/完整分镜_v002.md",
+      "task_spec": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "page_count": 6,
+      "character_ids": [
+        "WEIYANG",
+        "FRIEND-A"
+      ],
+      "base_image_ids": [
+        "DS20261124-FOURLEGS-P01",
+        "DS20261124-FOURLEGS-P02",
+        "DS20261124-FOURLEGS-P03",
+        "DS20261124-FOURLEGS-P04",
+        "DS20261124-FOURLEGS-P05",
+        "DS20261124-FOURLEGS-P06"
+      ],
+      "final_4k_image_ids": [],
+      "handoff_ready": true,
+      "production_ready": false,
+      "next_action": "Dot先定角色换装与需要的场景参考，按已认可正文和完整分镜重绘；旧图不入Git",
+      "state": "pilot_queued_assets_required"
+    },
+    {
+      "story_id": "DS20261124-THREEBRANCHES",
+      "title": "三枝",
+      "batch_date": "2026-11-24",
+      "text_owner": "DeepSeek",
+      "source_story": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/故事正文_DS原文_v002.md",
+      "text_status": "user_accepted_20261124_do_not_rewrite",
+      "storyboard": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/完整分镜_v002.md",
+      "task_spec": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "page_count": 7,
+      "character_ids": [
+        "WEIYANG",
+        "FRIEND-A"
+      ],
+      "base_image_ids": [
+        "DS20261124-THREEBRANCHES-P01",
+        "DS20261124-THREEBRANCHES-P02",
+        "DS20261124-THREEBRANCHES-P03",
+        "DS20261124-THREEBRANCHES-P04",
+        "DS20261124-THREEBRANCHES-P05",
+        "DS20261124-THREEBRANCHES-P06",
+        "DS20261124-THREEBRANCHES-P07"
+      ],
+      "final_4k_image_ids": [],
+      "handoff_ready": true,
+      "production_ready": false,
+      "next_action": "Dot先定角色换装与需要的场景参考，按已认可正文和完整分镜重绘；旧图不入Git",
+      "state": "pilot_queued_assets_required"
+    }
+  ],
+  "images": [
+    {
+      "image_id": "DS20261124-FOURLEGS-P01",
+      "story_id": "DS20261124-FOURLEGS",
+      "page": 1,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/四条腿/四条腿_第01页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第01页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-FOURLEGS-P02",
+      "story_id": "DS20261124-FOURLEGS",
+      "page": 2,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/四条腿/四条腿_第02页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第02页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-FOURLEGS-P03",
+      "story_id": "DS20261124-FOURLEGS",
+      "page": 3,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/四条腿/四条腿_第03页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第03页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-FOURLEGS-P04",
+      "story_id": "DS20261124-FOURLEGS",
+      "page": 4,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/四条腿/四条腿_第04页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第04页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-FOURLEGS-P05",
+      "story_id": "DS20261124-FOURLEGS",
+      "page": 5,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/四条腿/四条腿_第05页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第05页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-FOURLEGS-P06",
+      "story_id": "DS20261124-FOURLEGS",
+      "page": 6,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/四条腿/四条腿_第06页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/提示词/第06页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-THREEBRANCHES-P01",
+      "story_id": "DS20261124-THREEBRANCHES",
+      "page": 1,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/三枝/三枝_第01页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第01页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-THREEBRANCHES-P02",
+      "story_id": "DS20261124-THREEBRANCHES",
+      "page": 2,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/三枝/三枝_第02页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第02页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-THREEBRANCHES-P03",
+      "story_id": "DS20261124-THREEBRANCHES",
+      "page": 3,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/三枝/三枝_第03页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第03页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-THREEBRANCHES-P04",
+      "story_id": "DS20261124-THREEBRANCHES",
+      "page": 4,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/三枝/三枝_第04页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第04页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-THREEBRANCHES-P05",
+      "story_id": "DS20261124-THREEBRANCHES",
+      "page": 5,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/三枝/三枝_第05页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第05页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-THREEBRANCHES-P06",
+      "story_id": "DS20261124-THREEBRANCHES",
+      "page": 6,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/三枝/三枝_第06页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第06页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    },
+    {
+      "image_id": "DS20261124-THREEBRANCHES-P07",
+      "story_id": "DS20261124-THREEBRANCHES",
+      "page": 7,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "identity": null,
+      "dot_reviews": [],
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "legacy_evidence": {
+        "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/三枝/三枝_第07页_模型原图_v002.png",
+        "width": 1024,
+        "height": 1536,
+        "remote_available": false,
+        "formal_review_completed": false,
+        "purpose": "旧稿问题证据，不是已通过图片，不随文字包上传"
+      },
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/完整页表_TaskSpec_v002.json",
+      "legacy_prompt_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/提示词/第07页_提示词_v001.txt",
+      "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "LEGACY-001",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "description": "第4格磨红处偏外踝，右后跟的位置不够明确；下一页改取能看清后跟后侧的镜头",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第01页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-002",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P02"
+      ],
+      "description": "精确贴片落点仍偏侧后方，未严格达到正后侧取景；同类位置问题已出现两次，保留为整篇看后可局修项，不追加同义词重画",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第02页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-003",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P02"
+      ],
+      "description": "友人袜色较第1页有漂移，属于待用户判断的服装连续性细节",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第02页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-004",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P03"
+      ],
+      "description": "原计划5格，实际模型多分一个反应格；仍按同一页完整读序交付，不虚称格数完全符合",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第03页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-005",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P03"
+      ],
+      "description": "第1格招牌比母版偏向门边，后两格又回右侧，背景道具位置有漂移",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第03页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-006",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P04"
+      ],
+      "description": "你又来了的气泡尾巴疑似指向未央，原文属于短发女孩；不以文字正确抵消归属问题",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第04页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-007",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P04"
+      ],
+      "description": "实际7格，原设计6格；多出反应格，仍为一页完整内容",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第04页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-008",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P05"
+      ],
+      "description": "友人袜色沿第3页的浅色，与第2页深色不同，已纳入全篇服装连续性待判项",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第05页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-009",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P01"
+      ],
+      "description": "第1及6格厨房台面提前出现三枝紫花瓶，正文应到饭桌才从房间拿出；该页列为局修项",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第01页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-010",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P01"
+      ],
+      "description": "共用道具段过早提及花瓶，后续未调用页改按本页道具阶段组织；未据此伪称已修好本页",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第01页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-011",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P01"
+      ],
+      "description": "首格右问左答的气泡高度接近，阅读先后需用户判断",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第01页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-012",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P02"
+      ],
+      "description": "实际8格，原设计7格，模型另分橘猫回应格",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第02页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-013",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P02"
+      ],
+      "description": "门口画法较第1页的半高支撑形态有变化，需与第1页局修一并核对",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第02页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-014",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P03"
+      ],
+      "description": "第4格回答在左、问题在右且高度接近，可能先读到回答；列为读序待判项",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第03页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-015",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P03"
+      ],
+      "description": "晚饭页窗外仍偏明亮，与天刚擦黑的时段仅部分一致",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第03页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-016",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P04"
+      ],
+      "description": "饭桌菜品由上一页共享圆藕盒和拍黄瓜变成分盘黄块及小菜，外观与摆放不完全承接，无法仅凭此确认仍是原菜",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第04页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-017",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P04"
+      ],
+      "description": "花瓶和碗的局部款式有细小漂移，未声称物件像素锁定",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第04页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-018",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P05"
+      ],
+      "description": "泡沫在接触处与未央手背较明显，未逐指审核手掌细节",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第05页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-019",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P05"
+      ],
+      "description": "厨房窗外仍偏明亮，晚饭后时段的光线连续性未严格通过",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第05页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-020",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P06"
+      ],
+      "description": "模型给个别原文未带句末标点的短语补了标点，未据此宣称成图已做逐字标点验收",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第06页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-021",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P06"
+      ],
+      "description": "沙发机位较母版变化，未验证整间房的精确几何关系",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第06页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-022",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P07"
+      ],
+      "description": "第2格嗯说了吧与厉害厉害的气泡高度可能使读序先后有歧义",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第07页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-023",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P07"
+      ],
+      "description": "末格把厨房与客厅并置成较开放的一景，门墙关系未精确承接两张母版",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第07页_原生生成记录.json"
+    },
+    {
+      "issue_id": "LEGACY-024",
+      "source": "previous_main_coarse_review_not_formal_acceptance",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P07"
+      ],
+      "description": "原文微波炉热粥在成图变为灶上锅加热，属于未按原细节呈现的差异",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "source_record": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/02_三枝/漫画_v002/审核/第07页_原生生成记录.json"
+    },
+    {
+      "issue_id": "USER-FOURLEGS-02",
+      "source": "user_20261125",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P02"
+      ],
+      "description": "用户指出鞋袜漂移与手部问题；先完整冻结鞋袜，逐格实查手部，不凭旧粗看判通过。",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "priority": "pilot_first"
+    },
+    {
+      "issue_id": "USER-FOURLEGS-04",
+      "source": "user_20261125",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P04"
+      ],
+      "description": "用户指出对话框位置/说话人错误；对照正文和分镜核对每个尾巴，尤其“你又来了”应属短发友人。",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "priority": "pilot_first"
+    },
+    {
+      "issue_id": "USER-FOURLEGS-05",
+      "source": "user_20261125",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P05"
+      ],
+      "description": "用户指出文字问题；尚未定位具体字形，必须逐字对照DS原文，不编造错字位置。",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "priority": "pilot_first"
+    },
+    {
+      "issue_id": "USER-THREEBRANCHES-02",
+      "source": "user_20261125",
+      "image_ids": [
+        "DS20261124-THREEBRANCHES-P02"
+      ],
+      "description": "用户指出手与人物位置问题；尚未定位全部格号，逐格实查身体、接触及相对位置。",
+      "state": "open",
+      "resolutions": {},
+      "owner": "Dot",
+      "priority": "pilot_first"
+    }
+  ],
+  "handoffs": [
+    {
+      "handoff_id": "DOT-DAILY-PILOT-20261125",
+      "state": "text_package_prepared_remote_sync_pending",
+      "story_ids": [
+        "DS20261124-FOURLEGS",
+        "DS20261124-THREEBRANCHES"
+      ],
+      "images_uploaded": 0,
+      "legacy_model_requests": 19,
+      "legacy_request_fact_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/审核/原生调用事实.jsonl",
+      "authorization": "2026-11-25 用户确认日更流程、当前文字Git交接、Dot五轮后提交图片；保留实际累计调用，不重置旧账本",
+      "runtime_note": "未声称Dot已读取新文字包、已完成五轮、已修好当前退修图"
+    }
+  ],
+  "runtime_limits": {
+    "five_round_execution": "not_yet_verified",
+    "4k_review_transport": "not_yet_verified",
+    "unreviewed_images_in_git": "forbidden"
+  }
+}
