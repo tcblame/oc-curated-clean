@@ -1,0 +1,83 @@
+{
+  "batch_id": "DS20261126-06-PROP-20261126A",
+  "round": 3,
+  "image_version": "v001",
+  "image_sha256": "df438b91b6db46cee8c679954d9df6352b3f58d5d0817a39ee988c9dd3f58f99",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/library_card_prop_ref_r3",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b081e21-f9e0-83e8-bdb9-9ba1af867010",
+  "context_evidence": "新建独立子代理；通过 printenv CODEX_THREAD_ID 获取上下文 ID；仅读取验收 JSON 并实际以 view_image 开启当前版本完整图；未检索历史、记忆文件、前轮报告或生成提示。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/04_天文学与折角卡_v001.png",
+    "opened_at_utc": "2026-11-26T11:55:19Z",
+    "width": 1752,
+    "height": 897
+  },
+  "evidence": [
+    "04_天文学与折角卡_v001.png（本轮唯一实际开图）",
+    "04_天文学与折角卡验收.json（唯一验收输入）"
+  ],
+  "focus": "exact_text",
+  "observations": [
+    "左视图封面从左至右为大／众／天／文／学；下脊签白底红框，无可读字符。",
+    "中视图蓝布硬封边框与前封相符，右侧后内封展开，袋贴于下部，借书卡从袋口后方露出；两视图卡顶双圆角与蓝色表格一致。",
+    "右视图卡右下有斜折线、翘起三角纸片和局部阴影；淡红环印无可辨日期，未见姓名或边注。",
+    "灰色平面底，无人物、肢体、气泡、图书馆空间或面板说明。"
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "逐字反证是否漏字、异体错字或混入第六字？",
+      "location": "左侧书封上部",
+      "observation": "由左至右可读大、众、天、文、学，五字清楚；无第六字。",
+      "result": "pass"
+    },
+    {
+      "question": "题名以外是否另有可读字符、作者、页码、日期、姓名或被提前揭示的边注？",
+      "location": "左书脊下部及封面余处／中右卡面、纸袋与背景",
+      "observation": "脊签为空白内框；右卡只有表格和淡红圆环痕，无可辨日期或其他字符，没有铅笔边注。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误为散页单独放袋，或卡漂浮而未入袋？",
+      "location": "中视图左侧书脊转轴至右侧封边、下部袋口",
+      "observation": "蓝硬封框及转轴围住后内封，袋靠内封下沿；卡在袋前壁之后并被袋口遮挡，弧形缺口额外露出一小段卡身。",
+      "result": "pass"
+    },
+    {
+      "question": "折角是否镜像、剪掉、仅画线或折了不止一角？",
+      "location": "右视图借书卡右下角，与另外三角比较",
+      "observation": "右下唯一可见折角有斜线、纸层亮边及投影，具真实折叠体积；其余角为圆角并无折痕。中视图卡下部由纸袋遮挡属合理。",
+      "result": "pass"
+    },
+    {
+      "question": "两书两卡是否存在身份、材质、表格朝向反证？",
+      "location": "左／中书边及中／右卡片对应区",
+      "observation": "蓝布硬壳、磨损边和衬纸整体相容；两卡底色、顶部圆角、前三条横线后起的两条分栏线一致，露出的图案无矛盾，袋中遮挡不构成反证。",
+      "result": "pass"
+    },
+    {
+      "question": "是否擅添人物肢体、气泡、阅读顺序冲突或叙事环境？",
+      "location": "整个道具板及三视图之间",
+      "observation": "仅三视图平铺，无肢体、气泡、面板文字、图书馆环境；无需气泡阅读顺序。",
+      "result": "pass"
+    }
+  ],
+  "reviewed_at": "2026-11-26T11:55:45Z"
+}

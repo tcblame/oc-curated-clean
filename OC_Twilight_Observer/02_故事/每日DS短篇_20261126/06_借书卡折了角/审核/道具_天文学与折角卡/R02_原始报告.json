@@ -1,0 +1,86 @@
+{
+  "batch_id": "DS20261126-06-PROP-20261126A",
+  "round": 2,
+  "image_version": "v001",
+  "image_sha256": "df438b91b6db46cee8c679954d9df6352b3f58d5d0817a39ee988c9dd3f58f99",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/library_card_prop_ref_r2",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b081dd7-1910-83e8-9daa-11f90802100d",
+  "context_evidence": "本次为新建独立评审子代理；专门打开当轮全图、读取其验收 JSON 并核对 SHA256。继承会话含环境与环境提供的记忆摘要，但未提供旧评审，也未读取记忆、KB、旧评审或生成提示词。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/04_天文学与折角卡_v001.png",
+    "utc": "2026-11-26T11:54:03Z",
+    "width": 1752,
+    "height": 897
+  },
+  "reviewed_at": "2026-11-26T11:54:36Z",
+  "evidence": {
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/04_天文学与折角卡验收.json",
+    "identity_outfit": "左图和中图同为深蓝布纹硬封，厚边、磨损和整体幅形相符；左下白底红边脊签。全图无人物或服装。",
+    "anatomy_position": "中图铰链在左，内封在右，支持封三；纸袋平贴在下部；卡背贴内封、下半部被纸袋前片遮住，缺口处多露一段，无漂浮或穿插。右图下部外轮廓收进，右下三角翻起带斜折线与阴影。",
+    "exact_text": "仅左封面五字：大、众、天、文、学。淡红圆印无可读日期，卡无姓名、边注，脊签无可读字。",
+    "balloons_reading": "无气泡、尾巴、图书馆背景或面板标字；从封面到内封再到单卡的次序清晰。",
+    "continuity_regression": "中右视图同为米黄圆角硬纸、蓝线，顶端三条横线布局和两条竖线从第三横线处起始吻合；右图是放大单卡，不以画幅绝对宽度作为不一致证据。"
+  },
+  "focus": "anatomy_position",
+  "observations": [
+    "封三的左侧内铰链、袋前片缺口和遮挡关系都清楚。",
+    "右下折角具真实折线、翘起纸面和投影，其他角无同类折痕。袋中视角的卡右下被袋体遮住，不能据此判镜像或缺折。",
+    "道具板未表现夹入书页或盖章动作，正片的具体日期和情节不在本图验收范围内。"
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "中间会不会是封二，或纸袋并未贴在封三？",
+      "location": "中图左侧内铰链、后内封下部及纸袋四边",
+      "observation": "装订连接在内封左侧，右边是硬封外缘；袋体沿内封下部接触，局部轻微投影符合纸层厚度。",
+      "result": "pass"
+    },
+    {
+      "question": "卡是否悬空、贴在袋前，或穿过袋体？",
+      "location": "中图卡两侧与袋口中央弧形缺口",
+      "observation": "卡边入袋后停止显示；缺口内可追踪卡面格线，连续袋面在其前方遮住下段。",
+      "result": "pass"
+    },
+    {
+      "question": "是否折错为左下，或只是圆角/印刷三角？",
+      "location": "右图卡片右下轮廓",
+      "observation": "可见斜折线、翻起的纸面和斜边投影；折线明确限定右下角，其他角的圆边不是折角。",
+      "result": "pass"
+    },
+    {
+      "question": "中右卡是否可能镜像或换卡，书是否换成软封或换色？",
+      "location": "中、右卡顶线及表格；左、中蓝布硬封与左侧脊签",
+      "observation": "可对照部分的横线顺序、竖线起点和纸色都吻合，无相反证据；袋中卡底和内封视图外脊不在可见面。两书视图有一致的硬质深蓝包边，红白脊签在左视图可见。",
+      "result": "pass"
+    },
+    {
+      "question": "有无错字、额外字、可读日期、署名或情节提前揭示？",
+      "location": "左封题名、左下脊签及中右卡面全域",
+      "observation": "题名字序为大众天文学；卡上仅见表格线和淡红空泛印痕，无可辨日期、署名、铅笔边注或其他文字。",
+      "result": "pass"
+    },
+    {
+      "question": "背景或道具间有没有人物肢体、气泡或隐性面板说明？",
+      "location": "全图外缘、道具间空隙及封面/卡面",
+      "observation": "只有中性背景和三组道具，无人物、肢体、气泡或附加标字。",
+      "result": "pass"
+    }
+  ]
+}

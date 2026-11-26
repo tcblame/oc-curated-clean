@@ -1,0 +1,91 @@
+{
+  "batch_id": "DS20261126-06-PROP-20261126A",
+  "round": 4,
+  "image_version": "v001",
+  "image_sha256": "df438b91b6db46cee8c679954d9df6352b3f58d5d0817a39ee988c9dd3f58f99",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/library_card_prop_ref_r4",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b081e67-47ec-83e8-a084-3178660d3024",
+  "context_evidence": "新启动独立子代理；运行时含共享起始上下文及用户记忆摘要；本轮仅核验当前图、验收 JSON 与文件哈希，未读旧审、生产提示、记忆文件或 KB。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/04_天文学与折角卡_v001.png",
+    "utc": "2026-11-26T11:56:30.364Z"
+  },
+  "reviewed_at": "2026-11-26T11:56:56.490688Z",
+  "evidence": {
+    "acceptance": "04_天文学与折角卡验收.json",
+    "dimensions_px": [
+      1752,
+      897
+    ],
+    "full_image_open_count": 1,
+    "observed_regions": [
+      "左深蓝硬书正封与脊签",
+      "中封三纸袋和部分露卡",
+      "右单卡折角与淡戳"
+    ]
+  },
+  "focus": "balloons_reading",
+  "observations": {
+    "identity_outfit": "在此板指道具身份：书布面颜色、硬书壳和磨损一致；卡纸色、圆上角及分栏相符。",
+    "anatomy_position": "封三下部的袋口真实遮挡卡；右侧单卡仅右下有折痕。无人物。",
+    "exact_text": "大、众、天、文、学；全板无其他可读字。",
+    "balloons_reading": "三个物件视图分隔清晰，不加气泡、编号、注字或漫画分镜标记。",
+    "continuity_regression": "可见结构符合道具设计；淡戳不含可读具体日期，未泄露边注，袋遮住折角属合理。"
+  },
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "左侧与中间真是同一类书壳，还是颜色/材质有差异？",
+      "location": "左侧硬封全缘与中间内封外缘",
+      "observation": "两处深海军蓝布硬壳、旧损的角与边一致；左侧书脊下部白底红框签，中间翻开内封并不暴露外书脊表面。",
+      "result": "pass"
+    },
+    {
+      "question": "中间是否真是封三下方纸袋夹持卡片，而非卡浮在表面？",
+      "location": "中间内封左装订边、下部袋口",
+      "observation": "装订边在左，右侧内封下部贴米黄纸袋，带拇指缺口的前壁连续遮去卡的下半；露出片贴合袋口，上半版式与右侧卡对应。",
+      "result": "pass"
+    },
+    {
+      "question": "第三视图折角是否真实、仅右下，还是印线、反向或多个破角？",
+      "location": "右侧单卡四角，尤其右下",
+      "observation": "右下外轮廓沿折角斜收，浅色三角折片与阴影可辨；其他角仅正常圆弧。部分收在袋里的同一角不可见是合理遮挡，不当作缺失。",
+      "result": "pass"
+    },
+    {
+      "question": "左侧标题有无异字、增漏字；其他区域有无附带可读字？",
+      "location": "左侧封面标题与脊签，中右内封和卡",
+      "observation": "逐字为大、众、天、文、学。脊签无可读字，卡仅格线及右侧淡红圆戳痕，无可辨日期、姓名、作者、页码。",
+      "result": "pass"
+    },
+    {
+      "question": "是否把板做成漫画分镜，出现气泡、编号或阅读干扰？",
+      "location": "全图背景、三个视图外围和缝隙",
+      "observation": "由左至右为合书正面、翻开后内封与袋中卡、同卡单独展示，灰色背景分开三物件视图，无气泡、编号、文字标签、场景或人物肢体。",
+      "result": "pass"
+    },
+    {
+      "question": "右侧旧戳或纸面是否提前透露边注，或证明中右两卡不是同一张？",
+      "location": "中间卡露出部分、右卡正面和下半部",
+      "observation": "米黄硬纸、圆顶角、同样排列和分栏位置的蓝灰横竖线支持连续性；淡红戳痕处在中间被袋遮住的区域，未见可读日期或铅笔边注「好看。」。",
+      "result": "pass"
+    }
+  ]
+}
