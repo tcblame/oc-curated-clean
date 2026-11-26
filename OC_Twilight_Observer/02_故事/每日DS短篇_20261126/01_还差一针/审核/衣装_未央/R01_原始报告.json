@@ -1,0 +1,89 @@
+{
+  "batch_id": "DS20261126-01-WY-20261126A",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "5685477daa4da4f94bd692346e33c1436b99be741bf140e9b571460734294420",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "stitch_wy_ref_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b083c06-d124-83e8-a774-3c04bd50f03a",
+  "context_evidence": "独立子代理上下文有继承消息及环境记忆摘要；未检索记忆、KB、旧报告或生成 Prompt；继承内容未见既往本图评审。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/01_未央校服全身_v001.png",
+    "utc": "2026-11-26T14:03:05Z"
+  },
+  "reviewed_at": "2026-11-26T14:03:33Z",
+  "evidence": [
+    "实开同版本完整 1024×1536 图；sha256sum 与任务给定一致。",
+    "读取同目录验收 JSON，实开其 ordered_refs 内两张批准参考：weiyang4k.png、02_未央裤装_v002.png。",
+    "验收 JSON 的 must 明写「合唱白衬衫作为手上道具」；图中两只手均空，且全场无白衬衫道具。"
+  ],
+  "focus": "identity_outfit",
+  "observations": {
+    "identity_outfit": "琥珀眼、分层黑刘海、金星紧邻高束点，马尾连续下垂并向外轻卷。藏蓝翻领双金扣外套及同色直筒校裤；双白罗纹短袜、哑黑低帮系带布鞋。袖口有窄白边而领口无白衬衫；袖口白边不是手持道具。",
+    "anatomy_position": "单人略转身站姿，头顶与两鞋底均在画内；两只手自然放在身体两侧，指尖有角度重合，无明确多肢或断肢，也无可见伤口。",
+    "exact_text": "无标签、文字及水印；胸口为无字的矩形袋口线。",
+    "balloons_reading": "无文字气泡、尾巴或拟声框。",
+    "continuity_regression": "没有伞、后台、其他人物、旧章装饰、额外新袜道具；但缺验收 must 指定的手持合唱白衬衫。"
+  },
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "金星和马尾是否确系未央设定，是否伪成低马尾或发束断开？",
+      "location": "头顶、眼睛与画面右侧后发",
+      "observation": "金色星饰在高束点前；发束自头顶连续流向肩背，琥珀眼与批准身份参考一致。",
+      "result": "pass"
+    },
+    {
+      "question": "是否偷继承旧篇深灰运动鞋、红蝴蝶结或旧章装饰？",
+      "location": "翻领、胸袋、裤脚至鞋底",
+      "observation": "无红结及旧章；鞋为无拼色的哑黑低帮系带鞋，不是参考中带灰色拼片和灰白厚底的运动鞋；两侧有白短袜。",
+      "result": "pass"
+    },
+    {
+      "question": "外套和长裤是否真正同色且保持直筒？",
+      "location": "躯干与腰到脚踝整段",
+      "observation": "外套和直筒中缝长裤均为相近的低明度藏蓝；裤脚没有变成收口运动裤。",
+      "result": "pass"
+    },
+    {
+      "question": "是否裁切、缺手脚、有男性或伤口？",
+      "location": "全幅边缘、双手、双脚及人物周边",
+      "observation": "发顶至两鞋底全在画内；两侧各有一只自然垂下的手；只有一人，无可见伤口。",
+      "result": "pass"
+    },
+    {
+      "question": "是否藏有字标或气泡？",
+      "location": "整个背景、胸袋、鞋与服装",
+      "observation": "均未见文字、标签、气泡。",
+      "result": "pass"
+    },
+    {
+      "question": "是否出现伞、后台元素或提前购得的新白袜道具？",
+      "location": "四周背景、双手及脚边",
+      "observation": "背景纯净；无伞、后台或待购新袜，脚上白袜是校服组成。",
+      "result": "pass"
+    },
+    {
+      "question": "是否把合唱白衬衫作为手上道具呈现？",
+      "location": "左右手、袖口及身体近旁",
+      "observation": "两手都放松垂下且完全空着，画内没有手持或独立白衬衫；两个窄白袖边不能替代道具。",
+      "result": "fail"
+    }
+  ]
+}
