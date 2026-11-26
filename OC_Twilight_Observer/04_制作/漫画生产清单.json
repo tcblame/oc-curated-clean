@@ -185,6 +185,51 @@
       "wardrobe_card": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261124_校服卫衣/服装卡.md",
       "wardrobe_status": "awaiting_dot_full_body_reference_and_five_rounds",
       "reference_image_ids": []
+    },
+    {
+      "character_id": "DS20261126-01-SHOP",
+      "name_in_story": "小卖部阿姨",
+      "folder": "OC_Twilight_Observer/03_资产/角色/DS20261126-01-SHOP",
+      "identity_status": "awaiting_dot_independent_identity_reference",
+      "reference_image_ids": [],
+      "wardrobe_status": "awaiting_dot_story_specific_full_body_reference",
+      "story_scope": "DS20261126-01"
+    },
+    {
+      "character_id": "DS20261126-01-TAILOR",
+      "name_in_story": "何姐",
+      "folder": "OC_Twilight_Observer/03_资产/角色/DS20261126-01-TAILOR",
+      "identity_status": "awaiting_dot_independent_identity_reference",
+      "reference_image_ids": [],
+      "wardrobe_status": "awaiting_dot_story_specific_full_body_reference",
+      "story_scope": "DS20261126-01"
+    },
+    {
+      "character_id": "DS20261126-01-VENDOR",
+      "name_in_story": "红薯摊女摊主",
+      "folder": "OC_Twilight_Observer/03_资产/角色/DS20261126-01-VENDOR",
+      "identity_status": "awaiting_dot_independent_identity_reference",
+      "reference_image_ids": [],
+      "wardrobe_status": "awaiting_dot_story_specific_full_body_reference",
+      "story_scope": "DS20261126-01"
+    },
+    {
+      "character_id": "DS20261126-06-LIBRARIAN",
+      "name_in_story": "女图书室值班老师",
+      "folder": "OC_Twilight_Observer/03_资产/角色/DS20261126-06-LIBRARIAN",
+      "identity_status": "awaiting_dot_independent_identity_reference",
+      "reference_image_ids": [],
+      "wardrobe_status": "awaiting_dot_story_specific_full_body_reference",
+      "story_scope": "DS20261126-06"
+    },
+    {
+      "character_id": "DS20261126-09-CASHIER",
+      "name_in_story": "便利店女收银员",
+      "folder": "OC_Twilight_Observer/03_资产/角色/DS20261126-09-CASHIER",
+      "identity_status": "awaiting_dot_independent_identity_reference",
+      "reference_image_ids": [],
+      "wardrobe_status": "awaiting_dot_story_specific_full_body_reference",
+      "story_scope": "DS20261126-09"
     }
   ],
   "stories": [
@@ -251,15 +296,77 @@
       "batch_date": "2026-11-26",
       "cycle_id": "WEIYANG-20261126",
       "text_owner": "DeepSeek",
-      "base_image_ids": [],
+      "base_image_ids": [
+        "DS20261126-01-P01",
+        "DS20261126-01-P02",
+        "DS20261126-01-P03",
+        "DS20261126-01-P04",
+        "DS20261126-01-P05",
+        "DS20261126-01-P06",
+        "DS20261126-01-P07",
+        "DS20261126-01-P08",
+        "DS20261126-01-P09"
+      ],
       "final_4k_image_ids": [],
-      "handoff_ready": false,
+      "handoff_ready": true,
       "production_ready": false,
       "source_story": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/故事正文_DS原文.md",
       "source_receipt": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/DS来源回执.json",
       "text_status": "ds_original_received_editorially_checked_for_storyboard",
-      "state": "awaiting_storyboard",
-      "next_action": "主Agent按正文逐格拆分镜；Dot等文字交接齐全后按清单执行。"
+      "state": "queued_assets_required",
+      "next_action": "Dot按清单固定所需独立身份、着装鞋袜与场景参考，再进入基础页连续审修。",
+      "storyboard": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/详细分镜.md",
+      "task_spec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "page_count": 9,
+      "character_ids": [
+        "WEIYANG",
+        "FRIEND-A",
+        "DS20261126-01-SHOP",
+        "DS20261126-01-TAILOR",
+        "DS20261126-01-VENDOR"
+      ],
+      "character_reference_requirements": [
+        {
+          "character_id": "WEIYANG",
+          "name_in_story": "未央",
+          "identity_reference_source": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "校服藏蓝外套与直筒校裤，白色运动短袜和黑色低帮布鞋；合唱白衬衫作为手上道具，明天用的新白袜到末页才购得。",
+          "reference_state": "existing_identity_recheck_wardrobe"
+        },
+        {
+          "character_id": "FRIEND-A",
+          "name_in_story": "周荞（短发友人）",
+          "identity_reference_source": "精选作品/N20261121_025.png",
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "灰紫短波波头、深蓝校服外套和格裙，白色短袜、浅灰低帮帆布鞋。本篇 DS 称呼用于文字。",
+          "reference_state": "existing_identity_recheck_wardrobe"
+        },
+        {
+          "character_id": "DS20261126-01-SHOP",
+          "name_in_story": "小卖部阿姨",
+          "identity_reference_source": null,
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "灰蓝围裙、米灰圆领衫、黑长裤，深色中筒袜和黑面防滑鞋。",
+          "reference_state": "awaiting_dot_reference"
+        },
+        {
+          "character_id": "DS20261126-01-TAILOR",
+          "name_in_story": "何姐",
+          "identity_reference_source": null,
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "浅褐针织上衣、耐磨米棕围裙与深灰裤，灰色短袜和黑布工作鞋。",
+          "reference_state": "awaiting_dot_reference"
+        },
+        {
+          "character_id": "DS20261126-01-VENDOR",
+          "name_in_story": "红薯摊女摊主",
+          "identity_reference_source": null,
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "麦色围裙、深紫夹克和蓝灰长裤，黑色短袜和深棕防滑鞋。",
+          "reference_state": "awaiting_dot_reference"
+        }
+      ]
     },
     {
       "story_id": "DS20261126-06",
@@ -267,15 +374,58 @@
       "batch_date": "2026-11-26",
       "cycle_id": "WEIYANG-20261126",
       "text_owner": "DeepSeek",
-      "base_image_ids": [],
+      "base_image_ids": [
+        "DS20261126-06-P01",
+        "DS20261126-06-P02",
+        "DS20261126-06-P03",
+        "DS20261126-06-P04",
+        "DS20261126-06-P05",
+        "DS20261126-06-P06",
+        "DS20261126-06-P07",
+        "DS20261126-06-P08"
+      ],
       "final_4k_image_ids": [],
-      "handoff_ready": false,
+      "handoff_ready": true,
       "production_ready": false,
       "source_story": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/故事正文_DS原文.md",
       "source_receipt": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/DS来源回执.json",
       "text_status": "ds_original_received_editorially_checked_for_storyboard",
-      "state": "awaiting_storyboard",
-      "next_action": "主Agent按正文逐格拆分镜；Dot等文字交接齐全后按清单执行。"
+      "state": "queued_assets_required",
+      "next_action": "Dot按清单固定所需独立身份、着装鞋袜与场景参考，再进入基础页连续审修。",
+      "storyboard": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/详细分镜.md",
+      "task_spec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "page_count": 8,
+      "character_ids": [
+        "WEIYANG",
+        "FRIEND-A",
+        "DS20261126-06-LIBRARIAN"
+      ],
+      "character_reference_requirements": [
+        {
+          "character_id": "WEIYANG",
+          "name_in_story": "未央",
+          "identity_reference_source": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "米白针织开衫、校服深裙、白色中筒袜和黑低帮便鞋，左肩单肩包；棒棒糖用右手拿出与放回。",
+          "reference_state": "existing_identity_recheck_wardrobe"
+        },
+        {
+          "character_id": "FRIEND-A",
+          "name_in_story": "短发朋友",
+          "identity_reference_source": "精选作品/N20261121_025.png",
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "灰紫短波波头、藏蓝开襟校服和灰百褶裙，浅灰短袜、白色布面鞋。",
+          "reference_state": "existing_identity_recheck_wardrobe"
+        },
+        {
+          "character_id": "DS20261126-06-LIBRARIAN",
+          "name_in_story": "女图书室值班老师",
+          "identity_reference_source": null,
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "深墨绿开衫及浅灰护袖、深色长裤，藏蓝中筒袜与低跟黑便鞋。",
+          "reference_state": "awaiting_dot_reference"
+        }
+      ]
     },
     {
       "story_id": "DS20261126-09",
@@ -283,15 +433,58 @@
       "batch_date": "2026-11-26",
       "cycle_id": "WEIYANG-20261126",
       "text_owner": "DeepSeek",
-      "base_image_ids": [],
+      "base_image_ids": [
+        "DS20261126-09-P01",
+        "DS20261126-09-P02",
+        "DS20261126-09-P03",
+        "DS20261126-09-P04",
+        "DS20261126-09-P05",
+        "DS20261126-09-P06",
+        "DS20261126-09-P07",
+        "DS20261126-09-P08"
+      ],
       "final_4k_image_ids": [],
-      "handoff_ready": false,
+      "handoff_ready": true,
       "production_ready": false,
       "source_story": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/故事正文_DS原文.md",
       "source_receipt": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/DS来源回执.json",
       "text_status": "ds_original_received_editorially_checked_for_storyboard",
-      "state": "awaiting_storyboard",
-      "next_action": "主Agent按正文逐格拆分镜；Dot等文字交接齐全后按清单执行。"
+      "state": "queued_assets_required",
+      "next_action": "Dot按清单固定所需独立身份、着装鞋袜与场景参考，再进入基础页连续审修。",
+      "storyboard": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/详细分镜.md",
+      "task_spec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "page_count": 8,
+      "character_ids": [
+        "WEIYANG",
+        "FRIEND-A",
+        "DS20261126-09-CASHIER"
+      ],
+      "character_reference_requirements": [
+        {
+          "character_id": "WEIYANG",
+          "name_in_story": "未央",
+          "identity_reference_source": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "米白开衫、藏蓝裙，全篇白色中筒袜、黑色低帮便鞋；擦板右手，左手拿收来的纸。",
+          "reference_state": "existing_identity_recheck_wardrobe"
+        },
+        {
+          "character_id": "FRIEND-A",
+          "name_in_story": "程栗（本篇短发朋友）",
+          "identity_reference_source": "精选作品/N20261121_025.png",
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "深灰蓝校服外套、灰紫短发、深灰百褶裙，白色短袜、浅灰帆布鞋。程栗为本篇 DS 称呼。",
+          "reference_state": "existing_identity_recheck_wardrobe"
+        },
+        {
+          "character_id": "DS20261126-09-CASHIER",
+          "name_in_story": "便利店女收银员",
+          "identity_reference_source": null,
+          "required_reference": "独立身份参考和本篇全身衣装确认，鞋袜清楚",
+          "wardrobe_for_this_story": "蓝灰围裙、浅灰内搭、深蓝长裤，炭色短袜与黑色平底鞋。",
+          "reference_state": "awaiting_dot_reference"
+        }
+      ]
     }
   ],
   "images": [
@@ -2964,6 +3157,356 @@
       "legacy_prompt_readiness": "must_replace_unreviewed_or_unavailable_reference_paths_and_apply_current_wardrobe_and_issue_fixes",
       "review_batch": null,
       "release_decision": null
+    },
+    {
+      "image_id": "DS20261126-01-P01",
+      "story_id": "DS20261126-01",
+      "page": 1,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-01-P02",
+      "story_id": "DS20261126-01",
+      "page": 2,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-01-P03",
+      "story_id": "DS20261126-01",
+      "page": 3,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-01-P04",
+      "story_id": "DS20261126-01",
+      "page": 4,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-01-P05",
+      "story_id": "DS20261126-01",
+      "page": 5,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-01-P06",
+      "story_id": "DS20261126-01",
+      "page": 6,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-01-P07",
+      "story_id": "DS20261126-01",
+      "page": 7,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-01-P08",
+      "story_id": "DS20261126-01",
+      "page": 8,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-01-P09",
+      "story_id": "DS20261126-01",
+      "page": 9,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-06-P01",
+      "story_id": "DS20261126-06",
+      "page": 1,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-06-P02",
+      "story_id": "DS20261126-06",
+      "page": 2,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-06-P03",
+      "story_id": "DS20261126-06",
+      "page": 3,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-06-P04",
+      "story_id": "DS20261126-06",
+      "page": 4,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-06-P05",
+      "story_id": "DS20261126-06",
+      "page": 5,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-06-P06",
+      "story_id": "DS20261126-06",
+      "page": 6,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-06-P07",
+      "story_id": "DS20261126-06",
+      "page": 7,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-06-P08",
+      "story_id": "DS20261126-06",
+      "page": 8,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-09-P01",
+      "story_id": "DS20261126-09",
+      "page": 1,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-09-P02",
+      "story_id": "DS20261126-09",
+      "page": 2,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-09-P03",
+      "story_id": "DS20261126-09",
+      "page": 3,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-09-P04",
+      "story_id": "DS20261126-09",
+      "page": 4,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-09-P05",
+      "story_id": "DS20261126-09",
+      "page": 5,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-09-P06",
+      "story_id": "DS20261126-09",
+      "page": 6,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-09-P07",
+      "story_id": "DS20261126-09",
+      "page": 7,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
+    },
+    {
+      "image_id": "DS20261126-09-P08",
+      "story_id": "DS20261126-09",
+      "page": 8,
+      "kind": "comic",
+      "version": null,
+      "path": null,
+      "main_review": null,
+      "state": "awaiting_assets_and_new_render",
+      "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
+      "dot_reviews": [],
+      "dot_repairs": [],
+      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。"
     }
   ],
   "issues": [
@@ -4542,7 +5085,13 @@
         "DS20261126-07",
         "DS20261126-08",
         "DS20261126-10"
-      ]
+      ],
+      "storyboard_ready_story_ids": [
+        "DS20261126-01",
+        "DS20261126-06",
+        "DS20261126-09"
+      ],
+      "storyboard_ready_count": 3
     }
   ],
   "repair_record_fields": [
