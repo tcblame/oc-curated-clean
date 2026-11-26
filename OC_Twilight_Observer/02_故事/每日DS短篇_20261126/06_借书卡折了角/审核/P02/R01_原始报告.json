@@ -1,0 +1,48 @@
+{
+  "batch_id":"DS20261126-06-P02-20261126A",
+  "round":1,
+  "image_version":"v001",
+  "image_sha256":"896b62fd08a3536b52cf8e85d48562f71b6053f05dbc4bceff28e93f3a590ad2",
+  "review_scope":"full_image",
+  "checked_categories":["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "reviewer":"library_card_p02_r1",
+  "reviewer_role":"independent_reviewer",
+  "context_mode":"fresh_subagent",
+  "context_id":"6b083075-9cd0-83e8-b8a0-01e68a7b3012",
+  "context_evidence":"此轮独立子代理，继承会话历史和背景摘要；未看任何旧审、生成Prompt或记忆文件，唯一判据是本图、验收TaskSpec及其五张批准参考。",
+  "history_inherited":true,
+  "memory_attached":true,
+  "previous_reviews_visible":false,
+  "kb_used":[],
+  "opened_image":{"tool":"tools.view_image","path":"/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/12_P02_v001.png","utc":"2026-11-26T13:13:32Z","dimensions":[1199,1312]},
+  "reviewed_at":"2026-11-26T13:15:17Z",
+  "evidence":{
+    "identity_outfit":"四格固定左未央、右短发朋友，身份稳定。未央黑高马尾、琥珀瞳、金星、红领结、白领绞花奶油开衫；G1深蓝纯色百褶和白袜与本篇衣装图一致，不应误用完整身份图的格裙黑袜。友人紫棕短发、白领、无红领结、藏蓝开衫、炭灰百褶、灰袜均与其全身参考一致。P01右上同向机位未央浅蓝包在远侧左肩，P02 G1和G3肩带可沿画面追到近侧右肩，构成P01已锁携包侧回退。",
+    "anatomy_position":"G1未央远侧左手提粉色棒糖，近侧右手掌朝上承接书；友人一手从侧面握，另一手已移离书底。G2未央捏卡、友人另一侧握后封边，友人可见眼瞳偏画面右，背离未央与卡。G3未央分手持糖和做小捏势；友人一手托书，伸直指是食指，在袋唇折角下方，拇指不在卡的折线。G4未央持打开的书，友人手已经离开书页，符合插毕结果。",
+    "exact_text":"逐泡目视校读，九句文字、可辨句末标点及章名齐全。G1 我看看。 G2 折了。／我知道。／就是因为这个。还书的时候老师肯定要问，怎么折的？是不是你弄的？万一让我赔—— G3 就一个角，赔什么啊。／你不懂。我们班上次有人把图书角的书弄湿了，班主任让写检查。／那是弄湿了，这是卡折了个角，两码事。 G4 黑洞／你拿卡当书签用了？／……夹着方便。看到哪儿就夹哪儿，忘了拿书签。",
+    "balloons_reading":"G1尾巴落未央头边；G2首泡和长泡有指向正确人头的尾巴，但「我知道。」的尖尾被下一长泡上缘截断，两个短泡几乎同高度，需靠横读判先后。G3前二泡虽纵向有错开但纵带重叠，末泡尾端顶在未央糖手而非头边。G4首泡尾部邻未央头部，末泡尾部指向右方友人腕袖附近而离头很远；页上的「黑洞」比首对白低，物理阅读顺序没有落实标识优先。",
+    "continuity_regression":"2×2格顺序和暖廊方向对，左窗右侧木门、墙边台沿延续。G1右侧木门把手所在带被友人/背包遮挡，不能判成换把；本图也不能直接证实把手结构。G2/G3深蓝布面精装、封三纸袋、同款线格卡和右下折角连戏，G2卡底旧红圆印跨格线接近底排，符合参考所示褪色圆痕；看不见日期数字，参考也未明确写数字。G4卡片部分被页层挡住，从页叠右缘伸出折角，未见铅笔边注。可见服装连续，但未央浅蓝包换肩是明确回退。"
+  },
+  "focus":"identity_outfit",
+  "observations":[
+    "明确问题：未央浅蓝包侧换了；本篇指定校服细节和两人身份本身正确。",
+    "G2次泡没有独立落到朋友头旁的尾，两个短泡近水平；G3第三泡尾落糖手，G4友人泡尾靠腕袖。G4章名虽正确，但在首对白下方。",
+    "G3友人伸出的食指落在纸袋唇下，不是拇指蹭右下折痕。",
+    "G4夹页、G2旧印与右下折角、两人身份、九句对白字面均可读；无提前露注。"
+  ],
+  "outcome":"fail",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "challenge_checks":[
+    {"question":"是否误把完整身份图的格裙黑袜用作本篇要求，或两人衣装互串？","location":"四格头及上衣；G1裙袜","observation":"未央身份特征齐且穿本篇纯深蓝裙白袜；友人保有独立的紫棕短发、藏蓝上衣和灰裙袜。","result":"pass"},
+    {"question":"未央的浅蓝包是否仅因透视看似换边？","location":"P01右上参考对P02 G1未央肩及G3近景","observation":"近似朝向可比，P01肩带过本人左肩、P02清楚越本人右肩，与承书近臂同侧。","result":"fail"},
+    {"question":"G1两人的动作是否由各自真实双手完成？","location":"G1中央书和棒糖附近","observation":"未央左手持糖、右手朝上接书；友人一手捏书缘，另一手空掌在书底下方留出间隙。","result":"pass"},
+    {"question":"G2朋友是否实际接书而且避开视线，硬卡是否从封三纸袋露出？","location":"G2中央及右边脸和握书边缘手","observation":"一手真实扣住蓝色硬封边，眼瞳偏向图右；硬卡仍从袋内抽出一段，可见右下折角和底部红旧印。","result":"pass"},
+    {"question":"G3朋友拇指是否确实接触同一折线而非示意方向？","location":"G3右下卡和藏蓝袖手","observation":"伸直的是食指，落袋唇附近；拇指不接触露出的斜折线。","result":"fail"},
+    {"question":"九条原对白和画内章名是否有可见漏、替换？","location":"G1至G4各对白和G4物理书页","observation":"九条及「黑洞」都可读，未发现可见用字替换。","result":"pass"},
+    {"question":"泡尾是否各自独立，尖端都落在说话人头旁？","location":"G2右上叠泡；G3左下；G4右下","observation":"G2短泡被大泡截尾；G3与G4末泡分别指糖手与友人腕袖，不能当作头边尾。","result":"fail"},
+    {"question":"是否落实格内从上到下严格读序？","location":"G2两个短泡、G3前两泡、G4首泡和章名","observation":"G2近水平短泡须横读；G3前两泡纵投影相叠；G4书页章名在第一对白之后才落入上下浏览路径。","result":"fail"},
+    {"question":"G4卡是否实际夹回页叠且未提前出现铅笔边注？","location":"G4右侧页叠和打开的跨页","observation":"浅色右下折角从书页层的外缘伸出，卡身受页层遮挡；其余可见字是印刷正文。","result":"pass"},
+    {"question":"门把是否发生可见错位，而不是合理遮挡？","location":"G1右侧木门，G3右缘；与P01门对比","observation":"门与木框一致，门把预期位置被人物和包遮挡或不入镜；不能确认把手仍是左座右杆，也没有相反证据。","result":"uncertain"}
+  ]
+}

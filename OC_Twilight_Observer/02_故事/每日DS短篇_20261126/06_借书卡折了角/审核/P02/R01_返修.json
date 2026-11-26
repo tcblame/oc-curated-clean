@@ -1,0 +1,61 @@
+{
+  "batch_id": "DS20261126-06-P02-20261126A",
+  "round": 1,
+  "input": {
+    "version": "v001",
+    "path": "comic_queue_sync/ds20261126_06/12_P02_v001.png",
+    "sha256": "896b62fd08a3536b52cf8e85d48562f71b6053f05dbc4bceff28e93f3a590ad2"
+  },
+  "output": {
+    "version": "v002",
+    "budget_id": "DS20261126-06",
+    "task_id": "DS20261126-06",
+    "attempt": 13,
+    "state": "completed",
+    "completed_at": "2026-11-26T13:16:46.486Z",
+    "tool": "image_gen.imagegen",
+    "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-a9fd499b-f198-44ef-901b-1843834959f3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_path_or_error": "comic_queue_sync/ds20261126_06/13_P02_v002.png",
+    "bytes": 2264452,
+    "sha256": "3d87c97603cf2be97a52da28c117d51951176cdc1788b1b33de9753ffc90ad6e",
+    "dimensions": [
+      1199,
+      1312
+    ],
+    "format": "PNG"
+  },
+  "model_started": {
+    "budget_id": "DS20261126-06",
+    "task_id": "DS20261126-06",
+    "attempt": 13,
+    "state": "started",
+    "started_at": "2026-11-26T13:15:42.271Z",
+    "target_kind": "MODEL_FULL_PAGE_REPAIR",
+    "target_id": "DS20261126-06-P02",
+    "prompt_path": "comic_queue_sync/ds20261126_06/13_P02_左肩卡角和尾_Prompt.txt",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "role": "未央完整身份、星饰、高马尾",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+      },
+      {
+        "index": 2,
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/12_P02_v001.png",
+        "role": "P02 v001 唯一编辑对象",
+        "sha256": "896b62fd08a3536b52cf8e85d48562f71b6053f05dbc4bceff28e93f3a590ad2"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/04_天文学与折角卡_v001.png",
+        "role": "仅同一深蓝书的封三、纸袋、旧戳硬卡和右下折角",
+        "sha256": "df438b91b6db46cee8c679954d9df6352b3f58d5d0817a39ee988c9dd3f58f99",
+        "index": 3
+      }
+    ],
+    "tool": "image_gen.imagegen"
+  },
+  "next_reviewer": "/root/library_card_p02_r2",
+  "issues": "G1/G3 左肩包换边、G3 拇指未接触折角、G2/G3/G4 泡尾及纵读序；G4先见章名",
+  "parent_view_image_calls_on_input": 1
+}
