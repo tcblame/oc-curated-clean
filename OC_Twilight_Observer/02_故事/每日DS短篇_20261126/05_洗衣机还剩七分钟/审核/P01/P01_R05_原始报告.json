@@ -1,0 +1,144 @@
+{
+  "batch_id": "DS20261126-05-P01-B01",
+  "round": 5,
+  "reviewer": "/root/laundry_p01_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v005",
+  "image_sha256": "70bd63312184cb64d1ea215637dc2887144bcb22326e9193f53219bb8142a76d",
+  "context_id": "6b087a94-08f0-83ea-bc9b-1efae09550dc",
+  "context_evidence": "直接读取本独立 subagent 的 CODEX_THREAD_ID；父任务说明与环境/用户会话摘要随分叉可见，未打开历史审查或生产提示。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:30:53+00:00",
+  "evidence": {
+    "image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/P01_v005.png",
+    "image_opened_at_utc": "2026-11-26T18:29:44Z",
+    "size_bytes": 2086830,
+    "width": 1024,
+    "height": 1536,
+    "method": "tools.view_image 实开完整 PNG；ImageMagick identify 读取像素尺寸，stat 核字节，sha256sum 核当前文件；局部无插值放大回核表和鞋袋；所有坐标为原页近似像素，自左上计。",
+    "acceptance": [
+      "P01_验收.json",
+      "P01_既定时刻表现说明.txt"
+    ],
+    "references": [
+      "weiyang4k.png",
+      "01_未央宿舍衣装_v001.png",
+      "03_周韵_v002.png",
+      "04_门边女同学_v002.png",
+      "05_洗衣房空景_v002.png"
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": [
+    {
+      "panel": 1,
+      "bounds": [
+        10,
+        10,
+        538,
+        772
+      ],
+      "observation": "左缘门扇、门把和入口（x10–80），未央高束垂马尾/星夹、米开衫/藏青裤、双手/身前蓝灰篮装衣进门；门边女同学棕发、白双条靛青外套、黑裤灰袜米灰鞋立第一机前，台上搭灰布；周韵低马尾、藕衣、灰蓝裤、米袜黑鞋，坐窗旁第二机小凳；尽头第三滚筒在 x380–455，显示 x412–449,y273–288。右侧有台面和废纸篓。全画仅这三女生。",
+      "verbatim": [
+        "7分钟"
+      ]
+    },
+    {
+      "panel": 2,
+      "bounds": [
+        548,
+        10,
+        1014,
+        772
+      ],
+      "observation": "过肩低视角，左腕手表约 (649,531)，左手约 (713,469) 搭篮沿，篮内压衣，篮后和侧后露出台面；右手托手机拇指在正面，头向手机垂。消息载体无旁白、无附加署名字。",
+      "verbatim": [
+        "我七点半回来洗澡，衣服别堆着啊。",
+        "6:40"
+      ]
+    },
+    {
+      "panel": 3,
+      "bounds": [
+        10,
+        784,
+        526,
+        1524
+      ],
+      "observation": "窗边第二台标示约 (180,1088)；周韵在小凳抬眼，袋贴右（近镜）鞋外侧 (94,1420)；未央从过道对侧约 (372,1116) 指向尽头独立第三机，蓝灰篮在右下边框。三泡依 y842→896→975 读；尾端 (126,1015) 邻周韵头、(453,967) 邻未央头顶部、(412,1054) 邻未央头左缘。",
+      "verbatim": [
+        "23分钟",
+        "你也来洗？今天人多，高三那批刚洗走一拨。",
+        "看出来了。",
+        "这是谁的？"
+      ]
+    },
+    {
+      "panel": 4,
+      "bounds": [
+        537,
+        784,
+        1014,
+        1524
+      ],
+      "observation": "周韵左侧藕衣低马尾，压低手机到地面方向，屏面有淡亮反光；未央右侧琥珀眼、高马尾星夹、米开衫白内搭，双手持自己的手机；唯一气泡尾 (695,1011) 邻周韵发顶，不指未央。表带/表壳跨格有未解差异，见反证。",
+      "verbatim": [
+        "好像是那个灰紫短发的，你朋友吧？她刚才下去倒垃圾了。"
+      ]
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否把身份旧衣或脸发串给另一人？",
+      "location": "全页；P1三人、P4双人",
+      "observation": "未央在可读角度为星夹、垂高马尾和琥珀眼，穿宿舍开衫/白内搭/深裤，未继承制服；周韵与门边女同学发束、衣色、裤袜鞋分立。未央鞋不在本页取景内，不作缺件。",
+      "result": "pass"
+    },
+    {
+      "question": "三台是否互换或多出角色？",
+      "location": "P1 门边至尽头；P3 窗二机/尽头机",
+      "observation": "第一台在左入口门边，周韵邻窗第二台，7分钟在最深第三台；23分钟在窗边第二台，未央指向后端第三台；无灰紫短发友人或室友实体。",
+      "result": "pass"
+    },
+    {
+      "question": "手、鞋袋、两个手机动作是否错位或断裂？",
+      "location": "P2 x609–994,y145–603；P3 x58–421,y1100–1463；P4 x577–1007,y1297–1470",
+      "observation": "P2左放篮右持机；P3近镜右鞋旁的外卖袋没有放到另一只鞋之间；P4周韵手机下点、未央不同手机双手接续，交叠手指有合理遮挡。",
+      "result": "pass"
+    },
+    {
+      "question": "时间是否准确、是否仅属指定手表？",
+      "location": "P2 x611–690,y495–571",
+      "observation": "放大可明确读 6:40，是左腕表所显示，并不是环境多字。",
+      "result": "pass"
+    },
+    {
+      "question": "表带、表壳跨格可确认为同一只表吗？",
+      "location": "P2 x605–696,y490–578；P4 x965–1007,y1395–1458",
+      "observation": "两格都是未央左腕圆黑屏，有灰边，未发生换腕。P2可见壳缘偏亮金属灰/暖褐，边宽明显，带根露出范围很短；P4则是深灰壳缘和宽炭黑表带，表面仅见小块不可读亮纹。尺度、斜角和反光可能造成壳外观差，袖口亦遮 P2 大部分表带，但放大后仍不能将P2短带根与P4明显宽黑带及壳缘确认为相同设计；不能把同腕圆黑屏直接当成同款证明。P4亮纹不单独当作可辨额外数字。",
+      "result": "uncertain"
+    },
+    {
+      "question": "字句和尾巴是否错、漏、错序或串人？",
+      "location": "全页文本载体及 P3/P4 泡尾坐标见逐格",
+      "observation": "逐字吻合；P3先读设备 23分钟作为首画内标识，台词泡按上左、右中、右下顺读，依次周韵、未央、未央；P4仅周韵。泡尾分别接近当前角色头部。可读范围没有增写其他字句。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}

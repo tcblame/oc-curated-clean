@@ -1,0 +1,91 @@
+{
+  "batch_id": "DS20261126-05-P01-B01",
+  "round": 2,
+  "reviewer": "laundry_p01_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "30e1f3fb2a23ca452e5aed8649328a62d13274d5a1aaac459e8928ecf1a2072b",
+  "context_id": "6b087891-8a14-83ea-8789-f9202ea2f0f5",
+  "context_evidence": "实际读取运行环境CODEX_THREAD_ID；只按图、指定验收及参考取证。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/P01_v002.png",
+  "reviewed_at": "2026-11-26T18:22:38.090Z",
+  "evidence": {
+    "bytes": 2170172,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "method": "tools.view_image 开全页并对照五张批准参考；Pillow裁图2×/4×并用tools.view_image复核。原图像素以左上为零点。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail",
+  "observations": [
+    {
+      "panel": 1,
+      "location": "(10,11)–(537,771)",
+      "observation": "左门楣、门把手旁未央进门，金星夹、顺垂黑高马尾、奶黄开衫深蓝裤，双臂抱有衣物蓝灰篮，鞋袜裁出。门边第一台前靛青白条外套、黑裤灰袜米灰鞋女同学；窗侧第二台旁低马尾藕衣灰蓝裤米袜黑鞋周韵坐凳持手机、袋在鞋边。最深第三台(412,273)实见「7分钟」。仅三人，无气泡。"
+    },
+    {
+      "panel": 2,
+      "location": "(548,11)–(1014,771)",
+      "observation": "过肩见未央低头，星夹高马尾奶黄双袖；左腕戴表，左手自然勾装衣物蓝灰篮缘，篮进空台面；右手持机。手机实见「我七点半回来洗澡，衣服别堆着啊。」三行，无额外发送者字或气泡；腕表无印字，但长针偏离8刻度，不是6:40。"
+    },
+    {
+      "panel": 3,
+      "location": "(10,785)–(525,1522)",
+      "observation": "周韵低马尾、藕衣灰蓝裤米袜黑鞋、坐凳抬眼持机；外卖袋(60–130,1365–1463)在近侧右鞋外侧。未央星夹高马尾奶黄衣、篮延续，食指指向最深滚筒；下身和另手由裁幅省略。窗旁机(151–207,1077–1101)实见「23分钟」，最深机(322–370,997–1015)另见「7分钟」。左上「你也来洗？今天人多，高三那批刚洗走一拨。」尾尖(124,1018)指周韵；右上「看出来了。」尾尖(453,942)指未央头上方；右下「这是谁的？」尾尖(416,1007)指未央头侧，顺序左上→右上→右下。第一台和门边人可合理不入镜。"
+    },
+    {
+      "panel": 4,
+      "location": "(537,785)–(1014,1522)",
+      "observation": "近景周韵左、未央右；低束发藕衣周韵斜执手机向下示意，近下角有淡紫背光；未央星夹高马尾奶黄开衫白内搭且左腕表延续，双手取出自己的另部手机。单气泡实见「好像是那个灰紫短发的，你朋友吧？她刚才下去倒垃圾了。」尾尖(694,1013)指左侧周韵。朋友只被提及，未入镜。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "P2表针为6:40且不另有文字？",
+      "location": "(615–690,495–565)，4×",
+      "observation": "无面盘数字；短针6与7之间；中心约(651,527)，较长针尖约(623,535)偏向9而未对8刻度约(625,544)，约42–43分。",
+      "result": "fail"
+    },
+    {
+      "question": "持篮/持手机左右手接错或畸形？",
+      "location": "P2左腕与篮(635–771,420–540)；右手与手机(799–996,277–597)",
+      "observation": "左右袖腕与各自手、物连接，遮住部分手指无需显示。",
+      "result": "pass"
+    },
+    {
+      "question": "P3指向、坐姿、袋与鞋侧是否错位？",
+      "location": "(60–250,1350–1463)及(151–429,997–1189)",
+      "observation": "袋在近侧右鞋外缘，右方未央食指朝后墙第三台，不朝窗机；周韵双腿及鞋落地连贯。",
+      "result": "pass"
+    },
+    {
+      "question": "P3是否有超出逐格清单的标识？",
+      "location": "(322–370,997–1015)",
+      "observation": "第三台额外可读「7分钟」，系P1同机同值延续，但P3只列23分钟，未明确授权本格另现读数。",
+      "result": "uncertain"
+    },
+    {
+      "question": "气泡字序、尾巴和角色近景是否互串？",
+      "location": "P3(49–455,821–1018)；P4(590–921,796–1013)",
+      "observation": "P3左周韵先说，右未央两条往下；P4单尾指周韵。近景两部各自手机，未见额外角色。",
+      "result": "pass"
+    }
+  ]
+}
