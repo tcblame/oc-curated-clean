@@ -1,0 +1,84 @@
+{
+  "batch_id": "DS20261126-06-SCENE-20261126A",
+  "round": 5,
+  "image_version": "v002",
+  "image_sha256": "08020e60c5bce4ad79a8843bc49fb9611f3cb2d43d5e23376693c78f40822e2a",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "library_card_scene_ref_r5",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b081d16-35a0-83e8-bbcb-e29b042ce031",
+  "context_evidence": "本轮为新的独立子代理。继承父线程可见上下文和常驻记忆摘要；未打开旧审图文件或生产提示。仅打开当前图和两份指定验收输入；指定窗方位溯源中含历史判定简述，该简述不作为当前结论证据。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/04_图书室入口空景_v002.png",
+    "utc": "2026-11-26T11:50:52Z"
+  },
+  "reviewed_at": "2026-11-26T11:51:18Z",
+  "evidence": [
+    "04_图书室入口空景_v002.png（全图实际打开，SHA256 实测匹配）",
+    "03_图书室入口空景验收.json",
+    "04_空景窗方位溯源.json（只用窗向规则，不以其历史判词作证）"
+  ],
+  "focus": "identity_outfit",
+  "observations": {
+    "identity_outfit": "全图未见人物、衣装、人体形倒影或剪影；椅背、书架和光斑均可辨为场景物。",
+    "anatomy_position": "空景无人体；门右边同墙可见单块浅色方形翘板开关；门左侧窗下可见沿墙浅木平台。右框不可见同一板的背面，不作验收要求。 两框深棕竖木纹门、有框门扇玻璃、门上横窗和银色独立把手均可追踪；外看把手在左、内看在右，宽侧窗亦分居门两侧。右框左墙书架、右柜台抽屉和摊平在台的书可见。",
+    "exact_text": "未见可读字、可读书脊/封面题字、挂牌、标题、编号或可辨的独立借书卡；摊开书页上的细纹不足以读出文字。",
+    "balloons_reading": "未见对话泡、尾巴、旁白框、箭头或图文标注；分隔是窄白缝，构成双机位参考，并非故事成页。",
+    "continuity_regression": "左墙窗送入暖夕照、形成斜向长影；右框冷荧光为主，门玻璃透见同类暖窗廊与纵向透视，门底有暖光。按溯源不机械要求画右来光；无雨伞、雨景、黑板或旧教室布局。",
+    "not_acceptance": "不可见的开关背面及玻璃反射的物理机理均非验收项。"
+  },
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "两框是否完全无人、无教师、衣装或人体倒影？",
+      "location": "左框前景至走廊尽头、门玻璃与侧窗；右框书架通道、门玻璃、柜台与椅后视区",
+      "observation": "全图未见人物、衣装、人体形倒影或剪影；椅背、书架和光斑均可辨为场景物。",
+      "result": "pass"
+    },
+    {
+      "question": "指定开关和门外平台是否在正确位置？",
+      "location": "左框右侧入口，门右墙面与门左大侧窗下",
+      "observation": "门右边同墙可见单块浅色方形翘板开关；门左侧窗下可见沿墙浅木平台。右框不可见同一板的背面，不作验收要求。",
+      "result": "pass"
+    },
+    {
+      "question": "两个视点能否追踪同一扇门与室内家具位置？",
+      "location": "左框画右入口；右框中央后墙、左侧书架、右前柜台",
+      "observation": "两框深棕竖木纹门、有框门扇玻璃、门上横窗和银色独立把手均可追踪；外看把手在左、内看在右，宽侧窗亦分居门两侧。右框左墙书架、右柜台抽屉和摊平在台的书可见。",
+      "result": "pass"
+    },
+    {
+      "question": "是否存在可读文字、牌、标题、编号或借书卡？",
+      "location": "两框全域，重点检查门窗、书脊、柜台与摊开书",
+      "observation": "未见可读字、可读书脊/封面题字、挂牌、标题、编号或可辨的独立借书卡；摊开书页上的细纹不足以读出文字。",
+      "result": "pass"
+    },
+    {
+      "question": "是否出现泡、旁白、读序标示或其他画面标注？",
+      "location": "两框边界、顶部、墙面和中央白色分隔",
+      "observation": "未见对话泡、尾巴、旁白框、箭头或图文标注；分隔是窄白缝，构成双机位参考，并非故事成页。",
+      "result": "pass"
+    },
+    {
+      "question": "冷暖、窗方向和反打连续性是否成立，并避免旧场景元素？",
+      "location": "左框左墙连续窗和地板光影；右框室内荧光灯及门玻璃中的走廊",
+      "observation": "左墙窗送入暖夕照、形成斜向长影；右框冷荧光为主，门玻璃透见同类暖窗廊与纵向透视，门底有暖光。按溯源不机械要求画右来光；无雨伞、雨景、黑板或旧教室布局。",
+      "result": "pass"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "batch_id": "DS20261126-06-SCENE-20261126A",
+  "round": 4,
+  "image_version": "v002",
+  "image_sha256": "08020e60c5bce4ad79a8843bc49fb9611f3cb2d43d5e23376693c78f40822e2a",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/library_card_scene_ref_r4",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b081ce2-1d34-83e8-a7c0-cbc9f4a3000d",
+  "context_evidence": [
+    "独立分派子代理；context_id 由 printenv CODEX_THREAD_ID 取得。",
+    "可见继承上下文和环境提供的通用记忆摘要，未检索记忆、KB、生产提示或独立旧审。",
+    "仅打开当前全图及指定验收、方位溯源；溯源有历史语句，未作为当前裁决证据。"
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": [],
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/04_图书室入口空景_v002.png",
+    "utc": "2026-11-26T11:49:59Z"
+  },
+  "reviewed_at": "2026-11-26T11:50:28Z",
+  "evidence": [
+    "实际打开双机位全幅图；sha256sum 与分派摘要一致。",
+    "03_图书室入口空景验收.json",
+    "04_空景窗方位溯源.json（只作窗方位口径，未采用历史结论）。"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    "全幅只有并排两个视图与白色隔线，没有气泡、尾巴、旁白框、标题、编号或引导标记。",
+    "右图翻开的书只有浅细线纹，无可辨识字句；书脊、书堆和窗门也无可读字牌。",
+    "两景无人，无肢体衣饰、借书卡、雨、雨伞或黑板。",
+    "左景右侧深木玻璃门、银把手、同墙窗下平台和门右方单开关明确。右景反打同类深木玻璃门、上亮窗、银把手与旁侧大窗；暖廊左墙窗可在门玻璃内追踪，室内为冷色荧光，左书架右柜台带抽屉。",
+    "不以看不见的开关背面或无法由静图断言的玻璃反射机理作为条件。"
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "全幅有无气泡、尾巴、旁白框或阅读引导？",
+      "location": "双框四边、中央隔线、走廊顶面及馆内墙面和柜台上方",
+      "observation": "仅场景与白边隔线；没有文字容器、尾巴或阅读指示。",
+      "result": "pass"
+    },
+    {
+      "question": "有无标题、编号、可读牌或封面文字？",
+      "location": "门窗、墙壁、书脊、右柜台书堆与摊开的书",
+      "observation": "摊开书上的纹理不构成可读字句；无标题、编号、可读标牌或封面题字。",
+      "result": "pass"
+    },
+    {
+      "question": "有无人物、教师、可识别服装或多余人形？",
+      "location": "走廊纵深、玻璃与馆内书架和柜台一带",
+      "observation": "未出现人物、教师或衣饰。",
+      "result": "pass"
+    },
+    {
+      "question": "有无肢体或异常的人体位置线索？",
+      "location": "两视图全幅，含门玻璃、通道与右图下沿",
+      "observation": "没有肢体；右图下沿为椅背，不是人体。",
+      "result": "pass"
+    },
+    {
+      "question": "走廊门旁有无开关及同墙小平台？",
+      "location": "左图画右侧木门两边：门右墙体与门左相邻大窗下",
+      "observation": "右墙见一枚浅色方形墙开关；左邻玻璃下有贴墙窄平台；独立银把手可见。",
+      "result": "pass"
+    },
+    {
+      "question": "两机位能否追踪同门窗、把手与暖冷光？",
+      "location": "左图画右门窗与右图中央偏左的反打门和右邻玻璃",
+      "observation": "深木门、门玻璃、上方亮窗和银色杠杆把手均可追踪；两视图相邻窗侧反转；右图门玻璃内可见同向暖廊窗列，馆内为冷荧光。",
+      "result": "pass"
+    },
+    {
+      "question": "馆内布局与排除项是否满足？",
+      "location": "右图左侧书架、右侧有抽屉的柜台与两图背景",
+      "observation": "书架在左，柜台在右且已有书平放；未见借书卡、雨、伞或黑板。",
+      "result": "pass"
+    }
+  ]
+}
