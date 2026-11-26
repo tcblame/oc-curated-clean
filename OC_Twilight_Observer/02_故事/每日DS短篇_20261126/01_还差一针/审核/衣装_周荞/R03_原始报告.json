@@ -1,0 +1,112 @@
+{
+  "batch_id": "DS20261126-01-FRIEND-20261126A",
+  "round": 3,
+  "image_version": "v001",
+  "image_sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/stitch_friend_ref_r3",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b083ec2-050c-83e8-8095-16103a0af027",
+  "context_evidence": {
+    "history_inherited": "yes",
+    "memory_attached": "yes",
+    "previous_reviews_visible": "no",
+    "note": "可见继承会话的通用用户记忆和当前任务说明，未见亦未读取任何先前评审或生成提示。"
+  },
+  "history_inherited": "yes",
+  "memory_attached": "yes",
+  "previous_reviews_visible": "no",
+  "kb_used": [],
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/03_周荞校服全身_v001.png",
+    "opened_at_utc": "2026-11-26T14:14:31Z"
+  },
+  "reviewed_at": "2026-11-26T14:14:58Z",
+  "evidence": {
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/03_周荞深蓝校服_验收.json",
+    "approved_reference": {
+      "path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+      "role": "仅比对 N025 画右人物身份",
+      "tool": "tools.view_image",
+      "opened_at_utc": "2026-11-26T14:14:35Z"
+    },
+    "image_sha256_verified": true
+  },
+  "focus": "exact_text",
+  "observations": [
+    {
+      "category": "identity_outfit",
+      "location": "人物头部、胸腹、裙摆、小腿与鞋",
+      "observation": "灰紫斜分、齐下颌内弯短波波及脸颊、眼形与参考画右相符，不是画左的黑长马尾及星饰。深海军蓝外套、灰蓝格纹百褶裙、白短袜、浅灰系带低帮帆布鞋均可辨。"
+    },
+    {
+      "category": "anatomy_position",
+      "location": "头顶和底边、两袖口、双鞋",
+      "observation": "头顶和双鞋底均与画沿留空，双手从相应袖口自然垂下；部分手指因朝向重叠，但双手轮廓与脚尖、鞋底轮廓明确。"
+    },
+    {
+      "category": "exact_text",
+      "location": "四角及人物周围留白、胸袋和纽扣、裙格、鞋舌鞋面及鞋底侧边",
+      "observation": "全图预期文字为零。留白未见签名或水印；胸袋仅为线形缝边，纽扣为圆形金属件，裙上为格纹，鞋面细线是鞋带和缝线，未见字形。"
+    },
+    {
+      "category": "balloons_reading",
+      "location": "头肩周围和整张暖灰底",
+      "observation": "未见气泡、泡尾、文字框或分格，不需要阅读次序。"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "整体背景、上衣与脚部、两空手、裸露皮肤",
+      "observation": "单人暖灰净底，无走廊、门窗或他人；没有旧绿开衫、深袜棕靴组合；双手没有道具，颊部红晕和膝部浅阴影不像伤口。针按验收明确不属于这张衣装卡。"
+    }
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否误画成 N025 画左角色，或有任一件指定校服不符？",
+      "location": "人物头部、胸腹、裙摆、小腿与鞋",
+      "observation": "灰紫斜分、齐下颌内弯短波波及脸颊、眼形与参考画右相符，不是画左的黑长马尾及星饰。深海军蓝外套、灰蓝格纹百褶裙、白短袜、浅灰系带低帮帆布鞋均可辨。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "画缘是否裁断头发或鞋底，哪只手脚是否被衣物完全遮住或发生融合？",
+      "location": "头顶和底边、两袖口、双鞋",
+      "observation": "头顶和双鞋底均与画沿留空，双手从相应袖口自然垂下；部分手指因朝向重叠，但双手轮廓与脚尖、鞋底轮廓明确。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否有被误看成装饰的伪字、签名、标签、品牌字母或拟声字？",
+      "location": "四角及人物周围留白、胸袋和纽扣、裙格、鞋舌鞋面及鞋底侧边",
+      "observation": "全图预期文字为零。留白未见签名或水印；胸袋仅为线形缝边，纽扣为圆形金属件，裙上为格纹，鞋面细线是鞋带和缝线，未见字形。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否出现气泡边、气泡尾或需要确定阅读次序的分格？",
+      "location": "头肩周围和整张暖灰底",
+      "observation": "未见气泡、泡尾、文字框或分格，不需要阅读次序。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否误带 N025 的旧衣旧景/其他人，或混入纸、针、伤口？",
+      "location": "整体背景、上衣与脚部、两空手、裸露皮肤",
+      "observation": "单人暖灰净底，无走廊、门窗或他人；没有旧绿开衫、深袜棕靴组合；双手没有道具，颊部红晕和膝部浅阴影不像伤口。针按验收明确不属于这张衣装卡。",
+      "result": "pass"
+    }
+  ]
+}

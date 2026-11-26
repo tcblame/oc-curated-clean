@@ -1,0 +1,87 @@
+{
+  "batch_id": "DS20261126-01-FRIEND-20261126A",
+  "round": 4,
+  "image_version": "v001",
+  "image_sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "stitch_friend_ref_r4",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b083f09-ee6c-83e8-a1f9-af8722350025",
+  "context_evidence": "新启动的本轮独立子代理；继承了任务上下文及会话所附的通用记忆摘要，没有看到此前验收结论或生产提示词；仅打开本图、指定验收 JSON 和验收中批准的 N025 参考。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/03_周荞校服全身_v001.png",
+    "utc": "2026-11-26T14:15:47.120Z"
+  },
+  "reviewed_at": "2026-11-26T14:16:10.091Z",
+  "evidence": {
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/03_周荞深蓝校服_验收.json",
+    "approved_reference": {
+      "tool": "tools.view_image",
+      "path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+      "utc": "2026-11-26T14:15:47.404Z",
+      "scope": "仅右侧角色脸、短波波头和比例"
+    },
+    "hash_verified": true
+  },
+  "focus": "balloons_reading",
+  "observations": [
+    "灰紫斜分短波波包到下颌，脸型、眼神与体态和 N025 画右相符，不是画左高马尾。现为深蓝外套、灰蓝格纹百褶裙、白短袜及浅灰低帮帆布鞋。红色领结虽与画左有同类造型，但未复制其成套衣着，不是验收禁项。",
+    "头顶和鞋底均留边；两手均可辨，画左手手指自然叠合而非整手缺失；两腿与两鞋分开，足部轮廓完整。",
+    "无可读字符；纽扣反光与鞋带不是文字。",
+    "均未发现。头像附近轮廓为发丝及发亮边，底部仅鞋缘与淡影；背景连贯，没有气泡、指示尾、旁白框、拟声或阅读顺序。",
+    "暖灰洁净底，只有周荞；看不到旧门廊、青绿旧外套、深袜棕靴、纸张、针、男生或其他人物。膝部淡线是造型阴影，无可辨伤口。针不属于本衣装卡。"
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否认错为 N025 画左角色，或错用了衣装？",
+      "location": "头顶、斜刘海、双颊至下颌；全身衣着",
+      "observation": "灰紫斜分短波波包到下颌，脸型、眼神与体态和 N025 画右相符，不是画左高马尾。现为深蓝外套、灰蓝格纹百褶裙、白短袜及浅灰低帮帆布鞋。红色领结虽与画左有同类造型，但未复制其成套衣着，不是验收禁项。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "是否裁掉身体，或藏了一侧手脚？",
+      "location": "双侧袖口至指尖、裙摆以下至两只鞋底、上下画缘",
+      "observation": "头顶和鞋底均留边；两手均可辨，画左手手指自然叠合而非整手缺失；两腿与两鞋分开，足部轮廓完整。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否有文字、水印、签名或可读字符？",
+      "location": "画面四周、人物服装及鞋面",
+      "observation": "无可读字符；纽扣反光与鞋带不是文字。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否有空白泡、对话尾、旁白框、拟声字或分格，混淆阅读？",
+      "location": "头顶、脸两侧、躯干两侧留白、下方鞋周及四边",
+      "observation": "均未发现。头像附近轮廓为发丝及发亮边，底部仅鞋缘与淡影；背景连贯，没有气泡、指示尾、旁白框、拟声或阅读顺序。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否遗留旧景旧衣、第二人、纸/针、伤口或参考画面的叙事标记？",
+      "location": "整幅背景、双手、膝腿、衣装及人物轮廓",
+      "observation": "暖灰洁净底，只有周荞；看不到旧门廊、青绿旧外套、深袜棕靴、纸张、针、男生或其他人物。膝部淡线是造型阴影，无可辨伤口。针不属于本衣装卡。",
+      "result": "pass"
+    }
+  ]
+}
