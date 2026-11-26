@@ -9162,16 +9162,958 @@
       "story_id": "DS20261126-06",
       "page": 3,
       "kind": "comic",
-      "version": null,
+      "version": "v005",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "native_budget_exhausted_waiting_authorization",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
-      "dot_reviews": [],
-      "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "dot_reviews": [
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 1,
+          "reviewer": "/root/library_card_p03_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b0837c7-3fa4-83e8-88de-b7a3471fa03e",
+          "context_uuid": "6b0837c7-3fa4-83e8-88de-b7a3471fa03e",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R01_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-26T13:46:13Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "identity_outfit",
+          "image_version": "v001",
+          "image_sha256": "dda35883dc693ba6fa7287b334e34bed18b6a237719d9aca067c7116cfdc61f6",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R01_原始报告.json",
+          "observations": [
+            {
+              "category": "identity_outfit",
+              "result": "pass",
+              "detail": "四格同一个未央：黑高马尾、金黄星饰、琥珀眼、白领红结奶油麻花开衫；G1/G4 可见纯藏蓝百褶裙、G1 白袜。友人淡紫齐下巴短发、紫眼、白衬衫及藏蓝V领扣襟开衫、灰褶裙、G1 灰袜均对应本篇批准参考，远侧/下方未入画不假判。肩包装配另入连续性。"
+            },
+            {
+              "category": "anatomy_position",
+              "result": "fail",
+              "detail": "G1 开书与指向、G2 合书友人双手实托、G3 友人转向墙门且抿嘴、未央微笑、G4 书在未央怀里、友人伸手隔空均清楚；G4 粉糖球贴近唇外，白色柄从糖球向画面右下伸出，不是柄夹在嘴里。G2 掌在封面上方，不能确认实际拍到的瞬间。"
+            },
+            {
+              "category": "exact_text",
+              "result": "fail",
+              "detail": "4+3+3+2均有，逐句如 evidence.transcription。G2 #2 ‘我没看完’应为成对单弯引号，图中为成对双弯引号。其余逐字及标点匹配，G4 哎无标点。"
+            },
+            {
+              "category": "balloons_reading",
+              "result": "fail",
+              "detail": "2×2，逐格气泡视觉重心纵向按稿递降，十二泡皆独立有尾；但 G1 #3、G1 #4、G2 #3、G3 #3 的尾尖分别到上臂、腰腹衣襟、上臂、交叠小臂，没有落在要求的可见说话人头边。"
+            },
+            {
+              "category": "continuity_regression",
+              "result": "fail",
+              "detail": "同场暖廊、窗、木玻璃门及深蓝精装书与红白脊签可辨，G4 才打开门，未见卡或附记额外揭露。P02 G1 正面略侧且朝右的未央包带落在远镜头/靠友人侧肩，包在靠友人侧；P03 G1/G2/G4 同为朝右且包带在近镜头/靠窗侧肩、包在窗侧，而非保持左肩。G3 包未见，不能单从那格断言消失。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "未央和友人的身份及本篇衣装是否保持？",
+              "location": "G1–G4 人物；袜色在 G1 底部",
+              "observation": "星饰、黑高马尾、琥珀眼、奶油麻花开衫红结与纯蓝裙 VS 短紫发、白衬衫、深藏蓝V领开衫、灰裙及可见的灰袜。鞋不在画幅内，不作推定。",
+              "result": "pass"
+            },
+            {
+              "question": "有无逐字或标点偏差？",
+              "location": "G1–G4；G2 #2 第3行",
+              "observation": "逐句手读如 evidence.transcription。G2 #2 两边各两个引号笔画，即“我没看完”，TaskSpec 是‘我没看完’；G4 #2 哎未多加标点。",
+              "result": "fail"
+            },
+            {
+              "question": "四格为 2×2 且十二个独立气泡按每格纵顺序？",
+              "location": "G1–G4 全格",
+              "observation": "按左上、右上、左下、右下；每格各泡视觉重心严格递降，泡间不合并（高位错开）。",
+              "result": "pass"
+            },
+            {
+              "question": "每个独立尾尖是否均落到说话人头边？",
+              "location": "G1 #3、#4；G2 #3；G3 #3，另核其余八尾",
+              "observation": "G1 尾尖约 (157,382) 针织上臂、(390,464) 友人腹部；G2 约 (728,479) 未央侧上臂；G3 约 (457,1105) 友人交叠袖子。其余 G1 #1/#2、G2 #1/#2、G3 #1/#2、G4 #1/#2 在头或头颌邻近。",
+              "result": "fail"
+            },
+            {
+              "question": "G1 耳尖红、友人指末几页、书打开且未央听？",
+              "location": "G1 两人之间书口及友人耳",
+              "observation": "书打开，友人右侧可见耳尖粉红、食指朝右侧薄页，未央托书、侧首朝友人方向。",
+              "result": "pass"
+            },
+            {
+              "question": "G2 合书交还、友人双手捧而未进门？",
+              "location": "G2 书/双手/门",
+              "observation": "书已闭合，友人两手实托并低头在门外，未央掌心向下悬于封面边侧上方，可读成合书递还后的瞬间，不能证实拍击接触。",
+              "result": "pass"
+            },
+            {
+              "question": "G3 友人抿嘴转墙、未央微笑？",
+              "location": "G3 两张侧脸、右侧门墙",
+              "observation": "友人转向画右墙门、低头嘴线闭合，抱书；未央向友人微笑。",
+              "result": "pass"
+            },
+            {
+              "question": "G4 接书结果、伸手未勾到、门才打开？",
+              "location": "G4 两臂和背景；G1–G3 同门",
+              "observation": "书到未央双臂间；友人伸手指尖与未央隔空，无抓住衣袖；画右门打开露凉色书架，前三格仍关闭。",
+              "result": "pass"
+            },
+            {
+              "question": "G4 糖柄回到嘴里？",
+              "location": "G4 未央嘴边 (757–797,902–927)",
+              "observation": "粉红糖球在唇边外、白色糖柄从糖球朝右下远离嘴唇；不呈现白柄自唇间伸出。",
+              "result": "fail"
+            },
+            {
+              "question": "未央包是否沿用左肩？",
+              "location": "P02 G1 未央包/肩；P03 G1、G2、G4",
+              "observation": "P02 在朝画右时包带靠画右/友人侧远肩；P03 包带走过朝画右时面向镜头的近肩，包在靠窗侧。G3 近裁且马尾遮挡，不据缺失下判断。",
+              "result": "fail"
+            },
+            {
+              "question": "同一暖廊、同一书，无借书卡和额外附记泄露？",
+              "location": "G1–G4 背景与道具，P02 v004、书卡参考",
+              "observation": "同类暖色走廊窗/木门及深蓝书，G2 和 G4 红白签。书外封无可辨标题但不要求正封排字，卡和附记未露，未见新信息。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DOT-DS20261126-06-P03-BAG",
+            "DOT-DS20261126-06-P03-TAILS",
+            "DOT-DS20261126-06-P03-G2-QUOTES",
+            "DOT-DS20261126-06-P03-G4-CANDY"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 2,
+          "reviewer": "/root/library_card_p03_r2",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b08387c-b0dc-83e8-91c6-45deb3f4f003",
+          "context_uuid": "6b08387c-b0dc-83e8-91c6-45deb3f4f003",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R02_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-26T13:49:09Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "anatomy_position",
+          "image_version": "v002",
+          "image_sha256": "2a069bd7c40479678f97d05cb91d355f3339130998f480c06a44c01166591b2b",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R02_原始报告.json",
+          "observations": {
+            "identity_outfit": "四格均可辨同一未央（琥珀眼、黑高马尾、金星饰、红蝴蝶结、奶油麻花开衫，露出裙时为素藏蓝褶裙）及同一友人（紫灰短发、白领、深藏蓝紫调开衫、灰褶裙、深背包）；G1露出双方袜筒，与本篇参考相符。遮挡/裁切的部件不据此判缺失。",
+            "anatomy_position": "G1 未央看向友人，托书手确接书底；友人可见耳带粉红、手指朝书的右半，但食指悬在右页上缘，书右侧页块明显有厚度，末薄数页不够清楚。G2 友人低头，双手各在合书一侧托握，未央一掌悬在封面上方，静帧为已递还的合理阶段。G3 友人抱书转向画右门墙，嘴部小而收束，未央看她微笑；不可要求单张画显示完整转身时间。G4 书已在未央怀中，友人伸手和未央之间仍有清楚空隙，未央唇前连着粉色糖球和外伸白柄；没有把遮住的手指算缺失，亦未见肯定的多肢或穿模。",
+            "exact_text": "按画内排版去除断行，11/12 与验收原文逐字及标点一致。G2 第二泡可清晰见双弯引号 “ ”，而要求是单弯引号 ‘ ’；G4 哎确无标点。",
+            "balloons_reading": "泡数 4/3/3/2，每泡各有尾。以泡主体中心从顶到底是规定顺序；上排左右成组泡纵向范围明显重叠，G1 末两个的中心仍依次下降，未见中心倒序。更关键的是 G1 第3、4泡和 G3 第3泡的尾尖均未到头边。G2 第3尾从下向上到未央下颌/领口交界附近，归属明确。其余尾尖对应各格双方头部附近，部分逼近或压到发缘。",
+            "continuity_regression": "暖窗、木门、窗影及门柄组合连贯，G1–G3门闭，G4门打开露冷色书架。书的深蓝封皮和G2/G4红白脊签可辨，G1翻开、G2/G3在友人手里、G4到了未央手里；无卡或附记新揭露，合上或被胳膊遮挡的卡没有被判丢失。未央淡紫包款连续，但P02 G1包垂在她远侧/靠中间一侧，而P03可见带跨未央画面近侧，在面朝画右的侧身视角对应其右肩，不符已规定左肩。"
+          },
+          "challenge_checks": [
+            {
+              "question": "身份/本篇衣服是否与批准参考匹配？",
+              "location": "G1–G4人物头部及着装可见处",
+              "observation": "未央星饰黑高马尾及奶油麻花开衫，友人紫灰短发、白领深藏蓝外套灰裙，未见串角或换装。",
+              "result": "pass"
+            },
+            {
+              "question": "G1 是否耳尖红并指着末端薄薄几页？",
+              "location": "G1友人耳尖至展开书右侧（约x320–395，y234–405）",
+              "observation": "耳朵粉红，食指指向右页上缘附近；看得到下方多条实线构成仍有厚度的右侧页块，无法清楚分辨特指末端薄几页。",
+              "result": "uncertain"
+            },
+            {
+              "question": "G2 短发友人是否双手捧住合书，未央的动作有无明显人手错误？",
+              "location": "G2合书及三只可见手",
+              "observation": "友人一手在左脊签角下托、另一手在右沿下托；未央伸掌悬于封面外，无穿入，合理表现已交接。",
+              "result": "pass"
+            },
+            {
+              "question": "G3 友人是否转向门墙抿嘴，未央微笑？",
+              "location": "G3两人的面部和友人的躯干朝向",
+              "observation": "友人面向右侧门墙，低头抱书，唇线窄小；未央朝友人方向微笑。",
+              "result": "pass"
+            },
+            {
+              "question": "G4 是否读成未央接走书、糖柄伸出、友人没拉到？",
+              "location": "G4未央嘴边、书和两人之间的伸手处",
+              "observation": "书在未央臂内，嘴边粉色糖体延伸出斜向白柄，友人手从右伸向左、指间与未央仍有明显空隙。",
+              "result": "pass"
+            },
+            {
+              "question": "十二泡文字及标点是否全部严格一致？",
+              "location": "全页，重点 G2 第2泡与 G4 第2泡",
+              "observation": "G2 第2泡印 “我没看完”，并非单弯引号 ‘我没看完’。其他泡逐条符合，G4「哎」无句末标点。",
+              "result": "fail"
+            },
+            {
+              "question": "各格所有泡是否独立、按纵序且尾尖到相应头边？",
+              "location": "全页，G1第3/4泡、G3第3泡",
+              "observation": "独立泡及中心纵序成立。G1 第3尾停在未央上臂附近，第4尾停于友人躯干下段；G3 第3尾指到友人胸前的交叉袖附近，均没有到该人头边。",
+              "result": "fail"
+            },
+            {
+              "question": "暖廊门和深蓝书是否连续、且未新增卡揭露？",
+              "location": "G1–G4；G4右侧门缝及两次可见红白脊签",
+              "observation": "走廊一致，G4才开门；深蓝书和红白签连续，无卡/附记新揭露。",
+              "result": "pass"
+            },
+            {
+              "question": "未央是否连续背左肩包？",
+              "location": "P02 G1对照P03 G1–G4未央的肩带/包身",
+              "observation": "P03右向侧身画出的镜头近侧肩带及向画左垂的包身，对比P02 G1的左肩与靠两人中间垂包状态，包换到了近镜的解剖右肩。",
+              "result": "fail"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DOT-DS20261126-06-P03-BAG",
+            "DOT-DS20261126-06-P03-TAILS",
+            "DOT-DS20261126-06-P03-G2-QUOTES",
+            "DOT-DS20261126-06-P03-THIN-PAGES"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 3,
+          "reviewer": "/root/library_card_p03_r3",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b08392b-d5c4-83e8-bc83-d006a9f68019",
+          "context_uuid": "6b08392b-d5c4-83e8-bc83-d006a9f68019",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R03_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-26T13:51:59Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "exact_text",
+          "image_version": "v003",
+          "image_sha256": "5c7c677dc90a7370785b829f74cae1dc1f46aee75fd3bbfbc106ff61e388dcf7",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R03_原始报告.json",
+          "observations": {
+            "identity_outfit": "符合可见身份与衣装；未证实G3/G4左肩包持续可见。",
+            "anatomy_position": "基本可信，G3嘴微张不合抿嘴；G4糖确在嘴边，白柄直接入嘴未证。",
+            "exact_text": "全4格12句逐字和标点相符，G2单弯引号，G4「哎」无标点。",
+            "balloons_reading": "G1第三泡无尾，G2首二泡起行近同高不满足严格纵读。",
+            "continuity_regression": "暖廊、木玻璃门、开闭顺序及深蓝书红白脊签连续；无卡或新附记揭露。左肩包G1可见，其余分格不足以确认，不凭空断掉。"
+          },
+          "challenge_checks": [
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G1 左上",
+              "observation": "实读「那你还没看完？」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G1 左上",
+              "observation": "未央：斜尾止于未央发顶旁。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G1 右上",
+              "observation": "实读「剩最后两章。讲黑洞的，挺有意思。我想看完再还。」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G1 右上",
+              "observation": "友人：斜尾落短发上缘。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G1 左下",
+              "observation": "实读「还书日期不是还有几天吗？」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G1 左下",
+              "observation": "未央：完整椭圆无独立尾，找不到任何头边落点。",
+              "result": "fail"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G1 右下",
+              "observation": "实读「我怕到时候忘了。」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G1 右下",
+              "observation": "友人：长尾止于友人嘴/下颌附近。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G2 左上",
+              "observation": "实读「那你续借啊。」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G2 左上",
+              "observation": "未央：长尾止于未央前额发缘。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G2 右上",
+              "observation": "实读「续借要跟老师说。老师肯定问为什么，我总不能说‘我没看完’吧？多不好意思。」；引号是方向相对的单弯引号。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G2 右上",
+              "observation": "友人：短尾止于友人头顶发内侧。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G2 左下",
+              "observation": "实读「那你就说好看，想再看一遍。」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G2 左下",
+              "observation": "未央：长尾止于未央下颌附近。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G3 顶部",
+              "observation": "实读「我说不出口。」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G3 顶部",
+              "observation": "友人：长尾落友人后侧发缘。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G3 左中下",
+              "observation": "实读「有什么说不出口的？」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G3 左中下",
+              "observation": "未央：尾止于未央下颌旁。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G3 右下",
+              "observation": "实读「笑什么？」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G3 右下",
+              "observation": "友人：长尾止于友人唇下旁。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G4 左上",
+              "observation": "实读「没什么。」。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G4 左上",
+              "observation": "未央：斜尾止于未央发顶/前缘旁。",
+              "result": "pass"
+            },
+            {
+              "question": "逐字及标点是否与规格相符？",
+              "location": "G4 右侧较低",
+              "observation": "实读「哎」；无附加标点。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有独立泡尾落在指定说话人头边？",
+              "location": "G4 右侧较低",
+              "observation": "友人：斜尾止于友人前额左旁。",
+              "result": "pass"
+            },
+            {
+              "question": "完整页的四格布局及顺序是否符合？",
+              "location": "全图",
+              "observation": "2×2，左上至右上、左下至右下，四格边界清楚。",
+              "result": "pass"
+            },
+            {
+              "question": "格内是否严格由上至下读？",
+              "location": "G1",
+              "observation": "文字起行高低依次为左上、右上、左下、右下；上下同排泡体投影有重叠，但文字起行与泡体中心均错开。",
+              "result": "pass"
+            },
+            {
+              "question": "格内是否严格由上至下读？",
+              "location": "G3",
+              "observation": "友人顶部→未央左中下→友人右下。",
+              "result": "pass"
+            },
+            {
+              "question": "格内是否严格由上至下读？",
+              "location": "G4",
+              "observation": "未央左上→友人右侧较低。",
+              "result": "pass"
+            },
+            {
+              "question": "格内是否严格由上至下读？",
+              "location": "G2 上半／左下",
+              "observation": "第一句起行和第二句起行几乎齐平（第一句约 y65，第二句约 y66）；泡2外轮廓顶还略高于泡1（约 y30 对 y33）。常规左先右后及泡体中心能读对，但首两泡无无歧义纵向高差。",
+              "result": "fail"
+            },
+            {
+              "question": "角色身份与本篇衣装是否一致？",
+              "location": "G1–G4 人物",
+              "observation": "未央黑色高马尾、金星、琥珀眼、奶油麻花开衫/白衬衫/红结和纯藏蓝褶裙（可见格）；友人紫短波波头、白衬衫、深藏蓝偏紫开衫、灰褶裙和深背包；鞋均不在可判范围。",
+              "result": "pass"
+            },
+            {
+              "question": "左肩包是否连续且不把遮挡当消失？",
+              "location": "G1–G4 未央肩／腰",
+              "observation": "G1浅蓝单肩包与肩带明显且和P02同侧；G2腰部出框、肩部局部被发/角度遮掩；G3近侧肩与躯干清楚但未找到蓝肩带；G4发、书、双臂及裁切挡住部分路径，也未找到蓝包，不能认定换侧或移除。",
+              "result": "uncertain"
+            },
+            {
+              "question": "书打开、友人耳尖红、指向后方几页，未央抬眼？",
+              "location": "G1 头面／两人之间的书",
+              "observation": "未央看向友人，友人耳缘偏暖粉，食指伸向右页上方；右侧页块较薄但精确页数不可数，指尖接触/未接触不强猜。",
+              "result": "pass"
+            },
+            {
+              "question": "未央还闭合书、短发友人双手接住并留门外低头？",
+              "location": "G2 中下部及右门",
+              "observation": "书已合，短发友人低头双手托住；未央伸掌悬在封面上方，无可见接触。像递完后收手，不能把悬空当成确证正在拍封面；两人均在关门外。",
+              "result": "pass"
+            },
+            {
+              "question": "友人抿嘴转墙，未央先笑？",
+              "location": "G3 两张侧脸及右侧门",
+              "observation": "未央嘴角明确上扬；友人转向画面右侧墙/门，目光下垂，但唇有可见红色内隙，读作微张而不是明确抿嘴。",
+              "result": "fail"
+            },
+            {
+              "question": "未央取得书、糖柄回嘴、友人伸手未够、门已开？",
+              "location": "G4 左中嘴／书、右中手及门",
+              "observation": "未央把书抱在自己身前；右侧门板打开露出冷蓝书架空间，友人指尖与未央/书留明显间隙。可见粉糖球紧靠唇边及外露白柄，但白柄从糖球朝外下方，不能看成白柄端直接插进嘴里；符合TaskSpec字面‘糖柄重新回到嘴边’，不能确认严格‘糖柄入嘴’。",
+              "result": "uncertain"
+            },
+            {
+              "question": "同一暖廊、门与深蓝书脊签，卡和附记无新揭露？",
+              "location": "G1–G4 背景和书",
+              "observation": "左侧橙光窗廊与右侧木框玻璃门连续，前三格闭、末格开；G1翻开的深蓝书到G2、G3合起再到G4未央抱住，G2和G4见红白脊签。未见卡或新附记，未推断闭书内卡的位置。",
+              "result": "pass"
+            },
+            {
+              "question": "可见身体与接触关系有没有明显异常？",
+              "location": "G1–G4 人物手部和站位",
+              "observation": "可见腕臂与身体连接合理；G1指尖贴邻纸上方、G2双手托书且未央掌悬空、G3抱书、G4友人未触到；画外或被书/袖挡住的手指没有计作缺损。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DOT-DS20261126-06-P03-TAILS",
+            "DOT-DS20261126-06-P03-READ-TIERS",
+            "DOT-DS20261126-06-P03-G3-LIPS"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 4,
+          "reviewer": "/root/library_card_p03_r4",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b0839ce-49bc-83e8-a475-0ee0013ef00d",
+          "context_uuid": "6b0839ce-49bc-83e8-a475-0ee0013ef00d",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R04_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-26T13:54:54Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "balloons_reading",
+          "image_version": "v004",
+          "image_sha256": "39931492dbcc491efa8fc335a0dd805d9f1e163fc1957466097d0377a40999ff",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R04_原始报告.json",
+          "observations": {
+            "identity_outfit": "双人身份和本篇可见衣装稳定；鞋出框。",
+            "anatomy_position": "四格动作链与手位成立；G3唇线不足以硬证完全抿紧。",
+            "exact_text": "十二个话泡逐字及标点一致，含G2单弯引号及G4无标点单字。",
+            "balloons_reading": "各格泡体中心自上至下，尾部独立指相应头旁；G2顶部同高度带微重叠，左侧短泡仍自然先读。",
+            "continuity_regression": "暖廊、同一门的开合、书及书脊签和真假接触连续；浅蓝肩包仅G1可靠，后格不可确认；本页无书卡新揭露。"
+          },
+          "challenge_checks": [
+            {
+              "question": "是否为合规四格且阅读逐排左至右？",
+              "location": "全页",
+              "observation": "可见清楚的2×2黑色格框与白色沟线，无跨格泡；格序左上、右上、左下、右下。",
+              "result": "pass"
+            },
+            {
+              "question": "G1四句文字和说话归属是否精确？",
+              "location": "G1",
+              "observation": "「那你还没看完？」（未央）；「剩最后两章。讲黑洞的，挺有意思。我想看完再还。」（友人）；「还书日期不是还有几天吗？」（未央）；「我怕到时候忘了。」（友人）。逐字及标点对应。",
+              "result": "pass"
+            },
+            {
+              "question": "G2三句是否精确，包括单弯引号？",
+              "location": "G2",
+              "observation": "「那你续借啊。」（未央）；「续借要跟老师说。老师肯定问为什么，我总不能说‘我没看完’吧？多不好意思。」（友人）；「那你就说好看，想再看一遍。」（未央）。我没看完前后为单弯引号，末尾对应。",
+              "result": "pass"
+            },
+            {
+              "question": "G3三句是否精确？",
+              "location": "G3",
+              "observation": "「我说不出口。」（友人）；「有什么说不出口的？」（未央）；「笑什么？」（友人）。跨行处无增删，问号和句号对应。",
+              "result": "pass"
+            },
+            {
+              "question": "G4两句是否精确，哎是否无标点？",
+              "location": "G4",
+              "observation": "「没什么。」（未央）；「哎」（友人）；单字泡内无标点。",
+              "result": "pass"
+            },
+            {
+              "question": "G1四泡是否独立，从上到下，尾指对应头部？",
+              "location": "G1",
+              "observation": "泡主体自上而下左/右/左/右。1到左侧发顶旁，2到右侧发后缘，3长尾箭抵左侧下颌旁，4窄长尾到右侧口部下方，各为独立泡，没有共尾。",
+              "result": "pass"
+            },
+            {
+              "question": "G2三泡是否独立，从上到下，尾指对应头部？",
+              "location": "G2",
+              "observation": "首泡文字位于左上，第二泡右上展开并延伸到首泡下方，第三泡左下。按文字起行（相近）与主体重心（递降）、先左后右自然读1→2→3；第二泡因体积较大顶缘与首泡近齐并略高，非按外轮廓顶缘像素严格递降。尾分别通往左侧前额、右侧发顶旁、左侧下颌附近，均独立。",
+              "result": "pass"
+            },
+            {
+              "question": "G3三泡是否独立，从上到下，尾指对应头部？",
+              "location": "G3",
+              "observation": "主体高度顺序 1上、2中下偏左、3右下；1尾端在友人后侧短发，2尾端在未央下颌旁，3尾端在友人口旁；三泡均独立。",
+              "result": "pass"
+            },
+            {
+              "question": "G4两泡是否独立，从上到下，尾指对应头部？",
+              "location": "G4",
+              "observation": "首泡左上、次泡右侧再下移；尾分别抵未央前额附近和友人面前，非指到书、门或手。",
+              "result": "pass"
+            },
+            {
+              "question": "双人身份和本篇衣装能否持续识别？",
+              "location": "全页",
+              "observation": "未央黑色高马尾、发根金星饰、暖金眼、奶油麻花针织、有红结白领及深蓝素百褶裙；G1可见白袜。友人深紫短波波头、白领深藏蓝偏紫开衫、灰色百褶裙，G1可见灰袜。对照本篇衣装而非泛用身份参考的格裙黑袜；鞋未在本页取景中。",
+              "result": "pass"
+            },
+            {
+              "question": "G1翻书、耳尖红、指后几页、未央抬眼是否成立？",
+              "location": "G1两人及打开的书",
+              "observation": "未央托深蓝硬面书，头和视线已朝友人；友人低头、可见耳缘粉红，手指伸向右页边/较薄余页一侧。书在两人之间，余页较薄；无法由画面核实实际页数。",
+              "result": "pass"
+            },
+            {
+              "question": "G2是否合书递还、友人双手接稳且未进门？",
+              "location": "G2两人手部及门",
+              "observation": "闭合深蓝书落在短发友人两手间，左右手指明确从下缘/侧缘托住；她垂眼，仍在闭门外。未央一掌离封面少许，在静帧可读为拍抬/松手后的交还，不声称可见整段动态。",
+              "result": "pass"
+            },
+            {
+              "question": "G3转墙、抿嘴、未央微笑是否可见？",
+              "location": "G3面部与门框",
+              "observation": "友人抱书向画面右侧墙/门转去并把目光移开，未央看她，嘴角轻扬。友人唇边仍有一丝粉色，能读出拘谨，但无法仅凭唇线确认完全抿紧。",
+              "result": "uncertain"
+            },
+            {
+              "question": "G4是否转为未央取书、糖柄回嘴边、门开、友人没够到？",
+              "location": "G4门边及手部",
+              "observation": "未央双臂抱接深蓝硬书，嘴边明确露出粉圆糖和细白柄；右侧门开启且见冷蓝门内；友人指尖伸向书及未央，但隔着清楚的空隙，无假接触。",
+              "result": "pass"
+            },
+            {
+              "question": "同一暖廊、同门，且G4才开门？",
+              "location": "全页背景",
+              "observation": "窗侧橙金斜光与门框、木色门和门窗构成一致，G1–G3未见打开的门缝，G4才露开口和蓝色内侧。",
+              "result": "pass"
+            },
+            {
+              "question": "同一书及书卡连续性如何？",
+              "location": "G1–G4书及书脊",
+              "observation": "G1深蓝硬封打开、G2闭合深蓝书在友人手中，G3友人抱书，G4未央抱书；G2/G4脊侧可辨红白签，G3书芯及上角可见但签不清。页内未重露硬借书卡或新附记；卡及其折角此页未见，不能直接核对其藏处。",
+              "result": "pass"
+            },
+            {
+              "question": "未央的左肩包和友人背包能否连续确认？",
+              "location": "G1腰边及G2–G4人物肩腰",
+              "observation": "G1未央远侧肩带沿身至浅蓝包，外观及落点与P02相符；后续三格包与带无法清楚追踪，肩身朝向、马尾、抱书及裁切能掩住部分位置，不把未见写成已证实。友人深色背包在各格有包身或背带。",
+              "result": "uncertain"
+            },
+            {
+              "question": "可见手部与身体位置是否存在物理矛盾？",
+              "location": "全页前景",
+              "observation": "托开书、两手接住、抱书、伸手落空四个手位可区分。未见穿插、错人或断肢；部分指节与身体自然遮挡不作推测。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "uncertain",
+          "reported_raw_outcome": "pass",
+          "gate_basis": "验收要求的G3抿嘴原始challenge为uncertain，保留原报告，主控不计为pass；遮挡项不单独判fail。",
+          "issue_ids": [
+            "DOT-DS20261126-06-P03-READ-TIERS",
+            "DOT-DS20261126-06-P03-G3-LIPS"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 5,
+          "reviewer": "/root/library_card_p03_r5",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b083aa8-6888-83e8-bf07-b31fef5e3035",
+          "context_uuid": "6b083aa8-6888-83e8-bf07-b31fef5e3035",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-26T13:58:37.763Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "continuity_regression",
+          "image_version": "v005",
+          "image_sha256": "69c1d758b1f9e67c6e2d17b195f99f0bf52cefc7f16b7f0f17c4f277c2fc0337",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json",
+          "observations": [
+            "通过四格主体身份、服装、构图、手部位置、十二句原文标点和气泡归属检查。",
+            "暖廊同门、同书及不新增卡信息具正向连续证据；G4朋友伸手未够。",
+            "唯一待确认：未央浅蓝左肩包G1明确，但G4中景也没有明确可辨的左肩带/包边；存在可信遮挡可能，不能判已证实或断言掉包。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "两人身份及本篇服装有无换装？",
+              "location": "G1–G4人物主体；G1 x50–530,y112–660 / G4 x610–1185,y738–1298",
+              "observation": "未央黑色高马尾、发根金星、琥珀眼、奶油绞花开衫、白领红蝴蝶结与藏蓝裙；友人为紫调短波波、深藏蓝紫调开衫、白领灰裙，暖光下偏紫但延续P02。近景、裁切不实证袜以下。",
+              "result": "pass"
+            },
+            {
+              "question": "人物手部归属、位置和接触有无矛盾？",
+              "location": "G1 x216–390,y316–432；G2 x847–1059,y398–578；G3 x391–497,y1010–1129；G4 x692–992,y973–1131",
+              "observation": "手、手腕与袖口归属可读。G1未央从下托书、友人上方伸食指指页而非必须碰页；G2托书的两手均由深色衣袖接出；G3友人将书抱在胸前；G4未央抱书，友人指尖与未央及书间有明确空隙。",
+              "result": "pass"
+            },
+            {
+              "question": "十二句逐字和标点一致吗？",
+              "location": "G1四泡、G2三泡、G3三泡、G4两泡",
+              "observation": "按每格阅读次序逐条见对白转录；G2第二泡‘我没看完’两枚单弯引号方向正确，G4第二泡只有哎，无句号叹号。",
+              "result": "pass"
+            },
+            {
+              "question": "气泡独立、尾尖朝正确头像旁、顺序由上到下？",
+              "location": "G1泡中心约 y66/106/489/561；G2 y77/157/578；G3 y736/1041/1132；G4 y736/840",
+              "observation": "各泡不相连；尾尖归属依次为未央/友人/未央/友人，未央/友人/未央，友人/未央/友人，未央/友人。长尾分别接近该格对应头脸边或发侧，不指到对方。首两泡高度范围虽有重叠，视觉起点和中心均依次向下。",
+              "result": "pass"
+            },
+            {
+              "question": "暖廊是同一空间且到G4才开门？",
+              "location": "G1右 x488–594；G2右 x1111–1187；G3右 x501–594；G4 x915–1187,y674–1304",
+              "observation": "延续左侧暖色窗光、反光地面及棕木带玻璃门；前三格未见敞口，G4可见门扇与框之间露出一条蓝光室内及书架，右侧门此时打开。",
+              "result": "pass"
+            },
+            {
+              "question": "未央的浅蓝左肩包是否有可见的连续证据？",
+              "location": "G1 x203–274,y284–565；G2 x784–832,y337–412；G3 x168–241,y939–1298；G4 x753–838,y932–1202",
+              "observation": "G1可见同形浅蓝包和从身体左侧对应远肩向下的带（中段被书臂遮挡）。G2/G3侧身近景和下缘裁切可解释包体不可见；G4虽可见未央至裙摆，但人物呈向画右扭转，左肩一侧可受头发、书与手臂遮挡。G4 x780–837 一带未见可明确识别的蓝肩带或包缘，不能据遮挡推定已保持，也不能断定物理消失；这是未被图面证实的连续性关键项。",
+              "result": "uncertain"
+            },
+            {
+              "question": "书和折角卡有没有矛盾或新增揭露？",
+              "location": "G1 x194–352,y330–417；G2 x877–1091,y441–563；G3 x405–505,y976–1120；G4 x694–805,y970–1064",
+              "observation": "深蓝硬封从摊开到合取再抱交，G2和G4可辨红白脊签，G3左边缘多被手和姿态挡住；没有出现第二本或卡、附记的新揭露。折角不从这些角度实证，不把卡不可见当改样。",
+              "result": "pass"
+            },
+            {
+              "question": "G1友人耳尖红并指着末尾较少页，未央看她吗？",
+              "location": "G1 友人耳部 x380–395,y232–259；指尖 x321–344,y326–348；薄页侧 x291–350,y340–406；未央眼 x213–226,y217–237",
+              "observation": "可见耳部偏红、食指伸到右侧页上方，右侧页叠比左侧薄，未央视线离书朝友人；看不出页数，也无需食指接触。",
+              "result": "pass"
+            },
+            {
+              "question": "G2合书递还、友人双手捧书低头且未进门吗？",
+              "location": "G2 x846–1090,y402–570；眼及门 x997–1187,y299–448",
+              "observation": "书已合，友人左右手分别捧住近边两端、俯眼，未央掌朝书封并在上方留空隙，读作拍封后撤手的交还构图而不是正在触封。单格不实证拍两下或闭合过程，但结果和交接成立；未进门。",
+              "result": "pass"
+            },
+            {
+              "question": "G3友人抿嘴往门边墙转，未央先笑吗？",
+              "location": "G3 友人 x436–511,y880–966；未央 x206–240,y843–925；右边墙门 x506–594",
+              "observation": "友人身体朝右转离未央，低垂目光，唇为小幅收紧的线；未央瞧她并微笑。右侧木门墙面仍邻身；两秒为叙事时长，不能用静帧实测。",
+              "result": "pass"
+            },
+            {
+              "question": "G4书与糖、开门及未拉到是否合理？",
+              "location": "G4 糖 x765–798,y907–932；书与手 x694–818,y973–1083；友人伸手 x915–988,y995–1067；门 x912–1188",
+              "observation": "未央已把友人上一格抱的同类蓝书抱在胸前，嘴边有粉糖及细柄；友人已空手伸出，距未央袖或书未够，门打开。交接结果清楚，镜头没有画两人同时持书或擅认已接触。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "uncertain",
+          "issue_ids": [
+            "DOT-DS20261126-06-P03-BAG"
+          ]
+        }
+      ],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 1,
+          "input_version": "v001",
+          "input_sha256": "dda35883dc693ba6fa7287b334e34bed18b6a237719d9aca067c7116cfdc61f6",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R01_原始报告.json",
+          "output_version": "v002",
+          "output_sha256": "2a069bd7c40479678f97d05cb91d355f3339130998f480c06a44c01166591b2b",
+          "action": "repaired",
+          "target": "image",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R01_返修.json",
+          "completed_at": "2026-11-26T13:47:24.615Z",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-0cde7aa2-d539-4b28-9627-f47068c1a9de.png by default.",
+          "prompt_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/17_P03_左肩单引号与尾_Prompt.txt",
+          "budget_id": "DS20261126-06",
+          "addressed_issue_ids": [
+            "DOT-DS20261126-06-P03-BAG",
+            "DOT-DS20261126-06-P03-TAILS",
+            "DOT-DS20261126-06-P03-G2-QUOTES",
+            "DOT-DS20261126-06-P03-G4-CANDY"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 2,
+          "input_version": "v002",
+          "input_sha256": "2a069bd7c40479678f97d05cb91d355f3339130998f480c06a44c01166591b2b",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R02_原始报告.json",
+          "output_version": "v003",
+          "output_sha256": "5c7c677dc90a7370785b829f74cae1dc1f46aee75fd3bbfbc106ff61e388dcf7",
+          "action": "repaired",
+          "target": "image",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R02_返修.json",
+          "completed_at": "2026-11-26T13:50:19.298Z",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-08467ce0-de8e-4431-a88e-b0ab4c809dff.png by default.",
+          "prompt_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/18_P03_尾尖与同侧包_Prompt.txt",
+          "budget_id": "DS20261126-06",
+          "addressed_issue_ids": [
+            "DOT-DS20261126-06-P03-BAG",
+            "DOT-DS20261126-06-P03-TAILS",
+            "DOT-DS20261126-06-P03-G2-QUOTES",
+            "DOT-DS20261126-06-P03-THIN-PAGES"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 3,
+          "input_version": "v003",
+          "input_sha256": "5c7c677dc90a7370785b829f74cae1dc1f46aee75fd3bbfbc106ff61e388dcf7",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R03_原始报告.json",
+          "output_version": "v004",
+          "output_sha256": "39931492dbcc491efa8fc335a0dd805d9f1e163fc1957466097d0377a40999ff",
+          "action": "repaired",
+          "target": "image",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R03_返修.json",
+          "completed_at": "2026-11-26T13:53:02.098Z",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-3d8507ce-648a-45a3-af62-35555bc44322.png by default.",
+          "prompt_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/19_P03_第三泡尾_Prompt.txt",
+          "budget_id": "DS20261126-06",
+          "addressed_issue_ids": [
+            "DOT-DS20261126-06-P03-TAILS",
+            "DOT-DS20261126-06-P03-READ-TIERS",
+            "DOT-DS20261126-06-P03-G3-LIPS"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 4,
+          "input_version": "v004",
+          "input_sha256": "39931492dbcc491efa8fc335a0dd805d9f1e163fc1957466097d0377a40999ff",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R04_原始报告.json",
+          "output_version": "v005",
+          "output_sha256": "69c1d758b1f9e67c6e2d17b195f99f0bf52cefc7f16b7f0f17c4f277c2fc0337",
+          "action": "repaired",
+          "target": "image",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R04_返修.json",
+          "completed_at": "2026-11-26T13:56:37.963Z",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-23ec4e09-bc55-47a7-95d3-3fb21b357c9a.png by default.",
+          "prompt_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/20_P03_抿嘴和纵向错层_Prompt.txt",
+          "budget_id": "DS20261126-06",
+          "addressed_issue_ids": [
+            "DOT-DS20261126-06-P03-READ-TIERS",
+            "DOT-DS20261126-06-P03-G3-LIPS"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-06-P03-20261126A",
+          "round": 5,
+          "input_version": "v005",
+          "input_sha256": "69c1d758b1f9e67c6e2d17b195f99f0bf52cefc7f16b7f0f17c4f277c2fc0337",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json",
+          "output_version": "v005",
+          "output_sha256": "69c1d758b1f9e67c6e2d17b195f99f0bf52cefc7f16b7f0f17c4f277c2fc0337",
+          "action": "blocked",
+          "target": "image",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_额度阻塞.json",
+          "completed_at": "2026-11-26T13:59:52.558Z",
+          "reason": "R05关键项仍uncertain，本篇20/20且已无授权调用，不曾执行第5次返修；不继续该展示方式，也不重置额度。",
+          "open_issue_ids": [
+            "DOT-DS20261126-06-P03-BAG"
+          ]
+        }
+      ],
+      "next_action": "原授权20/20，P03剩G4左肩包连续性疑点，按规则不放行、不重启、不挪额度；保留原图、已通过两页及DS全八页。",
       "budget_id": "DS20261126-06",
-      "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json"
+      "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
+      "width": 1199,
+      "height": 1312,
+      "identity": {
+        "bytes": 2105357,
+        "sha256": "69c1d758b1f9e67c6e2d17b195f99f0bf52cefc7f16b7f0f17c4f277c2fc0337"
+      },
+      "release_eligible": false,
+      "review_batch": {
+        "batch_id": "DS20261126-06-P03-20261126A",
+        "presentation_id": "DS20261126-06-P03-20261126A",
+        "execution_mode": "continuous_review_repair",
+        "description_source_revision": "f213ac38ea1056c9ee9e01b4fa2796a3dacc0a8a",
+        "description_source_blob": "fa6e2924f393ced5511c7ac1b7efbd7adccdc157",
+        "image_id": "DS20261126-06-P03",
+        "start_image_version": "v001",
+        "start_image_sha256": "dda35883dc693ba6fa7287b334e34bed18b6a237719d9aca067c7116cfdc61f6",
+        "image_version": "v005",
+        "image_sha256": "69c1d758b1f9e67c6e2d17b195f99f0bf52cefc7f16b7f0f17c4f277c2fc0337",
+        "budget_id": "DS20261126-06",
+        "status": "blocked",
+        "presentation_status": "budget_blocked",
+        "actual_new_reviews": 5,
+        "actual_repair_stages": 4,
+        "actual_image_repairs": 4,
+        "final_same_version_full_passes": 0,
+        "PARENT_VIEW_IMAGE_CALLS": 4,
+        "completed_at": null,
+        "blocked_at": "2026-11-26T13:59:52.558Z",
+        "IMAGE_READ_REGISTER": [
+          {
+            "round": 1,
+            "reviewer": "/root/library_card_p03_r1",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R01_原始报告.json"
+          },
+          {
+            "round": 2,
+            "reviewer": "/root/library_card_p03_r2",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R02_原始报告.json"
+          },
+          {
+            "round": 3,
+            "reviewer": "/root/library_card_p03_r3",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R03_原始报告.json"
+          },
+          {
+            "round": 4,
+            "reviewer": "/root/library_card_p03_r4",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R04_原始报告.json"
+          },
+          {
+            "round": 5,
+            "reviewer": "/root/library_card_p03_r5",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json"
+          }
+        ]
+      },
+      "budget_blockage": {
+        "status": "authorization_exhausted",
+        "used": 20,
+        "limit": 20,
+        "open_issue_ids": [
+          "DOT-DS20261126-06-P03-BAG"
+        ],
+        "handoff": {
+          "archive": "借书卡折了角_P03_额度用尽原图_v005_20261126.zip",
+          "member": "P03_v005.png",
+          "bytes": 2105357,
+          "sha256": "69c1d758b1f9e67c6e2d17b195f99f0bf52cefc7f16b7f0f17c4f277c2fc0337",
+          "zip_bytes": 2040798,
+          "zip_sha256": "d0fef6a0a6611715e7c63ce21992b93b41712a0c56e89008c4008e564cd206d5",
+          "transport": "verified owner Library exact-original ZIP; not in Git",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/额度阻塞与只读交接.json"
+        }
+      }
     },
     {
       "image_id": "DS20261126-06-P04",
@@ -16410,6 +17352,119 @@
           "status": "resolved",
           "verified_version": "v004",
           "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P02/R05_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DOT-DS20261126-06-P03-BAG",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P03"
+      ],
+      "location": "G1/G2/G4 肩与包边",
+      "detail": "左肩浅蓝包早期换近侧，v005 G1左肩实见、G4远侧可能被身体/书/头发遮挡，现不能确认仍连续；G4 x753–838,y932–1202，无证据断言掉包。",
+      "status": "unresolved",
+      "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json"
+    },
+    {
+      "issue_id": "DOT-DS20261126-06-P03-TAILS",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P03"
+      ],
+      "location": "G1第三四、G2第三、G3第三泡尾",
+      "detail": "早期落手、上臂或身上，v003第一格第三泡无尾。v005十二泡独立落话者头边。",
+      "status": "resolved",
+      "resolutions": {
+        "DS20261126-06-P03": {
+          "status": "resolved",
+          "verified_version": "v005",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DOT-DS20261126-06-P03-G2-QUOTES",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P03"
+      ],
+      "location": "G2第2泡引语",
+      "detail": "早期双钩引号，v005单弯正确。",
+      "status": "resolved",
+      "resolutions": {
+        "DS20261126-06-P03": {
+          "status": "resolved",
+          "verified_version": "v005",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DOT-DS20261126-06-P03-G4-CANDY",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P03"
+      ],
+      "location": "G4未央糖柄",
+      "detail": "早期粉色糖球在唇外且柄是否回嘴边有分歧；v005按TaskSpec验收，糖柄与嘴相邻的动作可读。",
+      "status": "resolved",
+      "resolutions": {
+        "DS20261126-06-P03": {
+          "status": "resolved",
+          "verified_version": "v005",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DOT-DS20261126-06-P03-THIN-PAGES",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P03"
+      ],
+      "location": "G1友人指末几页",
+      "detail": "早期可见指出书但无法确认只剩薄尾页；最新版按实际位置通过。",
+      "status": "resolved",
+      "resolutions": {
+        "DS20261126-06-P03": {
+          "status": "resolved",
+          "verified_version": "v005",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DOT-DS20261126-06-P03-READ-TIERS",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P03"
+      ],
+      "location": "G2高度",
+      "detail": "早期第一与第二泡纵读含糊，v005已错层。",
+      "status": "resolved",
+      "resolutions": {
+        "DS20261126-06-P03": {
+          "status": "resolved",
+          "verified_version": "v005",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DOT-DS20261126-06-P03-G3-LIPS",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P03"
+      ],
+      "location": "G3短发友人",
+      "detail": "v003/4抿嘴未证实，v005确认压唇转墙。",
+      "status": "resolved",
+      "resolutions": {
+        "DS20261126-06-P03": {
+          "status": "resolved",
+          "verified_version": "v005",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/P03/R05_原始报告.json"
         }
       }
     }
