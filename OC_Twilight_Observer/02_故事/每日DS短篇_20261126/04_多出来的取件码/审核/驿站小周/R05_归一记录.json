@@ -1,0 +1,66 @@
+{
+  "batch_id": "DS20261126-04-PARCEL-CLERK-20261126A",
+  "round": 5,
+  "context_id": "6b085185-6ad0-83ea-9639-f93d46bfc0ee",
+  "opened_image": {
+    "opened_at_utc": "2026-11-26T15:34:34Z",
+    "receipt_basis": "工作者回传 tools.view_image"
+  },
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "image_version": "v001",
+  "image_sha256": "cce36fd5eed96106eaa89a37eceaa0abe18240be3ec0106169852152a6a7aea7",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "由上至下：画面中央是一位成年女性，深棕侧分发，辫子垂在画面左侧颈后；头顶与上边缘有留白。蓝灰翻领马甲敞开，露出白色圆领长袖内搭，马甲下方可见两个贴袋，画面右侧胸前有一块浅色矩形胸牌。画面左手向外下方伸，掌心可见；画面右手垂在右侧大腿外。黑长裤双腿分开，左右裤脚均翻边；下方各露出一小段踝部皮肤及深灰袜筒，再接各自的黑色系带运动鞋。双鞋鞋尖分别朝画面左下和右下，鞋底与画框下缘之间均有留白。",
+    "identity_outfit：单人正面全身，马甲颜色、敞开状态、白内搭、黑长裤、翻边裤脚、双侧袜色与鞋款均可判读，可作后续页面的服装状态参照。",
+    "anatomy_position：两侧手腕均与各自袖口和手掌自然相接。左手拇指及其余四指可辨，右手拇指与其余手指的并拢重叠符合该垂手姿势，未见明显多指、错接或断腕。两鞋不相交，各有独立的鞋尖、鞋跟和外底轮廓，未被裁切。",
+    "exact_text：画面右侧胸牌从左到右逐字读为「小」「周」。全图仅见这一处文字。",
+    "balloons_reading：无气泡、旁白框或其他需要排阅读顺序的文本。",
+    "continuity_regression：米白空底无第二人物、复影、驿站、胶带盒、包裹、地址、号码、页码、标识或二维码。本轮只确认参考图自身提供可辨的身份与衣装基准，不判定正式页的跨页一致性或台内外空间。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "胸牌是否有错字、多个胸牌或其他字符？",
+      "location": "画面右侧上胸及全图",
+      "observation": "唯一浅色矩形胸牌内，从左到右为「小」「周」，未见第三字、第二胸牌或其他文字。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有共用鞋轮廓、缺失鞋跟，或某一侧袜子与黑裤黑鞋融为一体？",
+      "location": "底部两侧翻边裤脚至鞋底",
+      "observation": "两侧各有独立袜筒、鞋口、鞋尖、鞋跟和外底。两鞋之间可见连续底色；两只深灰袜均与上方黑裤和下方黑鞋可区分。",
+      "result": "pass"
+    },
+    {
+      "question": "手与腕是否存在可见的多指、错接或不自然断点？",
+      "location": "画面左侧张掌和右侧垂手",
+      "observation": "左手可辨拇指和其余四指；右手手指侧向并拢且有自然遮叠。两侧腕部轮廓均连续接入白袖口。",
+      "result": "pass"
+    },
+    {
+      "question": "空底是否藏有其他人物、复影、气泡、标识或剧情道具？",
+      "location": "人物四周、双腿与双鞋间隙以及全图边缘",
+      "observation": "人物之外为米白底色，无第二人、复影、气泡、标识、二维码或剧情道具。",
+      "result": "pass"
+    },
+    {
+      "question": "如果不看生产提示词，后续页面要复用的衣装状态能否从这一张图判读？",
+      "location": "领口、前襟、胸牌、口袋、袖口和双裤脚至双鞋",
+      "observation": "可直接辨认敞开的蓝灰马甲、白色长袖内搭、右画面胸牌、双贴袋、翻边黑长裤、双深灰短袜与双黑系带运动鞋。",
+      "result": "pass"
+    }
+  ],
+  "outcome": "pass",
+  "raw_report_relative": "01_驿站小周_R5_原始报告.json"
+}
