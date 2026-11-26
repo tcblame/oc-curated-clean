@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-11-26",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -1327,8 +1327,117 @@
           "issue_ids": []
         }
       ],
-      "main_review": null,
-      "state": "dot_pass_pending_main_review",
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/weiyang_p01_review",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+        "reviewed_through_round": 5,
+        "image_version": "v003_r02",
+        "image_sha256": "0d5a16e3a0cc49dc05ba2618c9fed285ebd295605b04f782663051711adcf67d",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21564-e279-7f91-9166-0fde79d7ebdd",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_主Agent逐页复核/四条腿_P01_v003_r02.json#creation",
+        "opened_image": true,
+        "opened_at": "2026-11-26T01:07:57.084Z",
+        "reviewed_at": "2026-11-26T01:16:57.468Z",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_主Agent逐页复核/四条腿_P01_v003_r02.json#read_receipts",
+        "observations": [
+          {
+            "panel": "P1",
+            "observation": "放学教室中景。未央在左肩挎单肩包，转脸向右催促。短发友人在右，用自己的右手持笔，笔尖接触纸上的未完成小人。逐字为「短发，走不走？」→「等我画完这条腿。」两尾各指发话者。"
+          },
+          {
+            "panel": "P2",
+            "observation": "桌面和双脸近景。未央从左俯看，友人从右抬眼。纸面小人明确有两臂两腿。逐字为「你画的是狗？」→「是你。」尾巴各指发话者。"
+          },
+          {
+            "panel": "P3",
+            "observation": "通栏校门和梧桐。未央画左，单肩包在自身左髋，外兜可辨浅色杯盖和短段杯身。友人穿开襟藏蓝外套、灰连帽卫衣与深灰百褶裙，从画右校门方向迈来，两脚均为白短袜与白帆布鞋。旁白「下午五点半，二中大门口像开了闸。」随后「你能不能走快点？」→「你腿长了不起啊。」尾巴分别指向未央和短发友人。"
+          },
+          {
+            "panel": "P4",
+            "observation": "未央在左俯身查看，短发友人在右，自己的右鞋悬在地面投影上方，左鞋着地。两张脸入镜，两只白短袜均穿好，两只白帆布鞋保持连续。逐字为「你脚怎么了？」→「新鞋。」→「磨后跟，破皮了。」后两泡各有朝友人的左向尾巴。"
+          },
+          {
+            "panel": "P5",
+            "observation": "左侧未央抬眼看右缘友人。逐字为「你早上来的时候还跟我吹这鞋多好看。」气泡向左下指未央。"
+          },
+          {
+            "panel": "P6",
+            "observation": "通栏平视，梧桐、校墙及右侧校门继续出现。两人对视，短发友人略耸肩、双掌上摊，口形为张口笑。未央半睁眼向右侧瞥。逐字为「好看和好穿是两码事。」→「跟找男朋友一个道理。」上下两泡各指右侧友人。"
+          }
+        ],
+        "outcome": "fail",
+        "issue_ids": [
+          "MAIN-20261126-FOURLEGS-P01-P06-REACTIONS"
+        ],
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "history_inherited": true,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "challenge_checks": [
+          {
+            "question": "版式、出场身份和本篇衣装是否漂移？",
+            "location": "整页四排六格",
+            "observation": "版式为 2/1/2/1。未央的琥珀眼、墨黑正中高马尾、金星饰和左髋肩包一致，友人灰紫短波波头与参考一致，保持本篇衣装及鞋袜。",
+            "result": "pass"
+          },
+          {
+            "question": "纸面是否能数出恰好两臂两腿？",
+            "location": "P2 约 x699–761 / y366–430",
+            "observation": "左右各一臂，躯干末端分出两腿。",
+            "result": "pass"
+          },
+          {
+            "question": "左髋侧兜内是否只有杯盖？",
+            "location": "P3 约 x323–343 / y637–675",
+            "observation": "浅色闭合杯盖下能辨同一容器的短段杯身。",
+            "result": "pass"
+          },
+          {
+            "question": "P4 是否抬错脚、漏袜或缺少鞋部接触关系？",
+            "location": "P4 约 x246–422 / y966–1137",
+            "observation": "自身右腿屈起，右鞋与地面之间有间隙，左鞋着地。双脚均有白袜与白鞋。",
+            "result": "pass"
+          },
+          {
+            "question": "是否有字词、标点、读序或气泡指向错误？",
+            "location": "整页，重点为 P4 x410–549 / y852–1008 和 P6 x390–603 / y1172–1396",
+            "observation": "全部逐字及标点吻合，逐格读序成立。P4 两条答语各自指向短发友人，P6 两泡均指右侧友人。",
+            "result": "pass"
+          },
+          {
+            "question": "短发友人的龇牙动作是否可辨？",
+            "location": "P6 口部约 x665–688 / y1293–1316",
+            "observation": "张开的口腔呈连续粉色，边沿没有能辨识的露齿。",
+            "result": "fail"
+          },
+          {
+            "question": "未央是否明确轻翻白眼，同时保持与友人对视？",
+            "location": "P6 眼部约 x287–354 / y1257–1303",
+            "observation": "可辨半睁侧瞥与朝向友人的视线，轻微上翻缺少足够的视觉区分。",
+            "result": "uncertain"
+          },
+          {
+            "question": "肢体接合、人物方位或场景是否中断？",
+            "location": "P1–P6，重点 P4、P6",
+            "observation": "主要可见肢体和接触位置合理，教室转校门后，梧桐、校墙、校门与人行道连续。本页之后的页间连续性超出当前证据。",
+            "result": "pass"
+          }
+        ]
+      },
+      "state": "main_review_rework_pending_dot",
       "legacy_evidence": {
         "local_path": "/mnt/d/th/oc-curated/OC_Twilight_Observer/临时文件/DeepSeek双篇试作_20261124/漫画_v002/四条腿/四条腿_第01页_模型原图_v002.png",
         "width": 1024,
@@ -1419,10 +1528,10 @@
       "height": 1536,
       "trial_only": false,
       "transport": "git_verified_current_page",
-      "release_eligible": true,
+      "release_eligible": false,
       "baseline_layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v002.json",
       "repair_preparation_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/第01页审修分镜说明_v003.md",
-      "next_action": "Await later independent main visual review of the committed current page; other pages and whole-story 4K remain pending",
+      "next_action": "Dot 从 Git 当前页及现有验收复核第6格两人反应，执行新连续审修批次。沿用累计预算和在途账本。",
       "dot_repairs": [
         {
           "batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
@@ -2460,6 +2569,26 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261125_四条腿P01_连续审修/round02.raw.json"
         }
       ]
+    },
+    {
+      "issue_id": "MAIN-20261126-FOURLEGS-P01-P06-REACTIONS",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "description": "第6格友人嘴部 x665–688/y1293–1316 是粉色张口笑，无法辨认龇牙露齿。未央眼部 x287–354/y1257–1303 为半睁侧瞥，轻翻白眼尚无法确认。保留两人对视、友人摊手及 DS 原句。",
+      "state": "open",
+      "owner": "Dot",
+      "severity": "fail",
+      "priority": "blocking",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261126_主Agent逐页复核/四条腿_P01_v003_r02.json",
+      "resolutions": {
+        "DS20261124-FOURLEGS-P01": {
+          "status": "open",
+          "observed_version": "v003_r02",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_主Agent逐页复核/四条腿_P01_v003_r02.json"
+        }
+      }
     }
   ],
   "handoffs": [
@@ -2565,6 +2694,27 @@
       "image_calls_started": 2,
       "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v003_审修.json",
       "old_readonly_rounds_counted_as_new_cycles": false
+    },
+    {
+      "handoff_id": "DOT-FOURLEGS-P01-MAIN-REWORK-20261126",
+      "state": "awaiting_dot",
+      "owner": "Dot",
+      "scope": "在制基础页《四条腿》P01第6格，修正友人龇牙和未央轻翻白眼。",
+      "image_id": "DS20261124-FOURLEGS-P01",
+      "base_image_commit": "401418fbf23c57c163612fcda1582bdd7800fb07",
+      "base_image_version": "v003_r02",
+      "source_review_batch_id": "DOT-FOURLEGS-P01-20261125-REPAIR",
+      "layout_source": "OC_Twilight_Observer/02_故事/DeepSeek双篇试作_20261124/01_四条腿/漫画_v002/审核/完整页表_TaskSpec_v003_审修.json",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_主Agent逐页复核/四条腿_P01_v003_r02.json",
+      "issue_ids": [
+        "MAIN-20261126-FOURLEGS-P01-P06-REACTIONS"
+      ],
+      "task_id": "DS_TWO_STORIES_20261124",
+      "budget_id": "DS_TWO_STORIES_20261124",
+      "budget_reset": false,
+      "max_repair_rounds": 5,
+      "minimum_final_consecutive_full_passes": 3,
+      "next_action": "核对既有总预算及在途请求，修后立即用另一新上下文审整页。超过返修上限仍有硬伤或疑点，停用方案并交次日描述迭代。"
     }
   ],
   "runtime_limits": {
@@ -3277,7 +3427,68 @@
     "unreadable_due_images_block_review_completion": true,
     "empty_due_scope_may_complete_after_check": true
   },
-  "daily_cycles": [],
+  "daily_cycles": [
+    {
+      "date": "2026-11-26",
+      "cycle_id": "WEIYANG-20261126",
+      "timezone": "Asia/Shanghai",
+      "review_started_at": "2026-11-26T09:07:03+08:00",
+      "review_cutoff_date": "2026-11-25",
+      "review_source_commit": "dff1dfe2cc7479d5ff3ba66bab0ee304505eb5d4",
+      "review_scope_image_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "pending_dot_image_ids": [
+        "DS20261124-FOURLEGS-P02",
+        "DS20261124-FOURLEGS-P03",
+        "DS20261124-FOURLEGS-P04",
+        "DS20261124-FOURLEGS-P05",
+        "DS20261124-FOURLEGS-P06",
+        "DS20261124-THREEBRANCHES-P01",
+        "DS20261124-THREEBRANCHES-P02",
+        "DS20261124-THREEBRANCHES-P03",
+        "DS20261124-THREEBRANCHES-P04",
+        "DS20261124-THREEBRANCHES-P05",
+        "DS20261124-THREEBRANCHES-P06",
+        "DS20261124-THREEBRANCHES-P07",
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "story_ids": [],
+      "story_count": 0,
+      "review_preflight": {
+        "SUBAGENT_DECISION": "每张应审图由真实新子Agent整页读一次，fork_turns=none",
+        "SUBAGENT_TRIGGER": "Dot已提交且通过清单门禁的当前P01需要主Agent后续独立视觉判断",
+        "IMAGE_READ_REGISTER": [
+          {
+            "image_id": "DS20261124-FOURLEGS-P01",
+            "image_commit": "401418fbf23c57c163612fcda1582bdd7800fb07",
+            "image_version": "v003_r02",
+            "expected_reader_task": "weiyang_p01_review",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/weiyang_p01_review",
+            "context_id": "01a21564-e279-7f91-9166-0fde79d7ebdd",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_主Agent逐页复核/四条腿_P01_v003_r02.json"
+          }
+        ],
+        "PARENT_VIEW_IMAGE_CALLS": 0
+      },
+      "review_completed_at": "2026-11-26T09:19:30+08:00",
+      "reviewed_image_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "passed_image_ids": [],
+      "rework_image_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "blocked_review_image_ids": [],
+      "pending_dot_character_ids": [
+        "FRIEND-A"
+      ],
+      "presentation_due_ids": [],
+      "iterated_presentation_ids": [],
+      "blocked_presentation_ids": []
+    }
+  ],
   "repair_record_fields": [
     "batch_id",
     "round",
