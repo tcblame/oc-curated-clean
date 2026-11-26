@@ -422,7 +422,7 @@
       "source_receipt": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/DS来源回执.json",
       "text_status": "ds_original_received_editorially_checked_for_storyboard",
       "state": "queued_assets_required",
-      "next_action": "Dot按清单固定所需独立身份、着装鞋袜与场景参考，再进入基础页连续审修。",
+      "next_action": "仅本篇继续暂停出图；主Agent待BOFT的deepseek-v4.1-flash服务恢复后核对既有3次修稿请求，再由DS产出无伤新版并同步分镜。其他九篇不受本篇故障影响。",
       "storyboard": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/详细分镜.md",
       "task_spec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
       "page_count": 9,
@@ -478,7 +478,9 @@
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "native_request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用事实.jsonl",
       "budget_status": "authorized_20_requests",
-      "budget_id": "DS20261126-01"
+      "budget_id": "DS20261126-01",
+      "text_repair_status": "blocked_ds_provider_service_unavailable_after_bounded_retry",
+      "text_repair_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/DS无伤修订_20261126/修订调用累计.json"
     },
     {
       "story_id": "DS20261126-06",
@@ -6629,7 +6631,11 @@
           "status": "open",
           "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json"
         }
-      }
+      },
+      "ds_revision_status": "external_provider_temporarily_unavailable",
+      "ds_revision_attempt_count": 3,
+      "ds_revision_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/DS无伤修订_20261126/修订调用累计.json",
+      "source_unmodified": true
     }
   ],
   "handoffs": [
@@ -7659,7 +7665,24 @@
     "abandon_story_or_characters": false,
     "reset_generation_budget": false
   },
-  "hourly_progress_reports": [],
+  "hourly_progress_reports": [
+    {
+      "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-26T07:43:33+00:00",
+      "scheduled_at": "2026-11-26T07:43:33+00:00",
+      "reported_at": "2026-11-26T07:39:09.448651+00:00",
+      "message_id": "Sentinel_36af5e47c27881919eb26d7045340a88",
+      "report_source": "original_dot_chat_message",
+      "send_status": "accepted",
+      "body_readback_verified": true,
+      "delivery_status": "unknown",
+      "story_id": "DS20261126-02",
+      "page": 1,
+      "stage_at_report": "awaiting_assets_and_independent_budget",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/03_1543自然唤醒与原会话回执.json",
+      "integrated_by": "main_actual_evidence_audit",
+      "timing_note": "flexible_schedule实际报告早于排程档，两个时间都原样保留；不是补造该时刻生产事实"
+    }
+  ],
   "daily_native_budget_authorizations": [
     {
       "date": "2026-11-26",
