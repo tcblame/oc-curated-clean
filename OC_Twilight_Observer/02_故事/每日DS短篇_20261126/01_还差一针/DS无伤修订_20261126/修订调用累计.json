@@ -3,7 +3,7 @@
   "purpose": "DS无伤修订",
   "provider": "boft",
   "model": "deepseek-v4.1-flash",
-  "cumulative_request_attempts": 3,
+  "cumulative_request_attempts": 4,
   "image_budget_requests": 0,
   "first_request_unchanged": true,
   "first_request_server_billing_or_completion": "unknown; response bytes were not retained by the old caller",
@@ -45,11 +45,31 @@
         "type": "api_error"
       },
       "state_evidence": "响应兼容修复后/DS20261126-01_重试01/调用状态.json"
+    },
+    {
+      "sequence": 4,
+      "folder": "接入修复_本轮用户授权/01_仅移除联网工具/DS20261126-01",
+      "reason": "本轮用户明确要求修复接入；同一修稿任务只移除tools作单变量对照，其他参数保持",
+      "registered_at": "2026-11-26T16:08:59.797075+08:00",
+      "observed_state": "completed",
+      "received_story_chars": 2934,
+      "state_evidence": "接入修复_本轮用户授权/01_仅移除联网工具/DS20261126-01/调用状态.json",
+      "usage": {
+        "completion_tokens": 9908,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7802
+        },
+        "prompt_tokens": 2370,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12278
+      }
     }
   ],
-  "status": "blocked_external_ds_service_unavailable",
-  "last_checked_at": "2026-11-26T15:53:04.644023+08:00",
-  "actual_story_outputs": 0,
+  "status": "completed_text_only_author_revision",
+  "last_checked_at": "2026-11-26T16:16:12.904399+08:00",
+  "actual_story_outputs": 1,
   "finite_retry_completed": true,
   "automatic_immediate_retry_stopped": true
 }

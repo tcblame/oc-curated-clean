@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-26",
+  "credential_matches_user_provided": true,
+  "credential_file_changed": false,
+  "endpoint": "https://api.boft.ai/v1/chat/completions",
+  "official_contract": "https://api.boft.ai/openapi.json",
+  "network_observation": "此前带tools的请求已收到HTTP200 SSE，流内service_unavailable；不是已证明的网络断开或鉴权错误",
+  "comparison": {
+    "same_model": "deepseek-v4.1-flash",
+    "same_thinking": {
+      "type": "enabled"
+    },
+    "same_reasoning_effort": "high",
+    "same_input": true,
+    "changed_field": "only remove tools array containing deepseek_web_search and deepseek_read_url",
+    "result": "completed with full actual DS author revision",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 9908,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7802
+      },
+      "prompt_tokens": 2370,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 12278
+    },
+    "network_tools_requested": false
+  },
+  "fix": "显式--text-only用于素材已提供的写作/作者修订；默认联网配置保留，纯文本模式缓存身份按真实参数绑定，回执如实记录未请求联网",
+  "validation": {
+    "regression_tests_passed": 6,
+    "successful_real_request_equals_cli_text_only_profile": true,
+    "normal_cli_reused_successful_output_without_new_request": true,
+    "cumulative_actual_DS_requests": 4,
+    "newly_executed_this_user_request": 1,
+    "image_requests_by_main": 0
+  },
+  "limits": [
+    "网关未给出tools失败的具体内部原因，不能把兼容性关联当成已确认的永久不支持",
+    "默认带专有联网工具的模式未复测成功，不宣称联网能力恢复",
+    "模型首个无工具请求缓存命中0；未额外预热或重写其他九篇"
+  ],
+  "success_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/DS无伤修订_20261126/接入修复_本轮用户授权/01_仅移除联网工具/DS20261126-01"
+}
