@@ -1,0 +1,55 @@
+{
+  "batch_id": "DS20261126-01-P01-20261126A",
+  "round": 3,
+  "input": {
+    "version": "v003",
+    "sha256": "311a4191a9d148c1f909a059d76cbce50f623b0378003d2557075764d96d6555",
+    "path": "comic_queue_sync/ds20261126_01/09_P01_v003.png"
+  },
+  "output": {
+    "version": "v004",
+    "budget_id": "DS20261126-01",
+    "task_id": "DS20261126-01",
+    "attempt": 10,
+    "state": "completed",
+    "completed_at": "2026-11-26T15:16:14.684Z",
+    "tool": "image_gen.imagegen",
+    "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-14a41398-a0ce-4970-af76-c7418766abf5.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_path_or_error": "comic_queue_sync/ds20261126_01/10_P01_v004.png",
+    "bytes": 2073579,
+    "sha256": "5e4e86996deaacd45480189de234fbb9786bee242dd0f5d4301180506e18d21a",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "format": "PNG"
+  },
+  "model_started": {
+    "budget_id": "DS20261126-01",
+    "task_id": "DS20261126-01",
+    "attempt": 10,
+    "state": "started",
+    "started_at": "2026-11-26T15:15:11.002Z",
+    "target_kind": "MODEL_FULL_PAGE_REPAIR",
+    "target_id": "DS20261126-01-P01",
+    "prompt_path": "comic_queue_sync/ds20261126_01/10_P01_两截短松线_Prompt.txt",
+    "ordered_references": [
+      {
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "role": "仅未央原身份/脸比例与柔顺高马尾",
+        "index": 1
+      },
+      {
+        "index": 2,
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/09_P01_v003.png",
+        "role": "P01 v003唯一编辑对象",
+        "sha256": "311a4191a9d148c1f909a059d76cbce50f623b0378003d2557075764d96d6555"
+      }
+    ],
+    "tool": "image_gen.imagegen"
+  },
+  "next_reviewer": "/root/stitch_p01_r4",
+  "issues": "G2两截线过长呈绷直的挂绳，G1/G3同步同枚斜松扣，G2右手实触很小线头，G3下巴示意保留。",
+  "parent_view_image_calls_on_input": 1
+}
