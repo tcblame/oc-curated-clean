@@ -1,0 +1,92 @@
+{
+  "batch_id": "DS20261126-05-WEIYANG-OUTFIT-B01",
+  "round": 1,
+  "reviewer": "laundry_weiyang_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "4c33ee14c1dc1e874ac2bb54be7b4a916658afa9fb847e899eab8d6032122b5f",
+  "context_id": "6b08708a-a8c0-83ea-b55b-56ca4862b0d0",
+  "context_evidence": "直接从本审查进程 shell 的 CODEX_THREAD_ID 读取。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "current": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/01_未央宿舍衣装_v001.png",
+    "reference": "/workspace/scratch/4456b5005361/weiyang4k.png",
+    "opened_both": true,
+    "method": "tools.view_image 逐张打开原始整图；identify 读取尺寸，sha256sum 校验当前图"
+  },
+  "reviewed_at": "2026-11-26T17:46:55Z",
+  "evidence": {
+    "current_size_px": [
+      1024,
+      1536
+    ],
+    "reference_size_px": [
+      3840,
+      2160
+    ],
+    "coordinate_system": "近似像素，左上角为原点；对应区域见 challenge_checks",
+    "acceptance_file": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/01_未央宿舍衣装_验收.json"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": [
+    "金色立体星夹固定于高扎处；琥珀眼、深色斜刘海、颊侧发丝、脸颊和下颌轮廓相符。马尾自高扎点成束贴背下垂，发梢自然内弯；肩身与腿的体型未见冲突。",
+    "米白开衫两个门襟分别可辨，白色圆领内搭、无领结；藏蓝长裤直筒、两只独立裤脚清楚。两只白短袜和同款深灰系带低帮鞋均可辨，无标识。",
+    "头顶到两鞋鞋底留白完整；两腕接袖口、手指放松有遮叠但无明显错接。腿、袜、鞋各自连续。篮仅一只，蓝灰色，底在鞋旁地面留白处；未接触或遮挡双腿。",
+    "未见文字。开衫细线是扣眼、篮体条状是开孔，非字或标。",
+    "无气泡、尾巴、分格和文字框；只有单幅人物与配件。",
+    "只有一位女性，为自然放手的四分之三站姿；无旧三视图或注释，未沿用校服格裙、长黑袜及棕乐福鞋。浅白底不作为身份判断依据。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "星夹、脸、发束或体型是否与批准身份冲突？",
+      "location": "当前星夹 (565,39)–(631,90)，脸 (447,76)–(638,293)，发束 (595,16)–(750,450)；参考正面脸 (750,110)–(1030,435)，参考侧面发束 (1940,48)–(2210,670)",
+      "observation": "金色立体星夹固定于高扎处；琥珀眼、深色斜刘海、颊侧发丝、脸颊和下颌轮廓相符。马尾自高扎点成束贴背下垂，发梢自然内弯；肩身与腿的体型未见冲突。",
+      "result": "pass"
+    },
+    {
+      "question": "是否仍带有旧校服，或新衣装缺项、带标？",
+      "location": "开衫 (381,303)–(696,752)，裤 (423,614)–(702,1387)，袜鞋 (405,1353)–(706,1509)",
+      "observation": "米白开衫两个门襟分别可辨，白色圆领内搭、无领结；藏蓝长裤直筒、两只独立裤脚清楚。两只白短袜和同款深灰系带低帮鞋均可辨，无标识。",
+      "result": "pass"
+    },
+    {
+      "question": "是否截去头鞋、手形异常，或篮遮腿/不在地面？",
+      "location": "人物 (377,16)–(750,1509)，画面左手 (377,739)–(425,834)，右手 (625,751)–(680,839)，篮 (86,1200)–(393,1456)",
+      "observation": "头顶到两鞋鞋底留白完整；两腕接袖口、手指放松有遮叠但无明显错接。腿、袜、鞋各自连续。篮仅一只，蓝灰色，底在鞋旁地面留白处；未接触或遮挡双腿。",
+      "result": "pass"
+    },
+    {
+      "question": "画面是否残留文字、编号、水印或标志？",
+      "location": "全画布 (0,0)–(1023,1535)，复核衣襟、裤脚、鞋侧及篮体",
+      "observation": "未见文字。开衫细线是扣眼、篮体条状是开孔，非字或标。",
+      "result": "pass"
+    },
+    {
+      "question": "是否存在气泡、框线或隐含分格阅读？",
+      "location": "全画布 (0,0)–(1023,1535)，尤其人物四周留白",
+      "observation": "无气泡、尾巴、分格和文字框；只有单幅人物与配件。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误继承旧三视图、站姿或配饰？",
+      "location": "全画布及参照三视图；当前双臂和双手 (377,306)–(696,839)",
+      "observation": "只有一位女性，为自然放手的四分之三站姿；无旧三视图或注释，未沿用校服格裙、长黑袜及棕乐福鞋。浅白底不作为身份判断依据。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

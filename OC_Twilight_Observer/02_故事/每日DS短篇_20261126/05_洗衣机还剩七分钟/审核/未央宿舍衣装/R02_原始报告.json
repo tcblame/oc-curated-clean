@@ -1,0 +1,120 @@
+{
+  "batch_id": "DS20261126-05-WEIYANG-OUTFIT-B01",
+  "round": 2,
+  "reviewer": "laundry_weiyang_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "4c33ee14c1dc1e874ac2bb54be7b4a916658afa9fb847e899eab8d6032122b5f",
+  "context_id": "6b0870c2-e8b4-83ea-b730-6ef2bd0490ea",
+  "context_evidence": "实际读取当前子代理 CODEX_THREAD_ID；当前任务继承会话上下文，未读取旧审查或额外记忆资料。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "01_未央宿舍衣装_v001.png",
+  "reviewed_at": "2026-11-26T17:47:58Z",
+  "evidence": {
+    "method": "tools.view_image 实开当前 PNG 原图与批准参考整图，另用同图腕手区域 3 倍局部复核；identify、stat、sha256sum 验证。坐标是原图或明确标注的参考图中以左上角为原点的像素近似范围。",
+    "input_dimensions": [
+      1024,
+      1536
+    ],
+    "input_bytes": 1275236,
+    "approved_reference": "weiyang4k.png",
+    "reference_dimensions": [
+      3840,
+      2160
+    ],
+    "acceptance": "01_未央宿舍衣装_验收.json",
+    "full_image_opened_utc": "2026-11-26T17:47:52Z",
+    "hands_crop_xywh": [
+      367,
+      721,
+      320,
+      126
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": [
+    {
+      "category": "identity_outfit",
+      "location": "原图(447,16)–(751,450)、(380,302)–(702,1388)；批准参考正面脸约(750,120)–(1035,433)，侧面马尾约(1940,47)–(2212,664)",
+      "observation": "金色星夹在高束发根，琥珀眼与脸颊、刘海轮廓相符；身形比例与参考相容。马尾主束柔顺沿背下垂，末段有弧度但不是炸散。米白开衫两襟独立可循，藏蓝长裤为直筒。"
+    },
+    {
+      "category": "anatomy_position",
+      "location": "原图画面左手(376,738)–(425,835)，右手(625,750)–(681,839)，胯至双鞋(404,617)–(705,1510)",
+      "observation": "袖口各接一腕，画面左手轻屈且指尖有遮叠，右手自然垂放，未见多指或反折。双腿自胯独立延伸到两个清楚裤口；两处白短袜各接一只同款深灰低帮系带鞋，头顶与两鞋底完整。"
+    },
+    {
+      "category": "anatomy_position",
+      "location": "原图篮(85,1200)–(394,1456)，近篮之腿及鞋(405,1200)–(546,1476)",
+      "observation": "单只蓝灰篮呈有底的透视体积，篮底在邻鞋底附近，同处画面下方隐含地面；独立位于人物画面左侧，两轮廓有留白，无挡腿或重叠。"
+    },
+    {
+      "category": "exact_text",
+      "location": "原图全幅(0,0)–(1023,1535)，特别是胸襟、系带处和篮沿",
+      "observation": "未见字母、汉字、数字、题注、水印或品牌标记；扣眼、鞋带与篮孔为构造线。"
+    },
+    {
+      "category": "balloons_reading",
+      "location": "原图全幅(0,0)–(1023,1535)",
+      "observation": "单幅衣装卡，无气泡、框尾、分格、文字轨迹或多 panel 阅读顺序。"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "原图全幅；尤其领口(489,300)–(610,406)及下装(404,611)–(705,1510)",
+      "observation": "仅一人，微侧身独立站姿；领口为白色圆领内搭，无制服红领结；无格裙、深色长袜、棕色便鞋或并排三视图。简洁浅背景不构成三视图。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "星夹、脸、身形或马尾是否偏离批准身份？两襟与宿舍衣装是否读得清？",
+      "location": "原图(447,16)–(751,450)、(380,302)–(702,1388)；批准参考正面脸约(750,120)–(1035,433)，侧面马尾约(1940,47)–(2212,664)",
+      "observation": "金色星夹在高束发根，琥珀眼与脸颊、刘海轮廓相符；身形比例与参考相容。马尾主束柔顺沿背下垂，末段有弧度但不是炸散。米白开衫两襟独立可循，藏蓝长裤为直筒。",
+      "result": "pass"
+    },
+    {
+      "question": "两手有无多指、悬接或反折？两侧手腕、腿脚是否自然连续？",
+      "location": "原图画面左手(376,738)–(425,835)，右手(625,750)–(681,839)，胯至双鞋(404,617)–(705,1510)",
+      "observation": "袖口各接一腕，画面左手轻屈且指尖有遮叠，右手自然垂放，未见多指或反折。双腿自胯独立延伸到两个清楚裤口；两处白短袜各接一只同款深灰低帮系带鞋，头顶与两鞋底完整。",
+      "result": "pass"
+    },
+    {
+      "question": "洗衣篮是否重复、悬空或侵入腿脚轮廓？",
+      "location": "原图篮(85,1200)–(394,1456)，近篮之腿及鞋(405,1200)–(546,1476)",
+      "observation": "单只蓝灰篮呈有底的透视体积，篮底在邻鞋底附近，同处画面下方隐含地面；独立位于人物画面左侧，两轮廓有留白，无挡腿或重叠。",
+      "result": "pass"
+    },
+    {
+      "question": "衣服、鞋面、篮沿及边角有无误生成文字或品牌标志？",
+      "location": "原图全幅(0,0)–(1023,1535)，特别是胸襟、系带处和篮沿",
+      "observation": "未见字母、汉字、数字、题注、水印或品牌标记；扣眼、鞋带与篮孔为构造线。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误生成对话框、拟声框、分格或漫画阅读顺序？",
+      "location": "原图全幅(0,0)–(1023,1535)",
+      "observation": "单幅衣装卡，无气泡、框尾、分格、文字轨迹或多 panel 阅读顺序。",
+      "result": "pass"
+    },
+    {
+      "question": "是否又带入原身份参考中的制服配件、旧三视图、旧站姿，或出现第二人？",
+      "location": "原图全幅；尤其领口(489,300)–(610,406)及下装(404,611)–(705,1510)",
+      "observation": "仅一人，微侧身独立站姿；领口为白色圆领内搭，无制服红领结；无格裙、深色长袜、棕色便鞋或并排三视图。简洁浅背景不构成三视图。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

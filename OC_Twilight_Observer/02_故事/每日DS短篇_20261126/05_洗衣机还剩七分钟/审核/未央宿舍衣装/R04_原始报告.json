@@ -1,0 +1,87 @@
+{
+  "batch_id": "DS20261126-05-WEIYANG-OUTFIT-B01",
+  "round": 4,
+  "reviewer": "/root/laundry_weiyang_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "4c33ee14c1dc1e874ac2bb54be7b4a916658afa9fb847e899eab8d6032122b5f",
+  "context_id": "6b087137-3c24-83ea-a875-81ab797960c9",
+  "context_evidence": "从本子代理执行环境直接读取 CODEX_THREAD_ID；继承派发时上下文，未打开先前审稿意见、制作提示或记忆文件，环境记忆是否单独挂载未核实。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/01_未央宿舍衣装_v001.png",
+  "reviewed_at": "2026-11-26T17:50:24Z",
+  "evidence": {
+    "image_dimensions": [
+      1024,
+      1536
+    ],
+    "image_bytes": 1275236,
+    "identity_reference": "/workspace/scratch/4456b5005361/weiyang4k.png",
+    "reference_dimensions": [
+      3840,
+      2160
+    ],
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/01_未央宿舍衣装_验收.json",
+    "method": "实际以 tools.view_image 逐一打开当前全尺寸原图及批准身份整图；按验收逐区目视扫描全图，近看脸、双手、衣裤边缘、双鞋袜、篮及留白；用 identify/stat/sha256sum 复核原图版本与尺寸。坐标为当前原图左上原点像素近似范围。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    "balloons_reading：没有气泡、尾巴、格线、旁白框或分镜。篮口椭圆、挽孔与马尾镂空和各自物体连续，不形成气泡；无文字阅读顺序，仅视线先读人物再读独立篮。",
+    "exact_text：门襟圆钮和针织筋、鞋带与鞋底缝线以及规则篮孔均为物体结构，不组成字样。未见任何文字、落款、商标或水印。",
+    "identity_outfit：黑色斜刘海、琥珀眼、脸型和星夹位置与参考相符，马尾由高束发根延伸成宽束自然下垂，少量边缘发束相连并不散乱。米白开衫两襟和袖口清楚，圆领内搭，无领结；藏蓝裤直筒轮廓与两个独立脚口可辨，左右均露白短袜，深灰鞋同款低帮且未见标志。",
+    "anatomy_position：两腕由袖口延伸到自然弯松的手掌与手指，画面左手有透视重叠但未发现多指或连入裤边；两条裤腿、脚口、两袜及同款鞋分别连贯，头顶与鞋底均完整。篮底轮廓完整且与鞋脚位于相近落地带，篮紧邻但独立，不遮腿。",
+    "continuity_regression：现图是白色留白中的单人轻转身构图，双臂自然下垂，非参考正侧后三格式列排或正面的张臂姿势；无红结、格裙、长袜和乐福鞋。开衫色系相近但本身为本卡验收要求。只出现一个蓝灰篮和一位人物；未带入注释。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "balloons_reading",
+      "question": "留白、人物或道具边缘是否暗藏气泡、框线、引线或阅读顺序？",
+      "location": "整幅 x0–1023 y0–1535，重点左上留白 x0–375 y0–1190、人像轮廓及脸旁 x360–790 y0–500、篮周 x70–400 y1190–1465",
+      "observation": "没有气泡、尾巴、格线、旁白框或分镜。篮口椭圆、挽孔与马尾镂空和各自物体连续，不形成气泡；无文字阅读顺序，仅视线先读人物再读独立篮。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "按钮、针织纹、鞋侧和篮孔可否误读成字，或存在细小标牌、签名和水印？",
+      "location": "门襟 x440–535 y434–735、鞋袜 x404–706 y1350–1511、篮 x85–393 y1200–1455、画边及余下全幅",
+      "observation": "门襟圆钮和针织筋、鞋带与鞋底缝线以及规则篮孔均为物体结构，不组成字样。未见任何文字、落款、商标或水印。",
+      "result": "pass"
+    },
+    {
+      "category": "identity_outfit",
+      "question": "与批准参考相比是否换脸、漏星夹或把马尾变成乱散线；宿舍服是否误用校服部件或不符合款式？",
+      "location": "脸与星夹 x445–638 y39–291、马尾 x538–751 y16–451、开衫及内搭 x378–697 y301–756、裤 x420–703 y610–1390、鞋袜 x404–706 y1350–1511",
+      "observation": "黑色斜刘海、琥珀眼、脸型和星夹位置与参考相符，马尾由高束发根延伸成宽束自然下垂，少量边缘发束相连并不散乱。米白开衫两襟和袖口清楚，圆领内搭，无领结；藏蓝裤直筒轮廓与两个独立脚口可辨，左右均露白短袜，深灰鞋同款低帮且未见标志。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "双手是否出现附肢或融合、鞋袜缺失、截断变形；篮与腿是否碰接或悬空？",
+      "location": "主体 x377–751 y16–1511；画面左手 x376–427 y737–835、右手 x624–681 y751–841；裤与足 x404–706 y608–1511；篮 x85–393 y1200–1455",
+      "observation": "两腕由袖口延伸到自然弯松的手掌与手指，画面左手有透视重叠但未发现多指或连入裤边；两条裤腿、脚口、两袜及同款鞋分别连贯，头顶与鞋底均完整。篮底轮廓完整且与鞋脚位于相近落地带，篮紧邻但独立，不遮腿。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "身份参考的白底三视图布局、旧站姿或校服细节是否被带入；是否多出人像、篮或漫画元素？",
+      "location": "整幅与 weiyang4k.png 全图对照；重点站姿 x377–751 y16–1511、服装 x378–706 y300–1511、篮 x85–393 y1200–1455",
+      "observation": "现图是白色留白中的单人轻转身构图，双臂自然下垂，非参考正侧后三格式列排或正面的张臂姿势；无红结、格裙、长袜和乐福鞋。开衫色系相近但本身为本卡验收要求。只出现一个蓝灰篮和一位人物；未带入注释。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
