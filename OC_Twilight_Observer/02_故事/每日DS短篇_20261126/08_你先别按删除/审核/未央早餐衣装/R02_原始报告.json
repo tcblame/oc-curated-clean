@@ -1,0 +1,145 @@
+{
+  "batch_id": "DS20261126-08-WEIYANG-HOME-OUTFIT-B01",
+  "round": 2,
+  "reviewer": "/root/no_delete_weiyang_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "2ca9b3babda17fe2cd280752ddbcae8d44e863525dccb406dfa07950a336a2be",
+  "context_id": "6b089455-7710-83ea-b4b5-25e7330e00ca",
+  "context_evidence": "在整图打开的同一次 functions.exec 调用中，shell 读取 CODEX_THREAD_ID；未查历史报告。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T20:19:40.368Z",
+  "evidence": {
+    "image_path": "02_未央早餐衣装_v001.png",
+    "acceptance_path": "02_未央早餐衣装_验收.json",
+    "schema_path": "独立审图回执字段.json",
+    "reference_path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+    "bytes": 1336865,
+    "width": 1024,
+    "height": 1536,
+    "reference_size": "3840×2160",
+    "method": "stat -c %s 与 sha256sum 核对图；ImageMagick identify 测尺寸；tools.view_image 分别整幅打开当前图和批准对照，同 cell 用 new Date().toISOString() 实测 UTC；之后检查两手的 5× 最近邻放大。坐标为当前图左上角原点的近似像素。",
+    "coordinates": {
+      "figure": [
+        274,
+        15,
+        716,
+        1498
+      ],
+      "head_hair": [
+        394,
+        15,
+        694,
+        438
+      ],
+      "face": [
+        432,
+        146,
+        581,
+        295
+      ],
+      "star": [
+        495,
+        40,
+        560,
+        85
+      ],
+      "knit": [
+        285,
+        314,
+        705,
+        761
+      ],
+      "trousers": [
+        366,
+        730,
+        630,
+        1370
+      ],
+      "left_hand": [
+        274,
+        747,
+        321,
+        846
+      ],
+      "right_hand": [
+        666,
+        746,
+        716,
+        846
+      ],
+      "left_sock_shoe": [
+        383,
+        1362,
+        492,
+        1498
+      ],
+      "right_sock_shoe": [
+        507,
+        1362,
+        614,
+        1498
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": [
+    "单一女性正面自然站立，自发顶至两鞋底均在画幅内，顶约15px、底约38px留白。",
+    "暖金眼、黑色刘海、金色星夹、向画面右边柔顺下垂成束的高马尾与批准身份对照一致，头身比例无明显偏移。",
+    "米白针织开衫、深灰长裤、两处浅灰短袜及两只同款米色室内拖鞋清楚可分。",
+    "手腕与袖口相接，双手空垂；放大检查可区分每手拇指和四个指端，部分弯指重叠属自然投影。两裤腿从裆部至脚踝分离，双脚不交叉，两只鞋底轮廓均未裁切。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是不是换装后脸、星夹或高马尾失认，或袜鞋颜色混成一件？",
+      "location": "脸及发饰 x394–694 y15–438；衣装 x285–705 y314–1498",
+      "observation": "脸与批准对照保留金眼、刘海、星夹位置与顺垂的成束高马尾；奶白针织、炭灰长裤、浅灰袜和米色鞋面分别有清楚的色差与边界。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "手指有缺失、并指或多指？脚交叉、裁切或缺一袜一鞋？",
+      "location": "两手 x274–321、666–716 y746–846；下腿至鞋底 x376–620 y1030–1498",
+      "observation": "两手缩放复核，每手见拇指加四指指端，袖口与腕连续，无持物；双腿及双足左右分开，袜口露在裤脚与拖鞋之间，两只拖鞋的前缘和各自底缘均完整。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "有没有残字、水印或把衣物标记误读成文字？",
+      "location": "全图 0–1023 × 0–1535，尤查门襟、袜口和四角",
+      "observation": "门襟短线为钮扣孔状细节，针织纹、裤脚和袜口无可读字形；四角无署名、水印或其他文字。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "背景留白或人物边缘是否有对白泡、尾巴、说明框或分格，导致阅读顺序歧义？",
+      "location": "整图及人物四周，尤查头两侧和手外侧",
+      "observation": "白底连续，未见气泡、尾巴、字框或分格，不需要阅读排序。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否沿用旧装、旧版式或旧站姿，或误入道具及其他人物？",
+      "location": "全图；两手、领口、腰至足端及两侧留白",
+      "observation": "只有一名人物，双臂贴近身体自然垂放；单图、圆领内搭加米白针织、长裤、短袜及家居拖鞋满足当前验收，无制服标志性部件、分视图或额外道具。批准图仅作身份和比例判别。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

@@ -1,0 +1,83 @@
+{
+  "batch_id": "DS20261126-08-WEIYANG-HOME-OUTFIT-B01",
+  "round": 3,
+  "reviewer": "no_delete_weiyang_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "2ca9b3babda17fe2cd280752ddbcae8d44e863525dccb406dfa07950a336a2be",
+  "context_id": "6b089586-dacc-83ea-906f-f50a5170b0e9",
+  "context_evidence": "本独立子代理执行环境中直接读取 CODEX_THREAD_ID；候选图和批准图均以 view_image 完整打开。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/02_未央早餐衣装_v001.png",
+  "reviewed_at": "2026-11-26T20:24:43.817Z",
+  "evidence": {
+    "dimensions": "1024×1536",
+    "byte_count": 1336865,
+    "method": "ImageMagick identify 实测候选与参考像素尺寸；stat -c %s 实测字节数；sha256sum 核验；整图 view_image，与同一 functions.exec 内 new Date().toISOString() 记录实际 UTC。",
+    "reference": "/workspace/scratch/4456b5005361/weiyang4k.png",
+    "reference_dimensions": "3840×2160",
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/02_未央早餐衣装_验收.json",
+    "receipt_fields": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+    "coordinates": "候选原图像素，原点左上，近似；各反证列出。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": [
+    "金色多面星夹位于高扎点，深色马尾成束落到画面右肩后；琥珀眼、刘海和体型与批准图相符。米白针织+深灰长裤；两道浅灰罗纹袜身与同款米色圆头拖鞋在颜色和轮廓上分别可辨。",
+    "两手自然垂空，腕手衔接清楚，手指自然回屈局部重叠，未见额外或游离结构；两脚分开不交叉，两鞋外底线皆入画。",
+    "无签名、水印、标签、字母或可读文字。约(500,719)的短竖迹位于纽扣列下方门襟上，读为扣眼，不是字；纽扣内部小孔、袜罗纹与鞋面纹理均为服装细节。",
+    "无气泡轮廓或对话尾、无框格；右侧弧线与马尾相连，属于头发。背景单一，无读序元素。",
+    "当前是单一正面居家造型，双手下垂近体且无物；圆领内搭和麻花针织、深灰长裤、浅灰袜与米色拖鞋替代领结、格裙、深长袜及乐福鞋，未重复三视图，无道具或额外人物。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "金星夹或下垂成束高马尾有无误认，袜是否与拖鞋融为一体？",
+      "location": "星夹(527,66)，脸(498,212)，马尾 x550–693 y36–438；袜鞋 x383–615 y1361–1499",
+      "observation": "金色多面星夹位于高扎点，深色马尾成束落到画面右肩后；琥珀眼、刘海和体型与批准图相符。米白针织+深灰长裤；两道浅灰罗纹袜身与同款米色圆头拖鞋在颜色和轮廓上分别可辨。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "是否裁掉鞋底、并错脚或令手消失／持物？",
+      "location": "头顶 y15；双手 x273–325 / 665–717 y744–846；双鞋 x383–615 y1404–1499",
+      "observation": "两手自然垂空，腕手衔接清楚，手指自然回屈局部重叠，未见额外或游离结构；两脚分开不交叉，两鞋外底线皆入画。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "有无签名、水印、标签或易误判成字形的衣纹？",
+      "location": "四边和留白 x0–270 / 720–1023；门襟 x483–518 y445–741；袜鞋 x383–615 y1361–1499",
+      "observation": "无签名、水印、标签、字母或可读文字。约(500,719)的短竖迹位于纽扣列下方门襟上，读为扣眼，不是字；纽扣内部小孔、袜罗纹与鞋面纹理均为服装细节。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "留白或轮廓内是否藏有气泡、尾巴、分格或需要读序的元素？",
+      "location": "全画布；头右 x620–695 y175–440；人物周边大面积留白",
+      "observation": "无气泡轮廓或对话尾、无框格；右侧弧线与马尾相连，属于头发。背景单一，无读序元素。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "批准图的校服、三视图或外张手姿是否被沿用，或出现其他人和道具？",
+      "location": "当前胸口(502,380)、下装 x366–629 y735–1368、双手及两侧留白；批准图正面 x500–1370",
+      "observation": "当前是单一正面居家造型，双手下垂近体且无物；圆领内搭和麻花针织、深灰长裤、浅灰袜与米色拖鞋替代领结、格裙、深长袜及乐福鞋，未重复三视图，无道具或额外人物。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
