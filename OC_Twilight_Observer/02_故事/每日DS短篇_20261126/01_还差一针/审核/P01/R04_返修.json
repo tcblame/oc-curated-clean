@@ -1,0 +1,61 @@
+{
+  "batch_id": "DS20261126-01-P01-20261126A",
+  "round": 4,
+  "input": {
+    "version": "v004",
+    "sha256": "5e4e86996deaacd45480189de234fbb9786bee242dd0f5d4301180506e18d21a",
+    "path": "comic_queue_sync/ds20261126_01/10_P01_v004.png"
+  },
+  "output": {
+    "version": "v005",
+    "budget_id": "DS20261126-01",
+    "task_id": "DS20261126-01",
+    "attempt": 11,
+    "state": "completed",
+    "completed_at": "2026-11-26T15:19:51.260Z",
+    "tool": "image_gen.imagegen",
+    "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-7c87a8c1-8872-4709-b643-bd80e9bc3b8c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_path_or_error": "comic_queue_sync/ds20261126_01/11_P01_v005.png",
+    "bytes": 2048602,
+    "sha256": "775de48cc6b2307cb044e71d1e393e1ee15ceb77bec7fb28f0d46cc6abe71606",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "format": "PNG"
+  },
+  "model_started": {
+    "budget_id": "DS20261126-01",
+    "task_id": "DS20261126-01",
+    "attempt": 11,
+    "state": "started",
+    "started_at": "2026-11-26T15:18:44.599Z",
+    "target_kind": "MODEL_FULL_PAGE_REPAIR",
+    "target_id": "DS20261126-01-P01",
+    "prompt_path": "comic_queue_sync/ds20261126_01/11_P01_针眼极短线和开桌洞_Prompt.txt",
+    "ordered_references": [
+      {
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "role": "仅未央原身份/脸比例与柔顺高马尾",
+        "index": 1
+      },
+      {
+        "index": 2,
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/10_P01_v004.png",
+        "role": "P01 v004唯一编辑对象",
+        "sha256": "5e4e86996deaacd45480189de234fbb9786bee242dd0f5d4301180506e18d21a"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/02_未央校服全身_v002.png",
+        "git_blob": "6d9e54f23e9c4a3837bb338c35d2bbed5605bc30",
+        "role": "仅校服鞋袜、白衫与穿着分开的手持关系；不继承折叠袖口",
+        "index": 3
+      }
+    ],
+    "tool": "image_gen.imagegen"
+  },
+  "next_reviewer": "/root/stitch_p01_r5",
+  "issues": "G2原线约一纽扣直径，须针眼量级；G1桌洞和两线起点，G3下巴指斜印，未央领饰对照。",
+  "parent_view_image_calls_on_input": 1
+}
