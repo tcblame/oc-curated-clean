@@ -1,0 +1,79 @@
+{
+  "batch_id": "DS20261126-08-WEIYANG-MOTHER-B01",
+  "round": 4,
+  "reviewer": "no_delete_mom_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "99089b3df904ad38fc2d3a6e9ed8d61336ffdce90030d1cc963bd4952e0b1d8b",
+  "context_id": "6b088ec4-f080-83ea-a19c-94e9b76d90e5",
+  "context_evidence": "本子代理终端实读 CODEX_THREAD_ID；整图实际由 tools.view_image 打开，返回后在同一 functions.exec 调用内用 new Date().toISOString() 取 UTC。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/01_未央妈妈_v001.png",
+  "reviewed_at": "2026-11-26T19:55:53.508Z",
+  "evidence": {
+    "size_bytes": 1299517,
+    "width_px": 1024,
+    "height_px": 1536,
+    "method": "tools.view_image 原图整幅目视逐区扫查；stat、ImageMagick identify、sha256sum 核对文件大小、像素尺寸及哈希。坐标为原图左上原点近似像素范围。",
+    "related_paths": [
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/01_未央妈妈_验收.json",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+      "/workspace/scratch/4456b5005361/weiyang4k.png（仅核对是否误画女儿，非妈妈模板）"
+    ],
+    "coordinates": "人物约 x330–674,y13–1506；头发与脸 x378–586,y13–258；衣身 x330–648,y243–714；左右手 x355–417,y726–850 和 x623–673,y706–837；两袜鞋 x332–634,y1350–1506。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": "单一成年女性，成熟自然的面部及颈肩体态。近肩深色发在颈后低束，暖光发丝不构成另换发色；无星夹、无校服。浅青开衫、米灰长裤；灰袜和同款灰蓝低平露后跟室内拖鞋均各两只，分界清楚。双手空且自然，双足完整分开，三分之四站姿中两鞋投影不同但均平稳。背景为空白暖底。无妈妈批准身份图，不声称存在逐脸继承关系。",
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否误画成未央或将鞋袜画错、合并？",
+      "location": "x378–586,y13–258；x330–648,y243–714；x332–634,y1350–1506",
+      "observation": "妈妈是低束近肩深色发、无星饰、圆领居家配浅青开衫和米灰裤，和未央的高马尾金星及校服分明；两侧灰袜与灰蓝薄底拖鞋的颜色和鞋口均分开，鞋面与鞋底结构一致。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "是否裁掉头脚、缺一只足、悬脚，或手持东西？",
+      "location": "x330–674,y13–1506；双手 x355–417,y726–850 / x623–673,y706–837；双足 x332–634,y1350–1506",
+      "observation": "头顶和双鞋底距画框均有留白；两手腕指相连、松垂无持物，手指少量透视重叠自然；左右袜鞋独立，鞋底为平放的站姿，未见一足明显翘起或穿插。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否有文字、水印、字标或疑似字形？",
+      "location": "全图；特别是门襟 x495–616,y445–710、鞋面 x332–634,y1398–1506 及四边留白",
+      "observation": "未见文字、水印或品牌图形；门襟短痕属于规律对应的扣眼，圆形是纽扣，鞋面是面料与鞋口轮廓。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "有无隐藏气泡、尾巴、旁白框、格线或容易误读成气泡的封闭轮廓？",
+      "location": "全图；头部两侧 x0–378 / x586–1023,y0–300，左右长留白与图底；发际、领口、手周",
+      "observation": "外圈留白无泡体、尾巴、框线或阅读路径；人物旁的曲线接头发或衣身，闭合轮廓属于人物本体，不是气泡。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否混入女儿身份锚点、额外人物、场景或道具，或破坏妈妈卡当前规定？",
+      "location": "全图；头发颈后 x394–456,y185–258 和服装 x330–648,y243–1365；另对照 weiyang4k.png",
+      "observation": "仅一位妈妈，暖白背景无场景、道具或旁人，女儿金星夹、高马尾、校服裙及深色长袜未串入。无获批妈妈图可对照，仅按本轮文字与女儿排除对照判定。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

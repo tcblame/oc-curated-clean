@@ -1,0 +1,140 @@
+{
+  "batch_id": "DS20261126-08-WEIYANG-MOTHER-B01",
+  "round": 1,
+  "reviewer": "/root/no_delete_mom_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "99089b3df904ad38fc2d3a6e9ed8d61336ffdce90030d1cc963bd4952e0b1d8b",
+  "context_id": "6b088933-e478-83ea-8f5f-73a134c060f4",
+  "context_evidence": "本审查子代理以 printenv CODEX_THREAD_ID 取值；全图工具同一调用记录 UTC。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T19:32:09.824Z",
+  "evidence": {
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1299517,
+    "method": "view_image 实际打开原始像素整图；stat 与 sha256sum 核对文件；整图逐项检查，另视觉对照女儿排除同人。坐标为原图像素，左上为原点。",
+    "image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/01_未央妈妈_v001.png",
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/01_未央妈妈_验收.json",
+    "schema": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+    "negative_comparator": "/workspace/scratch/4456b5005361/weiyang4k.png（仅排除女儿身份，无批准妈妈身份图）",
+    "coordinates": {
+      "hair_face": [
+        378,
+        13,
+        588,
+        253
+      ],
+      "cardigan": [
+        329,
+        242,
+        649,
+        714
+      ],
+      "pants": [
+        341,
+        649,
+        628,
+        1367
+      ],
+      "hands": [
+        [
+          355,
+          728,
+          416,
+          850
+        ],
+        [
+          622,
+          721,
+          674,
+          837
+        ]
+      ],
+      "socks": [
+        [
+          343,
+          1353,
+          409,
+          1442
+        ],
+        [
+          485,
+          1350,
+          558,
+          1444
+        ]
+      ],
+      "slippers": [
+        [
+          329,
+          1408,
+          453,
+          1507
+        ],
+        [
+          475,
+          1396,
+          635,
+          1489
+        ]
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": {
+    "identity_outfit": "成熟自然的成年女性，暖光下呈深炭黑带暖灰高光，发束在后颈低扎、尾端及肩附近，无星夹。浅青开襟居家针织外套，米灰长裤；两脚均有独立浅灰短袜和灰蓝圆头、低平薄底、后跟敞开的同款室内拖鞋。无校服。",
+    "anatomy_position": "头顶和两只鞋底都在画幅内。单人站立，双手在体侧自然放松、空手，左/右指尖分别可见，部分指缘随视角叠合。两腿各自衔接各自袜脚，双鞋保留间隔、前后略错，在同一支撑面自然放平。",
+    "exact_text": "人物衣料、鞋面及四周背景均无可见字样、标识或水印。",
+    "balloons_reading": "无对话框、尾线、拟声字、说明框、格线，无阅读顺序问题。",
+    "continuity_regression": "当前仅为单人全身卡；浅暖色空底无可辨场景、道具或旁人。当前服装和人物条件一致；无批准母亲身份图，不主张跨版本同一性。女儿对照的高马尾、金色星夹、齐/斜刘海、校服格裙和金棕大眼不在当前卡重现。"
+  },
+  "challenge_checks": [
+    {
+      "question": "是否是女儿本人或图中残留星夹/校服？",
+      "location": "头脸 x378–588 y13–253；上装 x329–649 y242–714；女儿参考正/侧/背",
+      "observation": "目标发分与脸部比例更成年，低扎且无星形饰品，浅青外套搭圆领内搭和米灰长裤，与女儿的高马尾星夹、领结格裙明显不同。",
+      "result": "pass"
+    },
+    {
+      "question": "双灰短袜是否有一只缺失、被裤脚吞没或与鞋面混色？",
+      "location": "画面左 x343–409 y1353–1442，右 x485–558 y1350–1444",
+      "observation": "两边都看到从米灰裤脚下沿延伸的中性浅灰袜体和踝部褶皱；分别被独立灰蓝鞋面前缘覆盖，裤脚、袜、鞋面轮廓和颜色可分辨。",
+      "result": "pass"
+    },
+    {
+      "question": "两只拖鞋是否异款、并脚或有鞋跟悬空？",
+      "location": "左 x329–453 y1408–1507，右 x475–635 y1396–1489",
+      "observation": "均是灰蓝圆头、敞后跟和平薄包边的拖鞋；近脚较正、远脚外转，露跟形状差异属角度。鞋底各自完整、之间留白，未见抬跟或异常着地。",
+      "result": "pass"
+    },
+    {
+      "question": "双手、双脚是否因轮廓遮挡出现缺肢或多余物件？",
+      "location": "双手 x355–416 / x622–674 y721–850；脚 x329–635 y1350–1507",
+      "observation": "双腕独立接入双手，手指自然下垂/弯曲，指尖有正常叠合，未持物；裤管、袜、拖鞋左右可逐一追踪，未见缺肢或多余物件。",
+      "result": "pass"
+    },
+    {
+      "question": "背景、服饰及边缘是否藏字、气泡、格线、标志、道具、场景或旁人？",
+      "location": "全画幅 0–1023×0–1535，尤其四角余白、衣襟和鞋面",
+      "observation": "仅全身人物和浅色空底；衣扣与纹理不构成标识或文字，未见其余元素。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

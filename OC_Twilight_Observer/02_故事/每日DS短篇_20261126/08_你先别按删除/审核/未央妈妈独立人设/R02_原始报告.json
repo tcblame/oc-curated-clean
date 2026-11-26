@@ -1,0 +1,128 @@
+{
+  "batch_id": "DS20261126-08-WEIYANG-MOTHER-B01",
+  "round": 2,
+  "reviewer": "/root/no_delete_mom_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "99089b3df904ad38fc2d3a6e9ed8d61336ffdce90030d1cc963bd4952e0b1d8b",
+  "context_id": "6b088964-dac8-83ea-9ad7-f3d7374fc0ee",
+  "context_evidence": "当前审图线程的 shell 环境变量 CODEX_THREAD_ID，和整图工具调用同一 cell 核验。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "01_未央妈妈_v001.png",
+  "reviewed_at": "2026-11-26T19:32:56.768Z",
+  "evidence": {
+    "byte_size": 1299517,
+    "width": 1024,
+    "height": 1536,
+    "method": "tools.view_image 整图，调用前同 cell new Date().toISOString() 现场取时；ImageMagick identify、stat -c %s、sha256sum 校验；双手原图裁区 330×230+350+625 放大至 300% 作局部复核。",
+    "related_paths": [
+      "01_未央妈妈_v001.png",
+      "01_未央妈妈_验收.json",
+      "独立审图回执字段.json"
+    ],
+    "coordinate_system": "原图左上为 (0,0)，x 向右，y 向下，近似像素",
+    "coordinates": {
+      "figure": [
+        330,
+        13,
+        674,
+        1505
+      ],
+      "head_hair": [
+        379,
+        13,
+        590,
+        254
+      ],
+      "cardigan": [
+        330,
+        245,
+        648,
+        713
+      ],
+      "trousers": [
+        341,
+        655,
+        630,
+        1366
+      ],
+      "viewer_left_hand": [
+        357,
+        733,
+        416,
+        849
+      ],
+      "viewer_right_hand": [
+        622,
+        726,
+        674,
+        836
+      ],
+      "viewer_left_sock_and_slipper": [
+        331,
+        1353,
+        453,
+        1506
+      ],
+      "viewer_right_sock_and_slipper": [
+        475,
+        1348,
+        635,
+        1489
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": [
+    "单一成年女性，深色发在后颈低束，未见星形发夹；浅青开衫、米灰长裤，非校服。无妈妈实证身份对照，按本篇角色外观验收，未把女儿当妈妈模板。",
+    "整个人物从头顶到两只鞋底完整。双手从袖口自然垂下，空手；局部复核可辨拇指和其余手指的轮廓与叠压。两条裤腿、两段灰袜和两只同款灰蓝低平室内拖鞋分别可辨，袜与鞋边界清楚。",
+    "偏暖的纯底上无文字、气泡、分格、标志、道具、可辨室内场景或旁人。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否误用女儿式外观、校服、星夹，或灰袜、灰蓝拖鞋漏画一侧？",
+      "location": "头发(379,13)–(590,254)，躯干和裤装(330,245)–(648,1366)，两足(331,1348)–(635,1506)",
+      "observation": "成年女性低束深发，无星夹和校服；浅青开衫、米灰长裤；两个灰色袜筒都可见，两只拖鞋同灰蓝低平款。",
+      "result": "pass"
+    },
+    {
+      "question": "手掌或手指是否裁切、断接、明显缺多指？足部是否遮成一只、错接或悬浮？",
+      "location": "画面左手(357,733)–(416,849)，右手(622,726)–(674,836)；鞋底(331,1434)–(635,1506)，头顶 y≈13",
+      "observation": "腕手相接、手指自然垂下且空手，画面左手四指轮廓相叠而拇指独立，画面右手可辨拇指及其余四指的弯曲轮廓。两足分离，各自与对应裤管和袜衔接，各有完整平底轮廓，前后位置符合透视。全身未触边。",
+      "result": "pass"
+    },
+    {
+      "question": "衣物、四角或背景有无隐藏文字、印记或标志？",
+      "location": "整图(0,0)–(1023,1535)，着重开衫门襟(510,400)–(620,705)",
+      "observation": "未见字符或标志，门襟细节为纽扣、扣眼和衣料纹理。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有气泡、尾巴或分格干扰无对白单人卡？",
+      "location": "整图含人物周围留白和边缘(0,0)–(1023,1535)",
+      "observation": "无气泡、尾巴或格线，也不存在阅读顺序。",
+      "result": "pass"
+    },
+    {
+      "question": "当前图是否混入场景、道具、额外角色，或内在连续性露馅（例如两足鞋款不一致）？",
+      "location": "人物外背景与负形，双手及足部(330,625)–(675,1506)",
+      "observation": "纯底单人，双手空空，无道具和场景；两侧袜鞋匹配。仅按当前图及验收核对，未作跨历史版本推断。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

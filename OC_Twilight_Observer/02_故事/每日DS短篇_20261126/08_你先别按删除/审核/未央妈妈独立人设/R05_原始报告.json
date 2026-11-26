@@ -1,0 +1,82 @@
+{
+  "batch_id": "DS20261126-08-WEIYANG-MOTHER-B01",
+  "round": 5,
+  "reviewer": "no_delete_mom_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "99089b3df904ad38fc2d3a6e9ed8d61336ffdce90030d1cc963bd4952e0b1d8b",
+  "context_id": "6b088fbf-382c-83ea-aac1-b43815d300f0",
+  "context_evidence": "本审阅子线程从实际进程环境读取 CODEX_THREAD_ID；未打开历史或旧报告。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T20:00:04.561Z",
+  "evidence": {
+    "size": "1024×1536，1299517 B",
+    "method": "sha256sum、stat -c %s、ImageMagick identify；tools.view_image 实际打开原图整幅，打开返回时同一调用以 new Date().toISOString() 记录 UTC。坐标为原图像素，左上为原点。",
+    "related_paths": [
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/01_未央妈妈_v001.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/01_未央妈妈_验收.json",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+      "/workspace/scratch/4456b5005361/weiyang4k.png"
+    ],
+    "coordinates": "头发 (379–587,13–252)，躯干开衫 (329–650,244–714)，米灰裤 (341–628,652–1366)，双手 (354–418,728–851)/(622–674,729–839)，双足 (331–453,1352–1507)/(475–635,1353–1490)；全图 0–1023,0–1535。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": [
+    "单人三分之四视角，全身未裁；无独立妈妈身份图，按本卡验收判定，女儿参照仅供排除误同一角色。",
+    "裤口、灰袜、灰蓝鞋面、鞋底之间可分；画面右脚鞋形较长来自朝向不同，未见异款或踮起。",
+    "整图近白暖底，不见场景、旁人、格线、道具、文字或气泡。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否像女儿本人、发束过高或穿校服？",
+      "location": "(329–650,13–714) 及双裤腿",
+      "observation": "成年比例和自然成熟面容，乌黑深色发在后颈低束，束尾抵肩，无星夹；浅青居家开衫与米灰长裤无校服领结或格裙。女儿对照为有星夹的长高马尾与成套校服。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "是否漏画手脚、手持物或有错误脚位？",
+      "location": "(354–418,728–851)/(622–674,729–839) 双手；(331–635,1352–1507) 双足；全身轮廓",
+      "observation": "头脚皆在画内，双手空垂，手指自然屈曲有透视遮挡；双脚分开、各自接续独立裤腿，平底站姿。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否有字、标记、水印或容易误作文字的痕迹？",
+      "location": "全图，重点检查衣襟 (500–616,440–713) 及四边",
+      "observation": "衣襟小形状是扣子和扣眼，未见文字、标志或水印。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否有气泡、尾巴、拟声区域或格线？",
+      "location": "全图，尤其人物头部两侧与四边留白",
+      "observation": "人物之外为近白暖底，未见气泡轮廓、尾巴、格线，亦无道具、场景或旁人。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "两只袜子是否都为灰短袜，两只拖鞋是否同款灰蓝平底，边界是否明确？",
+      "location": "画面左足 (331–453,1352–1507)，右足 (475–635,1353–1490)",
+      "observation": "两条裤脚下分别露灰袜，皆有明确袜与鞋面的交界。两鞋相同灰蓝鞋面、包头后开口和低平薄底，外观差异可由正斜与侧斜朝向解释。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
