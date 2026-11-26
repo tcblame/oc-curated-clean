@@ -1,0 +1,109 @@
+{
+  "batch_id": "DS20261126-09-P04-20261126A",
+  "round": 4,
+  "image_version": "v004",
+  "image_sha256": "aaa6cd783afd5663a28d63c44395f5d8051ffea9dec2f1f7ccd50f2e6e23d82a",
+  "reviewer": "blackboard_p04_review_r4",
+  "reviewer_role": "independent_reviewer",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "context_mode": "fresh_subagent",
+  "context_id": "6b081650-9538-83e8-b5ae-f2952c45502d",
+  "context_evidence": "独立新派生 agent；可见继承的通用指令、用户当前 AGENTS.md/环境和 ambient 用户记忆摘要，以及本轮任务交接。未见本页实际父聊天中的成图讨论、先前审核或生产提示。未检索记忆文件。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/16_P04_v004.png",
+    "opened_at_utc": "2026-11-26T11:21:57Z",
+    "width": 1199,
+    "height": 1312,
+    "coordinate_system": "原图像素，左上(0,0)，坐标约值"
+  },
+  "reviewed_at": "2026-11-26T11:23:05.462Z",
+  "evidence": {
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/13_P04_验收_TaskSpec.json",
+    "reference_inputs": [
+      "01_未央擦板服装_v001.png",
+      "02_程栗擦板服装_v001.png",
+      "12_P03_v003.png（仅教室/线圈本/布）",
+      "weiyang4k.png（缩图）",
+      "N20261121_025.png（仅画右裁切）"
+    ],
+    "detail_view": "G4 原图以 x590 y705 起点裁切 590×500 到 /tmp 放大核看；原图未修改。",
+    "sha256_verified": true
+  },
+  "focus": "balloons_reading",
+  "observations": [
+    "G2 纸件两段字标点顺序过关；G3 话者与四泡顺序过关，但第4泡把单引号换成双引号。",
+    "G4 阅读顺序及正文过关；第2尾靠板框而非程栗头侧，第4尾落在按纸臂旁而非未央头旁。",
+    "G4 磁吸前臂与身体断开且另有两个可见袖臂，是清晰的第三臂/悬空臂问题。"
+  ],
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "G1：是否擦净、右手落布、程栗撕纸？",
+      "position": "G1 x14–568 y7–668；右手约(355,473)，撕口约(233,555)",
+      "observed": "无通知残字；右手下垂拿湿紫灰布，有水滴；左下深袖短发人物掀撕线圈纸，可见孔边；板面有柔和反光。",
+      "result": "pass"
+    },
+    {
+      "question": "G2：纸上两段是否逐字、递纸关系是否清楚？",
+      "position": "G2 x582–1182 y7–668；主文 x736–1015 y177–302，附记 x766–1048 y345–433",
+      "observed": "主文为「英语练习册P32-P35，明天早读前放讲台。没交的记名字。」；较小附记为「课代表原话，帮忙抄的，黑板已经被擦了。」；上主文下附记，中间有留白；右侧深袖递、左侧米袖接，两手处于交接状态。",
+      "result": "pass"
+    },
+    {
+      "question": "G3：四个尾与阅读顺序有无串位？",
+      "position": "G3 x14–569 y677–1303；尾尖约(192,845)、(401,886)、(249,981)、(465,1084)",
+      "observed": "四泡由上往下、左/右/左/右，尾分别到未央头旁、程栗头旁、未央头旁、程栗下颌旁；下方长泡可读，未压主阅读路径。",
+      "result": "pass"
+    },
+    {
+      "question": "G3：长泡引号是否与任务文本一致？",
+      "position": "G3 第4泡 x303–544 y1142–1280，第二行",
+      "observed": "图中是「是你擦的。我写“黑板已经被擦了”，说的是事实，又没说是谁擦的。你清者自清。」；任务要求「是你擦的。我写‘黑板已经被擦了’，说的是事实，又没说是谁擦的。你清者自清。」；双弯引号对单弯引号，逐字标点失败。第1泡正确使用单弯引号；第2和第3泡字标点吻合。",
+      "result": "fail"
+    },
+    {
+      "question": "G3：持纸、看纸笑、右边指附记是否成立？",
+      "position": "G3 纸 x151–357 y1044–1248；握纸约(164,1135)，指纸约(259,1218)",
+      "observed": "左侧未央在笑且视线下落，米袖握纸；右侧程栗朝纸看，指尖对附记末行下缘。",
+      "result": "pass"
+    },
+    {
+      "question": "G4：四泡字标点、顺序、侧别和尾尖是否都正确？",
+      "position": "G4 x582–1182 y677–1303；第2尾尖约(943,850)，程栗头 x984–1098 y891–993；第4尾尖约(795,989)",
+      "observed": "图中依次「行了。」「行什么行，」「垃圾桶还没倒呢。」「哦对。」均清楚且次序正确。第1尾到未央头旁；第3尾紧贴程栗头侧。第2尾从右泡斜降到左下方板框、磁铁同高处，不到说话人程栗头旁，容易被读成板前动作对应。第4尾指向左侧按纸臂一带而非未央头旁，另有从未央脸旁斜到纸边的孤立白尖条，未与第4泡连接。",
+      "result": "fail"
+    },
+    {
+      "question": "G4：左手按纸与右手磁吸能否在同一副身体上成立？",
+      "position": "G4 左侧身体 x609–805 y803–1180，右上磁吸 x855–928 y841–994；图左弯肘约(619,1038)，按纸臂约(788,981)",
+      "observed": "画面有可读的压纸接触与蓝磁贴夹纸，开抽屉还有蓝磁贴；但除背部左侧向前屈起的袖臂和右侧连肩按纸袖臂以外，纸右侧另有一只抬起持磁铁的米袖，从板面凭空收住，不接肩肘，形成第三臂／悬空手臂。故动作道具齐全，左右手解剖与连贯动作不成立；取磁铁本身只由打开抽屉暗示。",
+      "result": "fail"
+    },
+    {
+      "question": "G4：程栗是否确在门边提醒、场景和道具是否连贯？",
+      "position": "G4 右侧 x929–1182 y883–1302；讲台 x583–874 y1178–1302",
+      "observed": "短发校服程栗在门边背身回头，垃圾桶可见；空黑板、板框、右侧暖光、前页的线圈本与紫灰色抹布延续。线圈本跨格摆角变化不足以构成断裂。",
+      "result": "pass"
+    },
+    {
+      "question": "跨四格：是否身份漂移或服装串位？",
+      "position": "G1、G3、G4 双人；G2 两个袖口",
+      "observed": "未央黑发高马尾、金星、可见琥珀瞳、浅米开衫红领结藏蓝裙；程栗紫灰短发、紫瞳、深灰 blazer 与浅衬衣灰裙。G2 裁切不显示脸，但袖口分别对应；符合批准参考。",
+      "result": "pass"
+    }
+  ]
+}
