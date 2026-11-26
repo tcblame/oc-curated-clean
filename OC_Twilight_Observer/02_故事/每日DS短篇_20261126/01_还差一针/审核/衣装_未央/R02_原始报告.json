@@ -1,0 +1,86 @@
+{
+  "batch_id": "DS20261126-01-WY-20261126A",
+  "round": 2,
+  "image_version": "v002",
+  "image_sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/stitch_wy_ref_r2",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b083ca2-c290-83e8-90b7-53e81c78a005",
+  "context_evidence": "本轮新子代理；继承对话上下文并带有环境记忆摘要，任务中未见前轮图像审查报告或裁决，未检索它们。只打开当前PNG、验收JSON和验收内列两参考。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": [],
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/02_未央校服全身_v002.png",
+    "utc": "2026-11-26T14:05:27Z"
+  },
+  "reviewed_at": "2026-11-26T14:06:04Z",
+  "evidence": {
+    "identity_outfit": [
+      "琥珀眼、黑色斜碎刘海与身份三视图对应；顶侧束发金星清楚，马尾从束点连续延伸至发梢。",
+      "外套与长裤同属藏蓝，膝褶下仍为直筒剪裁；双侧露白色罗纹短袜，鞋为黑色低帮哑光系带、同色平底，不是裤装参考的灰色拼接运动鞋。衣上未见旧章。"
+    ],
+    "anatomy_position": [
+      "白色翻领衬衫叠在髋前，拇指横压前侧折面、其余指弯至底部托持，衣物下摆在手下垂落。西装领口露出皮肤，不见身上有白领或白前襟；白色腕边未形成第二件可辨认的白衬衫。",
+      "持物腕自袖口连续，织物遮住部分手指属正常遮挡；垂手放松内弯，指尖投影局部重叠，未见多指或关节反折；双踝从裤脚接入各自袜与鞋，双足站姿协调。",
+      "发顶和两鞋底外缘均留底色；仅一人，未见伤痕、男性、伞、后台布景或另外一双袜子道具。"
+    ],
+    "exact_text": "无可见文字、标注与水印。",
+    "balloons_reading": "无泡或尾线。",
+    "continuity_regression": "保留未央身份和校服版型，不继承参考的旧鞋章，不提前出现末页新袜或后台场景。"
+  },
+  "focus": "anatomy_position",
+  "observations": "特别反查了持物手支撑、闲手指尖遮挡、两鞋与踝部连接以及全身边框；无实质问题。",
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "发型、发饰、面部是否被换成另一个人？",
+      "location": "头面及画面右上马尾",
+      "observation": "琥珀眼、黑色斜碎刘海与身份三视图对应；顶侧束发金星清楚，马尾从束点连续延伸至发梢。",
+      "result": "pass"
+    },
+    {
+      "question": "上下装是否不同色、变裙装或继承了参考旧鞋章？",
+      "location": "外套、裤管、双踝与双鞋",
+      "observation": "外套与长裤同属藏蓝，膝褶下仍为直筒剪裁；双侧露白色罗纹短袜，鞋为黑色低帮哑光系带、同色平底，不是裤装参考的灰色拼接运动鞋。衣上未见旧章。",
+      "result": "pass"
+    },
+    {
+      "question": "衬衫有没有漂浮、穿模或被穿在身上？",
+      "location": "画面左侧髋前手与衣领；上身领口",
+      "observation": "白色翻领衬衫叠在髋前，拇指横压前侧折面、其余指弯至底部托持，衣物下摆在手下垂落。西装领口露出皮肤，不见身上有白领或白前襟；白色腕边未形成第二件可辨认的白衬衫。",
+      "result": "pass"
+    },
+    {
+      "question": "手腕、指尖、小腿或鞋是否断开、增殖或错位？",
+      "location": "左侧持物腕、右侧垂手与双脚",
+      "observation": "持物腕自袖口连续，织物遮住部分手指属正常遮挡；垂手放松内弯，指尖投影局部重叠，未见多指或关节反折；双踝从裤脚接入各自袜与鞋，双足站姿协调。",
+      "result": "pass"
+    },
+    {
+      "question": "有无裁切或额外人物、伤、伞、后台、提前购得的白袜？",
+      "location": "图框四周、全身、手部及背景",
+      "observation": "发顶和两鞋底外缘均留底色；仅一人，未见伤痕、男性、伞、后台布景或另外一双袜子道具。",
+      "result": "pass"
+    },
+    {
+      "question": "有没有文字、标签、水印或对话泡形成误读？",
+      "location": "背景及胸口、衬衫和鞋面",
+      "observation": "无可见字标、水印、标签；无对话泡或尾线，没有阅读顺序问题。",
+      "result": "pass"
+    }
+  ]
+}
