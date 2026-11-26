@@ -1,0 +1,93 @@
+{
+  "batch_id": "DS20261126-06-TEACHER-20261126A",
+  "round": 2,
+  "image_version": "v001",
+  "image_sha256": "7f5458b3687426a8ade00d34ff9cff6ccc41b75e192e1a41efe35e5a312085df",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "library_card_teacher_ref_r2",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b081ab0-7f00-83e8-84ef-06c5a963c03e",
+  "context_evidence": "新启动子代理，继承环境和任务上下文，有环境记忆但未检索记忆文件、KB、旧报告或制作提示，未看到先前判定。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/02_女图书室老师_v001.png",
+    "utc": "2026-11-26T11:40:37Z",
+    "coordinates": "x0–1023,y0–1535，左上原点",
+    "width": 1024,
+    "height": 1536
+  },
+  "reviewed_at": "2026-11-26T11:40:37Z",
+  "evidence": [
+    {
+      "source": "tools.view_image",
+      "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/02_女图书室老师_v001.png",
+      "utc": "2026-11-26T11:40:37Z",
+      "coordinates": "全图 x0–1023,y0–1535"
+    },
+    {
+      "source": "acceptance",
+      "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/02_图书室老师验收.json",
+      "identity_reference_source": null
+    }
+  ],
+  "focus": "anatomy_position",
+  "observations": {
+    "identity_outfit": "长脸成年女教师，温和职业神态，深棕发轻束及肩；墨绿开衫、浅灰护袖、深裤、藏蓝袜、低跟黑便鞋齐全，右下配件显示完整中筒袜高。",
+    "anatomy_position": "略三分之四站姿，两臂自然下垂，各手与同侧腕口相连；画面右手内侧手指透视重叠，未见外来手。裤脚自然落下，仅露有限蓝袜；头顶和双鞋底都有背景留边。",
+    "exact_text": "只有纽扣、针织和缝线，未见文字、字形标志或水印。",
+    "balloons_reading": "无对白泡及指尾、叙事框、分镜；右下只有独立配件。",
+    "continuity_regression": "暖灰净底，仅一位成年人，袜鞋无人体且不遮主图；无柜台或书架。新身份无已批准输入参考，按当前角色与衣装验收，不推断旧身份相似度。"
+  },
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否像学生或有缺失衣装？",
+      "location": "主角 x293–663,y10–1522；右下 x742–971,y1168–1444",
+      "observation": "长脸成年女教师，温和职业神态，深棕发轻束及肩；墨绿开衫、浅灰护袖、深裤、藏蓝袜、低跟黑便鞋齐全，右下配件显示完整中筒袜高。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "是否有不自然手部、额外肢体、卷裤脚或裁切？",
+      "location": "双手 x316–384,y718–852 与 x609–663,y713–838；鞋底 y1492–1522；头顶 y10",
+      "observation": "略三分之四站姿，两臂自然下垂，各手与同侧腕口相连；画面右手内侧手指透视重叠，未见外来手。裤脚自然落下，仅露有限蓝袜；头顶和双鞋底都有背景留边。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否暗藏文字或标志？",
+      "location": "全图，复看领口、胸前、下摆、鞋面",
+      "observation": "只有纽扣、针织和缝线，未见文字、字形标志或水印。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否有对白泡、叙事框或分镜？",
+      "location": "全图，含右下 x742–971,y1168–1444",
+      "observation": "无对白泡及指尾、叙事框、分镜；右下只有独立配件。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "右下物件是否是第二个人？有无场景或人物替换的证据？",
+      "location": "全图，含主角 x293–663 和配件 x742–971",
+      "observation": "暖灰净底，仅一位成年人，袜鞋无人体且不遮主图；无柜台或书架。新身份无已批准输入参考，按当前角色与衣装验收，不推断旧身份相似度。",
+      "result": "pass"
+    }
+  ]
+}

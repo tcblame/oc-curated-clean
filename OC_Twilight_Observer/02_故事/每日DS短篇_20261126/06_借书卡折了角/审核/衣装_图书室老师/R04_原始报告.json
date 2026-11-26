@@ -1,0 +1,80 @@
+{
+  "batch_id": "DS20261126-06-TEACHER-20261126A",
+  "round": 4,
+  "image_version": "v001",
+  "image_sha256": "7f5458b3687426a8ade00d34ff9cff6ccc41b75e192e1a41efe35e5a312085df",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/library_card_teacher_ref_r4",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b081b31-f494-83e8-8570-09c04dc41011",
+  "context_evidence": "独立新子代理；继承上下文含通用用户摘要，但未查个人记忆、KB、先前审查或生产提示。仅实际打开当前图和读取本轮验收。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/02_女图书室老师_v001.png",
+    "opened_at": "2026-11-26T11:42:46Z",
+    "width": 1024,
+    "height": 1536,
+    "coordinates": "原图像素，以左上角为原点，完整范围 x=0–1023, y=0–1535"
+  },
+  "reviewed_at": "2026-11-26T11:43:11.030Z",
+  "evidence": {
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/02_图书室老师验收.json",
+    "approved_identity_reference": null,
+    "image_coordinates": "近似原图像素坐标"
+  },
+  "focus": "balloons_reading",
+  "observations": {
+    "identity_outfit": "成年人女性、长脸、温和微笑、深棕及肩轻束发。深墨绿开衫、浅灰护袖、深裤、藏蓝袜、黑低跟便鞋齐全。",
+    "anatomy_position": "略三分之四站姿，两手均自然下垂可见，头顶与双鞋底均未裁。",
+    "exact_text": "不要求文字；全图未发现可读文字或标志，领襟与袖边仅见结构细节。",
+    "balloons_reading": "预期无气泡、尾尖与分镜，实际均无；右下袜鞋由物件轮廓和其投影构成，无围框或视觉引导构件。",
+    "continuity_regression": "验收未指定批准的身份原图。当前图呈独立成熟女老师，暖灰纯底无场景，无第二人物；仅锁本篇需求，不对未提供的对照图做身份一致性断言。"
+  },
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "右下角是否形成可误读为漫画对话框的闭合轮廓，或出现气泡尾巴、分镜边线？",
+      "location": "x742–972, y1165–1445；另扫全图 x0–1023, y0–1535",
+      "observation": "仅为袜口开口、鞋口及物件边线，物件周围暖灰底连续，无文字容器、尾巴、分格。",
+      "result": "pass"
+    },
+    {
+      "question": "袜子独立示意是否像另一人物的一双脚，或遮挡老师？",
+      "location": "右下 x742–972, y1165–1445；主体最右约 x663",
+      "observation": "袜口空且完整，另排空便鞋，与主体有明显留白，无附着腿身。",
+      "result": "pass"
+    },
+    {
+      "question": "顶端及鞋底是否实有裁切？裤脚是否为露袜而卷提？",
+      "location": "头顶 y8–35；裤脚及鞋 y1375–1524",
+      "observation": "头顶、两鞋轮廓均有底色余量；裤脚平顺下垂未卷提，穿着图中仅在鞋口上方及鞋面开放区露袜。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有衣外多余手指、断腕或第三只手？",
+      "location": "x310–385, y709–854；x609–668, y710–840",
+      "observation": "两只手各从护袖末端接出，指部轻屈重叠，未见额外手部或解剖破绽。",
+      "result": "pass"
+    },
+    {
+      "question": "纽扣、领襟、护袖和鞋面是否藏有标志、文字或袖章？",
+      "location": "x294–664, y210–729；x347–970, y1330–1524",
+      "observation": "只见常规纽扣、线缝、纹理、鞋面搭带，无制服文字、袖章或标志。",
+      "result": "pass"
+    }
+  ]
+}
