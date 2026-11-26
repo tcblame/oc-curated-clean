@@ -1,0 +1,76 @@
+{
+  "batch_id": "DS20261126-08-FRIEND-A-HOME-OUTFIT-B01",
+  "round": 4,
+  "reviewer": "no_delete_friend_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "46950148d42be6db1634b08c4a3b9384af5fc329e4f0db511fc2cec645fcd6a5",
+  "context_id": "6b08a2d3-f1b4-83ea-8ba6-114cda2f80ea",
+  "context_evidence": "本轮子代理从 shell 的 CODEX_THREAD_ID 读取真实线程值；仅打开指定当前图和对照图及两份验收输入。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_v001.png",
+  "reviewed_at": "2026-11-26T21:21:28.613Z",
+  "evidence": {
+    "bytes": 1264204,
+    "width": 1024,
+    "height": 1536,
+    "method": "wc -c 核字节数、identify 读取两张 PNG 原生尺寸、sha256sum 验哈希；同一 functions.exec 内以 new Date().toISOString() 取 UTC 并用 tools.view_image 实际打开两幅整图；所列坐标为左上原点近似像素。",
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_验收.json",
+    "fields_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+    "reference_path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": "浅蓝薄款圆领卫衣配灰长裤；两只白短袜露出，两只灰白低帮鞋款式一致。完整单人展示，双手下垂且空手。无文字、字泡、格线、道具、具体场景和他人。",
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否串成参考左人、背离画右身份或把短袜与低帮鞋画错？",
+      "location": "现图头部 x390–632/y35–282、上衣 x322–663/y288–751、裤及袜鞋 x318–685/y683–1495；对照画右 x637–815/y1170–1345 和 x666–882/y86–520",
+      "observation": "灰紫斜分刘海、贴颌波波、侧脸五官及修长体态与画右相符，非左人的长高马尾；当前浅蓝薄卫衣与灰长裤分明，两边裤脚下均见白短袜，两鞋都有灰面、白拼接和白底，均为同款低帮。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "手指是否被裤腿、袖口或物件挡住，足底是否切边或两鞋粘连？",
+      "location": "左手 x312–361/y737–831，右手 x589–652/y744–844；左/右鞋 x318–488/y1374–1482、x535–685/y1383–1495",
+      "observation": "双手从袖口完整伸出、手指轮廓清楚且没有持物；指尖间的少量重叠符合自然垂手视角；双鞋分开，鞋底外轮廓与画幅下缘之间有空白，落地机位不要求显示脚掌底面；从发顶到鞋底均在画内。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "有无误写文字、数字、签名、水印或鞋上像字样的标志？",
+      "location": "全幅 x0–1023/y0–1535，尤查衣胸与鞋面",
+      "observation": "未见可读文字、数字、签名或标识；鞋面线条为鞋带与拼接。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否残留空白字泡、指向尾、格线，或把衣褶与脚下影子误当图形道具？",
+      "location": "全画四角及边缘、头部两侧 x0–390 和 x632–1023/y0–700，双手周围 y737–844，足下 y1440–1535",
+      "observation": "背景留白无封闭泡轮廓、气泡尾、框线或分栏，不存在阅读顺序；手边无道具，足下仅软接触阴影。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否继承参考旧装、走廊/门、其他角色或漫画分镜？",
+      "location": "全幅；参考的左人、门廊与两条横向格间距；现图身周及上下边缘",
+      "observation": "当前只保留参考画右人物的身份特征；没有旧橄榄开衫、褶裙或短靴，没有门、走廊、旧场景、另一人和分格。背景为中性暖白。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

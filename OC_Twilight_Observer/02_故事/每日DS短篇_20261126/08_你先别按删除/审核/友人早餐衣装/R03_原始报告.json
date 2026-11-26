@@ -1,0 +1,78 @@
+{
+  "batch_id": "DS20261126-08-FRIEND-A-HOME-OUTFIT-B01",
+  "round": 3,
+  "reviewer": "/root/no_delete_friend_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "46950148d42be6db1634b08c4a3b9384af5fc329e4f0db511fc2cec645fcd6a5",
+  "context_id": "6b08a168-c9e0-83ea-a38e-27228aab70cb",
+  "context_evidence": "本审图子线程中通过 printf 取 CODEX_THREAD_ID；仅看当前图、当前验收、回执字段和批准身份对照，未查看旧报告或生成提示。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "03_友人早餐衣装_v001.png",
+  "reviewed_at": "2026-11-26T21:15:27.905Z",
+  "evidence": {
+    "dimensions": "1024×1536 px；1264204 B",
+    "method": "identify 核当前与对照尺寸，wc -c 核字节数，sha256sum 核版本；tools.view_image 实开两张整图并在同一 cell 测 UTC；对当前图 x295–665/y733–853 手区做 200% 放大复核。坐标原图左上为 (0,0)，约数。",
+    "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_v001.png",
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_验收.json",
+    "related_reference": {
+      "path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+      "dimensions": "1024×1536 px",
+      "opened_at": "2026-11-26T21:15:28.157Z",
+      "scope": "仅取右方女孩身份。首格头部约 x737–813/y90–166，第二格站姿约 x665–791/y620–1073，末格头部约 x638–817/y1171–1340。"
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": [
+    "灰紫齐下颌波波、侧分刘海、眼脸形与批准右方女孩对应，整体体态比例相容；衣装为浅蓝卫衣、灰长裤、两只白短袜和同款灰白低帮鞋。",
+    "人物头顶到两只鞋底边缘均在画幅内；两手自然垂放、空手，手指因转向局部自重叠，完整手体皆入画且不被物件遮挡。",
+    "没有字符、签名、品牌标、气泡、拟声或分格；纯底上仅可见鞋边接地阴影。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否把参考的左方女孩或旧衣误认作目标？袜鞋是否混款？",
+      "location": "当前头 x389–631/y35–280、衣 x322–664/y291–753、裤 x368–674/y685–1361、鞋袜 x316–685/y1355–1494；对照右方三格",
+      "observation": "当前灰紫波波、侧分刘海及脸型对应参考右方女孩，无左方黑长马尾或星饰；浅蓝卫衣、灰长裤、双白短袜和一对同结构灰白低帮便鞋成立，两鞋的侧片、鞋带与白底一致。",
+      "result": "pass"
+    },
+    {
+      "question": "是否截掉鞋底、缺肢或手被衣物/道具遮住？",
+      "location": "全身 x312–685/y35–1494，手 x312–362/y739–831 与 x590–651/y744–844，鞋 x318–685/y1385–1494",
+      "observation": "两鞋底边从鞋尖至后跟均在画幅内，与脚下阴影可分；两手从袖口至指尖均入画且空手，放大所见右侧较后手指为自然投影叠合，不见截断或额外指。腿与脚接合自然。",
+      "result": "pass"
+    },
+    {
+      "question": "本轮焦点：是否存在微字、鞋服标签、角标或伪字？",
+      "location": "全幅 x0–1023/y0–1535，四边四角、胸袖裤及鞋舌/鞋侧",
+      "observation": "背景边角无签字水印；领口衣褶、裤中线、鞋舌与鞋带仅为结构线，无字母、汉字、数字、标志或可读符号。",
+      "result": "pass"
+    },
+    {
+      "question": "空白处或衣褶是否冒充对话框、阅读提示或分格？",
+      "location": "全幅，人物四周留白、背景下沿与鞋下",
+      "observation": "未见气泡边、尾巴、对白框、格线或导读符号；鞋下是柔软接地阴影，不形成框格。",
+      "result": "pass"
+    },
+    {
+      "question": "是否把参考图场景、其他人或旧衣旧鞋混入？有没有另添道具？",
+      "location": "全幅；特别是背景两侧和双手，参考图仅核人物身份",
+      "observation": "单一完整女性置于无场景纯底；无门廊、地砖、另一女孩、旧开衫、裙或旧靴，也没有早餐器具或其他道具。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

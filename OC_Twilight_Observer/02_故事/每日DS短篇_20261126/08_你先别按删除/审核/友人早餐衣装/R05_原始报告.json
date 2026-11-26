@@ -1,0 +1,85 @@
+{
+  "batch_id": "DS20261126-08-FRIEND-A-HOME-OUTFIT-B01",
+  "round": 5,
+  "reviewer": "no_delete_friend_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "46950148d42be6db1634b08c4a3b9384af5fc329e4f0db511fc2cec645fcd6a5",
+  "context_id": "6b08a438-1968-83ea-b4df-16ece0fe20fc",
+  "context_evidence": "本子代理当前环境 CODEX_THREAD_ID 实测；未访问历史、旧审或生产提示。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T21:27:27.021Z",
+  "evidence": {
+    "size": {
+      "bytes": 1264204,
+      "width": 1024,
+      "height": 1536
+    },
+    "method": "stat -c %s、identify、sha256sum；tools.view_image 先整幅打开候选并在同 cell 即时取 UTC，再整幅打开批准图仅核画右身份；对候选双手裁切放大 300%。坐标为从图左上起的近似像素。",
+    "candidate": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_v001.png",
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_验收.json",
+    "fields": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+    "approved_identity_reference": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+    "coordinates": {
+      "candidate_head": "(390,36)–(632,283)",
+      "approved_right_head": "第一格 (736,87)–(814,166)，第二格 (694,622)–(771,702)，第三格 (635,1170)–(821,1345)",
+      "candidate_hands": "(311,738)–(361,830)；(589,745)–(650,843)",
+      "candidate_feet": "(316,1355)–(487,1480)；(535,1365)–(686,1494)"
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": "单一女性全身。灰紫齐下颌波波与斜分刘海、侧脸轮廓及头身比例可对上批准图画右女性。浅蓝薄卫衣、灰长裤、双白短袜、同款灰白低帮便鞋。空手，双手及两鞋底缘未被裁切，正常站立不要求反转展示鞋底接地面。浅色留白，仅脚下接地阴影。",
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是不是从批准图挑错人，或衣袜鞋有一侧不同？",
+      "location": "候选头部、上衣、裤腿与左右鞋袜；批准图画右三格",
+      "observation": "灰紫齐下颌发型、斜刘海、侧脸及整体比例一致；上下衣色、两只白短袜和两只同款灰白低帮鞋均可分别核实。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "有没有手被裤子或道具挡住、并指错作缺指、鞋底或脚趾被裁？",
+      "location": "候选双手 (311,738)–(650,843)；双脚 (316,1355)–(686,1494)",
+      "observation": "双手各自腕掌连续，放大核见手指自然叠压，均未被物体遮挡且空手；两鞋和可见的底缘均在画框内。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "画面或服鞋有可辨识字形吗？",
+      "location": "全幅，衣面与鞋面",
+      "observation": "无字、数字或可读标志；鞋带和鞋面拼接不是字。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "存在气泡、气泡尾或分格造成阅读路径吗？",
+      "location": "全幅和四周留白",
+      "observation": "无气泡、引线、空泡、格线；无阅读顺序。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "旧衣旧景或配角是否被带进来？是否冒出道具或场景？",
+      "location": "全幅，服装、留白、双手及脚边",
+      "observation": "没有批准图的橄榄绿开衫、裙装、深袜、靴、走廊或画左马尾女性；没有早餐道具或背景场景，只有单人和足下接地影。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

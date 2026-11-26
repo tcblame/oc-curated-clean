@@ -1,0 +1,92 @@
+{
+  "batch_id": "DS20261126-08-FRIEND-A-HOME-OUTFIT-B01",
+  "round": 1,
+  "reviewer": "no_delete_friend_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "46950148d42be6db1634b08c4a3b9384af5fc329e4f0db511fc2cec645fcd6a5",
+  "context_id": "6b089e9a-c2dc-83ea-b3a2-bf9bf7c920f3",
+  "context_evidence": "本审图子线程 shell CODEX_THREAD_ID 实测；继承会话背景但未读取以往审图、记忆文件或生产提示。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T21:03:29.101Z",
+  "evidence": {
+    "size": "1264204 B，1024×1536；批准对照 1024×1536",
+    "method": "tools.view_image 同一调用实际打开两张全图，UTC 同调用 new Date().toISOString()；identify 读像素尺寸，stat -c %s 读字节数，sha256sum 校验。坐标左上原点、近似原图像素。",
+    "related_paths": [
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_v001.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_验收.json",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+      "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png"
+    ],
+    "coordinates": [
+      "当前头部 x389–632/y37–282；对照上格画右头部 x736–814/y88–165、中格画右站姿 x665–789/y620–1074、下格画右头部 x637–817/y1170–1346",
+      "卫衣 x321–664/y287–753；裤 x370–672/y679–1361；袜 x417–470/y1361–1405、x614–666/y1368–1412；鞋 x318–487/y1375–1479、x535–686/y1380–1494",
+      "画左手 x311–360/y737–830；画右手 x590–651/y745–844；两鞋底 y1445–1494，画布底 y1536",
+      "整幅 x0–1023/y0–1535，特别是卫衣、裤、鞋面",
+      "整幅 x0–1023/y0–1535，含人物外背景及画边",
+      "整幅，含人像外周与脚下"
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": {
+    "identity_outfit": "灰紫齐颌斜分波波、脸部及体型对上 N025 画右；早餐衣装四项齐全。",
+    "anatomy_position": "单人全身、两手无挡且空手，两鞋完整入画。",
+    "exact_text": "无字。",
+    "balloons_reading": "无气泡、格线。",
+    "continuity_regression": "无旧衣旧景、他人或道具。"
+  },
+  "challenge_checks": [
+    {
+      "question": "是否误认成原图画左人物，或发长、分缝、脸型、体型换人？",
+      "location": "当前头部 x389–632/y37–282；对照上格画右头部 x736–814/y88–165、中格画右站姿 x665–789/y620–1074、下格画右头部 x637–817/y1170–1346",
+      "observation": "当前发色灰紫、发尾约齐下颌、前部斜分，侧脸、耳位与下颌线及纤细身形和画右一致；未出现画左人物的长马尾或星饰。",
+      "result": "pass"
+    },
+    {
+      "question": "是否漏衣物、混色或两脚穿不同鞋？",
+      "location": "卫衣 x321–664/y287–753；裤 x370–672/y679–1361；袜 x417–470/y1361–1405、x614–666/y1368–1412；鞋 x318–487/y1375–1479、x535–686/y1380–1494",
+      "observation": "浅蓝薄圆领卫衣、灰长裤、双白短袜及同款灰白低帮便鞋齐全。两鞋均灰鞋面、白边及白鞋带，透视差不构成款式差异。",
+      "result": "pass"
+    },
+    {
+      "question": "画框或物体是否切掉手、鞋底，是否持物？",
+      "location": "画左手 x311–360/y737–830；画右手 x590–651/y745–844；两鞋底 y1445–1494，画布底 y1536",
+      "observation": "双手均从袖口至各自指端入画，空手；局部手指交叠符合自然垂手。双鞋及可见鞋底外轮廓完整，鞋下投影不盖鞋底，正常站姿不要求露出接地底面。",
+      "result": "pass"
+    },
+    {
+      "question": "有无文字、字样或物件上的残字？",
+      "location": "整幅 x0–1023/y0–1535，特别是卫衣、裤、鞋面",
+      "observation": "无可辨文字或标识，鞋带与衣褶不是文字。",
+      "result": "pass"
+    },
+    {
+      "question": "有无气泡、气泡尾巴、拟声符或格线？",
+      "location": "整幅 x0–1023/y0–1535，含人物外背景及画边",
+      "observation": "无气泡、尾巴、拟声符或格线，读序不适用。",
+      "result": "pass"
+    },
+    {
+      "question": "是否把对照的旧衣、旧景、第二人或道具带入？",
+      "location": "整幅，含人像外周与脚下",
+      "observation": "只有单一女性与素底接地投影，无教室门廊、旧绿开衫、裙装、其他人物或道具；投影不构成场景。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

@@ -1,0 +1,84 @@
+{
+  "batch_id": "DS20261126-08-FRIEND-A-HOME-OUTFIT-B01",
+  "round": 2,
+  "reviewer": "/root/no_delete_friend_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "46950148d42be6db1634b08c4a3b9384af5fc329e4f0db511fc2cec645fcd6a5",
+  "context_id": "6b08a007-3ebc-83ea-ab49-5dad0ab270c1",
+  "context_evidence": "从当前独立审图线程环境变量 CODEX_THREAD_ID 取得；未打开旧报告、生产提示词或知识库。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_v001.png",
+  "reviewed_at": "2026-11-26T21:09:34.419Z",
+  "evidence": {
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1264204,
+    "method": "identify 核尺寸、stat 核字节数、sha256sum 核哈希，tools.view_image 实际整幅打开版本图和批准对照；原图派生手部 300%、袜鞋 200% 放大。坐标以原图左上为原点，单位为像素。",
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/03_友人早餐衣装_验收.json",
+    "receipt_fields": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+    "approved_identity_reference": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+    "reference_scope": "只核画右身份；不继承旧衣、旧景、他人、版式。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": "单女性自然站姿全身，双手和双袜鞋均完整留在画内；手指部分重叠符合视角。五类均无硬伤或保留疑点。",
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "有无错认或沿用旧服装？",
+      "location": "现图脸发 x389–632 y36–280，服装 x321–672 y289–1360；对照画右 x635–818 y1170–1352 及第二格右侧全身",
+      "observation": "同为灰紫齐下颌波波、斜分刘海及近似面部轮廓、身段。现穿浅蓝薄卫衣、灰长裤，旧开衫与裙未沿用。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "双手是否被挡、缺失、多指或持物？",
+      "location": "画左 x312–361 y739–829；画右 x590–650 y745–843",
+      "observation": "300%放大见双腕各与袖口连续，双手空，未被衣裤或画框切去；自然弯指和侧向投影导致指端局部重叠，未见额外指尖、断裂或畸变。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "双脚、鞋底轮廓是否缺失或异款？姿势是否失衡？",
+      "location": "x317–487 y1350–1479 与 x536–685 y1356–1494；躯干到双腿 x369–672 y288–1360",
+      "observation": "200%放大确认双白短袜、成对灰白系带低帮便鞋；鞋头、后跟与外底轮廓均在画内并落地。接地底面从站姿视角自然不可见，不是裁切。双腿与胯部连续。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "衣裤鞋或留白是否混入文字或拟声符号？",
+      "location": "全图；着重胸前 x399–550 y325–620 和鞋面 x318–685 y1360–1470",
+      "observation": "未见文字、字母、数字或拟声字；鞋面线条为鞋带和拼接。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否有气泡、尾巴或格线造成阅读结构？",
+      "location": "全图边缘、人物四周留白",
+      "observation": "无气泡、尾巴、分格框线或阅读顺序。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否将批准图里的旧场景、另一人物、道具或版式带回？",
+      "location": "全图；两侧留白及脚下 x298–740 y1439–1506",
+      "observation": "仅单人和浅色空背景、轻微接地阴影；无旧走廊、门、他人、道具或分格。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
