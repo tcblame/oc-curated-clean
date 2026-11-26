@@ -1,0 +1,88 @@
+{
+  "batch_id": "DS20261126-05-LAUNDRY-EXTRA-B01",
+  "round": 2,
+  "reviewer": "laundry_door_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "21e0e12e763347f1ae5c6d33f749a8fa9da140efda67b32b49c4495ad360c2b8",
+  "context_id": "6b087506-12d4-83ea-8723-dc15907550d5",
+  "context_evidence": "从当前子代理 shell 的 CODEX_THREAD_ID 直接读取；派单为新独立子代理上下文，有继承对话及环境附带背景记忆，未读取历史验收、KB或生产提示。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "04_门边女同学_v002.png",
+  "reviewed_at": "2026-11-26T18:06:04Z",
+  "evidence": {
+    "imaging_method": "tools.view_image 直接打开单张完整 PNG，在图像坐标（左上角为原点）从头发到鞋底逐段检查，并通扫四周留白；坐标均为约值。file、stat、sha256sum 分别验证格式及尺寸、字节和哈希。仅指定验收 JSON 作比对，不存在获批身份图可供比对。",
+    "dimensions_px": [
+      1024,
+      1536
+    ],
+    "bytes": 1533327,
+    "acceptance": "04_门边女同学_验收.json"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": [
+    "深棕肩长直发在画面左侧露耳且轻掖，发尾平顺；一位女学生神情自然，侧向画面右方看。",
+    "靛青拉链运动外套、黑长裤、两只灰短袜、两只米灰低帮鞋；袖侧条纹不构成可辨品牌标识。",
+    "两手都在裤侧而非插兜或被身体遮住；手指自然放松，画面左手的个别指节因侧面与弯曲相互投影，未见断开或附加指根。双腿与袜鞋连续，发顶与两侧鞋底都在画幅内。",
+    "全图无文字、气泡、格线、背景人物或游离道具。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否误成已定高马尾、低马尾或灰紫波波头？",
+      "location": "x376–599, y10–283（头发及画面左耳）",
+      "observation": "两侧发束自然披落至肩颈相接处，画面左耳露出，未见扎束结构；棕色而非灰紫。只能按文字排除三类已定身份，不声称同获批图匹配。",
+      "result": "pass"
+    },
+    {
+      "question": "衣装规格、双侧袜鞋及无标识能否同时成立？",
+      "location": "x293–674, y227–1523；重点 y1344–1523",
+      "observation": "靛青运动外套及黑裤一一可见；左右裤管各露出灰短袜，分别接到米灰低帮系带鞋。外套双浅线及鞋面拼接是服装样式，无可辨标识。",
+      "result": "pass"
+    },
+    {
+      "question": "画面左侧手是否因指头重叠出现异常或与身体粘连？",
+      "location": "x298–355, y730–840",
+      "observation": "腕从袖口连出，手在裤侧；从掌缘到指端的弧线表现半屈、侧视与前后叠压，无额外手指从袖口或裤侧独立长出，未见结构性断裂。",
+      "result": "pass"
+    },
+    {
+      "question": "画面右侧手是否缺失、卷曲异常或被裤遮挡？",
+      "location": "x589–650, y719–837",
+      "observation": "腕与束口连贯，拇指在画面左侧张弛，向下自然弯曲的手指按透视逐层排布；发丝或裤边未截断手轮廓。",
+      "result": "pass"
+    },
+    {
+      "question": "头或鞋底被裁、腿脚错接或袜仅一侧？",
+      "location": "x375–600, y0–285；x334–648, y685–1535",
+      "observation": "发顶约 y10；两裤管分离下行，各接一段踝部及灰袜，再分别进入鞋口；鞋尖朝向略异但与自然站姿相容，两鞋底均在画幅内，较低一侧约 y1522。",
+      "result": "pass"
+    },
+    {
+      "question": "是否存在任何字符、编号或文字标记？",
+      "location": "整图 x0–1023, y0–1535；复核运动服拉链、袖纹、鞋舌",
+      "observation": "未见可辨文字；细线属于拉链、服装条纹或鞋带。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有气泡、阅读顺序、格线或非人物道具？",
+      "location": "整图 x0–1023, y0–1535；重点人物轮廓外留白",
+      "observation": "底色轻微纹理连续，无气泡轮廓、尾巴、对话阅读顺序、分格、第二人物或道具。门边是身份设定，并未要求在无道具人设卡中画门。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

@@ -1,0 +1,79 @@
+{
+  "batch_id": "DS20261126-05-LAUNDRY-EXTRA-B01",
+  "round": 1,
+  "reviewer": "/root/laundry_door_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "b7b20bf947252a9afe93d20ee62b54a866c12a51dbe733decf00e912eee29ab6",
+  "context_id": "6b0874ba-b8ec-83ea-b4cb-3011c46b30dd",
+  "context_evidence": "以 shell 读取实际 CODEX_THREAD_ID；仅以指定验收 JSON 和当前版本整图作裁决。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:04:47Z",
+  "evidence": {
+    "image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/04_门边女同学_v001.png",
+    "width_px": 1024,
+    "height_px": 1536,
+    "coordinate_origin": "左上原点，x向右、y向下；区域均近似",
+    "method": "使用 tools.view_image 实际打开并检查当前整图；用 identify 核对原始尺寸、sha256sum 核对版本。逐段查看头发、肩袖、衣物、双手、两腿、袜鞋以及空白背景。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": [
+    "深棕齐肩发，两侧自然垂落，画面左侧耳朵露出且头发在耳侧掖住；未见马尾或灰紫波波头。靛青运动外套、黑色长裤、双灰短袜和双米灰低帮鞋齐全，未见可读品牌标识。",
+    "画面右肩搭着灰毛巾，织物纹理、卷边及肩前后垂坠明确；是额外道具，并挡住一部分外套肩胸，违反无道具要求。",
+    "头顶及两鞋外底轮廓完整，双腕接手、两腿至袜鞋连贯。人物之外为浅色空背景；无文字、气泡、格线、其他人物。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "头发是否与其他指定角色发型混淆？",
+      "location": "x375–600, y10–280",
+      "observation": "深棕发自然齐肩垂落，尾端顺直微收，画面左侧露耳；未见扎束或灰紫短波波轮廓。",
+      "result": "pass"
+    },
+    {
+      "question": "灰色肩上元素是服装纹理还是违禁独立道具？是否遮挡人设？",
+      "location": "x488–663, y244–479",
+      "observation": "带毛圈质感和横向织边的灰色毛巾独立搭过右侧肩头，前端垂到胸前，后端从袖侧探出，部分遮住外套。",
+      "result": "fail"
+    },
+    {
+      "question": "衣裤袜鞋是否缺件、配色错位或出现标识？",
+      "location": "外套 x294–672, y224–747；裤 x341–646, y680–1361；袜鞋 x333–649, y1362–1523",
+      "observation": "靛青运动外套配素色袖线，黑长裤、成对灰短袜、成对米灰低帮休闲鞋；装饰线和拉链未形成标识。",
+      "result": "pass"
+    },
+    {
+      "question": "头鞋是否裁切、双手腿袜鞋是否有断接或明显肢体错误？",
+      "location": "头顶 y10；双手 x299–354 / x590–648, y724–839；两腿至鞋 x333–649, y681–1523",
+      "observation": "头顶及两鞋外底边缘完整，双手从各自袖口自然接出，手指随放松姿态重叠；裤脚、踝部、袜口及鞋帮衔接清楚。",
+      "result": "pass"
+    },
+    {
+      "question": "有无文字、气泡、阅读路径干扰或额外画格？",
+      "location": "整幅 x0–1023, y0–1535",
+      "observation": "无可读文字、无气泡、无气泡尾、无格线，无阅读顺序要求。",
+      "result": "pass"
+    },
+    {
+      "question": "是否仍为不借用旧角色发型的单人参考，且没有额外人物？",
+      "location": "整幅及头发 x375–600, y10–280",
+      "observation": "只见一位站立女生；按当前验收可区分三种指定旧发型。未比较旧图，因为是新角色且无批准身份图。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}

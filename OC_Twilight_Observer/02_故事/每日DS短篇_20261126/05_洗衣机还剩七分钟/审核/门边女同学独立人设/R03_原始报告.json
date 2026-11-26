@@ -1,0 +1,68 @@
+{
+  "batch_id": "DS20261126-05-LAUNDRY-EXTRA-B01",
+  "round": 3,
+  "reviewer": "laundry_door_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "21e0e12e763347f1ae5c6d33f749a8fa9da140efda67b32b49c4495ad360c2b8",
+  "context_id": "6b087534-3c78-83ea-afe5-30a61d4840ca",
+  "context_evidence": "实际执行环境 CODEX_THREAD_ID；本轮从指定验收文件与整图独立判断。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:06:48Z",
+  "evidence": {
+    "file": "04_门边女同学_v002.png",
+    "size_bytes": 1533327,
+    "dimensions_px": [1024, 1536],
+    "method": "stat核字节数，sha256sum校验，file读PNG尺寸，tools.view_image读取整幅原图；下列像素坐标左上为原点，范围为目测近似。",
+    "acceptance": "04_门边女同学_验收.json"
+  },
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"],
+  "focus": "exact_text",
+  "observations": [
+    "深棕直发齐肩，近侧耳廓露出、其侧头发轻掖；没有马尾或灰紫短波波造型。无批准身份对照，只能按文字特征验收。",
+    "靛青拉链运动外套、黑色长裤、可分别看到的两只灰短袜与两只米灰低帮鞋。",
+    "头顶至双鞋外底轮廓都入画，双手自然垂下，腿、裸踝、袜、鞋构成连续过渡，无外物遮挡。",
+    "全图除单人外是浅色空底，无字、气泡、分格、背景人物或道具。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "浅线、拉链、鞋带或背景是否藏有文字或品牌？",
+      "location": "全幅 x0–1023 y0–1535；重点外套 x295–674 y224–742 与鞋 x335–648 y1393–1523",
+      "observation": "袖侧线为连续平行装饰，拉链及拉片为五金轮廓；鞋上细线为鞋带和分片缝线，背景无笔画群，未出现可辨识或拟似字形、独立徽标。",
+      "result": "pass"
+    },
+    {
+      "question": "是否错读为其他定稿角色，衣袜鞋是否换色或缺只？",
+      "location": "头发 x376–599 y10–279；衣裤 x294–674 y223–1362；双足 x335–648 y1352–1523",
+      "observation": "散披深棕平顺肩发与耳侧轻掖可见，不符合两款马尾或灰紫波波；双袜同属灰色、两鞋同属米灰，各自连至对应腿，衣色按验收。",
+      "result": "pass"
+    },
+    {
+      "question": "手与裤边是否粘连，鞋底是否裁切或脚踝断开？",
+      "location": "图左手 x299–355 y733–840，图右手 x590–650 y723–836；鞋袜 x335–648 y1341–1523，头顶 x442–528 y10–27",
+      "observation": "双腕都从各自袖口伸出，图左手指内屈叠合但可辨自然层次，图右手轻垂；裤边相邻不抹掉手的外轮廓。裸踝、袜口及低帮鞋边连续，头顶与两鞋外底均留边。",
+      "result": "pass"
+    },
+    {
+      "question": "是否存在气泡轮廓、尾巴、面板格线或隐含阅读内容？",
+      "location": "全幅 x0–1023 y0–1535，尤其人物两侧空底",
+      "observation": "外缘只有人物轮廓及浅色连续背景，没有气泡、尾巴、框格或阅读顺序元素。",
+      "result": "pass"
+    },
+    {
+      "question": "是否混入门、洗衣机、同伴，或出现破坏独立参考的回归？",
+      "location": "全幅 x0–1023 y0–1535",
+      "observation": "仅一位女生，无场景物件与背景人物；在当前版本与验收要求之间未见回归，未使用旧图或旧结论。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

@@ -1,0 +1,77 @@
+{
+  "batch_id": "DS20261126-05-LAUNDRY-EXTRA-B01",
+  "round": 5,
+  "reviewer": "laundry_door_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "21e0e12e763347f1ae5c6d33f749a8fa9da140efda67b32b49c4495ad360c2b8",
+  "context_id": "6b087585-5cc4-83ea-b9cf-c7a8fe2840c7",
+  "context_evidence": "本审阅执行环境直接读取 CODEX_THREAD_ID；继承任务上下文含环境记忆摘要，但无前轮评审内容用于本轮。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:08:10Z",
+  "evidence": {
+    "filename": "04_门边女同学_v002.png",
+    "bytes": 1533327,
+    "dimensions_px": [
+      1024,
+      1536
+    ],
+    "dimensions_method": "Pillow Image.open(...).size 读取 PNG 像素尺寸；字节数 stat -c %s；sha256sum 校验",
+    "acceptance_file": "04_门边女同学_验收.json",
+    "coordinate_method": "以原图左上角为(0,0)，整图人眼估计的近似像素区域"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": [
+    "使用 tools.view_image 实际查看整张 PNG；人物为单人站姿，头顶与两鞋外底轮廓留边完整。",
+    "无批准身份图，独立身份检查限于验收所述发型和排除项，不作不可证实的跨图同一性断言。",
+    "前景没有遮挡，双手自然垂放；画面左手手指弯曲重叠，右手接近裤腿但轮廓可辨。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "深棕齐肩发是否可能被误读为高马尾、低马尾或灰紫波波头？",
+      "location": "x375–598 y11–280",
+      "observation": "深棕散发贴头顺落至肩，画面左侧露耳，发尾平顺微内收；没有扎点或尾束，颜色不灰紫。",
+      "result": "pass"
+    },
+    {
+      "question": "服装部件、成对配件或标识是否与验收有冲突？",
+      "location": "x294–675 y225–1524",
+      "observation": "靛青运动外套、黑色双裤腿、两只灰色短袜与两只米灰低帮鞋均可辨；袖部平行包边和鞋面接缝不构成可辨识标识。",
+      "result": "pass"
+    },
+    {
+      "question": "垂手、裤脚至鞋或边缘是否存在遮挡、断接或裁切？",
+      "location": "头顶 y11；双手 x299–353 y734–838 / x590–649 y723–834；双腿脚 x335–647 y682–1523",
+      "observation": "双腕从袖口连入掌部；弯指自然错叠，无可见游离肢体。双腿分开，裤脚、脚踝、袜口和低帮鞋在两侧各自对应；鞋底边与画布下缘分离。",
+      "result": "pass"
+    },
+    {
+      "question": "衣装卡是否含文字、气泡、格线、他人或道具，造成误读？",
+      "location": "整幅 x0–1023 y0–1535；并查衣袖、胸口及鞋面",
+      "observation": "仅人物与素色底；拉链、鞋带和拼接线不作文字读，也无气泡或格线，不涉及气泡阅读顺序。",
+      "result": "pass"
+    },
+    {
+      "question": "更换参考后，人物造型或服装配对是否在当前图内出现回退？",
+      "location": "发型 x375–598 y11–280；两侧衣袖 x294–675 y250–745；踝鞋 x335–647 y1340–1523",
+      "observation": "验收指定的身份辨别特征均未被排除发型替代，同一外套和同款灰袜、米灰低帮鞋左右连贯，微小视角差未形成异款。无批准身份图，不声称有历史基准可比。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
