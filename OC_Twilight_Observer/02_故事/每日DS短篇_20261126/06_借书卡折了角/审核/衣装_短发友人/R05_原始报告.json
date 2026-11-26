@@ -1,0 +1,102 @@
+{
+  "batch_id": "DS20261126-06-FRIEND-20261126A",
+  "round": 5,
+  "image_version": "v001",
+  "image_sha256": "72feb9e82ab7f2fd80b2a52f64eac970d2a6674df8fd2a860824a219c46984f2",
+  "review_scope": "full_image",
+  "reviewer": "library_card_friend_ref_r5",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b0819b6-7afc-83e8-b122-673ae450a003",
+  "context_evidence": "独立子任务；仅打开指定全图、验收 JSON、批准身份参考（只拿画右作身份比对）；未读其他轮、生成提示或记忆文件。系统附带会话历史及环境摘要。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T11:36:55Z",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": [
+    "灰紫下颌短波波、斜分刘海、露耳和脸侧发束对应批准参考；藏蓝开襟校服、通体灰百褶裙、浅灰袜与白布面低帮鞋俱在。",
+    "从发顶至两鞋底完整；双手在裙两侧，有自然屈指和局部指间透视重叠，未见融合、断裂或无理由互遮；双脚分开站立。",
+    "仅见纽扣、车缝和鞋带等衣装细节，无字、伪字或可识别徽标。",
+    "无泡、尾、旁白框；是单张人物卡，无阅读顺序要求。",
+    "延续画右身份，不照搬橄榄绿色绞花开衫、深袜棕靴或走廊木门；没有第二人、书包、书本或新增身份装饰。纯暖灰背景有轻微明暗变化与足下接触影，无场景化元素。"
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "画右短发友人是否保留可辨身份、本篇衣装是否齐全？",
+      "location": "成图 x385–635 y40–292（头部）、x315–694 y270–952（上装与裙）、x326–633 y1272–1474（鞋袜）；参考底格画右 x638–817 y1168–1356",
+      "observation": "灰紫下颌短波波、斜分刘海、露耳和脸侧发束对应批准参考；藏蓝开襟校服、通体灰百褶裙、浅灰袜与白布面低帮鞋俱在。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "有无裁边、肢体硬伤或不合理互遮？",
+      "location": "人物约 x307–694 y41–1473；双手分别约 x307–355 y732–828、x637–691 y744–839；双脚约 x326–463、x506–633，y1350–1474",
+      "observation": "从发顶至两鞋底完整；双手在裙两侧，有自然屈指和局部指间透视重叠，未见融合、断裂或无理由互遮；双脚分开站立。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "画上是否出现字、伪字或徽标？",
+      "location": "全画布；重点门襟、口袋与鞋面",
+      "observation": "仅见纽扣、车缝和鞋带等衣装细节，无字、伪字或可识别徽标。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否误加对白泡、尾巴或可读顺序元素？",
+      "location": "全画布，尤其人物两侧及顶端暖灰留白",
+      "observation": "无泡、尾、旁白框；是单张人物卡，无阅读顺序要求。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否将批准参考的不适用元素或其他身份带入本篇？",
+      "location": "成图全幅；批准参考各格画右身份，尤其底格头部及中格鞋袜",
+      "observation": "延续画右身份，不照搬橄榄绿色绞花开衫、深袜棕靴或走廊木门；没有第二人、书包、书本或新增身份装饰。纯暖灰背景有轻微明暗变化与足下接触影，无场景化元素。",
+      "result": "pass"
+    }
+  ],
+  "evidence": {
+    "tools.view_image": [
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/01_短发友人藏蓝校服_v001.png",
+        "utc": "2026-11-26T11:36:27Z",
+        "coordinates": [
+          0,
+          0,
+          1023,
+          1535
+        ],
+        "scope": "full_image"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+        "utc": "2026-11-26T11:36:30Z",
+        "coordinates": [
+          638,
+          1168,
+          817,
+          1356
+        ],
+        "scope": "仅画右身份；坐标标记底格头部主要比对区域"
+      }
+    ],
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/01_短发友人衣装验收.json",
+    "coordinate_basis": "1024×1536，左上为原点，像素范围估读",
+    "sha256_verified": true
+  }
+}

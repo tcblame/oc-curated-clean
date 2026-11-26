@@ -1,0 +1,144 @@
+{
+  "batch_id": "DS20261126-06-FRIEND-20261126A",
+  "round": 2,
+  "image_version": "v001",
+  "image_sha256": "72feb9e82ab7f2fd80b2a52f64eac970d2a6674df8fd2a860824a219c46984f2",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/library_card_friend_ref_r2",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b0818f5-a3e8-83e8-956e-47bf8a0f403f",
+  "context_evidence": "独立新子代理收到指定审图范围；启动继承父线程上下文，有环境内存摘要但未用作证据；没有看旧报告或制作提示。只读指定验收、已授权参考画右和当前候选图，使用本地工具核对候选哈希与尺寸。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T11:34:02Z",
+  "actual_view_image": [
+    {
+      "tool": "tools.view_image",
+      "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/01_短发友人藏蓝校服_v001.png",
+      "utc": "2026-11-26T11:33:18Z",
+      "coordinates_px": [
+        0,
+        0,
+        1023,
+        1535
+      ],
+      "visual_scope": "全图"
+    },
+    {
+      "tool": "tools.view_image",
+      "path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+      "utc": "2026-11-26T11:33:18Z",
+      "coordinates_px": [
+        0,
+        0,
+        1023,
+        1535
+      ],
+      "visual_scope": "工具打开全图，身份仅使用画右短发人物"
+    }
+  ],
+  "evidence": {
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/01_短发友人衣装验收.json",
+    "reference_path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+    "reference_scope": "画右；头部对照采用三格右侧，尤其下格约 x640–818/y1170–1355",
+    "coordinate_system": "1024×1536，左上为(0,0)，像素坐标为近似读图",
+    "current_regions": {
+      "head": [
+        385,
+        40,
+        638,
+        292
+      ],
+      "cardigan_and_skirt": [
+        315,
+        270,
+        695,
+        954
+      ],
+      "image_left_hand": [
+        305,
+        731,
+        358,
+        830
+      ],
+      "image_right_hand": [
+        632,
+        743,
+        695,
+        842
+      ],
+      "feet_and_socks": [
+        326,
+        1270,
+        635,
+        1476
+      ],
+      "figure": [
+        305,
+        40,
+        695,
+        1476
+      ]
+    }
+  },
+  "focus": "anatomy_position",
+  "observations": {
+    "identity_outfit": "仅一名女性。下颌长度灰紫短波波、偏斜刘海、侧脸紫灰眼与参考画右相符；无左侧人物的高马尾、星饰或红领结。藏蓝开襟校服、内白衬衫、全灰百褶裙，浅灰袜及白色布面低帮系带鞋。袜口在小腿下段、覆盖脚踝，观感比踝袜略长但不到小腿中段。",
+    "anatomy_position": "双臂自然垂下，双手分别可辨；画面左手的几个弯曲指尖靠近，画面右手内侧靠裙边，均有可追踪指缘，未见无故手手或手脚遮挡、额外肢体、断裂或异常支撑。两腿、两鞋独立且落地，鞋底外缘及头顶四周有留白。",
+    "exact_text": "全画面含门襟、衣袋、鞋面及鞋侧未见文字或可读标志；无本卡要求显示的文字。",
+    "balloons_reading": "无对白、对白框、尾巴或阅读排序任务，单人衣装轮廓不受遮挡。",
+    "continuity_regression": "无参考里的橄榄绿绞花开衫、深袜、棕靴、走廊或木门；保留验收要求的灰裙。场景为单一暖灰底，带轻柔明暗和投地阴影，无书包、书、其他人物、道具或新增身份符号。"
+  },
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "是否误用参考画左主角或给短发角色加入未证实身份符号？",
+      "location": "候选 x385–638/y40–292；参考右下 x640–818/y1170–1355",
+      "observation": "短发轮廓、颜色、侧分及侧脸语言相符；未见主角的发饰、黑色长高马尾或红领结。",
+      "result": "pass"
+    },
+    {
+      "question": "是否裁掉头顶、手指或鞋底，或者出现双手无故相挡？",
+      "location": "候选头顶 y40，双手 x305–358/y731–830 与 x632–695/y743–842，鞋底至 y1476",
+      "observation": "人物离各边留白，两手分列不相叠，指尖为放松屈曲；右手紧靠裙边但轮廓可分辨。两鞋完整，鞋底外缘清楚。",
+      "result": "pass"
+    },
+    {
+      "question": "是否出现额外手脚、腿部交叉遮挡或疑似失去支撑？",
+      "location": "候选 x305–695/y730–1476",
+      "observation": "两只手、两条腿、两只鞋；腿脚轮廓分开，宽度、方向与站姿连续，地面影在鞋下。",
+      "result": "pass"
+    },
+    {
+      "question": "是否复刻旧衣或穿错鞋袜？",
+      "location": "候选 x315–695/y285–954 及 x326–635/y1270–1476；参考右上人物服装和鞋",
+      "observation": "橄榄绿绞花改为藏蓝素面针织，棕靴改白布面低帮，深袜改浅灰。袜口在小腿下段，略长于踝袜，未到小腿中段；灰色褶裙是验收要求。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有小字、徽标、签名或对白泡？",
+      "location": "候选全幅，重点 x370–591/y282–717 以及 x326–635/y1350–1476",
+      "observation": "鞋侧小圆点呈无字孔眼，门襟圆形为纽扣，未见徽标、字、气泡或阅读干扰。",
+      "result": "pass"
+    },
+    {
+      "question": "是否迁入旧场景、男性、其他人物或书包遮住衣装？",
+      "location": "候选全幅 [0,0,1023,1535]",
+      "observation": "仅一名女性，暖灰背景略有柔和明暗，仅地面投影；无场景线条、旧背景或道具。",
+      "result": "pass"
+    }
+  ]
+}
