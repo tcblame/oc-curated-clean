@@ -1,0 +1,81 @@
+{
+  "batch_id": "DS20261126-05-ZHOUYUN-B01",
+  "round": 3,
+  "reviewer": "laundry_zhou_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "318a8b318e0f19f02f3cb5f928500688a034b5244f3cf123d55a6fa011eaf865",
+  "context_id": "6b0873ed-20b4-83ea-a6cf-c2f28b70e0eb",
+  "context_evidence": {
+    "CODEX_THREAD_ID": "6b0873ed-20b4-83ea-a6cf-c2f28b70e0eb",
+    "method": "tools.view_image 打开指定原图，按1024×1536画布通览并依坐标目视复核；file、stat 和 sha256sum核验原件，逐条比对指定验收JSON"
+  },
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/03_周韵_v002.png",
+  "reviewed_at": "2026-11-26T18:01:48Z",
+  "evidence": {
+    "image_size_px": [
+      1024,
+      1536
+    ],
+    "image_bytes": 1649103,
+    "coordinates": "左上角原点，坐标为目视约数",
+    "acceptance": "03_周韵_验收.json",
+    "inspection": "原图实际目视，全幅从顶到底并扫视两侧留白，复查耳后扎点、衣物细线、双腕及双鞋袜"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": [
+    "人物仅一位，乌黑长发在耳根偏下的后颈束成低马尾，未见星夹。",
+    "外套为浅藕色，裤为灰蓝色；两侧均见米色短袜和相同鞋型的黑色系带低帮运动鞋。",
+    "双袖口以下的腕部均清楚；两鞋袜和完整外轮廓均在画内；未见硬性解剖异常。",
+    "画内无可辨文字、数字、标识或气泡；中性浅色背景无地平线、场景物体或他人。",
+    "此卡无批准身份原图，仅按周韵当前角色区分规则核验，不声称做过跨图人脸匹配。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "后发是高扎或短发错配？是否有星夹？",
+      "location": "头部约(x398–622,y12–229)，扎点约(x430,y208)，发尾至y480",
+      "observation": "窄发圈压在后颈处且显著低于头顶和耳上沿；长尾沿背落下，头发上未见星形配件。",
+      "result": "pass"
+    },
+    {
+      "question": "双腕、鞋袜是否被遮挡或头脚画外裁切？",
+      "location": "画左腕约(x415–464,y779–816)，画右腕约(x624–653,y759–792)；头顶约y12，鞋袜约(x334–663,y1399–1525)",
+      "observation": "两腕在袖口与手掌间均可见；远侧部分手指贴着裤侧但并未遮住腕。两双侧鞋袜可区分，最低鞋底边和头顶均有白边。",
+      "result": "pass"
+    },
+    {
+      "question": "拉链、袜纹、鞋面和背景上是否藏有可辨字、编号、水印或商标？",
+      "location": "一路扫描全幅，复查衣襟(x542–632,y304–740)、鞋袜(x334–663,y1399–1525)、边角空白",
+      "observation": "可见纹理对应拉链齿、罗纹、系带与拼缝，没有独立字形、数字、品牌符号、水印或编号。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有容易误认的无字气泡、气泡尾线、阅读顺序或背景场景？",
+      "location": "全幅，尤其人物轮廓外左右大面积浅底",
+      "observation": "无独立气泡轮廓、尾线或旁白框；本卡无对白可排序。仅浅底，未见道具、场景或其他人。",
+      "result": "pass"
+    },
+    {
+      "question": "是否出现会破坏周韵角色连续性的发型、衣色或鞋袜错配？",
+      "location": "发束(x331–451,y195–483)，外套(x338–665,y228–781)，裤与鞋袜(x334–663,y622–1525)",
+      "observation": "清晰后低扎与验收要求区分的未央高扎、朋友短发不同；浅藕外套、灰蓝长裤、双米色短袜与同款无标黑低帮鞋齐全。当前图未见角色规范回归问题。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
