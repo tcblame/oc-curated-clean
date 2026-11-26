@@ -1,0 +1,66 @@
+{
+  "context_id": "6b085264-df30-83ea-9210-5132ad4230d8",
+  "opened_at_utc": "2026-11-26T15:38:17Z",
+  "opened_via": "tools.view_image",
+  "image_version": "02_陈丽_v001.png",
+  "image_sha256": "d267dcbebe45c8ddda4513b7bb41a9663ac1219f41785d33d8e6fa6e5c80bacc",
+  "image_bytes": 1395895,
+  "image_resolution": "1024x1536",
+  "observations": [
+    "头顶至鞋底均在框内；中央单个成年女性，深棕侧分头发在画面左耳下盘起，朝前微笑，无外貌批准源。",
+    "胸肩至髋为翻领枣红外套，画面右衣襟可见三个深棕纽扣，内搭浅米色；下方浅灰长裤，裤腿宽度基本直落，裤线和两侧裤口完整。",
+    "画面左手从袖口自然接出，卷指遮在米色无印帆布袋提带的中部；画面右手空着，腕部和手指未与袋混合。",
+    "两脚裤口各露深灰棕调短袜样色带，分别对比浅灰裤与棕鞋；两只低跟鞋鞋尖、鞋跟及外轮廓均入镜，但鞋面开口自身为前缘较平、后缘圆拱的偏圆梯形，且开口内呈肤色。",
+    "背景为浅米白微纹理底；无字、无气泡、无包裹、无二维码、无场景或旁人。"
+  ],
+  "outcome": "fail",
+  "issues": [
+    "两只鞋的鞋面开口均有明显圆弧后缘，不够清楚读作方口；鞋头近方不补足此项。",
+    "鞋口露肤色而非与上方短袜色连续，短袜是否伸入鞋内在绘制结构上不清晰；两只袜口色带本身仍可辨。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "袋是否容易误看成左手或挂在手后？",
+      "location": "画面左侧袖口下至袋提手，画面右侧空手作对照",
+      "observation": "正面人物的画面左为本人的解剖右；卷指遮盖提带，带从指间/两侧向袋身落下，另一手无道具。",
+      "result": "pass"
+    },
+    {
+      "question": "两只鞋足是否裁切，方形来自鞋口还是鞋尖？",
+      "location": "图底两鞋棕色鞋面围住肤色区域的内缘",
+      "observation": "足与跟尖均未裁切。两处鞋面都露近梯形肤色区域，前缘较平，后缘为明显弧线；轮廓接近方的鞋尖不是开口。",
+      "result": "fail"
+    },
+    {
+      "question": "深灰短袜能否独立与裤鞋区分？是否有视觉断层？",
+      "location": "两侧浅灰直裤脚至棕鞋之间",
+      "observation": "两侧均有短的明显深灰棕调带，与裤鞋有明度及色相区别；袜样色带前方接圆弧的肤色缺口，因此是否延伸进鞋内不明。",
+      "result": "pass"
+    },
+    {
+      "question": "有无误读为文字、二维码、包裹、气泡、场景或旁人的内容？",
+      "location": "全图，尤其袋身和人物两侧/头顶留白",
+      "observation": "袋面仅布纹、折痕和缝线，背景只有浅色纹理，看不出字符、图形编码、对白框、物件或第二人物。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有既有角色参考可供连续性对比；当前图完整吗？",
+      "location": "全身外轮廓与验收输入 identity",
+      "observation": "验收注明是无既定外貌源的新角色，不能据历史断言连续性；当前单人完整且服装与道具易定位复用，方口项另判。",
+      "result": "pass"
+    }
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": false
+}

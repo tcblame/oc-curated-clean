@@ -1,0 +1,57 @@
+{
+  "context_id": "6b085359-7434-83ea-ae54-e40df33fe0f6",
+  "opened_at_utc": "2026-11-26T15:42:22.379963336Z",
+  "opened_via": "tools.view_image，同次调用取 UTC 后直接打开原尺寸整张 PNG",
+  "image_version": "02_陈丽_v002.png",
+  "image_sha256": "3cf7f712b801ae1ba842b006be7e1e7b122a6ff39cba90af75ddd2d67c219ab3",
+  "image_bytes": 1733657,
+  "image_dimensions_px": [1024,1536],
+  "observations": [
+    "坐标以原图左上为原点，像素约值。头部 x400–601/y25–251：一位成年女性近正面站姿，深棕侧分发，画面左侧可见低发髻，发顶完整。",
+    "上身 x265–742/y238–828：枣红翻领有扣外套，内搭浅米色；外套两袖分别延伸至两个清晰的手腕。",
+    "近正面所以画面左是本人右侧。右手 x263–339/y742–842，弯曲指节在袋带前，提带从握合处下垂接到浅米色帆布袋 x176–390/y810–1242；左手 x672–730/y763–890 自然松垂，未持物。",
+    "浅灰直筒长裤 x338–681/y701–1403，裤脚各自止于踝上。双深灰袜自裤口下方延续至鞋面开口，双棕鞋 x357–655/y1416–1513；头脚离边有余量。",
+    "整张是单人浅色空背景立绘，没有文字、气泡、包裹、二维码、场景或旁人。"
+  ],
+  "outcome": "pass",
+  "issues": [],
+  "challenge_checks": [
+    {
+      "question": "双鞋是否只是鞋尖呈方，开口未呈方？",
+      "location": "画面左 x379–453/y1418–1464；画面右 x538–628/y1418–1466",
+      "observation": "两只袜面在棕色鞋帮内都由横向前缘与两侧斜边框出有转角的宽方口，因视角呈梯形；这是鞋面开口边界，不是更靠下的鞋尖边界。双脚鞋尖与鞋跟轮廓均入镜。",
+      "result": "pass"
+    },
+    {
+      "question": "鞋面内的深灰区会不会是鞋内阴影，或袜子只在裤口露出一截？",
+      "location": "左侧 x379–453/y1391–1464；右侧 x538–628/y1390–1466",
+      "observation": "深灰织物从浅灰裤口下方沿踝部连到两鞋开口前缘，褶线连续可见，与棕鞋帮有清晰分界，未见露肤断层。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误把画面右判为本人右，或仅把袋带贴在手旁？",
+      "location": "右手及袋带 x227–370/y741–993；左手 x672–730/y763–890",
+      "observation": "头与躯干近正面，本人右侧在画面左；右袖接手腕，手指弯曲压住两条从手下方连续下垂的袋带，未见袋带与腕部错接。另一手周围无袋带或其他物件。",
+      "result": "pass"
+    },
+    {
+      "question": "是否缺失服饰、全身轮廓，或者混入文本、气泡与额外道具？",
+      "location": "整图 x0–1023/y0–1535",
+      "observation": "枣红外套、浅灰直筒裤、双深灰短袜、双棕方口鞋及右手浅米帆布袋均可读。单人头脚完整，其余为浅色空底；无字、无气泡、无包裹、无二维码、无场景或旁人。",
+      "result": "pass"
+    },
+    {
+      "question": "参考是否可复用，是否误将静态参考等同已验证正式页连续？",
+      "location": "整幅；尤其脸发、外套、提袋侧及双鞋袜",
+      "observation": "脸发、服装层次、鞋袜交界和持袋侧可辨，适合作为本篇人物造型与道具侧别参考；没有正式页作为输入，本次未验证跨页连续性。",
+      "result": "pass"
+    }
+  ],
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": false
+}
