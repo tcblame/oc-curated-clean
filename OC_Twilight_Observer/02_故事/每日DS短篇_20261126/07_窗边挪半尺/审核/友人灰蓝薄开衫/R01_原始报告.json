@@ -1,0 +1,44 @@
+{
+  "batch_id": "DS20261126-07-FRIEND-A-OUTFIT-B01",
+  "round": 1,
+  "reviewer": "sun_margin_friend_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "8ca705f5dd0aa0cb92db001a91b71ae43b521d5965ef4f310be255b30a6edd0f",
+  "context_id": "6b087cb4-2648-83ea-8fa2-b4a3b5a800f0",
+  "context_evidence": "执行 shell 读取实际 CODEX_THREAD_ID；任务以新子代理接收，仅使用指定当前图、批准参考及验收 JSON。任务分派时继承对话，环境包含附带记忆摘要，未检索记忆/KB，未见旧报告。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "$(date -u +%FT%TZ)",
+  "evidence": {
+    "current_image": "01_友人薄开衫_v001.png",
+    "approved_reference": "N20261121_025.png，仅右侧短发友人",
+    "acceptance": "01_友人薄开衫_验收.json",
+    "opened": "tools.view_image 实际打开两张原始整图，并对腕手裁切以 200% 复查",
+    "measurement": "ImageMagick identify 验证两图均为 1024×1536 PNG；stat 验证当前文件 1430661 B；sha256sum 实测当前摘要；位置为左上原点原始图像像素近似包围范围",
+    "location_landmarks": "当前：头发脸 x414–666 y28–273；开衫 x348–718 y277–737；裙 x352–699 y522–973；左腕手 x336–383 y716–796、右腕手 x660–715 y731–808；双袜 x432–622 y1254–1341；左鞋 x419–504 y1326–1442、右鞋 x550–636 y1326–1442；画夹 x51–337 y1318–1472。参考：右下近景脸发 x638–815 y1172–1348；中格右人全身 x665–787 y621–1074。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "focus": "identity_outfit",
+  "observations": [
+    "由整图先见：单一短发女生站立，灰紫下颌波波及偏分刘海，浅灰蓝开衫、深蓝灰纯色百褶裙、双白短袜、双浅灰白底低帮鞋。绿色画夹与人物分开，背景为浅暖无场景底。",
+    "与参考右人的近景及中格全身互查：下颌短发轮廓、偏分斜刘海、贴耳和颊侧短发、紫灰眼及柔和下颌一致，身段纤细且头身比例相近；当前视角比参考侧面更正，不构成换人。"
+  ],
+  "challenge_checks": [
+    {"question":"三分之四脸是否只是泛用短发、丢失参考关键身份？","location":"当前 x414–666 y28–273；批准参考右下 x638–815 y1172–1348，中格右人 x665–787 y621–1074","observation":"发色为低饱和灰紫，偏分斜落、颊侧发束与齐颌内扣轮廓相符，耳脸位置和柔和尖圆下颌支持同一身份；体型轮廓没有明显冲突。","result":"pass"},
+    {"question":"是否仍有旧衣鞋特征，或新衣鞋偏离规定？","location":"x348–718 y277–973；x419–636 y1254–1442","observation":"新开衫为灰蓝细针织，无参考的橄榄色粗绞花；裙仅有褶皱明暗，未见花纹；白袜为成对的小腿低位短袜，帆布鞋为同款浅灰低帮、白底白鞋头、无可见标识，没有旧深色袜和棕靴。","result":"pass"},
+    {"question":"腕指有没有多指、断裂、黏裙或被画夹遮住？","location":"原图裁切 x327–726 y684–818，200% 复查","observation":"两只腕从各自袖口接出，拇指与余指呈自然内收和局部自遮挡；靠裙指尖没有和裙线熔连，双手不被道具遮住。","result":"pass"},
+    {"question":"双膝、双脚是否异常，鞋底是否被裁切或互相挡住？","location":"x415–639 y966–1443；画夹 x51–337 y1318–1472","observation":"两腿各自连续到袜和鞋，膝线自然，双鞋水平有缝，外轮廓及白色外底连续完整。画夹在画左下且与鞋有明显空白。","result":"pass"},
+    {"question":"是否有藏在鞋、画夹、衣物或背景上的字和标识？","location":"整幅 1024×1536，重点 x51–337 y1318–1472、x419–636 y1326–1442","observation":"没有看到字、签名或标志，画夹边缘、缎带和鞋带不组成字符。","result":"pass"},
+    {"question":"是否残留对白气泡、拟声符号、边框导致阅读顺序？","location":"整图及四边留白","observation":"无气泡、尾巴、拟声线或格线；单幅衣装卡无对白读序。","result":"pass"},
+    {"question":"是否从参考错误继承场景、人物或分格？","location":"整图及脚下 x0–1023 y1250–1535","observation":"没有门、教室、墙线、地砖、分格、左侧女性或旧对白；只有中性背景与物体接触阴影。","result":"pass"}
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

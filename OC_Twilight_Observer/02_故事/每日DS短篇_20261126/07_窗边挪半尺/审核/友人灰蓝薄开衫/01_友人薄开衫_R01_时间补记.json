@@ -1,0 +1,11 @@
+{
+  "batch_id": "DS20261126-07-FRIEND-A-OUTFIT-B01",
+  "round": 1,
+  "context_id": "6b087cb4-2648-83ea-8fa2-b4a3b5a800f0",
+  "exact_view_image_utc": null,
+  "exact_report_write_utc": null,
+  "observed_utc": "2026-11-26T18:38:55Z",
+  "observed_utc_relation": "同一工具调用内，在腕手二次读图之前，由 shell 直接返回的 UTC 时间，故为该次二次读图的下界，不是精确的 view_image 时间。",
+  "source": "第一轮可见 functions.exec 回执：先执行 convert 裁切腕手，再执行 stat 和 date -u +%FT%TZ，回执实际显示 1430661 和 2026-11-26T18:38:55Z；该调用随后才调用 tools.view_image 并返回 200% 腕手裁切图。先前两张整图 view_image 回执与随后原报告写盘回执均无绝对 UTC。",
+  "status": "精确 view_image 与写盘时刻未核验；已核验同次工具调用读图前 UTC 下界。未重读图片、未重审、未改原报告。"
+}

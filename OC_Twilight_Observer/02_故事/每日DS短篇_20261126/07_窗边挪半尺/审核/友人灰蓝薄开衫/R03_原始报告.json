@@ -1,0 +1,46 @@
+{
+  "batch_id": "DS20261126-07-FRIEND-A-OUTFIT-B01",
+  "round": 3,
+  "reviewer": "sun_margin_friend_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "8ca705f5dd0aa0cb92db001a91b71ae43b521d5965ef4f310be255b30a6edd0f",
+  "context_id": "6b087d28-36ac-83ea-859e-6b9f2dcd10cd",
+  "context_evidence": "当前独立子代理的实际 CODEX_THREAD_ID；与原图及批准参考实际调用 tools.view_image 展示于同一工具调用内核对。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/01_友人薄开衫_v001.png",
+  "reviewed_at": "2026-11-26T18:40:46.062Z",
+  "evidence": {
+    "opened_reference": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/01_友人薄开衫_验收.json",
+    "image_open_method": "tools.view_image 分别打开候选原图及批准参考原图；整图视觉检查。",
+    "dimensions_method": "ImageMagick identify 读 PNG；候选及参考均为 1024×1536。",
+    "byte_size": 1430661,
+    "verification_method": "wc -c，sha256sum",
+    "coordinate_system": "两个原图均采用左上为原点的近似像素区域，x向右、y向下。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"],
+  "focus": "exact_text",
+  "observations": [
+    "候选画面唯一人物全身完整，主要占 x335–719/y28–1444。灰紫齐下颌侧分波波、灰紫眼及柔和脸部轮廓，与批准参考画右（底格脸部 x637–816/y1171–1350，中格全身 x666–788/y620–1072）一致；站姿与角度不同，未当成体型或身份改变。",
+    "灰蓝开衫是无粗绞花的薄针织，开襟、双贴袋与螺纹边可见；深蓝灰裙为纯色褶裥，折面明暗不是花纹；两只白短袜和两只浅灰低帮、白底帆布鞋同款无标。",
+    "两个手腕从独立袖口过渡，双手自然下垂、内侧手指弯曲重叠；膝和脚踝对应各自独立小腿，双鞋实体白底不截断、不相遮。左下绿色画夹单独落在 x51–338/y1319–1473，不侵入手脚。",
+    "整图四缘、空白、服装门襟与裙、鞋和画夹均无可读字、数字、水印、标志或气泡，也无分格、对话阅读序或场景。鞋带交叉、纽扣孔、画夹两处蝴蝶结是结构而非字形。",
+    "暖浅色无场景底只有接触软阴影；批准参考的木门、地砖、格线、画左人物、橄榄粗绞花开衫、深袜及棕色靴均未带入。"
+  ],
+  "challenge_checks": [
+    {"question":"局部疑似字符是否实际为文字、字母或鞋标？","location":"候选 x422–635/y1254–1445；x51–338/y1319–1473；x443–544/y428–722，以及四缘/其余背景","observation":"鞋面白线连续绕过鞋孔，是交叉系带；画夹深绿线汇入白色孔环并形成两个结；门襟短线逐一与纽扣相对，是扣眼，纽扣面仅孔和环。封面无标题、鞋无标，空背景四缘无水印。","result":"pass"},
+    {"question":"是否有残留气泡、引线或分格？","location":"候选全幅，重点头部两侧与图边，x0–1023/y0–1535","observation":"背景无封闭对话轮廓、气泡尾、边框、横向分隔或阅读顺序；近地色块仅人物和画夹接触阴影。","result":"pass"},
+    {"question":"是否误认参考画左人物，或因换衣丢失友人身份？","location":"候选 x415–665/y28–275 与 x335–719/y275–1444；参考画右底格 x637–816/y1171–1350、中格 x666–788/y620–1072","observation":"候选保留画右友人的灰紫侧分齐下颌短波波、相近脸部与纤细自然身形，无画左人物深色长马尾和星饰；视角及衣料厚度不同并非身份反证。","result":"pass"},
+    {"question":"双手、脚是否缺失、粘连、遮挡或越界？","location":"候选双手 x335–385/y713–798、x656–718/y728–808；双腿与袜鞋 x413–638/y959–1445；画夹 x51–338/y1319–1473","observation":"左右腕、分开的手和自然弯曲的手指轮廓可辨，局部相接是指头贴靠而非断肢或额外肢体；双膝脚踝自然，两只鞋鞋尖到实体底边都清楚且分别独立，画夹与脚有可见间隔。","result":"pass"},
+    {"question":"有无继承不批准的旧衣鞋或场景？","location":"候选 x346–717/y277–1444 与整图背景；参考中格画右及木门地砖","observation":"开衫为灰蓝无粗绞花，裙无花纹，两只白短袜及浅灰低帮白底鞋均可见；旧橄榄粗针织、深袜、棕靴、走廊门地砖及其他人均无。","result":"pass"}
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

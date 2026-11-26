@@ -1,0 +1,93 @@
+{
+  "batch_id": "DS20261126-07-FRIEND-A-OUTFIT-B01",
+  "round": 4,
+  "reviewer": "/root/sun_margin_friend_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "8ca705f5dd0aa0cb92db001a91b71ae43b521d5965ef4f310be255b30a6edd0f",
+  "context_id": "6b087d57-c788-83ea-8386-9e636be150f9",
+  "context_evidence": "在同一 cell 读取实际 CODEX_THREAD_ID 并分别通过 tools.view_image 打开候选原图和批准参考；未检索历史报告、生产提示或 KB。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/01_友人薄开衫_v001.png",
+  "reviewed_at": "2026-11-26T18:41:33.566Z",
+  "evidence": {
+    "candidate": {
+      "size_bytes": 1430661,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "opened_at": "2026-11-26T18:41:33.566Z"
+    },
+    "reference": {
+      "path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "opened_at": "2026-11-26T18:41:33.798Z"
+    },
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/01_友人薄开衫_验收.json",
+    "method": "对两份 1024×1536 原始 PNG 分别使用 tools.view_image，全图目视扫描；identify、stat 和 sha256sum 核对文件；像素坐标自左上起，范围为近似值。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    "画面仅一名友人，灰紫偏分齐下颌波波、柔和脸型与瘦匀比例，对应参考最右女性。",
+    "衣着是灰蓝薄开衫、深蓝灰纯色百褶校服裙、白短袜及白底浅灰低帮帆布鞋；白衬衫为素色内搭。",
+    "双手、膝和鞋均可辨，画夹在左下独立放置；白暖底与接地阴影不是场景。",
+    "重点主动检查有字及无字气泡、边框和尾巴；不存在对白读序。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "头发、脸、比例是否误用参考中画左角色或对错人？",
+      "location": "候选头部 x415–668 y28–275；参考最右近景 x638–819 y1170–1348、最右全身 x663–789 y621–1075",
+      "observation": "双方灰紫色偏分波波、下颌附近收尾、露耳侧脸与软下颌轮廓相符；候选无画左角色黑长马尾、星饰或红领结。",
+      "result": "pass"
+    },
+    {
+      "question": "是否仍使用旧开衫、旧袜鞋，或裙/鞋出现标志？",
+      "location": "候选 x346–719 y273–973、x418–636 y1253–1443",
+      "observation": "候选灰蓝素纹 V 领轻薄开衫、深蓝灰无印花百褶裙、双白短袜、同款白底浅灰低帮系带帆布鞋；鞋孔、白鞋带与鞋头包边并非标识，未见旧橄榄绞花开衫、深袜或棕色短靴。",
+      "result": "pass"
+    },
+    {
+      "question": "是否裁断鞋或藏住手脚，或出现关节异常？",
+      "location": "候选头顶 y28；双腕手 x334–384 y714–797、x657–716 y728–807；膝到鞋 x416–640 y967–1443；画夹 x51–337 y1318–1472",
+      "observation": "双腕从袖口接出，双手自然垂落微弯，双膝与小腿连续；两鞋实体白底完整且留间隙。绿色画夹与人物轮廓分离，未碰鞋或覆盖手脚。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有文字、拟声字、微小标签或仿字笔画？",
+      "location": "整个画面，重点看头周、胸前扣眼、鞋面及 x51–337 y1318–1472 画夹",
+      "observation": "没有可读字、标记或拟声字。扣眼、鞋带和画夹穿绳均为物件细节，不构成字形。",
+      "result": "pass"
+    },
+    {
+      "question": "即使全画无字，是否仍有空白气泡边框、尾巴、残边或面板框，引导出虚假读序？",
+      "location": "全图 x0–1023 y0–1535；重点检查头顶、左右留白、人物轮廓外、画夹周边与四边缘",
+      "observation": "四周连贯无气泡轮廓、尾巴、框线、分格线或残边；左下闭合勾线来自具绿色实体面的画夹，底部淡边是接地阴影，非容纳文本的框。无读序对象。",
+      "result": "pass"
+    },
+    {
+      "question": "是否把参考的情境、地砖、另一人物或分格带到成图？",
+      "location": "全图；参考三格远景及近景",
+      "observation": "成图为单人道具卡，背景无门窗、走廊、地砖、面板或第二人物；脚和画夹下只有柔化阴影。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

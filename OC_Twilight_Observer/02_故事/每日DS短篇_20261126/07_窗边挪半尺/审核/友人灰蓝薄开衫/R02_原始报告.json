@@ -1,0 +1,73 @@
+{
+  "batch_id": "DS20261126-07-FRIEND-A-OUTFIT-B01",
+  "round": 2,
+  "reviewer": "6b087cf8-f638-83ea-9c4f-e6963bc090f4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "8ca705f5dd0aa0cb92db001a91b71ae43b521d5965ef4f310be255b30a6edd0f",
+  "context_id": "6b087cf8-f638-83ea-9c4f-e6963bc090f4",
+  "context_evidence": "独立子代理本轮实际打开当前成图、批准身份原图，读取本轮验收；CODEX_THREAD_ID 由环境变量实读，未读取其他审核或制作提示。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/01_友人薄开衫_v001.png",
+  "reviewed_at": "2026-11-26T18:39:58.123Z",
+  "evidence": [
+    "同一 code cell 使用 tools.view_image 打开成图和批准身份参考两张原图，以 new Date().toISOString() 记录真实 UTC。",
+    "ImageMagick identify 对两张 PNG 均实测 1024×1536；sha256sum 核验当前成图与指定版本一致。位置为基于完整原图的约略像素范围。",
+    "身份比对只使用 N20261121_025.png 画右女性的头脸与体型特征。"
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": {
+    "identity_outfit": "灰紫偏分齐下颌波波，脸型和体型保留原画右女生特征。灰蓝轻薄开衫、蓝灰素面百褶校服裙、白短袜、浅灰同款低帮帆布鞋，白底无标。",
+    "anatomy_position": "单人全身不截断；手腕顺袖口、指尖自然屈曲，膝、袜口和鞋轴线左右分别连续；鞋独立，绿色画夹置于左下地面，不遮肢体。",
+    "exact_text": "无文字或可辨品牌标识。",
+    "balloons_reading": "无气泡、阅读序列或分格。",
+    "continuity_regression": "只保留身份；旧服鞋、其他人物、旧背景、砖纹与分格未继承。"
+  },
+  "challenge_checks": [
+    {
+      "question": "是否只有一个无裁切的人体，头顶及两只实体鞋底都在画幅内？",
+      "location": "全图，中部人物 x≈335–720、y≈27–1444",
+      "observation": "头顶与上边有留白，两只鞋的前缘白底和底线都可见，鞋底距下边约90 px；无第二人或肢体从边界延伸。",
+      "result": "pass"
+    },
+    {
+      "question": "两侧下垂手腕及手指是否出现断腕、反关节或异常增生？",
+      "location": "画左 x≈335–384、y≈713–797；画右 x≈659–716、y≈728–809",
+      "observation": "两腕各从对应罗纹袖口伸出，掌指沿下垂方向自然屈曲；小面积指间重叠有可循的前后遮挡，不见悬空、额外指状物或反折。",
+      "result": "pass"
+    },
+    {
+      "question": "双膝、脚踝及落脚是否错位，鞋是否相互遮挡或和画夹接合？",
+      "location": "人物下半 x≈414–636、y≈963–1445；画夹 x≈51–338、y≈1317–1474",
+      "observation": "双膝分别接到各自小腿和袜口，双鞋近同高落地，鞋之间有明显留白。左下单独的绿色系带画夹与画左鞋边约隔80 px，既不盖鞋也不盖手。",
+      "result": "pass"
+    },
+    {
+      "question": "身份是原参考画右女性而不是画左人物，且旧衣鞋未被带入？",
+      "location": "成图头部及服饰；参考上、中格画右全身与底格画右面部",
+      "observation": "灰紫偏分齐下颌波波、相近眼型与柔和脸廓、匀称纤细肩身延续画右身份；没有画左黑马尾、星饰；旧橄榄绿粗绞花开衫、深袜和棕靴没有带入。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有细小标记、文字、气泡或分格，或误继承参考场景？",
+      "location": "全幅背景、鞋面鞋侧、画夹表面及四周",
+      "observation": "空白暖色底只有轻影，无走廊门窗、地砖、格线、其他人；鞋上为鞋带与鞋眼，无可辨品牌标记；画夹封面无字，画内无文字或气泡。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

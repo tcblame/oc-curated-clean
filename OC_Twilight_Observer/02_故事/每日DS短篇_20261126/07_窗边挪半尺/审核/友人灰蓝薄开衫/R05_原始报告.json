@@ -1,0 +1,66 @@
+{
+  "batch_id": "DS20261126-07-FRIEND-A-OUTFIT-B01",
+  "round": 5,
+  "reviewer": "sun_margin_friend_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "8ca705f5dd0aa0cb92db001a91b71ae43b521d5965ef4f310be255b30a6edd0f",
+  "context_id": "6b087d94-a284-83ea-9c99-05282b25c0d9",
+  "context_evidence": "本进程 CODEX_THREAD_ID 实值；fresh subagent 接到父任务与继承上下文；未见旧审图报告、未读取任何记忆文件或 KB。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/01_友人薄开衫_v001.png",
+  "reviewed_at": "2026-11-26T18:42:32.607Z",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "evidence": [
+    "同一代码调用以 tools.view_image 分别打开 v001 原始全图与批准参考 N20261121_025.png 全图，new Date().toISOString() 记录打开时 UTC；file 确认两图均为 1024×1536，stat 与 sha256sum 确认当前卡为 1430661 字节及所列哈希；另放大检查当前卡双腕与手 (322,700)–(730,820)。",
+    "批准参考：/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png；验收：/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/01_友人薄开衫_验收.json。",
+    "以下坐标均为各自 1024×1536 原图像素，左上为原点。"
+  ],
+  "observations": [
+    "1 人完整站姿。灰紫齐下颌短波波、侧分斜刘海、眼与脸部轮廓、窄肩与纤细腿部比例与批准参考画右女性相符，未继承参考的橄榄绿绞花外套、深色袜或棕色靴。",
+    "当前灰蓝薄针织开衫、深蓝灰无纹百褶裙、两只白短袜、同款独立可见的浅灰低帮白底无标帆布鞋；裙部宽窄色块为褶面与阴影而非印花。",
+    "双腕到手连续、两侧指节有自然的弯曲与透视重叠，双膝至双鞋各自连续。左下绿色画夹独立，未遮人物。",
+    "整画无台词、注释、标签、气泡尾或分格；背景只有素色和接地投影，无门窗、墙线或地砖。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "人物会不会换成参考图左侧的人，或丢失批准女性身份？",
+      "location": "当前头面 (414,28)–(667,274)；参考画右下格头面 (638,1170)–(817,1353)，中格画右整身 (663,621)–(787,1076)",
+      "observation": "当前与参考画右共享灰紫短发、侧分斜刘海、下颌附近发梢、细软脸型及偏纤细比例；没有画左黑长马尾、星形饰物或人像。",
+      "result": "pass"
+    },
+    {
+      "question": "旧衣鞋是否回流，目标裙面或鞋有无图案或标识？",
+      "location": "当前 (347,252)–(719,973)、(417,1252)–(636,1445)；参考中格画右 (662,692)–(787,1076)",
+      "observation": "灰蓝细织薄型外搭替换旧橄榄绿绞花，深蓝灰裙无印花；短袜为白，两鞋为同款浅灰低帮白底帆布鞋，未见旧黑袜、棕靴或标识。",
+      "result": "pass"
+    },
+    {
+      "question": "手边重叠是否造成腕手断接、异常肢体，或道具压到脚？",
+      "location": "(335,679)–(389,800)、(649,689)–(719,810)，膝脚 (414,960)–(641,1446)，画夹 (49,1316)–(339,1474)",
+      "observation": "放大可分辨袖口到腕部及屈指轮廓，两手各挂在裙外一侧；双膝、小腿、袜、鞋轮廓顺接，两鞋之间有空隙，白色实体鞋底均完整，画夹与鞋之间留有空隙。",
+      "result": "pass"
+    },
+    {
+      "question": "对照旧版背景与版式，是否仍带入场景、其他人、文字或读序？",
+      "location": "全图 (0,0)–(1023,1535)；特别是参考横向分隔对应的 y=570、1120 和画左区域，当前圈绑 (49,1330)–(146,1436)",
+      "observation": "无旧走廊、门框、地砖、分隔线或他人；绿色画夹处细线为绑带，鞋面线条为鞋带，无可读文字符号、气泡、尾巴或需要排序的元素。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
