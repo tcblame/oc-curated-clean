@@ -1,0 +1,74 @@
+{
+  "context_id": "6b0854cb-0e30-83ea-992a-3be0a756f0cc",
+  "opened_at_utc": "2026-11-26T15:48:34Z",
+  "opened_via": "tools.view_image：直接打开并显示完整PNG；紧接读取UTC，另用sha256sum/stat/file核对文件",
+  "image_version": "v002",
+  "image_sha256": "00bb2297e6f60f5442782f38807f31449fa49451ccdd7e65973372ad0b5d84f6",
+  "image_bytes": 1839069,
+  "image_dimensions": {
+    "width": 1671,
+    "height": 941
+  },
+  "observations": [
+    "1671×941，左上为坐标原点。最左x≈0–222为落地玻璃门及拉手，x≈222–307是实墙分隔；x≈307–432为独立窗，窗下x≈307–491有木板、盆栽，x≈308–562一带有可见空地。大盆栽在后左x≈500–645。",
+    "主柜台x≈562–1670、y≈465–784，左前及柜台前为连续地面；背墙两条高搁板x≈740–1067，深色工作台x≈717–1018居中偏左；低格架x≈1020–1300在它的画面右边、面朝顾客角色的画面左边。",
+    "棕色扎发、浅衬衣深围裙的女性明确位于柜台后x≈1320–1465、y≈214–472，双手放到柜面并朝前；柜面右端有黑色结账显示设备x≈1480–1597；后工作台也有黑色显示器与收纳盒。"
+  ],
+  "outcome": "fail",
+  "issues": [
+    "空场明确有一名女性，违反空景不得含角色或服装的要求。",
+    "主柜面右端放有黑色结账显示设备，不满足柜面留空。",
+    "台后地面、员工入口和连贯通行路径被柜面与家具遮挡，不能确认。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "玻璃进门与窗/等待位置是否混同或存在第二扇门？",
+      "location": "左墙x≈0–491",
+      "observation": "只见一个带长拉手的落地玻璃门，实墙柱后另有抬高窗洞；窗下有临窗板及旁侧可站空地，没有明确座椅但验收未要求座椅。",
+      "result": "pass"
+    },
+    {
+      "question": "低架会不会阻挡顾客门到台前的路径？员工通道是否也有可见证据？",
+      "location": "左侧前景、整个主柜台及其后方",
+      "observation": "入口旁和柜台前连续空地可见，低架在台后未挡顾客；画面有人站在柜后却未展示柜后地面或可追踪的员工出入口。",
+      "result": "uncertain"
+    },
+    {
+      "question": "常设面客工位能否推定？低架及更深工作台是不是小周本人右侧/右后？",
+      "location": "台后从角色x≈1394向画面左到低架x≈1160和深桌x≈870",
+      "observation": "女性面向观者/前方顾客，身位与右端终端容许推定面客工位在此，但没有身份标签也不证明今后固定站位。全图相对朝向显示正面人物的解剖右投影到画面左侧，低架在此侧；深桌同侧更左且靠背墙，台面后缘位置、家具与背墙关系支持后方。这里不是把画面右作为角色右。",
+      "result": "pass"
+    },
+    {
+      "question": "全图是否确实无人、无复影，且柜面留空？",
+      "location": "柜后右区和右端台面，并扫视全图",
+      "observation": "可辨清一名站立女性，不是反射；穿围裙、面部和放在台面的双手均清楚。未见复影。柜面另有终端。下身被柜体遮挡；人物姿态本身非本空景验收对象，人物出现即违规。",
+      "result": "fail"
+    },
+    {
+      "question": "有无可读字、二维码、号码、标识或剧情货物？",
+      "location": "门窗与窗外、两个显示设备、前后台面、低架与高搁板",
+      "observation": "无可读字、二维码、号码或可辨标识；无成组的剧情大小两箱或马卡龙。低架一件普通无字纸箱，后工作台可见普通收纳盒，未见剧情标记。",
+      "result": "pass"
+    },
+    {
+      "question": "有无对白气泡、尾巴或阅读顺序问题？是否应核对正式页？",
+      "location": "全图含墙面留白、人物上方、窗与柜台",
+      "observation": "无对白气泡及尾巴，阅读顺序不适用；只核对当前空景自身连续性，未核对正式页或历史版本。",
+      "result": "pass"
+    }
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false
+}

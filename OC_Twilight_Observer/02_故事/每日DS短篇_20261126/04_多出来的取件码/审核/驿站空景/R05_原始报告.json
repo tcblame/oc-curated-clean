@@ -1,0 +1,89 @@
+{
+  "context_id": "6b08564c-5f88-83ea-adce-5aa67a4250e3",
+  "opened_at_utc": "2026-11-26T15:54:57Z",
+  "opened_via": "tools.view_image（完整 PNG）",
+  "image_version": "04_驿站空景_v005.png",
+  "image_sha256": "8c4bf3d73af9e68d802fbbe8a6f206df0b48758278ee3d521717b225ee32cde4",
+  "image_bytes": 1737759,
+  "image_dimensions_px": [
+    1670,
+    941
+  ],
+  "observations": [
+    "坐标以完整图左上为原点，近似像素。从左到右：x0–225 为单个玻璃进门，有一组拉手；x225–306 为实墙隔段；x306–454 为独立侧窗洞，窗有分格，窗下靠窗长板 x307–489、y381–461，放垂藤盆栽，靠窗可等候但无可辨识独立座椅。",
+    "x503–634、y192–435 是后左落地盆栽；x692–950、y299–437 是后墙前黑色工作台，台上有一台黑屏显示器，背后上方 x703–996 有两条壁架。",
+    "x964–1209、y339–464 是低矮木货架，左格一个无标纸箱。前景横贯 x500–1545、y476–795 为长服务台；画面右部 x1140–1493、y246–464 为悬挂透明挡板，有下缘递物开口，开口下 x1196–1421、y474–502 可见黑色平垫状物。",
+    "左右端及低架前方可见台后地面，前侧从左门经柜台左前侧接到整条柜台前的客区，低架在柜台后。整图未见人或人形复影、文字、号码、二维码、标识或气泡；不见马卡龙或成对剧情箱。"
+  ],
+  "outcome": "uncertain",
+  "issues": [
+    {
+      "category": "continuity_regression",
+      "location": "柜台右段后缘 x1196–1421、y474–502",
+      "observation": "画面有一块清晰的黑色平垫状物，前缘与木柜面交接；未见扫码器、包装等散置道具。画面无法确认平垫是固定的递物区构件还是放在柜面/柜面后沿的可移动物件，因此不能确认严格意义的柜面全空。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "空景是否有人、服装、人形复影或可核对的人体？",
+      "location": "完整画幅，包括门窗玻璃及挡板",
+      "observation": "只有室内物件、室外植被和高光；未见人物、人形倒影或服装。空景不要求核身份、服装或人体细节。",
+      "result": "pass"
+    },
+    {
+      "question": "有无可读字、号码、二维码、标识？",
+      "location": "全图；重点为显示器、箱面、门窗与挡板",
+      "observation": "显示器为黑屏，纸箱无印记，其余未见文字、号码、二维码或标识；验收 exact_text 为空。",
+      "result": "pass"
+    },
+    {
+      "question": "有无气泡或阅读顺序问题？",
+      "location": "全图",
+      "observation": "未见对白框、气泡或尾巴；无气泡阅读顺序。",
+      "result": "pass"
+    },
+    {
+      "question": "单门独窗与靠窗等候区域可区分吗？",
+      "location": "左部 x0–489",
+      "observation": "单个玻璃拉门与同一侧墙的单一分格式窗洞由实墙柱隔开，窗下有独立靠窗区域，未见第二个入口。",
+      "result": "pass"
+    },
+    {
+      "question": "顾客路线、员工通道是否可辨且低架没拦客路？",
+      "location": "前景地面、主柜台左端与台后地面",
+      "observation": "门口接柜前未被陈设切断的地面；柜台后有另一个可辨的地面带及端部余量，矮架处在后区，不挡门到柜前路线。没有证据表明两区有封闭门禁，验收也未要求门禁。",
+      "result": "pass"
+    },
+    {
+      "question": "能否用唯一面客工位核对小周本人右与右后？",
+      "location": "右段挡板下缘开口中心约 x1320；后区矮架约 x1087；工作台约 x821",
+      "observation": "整条柜台只有这一处挡板递物开口，可作为唯一清晰的面客工位标记。顾客站在前景、店员站在开口后并面向顾客时，店员右手对应图中向左；矮架正处在该位置的图左后方，工作台还在同一侧、贴后墙并更深入，依据柜台正背与透视关系，不是把画右当成店员右。画中无实际店员，此为指定面客朝向所决定的空间关系。",
+      "result": "pass"
+    },
+    {
+      "question": "柜面是否完全空？",
+      "location": "x500–1545、y474–580，重点右段开口下方",
+      "observation": "大面积浅木台面无散放物；右段开口下出现黑色平垫状矩形。无法确认它是固定设施还是放置物，故不能确认无条件全空。",
+      "result": "uncertain"
+    },
+    {
+      "question": "是否混入剧情箱或马卡龙；是否核对了画页？",
+      "location": "左格纸箱 x986–1046、y385–445；全图",
+      "observation": "仅一只低架上的无标纸箱，作为背景陈设符合允许项；未见剧情大小双箱或马卡龙。没有正式画页参与。",
+      "result": "pass"
+    }
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false
+}
