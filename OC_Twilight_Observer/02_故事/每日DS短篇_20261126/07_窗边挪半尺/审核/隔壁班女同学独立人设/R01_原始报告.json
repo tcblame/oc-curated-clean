@@ -1,0 +1,55 @@
+{
+  "batch_id": "DS20261126-07-STUDENT-B01",
+  "round": 1,
+  "reviewer": "sun_margin_neighbor_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "74095eddb194e10e27982504feaf3aa09cf5a7e98f9037051199823e5750713f",
+  "context_id": "6b087f62-9aac-83ea-b24a-6c9df939c0ea",
+  "context_evidence": "从本独立子代理 shell 读取 CODEX_THREAD_ID；继承会话上下文，但未见前轮审图或生产提示，未检索个人记忆或 KB。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "03_隔壁班女同学_v001.png",
+  "reviewed_at": "2026-11-26T18:50:16.092Z",
+  "evidence": {
+    "size_bytes": 1325734,
+    "dimensions_px": [1024, 1536],
+    "method": "stat -c %s 取字节数，ImageMagick identify 核 PNG 像素尺寸，sha256sum 核哈希；tools.view_image 实开整幅；同一 functions.exec 中在返回图时记录 new Date().toISOString()。",
+    "related_paths": ["03_隔壁班女同学_v001.png", "03_隔壁班女同学_验收.json", "独立审图回执字段.json"],
+    "coordinate_system": "原图左上为原点，以下为近似像素区域。",
+    "approved_identity_reference": null,
+    "coordinates": {
+      "upper_tie": [356, 91, 467, 193],
+      "lower_hair": [375, 162, 603, 293],
+      "outfit": [323, 273, 685, 1379],
+      "viewer_left_wrist_hand": [346, 769, 406, 878],
+      "viewer_right_wrist_hand": [635, 759, 687, 866],
+      "viewer_left_sock_and_shoe": [329, 1367, 469, 1518],
+      "viewer_right_sock_and_shoe": [521, 1350, 681, 1497],
+      "full_scan": [0, 0, 1023, 1535]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"],
+  "focus": "identity_outfit",
+  "observations": {
+    "identity_outfit": "黑色齐肩发，上层发束从侧后收至扎点并带短尾，下层发帘仍自然垂至双肩；无星夹。按文字身份特征验收，无批准身份图可做同脸比对。深蓝灰校服外套与长裤一致，双白短袜，同款浅灰系带低帮运动鞋。",
+    "anatomy_position": "单一女学生三分之四站姿，从头顶至双鞋均完整留边。两腕接袖口且双手清楚，手指自然放松，有视角叠合但未见结构异常。双脚分开，鞋底轮廓完整并各自接地，纵向错位与透视相容。",
+    "exact_text": "全幅无文字；拉链、纽扣、鞋带均不构成字样。",
+    "balloons_reading": "无气泡、尾线或格线；没有阅读顺序要求。",
+    "continuity_regression": "以当前验收作连续性基准，未见发型、服装、袜鞋或单人全身构图偏离；纯净浅灰底，无额外人物或道具。不据旧版作比较。"
+  },
+  "challenge_checks": [
+    {"question":"耳后短束会不会只是翘发，或实际是全扎／短发？","location":"x356–603 y91–293","observation":"上层明确拢到可辨扎点，短尾独立向外；其下仍有大面积独立发帘垂至肩线。","result":"pass"},
+    {"question":"可见发饰会不会是星夹，或把角色读成要求避开的短发造型？","location":"x356–625 y14–295","observation":"后侧扎点暗色，无星形标记；后颈至肩侧长发清晰。没有批准身份图，不主张能比较脸型。","result":"pass"},
+    {"question":"两套鞋袜是否有一侧被裤脚遮没、不同款或非指定颜色？","location":"x329–681 y1350–1518","observation":"双白袜均露出；双鞋浅灰、白底、系带、低帮，鞋面一致。","result":"pass"},
+    {"question":"双手或双鞋有没有出框、与衣服断开、粘连，或一脚悬空？","location":"x329–687 y759–1518","observation":"腕部连续接袖口，双手各有独立轮廓；两条裤腿对应两个独立脚部轮廓，双鞋之间留缝，各见底缘接地，无出框。","result":"pass"},
+    {"question":"衣鞋细节或背景有没有字、气泡、格线、第二人或道具？","location":"全幅 1024×1536","observation":"只见人物、衣鞋固有构件、素底与接地影；无指定禁项。","result":"pass"}
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

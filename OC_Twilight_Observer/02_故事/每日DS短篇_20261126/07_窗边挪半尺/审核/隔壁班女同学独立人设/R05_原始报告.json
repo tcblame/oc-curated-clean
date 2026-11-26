@@ -1,0 +1,122 @@
+{
+  "batch_id": "DS20261126-07-STUDENT-B01",
+  "round": 5,
+  "reviewer": "sun_margin_neighbor_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "74095eddb194e10e27982504feaf3aa09cf5a7e98f9037051199823e5750713f",
+  "context_id": "6b087ff7-ab74-83ea-8627-471feeed80c4",
+  "context_evidence": "在本子代理 shell 读取 CODEX_THREAD_ID；独立整图打开，无前轮结论。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "03_隔壁班女同学_v001.png",
+  "reviewed_at": "2026-11-26T18:52:50.900Z",
+  "evidence": {
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1325734,
+    "method": "tools.view_image 打开原图全幅；file 确认 RGB PNG 尺寸，stat 核尺寸，sha256sum 核哈希；坐标以原图左上角为原点，近似像素",
+    "related_paths": [
+      "03_隔壁班女同学_v001.png",
+      "03_隔壁班女同学_验收.json",
+      "独立审图回执字段.json"
+    ],
+    "approved_identity_references": [],
+    "regions": {
+      "head": [
+        355,
+        13,
+        624,
+        295
+      ],
+      "outerwear": [
+        325,
+        281,
+        685,
+        781
+      ],
+      "trousers": [
+        338,
+        745,
+        639,
+        1383
+      ],
+      "hands": [
+        [
+          347,
+          770,
+          406,
+          879
+        ],
+        [
+          636,
+          757,
+          688,
+          866
+        ]
+      ],
+      "feet": [
+        [
+          328,
+          1374,
+          470,
+          1517
+        ],
+        [
+          518,
+          1357,
+          683,
+          1495
+        ]
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": {
+    "identity_outfit": "黑色上层后侧扎起，下层发梢至肩，无星夹；深蓝灰运动校服外套和长裤，双白短袜，同款浅灰低帮运动鞋。当前材料无批准对照，不能确认与三位已有人物整体造型是否撞型。",
+    "anatomy_position": "唯一女性站姿，头顶至鞋底有留白；两腕、双手均可辨，双脚均完整、独立落地。",
+    "exact_text": "整图无文字或伪文字。",
+    "balloons_reading": "无气泡、尾巴、格线或阅读顺序问题。",
+    "continuity_regression": "未见可见规定特征回归或误加道具、背景人；跨角色身份区分证据不完整。"
+  },
+  "challenge_checks": [
+    {
+      "question": "是否散发、全扎、短发或误加星夹？",
+      "location": "x355–624/y13–295，重点 x355–455/y95–210 后扎处及 x375–592/y204–295 下层",
+      "observation": "上层后束及短束尾可见，下层仍落在肩颈，发面和束点无星夹。",
+      "result": "pass"
+    },
+    {
+      "question": "是否能排除与未央、短发友人、王婉撞型？",
+      "location": "x355–624/y13–295，结合全身 x325–688/y13–1517",
+      "observation": "可排除本图是完全短发或带星夹，但无批准身份图，也无三人的足够书面特征，不能排除整体相似或另一角色同样采用半扎齐肩发。",
+      "result": "uncertain"
+    },
+    {
+      "question": "是否左右服装/鞋袜错配，腕手或鞋底被裁切？",
+      "location": "x325–688/y281–1517",
+      "observation": "成套深蓝灰校服、两处白袜及同款低帮鞋；双腕双手和两鞋轮廓都有可读边界，远侧指部有正常视角重叠，鞋底靠近画底但未触边。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有误生文字、泡框、格线、道具或背景人物？",
+      "location": "全画幅 x0–1023/y0–1535，含外套胸部、鞋面和四周背景",
+      "observation": "仅人物及灰背景；鞋带、衣缝为服饰结构而非字或道具，无气泡或格线。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "uncertain"
+}

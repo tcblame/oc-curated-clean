@@ -1,0 +1,101 @@
+{
+  "batch_id": "DS20261126-07-STUDENT-B01",
+  "round": 8,
+  "reviewer": "sun_margin_neighbor_r8",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "4bfb40c0b7f7ceb8794c6a0750510ad9d21dc010d6ba4dffdefaebdf1337a990",
+  "context_id": "6b0880ce-4574-83ea-b489-90b75d4690dd",
+  "context_evidence": "实际 shell 获取 CODEX_THREAD_ID；本轮独立通读但启动继承上下文，有环境记忆，未检索/读记忆文件、KB、先前审图或生成提示。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "03_隔壁班女同学_v002.png",
+  "reviewed_at": "2026-11-26T18:56:21.652Z",
+  "evidence": {
+    "width_px": 1024,
+    "height_px": 1536,
+    "size_bytes": 1535990,
+    "method": "stat -c%s、sha256sum、ImageMagick identify；tools.view_image 原图整幅，UTC 在同 functions.exec cell 内临调用记录；三个指定对照均实际整图打开，坐标为各原图左上为原点的视觉估计。",
+    "related_paths": [
+      "03_隔壁班女同学_v002.png",
+      "03_隔壁班女同学_验收.json",
+      "独立审图回执字段.json",
+      "01_友人薄开衫_v001.png",
+      "02_王婉_v001.png",
+      "/workspace/scratch/4456b5005361/weiyang4k.png"
+    ],
+    "coordinates": "详见 challenge_checks；相对路径在批次目录。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": {
+    "identity_outfit": "上层沿头型向画面左后脑收束，扎点约(401,110)，短束外甩至约(365,187)；扎点下方有独立发幕，两侧黑色下层垂至肩线 y295–316，不是同一束；扎点及可见头发无星夹。深蓝灰拉链校服外套与同色长裤，露出白衬领。两脚各有白短袜，浅灰低帮系带鞋同鞋头、鞋侧拼片与浅色厚底；近远脚角度解释视觉差异。",
+    "anatomy_position": "腕自袖口接出、两只放松下垂的手在轮廓内清楚，部分指尖自然叠合；单人全身，头顶与两鞋均留边。两鞋底各有接地暗边，错步透视下 y 不同但未见悬空。",
+    "exact_text": "未见文字、字母、数字或可读标志；拉链、缝线、鞋带都附着衣鞋，不是文字。",
+    "balloons_reading": "只有浅灰无缝背景、人物与自然足底暗影，无气泡或阅读次序，无格线、背景人物和独立道具。",
+    "continuity_regression": "三张仅用于排除角色混同，并非本人的身份模板。三组比对均可用扎点、发束与下层、发色、发饰和服装区分（见反证）；当前无串角或相关验收项退化。"
+  },
+  "challenge_checks": [
+    {
+      "question": "是否只是全扎短马尾或齐颈散发？是否有星夹？",
+      "location": "当前 x355–611 y14–317",
+      "observation": "上层沿头型向画面左后脑收束，扎点约(401,110)，短束外甩至约(365,187)；扎点下方有独立发幕，两侧黑色下层垂至肩线 y295–316，不是同一束；扎点及可见头发无星夹。",
+      "result": "pass"
+    },
+    {
+      "question": "服装是否错色或袜鞋不配对？",
+      "location": "x324–683 y280–1379；x329–679 y1358–1515",
+      "observation": "深蓝灰拉链校服外套与同色长裤，露出白衬领。两脚各有白短袜，浅灰低帮系带鞋同鞋头、鞋侧拼片与浅色厚底；近远脚角度解释视觉差异。",
+      "result": "pass"
+    },
+    {
+      "question": "双腕手、头顶双鞋是否被裁，是否有单脚悬空？",
+      "location": "x350–403 y772–875、x638–684 y758–861；头顶约 y14；鞋底 y1490/1514",
+      "observation": "腕自袖口接出、两只放松下垂的手在轮廓内清楚，部分指尖自然叠合；单人全身，头顶与两鞋均留边。两鞋底各有接地暗边，错步透视下 y 不同但未见悬空。",
+      "result": "pass"
+    },
+    {
+      "question": "是否藏有字、标志或拟字？",
+      "location": "全图，重点袖胸裤侧、鞋面及四周",
+      "observation": "未见文字、字母、数字或可读标志；拉链、缝线、鞋带都附着衣鞋，不是文字。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有空白气泡、气泡尾、格线、背景人、道具？",
+      "location": "全图 x0–1023 y0–1535",
+      "observation": "只有浅灰无缝背景、人物与自然足底暗影，无气泡或阅读次序，无格线、背景人物和独立道具。",
+      "result": "pass"
+    },
+    {
+      "question": "与短发友人混同？",
+      "location": "当前头 x355–611 y14–317、上装裤装；01 图头 x414–669 y26–274、衣裙 x347–720 y270–976",
+      "observation": "友人为偏灰紫棕齐颌短波波，无扎点、无星夹，灰蓝扣式薄开衫、浅衬衣、深百褶裙；当前为黑色后脑半扎、短束加独立披肩下层，无星夹，深蓝灰拉链外套和长裤。",
+      "result": "pass"
+    },
+    {
+      "question": "与王婉混同？",
+      "location": "当前头 x355–611 y14–317、上装裤装；02 图头 x387–607 y14–287、衣裤 x292–710 y244–1384",
+      "observation": "王婉为棕黑偏暖，后颈附近较低扎点，单束马尾垂到肩旁，少量脸侧碎发但无分开的散落肩长下层，无星夹；青蓝白边夹克配深裤。当前黑色后脑较高半扎有短束加散落肩长下层，无星夹，上下均深蓝灰。",
+      "result": "pass"
+    },
+    {
+      "question": "与未央混同？",
+      "location": "当前同上；未央三视图重点侧视头 x1715–2220 y43–665、正视衣装 x548–1320 y425–1210",
+      "observation": "两者均黑发，但未央头顶高马尾，扎点金色星形饰件、长波浪整束过肩，无相同披肩下层；米色开衫、红领结、蓝格裙、黑长袜和棕鞋。当前后脑半扎、短束加齐肩散层、无星夹，深蓝灰运动校服与白短袜浅灰低帮鞋。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

@@ -1,0 +1,137 @@
+{
+  "batch_id": "DS20261126-07-STUDENT-B01",
+  "round": 6,
+  "reviewer": "/root/sun_margin_neighbor_r6",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "4bfb40c0b7f7ceb8794c6a0750510ad9d21dc010d6ba4dffdefaebdf1337a990",
+  "context_id": "6b088059-34d4-83ea-bda3-d865720350cb",
+  "context_evidence": "当前独立子代理；通过 shell 直接读取 CODEX_THREAD_ID。审图仅使用当前图、验收、回执字段与获准的区别对照，未读历史审图或生成提示词。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:54:23.314Z",
+  "evidence": {
+    "path": "03_隔壁班女同学_v002.png",
+    "size_bytes": 1535990,
+    "width": 1024,
+    "height": 1536,
+    "method": "file 核对 PNG 尺寸、wc -c 核对字节、sha256sum 核对哈希；tools.view_image 打开整图与全部对照，打开后同一 functions.exec 单元用 new Date().toISOString() 实测 UTC。坐标为各原图近似像素，以左上为原点。",
+    "related_paths": [
+      "03_隔壁班女同学_验收.json",
+      "独立审图回执字段.json",
+      "01_友人薄开衫_v001.png",
+      "02_王婉_v001.png",
+      "../../weiyang4k.png"
+    ],
+    "comparison_role": "只核对不同人物轮廓，不继承这些人物的身份或配饰。",
+    "coordinates": {
+      "full_body": [
+        324,
+        15,
+        685,
+        1514
+      ],
+      "upper_tie": [
+        362,
+        93,
+        447,
+        195
+      ],
+      "loose_shoulder_layer": [
+        380,
+        163,
+        593,
+        314
+      ],
+      "hands": [
+        [
+          348,
+          773,
+          405,
+          875
+        ],
+        [
+          637,
+          760,
+          685,
+          862
+        ]
+      ],
+      "shoes": [
+        [
+          329,
+          1371,
+          467,
+          1514
+        ],
+        [
+          521,
+          1359,
+          680,
+          1492
+        ]
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": {
+    "identity_outfit": "冷黑齐肩发；上层发束向画面左后的收束点集中并形成短尾，下层两侧直落肩头，黑色收束处无星夹。深蓝灰拉链外套同色长裤，白短袜和同款浅灰系带低帮鞋。",
+    "anatomy_position": "单人，头顶到鞋底均在画框内，两腕均接袖口，两手自然垂落，指缘可区分而局部随姿势重叠；双鞋各自完整落在地面，画面右鞋稍靠后。",
+    "exact_text": "全图无文字；白衬衫按钮、拉链、衣裤边条与鞋带均为服饰结构。",
+    "balloons_reading": "素灰背景，无有字或无字气泡、气泡尾、格线、背景人或道具，无需阅读顺序。",
+    "continuity_regression": "和三位对照的扎位、发尾结构及服装有独立区别；三分之四视角让远边衣条与发束投影不完全对称，但未见结构丢失或换人。"
+  },
+  "challenge_checks": [
+    {
+      "question": "上短尾与下层齐肩披发是否确实分层，而不是短发或单马尾？",
+      "location": "当前 x362–610,y15–315，束点约(402,116)，肩端约(395,294)、(580,304)",
+      "observation": "后上层有收拢、向外伸的短尾；下层大片连续发丝经过耳后延伸到两肩，非短尾投影。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误作薄开衫友人？",
+      "location": "当前头肩 x362–610,y15–315 与衣裤 x324–683,y286–1378；01 对照头发 x414–668,y28–274、开衫及裙 x346–719,y276–975",
+      "observation": "友人为偏紫灰无束下颌波波头，无可见星夹，浅灰蓝纽扣薄开衫配深百褶裙；当前发色冷黑、束点与齐肩下层以及同色拉链外套与长裤均不同。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误作同穿运动服的王婉？",
+      "location": "当前束点约(402,116)、肩端约(580,304)、夹克 x324–683,y286–775；02 对照低扎约(431,166)，单尾 x386–465,y158–288、夹克 x291–710,y244–744",
+      "observation": "王婉暖棕深发，耳后偏低的单尾下垂，未见星夹；湖蓝外套配深裤，圆领内搭与较厚的运动鞋区别明显。当前短半束与披肩底层分明，穿深蓝灰同色套装和白翻领内搭；不是正侧角度造成的区别。",
+      "result": "pass"
+    },
+    {
+      "question": "是否混入未央的深发和身份配件？",
+      "location": "当前 x362–610,y15–315及 x324–683,y286–1378；weiyang4k 侧面扎点/金星 x1940–2025,y74–170、长卷尾 x1978–2208,y48–665；正面红领结及奶油外套和格裙 x670–1141,y477–1205",
+      "observation": "两者虽深发，未央扎于头顶，金星显眼，卷尾过肩至背，搭红领结、奶油开衫、蓝格裙、深长袜与皮鞋；本图没星夹，位置更低、尾短且有独立齐肩披发层，运动套装亦不继承。",
+      "result": "pass"
+    },
+    {
+      "question": "边缘、关节或双鞋是否缺失，疑似异样是否属于机位？",
+      "location": "头顶约(500,15)，腕手 x348–405,y773–875 / x637–685,y760–862，两鞋 x329–467,y1371–1514 / x521–680,y1359–1492",
+      "observation": "头顶与鞋尖未出框；掌指有正常叠压但腕手连续完整，两鞋轮廓、系带、鞋底成对且独立，前后错位与三分之四站姿一致。",
+      "result": "pass"
+    },
+    {
+      "question": "线条被误认作字、气泡或道具？",
+      "location": "全幅 x0–1023,y0–1535，尤其领口 x474–603,y260–393与鞋 x329–680,y1388–1514",
+      "observation": "领口小形状为纽扣或拉链件，鞋部线条为鞋带与拼接；背景无额外形体、标识、文字、气泡或格线。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

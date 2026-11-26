@@ -1,0 +1,152 @@
+{
+  "batch_id": "DS20261126-07-STUDENT-B01",
+  "round": 7,
+  "reviewer": "sun_margin_neighbor_r7",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "4bfb40c0b7f7ceb8794c6a0750510ad9d21dc010d6ba4dffdefaebdf1337a990",
+  "context_id": "6b088090-5580-83ea-8326-3e414f7310f1",
+  "context_evidence": "当前独立子代理的实际 CODEX_THREAD_ID 由命令环境读取。收到任务与通用上下文；没有查阅历史评审、记忆文件、KB、制作提示词或同人身份模板。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:55:17.582Z",
+  "evidence": {
+    "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/03_隔壁班女同学_v002.png",
+    "byte_size": 1535990,
+    "width_px": 1024,
+    "height_px": 1536,
+    "method": "stat -c %s、ImageMagick identify、sha256sum 核验原文件；tools.view_image 打开当前原图整幅，UTC 在同一 functions.exec 调用内临打开前由 new Date().toISOString() 记录。实际目视三张获准对照，仅用于分辨不同人物。坐标为目标原图左上角起算的约略像素范围。",
+    "related_paths": [
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/03_隔壁班女同学_验收.json",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/独立审图回执字段.json",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/01_友人薄开衫_v001.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/02_王婉_v001.png",
+      "/workspace/scratch/4456b5005361/weiyang4k.png"
+    ],
+    "coordinates": {
+      "tie": [
+        402,
+        114
+      ],
+      "short_tied_tail": [
+        375,
+        188
+      ],
+      "shoulder_length_loose_ends": [
+        [
+          403,
+          300
+        ],
+        [
+          481,
+          313
+        ],
+        [
+          575,
+          311
+        ]
+      ],
+      "left_and_right_hands": [
+        [
+          348,
+          771,
+          405,
+          875
+        ],
+        [
+          637,
+          761,
+          685,
+          861
+        ]
+      ],
+      "left_and_right_shoes": [
+        [
+          328,
+          1399,
+          466,
+          1515
+        ],
+        [
+          521,
+          1388,
+          680,
+          1494
+        ]
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": {
+    "identity_outfit": "黑色齐肩半扎两层清楚，无星夹；深蓝灰运动校服套装、双白短袜、同款浅灰低帮运动鞋齐全。",
+    "anatomy_position": "单人完整立姿，腕手可读，两脚分别落地，近远差为透视。",
+    "exact_text": "无任何可见文字。",
+    "balloons_reading": "无气泡、格线或气泡顺序；无背景人和道具。",
+    "continuity_regression": "用头发长度、色调、扎点及衣装逐一与三名异角色反证，当前图保持独立识别。"
+  },
+  "challenge_checks": [
+    {
+      "question": "是否其实是全扎马尾、短发或披发，或误有星夹？",
+      "location": "x356–611,y14–315",
+      "observation": "上层发束从头顶向画面左后方拢至约(402,114)，并有独立短小束尾向左下伸到约(375,188)；下层并未随之上拢，在耳后与颈侧成片直落到两肩，末端约 y301–314，既非全扎亦非纯披。发色是冷调近黑，束点及发面未见星夹。",
+      "result": "pass"
+    },
+    {
+      "question": "是否与短发友人混同？",
+      "location": "目标 x356–611,y14–315 和 x324–681,y280–1378；对照相应头部及服装",
+      "observation": "友人为灰紫调耳下至下颌/颈上的短波波，无扎点，穿灰蓝薄开衫与深色百褶裙；目标为近黑齐肩半扎，穿深蓝灰拉链运动校服长裤套装。",
+      "result": "pass"
+    },
+    {
+      "question": "是否与王婉混同？",
+      "location": "目标 x356–611,y14–315 和 x324–681,y280–1378；对照相应头部及服装",
+      "observation": "王婉为暖深棕、后颈较低处扎起的较长单马尾，发梢落至肩颈一侧，另一侧没有独立垂肩的披发层；其明亮青蓝上衣配深裤。目标黑发短束尾的扎点在后脑而不是后颈，下层两侧披至肩，外套与长裤均为深蓝灰。",
+      "result": "pass"
+    },
+    {
+      "question": "是否与未央混同？",
+      "location": "目标 x356–611,y14–315 和 x324–681,y280–1378；对照三视图的头、背和衣装",
+      "observation": "两人同属黑发，发色不是区分依据。未央是头顶高扎带金星的长卷马尾，发束越过肩线垂入背部；奶油色开衫、红结、格裙、深长袜及棕色乐福鞋也明显不同。目标后脑半扎、肩长下层和深色长裤运动套装均可区分。",
+      "result": "pass"
+    },
+    {
+      "question": "校服、两只袜及两只鞋是否漏画或错款？",
+      "location": "外套约 x324–681,y280–781；长裤 x338–634,y741–1379；袜鞋 x328–680,y1354–1515",
+      "observation": "外套拉链、袖侧条和深蓝灰长裤可辨，双袜均为白短袜。双鞋的浅灰多片鞋面、鞋带、低帮口与浅色同型鞋底一致，近远视角只改变轮廓和长度。",
+      "result": "pass"
+    },
+    {
+      "question": "有无裁切、异常遮挡、手腕断接、脚合并或悬空？",
+      "location": "头顶 y14；双手 x348–405,y771–875／x637–685,y761–861；双脚 x328–466,y1399–1515／x521–680,y1388–1494",
+      "observation": "仅一人，头顶和脚底均留白。两腕从各自袖口伸出，手及自然并拢/微屈的手指可辨；双小腿接各自袜鞋，两鞋不碰叠，完整鞋底各有贴地暗边，远脚在画面较高符合视角，并非抬脚。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有文字、水印、标识或拟声字？",
+      "location": "全幅 x0–1023,y0–1535，另核胸口、裤侧、鞋面",
+      "observation": "未见文字、数字、水印或拟声；拉链、袖条和鞋带均为服饰线条。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有对白气泡、阅读顺序冲突、格线、背景人或道具？",
+      "location": "全幅 x0–1023,y0–1535，重点核两边空场及画面四角",
+      "observation": "浅灰空场仅一位人物，无气泡和尾指，阅读顺序不适用；无格线、背景人或道具。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

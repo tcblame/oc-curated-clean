@@ -1,0 +1,72 @@
+{
+  "batch_id": "DS20261126-07-STUDENT-B01",
+  "round": 2,
+  "reviewer": "sun_margin_neighbor_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "74095eddb194e10e27982504feaf3aa09cf5a7e98f9037051199823e5750713f",
+  "context_id": "6b087f89-be14-83ea-af98-188ee59d50fd",
+  "context_evidence": "当前子代理执行 shell 直接读取 CODEX_THREAD_ID，并在同一 functions.exec 调用以 new Date().toISOString() 记录实际整图打开时间。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:50:54.393Z",
+  "evidence": {
+    "image_path": "03_隔壁班女同学_v001.png",
+    "acceptance_path": "03_隔壁班女同学_验收.json",
+    "schema_path": "独立审图回执字段.json",
+    "approved_identity_reference": null,
+    "bytes": 1325734,
+    "width": 1024,
+    "height": 1536,
+    "method": "sha256sum、wc -c、ImageMagick identify 核验；tools.view_image 实际开原图整幅；ImageMagick 对双腕及手 (340,740)-(695,885) 作 300% 局部复核。坐标以原图左上为原点。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": {
+    "identity_outfit": "(360,14)-(625,295) 黑色上层半扎，画面左后见束发，下层散发保留肩长；未见星夹。深蓝灰拉链校服外套配同色裤，两侧可见白短袜，同款浅灰低帮系带鞋。无批准身份图，仅按文字特征审查，不作跨图脸模认定。",
+    "anatomy_position": "全幅仅一人，头顶至两鞋完整在画内；双袖口均见腕与手，手指自然重叠，四肢连接可循。画面左鞋约 (330,1400)-(467,1515)，右鞋约 (520,1387)-(680,1494)，两鞋分离、鞋底完整且站姿一致，无踮脚或漂浮迹象。",
+    "exact_text": "全幅无文字、字形标识或字幕。",
+    "balloons_reading": "无气泡、尾线、格线或阅读顺序问题。",
+    "continuity_regression": "仅依本轮验收逐项核对；灰色空背景中无其他人物或道具，服装配对及角色特征一致。未拿旧稿或旧结论作证据。"
+  },
+  "challenge_checks": [
+    {
+      "question": "画面左右两腕是否截断或一只手被裤腿吞没？",
+      "location": "(340,740)-(695,885)",
+      "observation": "放大后两腕分别连入袖口，左右手都有独立连续轮廓；左手靠近裤腿但肤色边界完整，指缘随侧转重叠；右手拇指与弯曲四指可区分，未见多手或异常分叉。",
+      "result": "pass"
+    },
+    {
+      "question": "鞋底高低是否实际漏脚、悬空或被画框裁切？",
+      "location": "(325,1350)-(690,1535)",
+      "observation": "两条裤腿分别接白短袜与同款灰鞋，独立鞋底连续，鞋底高低与站位前后相符，均有画框余量。",
+      "result": "pass"
+    },
+    {
+      "question": "是否只是短马尾而没有肩长散发，或混入星夹？",
+      "location": "(355,14)-(630,305)",
+      "observation": "后上方有小束发，束发下有独立长发覆盖颈后并下至肩位；未见星夹。",
+      "result": "pass"
+    },
+    {
+      "question": "空背景或服装是否出现文字、气泡、格线、其他人或道具？",
+      "location": "全幅，含人物两侧与服装",
+      "observation": "灰底空白，仅有单人及其服饰。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

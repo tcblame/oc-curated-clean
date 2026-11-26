@@ -1,0 +1,87 @@
+{
+  "batch_id": "DS20261126-07-STUDENT-B01",
+  "round": 3,
+  "reviewer": "sun_margin_neighbor_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "74095eddb194e10e27982504feaf3aa09cf5a7e98f9037051199823e5750713f",
+  "context_id": "6b087fb1-b100-83ea-9964-d28a7207b0f4",
+  "context_evidence": "当前子代理执行环境直接读取 CODEX_THREAD_ID。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:51:36.349Z",
+  "evidence": {
+    "size": {
+      "width_px": 1024,
+      "height_px": 1536,
+      "bytes": 1325734
+    },
+    "method": "stat -c %s、sha256sum 与 identify 校验；tools.view_image 打开完整原图，返回后同一 functions.exec 以 new Date().toISOString() 采样 UTC；坐标为原图左上原点近似像素。",
+    "related_paths": [
+      "03_隔壁班女同学_v001.png",
+      "03_隔壁班女同学_验收.json",
+      "独立审图回执字段.json"
+    ],
+    "coordinates": "见 challenge_checks"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": {
+    "identity_outfit": "上层在后侧扎束，下层披到肩，未见星夹。深蓝灰校服外套和长裤，两只白短袜，双鞋同为浅灰系带低帮运动鞋。无批准身份图，仅核对文字规定，不宣称与其他角色图作过比对。",
+    "anatomy_position": "仅一位女性，头顶至两鞋完整，双腕从袖口伸出，双手可辨，双鞋分开落地。画面左右鞋底高度差与站姿透视一致，非悬空。",
+    "exact_text": "未见文字、数字、字母、可读标识或水印；领口的小圆形为纽扣，细长线为拉链和衣缝，鞋面斜横线为鞋带及鞋面接缝。",
+    "balloons_reading": "浅灰背景上未见气泡轮廓、尾尖、格线或任何需排序阅读的元素。",
+    "continuity_regression": "无背景人及道具，双手空着；可见服饰与发型未发现与本版验收冲突。未使用往期画面或判定。"
+  },
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "半扎是否误作全扎或短发？是否有星夹或错配鞋袜？",
+      "location": "头发 x≈358–623 y≈14–300；身装 x≈324–685 y≈280–1380；鞋袜 x≈329–681 y≈1357–1515",
+      "observation": "上层在后侧扎束，下层披到肩，未见星夹。深蓝灰校服外套和长裤，两只白短袜，双鞋同为浅灰系带低帮运动鞋。无批准身份图，仅核对文字规定，不宣称与其他角色图作过比对。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "袖口是否掩没一只手，或鞋被裁切、重叠？",
+      "location": "头顶 y≈14；左手腕手 x≈348–404 y≈770–876；右手腕手 x≈635–687 y≈759–865；鞋 x≈329–467、521–681 y≈1388–1515",
+      "observation": "仅一位女性，头顶至两鞋完整，双腕从袖口伸出，双手可辨，双鞋分开落地。画面左右鞋底高度差与站姿透视一致，非悬空。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "拉链、纽扣、胸口、裤侧、鞋面或空白处有无误读为字的可辨笔画、标识或水印？",
+      "location": "全幅 x=0–1023 y=0–1535；领口至拉链 x≈515–585 y≈284–755；鞋面 x≈335–678 y≈1387–1490",
+      "observation": "未见文字、数字、字母、可读标识或水印；领口的小圆形为纽扣，细长线为拉链和衣缝，鞋面斜横线为鞋带及鞋面接缝。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "灰背景中是否藏有空白气泡、尾尖或格线？",
+      "location": "全幅，尤其人物两侧 x≈0–320、690–1023",
+      "observation": "浅灰背景上未见气泡轮廓、尾尖、格线或任何需排序阅读的元素。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否误加入另一人、道具或与文字规定冲突的特征？",
+      "location": "全图外缘、双手周围 x≈320–710 y≈740–900、鞋周 x≈315–700 y≈1350–1535",
+      "observation": "无背景人及道具，双手空着；可见服饰与发型未发现与本版验收冲突。未使用往期画面或判定。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
