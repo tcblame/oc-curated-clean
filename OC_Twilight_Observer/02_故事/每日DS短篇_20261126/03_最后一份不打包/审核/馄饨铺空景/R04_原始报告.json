@@ -1,0 +1,35 @@
+{
+  "context_id": "6b0867b8-085c-83ea-bbbb-4ecd5c88d0d6",
+  "opened_at_utc": "2026-11-26T17:09:17Z",
+  "opened_via": "tools.view_image",
+  "image_version": "04_馄饨铺空景_v001.png",
+  "image_sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e",
+  "image_width_px": 1672,
+  "image_height_px": 941,
+  "image_bytes": 2223120,
+  "observations": [
+    "按左至右描述，坐标为整图左上原点的近似像素：x=0–360，左前店门，半透明条帘在顶部导轨独立悬挂并延至门槛；透过多条纵向条片可见外部亮部与地面，入门右侧连接前厅。",
+    "x=358–639，左中近景小灶与上方排烟罩；灶台约y=343–775，正面金属外沿、两旋钮、下方空搁架及上方两口灶锅可辨。门框不挡住临走道的灶具外沿。",
+    "x=640–1119，中央从前厅地砖向后延伸；后厨入口约x=859–1119、y=110–510。远景门内左侧约x=906–1024、y=269–456为带弯嘴龙头、盆体和下水管的小水池，右侧约x=1031–1104、y=293–331为台上铁丝沥水架。桌子的左侧留有至门口的通路。",
+    "x=868–1433，右前景有一张空木桌和两张各有独立座面与腿架的红塑凳；一张下缘被画幅截到（x=997–1216），另一张在桌右（x=1220–1433），无需把桌腿或倒影计作第二张凳。",
+    "x=1100–1662，右中远景为较深处空木柜台，柜下x=1290–1403可见两层敞口储物。最右x=1400–1662的浅色卧式冰柜带闭合盖缝、把手及低位通风格，顶面无物，无字，不占中央动线。"
+  ],
+  "outcome": "pass",
+  "issues": [],
+  "challenge_checks": [
+    {"question":"identity_outfit：是否有人、服饰或疑似人形倒影？","location":"整幅，重点左门条帘、灶具金属面、地砖亮斑、后厨阴影和冰柜","observation":"条帘后明暗与条片、门外背景一致；地面是散斑自然光。未见可辨头身四肢、服装或人物倒影。","result":"pass"},
+    {"question":"anatomy_position：是否误把前厅物件当人体，或有摆位遮断门与走道？","location":"左门槛、中央地砖、右前桌凳及远处后厨门","observation":"无人物可作人体检查；桌凳均偏右，凳面和腿架是硬质家具结构，左侧可连入中央过道，未封门。","result":"pass"},
+    {"question":"exact_text：整幅是否出现文字、拟字、标牌、二维码或页码？","location":"门框/悬挂件、墙面、柜台/冰柜、后厨及四边角","observation":"未见字形或信息牌；冰柜低位短横是并排通风槽，上侧凹处为把手，地面与墙面线条是拼缝。验收要求的确切文字为空。","result":"pass"},
+    {"question":"balloons_reading：是否混入对白气泡、旁白框或正式页分格？","location":"整幅含顶部吊灯、墙面门洞、画面四边","observation":"无气泡、尾尖、旁白框、分格线；吊灯椭圆亮面连接灯罩和吊线，门洞矩形为建筑结构。","result":"pass"},
+    {"question":"continuity_regression：门帘是否为独立半透明软条、小灶台外沿是否真实可接近？","location":"x=0–639，左门和门右小灶","observation":"可见多条分离的纵向条片、上端固定件、错开的自由下端和透过条片的室外背景，不是密闭整片门板。灶台正面有连续厚金属外沿及其侧缘，紧邻地面通道。两口锅属灶具背景，不见剧情盒盖或餐具。","result":"pass"},
+    {"question":"continuity_regression：是否确有双红凳、空柜面与可见储物、独立闭合冰柜且不阻路？","location":"x=868–1662，右前桌凳与右中柜台","observation":"一桌两独立红塑凳，近凳底部出画但座面和腿架可辨。木柜台顶部空置，下有敞开分层储物格；最右卧式冰柜有闭盖缝和通风格，不是水池，也未伸到中央通道。","result":"pass"},
+    {"question":"continuity_regression：后厨路径是否连续，能否分辨小水池和沥水架？","location":"中央桌左侧地砖至x=859–1119后厨门，门内水池和右台面","observation":"中央后向地砖与后厨门槛贯通。门内水池有龙头、金属盆口和下水结构，右台面有单独的线篮沥水架，不是冰柜或灶台。只核验空景实体，不推断洗碗、递物、角色数量或对白。","result":"pass"}
+  ],
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false
+}

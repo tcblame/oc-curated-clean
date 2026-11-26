@@ -1,0 +1,72 @@
+{
+  "context_id": "6b0867eb-953c-83ea-8cb9-b73ffa6640f9",
+  "opened_at_utc": "2026-11-26T17:10:08Z",
+  "opened_via": "tools.view_image（直接打开原始PNG全幅）",
+  "image_version": "04_馄饨铺空景_v001.png",
+  "image_sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e",
+  "image_dimensions": {
+    "width": 1672,
+    "height": 941
+  },
+  "image_bytes": 2223120,
+  "observations": [
+    "坐标均为以原图左上为原点的近似像素。左侧 x=0–320 是独立竖条的半透明塑料帘，条底错落，能透见室外光景；门框内侧紧邻不锈钢灶，灶面外沿及前缘完整显露。",
+    "画面前厅 x=865–1435、y=525–940 有一张木桌和两个不同位置的红色塑料凳；较近凳腿越出画幅但座面与凳体可分辨。左侧门槛经桌左、灶右的连续地砖通往后方门洞。",
+    "右中柜台顶面未摆物，前面下部可见两格开放储物；右侧白色卧式冰柜上盖闭合且不占中央走道。",
+    "后厨门洞内左边是不锈钢小水池，见弯颈龙头、盆体和下水结构；右边是独立的空金属沥水架。",
+    "仅有固定设施、桌凳、灶上带盖烹调用锅具；未见人物或可辨人形反光，未见可辨剧情盒盖与独立餐具。"
+  ],
+  "outcome": "pass",
+  "issues": [],
+  "challenge_checks": [
+    {
+      "question": "半透明帘是否只是一整片玻璃？灶外沿是否不可辨或遮蔽入口？",
+      "location": "x=0–635；入口与地砖在画幅左下至中部",
+      "observation": "逐条挂装、重叠边界与错落下缘可见；灶沿连续且裸露，门帘至中部的地砖通行带没有硬家具阻断。",
+      "result": "pass"
+    },
+    {
+      "question": "前厅是否只有一个凳或桌凳挡门？",
+      "location": "x=865–1435，y=525–940",
+      "observation": "桌前与桌右的红凳有各自座面和腿部间隙，前凳出框仍不妨碍识别；家具位于门与中央行走带右侧。",
+      "result": "pass"
+    },
+    {
+      "question": "柜台顶上是否有物、下部只是实板？冰柜是否敞开、带标记或堵路？",
+      "location": "x=1100–1665，y=355–725",
+      "observation": "台顶看见连续木纹和折形边缘，无摆件；下有两格明暗分明的开口空间；冰柜闭盖、外观无可辨标签，靠右摆在柜台边。",
+      "result": "pass"
+    },
+    {
+      "question": "后厨是否真的能从前厅通达，水池会否与冰柜或炉灶混淆、沥水架会否只是水槽纹理？",
+      "location": "中央走道与 x=855–1120、y=110–510 门洞",
+      "observation": "地砖连到开门洞；后厨水盆有龙头、前盆壁与下水，紧邻右侧台面上的空网状筐架，二者有各自边界，且分别远离前厅灶和冰柜。",
+      "result": "pass"
+    },
+    {
+      "question": "反光或剪影是否带来人物、衣着与肢体误读？是否露出剧情盒盖或餐具？",
+      "location": "全幅；重点看门帘、金属器件、桌面与搁架",
+      "observation": "门帘仅有环境光、树影和反射，金属无可辨人形；灶上圆盖有锅柄和锅体可对照，属于烹调用锅盖；未见剧情盒盖、独立餐具或人物。角色衣着和解剖不适用于空景。",
+      "result": "pass"
+    },
+    {
+      "question": "是否混入文字、拟字、页码、二维码、气泡或分格，或把物理线条误认成文字/阅读对象？",
+      "location": "全幅四缘及门墙、冰柜、木纹和地砖",
+      "observation": "只见该单一室内空镜中的实体边线、纹理和反光，无可辨字、页码、二维码、气泡及正式画格边界；exact_text=[]，无阅读顺序对象。",
+      "result": "pass"
+    }
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false
+}

@@ -1,0 +1,40 @@
+{
+  "context_id": "6b086741-4f64-83ea-8cfb-762a6700e0d9",
+  "opened_at_utc": "2026-11-26T17:07:20Z",
+  "opened_via": "tools.view_image 原PNG整幅；UTC紧邻整图查看后采集",
+  "image_version": "04_馄饨铺空景_v001.png",
+  "image_sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e",
+  "image_byte_size": 2223120,
+  "image_dimensions_px": {"width":1672,"height":941},
+  "observations": [
+    "坐标为全图左上原点近似像素框，按设施主区从左到右记录。",
+    "x=0–357，y=0–940：左入口有木门框和多条独立半透明竖塑料条；各有竖边、错落底端及顶部独立固定点，透出室外，不是一整块玻璃。门槛接前厅地砖。",
+    "x=358–638，y=0–775：门旁排烟罩及不锈钢双炉小灶，灶上两口带盖锅，锅是灶台用具；朝前厅的金属外沿、前脸旋钮、下部格栅可辨，外沿前无阻挡。",
+    "x=620–875，y=500–940：灶右、桌左为连续通行地砖，连接门槛、前厅和后厨口前。",
+    "x=860–1119，y=109–511：中后方木框后厨开口，左侧有向内打开的门扇，门道没有封住；开口内 x=905–1023，y=269–456 为龙头和独立不锈钢小水池，右邻 x=1022–1106，y=292–458 为独立工作台和线框沥水架。",
+    "x=867–1434，y=525–940：前景一张小木桌，前侧、右侧各一张红色塑料凳；靠前凳底端出框但与右凳可分别辨认。桌凳未堵左门或走道。",
+    "x=1100–1540，y=359–615：右后木柜台台面空白，下部 x=1290–1402，y=431–597 可见开放式双层储物格；右边部分被冰柜遮挡，不妨碍辨认。",
+    "x=1400–1662，y=411–727：靠右墙为盖合拢的浅色卧式冰柜，面板空白可见底部散热格；没有压到左侧通道。",
+    "全幅没有看到人物、人形反光、剧情盒盖、餐具、文字或拟字、二维码、气泡、正式页分格或页码；两只锅盖不是剧情盒盖。只确认无人环境结构，不认定任何后续画格的动作、角色数量、道具使用或对白。"
+  ],
+  "outcome": "pass",
+  "issues": [],
+  "challenge_checks": [
+    {"question":"identity_outfit：是否确实无人、无人形反光？","location":"全图，尤其左帘和不锈钢表面","observation":"只见室外透景、光斑与材质明暗，未见人物轮廓或服装。","result":"pass"},
+    {"question":"anatomy_position：顾客前厅及后厨路径是否被设施阻断？","location":"左门槛、灶台外沿、桌左侧地砖及木框开口","observation":"门槛接前厅；灶沿暴露于前厅，桌凳靠右，连续可见的地砖引到后厨。无人物可核解剖，不以空景证明动作。","result":"pass"},
+    {"question":"exact_text：有无文字、拟字、二维码、页码？","location":"全图、冰柜与柜台、墙门","observation":"无可辨文本或拟字、二维码、页码，符合 exact_text 空数组。","result":"pass"},
+    {"question":"balloons_reading：有没有对话泡、阅读线索或正式页分格？","location":"全图","observation":"单幅空景，无气泡、对白或漫画分格。","result":"pass"},
+    {"question":"continuity_regression：左门是独立软塑料长条而非单块玻璃吗？","location":"x=0–357，y=0–940","observation":"有多条从独立挂点垂下的半透明长条，条间边和各自底端清楚。","result":"pass"},
+    {"question":"continuity_regression：有可接近小灶外沿、小桌和两把红塑料凳吗？","location":"左侧灶台及前景桌凳","observation":"灶前金属外沿开放，一桌两红凳可分辨且不挡门。","result":"pass"},
+    {"question":"continuity_regression：柜台台面、下储物和旁边冰柜是否各自清楚且不挡通道？","location":"右后柜台及右端冰柜","observation":"空台面、台下可见两层储物、台旁闭合无字冰柜，主要行走带在设施左侧。","result":"pass"},
+    {"question":"continuity_regression：通后厨的开口、小水池、沥水架是否分别可识别？","location":"中后方开口内","observation":"开口贯通地面；内左是带龙头和深盆的小池，内右是台面上独立线框沥水架。","result":"pass"},
+    {"question":"continuity_regression：有没有提前放入剧情盒盖、餐具或让空景充当动作证据？","location":"灶面、前厅桌面、柜台、后厨","observation":"只见灶上常设带盖锅及空沥水架，桌柜无物；没有剧情盒盖或餐具，不以此认定任何画格动作。","result":"pass"}
+  ],
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false
+}
