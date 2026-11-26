@@ -1,0 +1,47 @@
+{
+  "round": 1,
+  "context_id": "6b07f270-0a10-83e8-9790-c73cf6459002",
+  "context_source": "worker read actual CODEX_THREAD_ID",
+  "canonical_task": "/root/blackboard_p01_r1",
+  "time": "2026-11-26T08:48:55.190389158Z",
+  "time_basis": "view_image完整读一次后实际时钟上界",
+  "version": "v001",
+  "sha": "c209d2fad71aa49e3c552b0ae5b37a278424b32df0d34d0b3fea16f2f9462c1a",
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "outcome": "fail",
+  "observations": [
+    "G1面向黑板未央右手湿布，程栗拆饼干袋、脚悬，校服鞋袜吻合、两句和气泡归属正确。G2未央右手湿布、左手摊示意板，程栗坐桌抱袋；三句字标点正确，归属可辨。",
+    "G3右手实贴抹布；饼干袋 x305–430/y1191–1261，桌缘在前景遮腿而非后景；黑板擦痕方向与明暗可改善。G4湿布在通知旁，逐字通知与署名实读正确，不遮字。",
+    "worker 初报将跨页总衣装上的‘左手拿收来的纸’判在P01不符；当前 P01 在阅读通知之前、没到后文抄写拿纸，P1.2指板和P1.3右手擦不要求持纸；父控记录上游文字范围不清，不擅改DS、不在画里提前加纸，本轮保留独立确定的饼干后景缺陷。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "格3饼干桌位是真的后景吗",
+      "location": "(305–430,1191–1261) 及桌边相对人物腿",
+      "observation": "饼干明确在前景且桌遮腿，不是P1.3指定后景",
+      "result": "fail"
+    },
+    {
+      "question": "通知数字连字号和署名是否掉字",
+      "location": "G4 x797–1153/y918–1135",
+      "observation": "实际读完与指定原文一致，P32-P35、标点和课代表均对",
+      "result": "pass"
+    },
+    {
+      "question": "衣装、站位与泡尾有误吗",
+      "location": "四格，G1双鞋袜和G2尾巴",
+      "observation": "角色衣装相符；G2左两泡右一泡可读，无串主",
+      "result": "pass"
+    }
+  ],
+  "upstream_spec_note": {
+    "field": "appearance_requirements/WEIYANG 全篇‘左手拿收来的纸’",
+    "scope": "仅后文有收纸情节，P01无纸，不另外写进原文或当前画面",
+    "not_pixel_issue": true
+  },
+  "issue_ids": [
+    "DOT-DS20261126-09-P01-G3-CRACKER-DEPTH"
+  ]
+}
