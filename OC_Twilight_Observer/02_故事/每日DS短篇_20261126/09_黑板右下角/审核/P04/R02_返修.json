@@ -1,0 +1,57 @@
+{
+  "batch_id": "DS20261126-09-P04-20261126A",
+  "round": 2,
+  "repair_attempt": 15,
+  "input": {
+    "version": "v002",
+    "path": "comic_queue_sync/ds20261126_09/14_P04_v002.png",
+    "sha256": "149a356e0414473c10a8baac846552a0fccd53792ca8e5dd87cc6e9eef7e6c44"
+  },
+  "output": {
+    "version": "v003",
+    "budget_id": "DS20261126-09",
+    "task_id": "DS20261126-09",
+    "attempt": 15,
+    "state": "completed",
+    "completed_at": "2026-11-26T11:18:43.831Z",
+    "tool": "image_gen.imagegen",
+    "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-427dcadd-af6e-4ee5-aaf0-f3c269a6d6b7.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_path_or_error": "comic_queue_sync/ds20261126_09/15_P04_v003.png",
+    "bytes": 2131387,
+    "sha256": "a9ec4623feb0f821ecb3598d19c5e89b32b0cf28323d34f2911e3c60773bff36",
+    "dimensions": [
+      1199,
+      1312
+    ],
+    "format": "PNG"
+  },
+  "model_started": {
+    "budget_id": "DS20261126-09",
+    "task_id": "DS20261126-09",
+    "attempt": 15,
+    "state": "started",
+    "started_at": "2026-11-26T11:16:27.958Z",
+    "target_kind": "MODEL_FULL_PAGE_REPAIR",
+    "target_id": "DS20261126-09-P04",
+    "prompt_path": "comic_queue_sync/ds20261126_09/15_P04_执磁手臂与单引号_Prompt.txt",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "role": "未央完整身份、星饰、高马尾",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+      },
+      {
+        "index": 2,
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/14_P04_v002.png",
+        "role": "P04 v002唯一编辑目标",
+        "sha256": "149a356e0414473c10a8baac846552a0fccd53792ca8e5dd87cc6e9eef7e6c44"
+      }
+    ],
+    "tool": "image_gen.imagegen"
+  },
+  "next_reviewer": "/root/blackboard_p04_review_r3",
+  "context_id": "6b0814b5-ebcc-83e8-b346-586c1bc6b02e",
+  "review_outcome": "fail",
+  "parent_read_after_review": 1
+}
