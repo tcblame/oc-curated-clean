@@ -123,6 +123,8 @@ def check_batch(batch_dir: Path, prefix_id: str) -> None:
             continue
         if existing != prefix_id:
             raise ValueError("同批公共前缀、模型和请求设置须沿用原绑定")
+        if state.get("state") == "failed" and state.get("retryable_provider_error") is True:
+            continue
         if state.get("state") != "completed":
             raise ValueError("同批有未确认请求，先核对原调用")
         completed.append(state)
@@ -194,6 +196,9 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
                      received_story_chars=sum(map(len, content)), message="原请求已发出，核实后再决定是否补作")
         if isinstance(exc, ProviderResponseError):
             state["provider_error"] = exc.details
+            if isinstance(exc.details, dict) and exc.details.get("code") == "service_unavailable":
+                state.update(state="failed", retryable_provider_error=True,
+                             message="服务明确返回暂时不可用；保留本次请求，有限等待后可在同批新增一次业务尝试")
         write_json(state_path, state)
         print(json.dumps(state, ensure_ascii=False), file=sys.stderr)
         return 1

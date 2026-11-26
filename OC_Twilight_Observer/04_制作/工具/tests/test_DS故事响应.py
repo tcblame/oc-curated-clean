@@ -59,6 +59,17 @@ class DSResponseTests(unittest.TestCase):
         self.assertEqual((folder / "原始响应.txt").read_bytes(), raw)
         self.assertFalse((folder / ds.STORY_NAME).exists())
 
+    def test_only_confirmed_temporary_provider_failure_allows_next_attempt(self):
+        code, folder, state = self.call(
+            b'data: {"error":{"code":"service_unavailable","message":"try later"}}\n')
+        self.assertEqual((code, state["state"]), (1, "failed"))
+        self.assertTrue(state["retryable_provider_error"])
+        ds.check_batch(folder.parent, "same-prefix")
+        state.update(state="needs_verification", retryable_provider_error=False)
+        (folder / ds.STATE_NAME).write_text(json.dumps(state))
+        with self.assertRaises(ValueError):
+            ds.check_batch(folder.parent, "same-prefix")
+
 
 if __name__ == "__main__":
     unittest.main()
