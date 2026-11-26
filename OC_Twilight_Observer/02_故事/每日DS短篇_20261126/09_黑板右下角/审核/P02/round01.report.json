@@ -1,0 +1,51 @@
+{
+  "round": 1,
+  "focus": "identity_outfit",
+  "context_id": "6b0800aa-f55c-83e8-bcf6-687de266a02f",
+  "context_source": "worker actual CODEX_THREAD_ID",
+  "canonical_task": "/root/blackboard_p02_r1",
+  "time": "2026-11-26T09:49:39Z",
+  "view_basis": "完整 view_image 一次后同一回合sha实查与时间锚",
+  "version": "v001",
+  "sha": "6bea5eb61d9564d9007b9483271e34921b68b1db0d089ddfdc2996ae7ecd2142",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "outcome": "fail",
+  "observations": [
+    "P1右侧程栗一脚已落地，手拿饼干另一手撑桌；未央转头。P2右手持布、左手示板，姿态成立。G4程栗闭嘴鼓腮，饼干靠嘴，位置续。衣装身份和画外边界通过。",
+    "G3(359,1162)食指指到第二行下，布边也不在第一行数字短横附近，约偏50px；两行通知本身在原位未擦。",
+    "G2末句尾端(767,421)停在未央臂，G3末句(145,1054)指肩背；归属可推断不能替代头侧。G3中句‘而且——’连续线仅约33px/1.3字宽，准确双破折不确定，其余句字实查匹配。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "布边点到数字短横没有",
+      "location": "G3 (359,1162)对比P32-P35首行",
+      "observation": "食指伸出，落第二行下面；布没有指该短横",
+      "result": "fail"
+    },
+    {
+      "question": "每个尾实际到头侧吗",
+      "location": "G2(767,421)/G3(145,1054)",
+      "observation": "两处指衣袖肩背",
+      "result": "fail"
+    },
+    {
+      "question": "两个长破折完整吗",
+      "location": "G3中间泡末尾",
+      "observation": "约33px连续线，比分格字约1.3字宽，不能确认两符号也不宣称错误",
+      "result": "uncertain"
+    },
+    {
+      "question": "两人身份、落脚、通知及饼干延续是否成立",
+      "location": "全图",
+      "observation": "身份衣装、位置一致；通知未擦，饼干与湿布逻辑连续",
+      "result": "pass"
+    }
+  ],
+  "issue_ids": [
+    "DOT-DS20261126-09-P02-G3-CLOTH-DASH",
+    "DOT-DS20261126-09-P02-BALLOON-TAILS",
+    "DOT-DS20261126-09-P02-G3-DOUBLE-DASH"
+  ]
+}
