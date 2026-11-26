@@ -1,0 +1,125 @@
+{
+  "batch_id": "DS20261126-07-P01-B01",
+  "round": 6,
+  "reviewer": "sun_margin_p01_r6",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v006",
+  "image_sha256": "1010ffb11ed92c86ec9401ceb68c80852f8d80b9c11863abbc02b83fb406a19a",
+  "context_id": "6b08881d-09d8-83ea-88e8-c221e6e470df",
+  "context_evidence": "独立子代理；用 shell printf 直接读取当前真实 CODEX_THREAD_ID；只读当前验收、回执字段、当前全页和四张批准参照。上下文可有普通记忆摘要，但未检索额外资料，也未见前轮报告、意见或生产提示词。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T19:27:31.820Z",
+  "evidence": {
+    "image_path": "comic_queue_sync/ds20261126_07/P01_v006.png",
+    "size_bytes": 2247913,
+    "width": 1199,
+    "height": 1312,
+    "method": "file 读 PNG 尺寸；wc -c 读字节数；sha256sum 校验字节摘要；tools.view_image 打开全幅原图及四张批准图逐格对照，同一全图调用以 new Date().toISOString() 记录 UTC。坐标为原图、左上为原点、约数。",
+    "related_paths": [
+      "comic_queue_sync/ds20261126_07/P01_验收.json",
+      "comic_queue_sync/ds20261126_07/独立审图回执字段.json",
+      "comic_queue_sync/ds20261126_07/01_友人薄开衫_v001.png",
+      "comic_queue_sync/ds20261126_07/05_三楼窗边桌角空景_v002.png",
+      "weiyang4k.png",
+      "comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png"
+    ],
+    "panel_bounds": [
+      [
+        7,
+        5,
+        597,
+        604
+      ],
+      [
+        606,
+        5,
+        1193,
+        604
+      ],
+      [
+        7,
+        613,
+        597,
+        1307
+      ],
+      [
+        606,
+        613,
+        1193,
+        1307
+      ]
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": [
+    {
+      "panel": 1,
+      "observation": "左窗近桌友人，右侧未央，中间过道连到地面窗光，未央左邻王婉桌（x288–430,y234–310）及空椅（x299–419,y303–430）；开口肉干、纸巾和粉笔袋先行立位。窗栅、浅帘、木桌、室内斜光与空景参考一致。两位女性以外无人；无字泡。"
+    },
+    {
+      "panel": 2,
+      "observation": "左短发友人举蓝白橡皮迎光；右未央右手持笔、左手按词签下缘。两张标签相叠，上方先见「焦糖」，下方「焦」清楚，四点作水滴/火苗式处理，未变字。没有把近景裁掉的王婉桌当作丢道具。"
+    },
+    {
+      "panel": 3,
+      "observation": "左友人手握竖笔靠自己桌的内侧沿，静帧不必画完整敲击，但此笔与桌沿接触不明。右未央低头用右手写；裸露左手在卡片左下、伸至相邻桌角，手指落在桌面，没有接触卡片（近侧边在约x408,y936–959，左指尖约x357,y972）。卡与手的分离具体可见。画面保留斜光和原有窗栅阴影，但无法定位由未央手臂截出来且落在所指光带上的狭窄遮光结果；友人桌较靠窗，主要斜光在两桌间地上。"
+    },
+    {
+      "panel": 4,
+      "observation": "左、右对白在字签之上；右未央坐姿/肩肘侧向桌角，左臂曲起、肘外，静帧与挪后姿态相容；右笔未换手。词签上的「焦」仍可辨，字形比P2紧斜，不能从静帧量化手的位移。三件物品仍在未央左邻桌：后左开口肉干、后右紫格抽纸、前缘粉笔袋。王婉未出镜，空椅未入此机位可见范围不另算缺失。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "两人的身份或上衣是否互换，是否多出红结或第三位女性？",
+      "location": "P1 (145,162)/(519,162)，P2 (657,262)/(1050,245)，P3 (145,790)/(514,788)，P4 (698,793)/(1096,838)",
+      "observation": "左灰紫短发/薄灰紫开衫深裙灰鞋与友人参考一致；右黑高马尾金星、米色开衫、深裙白袜深鞋；脸型发饰核角色图，白袜深裙参服装图，按本轮要求不带红结；可见领口没有红结，无第三位。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "P3 是否在右笔仍写时给出左手挪纸的可读静态结果，而不只是左手在附近？",
+      "location": "P2 右笔(995,445)左指(948,492)；P3 右笔(475,926)，左指(359,973)，卡左近边约(408,951)；P4(1058,940)/(1016,986)",
+      "observation": "P2明确右笔左纸；P3仍是右笔，但左手摊在邻桌前缘，手指和卡边隔开且不遮叠，不能凭此读为左手挪纸，亦无纸位偏移标记或等价静态结果可补证。不要求在同格展示移动全过程。P4屈肘侧向与静态侧挪结果相容。",
+      "result": "fail"
+    },
+    {
+      "category": "exact_text",
+      "question": "文字是否有错字、改标或标点改动？",
+      "location": "P2 (875,386)/(928,456)，P3 (250,692)/(363,802)，P4 (769,702)/(996,747)/(1036,939)",
+      "observation": "逐字为P2「焦糖」「焦」；P3「你往那边点，挡光了。」「我这边也背光。」；P4「再往左。」「再往左就掉进王婉的文具袋了。」「焦」。标点与验收相符，字签上的焦仍可读。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "对白先后、跨载体次序或归属有无混淆？",
+      "location": "P2 y386→y456；P3 泡尾约(212,768)/(429,860)；P4 泡尾约(746,762)/(1030,843)，字签(1036,939)",
+      "observation": "两格均左上友人先、偏右较低未央后；泡尾均向各自可见头部一侧，不倒指；P2焦糖在焦上，P4两句均高于焦。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "三张桌关系、邻桌道具或遮光可见结果是否回退？",
+      "location": "P1 x288–430,y234–430；P3 x286–488,y868–991 及两桌间 x245–287,y939–1243；P4 x845–1002,y865–992",
+      "observation": "王婉桌始终在未央左手邻位，同一桌上保持开口肉干、半包纸表现为有抽出纸的紫格包装、粉笔袋；斜窗光和桌位连续。P3可见的是窗栅/家具长斜影和亮带，未央手臂处没有可定位为截断所指亮带的窄线，遮光事件主要靠对白，验收所需可见结果未证实。",
+      "result": "fail"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}

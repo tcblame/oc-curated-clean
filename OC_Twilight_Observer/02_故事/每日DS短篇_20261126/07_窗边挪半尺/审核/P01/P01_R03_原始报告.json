@@ -1,0 +1,82 @@
+{
+  "batch_id": "DS20261126-07-P01-B01",
+  "round": 3,
+  "reviewer": "sun_margin_p01_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v003",
+  "image_sha256": "a87355e6d7d80581fe4a3fd8adf26e2da2b494b30bac8ebec8d4edce1d9f07c9",
+  "context_id": "6b08861d-bf44-83ea-97a3-836bfc7d30f6",
+  "context_evidence": "实际 shell 环境变量 CODEX_THREAD_ID；整页、验收与批准对照本轮独立核对。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T19:18:59.576Z",
+  "evidence": {
+    "image_path": "P01_v003.png",
+    "file_bytes": 2460782,
+    "dimensions_px": [
+      1199,
+      1312
+    ],
+    "method": "wc -c 核字节，sha256sum 核版本，ImageMagick identify 读 PNG 原始像素尺寸；tools.view_image 打开原尺寸整页，同一调用 new Date().toISOString()；对 P2/P3/P4 以 ImageMagick 局部放大复核。坐标为原图像素，左上原点。",
+    "reference_paths": [
+      "01_友人薄开衫_v001.png",
+      "05_三楼窗边桌角空景_v002.png",
+      "/workspace/scratch/4456b5005361/weiyang4k.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png"
+    ],
+    "acceptance_paths": [
+      "P01_验收.json",
+      "独立审图回执字段.json"
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": {
+    "P1": "左 x95–233 短发朋友，右 x443–593 未央，中 x289–426 王婉桌及空椅；朋友与王婉桌间为通道，王婉桌与未央桌贴邻。以可见椅背与两人朝前坐姿判定，是未央身体左侧而非仅画面左。旁有批准式绑带绿夹 (x13–106,y278–310)。王婉桌整个可见桌面 (x289–427,y251–298) 仅见窗光，无 P4 所称仍在的三件物。无可读文字/泡。",
+    "P2": "左手持蓝灰橡皮迎光，右侧未央以自己右手握深色笔，左手按词签；笔尖连续、有拇指/手指抓握、袖端接续，无多肢。先读上方堆叠『焦糖』(中心约 x882,y373)，再读下方单签『焦』(x936,y458)。下签四枚黑点保留灬，轮廓由粗到尖且有弯势，仍读焦；但与上签标准点写法高度接近，未能明确证明四点读作一组小火苗。无泡。",
+    "P3": "上泡『你往那边点，挡光了。』(中心约 x252,y688，尾尖 x214,y766，指左短发朋友头旁)；下泡『我这边也背光。』(x333,y802，尾尖 x389,y865，指右未央头边)。朋友笔横向伸至自己桌沿，未央左手贴签、右手续写，静帧无法量出五厘米或证明敲击瞬间；纸面微小未成形笔迹不转录为完整字。两人之间 x271–354,y875–1015 可见桌边与贯通地板，未央左邻的王婉桌没有可见桌面、登场道具或空椅；若只看此格透视遮挡不是独立缺失判据。",
+    "P4": "上泡『再往左。』(x770,y699，尾尖 x746,y761 落左侧头旁)；下泡『再往左就掉进王婉的文具袋了。』(x992,y747，尾尖 x1048,y835 落右侧头旁)；其下未央词签『焦』(x1040,y925)，字保留完整字形、重心微偏，未写成别字。王婉三件物同在贴着未央身体左侧的桌：敞口牛肉干 (x896,y897)、露纸的紫格半包纸 (x960,y909)、粉笔袋 (x922,y949)；未央向邻桌侧贴、右手持笔、左手按签，椅脚、桌腿和鞋接续可读。未把空椅在本格无法完整看到另判硬伤。",
+    "identity_outfit": "两女性。短发、灰紫薄开衫、白领、深褶裙、浅灰帆布鞋和绿夹吻合；未央黑高马尾金星夹、金色眼睛（P2）、米开衫、白领、深褶裙、白袜深鞋吻合身份和衣装对照的适用部分，未要求参考中的红领结。",
+    "continuity_regression": "窗左、横窗框、帘、木课桌、操场与斜光符合空间对照；但 P1 与 P4 均有无遮挡的王婉同一桌面，P1 空桌和 P4 『仍同一边』三件道具直接矛盾；本页无第三人或物被放上桌动作。"
+  },
+  "challenge_checks": [
+    {
+      "question": "下签焦的四点是否形成小火苗且不改字？",
+      "location": "P2 x919–955,y462–475；对照上签 x849–882,y379–391",
+      "observation": "四个独立的弯尖黑点，字读焦无疑；上下签四点结构极近，难确认下签有明确的小火苗变化，而非普通灬。",
+      "result": "uncertain"
+    },
+    {
+      "question": "王婉桌是否未央真实左边？",
+      "location": "P1 x289–427,y251–563；P4 x845–1001,y873–1215",
+      "observation": "从椅背、双肩坐姿与桌面朝向核身体左为画面左，实为贴边相邻，通道在朋友与王婉桌之间。",
+      "result": "pass"
+    },
+    {
+      "question": "握笔和道具是否有构造或连续性硬伤？",
+      "location": "P2 x917–1060,y335–557；P3 x187–440,y891–1005；P1 x289–427,y251–298 / P4 x849–994,y870–978",
+      "observation": "当前可见的手笔正反连接成立；P4 三件具备，但 P1 对应同桌桌面无遮挡且裸空，连续性硬伤。",
+      "result": "fail"
+    },
+    {
+      "question": "文字、泡尾及跨载体上下读序正确？",
+      "location": "P2 两签 y373/458；P3 两泡 y688/802；P4 两泡与签 y699/747/925",
+      "observation": "逐字及标点吻合；两格泡尾均先左友后右未央；P2 焦糖在焦前、P4 两句对白在焦前。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}

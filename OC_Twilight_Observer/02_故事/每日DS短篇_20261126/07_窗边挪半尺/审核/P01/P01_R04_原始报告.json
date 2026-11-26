@@ -1,0 +1,126 @@
+{
+  "batch_id": "DS20261126-07-P01-B01",
+  "round": 4,
+  "reviewer": "/root/sun_margin_p01_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v004",
+  "image_sha256": "5fd3d289696618c9de1919df429502c49a5609ddb5f3220f7ad68df8fdaa74a2",
+  "context_id": "6b0886ba-3758-83ea-803b-02ff93b7e0eb",
+  "context_evidence": "本子代理执行环境 printf 读取实际 CODEX_THREAD_ID；继承任务与通用背景，未见制作提示词或前轮报告。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T19:21:34.761Z",
+  "evidence": {
+    "image": "P01_v004.png",
+    "bytes": 2330683,
+    "width_px": 1199,
+    "height_px": 1312,
+    "size_method": "stat -c %s 核字节，file 解析 PNG 头部尺寸，sha256sum 核摘要；tools.view_image 实开全图，并用 PIL 裁剪双倍放大 P2 标签、P3 手和通道、P4 道具和标签再用 view_image 复验。坐标以整图左上为原点，近似像素。",
+    "acceptance": [
+      "P01_验收.json",
+      "独立审图回执字段.json"
+    ],
+    "references": [
+      "01_友人薄开衫_v001.png",
+      "05_三楼窗边桌角空景_v002.png",
+      "/workspace/scratch/4456b5005361/weiyang4k.png",
+      "../ds20261126_09/01_未央擦板服装_v001.png"
+    ],
+    "reviewed_at_method": "整页的 view_image 返回后，在同一 functions.exec cell 记录 new Date().toISOString()。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    {
+      "panel": 1,
+      "bounds": [
+        7,
+        5,
+        596,
+        604
+      ],
+      "observation": "四格左上。无字无框；友人在靠窗左侧，未央在右侧。三楼感的校园窗景、窗横杆、米色窗帘、排桌及落到地面的斜光均成立。王婉空椅约(361,404)，桌子紧邻未央画面左侧，开口肉干、紫色纸巾和粉笔袋分别约(328,254)、(385,260)、(352,287)。"
+    },
+    {
+      "panel": 2,
+      "bounds": [
+        607,
+        5,
+        1193,
+        604
+      ],
+      "observation": "无框；友人在左举起紫白橡皮约(740,379)，未央侧脸在右。上方卡堆(882,376)清楚读作『焦糖』，下方书写卡(930,460)读作『焦』；四点均分离、呈火滴形，没有改成别字。外侧握笔右手与压卡左手可分别追踪；两张卡实际分离，非叠压。"
+    },
+    {
+      "panel": 3,
+      "bounds": [
+        7,
+        613,
+        596,
+        1306
+      ],
+      "observation": "逐字两框：『你往那边点，挡光了。』『我这边也背光。』上左到下右，尾尖各朝左侧友人、右侧未央。右手握笔、左手压纸明确；单帧没有明确交代左手把纸挪五厘米。友人的笔尖伸过桌边，笔杆是否在敲击不能确认；友人桌缘与未央之间是开阔过道，右下写字台成为过道的第一张桌，画中不能定位本来在未央左手侧的王婉空桌及道具。画出窗入斜光，但未显示未央前臂挡到友人桌上一线光的明确因果。卡上的小墨迹是未成笔迹，不构成额外可读标识。"
+    },
+    {
+      "panel": 4,
+      "bounds": [
+        607,
+        613,
+        1193,
+        1306
+      ],
+      "observation": "逐字两框：『再往左。』『再往左就掉进王婉的文具袋了。』随后下方卡『焦』。两人的尾巴正确。画面再次明确显示紧邻的王婉桌和同方位道具，肉干敞口、紫格纸巾、粉笔袋。未央仍右手写左手扶，肘位有外张，但和P1/P3比是否向左侧移不够明确，字仍大体端正、仅尺度小，难确认强调的写歪。王婉椅座未见不能据此单独定错，因为本格主要验桌角道具且存在遮挡。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "有没有认错角色、第三人或误套红领结版？",
+      "location": "P1 (146,185)/(522,150)，P2 (1014,257)/(1099,329)，P3 (483,866)，P4 (1120,895)",
+      "observation": "只出现友人及未央。友人紫棕短发和灰紫针织开衫、白领、深裙、白袜及灰鞋吻合批准图；未央黑高马尾金星、可见琥珀虹膜，奶油开衫、白领、纯深色裙、白袜及深鞋与本篇指定搭配一致，可见处无红领结。身份图只用于五官与发型比对，不带入其格裙和黑长袜。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "是否右手执笔、左手挪/压卡，且看出敲边和左挪？",
+      "location": "P2 (1003,414)/(974,516)，P3 (410,926)/(379,983)/(250,938)，P4 (1067,921)/(1036,946)",
+      "observation": "未央右写左扶读得出，无明确多手或反手。P3友人拿笔在沿边，但低端朝外的是尖端，未见明确笔杆敲桌动作；P3左手移动五厘米及P4侧移欠明确，不把静态手贴纸判成已移动。",
+      "result": "uncertain"
+    },
+    {
+      "category": "exact_text",
+      "question": "逐字、标点和四点辨识是否正确？",
+      "location": "P2 (883,375)/(929,461)；P3 (252,691)/(332,805)；P4 (772,698)/(988,747)/(1041,927)",
+      "observation": "七条指定文本均可读，短句及两处逗号/相应句号与验收逐字一致。P2下方四个独立火滴仍是灬；P4小字仍可辨『焦』。可读文本之外无附加数字，read_order 数值是排序元数据。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "按格内顺序及标识跨载体顺序读，会不会抢读、串话或同高争序？",
+      "location": "P2 中心 y375→462；P3 气泡中心 y691→805、尾尖约(214,767)/(391,864)；P4 气泡中心 y699→748、尾尖约(745,761)/(1049,838)、焦字 y927",
+      "observation": "P1无泡；P2先焦糖(1)后焦(2)。P3先左友人(1)再右未央(2)，尾尖各落可见说话人头旁。P4左框上缘约y656，右框约y672；左框和文字均在更高、更左处，尾巴归属正确，然后才读桌面焦字(3)。无泡跨格或压掉字。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "王婉空桌是否保持在未央左手侧，斜光/标签叠放/写歪是否有当前图证？",
+      "location": "P1 (289–429,234–444)；P3 (277–407,853–1040)；P4 (846–1002,867–986)；P2 (800–1039,339–505)",
+      "observation": "P1与P4紧邻位置、肉干-纸巾-笔袋与窗斜光吻合。P3对应过道边结构未保留可辨的王婉相邻桌：可见的友人桌和未央桌直接夹过道、无一桌宽的前景阻挡，不能以普通近摄遮挡把漏失判过；未央前臂挡到友人桌一线光也看不清。P2上卡叠与笔尖前下卡之间明显留木色缝，不是动作要求的叠放；P4焦字虽可读却难辨写歪。",
+      "result": "fail"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}

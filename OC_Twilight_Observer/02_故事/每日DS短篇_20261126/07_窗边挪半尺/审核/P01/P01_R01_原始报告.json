@@ -1,0 +1,45 @@
+{
+  "batch_id":"DS20261126-07-P01-B01",
+  "round":1,
+  "reviewer":"/root/sun_margin_p01_r1",
+  "reviewer_role":"independent_reviewer",
+  "image_version":"P01_v001.png",
+  "image_sha256":"1d4d8f270075539ebe3cf46bddf0a4a6df244333250ab271ebc0194036f9bfb2",
+  "context_id":"6b088468-2f88-83ea-8730-eaf6a598b0fc",
+  "context_evidence":"本审专用新子代理，printenv CODEX_THREAD_ID 与核验图片的命令在整图 view_image 同一 functions.exec 调用实测；任务上下文继承，未打开历史审图。可见平台附带上下文，但未检索。",
+  "context_mode":"fresh_subagent",
+  "history_inherited":true,
+  "memory_attached":true,
+  "previous_reviews_visible":false,
+  "kb_used":false,
+  "opened_image":"/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/P01_v001.png",
+  "reviewed_at":"2026-11-26T19:11:41.431Z",
+  "evidence":{
+    "size_bytes":2517913,
+    "width_px":1199,
+    "height_px":1312,
+    "size_method":"file 读取 PNG 元信息，stat -c %s 读取文件长度，sha256sum 计算摘要；tools.view_image 打开原始整图，UTC 在同一 functions.exec 的 view_image 返回后以 new Date().toISOString() 记录。另用 PIL 以原图坐标 (800,975)-(1190,1190) 裁 P4 双倍放大，tools.view_image 复核。",
+    "related_paths":["P01_验收.json","独立审图回执字段.json","01_友人薄开衫_v001.png","05_三楼窗边桌角空景_v002.png","../../weiyang4k.png","../ds20261126_09/01_未央擦板服装_v001.png"],
+    "coordinates":"原图左上为原点，近似像素。格1 x6–595 y5–605；格2 x605–1193 y5–605；格3 x6–595 y614–1307；格4 x605–1193 y614–1307。身份参考图以 PIL 缩小后 view_image 看三视图；其他批准参考直接 view_image。"
+  },
+  "review_scope":"full_image",
+  "checked_categories":["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "focus":"identity_outfit",
+  "observations":[
+    {"panel":1,"seen":"后方中远景，近窗左侧女性紫灰短波波、浅灰紫开衫、白衬领、深褶裙、浅袜灰系带鞋，桌角 x30–130 y275–307 有双结绿夹；隔过道 x300–370，右侧未央有金星夹黑色高束下垂马尾、米色开衫、深褶裙、白竖纹袜和黑乐福鞋 x397–463 y458–566。窗、帘、斜光、木桌椅符合空间。右下 x473–595 y419–604 有第三张桌及无人椅，没见第三人。所示近邻在画面右下，不能仅从此格证明在未央左手边。无字、无泡。"},
+    {"panel":2,"seen":"左侧朋友灰紫短发和同色衣袖，握白蓝橡皮 x703–760 y347–406；右侧未央金星夹 x1010–1075 y24–75、黑高马尾、浅色领及米色针织袖，右手执笔、左手压边签，未见红领结。依上到下转录：①上方叠签 x800–957 y339–426『焦糖』；②笔尖前 x864–1037 y421–498『焦』。字底黑点可辨，下面另设橙色小火苗；非别字。本格无泡。两位下身裁去，为近景正常。"},
+    {"panel":3,"seen":"左友持笔近桌沿 x190–274 y920–952、右侧未央低头右手写，左手接触纸边 x348–400 y961–993。无法从静帧量出五厘米；姿势至少支持按/移签，无明显错手。斜光依旧，实际在胳膊边被挡的一线不突出。依上到下逐字：①左上泡 x152–353 y634–747『你往那边点，挡光了。』，尾端约 (213,771) 指左友头旁；②右下泡 x263–410 y750–870『我这边也背光。』，尾端约 (390,863) 指未央脸侧。桌签是远小背景，不作本格独立标识。"},
+    {"panel":4,"seen":"左友在后左仍穿灰紫衣；前方未央高马尾下垂、金星、米开衫及深裙，身体斜倚写字，空邻座在画面右侧，无第三人。依上到下逐字：① x741–889 y642–726『再往左。』，尾端约 (766,742) 在左友头旁；② x893–1103 y692–850『再往左就掉进王婉的文具袋了。』，尾端约 (932,879) 在未央头侧；③ x876–900 y1045–1071 可辨『焦』，但这是卡上右边完整字，左边在笔尖下还有一片不成字的笔迹，不能把它转录成『焦』或说清楚它只是装饰。放大见右手握住向右下的黑笔状物，另有斜向左下、可见尖端的黑笔状杆抵卡；交叉位置不像单根正常直笔或同轴笔尖。P4桌上 x960–1075 y1008–1089 敞口袋里是圆形金色饼状片，x1073–1183 y1036–1116 紫白格纹包没有露纸，x989–1178 y1088–1186 粉笔袋明确。该格未给椅脚，桌角、椅背可见。"}
+  ],
+  "challenge_checks":[
+    {"question":"两位女性身份、服装、鞋袜与绿夹是否串错？","location":"P1 x29–559 y95–568；P2 x605–1192 y5–604；P3/P4 星夹和服色","observation":"四格均保持短紫灰波波灰紫衣对黑色星夹高垂马尾米衣；鞋袜在P1可核，P2与P4裁掉不是缺失；P2可见白领且无红领结。身份三视图的黑袜及服装图的红结不用于本篇。","result":"pass"},
+    {"question":"空椅、过道与相邻桌是否能证明在未央左手边？","location":"P1 x300–595 y250–605；P4 x876–1193 y958–1307","observation":"两名女性、过道、邻桌无人可确认；右侧／右下的空桌位置从后斜机位未足以佐证未央左手边，尤其P4左手与躯干均在该桌画面左侧，不能拿机位可变自动判过。","result":"uncertain"},
+    {"question":"规定的标识、对白、跨载体视序是否可逐字读取？","location":"P2上叠签和下沿标签；P3双泡；P4双泡和 x840–935 y1030–1095","observation":"全部指定对白逐字无误，尾巴各回本格说话人；上缘视序正确，P2 焦糖先于焦，P4 两泡先于焦。反证：P4唯一清楚的焦在乱痕右边，笔尖所在处无法读作写歪但可辨的第一个焦。","result":"fail"},
+    {"question":"P4正在写歪第一个焦的动作和笔杆连贯吗？","location":"P4 x825–915 y975–1088，双倍放大","observation":"自右手向右下的握笔方向与另一斜向左下、独立尖端抵纸的黑笔状物交叉，不能读成一支连续正常的笔；完整焦偏右，不承接正在落笔处。","result":"fail"},
+    {"question":"空邻桌上是否清楚保留指定三件道具？","location":"P4 x955–1183 y1005–1185，双倍放大","observation":"敞袋和粉笔袋可认，包内是鼓起的浅金圆饼状片，不像可辨牛肉干；紫白包呈封闭长方体，没有外露纸巾或半包特征。同格相邻摆放存在，只有粉笔袋无疑。","result":"fail"},
+    {"question":"三楼窗边空间和照明有无倒退？","location":"P1整格至P4背景","observation":"水平窗栏、金黄树叶/跑道视野、窗帘、木桌、斜射午后光持续；机位改变并非空间本身回归错误，P4未见椅脚是取景和遮挡。","result":"pass"}
+  ],
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "outcome":"fail"
+}
