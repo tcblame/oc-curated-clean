@@ -1,0 +1,76 @@
+{
+  "batch_id": "DS20261126-05-FRIEND-A-OUTFIT-B01",
+  "round": "R1",
+  "reviewer": "laundry_friend_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "04035cb111b54f18bbab25f9fbb990a92166105b9d920b9ad468023faf60c931",
+  "context_id": "6b0871f9-e550-83ea-bc22-22c8b331e0c4",
+  "context_evidence": "本审查进程用 printenv CODEX_THREAD_ID 实测。继承分叉对话与环境中所给环境背景；未主动读取记忆文件、KB、生产提示或旧评审。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T17:53:03Z",
+  "evidence": {
+    "current_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/02_友人宿舍衣装_v001.png",
+    "approved_reference": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/02_友人宿舍衣装_验收.json",
+    "image_size": "1024×1536",
+    "reference_size": "1024×1536",
+    "bytes": 1371049,
+    "method": "tools.view_image 打开当前原图整张和批准参考整张；另用 ImageMagick 裁现图双手并放大三倍，再以 tools.view_image 核查。坐标均以各原图左上为原点，单位像素。sha256sum、identify、stat 校验版本。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": [
+    "现图仅一位女性。发脸 (412–663,29–278) 对照参考右下特写 (634–815,1169–1350)，保有灰紫齐下颌波波头、斜分刘海、收窄且柔和的下颌、相近的眼形；参考中段右侧全身 (665–788,622–1075) 为纤细体型，现图宽松衣物下仍一致。不同视角与画法不作为硬伤。",
+    "现图卫衣 (349–714,268–759) 为低饱和灰橄榄绿，帽搭背后；裤 (393–692,705–1337) 深灰束脚；底部 (365–702,1350–1485) 有双白短袜和两只同款无标浅灰低帮帆布鞋。",
+    "双手掌腕、指尖均在画内，手指重叠以三倍裁图复核；全身从头顶到两鞋鞋底完整。奶白色篮 (65–357,1182–1454) 独立着地，未遮腿或鞋。",
+    "全画布未见文字、字符、气泡、分格线及其他人物。参考开衫、裙、深袜棕靴、走廊及地砖均未带入。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否误学习左侧人物或将参考差异看成身份不符？",
+      "location": "现图 (412–663,29–278)；参考 (634–815,1169–1350) 与 (665–788,622–1075)",
+      "observation": "无左侧角色的长马尾或发饰；右侧角色发质色、轮廓、斜分和头脸/体型特征均保留。",
+      "result": "pass"
+    },
+    {
+      "question": "帽是否戴着，衣装是否错成原参考或鞋混款有标？",
+      "location": "现图 (349–714,268–759)、(393–692,705–1337)、(365–702,1350–1485)",
+      "observation": "帽子松垂在颈肩背侧；灰绿卫衣、深灰运动裤、双白短袜皆符。鞋舌、鞋面、可见侧面无标，样式差异来自左右脚观看角度。",
+      "result": "pass"
+    },
+    {
+      "question": "是否手指增减或篮子截住人体、是否存在第二篮？",
+      "location": "现图 (343–396,735–839)、(611–675,744–853)、(65–702,1182–1485)",
+      "observation": "放大后双手可按拇指及其余手指的叠压梳理，未见多指或断指；篮与腿脚有间距，仅单只暖奶白篮接地。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有隐蔽文字、商标或从参考继承的效果线/对白气泡？",
+      "location": "全画布 0–1023×0–1535，着重鞋面、衣物、篮和头周",
+      "observation": "只见普通衣物构造、篮孔和阴影；无可读字符、气泡边缘或尾巴。",
+      "result": "pass"
+    },
+    {
+      "question": "是否残留参考中的走廊、地砖、分镜或第二人物？",
+      "location": "全画布 0–1023×0–1535，尤其背景与脚下",
+      "observation": "单幅暖白背景，仅接地阴影及一人一篮；未见门窗、地砖或分格。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

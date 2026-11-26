@@ -1,0 +1,75 @@
+{
+  "batch_id": "DS20261126-05-FRIEND-A-OUTFIT-B01",
+  "round": "R04",
+  "reviewer": "/root/laundry_friend_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "04035cb111b54f18bbab25f9fbb990a92166105b9d920b9ad468023faf60c931",
+  "context_id": "6b0872ad-ecec-83ea-ad72-97feb00600d3",
+  "context_evidence": "本子代理会话中由 shell 读取 CODEX_THREAD_ID；环境 UTC 记录；父线程上下文已继承，有随上下文附带的环境记忆，但未检索或据此判断；无可见旧审结论。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/02_友人宿舍衣装_v001.png",
+  "reviewed_at": "2026-11-26T17:56:09Z",
+  "evidence": {
+    "method": "tools.view_image 直接打开候选原 PNG 与批准参考 N20261121_025.png；通扫上中下及两侧；另以原图裁切放大 2×复核双手及双鞋袜。identify、stat、sha256sum 核对原图；坐标均从原图左上起算。",
+    "image_dimensions": [
+      1024,
+      1536
+    ],
+    "approved_reference_dimensions": [
+      1024,
+      1536
+    ],
+    "image_bytes": 1371049,
+    "approved_reference": "N20261121_025.png，仅图右角色形象；以 y=1170 后近景比脸发、以前两格比体型。",
+    "acceptance": "02_友人宿舍衣装_验收.json"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    "(412,28)–(663,279) 灰紫及颌波波头、斜分刘海，柔和下颌和上缘微挑的杏形眼对应批准参考图右角色；体型与参考一致，三分之四角度及服装造成的轮廓差异不是身份断裂。",
+    "(351,269)–(716,759) 灰绿连帽卫衣，帽兜落在肩背后；(393,708)–(692,1337) 深灰收脚运动裤；(365,1350)–(700,1487) 两只白短袜及同款浅灰无标低帮系带帆布鞋。",
+    "仅一人，头顶与鞋底均有留白；双手在 (343,738)–(394,837) 及 (613,746)–(674,849)，自然垂落，局部指叠符合姿势；双腿和鞋袜完整，奶白篮 (65,1182)–(357,1454) 落地且与腿分离。",
+    "全图没有字、气泡、尾巴、字幕、分格及其他人；篮孔、衣绳、鞋带及阴影均是物体结构，不是文字或读序标记；无台词或气泡读序要求。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "空白区、物体边缘是否潜藏气泡、尾巴或读序标记？",
+      "location": "全幅尤其 x=0–342 与 x=716–1023、人物头周和足底",
+      "observation": "全幅连续浅底，头周及两侧空白；篮口轮廓连着篮体，足底为投影，未见独立气泡或尾巴。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有水印、拟声字、伪字或鞋标？",
+      "location": "全幅边角、卫衣胸口及绳端、篮面、(365,1350)–(700,1487) 双鞋袜",
+      "observation": "绳端、网孔、鞋眼均为可连续追踪的物体构件；鞋帮细小圆点不构成字形或品牌标；无可读或拟字痕迹。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误继承图左角色、旧装鞋、分格、走廊地砖或旧场景？",
+      "location": "参考图右角色头身对比；候选全图",
+      "observation": "候选匹配图右灰紫短发与脸体型；无图左长马尾角色或星饰，旧针织外套裙装靴子及走廊、地砖、分格均未带入。",
+      "result": "pass"
+    },
+    {
+      "question": "篮是否挡腿、手是否残缺，鞋袜是否因角度显得不同款？",
+      "location": "两手 x=343–674 y=738–849、下身 y=708–1487、篮 x=65–357 y=1182–1454",
+      "observation": "篮与两裤腿之间有明确留白，落地阴影不遮身体；双手均接袖口且无画框截断；放大后两鞋的低帮灰鞋面、白鞋带和浅色厚底匹配，两袜均清楚可见。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

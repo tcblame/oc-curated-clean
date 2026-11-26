@@ -1,0 +1,82 @@
+{
+  "batch_id": "DS20261126-05-FRIEND-A-OUTFIT-B01",
+  "round": 3,
+  "reviewer": "laundry_friend_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "04035cb111b54f18bbab25f9fbb990a92166105b9d920b9ad468023faf60c931",
+  "context_id": "6b087274-43e8-83ea-a782-80b5e65850d4",
+  "context_evidence": "本轮子代理执行 printenv CODEX_THREAD_ID，值为 6b087274-43e8-83ea-a782-80b5e65850d4",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/02_友人宿舍衣装_v001.png",
+  "reviewed_at": "2026-11-26T17:55:36Z",
+  "evidence": {
+    "method": "分别以 tools.view_image 实际打开两张原始 PNG，逐区读当前全图，与验收和批准参考画右人物对照；identify 查尺寸，sha256sum 和 stat 核验当前输入。坐标均为原图约值，左上为原点。",
+    "image_dimensions": [
+      1024,
+      1536
+    ],
+    "image_bytes": 1371049,
+    "reference_image": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+    "reference_dimensions": [
+      1024,
+      1536
+    ],
+    "acceptance": "02_友人宿舍衣装_验收.json"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": [
+    "当前 x412–661/y29–280 头部为灰紫齐下颌波波头，斜分刘海、侧颊发束、柔和收尖下巴与圆杏形眼匹配参考画右特写 x638–815/y1172–1345；当前正侧之间的角度与旧侧脸角度不同。肩宽、肢体与头身比例对照参考第二格画右 x668–788/y622–1074 相容，不是参考左侧长马尾角色。",
+    "当前灰绿卫衣帽落在肩背处，深灰束脚运动裤，双白短袜，双浅灰同款低帮帆布鞋，无可识别鞋标。左右鞋透视不同，系带、包边、鞋底相符。",
+    "全身从发顶到鞋底完整入画，两手可见并从袖口自然接出，左侧手的手指因自然微曲而互有遮叠；裤腿、踝、袜、鞋各自连续。奶白篮单独置于画左地面，未遮腿、手、鞋。",
+    "逐区检查背景、人物、抽绳、鞋舌鞋面与侧边、篮口和篮壁，无可读字、伪字簇、商标或水印；篮壁重复形状为孔，鞋上交叉形为鞋带。无对白框、尾巴、旁白、分格或其他人物。",
+    "没有复用参考开襟衣、百褶裙、深袜棕靴、走廊地砖、门窗或分镜；背景无地砖线，只有淡底色与落地阴影。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "鞋舌、侧面或衣装上是否残留字样或商标？",
+      "location": "x365–700/y1370–1485；x352–716/y268–755",
+      "observation": "鞋舌是平滑色块，白线为鞋带/边缝；卫衣线条可追至抽绳和口袋结构，没有字、数字或标记。",
+      "result": "pass"
+    },
+    {
+      "question": "篮壁纹样、角落或留白是否有隐藏文字、水印或分格？",
+      "location": "篮子 x65–356/y1182–1453；四边和人物两侧留白",
+      "observation": "竖圆角重复形状是同向镂孔；边缘连续无遮挡，未发现标记、边框、气泡或对话尾。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误用了参考的另一位人物，或改变了锁定的脸和体型？",
+      "location": "当前脸 x412–661/y29–280；参考画右第三格头部、第二格全身",
+      "observation": "灰紫下颌短发和斜刘海、眼形与下巴轮廓相符，瘦匀体型相容；无参考左侧的马尾或发饰。",
+      "result": "pass"
+    },
+    {
+      "question": "篮或画框是否遮挡肢体，手脚是否有断裂、缺失或多出？",
+      "location": "双手 x343–395/y736–838 与 x614–674/y747–850；腿鞋 x365–700/y709–1485；篮 x65–356/y1182–1453",
+      "observation": "袖口接腕，双手均完整在框内；手指随弯曲与视角部分重叠，无可见多指或断接。双腿到两鞋各自连续，篮与左腿/左鞋有间隔。",
+      "result": "pass"
+    },
+    {
+      "question": "旧衣鞋、地砖、他人或场景是否回流？",
+      "location": "当前全图；对照参考全图但只锁参考画右身份",
+      "observation": "灰绿套头衫和深灰运动裤替换开衫裙装，双白短袜与浅灰同款低帮鞋替换深袜棕靴；空白底与单奶白篮，无第二人、门窗、砖缝、旧分格或对白。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
