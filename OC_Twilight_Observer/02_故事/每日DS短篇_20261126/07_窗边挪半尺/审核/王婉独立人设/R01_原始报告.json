@@ -1,0 +1,84 @@
+{
+  "batch_id": "DS20261126-07-WANGWAN-B01",
+  "round": 1,
+  "reviewer": "/root/sun_margin_wang_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "2f54eea92f91c13cb1572c9c8df71abd5c2f1dab892410eb3a74b34f4d887078",
+  "context_id": "6b087e22-a3d4-83ea-8715-188de05470dc",
+  "context_evidence": "shell 实读 CODEX_THREAD_ID；工具直接打开唯一输入原图，图像调用结束即在同一工具调用以 new Date().toISOString() 取实际 UTC。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/02_王婉_v001.png",
+  "reviewed_at": "2026-11-26T18:44:56.237Z",
+  "evidence": {
+    "image_size_px": [
+      1024,
+      1536
+    ],
+    "file_bytes": 1670430,
+    "measurement_method": "Pillow Image.open.size、Path.stat、hashlib.sha256；坐标为原图左上原点目测近似，非裁图。",
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/02_王婉_验收.json",
+    "visual_method": "直接打开完整原图，扫视头发和脸、衣装、手及腕、双脚、前后景留白；鞋底只核对正视可见的完整外底轮廓，不要求展示不可见的底面。",
+    "identity_reference": "本篇新配角，无批准身份图；以当前验收中的区分特征为准。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": [
+    "棕黑自然单马尾在画面左侧耳后收束，尾束下至同侧肩颈后；头顶不见扎起的第二轮廓或星夹。",
+    "湖蓝上衣、深靛灰宽松校裤、双灰白短袜与白色外底低帮鞋均入画，无红领结。",
+    "完整正面单人站姿，双手腕分别从袖口露出，双手垂落微屈、两脚各有独立而完整的鞋轮廓。",
+    "浅色底无场景对象；不存在需要精确读取的文字或气泡。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "会不会误读为高扎、短发、双尾，或有星夹/红领结？",
+      "location": "头及尾束 x385–606 y14–288；领口 x430–600 y244–360",
+      "observation": "棕黑发束在左耳后约 x415–435 y153–174 处开始从头部轮廓分出，低于头顶且高于颈底，符合后脑中段；发圈本身被头发遮挡，但发束汇聚与出发位置可判读。只有一束长发落至肩后。领内白色圆领，无星夹和红领结。",
+      "result": "pass"
+    },
+    {
+      "question": "是不是蓝灰配色情况错误，或鞋袜不是配对同款？",
+      "location": "上衣 x291–711 y244–745；裤 x340–647 y704–1387；袜鞋 x335–648 y1377–1514",
+      "observation": "运动上衣为湖蓝，双袖白条；裤为宽松深靛灰，双外缝有浅条；两段灰白短袜都露出，鞋同为低帮白灰系带、白外底；鞋面灰块并非外底变色。",
+      "result": "pass"
+    },
+    {
+      "question": "手腕是否裁断、肢体重叠或鞋底缺边？",
+      "location": "双手及腕约 x304–362 与 x639–692、y706–855；双鞋 x335–445 与 x533–648、y1395–1514",
+      "observation": "腕部轮廓从袖口连续至手，手自然微卷，指尖部分叠置顺着掌形，无明显多余骨节或断腕；两鞋彼此保有约 88 px 间距，鞋外底可见轮廓各自完整，底边距画布仍有余量。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有隐藏文字、标记，或者把线条误当字形？",
+      "location": "整图 x0–1023 y0–1535，特别检查胸口、拉链和鞋侧",
+      "observation": "无可读文字或标志；拉头、袖裤饰条和鞋面拼接线属于服装结构。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有气泡、引线、格线或阅读顺序异常？",
+      "location": "整图，尤其人物外侧留白 x0–290 与 x712–1023",
+      "observation": "没有气泡、引线或格线，因此无阅读顺序。",
+      "result": "pass"
+    },
+    {
+      "question": "是否出现会污染后续连续性的身份替换线索、背景人物、场景或道具？",
+      "location": "整图及衣装着色与外轮廓",
+      "observation": "仅一个正面角色，无第二人物、道具或具体场景；无批准旧身份可做逐像素回归，当前图独立满足新配角的扎发和衣装区分特征。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

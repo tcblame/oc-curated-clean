@@ -1,0 +1,142 @@
+{
+  "batch_id": "DS20261126-07-WANGWAN-B01",
+  "round": 3,
+  "reviewer": "/root/sun_margin_wang_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "2f54eea92f91c13cb1572c9c8df71abd5c2f1dab892410eb3a74b34f4d887078",
+  "context_id": "6b087e7c-0e40-83ea-9daf-3dc6dc5a80fc",
+  "context_evidence": "本子代理 shell 实际读取 CODEX_THREAD_ID；未访问任何往轮回执或生产提示词。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:46:25.281Z",
+  "evidence": {
+    "size": {
+      "bytes": 1670430,
+      "width": 1024,
+      "height": 1536
+    },
+    "method": "stat、sha256sum、file 核对输入，tools.view_image 实际开启完整原图后按区域目视检查；坐标为左上原点近似像素。",
+    "paths": [
+      "02_王婉_v001.png",
+      "02_王婉_验收.json",
+      "独立审图回执字段.json"
+    ],
+    "approved_identity_reference": null,
+    "coordinates": {
+      "hair": [
+        388,
+        14,
+        608,
+        289
+      ],
+      "collar": [
+        427,
+        244,
+        601,
+        386
+      ],
+      "jacket": [
+        291,
+        242,
+        710,
+        745
+      ],
+      "pants": [
+        343,
+        707,
+        646,
+        1386
+      ],
+      "hands": [
+        [
+          305,
+          731,
+          362,
+          857
+        ],
+        [
+          638,
+          733,
+          692,
+          856
+        ]
+      ],
+      "socks_shoes": [
+        [
+          334,
+          1373,
+          447,
+          1514
+        ],
+        [
+          532,
+          1374,
+          649,
+          1514
+        ]
+      ],
+      "full": [
+        0,
+        0,
+        1023,
+        1535
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": {
+    "identity_outfit": "棕黑自然单马尾从画面左侧耳后、后脑中段引出，区别于高扎及短发；无星夹与红领结。湖蓝运动衫、深靛灰宽松裤、两只灰白短袜及同款白色外底低帮鞋均可见。无批准身份图，仅用文字验收，不推断图像相似性。",
+    "anatomy_position": "自然站姿；双腕接袖口，双手自然微弯，指部局部叠合符合手势；双脚及鞋底轮廓全在框内，鞋间有清楚空隙。",
+    "exact_text": "全幅无字，衣胸、拉链、裤侧、鞋面和鞋底无可辨识字形、号码、水印或品牌标志；浅色条为连续服装饰边。",
+    "balloons_reading": "全幅无气泡、尾巴或对话文字；无需阅读顺序。",
+    "continuity_regression": "单人全身，留边清楚；浅暖底无格线、背景角色、场景或道具；只评估本版对当前验收，无批准图可做像素级比对。"
+  },
+  "challenge_checks": [
+    {
+      "question": "疑似文字或标志是否藏在拉链、衣侧或鞋面？",
+      "location": "胸部与拉链 (380–640,305–711)，裤侧 (343–646,707–1386)，鞋 (334–649,1373–1514)，全幅边角",
+      "observation": "拉链有小孔与部件轮廓，非字形；衣裤浅色线为连续饰条，鞋为鞋带、缝线、拼片及外底造型；未见字、号或标志。",
+      "result": "pass"
+    },
+    {
+      "question": "能否解释为高马尾、多马尾或有发夹、红领结？",
+      "location": "发部 (388–608,14–289)、领口 (427–601,244–386)",
+      "observation": "只见一束于耳后中段引出，头顶线为头发轮廓与发丝；无星夹；领口见白色内搭而非结饰。",
+      "result": "pass"
+    },
+    {
+      "question": "双腕、鞋底是否截断，双鞋是否重叠？",
+      "location": "双腕手 (305–692,731–857)，双鞋 (334–649,1373–1514)",
+      "observation": "两腕与手连续；鞋头、外底边界与画边都有留空，两鞋中间为背景，互不遮挡。",
+      "result": "pass"
+    },
+    {
+      "question": "背景浅色变化或衣物褶皱会不会形成气泡或格线？",
+      "location": "全幅及四周留白 (0–1023,0–1535)",
+      "observation": "浅暖色底无封闭标注轮廓、气泡尾、格框与背景对象；衣褶局限在服装内。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有对角色连续性的已给定特征回退？",
+      "location": "发部、衣领、全身及留白",
+      "observation": "按当前文案，角色区分锚点和完整着装均存在，未见多余人物、场景或道具；不引用以往结论。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

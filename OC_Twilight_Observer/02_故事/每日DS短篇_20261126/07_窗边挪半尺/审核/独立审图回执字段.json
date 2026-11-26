@@ -1,0 +1,41 @@
+{
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "fields": [
+    "batch_id",
+    "round (integer)",
+    "reviewer",
+    "reviewer_role",
+    "image_version",
+    "image_sha256",
+    "context_id (真实 CODEX_THREAD_ID)",
+    "context_evidence",
+    "context_mode",
+    "history_inherited (true/false/null)",
+    "memory_attached (true/false/null)",
+    "previous_reviews_visible (true/false/null)",
+    "kb_used (actual)",
+    "opened_image",
+    "reviewed_at (UTC of actual view_image, measured in same functions.exec call; do not use literals)",
+    "evidence (size, method, related paths and coordinates)",
+    "review_scope=full_image",
+    "checked_categories (all five)",
+    "focus",
+    "observations",
+    "challenge_checks (question/location/observation/result pass|fail|uncertain)",
+    "decision_basis=current_image_and_acceptance",
+    "prior_verdict_used_as_evidence=false",
+    "outcome (pass|fail|uncertain)"
+  ],
+  "categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "guards": [
+    "坐标可近似，原图须实际整幅打开，必要时局部放大。按当前验收独立查错，不能沿用别的结论。正常机位遮挡不是缺失，画风偏好不是硬伤。有硬伤或未解疑点不得通过。",
+    "禁止读取无关文件和提示词/历史。只读消息点名批准对照和当前验收。不得回传图片字节、凭据或环境记忆内容。"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "batch_id": "DS20261126-07-WANGWAN-B01",
+  "round": 2,
+  "reviewer": "sun_margin_wang_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "2f54eea92f91c13cb1572c9c8df71abd5c2f1dab892410eb3a74b34f4d887078",
+  "context_id": "6b087e58-6d24-83ea-a9dc-e7b8a92940c5",
+  "context_evidence": "执行环境的 CODEX_THREAD_ID 实值；本轮为独立子代理，判断仅基于指定整图与指定验收 JSON。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/02_王婉_v001.png",
+  "reviewed_at": "2026-11-26T18:45:49.798Z",
+  "evidence": [
+    "用 tools.view_image 实际打开原始整图，同一工具单元读取 UTC。file 读取 PNG 元数据为 1024×1536、8-bit RGB；stat -c %s 验证 1670430 字节；sha256sum 核对摘要。",
+    "坐标为原图像素近似范围，左上为原点；仅按指定验收 JSON 核对，无已批准身份图。"
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": [
+    "identity_outfit：棕褐近黑自然单马尾从图左后脑中段附近垂至肩边，未见高扎星夹、第二马尾或红领结；湖蓝白侧线拉链运动衫、深靛灰宽松校裤，双灰白短袜及同款白色外底低帮运动鞋。",
+    "anatomy_position：正面自然站立，双臂垂落，腕接袖口，手指自然微屈，左右脚与白色鞋底边均未裁切且鞋间留背景。",
+    "exact_text：整图无可见文字、拟字或标志。",
+    "balloons_reading：衣装卡无气泡、气泡尾、分格线或阅读次序，符合清空要求。",
+    "continuity_regression：仅单人和素浅背景，无场景、道具或背景人物；无批准身份图或旧稿可做版本对照，当前图依验收核查，无已见偏离。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "发束是否其实是高扎、带星夹、双马尾，或出现红领结？",
+      "location": "头发 x385–607/y14–289；领口 x426–600/y242–367",
+      "observation": "棕黑发束由图左耳后、后脑中段的区域向下连成一尾，扎点被侧面发丝遮住但可见发束走向；未见高位出尾、发夹、第二发束或红领结。",
+      "result": "pass"
+    },
+    {
+      "question": "双腕是否被袖口吞没或手部存在明显断裂、增指或重复肢体？",
+      "location": "图左 x306–361/y704–856；图右 x640–692/y709–856",
+      "observation": "袖口下各有连续的腕、掌和自然微弯的指轮廓，内侧屈指有正常叠挡，未见断腕、游离指或额外肢体。",
+      "result": "pass"
+    },
+    {
+      "question": "双鞋是否彼此遮挡、脚踝或鞋底是否被边框裁掉？",
+      "location": "图左 x335–445/y1375–1510；图右 x532–647/y1376–1511；鞋间背景约 x446–531",
+      "observation": "两袜口承接裤脚与鞋口，双鞋侧沿和白色外底外缘均可辨且未触画框；鞋间空隙贯通，未见互遮或第三只鞋。未要求展示鞋底底面。",
+      "result": "pass"
+    },
+    {
+      "question": "是否用文字、标志、气泡、分格或环境元素替代了干净衣装卡？",
+      "location": "整幅，重点胸口 x371–640/y301–711、鞋面 x335–647/y1398–1510 和人物外侧",
+      "observation": "可见拉链、口袋、侧条、鞋带等服装结构，未成文字或标志；素背景无遮罩分格、气泡、道具或其他人物。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
