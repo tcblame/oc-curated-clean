@@ -1,0 +1,55 @@
+{
+  "batch_id": "DS20261126-01-P01-20261126A",
+  "round": 5,
+  "input": {
+    "version": "v005",
+    "sha256": "775de48cc6b2307cb044e71d1e393e1ee15ceb77bec7fb28f0d46cc6abe71606",
+    "path": "comic_queue_sync/ds20261126_01/11_P01_v005.png"
+  },
+  "output": {
+    "version": "v006",
+    "budget_id": "DS20261126-01",
+    "task_id": "DS20261126-01",
+    "attempt": 12,
+    "state": "completed",
+    "completed_at": "2026-11-26T15:23:16.111Z",
+    "tool": "image_gen.imagegen",
+    "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-3b0d226c-ad44-40c7-9547-02d0046b395a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_path_or_error": "comic_queue_sync/ds20261126_01/12_P01_v006.png",
+    "bytes": 2015412,
+    "sha256": "d5648f980397ff0e2f7d063df93888e5a6d90359b54adba7164fc0553077fccf",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "format": "PNG"
+  },
+  "model_started": {
+    "budget_id": "DS20261126-01",
+    "task_id": "DS20261126-01",
+    "attempt": 12,
+    "state": "started",
+    "started_at": "2026-11-26T15:22:07.203Z",
+    "target_kind": "MODEL_FULL_PAGE_REPAIR",
+    "target_id": "DS20261126-01-P01",
+    "prompt_path": "comic_queue_sync/ds20261126_01/12_P01_扣眼留微缝与拈线_Prompt.txt",
+    "ordered_references": [
+      {
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "role": "仅未央原身份/脸比例与柔顺高马尾",
+        "index": 1
+      },
+      {
+        "index": 2,
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/11_P01_v005.png",
+        "role": "P01 v005唯一编辑对象",
+        "sha256": "775de48cc6b2307cb044e71d1e393e1ee15ceb77bec7fb28f0d46cc6abe71606"
+      }
+    ],
+    "tool": "image_gen.imagegen"
+  },
+  "next_reviewer": "/root/stitch_p01_r6",
+  "issues": "G1/G2短线贴车缝难确认为两股独立松线，G2本人右拇食指拈线不成立，G3袖端可能与桌面混淆。",
+  "parent_view_image_calls_on_input": 1
+}
