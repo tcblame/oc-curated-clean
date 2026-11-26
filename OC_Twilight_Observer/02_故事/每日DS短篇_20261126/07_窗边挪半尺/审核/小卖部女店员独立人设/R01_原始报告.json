@@ -1,0 +1,94 @@
+{
+  "batch_id": "DS20261126-07-SHOP-B01",
+  "round": 1,
+  "reviewer": "sun_margin_shop_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "ed86e96ec32f351872bc83273cfb89492c1e1f27a84300add544c02c0dcc68fb",
+  "context_id": "6b088157-9444-83ea-b6fd-8716988080ea",
+  "context_evidence": "独立子代理环境通过 shell 打印 CODEX_THREAD_ID；未读取历史或其他评审",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:58:37.432Z",
+  "evidence": {
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/04_小卖部女店员_v001.png",
+    "size_bytes": 1363158,
+    "width_px": 1024,
+    "height_px": 1536,
+    "method": "exec_command 的 stat -c %s、file、sha256sum 核对文件，再通过 tools.view_image 打开整幅原 PNG。同一工具调用用 new Date().toISOString() 在打开时记录 UTC。坐标为原图左上起算的近似像素范围。",
+    "related_paths": [
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/04_小卖部女店员_验收.json",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/独立审图回执字段.json"
+    ],
+    "coordinates": [
+      "头部x380–603 y9–230；上衣及围裙x324–675 y242–991；裤x333–632 y976–1315",
+      "图左脚x330–451 y1295–1532；图右脚x494–656 y1292–1506",
+      "全身x324–705 y9–1532；双手x329–390 y723–858、x652–705 y716–839",
+      "全幅x0–1023 y0–1535，含衣物、鞋口、背景",
+      "全幅x0–1023 y0–1535",
+      "全幅x0–1023 y0–1535，重点人物两侧"
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": [
+    "一名成人外观女性；灰棕罗纹针织衫，深蓝布围裙有肩带及缝线口袋，深色裤。无批准身份图，不作人脸或旧版相似度判断。",
+    "两边裤脚均以裤口缝线结束，裤口和黑袜罗纹上缘之间有肤色间隔。黑袜在棕色布鞋口上方清晰可见，两只鞋口均有轮廓和缝线区分黑织物，同款棕色平底鞋。",
+    "头和鞋均在画幅内，站姿双脚双鞋分开；双手自然垂下，没有外物遮手，手指自然叠合。",
+    "未见字形、标签或水印；与无字要求相符。",
+    "无气泡、分格、对白框或尾巴；阅读顺序不适用。",
+    "背景空白，无其他人、柜台或道具，围裙前袋是衣服构造。无批准身份对照，连续性检查限于当前画面及验收。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否是单独一名成年女店员，衣装分层是否一致？",
+      "location": "头部x380–603 y9–230；上衣及围裙x324–675 y242–991；裤x333–632 y976–1315",
+      "observation": "一名成人外观女性；灰棕罗纹针织衫，深蓝布围裙有肩带及缝线口袋，深色裤。无批准身份图，不作人脸或旧版相似度判断。",
+      "result": "pass"
+    },
+    {
+      "question": "深色裤和黑袜是否看成一件，黑袜是否并入鞋？",
+      "location": "图左脚x330–451 y1295–1532；图右脚x494–656 y1292–1506",
+      "observation": "两边裤脚均以裤口缝线结束，裤口和黑袜罗纹上缘之间有肤色间隔。黑袜在棕色布鞋口上方清晰可见，两只鞋口均有轮廓和缝线区分黑织物，同款棕色平底鞋。",
+      "result": "pass"
+    },
+    {
+      "question": "全身是否裁切、脚鞋并连或手被遮挡？",
+      "location": "全身x324–705 y9–1532；双手x329–390 y723–858、x652–705 y716–839",
+      "observation": "头和鞋均在画幅内，站姿双脚双鞋分开；双手自然垂下，没有外物遮手，手指自然叠合。",
+      "result": "pass"
+    },
+    {
+      "question": "全幅是否存在可见文字、误字、标记？",
+      "location": "全幅x0–1023 y0–1535，含衣物、鞋口、背景",
+      "observation": "未见字形、标签或水印；与无字要求相符。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有气泡、分格或需要处理的阅读顺序？",
+      "location": "全幅x0–1023 y0–1535",
+      "observation": "无气泡、分格、对白框或尾巴；阅读顺序不适用。",
+      "result": "pass"
+    },
+    {
+      "question": "是否夹杂其他人、柜台、道具，或与当前角色卡约束冲突？",
+      "location": "全幅x0–1023 y0–1535，重点人物两侧",
+      "observation": "背景空白，无其他人、柜台或道具，围裙前袋是衣服构造。无批准身份对照，连续性检查限于当前画面及验收。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

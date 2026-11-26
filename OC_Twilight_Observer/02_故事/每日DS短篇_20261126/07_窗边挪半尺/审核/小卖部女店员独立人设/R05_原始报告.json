@@ -1,0 +1,129 @@
+{
+  "batch_id": "DS20261126-07-SHOP-B01",
+  "round": 5,
+  "reviewer": "/root/sun_margin_shop_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "ed86e96ec32f351872bc83273cfb89492c1e1f27a84300add544c02c0dcc68fb",
+  "context_id": "6b0881ef-180c-83ea-8da3-9d1ca30220f4",
+  "context_evidence": "当前子代理进程环境变量 CODEX_THREAD_ID；只按本次验收和原图判定，未打开历史报告、生产提示或身份对照。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T19:01:08.280Z",
+  "evidence": {
+    "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/04_小卖部女店员_v001.png",
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/04_小卖部女店员_验收.json",
+    "schema_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/独立审图回执字段.json",
+    "image_bytes": 1363158,
+    "width": 1024,
+    "height": 1536,
+    "method": "file 读取 PNG 头尺寸，wc -c 和 sha256sum 核验字节与散列；tools.view_image 直接整幅打开，调用返回后在同一 functions.exec cell 取 UTC；以原图左上为原点，坐标近似。",
+    "coordinates": {
+      "head": [
+        379,
+        9,
+        601,
+        232
+      ],
+      "knit_and_apron": [
+        323,
+        244,
+        674,
+        991
+      ],
+      "hands_left_and_right": [
+        [
+          329,
+          729,
+          391,
+          859
+        ],
+        [
+          659,
+          725,
+          705,
+          840
+        ]
+      ],
+      "pant_legs": [
+        332,
+        973,
+        632,
+        1314
+      ],
+      "left_sock_and_shoe": [
+        328,
+        1303,
+        452,
+        1531
+      ],
+      "right_sock_and_shoe": [
+        494,
+        1294,
+        657,
+        1507
+      ],
+      "whole_canvas": [
+        0,
+        0,
+        1023,
+        1535
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": {
+    "identity_outfit": "单一成年女店员全身卡；短深棕发，灰棕针织上衣有清楚罗纹，深蓝布围裙肩带、前袋与下摆明确，深色双裤腿、双黑中筒袜、同款棕布低帮平底鞋俱全。无批准身份图；不据旧图比对，不把面孔熟悉感作证。",
+    "anatomy_position": "人物从发顶到鞋底皆在画框内；两手自然垂于体侧并向外露出，指间有自身叠置，无外物或衣物遮挡；双脚各着一鞋，两鞋之间留白。",
+    "exact_text": "全幅无须校对的字样；围裙缝线和织纹无伪字、字标。",
+    "balloons_reading": "无字、气泡、分格或读取路径；背景无第二人、柜台及道具。",
+    "continuity_regression": "图左裤口约 y1300–1312、袜口约 y1328–1336；图右裤口约 y1291–1304、袜口约 y1314–1322；均有窄皮肤带，黑织物罗纹连续至各自鞋口。各鞋的棕边与浅棕平底在黑袜周围独立可辨；未见旧衣旧鞋替换的图内征象。无批准身份图，不声称做过历史外观比对。"
+  },
+  "challenge_checks": [
+    {
+      "question": "暗面是否使黑袜看成裤腿或鞋的一部分？",
+      "location": "图左 (329–452,1290–1532)，图右 (494–657,1284–1508)",
+      "observation": "两侧均见深裤直边、窄皮肤带、黑袜罗纹袜口与织物；袜脚由两只棕鞋的独立开口包住，开口沿及平底能追踪。",
+      "result": "pass"
+    },
+    {
+      "question": "后方鞋是否被前方鞋挡没，或两脚连在一起？",
+      "location": "(329–657,1400–1534)",
+      "observation": "两只鞋分别闭合成轮廓，其间可见背景；完整鞋尖与鞋底均在画面内。",
+      "result": "pass"
+    },
+    {
+      "question": "手是否被围裙、裤子或道具遮住？",
+      "location": "(329–391,729–859) 和 (659–705,725–840)",
+      "observation": "两手分别在围裙边缘前方，手腕接续、指尖可见；仅略有自然指间叠置。",
+      "result": "pass"
+    },
+    {
+      "question": "围裙口袋、背景边缘是否误出文字、气泡、格线或道具？",
+      "location": "全图、特别 (440–648,599–753)",
+      "observation": "围裙只有缝线和口袋，留白处未见图形性文字、气泡、格线、他人、柜台或道具。",
+      "result": "pass"
+    },
+    {
+      "question": "是否存在不符合本卡指定新独立角色的可见服装或鞋件？",
+      "location": "(323–705,9–1534)",
+      "observation": "整幅仅一名成人，穿规定灰棕针织、深蓝围裙、深裤、黑袜和成对棕布鞋；无批准身份图，不做历史脸型匹配。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

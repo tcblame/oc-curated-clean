@@ -1,0 +1,105 @@
+{
+  "batch_id": "DS20261126-07-SHOP-B01",
+  "round": 4,
+  "reviewer": "sun_margin_shop_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "ed86e96ec32f351872bc83273cfb89492c1e1f27a84300add544c02c0dcc68fb",
+  "context_id": "6b0881c7-ef00-83ea-9afa-6781b0bae0eb",
+  "context_evidence": "子代理环境变量 CODEX_THREAD_ID；任务上下文明确提示存在环境记忆，仅用本图与当前验收，未检索记忆或前审。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T19:00:30.003Z",
+  "evidence": {
+    "size_bytes": 1363158,
+    "width_px": 1024,
+    "height_px": 1536,
+    "method": "stat -c %s、sha256sum、ImageMagick identify；使用 tools.view_image 打开完整原图，同一 cell 用 new Date().toISOString() 记录实际 UTC。坐标为左上原点的近似原图像素。",
+    "related_paths": [
+      "04_小卖部女店员_v001.png",
+      "04_小卖部女店员_验收.json",
+      "独立审图回执字段.json"
+    ],
+    "coordinates": {
+      "figure": [
+        324,
+        9,
+        705,
+        1530
+      ],
+      "left_sock": [
+        339,
+        1325,
+        421,
+        1485
+      ],
+      "right_sock": [
+        504,
+        1311,
+        608,
+        1460
+      ],
+      "left_shoe": [
+        329,
+        1434,
+        450,
+        1530
+      ],
+      "right_shoe": [
+        493,
+        1407,
+        656,
+        1507
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": {
+    "identity_outfit": "单一成年女性，短棕发与独立店员造型；灰棕针织领袖（325–676,246–642），深蓝布围裙含双肩带及口袋（332–673,243–991），两条深色裤腿（332–633,978–1314）；两只黑中筒袜均有罗纹袜口及纵向组织，棕布平底鞋同款。无已批准身份图，不虚构相似度或跨版本比对。",
+    "anatomy_position": "头顶与两脚鞋底均入画（人物约 x324–705, y9–1530）；两手自然垂下、外轮廓可见（约 x329–390,y734–859 及 x657–706,y730–839），手指因自然卷曲和视角有正常叠合，无外物遮挡；两腿、两鞋互不相叠。",
+    "exact_text": "全幅未见文字、拟声字、标识或水印；口袋缝线为布料接缝。",
+    "balloons_reading": "全幅及头肩两侧、胸前和围裙下方均无气泡、尾巴、字幕、分格框或阅读顺序要素。背景浅色区域无内容。",
+    "continuity_regression": "按现验收检查，无其他人、柜台或道具；服装连续且左右袜鞋一致。无外部身份图，未做跨图回归比较；画风不作扣分。"
+  },
+  "challenge_checks": [
+    {
+      "question": "黑袜是否只是裤腿或鞋面阴影？",
+      "location": "左 x329–450/y1263–1530；右 x493–656/y1262–1507",
+      "observation": "两边裤脚各有独立折线和边缘，裤脚与袜口间各有短肤色条；罗纹袜口以下黑色纵纹连续至脚背，棕色鞋面在鞋口处以明确曲线截断黑织物，两只棕鞋均有棕布鞋面、缝线和浅棕平底。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有裁切、鞋合并或手被道具遮住？",
+      "location": "全幅轮廓；两手 x329–390/y734–859、x657–706/y730–839；底边 y1400–1535",
+      "observation": "头、双手、双鞋与鞋底完整，鞋间有浅色背景间隙；两手自然侧垂，远侧手部分指形属自然重叠，没有外物遮住。",
+      "result": "pass"
+    },
+    {
+      "question": "浅背景或围裙车缝是否隐藏气泡、字或框？",
+      "location": "全幅 x0–1023/y0–1535；胸前围裙约 x415–647/y337–755",
+      "observation": "白底无字无线框；围裙可见线条顺着肩带、布边和口袋，没有围字轮廓、气泡尾巴或分格边界。",
+      "result": "pass"
+    },
+    {
+      "question": "围裙或背景内是否混入柜台、道具或他人？",
+      "location": "人物及留白全幅",
+      "observation": "仅单人，围裙矩形线条为同色缝制口袋，无柜台、手持物或他人。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

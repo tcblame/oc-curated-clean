@@ -1,0 +1,121 @@
+{
+  "batch_id": "DS20261126-07-SHOP-B01",
+  "round": 3,
+  "reviewer": "/root/sun_margin_shop_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "ed86e96ec32f351872bc83273cfb89492c1e1f27a84300add544c02c0dcc68fb",
+  "context_id": "6b0881a0-fda8-83ea-953e-86878feb40cc",
+  "context_evidence": "当前执行 shell 中读取 CODEX_THREAD_ID；本轮整幅打开并只核对当前验收与回执字段",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:59:50.007Z",
+  "evidence": {
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1363158,
+    "method": "tools.view_image 整幅原图，file 验证 PNG 像素尺寸，wc -c 与 sha256sum 核对文件；UTC 由同一 functions.exec cell 在打开完成后实时读取。坐标为左上原点的原图近似像素。",
+    "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/04_小卖部女店员_v001.png",
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/04_小卖部女店员_验收.json",
+    "schema_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/独立审图回执字段.json",
+    "coordinates": {
+      "head": [
+        379,
+        9,
+        604,
+        233
+      ],
+      "knit_apron": [
+        324,
+        240,
+        674,
+        992
+      ],
+      "left_hand": [
+        330,
+        725,
+        392,
+        860
+      ],
+      "right_hand": [
+        656,
+        723,
+        706,
+        841
+      ],
+      "pants_socks_shoes": [
+        327,
+        976,
+        656,
+        1532
+      ],
+      "apron_pocket": [
+        442,
+        598,
+        645,
+        751
+      ],
+      "blank_background": [
+        0,
+        0,
+        1023,
+        1535
+      ]
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": {
+    "identity_outfit": "单一成年女性，灰棕针织上衣、深蓝布围裙、深色长裤、双黑中筒袜、同款棕布平底鞋。两处裤口与袜口之间均有肤色间隔，袜身纵向针织纹与棕鞋鞋口边缘分明。",
+    "anatomy_position": "从发梢到双鞋跟鞋底均在画幅内，两脚与两鞋分开，两手垂在身侧，无持物、袖口或围裙遮住手掌；自然指叠不构成缺失。",
+    "exact_text": "全幅白底、上衣、围裙胸口和贴袋、裤袜与鞋面均无文字、水印或标牌。围裙横线与纵线是缝线、袋口及分缝。",
+    "balloons_reading": "无气泡、尾巴、分格、柜台、道具或其他人物，不存在阅读顺序。",
+    "continuity_regression": "按本篇独立新角色验收；没有批准身份对照图，不作与历史造型的目视同一判断；当前服饰与角色描述相符。"
+  },
+  "challenge_checks": [
+    {
+      "question": "围裙横线、袋面和白底是否藏有误写字、标识或水印？",
+      "location": "围裙胸口约 (470,340)–(646,397)，贴袋 (442,598)–(645,751)，另扫描全幅白底及鞋面",
+      "observation": "线条沿布边或布缝，未见构成字形的标记；白底、鞋面无字。",
+      "result": "pass"
+    },
+    {
+      "question": "是否把黑裤脚误读成黑袜，或黑袜与棕鞋融成一体？",
+      "location": "画面左 (328,1286)–(452,1532)，右 (492,1284)–(656,1508)",
+      "observation": "两处独立肤色间隔、罗纹袜口及黑色袜身清楚；两只棕布鞋均有沿足背环绕的鞋口和浅棕平底。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有一脚出框、两鞋相接或一只手被围裙遮掉？",
+      "location": "双手 (330,723)–(706,860)，双鞋 (327,1406)–(656,1532)",
+      "observation": "左鞋底距离底边很近但完整，两鞋间有白底空隙，双手均可辨，无物件遮挡。",
+      "result": "pass"
+    },
+    {
+      "question": "白底是否留有无字气泡、分格或柜台轮廓？",
+      "location": "人物左右留白及外轮廓全高",
+      "observation": "只有人物及服装边缘，无独立轮廓或场景元素。",
+      "result": "pass"
+    },
+    {
+      "question": "当前图是否显露不符合新独立女店员验收的服饰冲突？",
+      "location": "头部、全套上衣和围裙、双鞋；与当前验收字段对照",
+      "observation": "当前单人形象及服饰符合描述；未提供批准身份对照图，不以对旧角色的猜测判断。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

@@ -1,0 +1,47 @@
+{
+  "batch_id": "DS20261126-07-SHOP-B01",
+  "round": 2,
+  "reviewer": "sun_margin_shop_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "ed86e96ec32f351872bc83273cfb89492c1e1f27a84300add544c02c0dcc68fb",
+  "context_id": "6b088179-a36c-83ea-839c-9fe5b275d0ef",
+  "context_evidence": "现场以 shell 打印 CODEX_THREAD_ID；使用当前版本图及两份点名 JSON；未检索历史或先前审图。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:59:10.308Z",
+  "evidence": {
+    "directory": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/",
+    "image": "04_小卖部女店员_v001.png",
+    "acceptance": "04_小卖部女店员_验收.json",
+    "schema": "独立审图回执字段.json",
+    "size_bytes": 1363158,
+    "width_px": 1024,
+    "height_px": 1536,
+    "method": "stat -c %s 确认文件大小，ImageMagick identify 核对 PNG 像素尺寸，sha256sum 核对原文件哈希。tools.view_image 实际打开完整原图，同一调用用 new Date().toISOString() 记录 UTC。下列坐标以原图左上为原点，均为近似值。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"],
+  "focus": "anatomy_position",
+  "observations": {
+    "identity_outfit": "画面仅一名成年女性，脸及短发约 x378–602/y9–226。灰棕色针织上衣、深蓝色布围裙、深色长裤、两只黑色中筒袜和一双同款棕布平底鞋全部可辨。",
+    "anatomy_position": "全身完整入画，头顶与鞋底均未被裁切。两手在两侧自然下垂，手腕和手部外轮廓可见，无物遮挡；侧视手指有自然重叠。双腿各自连至袜足，两脚两鞋有明确间隙。",
+    "exact_text": "从背景、服装口袋和缝线至鞋面未见字、标识或拟字痕迹。",
+    "balloons_reading": "无气泡、框线、分格，无需判断阅读顺序；纯浅底只呈现人物。",
+    "continuity_regression": "按本篇新独立角色验收；没有获批身份图，不能做旧角色视觉比对。当前图中灰棕针织、深蓝围裙包身、独立黑袜及同款棕鞋均符合本篇衣着清单；无他人、柜台或独立道具。"
+  },
+  "challenge_checks": [
+    {"question":"头顶或鞋底是否被画幅截断？双鞋是否相连？","location":"头顶 x约490/y9；左鞋 x329–451/y1437–1530，右鞋 x494–656/y1405–1507","observation":"上下均留白；两条鞋底轮廓完整，左右之间有背景间隙。","result":"pass"},
+    {"question":"任一手是否被围裙、衣袖或物件遮挡，或有明显结构断裂？","location":"画面左 x329–393/y627–859；画面右 x645–705/y618–839","observation":"双侧腕部与前臂连续、手从袖口下完整伸出；双手无持物，右侧屈指重叠符合机位，未见异常断裂或多出肢体。","result":"pass"},
+    {"question":"两侧黑色区域是否只是裤脚延伸或棕鞋的黑面，无法独立辨认成袜？","location":"左 x339–408/y1297–1482，右 x502–608/y1296–1459","observation":"两边深色裤脚下各留露肤带，然后是独立黑色罗纹袜口与袜身；两边黑袜延伸进入棕布鞋，黑色与棕色之间有清楚鞋口轮廓。","result":"pass"},
+    {"question":"两鞋是否不同款或不是棕布平底鞋？","location":"x329–656/y1405–1530","observation":"都为棕色低口套穿款，鞋头、缝线与浅棕低平鞋底一致；左右在透视下略有差别。","result":"pass"},
+    {"question":"围裙口袋、背景或鞋周是否有遗漏的字、对白框、分格、他人或道具？","location":"整幅；尤其围裙口袋 x442–646/y600–752","observation":"仅见面料和缝线，口袋中无物；背景没有附加元素。","result":"pass"}
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
