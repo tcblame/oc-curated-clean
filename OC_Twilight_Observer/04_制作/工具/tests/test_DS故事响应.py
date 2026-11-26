@@ -19,6 +19,17 @@ class Response(io.BytesIO):
 
 
 class DSResponseTests(unittest.TestCase):
+    def test_explicit_text_revision_mode_keeps_model_thinking_and_cache_identity(self):
+        prefix = "尽量有人味，说人话，贴合现实"
+        full, full_id = ds.request_for(prefix, "按提供正文修订", "还差一针")
+        text, text_id = ds.request_for(prefix, "按提供正文修订", "还差一针", text_only=True)
+        self.assertIn("tools", full)
+        self.assertNotIn("tools", text)
+        for key in ["model", "thinking", "reasoning_effort", "stream", "max_tokens", "messages"]:
+            self.assertEqual(full[key], text[key])
+        self.assertNotEqual(full_id, text_id)
+        self.assertTrue(text["messages"][0]["content"].endswith("标题《还差一针》"))
+
     def call(self, raw):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

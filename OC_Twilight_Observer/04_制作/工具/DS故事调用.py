@@ -71,7 +71,7 @@ def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def request_for(prefix: str, content: str, title: str) -> tuple[dict, str]:
+def request_for(prefix: str, content: str, title: str, *, text_only: bool = False) -> tuple[dict, str]:
     title = title.strip().strip("《》")
     if not prefix.strip() or not content.strip() or not title or len(title.splitlines()) != 1:
         raise ValueError("需要非空公共前缀、本篇需求和单行标题")
@@ -79,9 +79,12 @@ def request_for(prefix: str, content: str, title: str) -> tuple[dict, str]:
         raise ValueError("公共前缀缺少已确认的 DS 写作要求")
     common = prefix + "\n\n"
     prompt = f"{common}{content.strip()}\n\n标题《{title}》"
-    identity = json.dumps([ENDPOINT, SETTINGS, common], ensure_ascii=False, sort_keys=True)
+    settings = dict(SETTINGS)
+    if text_only:
+        settings.pop("tools")
+    identity = json.dumps([ENDPOINT, settings, common], ensure_ascii=False, sort_keys=True)
     prefix_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
-    return {**SETTINGS, "messages": [{"role": "user", "content": prompt}]}, prefix_id
+    return {**settings, "messages": [{"role": "user", "content": prompt}]}, prefix_id
 
 
 def cached_input_tokens(usage) -> int | None:
@@ -140,8 +143,11 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
     folder.mkdir(parents=True, exist_ok=True)
     if any(folder.iterdir()):
         raise ValueError("输出目录已有内容，先核实旧稿来源")
+    model = request_body.get("model", SETTINGS["model"])
+    network_tools_requested = bool(request_body.get("tools"))
     state = {"state": "started", "started_at": now(), "provider": "boft",
-             "model": SETTINGS["model"], "cache_prefix_sha256": prefix_id, "network_tools_requested": True}
+             "model": model, "cache_prefix_sha256": prefix_id,
+             "network_tools_requested": network_tools_requested}
     write_json(state_path, state)
     write_json(folder / "请求.json", request_body)
     req = urllib.request.Request(ENDPOINT,
@@ -173,9 +179,9 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
         cached = cached_input_tokens(usage)
         (folder / STORY_NAME).write_text(text, encoding="utf-8")
         write_json(folder / "响应汇总.json", {
-            "provider": "boft", "model": SETTINGS["model"], "finish_reason": finish, "usage": usage,
+            "provider": "boft", "model": model, "finish_reason": finish, "usage": usage,
             "cached_input_tokens": cached, "reasoning_enabled": True, "reasoning_chars": reasoning_chars,
-            "network_tools_requested": True, "observed_tool_events": tool_events,
+            "network_tools_requested": network_tools_requested, "observed_tool_events": tool_events,
             "actual_search_status": "inspect_server_evidence" if tool_events else "not_confirmed_by_response",
             "content_unmodified": True,
         })
@@ -211,11 +217,14 @@ def main(argv=None) -> int:
     parser.add_argument("--title", help="放在请求末尾的篇名")
     parser.add_argument("--output-dir", type=Path, help="该批目录下本篇独立输出目录")
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--text-only", action="store_true",
+                        help="素材已提供的纯文本写作/作者修订；不请求服务端联网工具，保留模型与high思考")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     key = PRIVATE_KEY.read_text(encoding="utf-8").strip() if PRIVATE_KEY.is_file() else ""
     if args.check:
-        print(json.dumps({"provider": "boft", "credential_available": bool(key), "settings": SETTINGS,
+        settings = {k: v for k, v in SETTINGS.items() if not (args.text_only and k == "tools")}
+        print(json.dumps({"provider": "boft", "credential_available": bool(key), "settings": settings,
                           "model_calls": 0}, ensure_ascii=False, indent=2))
         return 0 if key else 1
     if args.output_dir is None:
@@ -233,11 +242,13 @@ def main(argv=None) -> int:
         if not (args.prefix and args.prompt and args.title):
             raise ValueError("新请求需提供--prefix、--prompt和--title")
         request, prefix_id = request_for(args.prefix.read_bytes().decode("utf-8"),
-                                         args.prompt.read_text(encoding="utf-8"), args.title)
+                                         args.prompt.read_text(encoding="utf-8"), args.title,
+                                         text_only=args.text_only)
         if key and key in request["messages"][0]["content"]:
             raise ValueError("输入误含凭据")
         if not args.execute:
-            print(json.dumps({"mode": "dry_run", "provider": "boft", "settings": SETTINGS,
+            print(json.dumps({"mode": "dry_run", "provider": "boft",
+                              "settings": {k: v for k, v in request.items() if k != "messages"},
                               "cache_prefix_sha256": prefix_id, "title_at_end": True,
                               "credential_available": bool(key), "model_calls": 0}, ensure_ascii=False, indent=2))
             return 0
