@@ -1,0 +1,165 @@
+{
+  "batch_id": "DS20261126-06-P03-20261126A",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "dda35883dc693ba6fa7287b334e34bed18b6a237719d9aca067c7116cfdc61f6",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "library_card_p03_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b0837c7-3fa4-83e8-88de-b7a3471fa03e",
+  "context_evidence": "独立新子代理，继承上级对话及其系统附带背景摘要；审验材料只实际读取当前全图、当页 TaskSpec 及该文件列出的 5 张已批准参考，未打开历史审稿、生产 prompt、个人 KB 或记忆文件。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": [],
+  "opened_image": {
+    "tool": "tools.view_image",
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/16_P03_v001.png",
+    "opened_at": "2026-11-26T13:44:44Z",
+    "dimensions": [
+      1199,
+      1312
+    ]
+  },
+  "reviewed_at": "2026-11-26T13:46:13Z",
+  "evidence": {
+    "inputs": [
+      "16_P03_v001.png",
+      "16_P03_验收_TaskSpec.json",
+      "weiyang4k.png",
+      "01_未央擦板服装_v001.png",
+      "01_短发友人藏蓝校服_v001.png",
+      "15_P02_v004.png",
+      "04_天文学与折角卡_v001.png"
+    ],
+    "transcription": [
+      [
+        "那你还没看完？",
+        "剩最后两章。讲黑洞的，挺有意思。我想看完再还。",
+        "还书日期不是还有几天吗？",
+        "我怕到时候忘了。"
+      ],
+      [
+        "那你续借啊。",
+        "续借要跟老师说。老师肯定问为什么，我总不能说“我没看完”吧？多不好意思。",
+        "那你就说好看，想再看一遍。"
+      ],
+      [
+        "我说不出口。",
+        "有什么说不出口的？",
+        "笑什么？"
+      ],
+      [
+        "没什么。",
+        "哎"
+      ]
+    ]
+  },
+  "focus": "identity_outfit",
+  "observations": [
+    {
+      "category": "identity_outfit",
+      "result": "pass",
+      "detail": "四格同一个未央：黑高马尾、金黄星饰、琥珀眼、白领红结奶油麻花开衫；G1/G4 可见纯藏蓝百褶裙、G1 白袜。友人淡紫齐下巴短发、紫眼、白衬衫及藏蓝V领扣襟开衫、灰褶裙、G1 灰袜均对应本篇批准参考，远侧/下方未入画不假判。肩包装配另入连续性。"
+    },
+    {
+      "category": "anatomy_position",
+      "result": "fail",
+      "detail": "G1 开书与指向、G2 合书友人双手实托、G3 友人转向墙门且抿嘴、未央微笑、G4 书在未央怀里、友人伸手隔空均清楚；G4 粉糖球贴近唇外，白色柄从糖球向画面右下伸出，不是柄夹在嘴里。G2 掌在封面上方，不能确认实际拍到的瞬间。"
+    },
+    {
+      "category": "exact_text",
+      "result": "fail",
+      "detail": "4+3+3+2均有，逐句如 evidence.transcription。G2 #2 ‘我没看完’应为成对单弯引号，图中为成对双弯引号。其余逐字及标点匹配，G4 哎无标点。"
+    },
+    {
+      "category": "balloons_reading",
+      "result": "fail",
+      "detail": "2×2，逐格气泡视觉重心纵向按稿递降，十二泡皆独立有尾；但 G1 #3、G1 #4、G2 #3、G3 #3 的尾尖分别到上臂、腰腹衣襟、上臂、交叠小臂，没有落在要求的可见说话人头边。"
+    },
+    {
+      "category": "continuity_regression",
+      "result": "fail",
+      "detail": "同场暖廊、窗、木玻璃门及深蓝精装书与红白脊签可辨，G4 才打开门，未见卡或附记额外揭露。P02 G1 正面略侧且朝右的未央包带落在远镜头/靠友人侧肩，包在靠友人侧；P03 G1/G2/G4 同为朝右且包带在近镜头/靠窗侧肩、包在窗侧，而非保持左肩。G3 包未见，不能单从那格断言消失。"
+    }
+  ],
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "未央和友人的身份及本篇衣装是否保持？",
+      "location": "G1–G4 人物；袜色在 G1 底部",
+      "observation": "星饰、黑高马尾、琥珀眼、奶油麻花开衫红结与纯蓝裙 VS 短紫发、白衬衫、深藏蓝V领开衫、灰裙及可见的灰袜。鞋不在画幅内，不作推定。",
+      "result": "pass"
+    },
+    {
+      "question": "有无逐字或标点偏差？",
+      "location": "G1–G4；G2 #2 第3行",
+      "observation": "逐句手读如 evidence.transcription。G2 #2 两边各两个引号笔画，即“我没看完”，TaskSpec 是‘我没看完’；G4 #2 哎未多加标点。",
+      "result": "fail"
+    },
+    {
+      "question": "四格为 2×2 且十二个独立气泡按每格纵顺序？",
+      "location": "G1–G4 全格",
+      "observation": "按左上、右上、左下、右下；每格各泡视觉重心严格递降，泡间不合并（高位错开）。",
+      "result": "pass"
+    },
+    {
+      "question": "每个独立尾尖是否均落到说话人头边？",
+      "location": "G1 #3、#4；G2 #3；G3 #3，另核其余八尾",
+      "observation": "G1 尾尖约 (157,382) 针织上臂、(390,464) 友人腹部；G2 约 (728,479) 未央侧上臂；G3 约 (457,1105) 友人交叠袖子。其余 G1 #1/#2、G2 #1/#2、G3 #1/#2、G4 #1/#2 在头或头颌邻近。",
+      "result": "fail"
+    },
+    {
+      "question": "G1 耳尖红、友人指末几页、书打开且未央听？",
+      "location": "G1 两人之间书口及友人耳",
+      "observation": "书打开，友人右侧可见耳尖粉红、食指朝右侧薄页，未央托书、侧首朝友人方向。",
+      "result": "pass"
+    },
+    {
+      "question": "G2 合书交还、友人双手捧而未进门？",
+      "location": "G2 书/双手/门",
+      "observation": "书已闭合，友人两手实托并低头在门外，未央掌心向下悬于封面边侧上方，可读成合书递还后的瞬间，不能证实拍击接触。",
+      "result": "pass"
+    },
+    {
+      "question": "G3 友人抿嘴转墙、未央微笑？",
+      "location": "G3 两张侧脸、右侧门墙",
+      "observation": "友人转向画右墙门、低头嘴线闭合，抱书；未央向友人微笑。",
+      "result": "pass"
+    },
+    {
+      "question": "G4 接书结果、伸手未勾到、门才打开？",
+      "location": "G4 两臂和背景；G1–G3 同门",
+      "observation": "书到未央双臂间；友人伸手指尖与未央隔空，无抓住衣袖；画右门打开露凉色书架，前三格仍关闭。",
+      "result": "pass"
+    },
+    {
+      "question": "G4 糖柄回到嘴里？",
+      "location": "G4 未央嘴边 (757–797,902–927)",
+      "observation": "粉红糖球在唇边外、白色糖柄从糖球朝右下远离嘴唇；不呈现白柄自唇间伸出。",
+      "result": "fail"
+    },
+    {
+      "question": "未央包是否沿用左肩？",
+      "location": "P02 G1 未央包/肩；P03 G1、G2、G4",
+      "observation": "P02 在朝画右时包带靠画右/友人侧远肩；P03 包带走过朝画右时面向镜头的近肩，包在靠窗侧。G3 近裁且马尾遮挡，不据缺失下判断。",
+      "result": "fail"
+    },
+    {
+      "question": "同一暖廊、同一书，无借书卡和额外附记泄露？",
+      "location": "G1–G4 背景与道具，P02 v004、书卡参考",
+      "observation": "同类暖色走廊窗/木门及深蓝书，G2 和 G4 红白签。书外封无可辨标题但不要求正封排字，卡和附记未露，未见新信息。",
+      "result": "pass"
+    }
+  ]
+}
