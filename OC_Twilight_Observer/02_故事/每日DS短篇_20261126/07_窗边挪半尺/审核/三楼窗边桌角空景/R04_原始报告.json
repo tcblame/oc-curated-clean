@@ -1,0 +1,86 @@
+{
+  "batch_id": "DS20261126-07-CLASSROOM-B01",
+  "round": 4,
+  "reviewer": "sun_margin_room_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "dea40dd3826ee4587fb9538798649674f93d3882c2b838a860013ea83373d4e0",
+  "context_id": "6b08837e-a400-83ea-8c6a-098683ac10f2",
+  "context_evidence": "真实线程 ID 由 shell 读取 CODEX_THREAD_ID；仅以本轮点名图片与验收文本作证。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "05_三楼窗边桌角空景_v002.png",
+  "reviewed_at": "2026-11-26T19:07:47.562Z",
+  "evidence": {
+    "size_bytes": 2231355,
+    "width": 1671,
+    "height": 941,
+    "method": "同一工具调用内以 stat / ImageMagick identify / sha256sum 校验，再用 tools.view_image 整幅打开，以 new Date().toISOString() 实测时间。坐标为原图左上起算近似像素。",
+    "related_paths": [
+      "05_三楼窗边桌角空景_v002.png",
+      "05_三楼窗边桌角空景_验收.json",
+      "独立审图回执字段.json"
+    ],
+    "coordinates": {
+      "window_rails": "x≈41–500，左缘自上 3 横栏中线 y≈18、112、237（首栏向右下斜）；下框、石窗台另计",
+      "slanted_light": "(526,302)→(668,370)，窗桌内侧至过道边",
+      "window_desk_chair": "x≈167–693,y≈301–941",
+      "right_near_desk_chair": "x≈977–1370,y≈205–747",
+      "right_outer_desk_chair": "x≈1349–1671,y≈205–747",
+      "aisle": "x≈700–958,y≈315–941，后端收窄",
+      "yard": "x≈145–456,y≈151–308"
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    "单幅，无人，无人物身份服饰、肢体或手持道具；未见文字、气泡、尾巴、分格。",
+    "左侧窗桌一套、右侧并列两套；椅背、坐面及落地脚分开，右最外缘正常出画，过道可通行。桌角、椅脚及窗台都有可复用空间锚。",
+    "窗格第三横栏可数，窄斜亮带横过窗桌通道侧边角附近；桌下、右墙及地面保留阴影层次。窗外从高处俯见操场与树冠。无批准图，本轮不声称对未来四页作实际逐图匹配。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "窗框、桌面高光和窗外标线是否可能是被漏读的文字、气泡或分格？",
+      "location": "整幅，尤其 x=15–695 左窗及桌面、x=960–1670 右桌排",
+      "observation": "线条有窗框、运动场和家具结构来源；斑驳反光无围合对话轮廓或尾巴；不存在可读字符或独立画框。",
+      "result": "pass"
+    },
+    {
+      "question": "第三横栏是否只有把下框或窗台并入才数得出？",
+      "location": "左近窗 x≈41–500",
+      "observation": "排除窗底边和石窗台，仍见上部粗栏、中部较水平栏和跨过操场视野上缘的第三栏。",
+      "result": "pass"
+    },
+    {
+      "question": "光是否只落地面或把桌子普遍照平？",
+      "location": "(526,302)–(668,370)，桌下及中央地面",
+      "observation": "独立窄斜亮带在窗桌结束于过道侧边，另有树影和桌椅投影，屋内并非同亮。",
+      "result": "pass"
+    },
+    {
+      "question": "右侧是否实际共用桌面或椅子、桌椅穿插或堵过道？",
+      "location": "x≈660–1670,y≈205–941",
+      "observation": "右两套拥有各自的桌面边、桌挡、坐面及落地脚，透视轮廓相近但未见实体穿插；左椅在窗桌下，通道中央没有家具脚横挡。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误把家具、窗外形状读作人物或情节道具？",
+      "location": "整幅，尤其右后桌排和窗外",
+      "observation": "前后区域只见空置家具与窗外景，未见人形或手持物。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

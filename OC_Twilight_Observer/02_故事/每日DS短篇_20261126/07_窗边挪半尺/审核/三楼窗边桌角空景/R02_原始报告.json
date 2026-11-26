@@ -1,0 +1,78 @@
+{
+  "batch_id": "DS20261126-07-CLASSROOM-B01",
+  "round": 2,
+  "reviewer": "/root/sun_margin_room_r2",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "dea40dd3826ee4587fb9538798649674f93d3882c2b838a860013ea83373d4e0",
+  "context_id": "6b08831c-2c60-83ea-80b1-dca7a5aa70dc",
+  "context_evidence": "实际由 shell 环境变量 CODEX_THREAD_ID 读取；本审图只打开任务点名的图像与两份输入，未读取上一轮结果、生成提示或知识库。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T19:06:09.802Z",
+  "evidence": {
+    "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/05_三楼窗边桌角空景_v002.png",
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/05_三楼窗边桌角空景_验收.json",
+    "schema_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_07/独立审图回执字段.json",
+    "bytes": 2231355,
+    "width_px": 1671,
+    "height_px": 941,
+    "method": "stat -c %s 核字节，identify 读 PNG 像素尺寸，sha256sum 核哈希；tools.view_image 目视原图全幅；调用同一代码单元中在 view_image 返回后取 new Date().toISOString()。坐标自原图左上角估读。",
+    "approved_reference": null
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "observations": {
+    "identity_outfit": "空教室全幅无人、无衣着或手持物；未央与王婉是位置指代，不要求演员或名牌入镜。",
+    "anatomy_position": "从前景桌椅沿左窗看向后墙；窗桌（约 x170–694/y300–451）有独立椅背与椅座（x225–590/y448–709）。右前并排两张桌在（x979–1370/y269–440）、（x1350–1670/y270–442），各有椅座、不同金属椅脚轨迹。桌沿之间有斜向缝隙，左桌与右排之间为连续过道。",
+    "exact_text": "全幅未见文字、数字、标牌、字幕或水印；本图无需台词。",
+    "balloons_reading": "全幅无气泡、无尾巴、无分格，窗框和桌缘是实物线，不是版面元素。",
+    "continuity_regression": "无批准版可对照，按当前图看锚点：左窗从上往下可数三道内横栏，另有下窗框和窗台；能透见近处树叶、远处跑道足球场的俯视角。光带斜过左桌后半部，落到朝过道的右侧桌缘近角处；地上有窗格与桌脚投影，窗底、桌下、后墙保留阴影。"
+  },
+  "challenge_checks": [
+    {
+      "question": "右侧两组是否实为一张拼接桌或共用一把椅？",
+      "location": "x975–1670/y268–750；桌间缝隙 x1346–1408/y310–375",
+      "observation": "左桌右角与右桌左缘有各自边线、厚度和支架；左椅座约 x1058–1298/y451–511，右椅座约 x1430–1670/y453–512。各椅有独立腿部，部分受桌面投影及右边缘裁切。",
+      "result": "pass"
+    },
+    {
+      "question": "窗边椅或右排桌腿是否漂浮、堵死过道，无法安排侧挪？",
+      "location": "左桌内侧脚约 (671,770)，右排左前桌脚约 (1009,736)，连续地面可追到 (776,243) 附近",
+      "observation": "两侧落脚点和地砖、投影相接；前景开口有一条不中断的人行区域。窗椅面向桌，过道侧桌/椅脚未穿越中央通行线；左前椅脚底部出画属近景裁切，其他落地处可辨。",
+      "result": "pass"
+    },
+    {
+      "question": "第三道横栏是否把下窗框误读成横栏？视点像地面层吗？",
+      "location": "左主窗左侧 x43 至右侧 x497；中下横栏自约 (43,236) 至 (497,193)，下窗框在更低处",
+      "observation": "三道内横材可逐条向两侧窗框追踪；第三道下面仍有玻璃和可见场地，随后才是下窗框和窗台。操场、跑道位于树枝后且明显俯视；单图不能量化楼层高度，但景别与三楼设定相符。",
+      "result": "pass"
+    },
+    {
+      "question": "亮斜线是否只落窗台或无真实桌面落点？",
+      "location": "约 (522,303)→(668,372)，左窗桌过道侧后角约 (691,322)，过道受光区 x815–1170/y500–840",
+      "observation": "亮线越过独立木桌面，在朝过道的斜侧缘靠后角处截住，非窗台边缘，也不是停在桌中；未要求亮线命中角尖。桌下与靠后墙有暗部，光照非整屋等亮。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有小字、人物、气泡或情节手持道具藏在窗外或后排？",
+      "location": "整幅，重点窗外 x40–520/y31–372、后排 x956–1670/y50–270",
+      "observation": "可辨主体是树叶、球场、建筑与后排空桌椅；无以上叙事元素。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

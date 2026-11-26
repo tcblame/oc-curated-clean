@@ -1,0 +1,94 @@
+{
+  "batch_id": "DS20261126-07-CLASSROOM-B01",
+  "round": 1,
+  "reviewer": "/root/sun_margin_room_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "cea60cac956761d088e5be05644ee74663031b7ab557ad0769e98fa9a731acce",
+  "context_id": "6b088269-e234-83ea-a51d-bfc278dfb0fd",
+  "context_evidence": "子代理执行器环境变量 CODEX_THREAD_ID 实测；图、验收与字段规范均按点名读取，无批准对照图。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T19:03:12.683Z",
+  "evidence": {
+    "size_bytes": 2376230,
+    "width": 1672,
+    "height": 941,
+    "method": "stat -c %s、sha256sum、ImageMagick identify；tools.view_image 打开未裁切整图，与 UTC 记录同一执行调用。坐标为原图像素近似值，左上为原点。",
+    "related_paths": [
+      "comic_queue_sync/ds20261126_07/05_三楼窗边桌角空景_v001.png",
+      "comic_queue_sync/ds20261126_07/05_三楼窗边桌角空景_验收.json",
+      "comic_queue_sync/ds20261126_07/独立审图回执字段.json"
+    ],
+    "coordinates": {
+      "left_window": "x=0–524 y=0–405；前窗中部横条 x=0–502 y≈69–122",
+      "outdoor": "x=0–500 y=0–313",
+      "window_desk": "x=170–692 y=312–940",
+      "aisle": "x≈699–972 y≈270–773",
+      "right_first": "x=980–1371 y≈207–751",
+      "right_second": "x=1351–1671 y≈208–751",
+      "sunlit_window_desk_corner": "x≈548–690 y≈313–368"
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": {
+    "identity_outfit": "任务为空景而非衣装卡；室内无人物，窗外无可辨人物，无错衣装或手持剧情道具。",
+    "anatomy_position": "无人解剖不适用；左窗桌和前方独立椅、中央畅通地面、右景紧挨的两组桌椅可读，桌面各有边界并分有各自落地腿。",
+    "exact_text": "未见场景文字、水印或应精确匹配的台词。",
+    "balloons_reading": "单幅，无分格、字泡和尾巴。",
+    "continuity_regression": "窗台、桌靠过道角及两侧椅桌落地关系足作后续锚点，外部树梢与较低操场支持高处视角；但验收明确点名的第三横栏无法按图由上至下独立点数确认。"
+  },
+  "challenge_checks": [
+    {
+      "question": "是否是无人整幅，而不是有人/衣装或手中道具？",
+      "location": "室内整幅及左窗外操场",
+      "observation": "仅家具、窗及校园景观；无可辨人物、剧情手持道具、分格或字泡。",
+      "result": "pass"
+    },
+    {
+      "question": "窗是否在左且窗外为较高处看到的操场和树梢？",
+      "location": "x=0–524 y=0–405",
+      "observation": "左窗边有完整窗台透视，枝叶形成立体前景，跑道球门在下方；三楼楼层数字不能直接证实，但画面俯视关系吻合。",
+      "result": "pass"
+    },
+    {
+      "question": "窗桌是否有独立椅，中央净宽是否可供人通行？",
+      "location": "x=170–975 y=270–940",
+      "observation": "窗桌与椅靠左，桌右侧与右排桌之间的石质地板连续，无横贯挡物；底边裁去部分前椅脚是取景而非悬空。",
+      "result": "pass"
+    },
+    {
+      "question": "右侧两张会否实为一桌或被叠得无法侧挪？",
+      "location": "x=980–1671 y≈207–751",
+      "observation": "相邻两桌轮廓在 x≈1350–1410 明显分开，各有椅背、座板及独立桌椅落地支撑；虽然相靠且第二桌被右边缘部分裁掉，第一桌靠过道一侧足见桌角、椅脚和相邻空地。空景不单凭图替两席定人名。",
+      "result": "pass"
+    },
+    {
+      "question": "斜光是否打在窗桌靠过道角，且并非全屋通亮？",
+      "location": "窗桌 x≈548–690 y≈313–368；地面 x≈805–1450 y≈270–940",
+      "observation": "明亮斜带确实经过窗桌右上侧靠过道的角，与地面窗格/家具投影及暗处区别清楚。",
+      "result": "pass"
+    },
+    {
+      "question": "可辨窗格上是否能明确定位第三横栏作为可复用光源锚点？",
+      "location": "前窗 x=0–524 y=0–405；后段窗 x≈668–740 y=0–107",
+      "observation": "前窗只明确读出一条跨玻璃的中间横梃和下窗框；顶部出画，后段窗部分被窗帘挡，不能把窗台或投影边线当成另一道独立横栏。光从窗来可识别，但‘第三横栏’未能独立核证。",
+      "result": "uncertain"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "uncertain"
+}
