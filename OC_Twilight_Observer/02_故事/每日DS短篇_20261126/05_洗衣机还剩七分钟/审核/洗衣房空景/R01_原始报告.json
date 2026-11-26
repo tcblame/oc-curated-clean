@@ -1,0 +1,71 @@
+{
+  "batch_id": "DS20261126-05-LAUNDRY-ROOM-B01",
+  "round": 1,
+  "reviewer": "laundry_room_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "4a67f4d95c18df8ed46e4f014fe044ee959296f47c1e140f1fa5af3b125d9bde",
+  "context_id": "6b087603-8c74-83ea-b81c-5a5f992410ce",
+  "context_evidence": "实际 shell 环境变量 CODEX_THREAD_ID。父任务 fork 历史与环境记忆可见；未读旧评审、制作提示词或私有记忆文件。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-26T18:10:19Z",
+  "evidence": [
+    "tools.view_image 直接打开并查看整张 05_洗衣房空景_v001.png",
+    "PIL.Image.open(...).size 得 1752×897；stat 为 2123690 字节；sha256sum 匹配所列哈希。坐标以左上为原点，估读像素。",
+    "验收输入：05_洗衣房空景_验收.json"
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": [
+    "先独立读空间：左侧可见唯一入口及门扇 x≈104–257、左侧外走廊；门旁近景灰毛巾机 x≈256–688；沿室内左墙长窗 x≈462–979 下的中景第二机 x≈746–977；后墙最深第三机 x≈1197–1382；紧邻其右的是方门带下部格栅的不同烘干机 x≈1392–1523。三台叙事机均以圆滚筒门辨识，不是同一机的换角度。",
+    "能看到小木凳、塑料椅、右侧台面和垃圾桶沿墙分布，中间及深处机前仍有空地。后机平机顶、黑色空白显示、前圆门可分别定位，未见侧接触口。",
+    "无人物、穿戴衣物、可读文字数字商标或气泡；灰毛巾仅见于门旁机顶。右侧台面却有独立的蓝灰色镂空提篮（x≈1574–1738、y≈335–424），既违反禁加篮子，也使空台面不再为空。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否把最深方门机或走廊物件错认成一台叙事机？",
+      "location": "左门及走廊 x≈0–257；三台分别 x≈256–688、746–977、1197–1382；另机 x≈1392–1523",
+      "observation": "门旁、中窗下、后墙各具独立圆形前装门，方门机具不同门型和下格栅；走廊未见可辨认的室内附加滚筒。",
+      "result": "pass"
+    },
+    {
+      "question": "最深机是否有另造接口、无法分别定位的操作面或受阻的弯身区？",
+      "location": "后墙前 x≈1197–1382、y≈274–501；机前 x≈1150–1500、y≈502–700",
+      "observation": "机顶、独立空白数显和前圆门分开；可见面无侧接触口，正前地坪可站立弯身。木凳和椅在左墙一侧，台面和桶贴右侧。",
+      "result": "pass"
+    },
+    {
+      "question": "右侧物体是否可能其实是垃圾桶、机身通风格栅或窗影，从而不构成禁加篮子？",
+      "location": "蓝灰物 x≈1574–1738、y≈335–424；垃圾桶 x≈1556–1684、y≈558–731",
+      "observation": "蓝灰物有独立开口、卷边、编排镂空孔及台面接触边，是放在台面上的篮子；台下浅色垃圾桶位置与结构明确不同。",
+      "result": "fail"
+    },
+    {
+      "question": "空景中是否有被门框、窗外树影、机器反光遮掩的人、衣物或额外毛巾？",
+      "location": "走廊门窗、窗外、机门反光、椅凳台面和地面全幅",
+      "observation": "未见人员或穿戴服饰；门侧机顶 x≈305–539、y≈412–626 的灰巾是唯一可辨识布件；未见橘子或散放衣物。",
+      "result": "pass"
+    },
+    {
+      "question": "机面、建筑或篮上是否有文字数字商标，是否有气泡？",
+      "location": "三处黑显屏、相邻烘干机控件、门窗背景和全图",
+      "observation": "显示屏无读数，控件没有可辨字样或品牌，画面无气泡、尾线或文字阅读次序。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}

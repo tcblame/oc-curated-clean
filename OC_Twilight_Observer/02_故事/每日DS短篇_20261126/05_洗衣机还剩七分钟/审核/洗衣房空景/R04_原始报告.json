@@ -1,0 +1,80 @@
+{
+  "batch_id": "DS20261126-05-LAUNDRY-ROOM-B01",
+  "round": 4,
+  "reviewer": "laundry_room_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "be37e20ec6aafb1dfc29dc5d2d99d9c8d926c458f25585d28919442507dd15ce",
+  "context_id": "6b0876bc-6140-83ea-bf0b-1b85962110f4",
+  "context_evidence": "当前审图执行环境中直接读取 CODEX_THREAD_ID；从最初继承的上下文可见环境摘要，但没有检索 KB、环境记忆文件、旧报告或提示词。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/05_洗衣房空景_v002.png",
+  "reviewed_at": "2026-11-26T18:13:32Z",
+  "evidence": {
+    "width_px": 1753,
+    "height_px": 897,
+    "bytes": 1975609,
+    "original_opened_at_utc": "2026-11-26T18:13:20Z",
+    "method": "读取指定验收 JSON；用 sha256sum、stat、identify 核对原件；实际 tools.view_image 打开原始整图，分区扫查；对靠门机、窗边机及深处两机控制面板据原件裁切后以 3–3.5 倍用 tools.view_image 复读。坐标以原图左上角为原点，约数。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    "空景无人物、服装或人体局部；室外树影、瓷砖反光和滚筒门内倒影均不作人物读。",
+    "无文字、可辨数字、可辨商标或气泡；各滚筒黑屏空白，烘干机泛浅按钮轮廓不构成字符。",
+    "进入路线从画面左侧唯一房门通过，中央空地向深处展开；三个滚筒前圆门可分别定位，最深滚筒右邻方门烘干机；两件坐具、侧台面、垃圾桶不堵路线。",
+    "灰毛巾只在靠门机顶；未见橘子、洗衣篮或其他衣物。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "有无气泡、尾巴或可误读作字幕容器的框？",
+      "location": "整图，重点上墙面(1112–1585,57–230)、窗(463–980,0–345)、三处黑屏及方门",
+      "observation": "上墙为空面，窗中是窗格树叶与外墙；黑框属于控制面板，方框连烘干机前门门把，无气泡、尾巴、字幕框或阅读次序冲突。",
+      "result": "pass"
+    },
+    {
+      "question": "最像字符的暗痕是否可读为文字、数字或标志？",
+      "location": "靠门(505–680,450–524)、窗边(926–975,345–380)、深端(1286–1516,287–328)",
+      "observation": "裁切放大确认三块显示窗无字无数；第一台面板小短线没有成字；烘干机面板偏右的暗曲线与同排浅色回环处于按钮区，不能读成固定字母、数字或商标。",
+      "result": "pass"
+    },
+    {
+      "question": "走廊或反光中是否藏有角色、衣物或人体？",
+      "location": "左廊(0–104,0–897)、窗外(463–978,0–338)、滚筒门(530,540附近及910,395、1218,321起)",
+      "observation": "看到走廊门窗、树叶和建筑、滚筒金属径向结构及反光，无人、人物衣装或人体局部。",
+      "result": "pass"
+    },
+    {
+      "question": "三台机及烘干机能否被当成互换，或看成第四台叙事滚筒？",
+      "location": "靠门(255–690,410–897)，窗边(748–977,331–674)，深端(1197–1383,272–502)，烘干机(1392–1523,291–504)",
+      "observation": "同图三台各有前圆门：靠门机顶有灰巾，窗边机旁有小凳，深机正对镜头且紧邻独立烘干机；后者方前门、把手与底部通风格栅均清晰，不作第四台叙事洗衣机。",
+      "result": "pass"
+    },
+    {
+      "question": "最深机有无虚构侧口？平顶、前圆门、空白数显及站位是否明确？",
+      "location": "深机(1197–1383,272–502)，其前地坪(1140–1510,503–735)",
+      "observation": "顶缘平、面板空白数显与前圆门分置，当前可见区域无侧接触口；机器前无遮挡，足以站立与俯身。",
+      "result": "pass"
+    },
+    {
+      "question": "门窗、家具、物件方向与动线能否用作后续定位？",
+      "location": "左门(65–255,0–897)，主窗(463–977,0–357)，小凳(714–853,518–712)，塑椅(997–1140,364–569)，右台面与桶(1530–1752,391–834)",
+      "observation": "左门开启接外侧走廊，走廊其他门不通入画内洗衣房；窗沿左墙；木凳靠窗边机侧，塑椅贴左墙较深处，空台面及开口垃圾桶靠右；中央没有道具横挡。唯一织物是靠门机顶(305–540,410–621)灰毛巾。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

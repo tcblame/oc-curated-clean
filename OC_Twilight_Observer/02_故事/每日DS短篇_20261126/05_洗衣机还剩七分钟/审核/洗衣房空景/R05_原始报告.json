@@ -1,0 +1,77 @@
+{
+  "batch_id": "DS20261126-05-LAUNDRY-ROOM-B01",
+  "round": 5,
+  "reviewer": "laundry_room_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "be37e20ec6aafb1dfc29dc5d2d99d9c8d926c458f25585d28919442507dd15ce",
+  "context_id": "6b0876f6-2574-83ea-ad8f-e773330fe0e0",
+  "context_evidence": "当前子代理 shell 的 CODEX_THREAD_ID 实测；任务上下文继承，未读取历史评审或记忆文件。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_05/05_洗衣房空景_v002.png",
+  "reviewed_at": "2026-11-26T18:14:19Z",
+  "evidence": {
+    "file_size_bytes": 1975609,
+    "dimensions_pixels": [
+      1753,
+      897
+    ],
+    "verification_methods": "stat -c %s；ImageMagick identify -format '%wx%h'；sha256sum；date -u +%FT%TZ；tools.view_image 实际打开整幅 PNG，结合指定验收 JSON 独立对照。",
+    "coordinate_system": "左上为 (0,0)，原始 1753×897 像素，边界近似。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": {
+    "identity_outfit": "空景，无人物、倒影人物或服装；唯一灰巾搭在第一台机顶，向可见侧板下垂。",
+    "anatomy_position": "三台前圆门结构完整可辨；最深机顶部、上部控制面板、正面圆门分离，未见侧接口；室门的把手/窄玻璃以及侧台边沿/支腿结构一致。",
+    "exact_text": "可见显示屏为空，未见字、数字和商标；烘干机有无字浅浮雕控制细节。",
+    "balloons_reading": "无气泡、尾巴或文字阅读顺序。",
+    "continuity_regression": "前景入口旁第一台、左长窗下第二台、正后墙第三台的相对位置由门、窗和同一连续地砖固定；第三台右侧的较窄矩形门带底部格栅的独立烘干机不计入三台。"
+  },
+  "challenge_checks": [
+    {
+      "question": "左方走廊的纵深和窗端开口是否构成房内另一入口？",
+      "location": "(0–254,0–896) 与 (463–976,0–354)、(1043–1084,92–309)",
+      "observation": "左缘仅一扇开启房门连到外部走廊，长窗和后端窄竖窗均在有窗台的左墙上，不通地面。其余房内墙面无第二扇人员通行门。",
+      "result": "pass"
+    },
+    {
+      "question": "三只圆门是否可能是同一洗衣机被重复摆向，旁机是否是第四台叙事洗衣机？",
+      "location": "第一台 (255–688,410–896)；第二台 (747–979,324–676)；第三台 (1198–1383,272–502)；旁机 (1391–1524,290–504)",
+      "observation": "三套独立机柜在同一画面同时可辨，分别紧靠房门、长窗与后墙且依次退深；右后旁机单独落地，具矩形门和独立底部通风栅。",
+      "result": "pass"
+    },
+    {
+      "question": "第三台顶、显示和圆门是否混成同一块，或存在侧接触口？",
+      "location": "(1198–1383,272–502)，空白屏约 (1289–1327,289–306)，圆门约 (1217–1362,323–466)",
+      "observation": "上沿露出平顶，深色空白显示位于独立控制带，下方为正面圆门；可见区域无虚构侧口。",
+      "result": "pass"
+    },
+    {
+      "question": "台、桶、椅、凳或其他物件是否挤占第三台正前方的站位、弯身空间或通行？",
+      "location": "凳 (714–852,520–710)；椅 (1000–1140,365–567)；空台 (1530–1752,396–517)；桶 (1556–1685,559–732)；后机前地面 (1142–1517,505–755)",
+      "observation": "凳邻窗边机，椅在左边，桶在右台支架内侧；第三台正前和中部贯通区域留空，台面无物。",
+      "result": "pass"
+    },
+    {
+      "question": "毛巾是否跨到另一台，或有新增水果、篮子、衣物、文本或气泡？",
+      "location": "灰巾 (306–539,412–622)，其余整幅，尤其各机面板与右台",
+      "observation": "灰巾只搭在第一台平顶并下垂；未见其它指定禁止道具。机面淡色刻线或旋钮无可读标签，所有可见屏幕空白，无气泡。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
