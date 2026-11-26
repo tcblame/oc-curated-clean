@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""用户已授权的DS纯文字调用；默认只预检，密钥不写入请求记录。"""
+"""DS 执笔的 BOFT 专用入口。默认预检，保留真实前缀命中和未确认回执。"""
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from datetime import datetime
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,72 +14,115 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
-PRIVATE_KEY = Path.home() / ".config/oc-curated/deepseek.key"
-SETTINGS = {"model": "deepseek-flash", "thinking": {"type": "enabled"}, "reasoning_effort": "high",
+PRIVATE_KEY = Path.home() / ".config/opencode/boft.key"
+ENDPOINT = "https://api.boft.ai/v1/chat/completions"
+SETTINGS = {"model": "deepseek-v4.1-flash", "thinking": {"type": "enabled"}, "reasoning_effort": "high",
             "tools": [{"type": "deepseek_web_search"}, {"type": "deepseek_read_url"}],
             "stream": True, "stream_options": {"include_usage": True}, "max_tokens": 12000}
+STATE_NAME = "调用状态.json"
+STORY_NAME = "故事正文_DS原文.md"
+MAX_WARMUP_STORIES = 3
 
 
-def write_json(path: Path, value: dict):
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def now() -> str:
+    return datetime.now(ZoneInfo("Asia/Shanghai")).isoformat()
+
+
+def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--prompt", type=Path)
-    parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args(argv)
-    key = os.getenv("DEEPSEEK_API_KEY", "").strip()
-    if not key and PRIVATE_KEY.is_file():
-        key = PRIVATE_KEY.read_text(encoding="utf-8").strip()
-    if args.check:
-        print(json.dumps({"credential_available": bool(key), "credential_value_disclosed": False,
-                          "settings": SETTINGS, "model_calls": 0}, ensure_ascii=False, indent=2))
-        return 0 if key else 1
-    if not args.prompt or not args.output_dir:
-        parser.error("需要--prompt和--output-dir")
-    prompt = args.prompt.read_text(encoding="utf-8").strip()
-    if "尽量有人味，说人话，贴合现实" not in prompt:
-        parser.error("提示词缺少用户确认的写作要求")
-    if not prompt or (key and key in prompt):
-        parser.error("提示词为空或误含凭据")
-    request_body = {**SETTINGS, "messages": [{"role": "user", "content": prompt}]}
-    if not args.execute:
-        print(json.dumps({"mode": "dry_run", "settings": SETTINGS, "prompt_path": str(args.prompt.resolve()),
-                          "output_dir": str(args.output_dir.resolve()), "credential_available": bool(key), "model_calls": 0}, ensure_ascii=False, indent=2))
-        return 0
-    if not key:
-        parser.error("未找到已授权DS凭据；不要把密钥写入源码、任务说明或Git")
-    folder = args.output_dir
-    state_path = folder / "调用状态.json"
-    if state_path.exists():
-        state = json.loads(state_path.read_text(encoding="utf-8"))
-        if state.get("state") == "completed":
-            print(json.dumps({"reused_existing_result": True, "story_path": str((folder / "故事正文_DS原文.md").resolve()), "model_calls": 0}, ensure_ascii=False))
-            return 0
-        parser.error("已有未确认调用，先查原状态，不覆盖或重复请求")
+def request_for(prefix: str, content: str, title: str) -> tuple[dict, str]:
+    title = title.strip().strip("《》")
+    if not prefix.strip() or not content.strip() or not title or len(title.splitlines()) != 1:
+        raise ValueError("需要非空公共前缀、本篇需求和单行标题")
+    if "尽量有人味，说人话，贴合现实" not in prefix:
+        raise ValueError("公共前缀缺少已确认的 DS 写作要求")
+    common = prefix + "\n\n"
+    prompt = f"{common}{content.strip()}\n\n标题《{title}》"
+    identity = json.dumps([ENDPOINT, SETTINGS, common], ensure_ascii=False, sort_keys=True)
+    prefix_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+    return {**SETTINGS, "messages": [{"role": "user", "content": prompt}]}, prefix_id
+
+
+def cached_input_tokens(usage) -> int | None:
+    if not isinstance(usage, dict):
+        return None
+    fields = [usage.get("prompt_cache_hit_tokens")]
+    for name in ("prompt_tokens_details", "input_tokens_details"):
+        details = usage.get(name)
+        if isinstance(details, dict):
+            fields.append(details.get("cached_tokens"))
+    reported = {n for n in fields if type(n) is int and n >= 0}
+    return reported.pop() if len(reported) == 1 else None
+
+
+@contextmanager
+def lock_batch(batch_dir: Path):
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    lock = batch_dir / ".ds-cache-request.lock"
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError as exc:
+        raise ValueError("同批已有请求或未确认锁，先核对原进程和回执") from exc
+    try:
+        with os.fdopen(fd, "w", encoding="ascii") as handle:
+            handle.write(str(os.getpid()))
+        yield
+    finally:
+        lock.unlink()
+
+
+def check_batch(batch_dir: Path, prefix_id: str) -> None:
+    completed = []
+    for path in batch_dir.glob(f"*/{STATE_NAME}"):
+        state = json.loads(path.read_text(encoding="utf-8"))
+        existing = state.get("cache_prefix_sha256")
+        if existing is None:
+            if state.get("state") != "completed":
+                raise ValueError("同批有旧入口未确认请求，先核对原调用")
+            continue
+        if existing != prefix_id:
+            raise ValueError("同批公共前缀、模型和请求设置须沿用原绑定")
+        if state.get("state") != "completed":
+            raise ValueError("同批有未确认请求，先核对原调用")
+        completed.append(state)
+    completed.sort(key=lambda state: state["completed_at"])
+    hits = [bool(state.get("cached_input_tokens")) for state in completed]
+    # 第二个共前缀请求也可能只触发落盘。样本全部来自实际要写的故事。
+    if hits and not hits[-1] and (len(hits) >= MAX_WARMUP_STORIES or any(hits)):
+        raise ValueError("当前批次缺少可核验缓存命中，暂停扩大调用")
+
+
+def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> int:
+    state_path = folder / STATE_NAME
     folder.mkdir(parents=True, exist_ok=True)
     if any(folder.iterdir()):
-        parser.error("输出目录已有其他内容，先核实来源，不覆盖")
-    started = datetime.now(ZoneInfo("Asia/Shanghai")).isoformat()
-    state = {"state": "started", "started_at": started, "model": SETTINGS["model"], "network_tools_enabled": True}
-    write_json(folder / "请求.json", request_body)
+        raise ValueError("输出目录已有内容，先核实旧稿来源")
+    state = {"state": "started", "started_at": now(), "provider": "boft",
+             "model": SETTINGS["model"], "cache_prefix_sha256": prefix_id, "network_tools_requested": True}
     write_json(state_path, state)
-    req = urllib.request.Request("https://api.deepseek.com/chat/completions",
+    write_json(folder / "请求.json", request_body)
+    req = urllib.request.Request(ENDPOINT,
         data=json.dumps(request_body, ensure_ascii=False).encode("utf-8"),
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"}, method="POST")
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                 "User-Agent": "oc-curated-ds/1.0"}, method="POST")
     content, finish, usage, tool_events = [], None, None, []
     reasoning_chars = 0
     try:
-        with urllib.request.urlopen(req, timeout=300) as response:
+        with urllib.request.build_opener(NoRedirect).open(req, timeout=300) as response:
             for raw in response:
-                if not raw.startswith(b"data: ") or raw.strip() == b"data: [DONE]":
+                if raw.strip() == b"data: [DONE]":
+                    break
+                if not raw.startswith(b"data: "):
                     continue
                 chunk = json.loads(raw[6:])
-                if chunk.get("usage"):
-                    usage = chunk["usage"]
+                usage = chunk.get("usage") or usage
                 if chunk.get("error"):
                     raise ValueError("服务返回错误，响应未完成")
                 for choice in chunk.get("choices", []):
@@ -88,27 +133,76 @@ def main(argv=None):
                     for event_key in ("tool_calls", "server_tool_calls", "search_results"):
                         if delta.get(event_key):
                             tool_events.append({"field": event_key, "value": delta[event_key]})
-                    if choice.get("finish_reason"):
-                        finish = choice["finish_reason"]
+                    finish = choice.get("finish_reason") or finish
         text = "".join(content)
         if not text.strip() or finish != "stop":
             raise ValueError("正文为空或响应未正常结束")
-        (folder / "故事正文_DS原文.md").write_text(text, encoding="utf-8")
-        write_json(folder / "响应汇总.json", {"model": SETTINGS["model"], "finish_reason": finish, "usage": usage,
-            "reasoning_enabled": True, "reasoning_chars": reasoning_chars, "network_tools_enabled": True,
-            "observed_tool_events": tool_events, "actual_search_status": "inspect_server_evidence" if tool_events else "not_confirmed_by_response",
-            "content_unmodified": True})
-        state.update(state="completed", completed_at=datetime.now(ZoneInfo("Asia/Shanghai")).isoformat())
+        cached = cached_input_tokens(usage)
+        (folder / STORY_NAME).write_text(text, encoding="utf-8")
+        write_json(folder / "响应汇总.json", {
+            "provider": "boft", "model": SETTINGS["model"], "finish_reason": finish, "usage": usage,
+            "cached_input_tokens": cached, "reasoning_enabled": True, "reasoning_chars": reasoning_chars,
+            "network_tools_requested": True, "observed_tool_events": tool_events,
+            "actual_search_status": "inspect_server_evidence" if tool_events else "not_confirmed_by_response",
+            "content_unmodified": True,
+        })
+        state.update(state="completed", completed_at=now(), cached_input_tokens=cached)
         write_json(state_path, state)
-        print(json.dumps({"story_path": str((folder / "故事正文_DS原文.md").resolve()), "model_calls": 1,
-                          "usage": usage, "finish_reason": finish}, ensure_ascii=False))
+        print(json.dumps({"story_path": str(folder / STORY_NAME), "model_calls": 1,
+                          "usage": usage, "finish_reason": finish, "cached_input_tokens": cached}, ensure_ascii=False))
         return 0
     except Exception as exc:
         state.update(state="needs_verification", error_type=type(exc).__name__, http_status=getattr(exc, "code", None),
-                     received_story_chars=sum(map(len, content)), message="原请求已发出，核实后再决定是否重试；不输出鉴权或原始错误正文")
+                     received_story_chars=sum(map(len, content)), message="原请求已发出，核实后再决定是否补作")
         write_json(state_path, state)
         print(json.dumps(state, ensure_ascii=False), file=sys.stderr)
         return 1
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prefix", type=Path, help="同批逐字复用的公共前缀文件")
+    parser.add_argument("--prompt", type=Path, help="本篇的必要需求或修订片段")
+    parser.add_argument("--title", help="放在请求末尾的篇名")
+    parser.add_argument("--output-dir", type=Path, help="该批目录下本篇独立输出目录")
+    parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args(argv)
+    key = PRIVATE_KEY.read_text(encoding="utf-8").strip() if PRIVATE_KEY.is_file() else ""
+    if args.check:
+        print(json.dumps({"provider": "boft", "credential_available": bool(key), "settings": SETTINGS,
+                          "model_calls": 0}, ensure_ascii=False, indent=2))
+        return 0 if key else 1
+    if args.output_dir is None:
+        parser.error("需要--output-dir")
+    folder = args.output_dir.resolve()
+    state_path = folder / STATE_NAME
+    try:
+        if state_path.exists():
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            if state.get("state") != "completed" or not (folder / STORY_NAME).is_file():
+                raise ValueError("已有未确认调用或缺少原文，先核对原状态")
+            print(json.dumps({"reused_existing_result": True, "story_path": str(folder / STORY_NAME),
+                              "model_calls": 0}, ensure_ascii=False))
+            return 0
+        if not (args.prefix and args.prompt and args.title):
+            raise ValueError("新请求需提供--prefix、--prompt和--title")
+        request, prefix_id = request_for(args.prefix.read_bytes().decode("utf-8"),
+                                         args.prompt.read_text(encoding="utf-8"), args.title)
+        if key and key in request["messages"][0]["content"]:
+            raise ValueError("输入误含凭据")
+        if not args.execute:
+            print(json.dumps({"mode": "dry_run", "provider": "boft", "settings": SETTINGS,
+                              "cache_prefix_sha256": prefix_id, "title_at_end": True,
+                              "credential_available": bool(key), "model_calls": 0}, ensure_ascii=False, indent=2))
+            return 0
+        if not key:
+            raise ValueError("未找到已授权的 BOFT DS 凭据")
+        with lock_batch(folder.parent):
+            check_batch(folder.parent, prefix_id)
+            return run_request(folder, request, prefix_id, key)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
