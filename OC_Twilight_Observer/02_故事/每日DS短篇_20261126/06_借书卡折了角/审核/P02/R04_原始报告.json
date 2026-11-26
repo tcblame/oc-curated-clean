@@ -1,0 +1,103 @@
+{
+  "batch_id": "DS20261126-06-P02-20261126A",
+  "round": 4,
+  "image_version": "v003",
+  "image_sha256": "51e0cff7de9ba09202d3ad2dac29c31ecf2f6eeb2cb772f59fc6175f85add290",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "library_card_p02_r4",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b083262-3db8-83e8-ad55-2bcaa602703e",
+  "context_evidence": "新分派审图子代理；上下文继承通用指令及环境所附用户摘要，未见旧审图结果，未打开旧审或生成提示。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": [],
+  "opened_image": {
+    "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/14_P02_v003.png",
+    "tool": "tools.view_image",
+    "utc": "2026-11-26T13:21:45Z",
+    "dimensions": "1199×1312"
+  },
+  "reviewed_at": "2026-11-26T13:22:58Z",
+  "evidence": {
+    "acceptance": "12_P02_验收_TaskSpec.json",
+    "approved_refs_opened": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "method": "原图直接看全图，指定两格卡片局部放大复核；SHA256 与指定值一致。"
+  },
+  "focus": "balloons_reading",
+  "observations": {
+    "identity_outfit": "pass",
+    "anatomy_position": "pass",
+    "exact_text": "pass",
+    "balloons_reading": "pass",
+    "continuity_regression": "fail",
+    "summary": "焦点通过；G3同一卡仍显示折角和表格却缺失G2可见的旧戳，这是全图连贯性否决项。"
+  },
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "身份和可见衣装是否匹配？",
+      "location": "G1–G4，两人",
+      "observation": "未央黑色高马尾、金星饰、金眼、米色绞花开衫、白衬衣红蝴蝶结、藏蓝素百褶裙及浅袜；友人紫褐短发、白衬衣、藏蓝开衫、灰裙灰袜，与各自批准用途相符。G1下沿裁掉鞋，不据此推断改变。",
+      "result": "pass"
+    },
+    {
+      "question": "是否右手接书、左手持糖并左肩背包？",
+      "location": "G1 手/肩，G3 左侧",
+      "observation": "未央近侧右前臂向书下伸出，远侧左手举粉糖；浅蓝包带自其左肩垂至同侧包身；友人一只手仍扶书边，另一掌已离开书底。G3左糖、右手小幅捏角比划。",
+      "result": "pass"
+    },
+    {
+      "question": "G2避视和接书、G3拇指实接，是否仅是错位投影？",
+      "location": "G2右侧眼和书口；G3纸袋右上",
+      "observation": "G2友人眼睛向画右避开卡/对方，手跨压深蓝书外沿；G3一手从下托书，另一手拇指压在卡折角处，指与卡轮廓实际重叠。",
+      "result": "pass"
+    },
+    {
+      "question": "逐句逐字及符号是否完整？",
+      "location": "G1→G4，各自气泡/实体页",
+      "observation": "G1 我看看。；G2 折了。／我知道。／就是因为这个。还书的时候老师肯定要问，怎么折的？是不是你弄的？万一让我赔——；G3 就一个角，赔什么啊。／你不懂。我们班上次有人把图书角的书弄湿了，班主任让写检查。／那是弄湿了，这是卡折了个角，两码事。；G4 黑洞（页上）／你拿卡当书签用了？／……夹着方便。看到哪儿就夹哪儿，忘了拿书签。",
+      "result": "pass"
+    },
+    {
+      "question": "每条有独立尾且严格纵序吗？",
+      "location": "G1唯一泡；G2、G3三泡；G4实体章名及两泡",
+      "observation": "G1尾向未央发际。G2上左、次右、下中，大泡虽跨近未央但尾明确转向友人；尾角色为未央/友人/友人。G3左上、右次上、左下，前两泡垂直跨度部分重叠，但顶部、正文起始和中心均自上而下递进；尾为未央/友人/未央。G4先见书页上方实体章名，左泡再到右下泡，分别以尾指向左右各自头侧。无连泡或越界。",
+      "result": "pass"
+    },
+    {
+      "question": "G2与G3是否出现同一右下折角及旧印，或只是挡住？",
+      "location": "G2卡片 x840–965 y380–545；G3卡片 x327–425 y1060–1152",
+      "observation": "两格封三浅纸袋和卡的右下折角都在。G2淡红旧圆戳跨右下格线；G3与之对应的下部格线（折角上及左方）仍露出，却没有圆戳上半部或淡红弧。拇指和袋口能遮角尖及更低处，但不能解释可见处完全空白；局部放大核验。",
+      "result": "fail"
+    },
+    {
+      "question": "G4转场是否已经露出未来铅笔注？",
+      "location": "G4章名及右页外缘",
+      "observation": "折角从右页外沿露出，借书卡已经由纸袋转至阅读页；仅见排印浅行和实体章名，无后续铅笔边注。",
+      "result": "pass"
+    },
+    {
+      "question": "相对P01场景是否可见换边证据？",
+      "location": "G1 暖窗/木门；G2 木杆；G3窗台和开关",
+      "observation": "暖廊、左窗右木门与P01一致，右侧木杆和深蓝精装书保留。G1门把位被友人身背局部覆盖，无清楚露出的把手，不能单凭遮挡证明换把或复验细部。",
+      "result": "uncertain"
+    }
+  ]
+}

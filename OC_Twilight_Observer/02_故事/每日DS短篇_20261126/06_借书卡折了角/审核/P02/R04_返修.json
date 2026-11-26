@@ -1,0 +1,61 @@
+{
+  "batch_id": "DS20261126-06-P02-20261126A",
+  "round": 4,
+  "input": {
+    "version": "v003",
+    "path": "comic_queue_sync/ds20261126_06/14_P02_v003.png",
+    "sha256": "51e0cff7de9ba09202d3ad2dac29c31ecf2f6eeb2cb772f59fc6175f85add290"
+  },
+  "output": {
+    "version": "v004",
+    "budget_id": "DS20261126-06",
+    "task_id": "DS20261126-06",
+    "attempt": 15,
+    "state": "completed",
+    "completed_at": "2026-11-26T13:24:13.873Z",
+    "tool": "image_gen.imagegen",
+    "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-bc94bc2b-531b-4bca-8928-020af8133194.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_path_or_error": "comic_queue_sync/ds20261126_06/15_P02_v004.png",
+    "bytes": 2154284,
+    "sha256": "409e3c1f39f5182ae198633c653920ffe87dba4e0f12c9fe5f43f3f1f59db5ed",
+    "dimensions": [
+      1199,
+      1312
+    ],
+    "format": "PNG"
+  },
+  "model_started": {
+    "budget_id": "DS20261126-06",
+    "task_id": "DS20261126-06",
+    "attempt": 15,
+    "state": "started",
+    "started_at": "2026-11-26T13:23:22.887Z",
+    "target_kind": "MODEL_FULL_PAGE_REPAIR",
+    "target_id": "DS20261126-06-P02",
+    "prompt_path": "comic_queue_sync/ds20261126_06/15_P02_同卡旧圆戳_Prompt.txt",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "role": "未央完整身份、星饰、高马尾",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+      },
+      {
+        "index": 2,
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/14_P02_v003.png",
+        "role": "P02 v003 唯一编辑对象",
+        "sha256": "51e0cff7de9ba09202d3ad2dac29c31ecf2f6eeb2cb772f59fc6175f85add290"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/04_天文学与折角卡_v001.png",
+        "role": "仅同一深蓝书的封三、纸袋、旧戳硬卡和右下折角",
+        "sha256": "df438b91b6db46cee8c679954d9df6352b3f58d5d0817a39ee988c9dd3f58f99",
+        "index": 3
+      }
+    ],
+    "tool": "image_gen.imagegen"
+  },
+  "next_reviewer": "/root/library_card_p02_r5",
+  "issues": "G2同卡淡红旧圆戳在G3无遮挡格线消失，保留R3早先完整可见结论，不算终版通过。",
+  "parent_view_image_calls_on_input": 1
+}
