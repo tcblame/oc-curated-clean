@@ -1,0 +1,43 @@
+{
+  "schema": "twilight.native-image-request-budget/v1",
+  "task_id": "DS20261126-06",
+  "budget_id": "DS20261126-06",
+  "scope_date": "2026-11-26",
+  "story_title": "借书卡折了角",
+  "authorization_status": "user_confirmed",
+  "authorized_at": "2026-11-26T15:40:48+08:00",
+  "authorization_source": "用户本轮选择“每篇最多20次，共200次（推荐）”",
+  "total_authorized_requests": 20,
+  "scope": "本篇必要身份/衣装/场景/道具参考、基础页初稿及返修；只用内置imagegen",
+  "request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用事实.jsonl",
+  "initial_requests_verified": 0,
+  "in_flight_requests_verified": 0,
+  "counter_rule": "同budget_id实际started请求逐次占用，失败也计；完成回执绑定原attempt。预算身份不因页、版本、返修、停用、重启或次日重置；未知/在途先核对。",
+  "record_before_call": [
+    "budget_id",
+    "attempt",
+    "state=started",
+    "started_at",
+    "target_kind",
+    "target_id",
+    "prompt_path",
+    "ordered_references"
+  ],
+  "record_after_call": [
+    "attempt",
+    "state",
+    "completed_at",
+    "tool",
+    "tool_receipt",
+    "output_path_or_error"
+  ],
+  "reference_accounting": "先为本篇生成的独立素材归本篇预算；其他篇复用同一文件不重复生图也不重复记请求。不得为页/素材另开预算规避本篇20次。",
+  "quality_rules": [
+    "当前展示方案最多五轮返修",
+    "每次改图后立即新Agent完整审",
+    "终版同版连续三次完整通过才提交",
+    "五轮后只补确认；仍失败则次日主Agent实际改描述",
+    "预算先耗尽则如实待续，不伪造通过或上调上限"
+  ],
+  "excluded": "旧DS_TWO_STORIES_20261124/P01；付费第三方接口及未核对的4K调用；新DS正文调用"
+}

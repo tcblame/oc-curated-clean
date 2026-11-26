@@ -1,0 +1,82 @@
+{
+  "schema": "twilight.dot-production-resume-package/v1",
+  "recorded_at": "2026-11-26T15:40:48+08:00",
+  "user_instruction": "解决今天十篇生图/审核阻塞并每小时回报真实进度",
+  "authorization": {
+    "story_count": 10,
+    "page_count": 74,
+    "per_story_requests": 20,
+    "aggregate_requests": 200,
+    "model_route": "built_in_imagegen",
+    "old_p01_requests_remaining": 0
+  },
+  "first_story_id": "DS20261126-02",
+  "first_page_image_id": "DS20261126-02-P01",
+  "source_story": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/故事正文_DS原文.md",
+  "task_spec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
+  "budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
+  "required_reference_preparation": [
+    {
+      "asset_id": "DS20261126-02-OUTFIT-WEIYANG",
+      "kind": "story_specific_full_body_reference",
+      "character_id": "WEIYANG",
+      "status": "ready_for_dot_generation",
+      "identity_source": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "identity_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "identity_role": "未央完整v002第一张；友人A只锁N025画右女性身份，不继承旧衣或旧场景",
+      "wardrobe": "校服藏蓝外套、直筒长裤，白色短袜与深灰低帮运动鞋。右肩和右袖先湿。穿过浅蓝防晒衣，归还后仍为同一外套。",
+      "output_folder": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_伞往你那边倒",
+      "canonical_status": "story_scoped_provisional_until_user_approval",
+      "budget_id": "DS20261126-02"
+    },
+    {
+      "asset_id": "DS20261126-02-OUTFIT-FRIEND-A",
+      "kind": "story_specific_full_body_reference",
+      "character_id": "FRIEND-A",
+      "status": "ready_for_dot_generation",
+      "identity_source": "精选作品/N20261121_025.png",
+      "identity_blob": "1037b031edb0136e1ed2d188aa84a15c234c1909",
+      "identity_role": "只锁N025画右女性身份，不继承画左人物、旧衣或旧场景",
+      "wardrobe": "灰紫短波波头、校服深蓝外套与长裤，白色短袜。开头白帆布鞋，左后跟卷边创可贴。本页更换灰白平底鞋，袜仍是原来一双。",
+      "output_folder": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_伞往你那边倒",
+      "canonical_status": "story_scoped_provisional_until_user_approval",
+      "budget_id": "DS20261126-02"
+    },
+    {
+      "asset_id": "DS20261126-02-PROP-FOLDING-UMBRELLA",
+      "kind": "story_specific_prop_reference",
+      "status": "ready_for_dot_generation",
+      "requirement": "同一把透明塑料折叠伞，能折入短发朋友背包右侧兜；为闭合与撑开状态建立同一结构参考。不可用未央既有透明长伞替代。",
+      "output_folder": "OC_Twilight_Observer/03_资产/物件/本篇临时/DS20261126_透明折伞",
+      "budget_id": "DS20261126-02"
+    },
+    {
+      "asset_id": "DS20261126-02-SCENE-CLASSROOM-CORRIDOR",
+      "kind": "scene_master_current_required_camera",
+      "status": "ready_for_dot_generation",
+      "requirement": "仅本篇当前需要的一张放学教室/门口走廊空景母版：窗与雨在画左，教室后门在画右，门外走廊连雨檐。保留一份空间关系记录，按后续机位需要投影，不把单张图说成几何锁；不先批量生成多机位。",
+      "output_folder": "OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_二中雨天教室走廊",
+      "budget_id": "DS20261126-02"
+    }
+  ],
+  "route": "MODEL_FULL_PAGE",
+  "image_read_policy": {
+    "main_parent_full_view_calls": 0,
+    "dot_generated_original_coarse_read": "Dot作为实际生图父Agent粗看一次；每轮新审核负责人按登记读当前图，不重复转发完整原图"
+  },
+  "next_steps": [
+    "先核对在途请求与同一预算累计记录",
+    "按需实际读取comic-story-production/comic-visual-storytelling/visual-production及原生路线",
+    "依队列创建本篇独立参考并完整审核；身份保持批准来源，鞋袜清楚；实际调用前逐张披露上传参考与提示词路径",
+    "参考具备后从P01起制作完整页；先保存started再调用；改后立即完整审，遵守五轮上限与终版三次通过",
+    "任何一篇阻塞只暂停该篇，继续其他有输入和预算的清单项；预算用尽照实简报、不换ID",
+    "原每小时自然触发先发实报，记录真实automation事件及message时间；生成中只能基于实际在途回执"
+  ],
+  "held_story": "DS20261126-01现存受伤问题由主Agent/DS修订中，解除前仅该篇不出图；其余九篇不受影响",
+  "not_yet_claimed": [
+    "any_new_image_call",
+    "any_new_asset_review_pass",
+    "any_image_committed",
+    "all_ten_stories_completed"
+  ]
+}
