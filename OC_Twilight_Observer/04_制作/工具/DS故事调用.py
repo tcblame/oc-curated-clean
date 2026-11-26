@@ -29,6 +29,40 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+class ProviderResponseError(ValueError):
+    def __init__(self, details):
+        self.details = details
+        super().__init__("服务明确返回错误；原始响应已保留")
+
+
+def response_chunks(response, folder: Path, key: str):
+    """兼容网关返回普通 JSON、以及冒号后没有空格的 SSE。"""
+    headers = getattr(response, "headers", {})
+    write_json(folder / "响应元数据.json", {
+        "http_status": getattr(response, "status", None),
+        "content_type": headers.get("Content-Type"),
+        "request_id": headers.get("x-request-id"),
+    })
+    non_sse = []
+    saw_data = False
+    with (folder / "原始响应.txt").open("wb") as evidence:
+        for raw in response:
+            evidence.write(raw.replace(key.encode("utf-8"), b"[REDACTED]"))
+            evidence.flush()
+            if not raw.startswith(b"data:"):
+                if raw.strip():
+                    non_sse.append(raw)
+                continue
+            saw_data = True
+            payload = raw[5:].strip()
+            if payload == b"[DONE]":
+                return
+            if payload:
+                yield json.loads(payload)
+    if not saw_data and non_sse:
+        yield json.loads(b"".join(non_sse))
+
+
 def now() -> str:
     return datetime.now(ZoneInfo("Asia/Shanghai")).isoformat()
 
@@ -116,17 +150,14 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
     reasoning_chars = 0
     try:
         with urllib.request.build_opener(NoRedirect).open(req, timeout=300) as response:
-            for raw in response:
-                if raw.strip() == b"data: [DONE]":
-                    break
-                if not raw.startswith(b"data: "):
-                    continue
-                chunk = json.loads(raw[6:])
+            for chunk in response_chunks(response, folder, key):
                 usage = chunk.get("usage") or usage
                 if chunk.get("error"):
-                    raise ValueError("服务返回错误，响应未完成")
+                    details = json.loads(json.dumps(chunk["error"], ensure_ascii=False).replace(key, "[REDACTED]"))
+                    write_json(folder / "服务错误.json", details)
+                    raise ProviderResponseError(details)
                 for choice in chunk.get("choices", []):
-                    delta = choice.get("delta", {})
+                    delta = choice.get("delta") or choice.get("message") or {}
                     if delta.get("content"):
                         content.append(delta["content"])
                     reasoning_chars += len(delta.get("reasoning_content") or "")
@@ -152,8 +183,17 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
                           "usage": usage, "finish_reason": finish, "cached_input_tokens": cached}, ensure_ascii=False))
         return 0
     except Exception as exc:
+        if isinstance(exc, urllib.error.HTTPError):
+            raw_error = exc.read().replace(key.encode("utf-8"), b"[REDACTED]")
+            (folder / "原始响应.txt").write_bytes(raw_error)
+            write_json(folder / "响应元数据.json", {
+                "http_status": exc.code, "content_type": exc.headers.get("Content-Type"),
+                "request_id": exc.headers.get("x-request-id"),
+            })
         state.update(state="needs_verification", error_type=type(exc).__name__, http_status=getattr(exc, "code", None),
                      received_story_chars=sum(map(len, content)), message="原请求已发出，核实后再决定是否补作")
+        if isinstance(exc, ProviderResponseError):
+            state["provider_error"] = exc.details
         write_json(state_path, state)
         print(json.dumps(state, ensure_ascii=False), file=sys.stderr)
         return 1
