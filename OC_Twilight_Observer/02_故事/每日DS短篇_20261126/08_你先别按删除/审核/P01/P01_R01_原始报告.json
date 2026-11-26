@@ -1,0 +1,88 @@
+{
+  "batch_id": "DS20261126-08-P01-B01",
+  "round": 1,
+  "reviewer": "no_delete_p01_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "d107102e5b5814614352c77052453cc1e299c0a11406a33938ff2c6f024c289b",
+  "context_id": "6b08aa0f-4880-83ea-abd2-5638856d10dc",
+  "context_evidence": "当前独立子代理调用 shell 读取真实 CODEX_THREAD_ID；未读旧审图或生产提示。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P01_v001.png",
+  "reviewed_at": "2026-11-26T21:52:20.029Z",
+  "evidence": {
+    "size_bytes": 2459544,
+    "width": 1024,
+    "height": 1536,
+    "method": "同一调用实测 UTC 与工具实开整图；identify/stat/sha256sum 交叉核验；从同一文件截取 P2 和底排复看；坐标为原图左上原点的近似像素值。",
+    "acceptance_paths": [
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P01_验收.json",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/独立审图回执字段.json"
+    ],
+    "reference_paths": [
+      "/workspace/scratch/4456b5005361/weiyang4k.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/02_程栗擦板服装_v001.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/03_夕阳教室空景_v001.png"
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": {
+    "panel_1": "左未央与紫袋，右程栗持盘，讲台与右窗建立位置；只有第一句。",
+    "panel_2": "递紫袋和拒绝手势，三句顺序正确；第三泡尾落西装胸前，左手归属不能完全判清。",
+    "panel_3": "朋友从右伸手把单枚 U 盘放平，未央向上看；两句共用上泡的右向尾。",
+    "panel_4": "手机屏幕两行显示准确文件名，右指点播放，手机底部插线，桌右上角单枚 U 盘。"
+  },
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "有换人、红结串入或衣装错配吗？",
+      "location": "P1–P3 未央头/领口/针织衫，P1 未央椅下裙摆；P1–P3 友人右侧，P4 袖口",
+      "observation": "未央黑高马尾、根中心金星、琥珀眼、奶油麻花针织开衫、白衬衣、深蓝褶裙；本页未带红结。友人灰紫短发、深灰双扣西装、浅衬衣、灰褶裙、白袜灰鞋可辨。未央袜鞋被桌椅和画框遮挡；P4 只见同款袖口，均不作缺失。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "四格人物站位与动作是否成立？",
+      "location": "P1–P4；特别 P2 递袋手(695,610)",
+      "observation": "P1 左未央低头拆袋、粉末近鼻，右友人从讲台侧来并以自身右手持盘；室内机位未拍走廊。P2 未央偏头闭眼小喷嚏、递袋，袋口可见；从靠画左的袖臂伸出，但肩肘被裁切、拇指握持被袋口遮挡，不能独立确认指定左手。P3 右侧友人手从袖口越桌沿、未央抬眼；P4 左托右点、接触关系清楚。其余未见明确肢体错接或左右角色互换。",
+      "result": "uncertain"
+    },
+    {
+      "category": "exact_text",
+      "question": "七个文字单元是否逐字逐格，包括屏幕载体及三个下划线？",
+      "location": "P1 气泡(230,150)，P2 三泡(770,80)/(752,180)/(876,705)，P3 两泡(210,876)/(218,980)，P4 屏幕(743,1040)",
+      "observation": "顺序实读：①你几岁？②十七，花季少女。③吃吗？④不吃。你帮我听个东西。⑤录砸了。⑥传你手机了，听最后三分钟。⑦广播稿_最终版_真的最终版_修改版。第七条在手机播放按钮上方的两行音频文件名，第三个下划线在第二行开头的‘版’之后；正常换行，不增删字。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "气泡顺序与每句尾巴是否如验收锚定到可见说话人头旁？",
+      "location": "P1 (315,205)；P2 (655,182)/(730,253)/(966,592)；P3 (330,928) 与双泡相接处",
+      "observation": "2×2 排序和格内自上而下均成立。P1 尾朝友人头旁；P2 前两尾指左未央头旁，第三条尾尖实际刺进右友人的西装胸前/翻领，不落在可见头部旁。P3 两句是上下相接的共尾双泡，共尾从上泡指向友人可见头缘，下泡没有独立尾，读者能辨同一说话人，但按本格两条分别明列的尾规则存在缺口；尾未指手。P4 没有对话泡，文件名没有混为台词。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "教室、紫袋、唯一 U 盘和实际耳机插接有断裂吗？",
+      "location": "P1 讲台/右窗/第一排；P1 约(320,242)、P3 约(292,1476)、P4 约(955,905)/(789,1354)",
+      "observation": "P1 讲台、右窗夕照、黑板和桌椅动线契合空间锚，后面近景作自然裁切。紫袋 P1–P3 连贯，P4 手机俯拍取景可自然遮去紫袋。黑灰 U 盘 P1 右手持一枚、P2 未露、P3 单枚落桌与袋间有空隙、P4 仍是一枚且与手机分离；P3 边缘间距较紧，无法精确量手掌。P4 白色插头在手机底边入端口、线接插头并延伸至底框，不是悬空。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}
