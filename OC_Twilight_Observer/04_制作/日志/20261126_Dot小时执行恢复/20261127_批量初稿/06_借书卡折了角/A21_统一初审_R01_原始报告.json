@@ -1,0 +1,127 @@
+{
+  "image_id": "DS20261126-06-SCENE-LIBRARY-DESK",
+  "batch_id": "DS20261126-06-SCENE-LIBRARY-DESK-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "733813222c136c8630b9f825ce4d5ebfd356bdd143b6d6b33af9165ddc64b7a5",
+  "reviewer": "/root/library_desk_initial",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09c088-bfa0-83e9-a6f8-55df3fa4c012",
+  "context_evidence": "新启动独立子代理 /root/library_desk_initial；CODEX_THREAD_ID 来自当前进程环境。未检索记忆文件、历史原审或生产提示；启动环境的 fork 参数未向本人显示，确有环境附带的通用记忆摘要，但未用于本审。",
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T17:40:32Z",
+  "reviewed_at": "2026-11-27T17:40:58Z",
+  "evidence": {
+    "image": "21_馆内柜台书架_v001.png",
+    "acceptance": "A21_统一初审验收_现行.json",
+    "original_bytes": 2155892,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "verification": "tools.view_image 打开整张原图；sha256sum、stat、file 分别核验哈希、字节、尺寸，全部与验收一致。opened_at 为打开后首个可用 UTC 采样。",
+    "coordinate_system": "原图像素 xyxy，左上为原点"
+  },
+  "focus": "continuity_regression",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "左侧高木书架沿墙纵深布置；中左后方的开启门洞通向橙色走廊；顶灯与室内地面、墙面主要为冷蓝灰。",
+    "前景右侧为大面积平整灰蓝柜台，左前端圆角可见，右端出画；柜后可见单椅，后墙内侧为有抽屉和工作台面的蓝灰书架。",
+    "画面无人物、对白、拟音或可读标牌；台面没有书、卡或印章。空景可从前侧接近柜台，柜台后方可见座位和内侧工作区；图不能直接验证出画的右端。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "学生和管理员能否分居两侧，柜台是否有够用的平面承托书、卡与盖章接触？",
+      "location": [
+        403,
+        649,
+        1023,
+        1238
+      ],
+      "observation": "柜前地面开敞，前台面宽且无阻挡；椅背出现在柜后台面以上，暗示管理员位，双方从相对两侧接近同一平面，台面可留中心动作位置并让视线跨台。书卡和盖章本身由后续分镜完成。",
+      "result": "pass"
+    },
+    {
+      "question": "左侧书架、右侧柜台抽屉与内侧书架之间是否存在可解释的动线？",
+      "location": [
+        0,
+        334,
+        1023,
+        1020
+      ],
+      "observation": "左侧书架与前柜左侧之间存在可见通道；右侧双面分区由前柜及后侧工作台、抽屉和内架构成。柜台的侧向开口和柜后空间足以支持管理员转身至内侧架，未以右端出画的区域作为证据。",
+      "result": "pass"
+    },
+    {
+      "question": "冷的室内前景与门洞外环境是否区分？",
+      "location": [
+        177,
+        38,
+        905,
+        1510
+      ],
+      "observation": "室内顶灯青白、柜台及大部分地砖冷蓝灰；门外橙光及近门地面上的局部暖色倒影边界明确，不替代前景室内冷光。",
+      "result": "pass"
+    },
+    {
+      "question": "人物身份和服饰是否可审？",
+      "location": [
+        0,
+        0,
+        1023,
+        1535
+      ],
+      "observation": "当前是无人物空间参考，老师袖套等要素属于依赖分镜。",
+      "result": "not_applicable"
+    },
+    {
+      "question": "人物解剖、实际站位或接触是否可审？",
+      "location": [
+        0,
+        0,
+        1023,
+        1535
+      ],
+      "observation": "无人体可审；空间站位和动作潜力已按连续性审查。",
+      "result": "not_applicable"
+    },
+    {
+      "question": "是否有空景必须呈现的准确文字或标牌？",
+      "location": [
+        0,
+        0,
+        1023,
+        1535
+      ],
+      "observation": "本资产未要求将分镜中第3个动作的拟音“啪”画在空景上；无可读标牌或假文字。",
+      "result": "not_applicable"
+    },
+    {
+      "question": "气泡和读序是否可审？",
+      "location": [
+        0,
+        0,
+        1023,
+        1535
+      ],
+      "observation": "无气泡或拟音；拟音需由页表指定到对应落章声源，不是当前空景图交付。",
+      "result": "not_applicable"
+    }
+  ],
+  "issues": [],
+  "outcome": "pass"
+}

@@ -1,0 +1,128 @@
+{
+  "image_id": "DS20261126-06-P08",
+  "batch_id": "DS20261126-06-P08-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "a0634e0ae885da74ed827d231ab5ad78be3101c2deb2206dcdc266c3acd3cdde",
+  "reviewer": "/root/library_p08_initial",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09c081-16c0-83e9-8df3-ba7267ebb00e",
+  "context_evidence": "CODEX_THREAD_ID 实测；子代理继承父会话上下文。未读取旧评审、生成提示或个人知识库；是否可见旧评审无法从运行环境独立审计。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T17:40:23Z",
+  "reviewed_at": "2026-11-27T17:40:45Z",
+  "evidence": {
+    "original": "P08_v001.png",
+    "acceptance": "P08_统一初审验收_现行.json",
+    "original_bytes": 2244952,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "matches_acceptance": true,
+    "approved_references": "4 个指定参考均单独目视，并核对各自 Git blob/SHA-256 一致",
+    "coordinate_system": "原图像素，左上为原点，bbox=[x1,y1,x2,y2]；opened_at 为整图检视开始的 UTC 记录"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "observation": "食堂队尾两人相对，未央是左边黑高马尾、金星夹、琥珀眼、白领红结配米色开衫、口衔糖柄；友人为右边紫灰短鲍伯、白衫藏蓝开衫，皱眉抱深蓝《大众天文学》。三条对白逐字及标点相符。"
+    },
+    {
+      "panel": 2,
+      "observation": "同场景队列通往右方窗口，友人位于未央前方并向后转头。未央开衫与纯深蓝褶裙正确，友人藏蓝开衫与灰褶裙正确；两人的袜鞋均在格框之外。对白字与尾巴相符；静帧见糖柄，但半圈动态不能单凭此帧证实。"
+    },
+    {
+      "panel": 3,
+      "observation": "窄暖框包裹书页特写，短发与藏蓝袖延续朋友身份；手握住书的右下边，深蓝封缘旁露出带蓝线、旧红印及右下折角的卡片；书页中有多道铅笔下划线、小勾与可辨的「好看。」。"
+    },
+    {
+      "panel": 4,
+      "observation": "两人向右跟队，未央前倾、口留糖柄，友人略抬下巴、握包带。两套露出服装仍对应。两句字面正确，尾巴各指对应者，右泡比左泡高一些但垂直区间重叠。只可见友人书包正外面和未央随身蓝包，未见可辨的深蓝书角。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "未央与友人是否串脸、配色或袜鞋穿错？",
+      "location": "格1/2/4 及格3可见边缘",
+      "observation": "黑高马尾金星、琥珀眼、米色针织红结深蓝裙，与短紫灰发、藏蓝衣灰裙清楚区分；格2远处同学的白袜黑鞋不是两位主角。主角脚踝均自然出框。",
+      "result": "pass（仅可见部分；袜鞋不可见不记缺陷）"
+    },
+    {
+      "question": "手、相对站位与队伍方向是否有明确错位？",
+      "location": "全页，格2、3、4重点",
+      "observation": "格2友人更靠前且回望，格4也在前；格3可见拇指和其余握持手轮廓有合理遮挡，无确定畸形。",
+      "result": "pass"
+    },
+    {
+      "question": "对白和关键文字是否逐字及标点匹配？",
+      "location": "格1三泡、格2一泡、格3书页、格4两泡",
+      "observation": "所见六泡文字与验收一致；「好看。」为书页边手写字，右侧可见句号。",
+      "result": "pass"
+    },
+    {
+      "question": "尾巴与出场次序是否明确？",
+      "location": "格1第3泡，格4两泡",
+      "observation": "格1第三尾指左方未央肩部而非头旁。格4友人泡右上且顶部较高，但两泡纵向重合，默认同排左读可能先读答句。",
+      "result": "fail（格1）；格4阅读歧义为辅助问题"
+    },
+    {
+      "question": "格4有验收所述闭合包与随行书角吗？",
+      "location": "格4两人携带区",
+      "observation": "友人包侧未见明显敞开，但主拉链闭合状态不够明确；书在格1清晰可见，格4中在手和两包可见区域都找不到可辨认的书角。",
+      "result": "fail（未体现明确书角）"
+    }
+  ],
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "panel": 1,
+      "bbox": [
+        52,
+        487,
+        222,
+        612
+      ],
+      "description": "第三条「你嘟囔了。」气泡尾尖约(120,489)，落在未央左肩上，不在头部旁；说话人可推知但不符合明确尾尖规则。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 4,
+      "bbox": [
+        541,
+        832,
+        987,
+        1004
+      ],
+      "description": "友人催促泡顶部比未央答泡高约37 px，但并排主体有大量高度重合；按同排左到右可先读答句。高低有提示，记录为可改善歧义。"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 4,
+      "bbox": [
+        529,
+        1172,
+        927,
+        1472
+      ],
+      "description": "未能辨认验收明确要求的随队深蓝书角；友人可见外包面为黑色织物/口袋，未央蓝包为方形翻盖，没有独立深蓝书角。闭包与书的准确位置不额外猜测。"
+    }
+  ],
+  "outcome": "fail"
+}

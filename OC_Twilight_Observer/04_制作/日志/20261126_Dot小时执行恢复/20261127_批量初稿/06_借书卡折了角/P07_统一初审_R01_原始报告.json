@@ -1,0 +1,142 @@
+{
+  "image_id": "DS20261126-06-P07",
+  "batch_id": "DS20261126-06-P07-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "e59112fda1d2a269736416c4bebafa108433f065c8da2ae15eb70297b34d1185",
+  "reviewer": "/root/library_p07_initial",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09c079-a6cc-83e9-a6f5-dc3727a1c017",
+  "context_evidence": "新启动独立子代理；继承会话背景，未读取旧审或知识库。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T17:40:16Z",
+  "reviewed_at": "2026-11-27T17:41:25.943Z",
+  "evidence": {
+    "original_bytes": 2505197,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "image": "P07_v001.png",
+    "acceptance": "P07_统一初审验收_现行.json",
+    "references": "观察四个已批准参考，验证身份 Git blob 和其余三项 SHA256 匹配",
+    "coordinates": "左上原点的原图像素，bbox=[x0,y0,x1,y1]"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "第1格：暖光校舍外砖道，左未央叼糖，右友人看零钱包，两人并行。",
+    "第2格：亮着灯的食堂门外，左未央笑着以双手比大小，右友人侧看。",
+    "第3格：两人进入食堂女学生队尾，右侧友人回头，扶着包中深蓝书。"
+  ],
+  "outcome": "fail",
+  "challenge_checks": [
+    {
+      "question": "是否错用身份图服装？",
+      "location": "三格主角",
+      "observation": "黑高马尾、金星夹、可见琥珀眼、米白麻花开衫、红领结和深蓝素褶裙吻合未央的身份及篇内服装；友人紫灰齐颌短发、藏蓝开衫、白衬衫及首格灰裙也吻合。鞋袜自然裁切。",
+      "result": "pass"
+    },
+    {
+      "question": "人物动作及连续性是否可信？",
+      "location": "三格及第3格扶书手",
+      "observation": "可见手及动作可读；第3格深蓝金字《大众天文学》吻合参考，闭合书的内卡不应可见。",
+      "result": "pass"
+    },
+    {
+      "question": "是否为2+1布局？",
+      "location": "全页",
+      "observation": "实际是三格等宽纵排，1+1+1。",
+      "result": "fail"
+    },
+    {
+      "question": "首格气泡顺序及尾尖符合？",
+      "location": "第1格气泡区",
+      "observation": "按高度阅读次序正确；第一气泡尾尖偏向左侧未央而非右侧短发友人。",
+      "result": "fail"
+    },
+    {
+      "question": "第2格气泡和台词是否齐全？",
+      "location": "第2格",
+      "observation": "只有两枚未央气泡；友人回话缺失，末枚气泡无尾。",
+      "result": "fail"
+    },
+    {
+      "question": "第3格准确转录原文？",
+      "location": "第3格气泡",
+      "observation": "措辞一致，但内层引号是双弯引号而非单弯引号。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "panel": 0,
+      "bbox": [
+        8,
+        8,
+        1017,
+        1528
+      ],
+      "observation": "版式为1+1+1，要求2+1。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 1,
+      "bbox": [
+        476,
+        17,
+        728,
+        124
+      ],
+      "observation": "第1条台词尾尖约(500,121)，不在短发友人头旁，易错归未央。"
+    },
+    {
+      "category": "exact_text",
+      "panel": 2,
+      "bbox": [
+        551,
+        602,
+        835,
+        961
+      ],
+      "observation": "短发友人台词「你怎么不加满缸呢。」整条缺失。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 2,
+      "bbox": [
+        39,
+        794,
+        215,
+        881
+      ],
+      "observation": "「满缸也行。」气泡没有可见尾巴。"
+    },
+    {
+      "category": "exact_text",
+      "panel": 3,
+      "bbox": [
+        718,
+        1041,
+        998,
+        1079
+      ],
+      "observation": "第3格内层引号使用弯双引号而非弯单引号。"
+    }
+  ]
+}

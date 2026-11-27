@@ -1,0 +1,144 @@
+{
+  "image_id": "DS20261126-06-P05",
+  "batch_id": "DS20261126-06-P05-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "469b4024ddb690b14aa22cd3ca4ef10d71a93c1395c627f812f2dd980a322eea",
+  "original_bytes": 2444617,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "reviewer": "/root/library_p05_initial",
+  "actual_reviewer": "/root/library_p05_initial",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09c06b-cd04-83e9-b2bb-828dba4aa014",
+  "context_evidence": "独立子代理 /root/library_p05_initial；实测 CODEX_THREAD_ID；继承父上下文与环境记忆摘要，但未读取或使用既有审核、KB、记忆文件或生成提示。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T17:40:00Z",
+  "reviewed_at": "2026-11-27T17:41:03+00:00",
+  "evidence": {
+    "image": "P05_v001.png",
+    "acceptance": "P05_统一初审验收_现行.json",
+    "open_method": "tools.view_image opened original full frame at 1024×1536; all four approved references independently viewed",
+    "reference_verification": "身份图 Git blob 与其余三张批准参考 SHA-256 均匹配现行验收",
+    "coordinates": "像素原点左上，bbox=[x1,y1,x2,y2]"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "location": "左上",
+      "observation": "走廊全身双人，画面左侧未央有金色星形发夹、黑高马尾、金瞳、米白开衫/红蝴蝶结/深蓝裙/白中筒袜/黑低帮鞋；右侧短紫灰发友人穿藏蓝外套、灰裙、浅灰袜和白布鞋。双人接书手势基本连贯，朋友惊讶。右边开门紧贴朋友，未央已在左边走廊；未直接表现其从画面右边门内出门。两句匹配，气泡头部归属清楚。"
+    },
+    {
+      "panel": 2,
+      "location": "右上",
+      "observation": "同装同发夹，未央离书摊掌；朋友拥书并一指触到书的外上角，见淡色三角，不能把外角确定为另行露出的书卡。两角色的眼、手和肩部没有明确结构错误。四句字面完整；第三、四泡上下交叠，第四泡顶部更高，正文首行也更高。"
+    },
+    {
+      "panel": 3,
+      "location": "左下",
+      "observation": "同装同身份。未央手持小圆糖从嘴边移开，朋友转眼看她，怀中仍是深蓝书。三句字面一致；第三泡在左下，尾端位于未央衣袖而非头部附近。"
+    },
+    {
+      "panel": 4,
+      "location": "右下",
+      "observation": "未央指向书的左上部，朋友抓住书并往包口放，书封自然被遮住下部。两人仍有各自发色、发型和制服。三句文字一致，但第一句被置于右上，第二句在更高及更左的地方，且最后一泡尖端落在包口附近。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "未央身份图中的黑高袜是否也应保留？朋友是否串装？",
+      "location": "四格头脸和首格全身 (78,158)-(425,765)",
+      "observation": "验收限定 v002 身份图只作身份、头身及金发夹马尾，本篇眼下服装参考清楚要求白中筒袜和黑低帮鞋；成图对应，友人灰袜及白布鞋独立保持。下三格腿脚自然裁切。",
+      "result": "pass"
+    },
+    {
+      "question": "手、道具和场景动作是否能相互解释？",
+      "location": "第1格接书；第2格摊掌和书角；第3格糖柄；第4格包口",
+      "observation": "交接、摊掌、糖离嘴、书进包的动作与道具可读，无可确认的人体断裂。首格未央在走廊侧，不能确认由右出门的起始位置；不以上一页补证。",
+      "result": "uncertain"
+    },
+    {
+      "question": "逐句核对 43–54，书封和标点有无误字？",
+      "location": "四格全页",
+      "observation": "12条对白内容、问号、句号、连续长划及‘黑洞’引号均相符；书封读为大众天文学。刻意换行不算缺字。",
+      "result": "pass"
+    },
+    {
+      "question": "同格的第三、四或第一、二泡是否满足逐条从上到下？每条尾是否落在说话人头部旁？",
+      "location": "第2格 (711,147)-(1006,276)；第3格 (15,1298)-(317,1526)；第4格 (534,807)-(1012,1018) 及 (788,1358)-(1008,1497)",
+      "observation": "第2格第4泡高于第3泡（正文首行尤为明显）；第4格第2泡高且左于第1泡，优先读成回答之后才发问；第3格底部泡尾落在衣袖，第4格底部泡尾落在书包而不在头部旁。",
+      "result": "fail"
+    },
+    {
+      "question": "是否出现换书、换装或不合验收的内景？",
+      "location": "四格走廊、门框及深蓝书",
+      "observation": "走廊/门框与深蓝书保持，闭合或遮挡状态下不要求看到封三袋。无证据显示角色串装或出现另页场景；不把未能定位的折角卡认成已验证。",
+      "result": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "panel": 4,
+      "bbox": [
+        534,
+        807,
+        1012,
+        1018
+      ],
+      "description": "读序1「你怎么知道剩最后两章？」在右上；读序2「卡夹在那儿呢。」在更左且更高处。按要求自上而下（同排左至右）均使回答先读，打乱叙事。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 2,
+      "bbox": [
+        711,
+        147,
+        1006,
+        276
+      ],
+      "description": "读序4「那折角的事——」的泡顶和首行高于读序3「就这。」；第三、四泡纵向明显重叠，未落实逐条向下。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 3,
+      "bbox": [
+        126,
+        1297,
+        151,
+        1351
+      ],
+      "description": "读序3未央对白尾尖指向其衣袖/躯干，而非可见头部旁。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 4,
+      "bbox": [
+        882,
+        1358,
+        910,
+        1414
+      ],
+      "description": "读序3短发朋友对白尾尖指向包口，离头部明显远，违反尾须落在可见说话人头部旁。"
+    }
+  ],
+  "outcome": "fail"
+}
