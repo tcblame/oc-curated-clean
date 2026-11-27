@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-27T21:50:25.274Z",
+  "updated_at": "2026-11-27T21:52:58.507Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -19404,9 +19404,9 @@
       "page": 7,
       "kind": "comic",
       "version": "v002",
-      "path": null,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/在制/P07/P07_v002.png",
       "main_review": null,
-      "state": "dot_repair_output_pending_independent_review",
+      "state": "dot_review_passed_main_review_pending",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -19513,80 +19513,52 @@
           "challenge_checks": [
             {
               "question": "下区的小字是否被按语义脑补，是否漏写「左边」或肩膀侧别颠倒？",
-              "location": [
-                168,
-                509,
-                367,
-                564
-              ],
+              "location": "[168,509,367,564]",
               "observation": "逐字放大，读到「伞今天我来拿吧，你左边肩膀昨天也湿了。」左边在第一小字行尾。",
-              "result": "no_discrepancy"
+              "result": "pass",
+              "source_result": "no_discrepancy"
             },
             {
               "question": "上区是否有错字、截字或错标点？",
-              "location": [
-                160,
-                382,
-                373,
-                487
-              ],
+              "location": "[160,382,373,487]",
               "observation": "三行分别读到「少糖，热，加燕麦。」「你昨天嗓子就哑了，」「趁热喝。」右边末标点未裁，手写细笔不改字序。",
-              "result": "no_discrepancy"
+              "result": "pass",
+              "source_result": "no_discrepancy"
             },
             {
               "question": "两字是否是旁白或未写全？",
-              "location": [
-                722,
-                306,
-                827,
-                379
-              ],
+              "location": "[722,306,827,379]",
               "observation": "「烦」「人」两字在笔尖旁同一张纸上，笔袋上无另一个文本。",
-              "result": "no_discrepancy"
+              "result": "pass",
+              "source_result": "no_discrepancy"
             },
             {
               "question": "笔袋拉链与便笺下沿交界能否证明折入，而非纸仅递到袋上方？",
-              "location": [
-                623,
-                236,
-                967,
-                484
-              ],
+              "location": "[623,236,967,484]",
               "observation": "纸单层、平展，拉链斜跨其下；没有折边、叠角或可见收纳，笔尖还停在字旁。即使读成已翻背写字，也不能读到折入这一动作终点。",
-              "result": "confirmed_issue"
+              "result": "fail",
+              "source_result": "confirmed_issue"
             },
             {
               "question": "左侧未央是否串成友人，或袖口等证明衣着回归原设裙装？",
-              "location": [
-                10,
-                745,
-                887,
-                1518
-              ],
+              "location": "[10,745,887,1518]",
               "observation": "星夹与高束黑马尾、深蓝上衣识别左侧未央；中右短发友人无星夹，衣色与项目参考一致。下装被桌与画框挡住，不能以原设裙装打回。",
-              "result": "no_discrepancy"
+              "result": "pass",
+              "source_result": "no_discrepancy"
             },
             {
               "question": "尾格是否可由持杯姿势确认是吹气而非吸饮？",
-              "location": [
-                474,
-                1019,
-                731,
-                1368
-              ],
+              "location": "[474,1019,731,1368]",
               "observation": "嘴在吸管顶端，呈缩肩吸饮；白汽来自杯侧，不足以证明吹气。验收允许自然静帧，吸饮是动作链中成立的一拍，不列为另一个硬缺。",
-              "result": "not_visible_in_single_frame"
+              "result": "pass",
+              "source_result": "not_visible_in_single_frame"
             },
             {
               "question": "上左到上右再下的路径是否被分区或对白泡打乱？",
-              "location": [
-                10,
-                15,
-                1015,
-                1521
-              ],
+              "location": "[10,15,1015,1521]",
               "observation": "两上格一底格；杯贴上区在下区之上；右上纸背只有两字，底格无字。",
-              "result": "no_discrepancy"
+              "result": "pass",
+              "source_result": "no_discrepancy"
             }
           ],
           "outcome": "fail",
@@ -19742,12 +19714,6 @@
               "result": "pass"
             },
             {
-              "question": "画面是否能独立证明背面原文已内折？",
-              "location": "[655,251,881,422]",
-              "observation": "能看到「烦人」外面、叠边与横折痕，原字面不可见，不能从静帧独立确认纸层内部方向；无可见反证。",
-              "result": "uncertain"
-            },
-            {
               "question": "封口与吸管是否物理脱节，收肩是否被误判成正在吹气？",
               "location": "[505,1050,881,1351]",
               "observation": "吸管由唇达封口，一手稳管另一手抱杯；肩收、热汽明显，但嘴贴吸管，不能单独证明随后另有吹气瞬间。",
@@ -19760,6 +19726,205 @@
               "result": "pass"
             }
           ],
+          "issue_ids": [],
+          "non_gate_optional_observations": [
+            {
+              "question": "画面是否能独立证明背面原文已内折？",
+              "location": "[655,251,881,422]",
+              "observation": "能看到「烦人」外面、叠边与横折痕，原字面不可见，不能从静帧独立确认纸层内部方向；无可见反证。",
+              "result": "uncertain",
+              "why_non_blocking": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R03_静帧口径澄清.json"
+            }
+          ]
+        },
+        {
+          "reviewer": "umbrella_p07_r4",
+          "reviewer_role": "independent_reviewer",
+          "batch_id": "DS20261126-02-P07-B01",
+          "round": 4,
+          "context_id": "6b09fb14-1ecc-83ea-92cf-983936b28015",
+          "context_mode": "fresh_subagent",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R04_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T21:50:17Z",
+          "reviewed_at": "2026-11-27T21:50:45Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R04_原始报告.json",
+          "image_version": "v002",
+          "image_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "identity_outfit",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "outcome": "pass",
+          "observations": [
+            {
+              "panel": 1,
+              "bbox": [
+                10,
+                16,
+                507,
+                711
+              ],
+              "observation": "上左先读；窗旁木桌、透明塑封杯、淡棕奶茶和杯底颗粒，杯上有独立白汽。桌面特写未纳入来人，不凭画外判错。贴纸上区三行：少糖，热，加燕麦。／你昨天嗓子就哑了，／趁热喝。横线后下沿小字两行：伞今天我来拿吧，你左边／肩膀昨天也湿了。中文逗号与空心句号按原位，‘伞’有人字头和向下竖，‘嗓’和‘哑’见口旁，‘膀’带月旁。斜放横线是区隔，不是句内标点。无旁白、气泡。"
+            },
+            {
+              "panel": 2,
+              "bbox": [
+                521,
+                16,
+                1014,
+                711
+              ],
+              "observation": "上右后读；手部定帧，左侧来手撑开蓝黑笔袋和拉链边，右上来手以拇指食指捏折叠便笺，纸下缘已经入袋；笔放在右下桌面而非仍握笔写字。向读者面只两字‘烦人’，‘烦’见左火右页而不是‘烦’的异字，‘人’独立撇捺；无额外标点或气泡。折层/折痕提示原话已折入，背侧旧字和揭贴动作未同帧可见，不能据此判缺。左袖深蓝、浅衬袖口与末格相容；人物面部画外。"
+            },
+            {
+              "panel": 3,
+              "bbox": [
+                10,
+                727,
+                1014,
+                1520
+              ],
+              "observation": "下方末读；右侧灰紫齐颌短发有明确斜分，前景左席人物是束起的深色高马尾与金色五角星夹，耳侧/后脑朝读者，琥珀眼不可核；二人见深蓝制服上装和浅领口，桌与裁切遮住裤腿、短袜、鞋和脚踝。短发友人双手分别扶杯和捏吸管，吸管穿封口、上端贴唇，闭眼缩肩；杯侧贴纸不再露出、杯底仍有颗粒，左侧留白汽。静帧直接画到吸吮/缩肩状态，戳开与独立吹气不是同时可分辨的两个动作；未见不合理的并行动作。无文字或对话泡。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "是否互换身份、星夹/高马尾误给短发友人，或把裁切下装当错？",
+              "location": "[10,755,892,1519]",
+              "observation": "左侧见金星与发束，右侧见灰紫齐颌斜分；深蓝外套统一，眼色（未央）、裤子、鞋袜与创可贴没有可验画面。",
+              "result": "pass"
+            },
+            {
+              "question": "杯贴小字是否漏掉‘伞’或把‘左边肩膀’误写，逗号和句号有没有被横线替代？",
+              "location": "[144,363,381,577]",
+              "observation": "伞有伞形字身且不是‘拿’的上部脱离；‘左边’后换行接‘肩膀’，‘吧’后逗号、‘了’后点圈；上区两句句号在‘燕麦’和‘喝’后。",
+              "result": "pass"
+            },
+            {
+              "question": "‘烦人’是否加标点、放错载体，或出现同时写和收的错误手势？",
+              "location": "[524,118,1014,690]",
+              "observation": "折纸表层只见烦、人两字；蓝袋已打开且纸在袋口，笔放桌面；双手捏纸/撑袋分工清晰。",
+              "result": "pass"
+            },
+            {
+              "question": "杯贴是否仍然留在原正面，或热奶茶与吸管/塑封不连贯？",
+              "location": "第1格杯体 [100,265,413,678]；第3格杯与手 [533,1095,720,1354]",
+              "observation": "第一格封杯贴便笺，第二格收起，第三格露出的杯面无便笺，浅棕茶及底颗粒仍在；吸管穿入塑封，手指与杯、吸管接触对应。",
+              "result": "pass"
+            },
+            {
+              "question": "画面是否有额外对话泡、错序或隔日仍强制出现伞？",
+              "location": "[10,16,1014,1520]",
+              "observation": "全图无气泡；阅读动线为上左杯贴上下区、上右纸背、下方收尾；没有伞，符合隔日设定。",
+              "result": "pass"
+            }
+          ],
+          "issue_ids": [],
+          "non_gate_optional_observations": [
+            {
+              "question": "末格能否同时验证刚戳开、吸一口及单独吹气？",
+              "location": "[463,1034,716,1345]",
+              "observation": "只能直接确认穿封口的吸管、贴唇、缩肩和旁侧白汽；无独立可分辨的吹气线或下一拍，按自然静帧验收不作明确缺陷。",
+              "result": "uncertain",
+              "why_non_blocking": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R04_静帧口径澄清.json"
+            }
+          ]
+        },
+        {
+          "reviewer": "umbrella_p07_r5",
+          "reviewer_role": "independent_reviewer",
+          "batch_id": "DS20261126-02-P07-B01",
+          "round": 5,
+          "context_id": "6b09fb53-e39c-83ea-bf55-06f7ee1f3009",
+          "context_mode": "fresh_subagent",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R05_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T21:51:20Z",
+          "reviewed_at": "2026-11-27T21:51:43Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R05_原始报告.json",
+          "image_version": "v002",
+          "image_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "balloons_reading",
+          "observations": [
+            {
+              "panel": 1,
+              "identity_outfit": "桌面物件近景，画外人物不可据此判缺。",
+              "anatomy_position": "杯立于课桌，封膜上方有白汽，便笺跟随杯壁弧线。",
+              "exact_text": "上区：少糖，热，加燕麦。你昨天嗓子就哑了，趁热喝。下区：伞今天我来拿吧，你左边肩膀昨天也湿了。",
+              "balloons_reading": "无对白气泡。整体同一奶茶便笺，中间细线区分大字主讯息与底沿小字，区内左至右、上至下，先上后下。",
+              "continuity_regression": "封膜尚未开；此格便笺贴在杯壁，后格被收起；昨天左肩信息保留在杯贴下沿。"
+            },
+            {
+              "panel": 2,
+              "identity_outfit": "只见双手和深色制服袖及浅袖口，与后格制服相合，不用画外的脸认人。",
+              "anatomy_position": "右侧入镜的手捏笺上缘，左手撑开布笔袋，笺边与袋口重叠，笔独立搁在桌面。",
+              "exact_text": "烦人。原画这两字后无句号。",
+              "balloons_reading": "无气泡，唯一正文在露出的便笺纸面，不在袋体或桌面；从烦到人。",
+              "continuity_regression": "可见纸张层边和折痕；收起便笺这一拍已成立，不需要同时呈现揭下、翻面和写字。"
+            },
+            {
+              "panel": 3,
+              "identity_outfit": "短发友人正面偏右，齐颌灰紫斜分，深色校服；未央左侧背向，金星夹、成束高马尾、深色校服。未央眼睛与双方鞋袜在画外或受遮挡。",
+              "anatomy_position": "一手扶杯，另一手扶吸管，吸管与嘴唇、杯封口均接触；闭眼缩肩，处于饮用这一拍。",
+              "exact_text": "无画内题字。",
+              "balloons_reading": "无对白或气泡。整页顺序为左上杯贴、右上便笺、下方动作。",
+              "continuity_regression": "同形热奶茶杯，无杯贴，已插吸管，杯侧仍有白汽；隔日无伞属于验收设定。"
+            }
+          ],
+          "outcome": "pass",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "challenge_checks": [
+            {
+              "question": "下沿是否是另一张纸或与上区并读？字句是否移漏？",
+              "location": "[146,364,378,574]",
+              "observation": "同一张曲面便笺内细横线下是较小字号；先读上面三行，再读下面两行。下区开头的伞、逗号后的你左边及第二行肩膀昨天也湿了可辨，未见颠倒。",
+              "result": "pass"
+            },
+            {
+              "question": "烦人是便笺上字，还是笔袋印字或游离字幕；收纳是否仅靠猜测？",
+              "location": "[650,238,924,483]",
+              "observation": "两字位于被捏住的浅黄纸面。纸张折线与层边可见，纸下缘落进由两手撑开的袋口并受遮挡。",
+              "result": "pass"
+            },
+            {
+              "question": "未央在左侧是否误认；吸管是否只贴近而没有连到杯封口？",
+              "location": "[25,739,715,1380]",
+              "observation": "左侧发束和金星发夹与验收一致；右侧的吸管自短发友人唇间延伸到底部封膜，手指分别扶管和抱杯。",
+              "result": "pass"
+            },
+            {
+              "question": "是否存在无主气泡、相反读序，或格外文字改变整页阅读流程？",
+              "location": "[0,0,1023,1535]",
+              "observation": "未见气泡、旁白或格外文字；漫画两格在上、一格横贯下方，上排从左到右。",
+              "result": "pass"
+            }
+          ],
+          "kb_used_source": "空列表并由本轮独立Agent明确回执未取KB；原记录不改",
           "issue_ids": []
         }
       ],
@@ -19807,13 +19972,37 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R03_原始报告.json",
           "completed_at": "2026-11-27T21:49:59Z",
           "action": "no_repair_needed"
+        },
+        {
+          "batch_id": "DS20261126-02-P07-B01",
+          "round": 4,
+          "input_version": "v002",
+          "input_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
+          "output_version": "v002",
+          "output_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R04_原始报告.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R04_原始报告.json",
+          "completed_at": "2026-11-27T21:50:45Z",
+          "action": "no_repair_needed"
+        },
+        {
+          "batch_id": "DS20261126-02-P07-B01",
+          "round": 5,
+          "input_version": "v002",
+          "input_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
+          "output_version": "v002",
+          "output_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R05_原始报告.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R05_原始报告.json",
+          "completed_at": "2026-11-27T21:51:43Z",
+          "action": "no_repair_needed"
         }
       ],
-      "next_action": "同批接续独立完整审核",
+      "next_action": "待主Agent独立视觉复核；本次仅在制基础页",
       "budget_id": "DS20261126-02-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
-      "release_eligible": false,
+      "release_eligible": true,
       "width": 1024,
       "height": 1536,
       "identity": {
@@ -19828,7 +20017,7 @@
       "review_batch": {
         "batch_id": "DS20261126-02-P07-B01",
         "execution_mode": "continuous_review_repair",
-        "status": "in_progress",
+        "status": "completed",
         "presentation_status": "active",
         "presentation_id": "DS20261126-02-P07-PRESENTATION-01",
         "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
@@ -19837,11 +20026,12 @@
         "current_version": "v002",
         "current_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
         "budget_id": "DS20261126-02-P07",
-        "current_round": 3,
+        "current_round": 5,
         "start_image_version": "v001",
         "start_image_sha256": "294d6faf310122d504c16f0b1845e53ef6b345228cc764b2fdf40ecbfd4f1944",
         "image_version": "v002",
-        "image_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c"
+        "image_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
+        "completed_at": "2026-11-27T21:51:43Z"
       }
     },
     {
@@ -55950,7 +56140,7 @@
         "DS20261126-02-P07": {
           "status": "resolved",
           "verified_version": "v002",
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R02_原始报告.json"
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/02_伞往你那边倒/P07_R05_原始报告.json"
         }
       }
     },
