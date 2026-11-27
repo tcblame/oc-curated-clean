@@ -527,7 +527,9 @@
           "DS20261126-10-PROP-FOLDING-CART",
           "DS20261126-10-SCENE-STAIR-AXIS",
           "DS20261126-09-CASHIER",
-          "DS20261126-09-SCENE-WASTE-STATION"
+          "DS20261126-09-SCENE-WASTE-STATION",
+          "DS20261126-02-SCENE-RAIN-ALLEY",
+          "DS20261126-02-SCENE-HOME-EAVES"
         ],
         "blocked_images": [
           {
@@ -48944,6 +48946,298 @@
         "current_version": "v001",
         "current_sha256": "2d1433dfa1bc9f2f26d010cf9c6dd88a8ddb8ea2ff0c364f5c7d25f9f28b1b32",
         "budget_id": "DS20261126-09-SCENE-WASTE-STATION",
+        "current_round": 1
+      },
+      "next_action": "统一初审后继续完整确认；一次不放行"
+    },
+    {
+      "image_id": "DS20261126-02-SCENE-RAIN-ALLEY",
+      "story_id": "DS20261126-02",
+      "kind": "reference",
+      "path": null,
+      "version": "v001",
+      "main_review": null,
+      "budget_id": "DS20261126-02-SCENE-RAIN-ALLEY",
+      "budget_scope": "single_image",
+      "reference_scope": "雨天梧桐巷空景",
+      "dot_reviews": [
+        {
+          "image_id": "DS20261126-02-SCENE-RAIN-ALLEY",
+          "batch_id": "DS20261126-02-SCENE-RAIN-ALLEY-B01",
+          "round": 1,
+          "image_version": "v001",
+          "image_sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
+          "reviewer": "/root/rain_alley_initial_full",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b09cfc5-3070-83e9-bd45-d25d13157019",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/A06_统一初审_R01_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T18:45:29Z",
+          "reviewed_at": "2026-11-27T18:45:52Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/A06_统一初审_R01_原始报告.json",
+          "focus": "continuity_regression",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "竖幅雨巷空景。左侧高砖墙及随墙延伸的湿铺砖带；右侧为连续梧桐树列，叶覆盖画面上方。湿路沿墙远眺，弯向背景通行开口，积水有雨丝与水环。",
+            "近景墙根铺砖条带有可供两人一前一后停步、其中一人蹲下的位置；路面并未被这一条带或右侧树池截断。",
+            "未见人物、可辨标牌文字或对白框；验收明确不要求空景画人物、道具动作或对白。"
+          ],
+          "outcome": "pass",
+          "challenge_checks": [
+            {
+              "category": "identity_outfit",
+              "question": "有无误出现人物、服装，或把页表中人物换装误当为空景要求？",
+              "location": [
+                0,
+                0,
+                1023,
+                1535
+              ],
+              "observation": "无人物和服装；换装与双包等并非此空景验收目标。",
+              "result": "N/A"
+            },
+            {
+              "category": "anatomy_position",
+              "question": "有无肢体错误或需核对的角色站位？",
+              "location": [
+                0,
+                0,
+                1023,
+                1535
+              ],
+              "observation": "画面无人，无肢体或角色站位需要核对；环境能否支持页表走位另核。",
+              "result": "N/A"
+            },
+            {
+              "category": "exact_text",
+              "question": "是否存在需逐字核对的可见文字？",
+              "location": [
+                0,
+                0,
+                1023,
+                1535
+              ],
+              "observation": "无可辨文字，验收未要求招牌或对白。",
+              "result": "N/A"
+            },
+            {
+              "category": "balloons_reading",
+              "question": "是否出现气泡、尾巴歧义或阅读顺序问题？",
+              "location": [
+                0,
+                0,
+                1023,
+                1535
+              ],
+              "observation": "无气泡；此图为空景。",
+              "result": "N/A"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "左墙与右树池是否将巷内和巷口隔断？",
+              "location": [
+                410,
+                605,
+                805,
+                1190
+              ],
+              "observation": "沿墙湿路由前景连续转弯并通向背景门洞；树池位于右边缘。没有横跨通道的明显阻断。",
+              "result": "pass"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "墙根是否窄到容不下停步者和在后持伞者？",
+              "location": [
+                200,
+                1140,
+                525,
+                1500
+              ],
+              "observation": "左下墙根至路沿连续铺砖，近处明显更宽，无台阶/固定物堵在停步位置；支持前后错开停靠，而不声称全段均有并排空间。",
+              "result": "pass"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "是叶下实有降雨，还是只有已湿地面？",
+              "location": [
+                310,
+                170,
+                1000,
+                880
+              ],
+              "observation": "上方宽裂叶及右侧斑驳树干清晰，叶下和枝间可见明显竖雨丝，近处叶缘水滴、湿地涟漪亦相互印证。",
+              "result": "pass"
+            }
+          ],
+          "issue_ids": [],
+          "normalization_notes": []
+        }
+      ],
+      "dot_repairs": [],
+      "state": "dot_initial_review_passed_waiting_batch_confirmation",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
+        "bytes": 3548119,
+        "origin_tool_file": "exec-cc053d80-46b7-4c3e-9931-93faff33eeb1.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/A06_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-02-SCENE-RAIN-ALLEY-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-02-SCENE-RAIN-ALLEY-PRESENTATION-01",
+        "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
+        "starting_version": "v001",
+        "starting_sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
+        "current_version": "v001",
+        "current_sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
+        "budget_id": "DS20261126-02-SCENE-RAIN-ALLEY",
+        "current_round": 1
+      },
+      "next_action": "统一初审后继续完整确认；一次不放行"
+    },
+    {
+      "image_id": "DS20261126-02-SCENE-HOME-EAVES",
+      "story_id": "DS20261126-02",
+      "kind": "reference",
+      "path": null,
+      "version": "v001",
+      "main_review": null,
+      "budget_id": "DS20261126-02-SCENE-HOME-EAVES",
+      "budget_scope": "single_image",
+      "reference_scope": "未央楼下遮雨檐空景",
+      "dot_reviews": [
+        {
+          "image_id": "DS20261126-02-SCENE-HOME-EAVES",
+          "batch_id": "DS20261126-02-SCENE-HOME-EAVES-B01",
+          "round": 1,
+          "image_version": "v001",
+          "image_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+          "reviewer": "/root/rain_eaves_initial_full",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b09cfcb-a830-83e9-858e-0dd74e8f1019",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/A07_统一初审_R01_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T18:45:37Z",
+          "reviewed_at": "2026-11-27T18:46:00Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/A07_统一初审_R01_原始报告.json",
+          "focus": "continuity_regression",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "左侧住宅门口设一盏暖色壁灯，门前两级台阶与平台在宽挑檐下；挑檐有清楚的斜向滴水边。",
+            "右侧及前景是冷色雨湿铺地，有可辨识的雨圈和反光；铺地绕过右侧花坛并向后景拐出画面。",
+            "整张为空景，未见人、衣物、伞、糖、对白框或额外标牌；无批准参照图可用于跨图比对。"
+          ],
+          "challenge_checks": [
+            {
+              "category": "identity_outfit",
+              "question": "是否误植人物、衣物或伞等角色道具？",
+              "location": "全图，重点门前及右侧去路",
+              "observation": "均未见；本图有意留空，不给服装定样。",
+              "result": "N/A"
+            },
+            {
+              "category": "anatomy_position",
+              "question": "有无应验的人体、手或相对站位？",
+              "location": "台阶前及右侧可通行铺地",
+              "observation": "并无人物，无人体或站位可验；空地留给后续分镜。",
+              "result": "N/A"
+            },
+            {
+              "category": "exact_text",
+              "question": "有无不应出现的门牌、招牌或其他可读字？",
+              "location": "全图，重点门窗、外墙、道路后景",
+              "observation": "未见。没有指定文案，因此只检查无端添加。",
+              "result": "pass"
+            },
+            {
+              "category": "balloons_reading",
+              "question": "是否误画对白气泡或尾巴？是否需要阅读顺序？",
+              "location": "全图",
+              "observation": "未见气泡或尾巴；对白及其阅读顺序不适用。",
+              "result": "N/A"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "这是可停留遮雨的楼门，而不只是雨中有灯的平面墙吗？",
+              "location": "挑檐 x64–680/y160–510，门前 x110–550/y930–1050",
+              "observation": "挑檐覆盖门前，后侧的平台较平静；雨丝在檐面投影前有局部重叠，但滴水集中于外唇，露天路面雨圈明确，可辨内外。",
+              "result": "pass"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "出口是否被台阶、植栽或水景截断，或要求离开者横穿楼门？",
+              "location": "台阶 x150–600/y950–1135；右侧通道 x760–1023/y810–1230",
+              "observation": "台阶固定在入口左侧，右侧铺地从前景绕过花坛转出，分别支持返身上楼与向巷口离开。巷口本身不必作为第二地标出现。无批准参照图，不能宣称已比对后续分镜。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass",
+          "issue_ids": [],
+          "normalization_notes": []
+        }
+      ],
+      "dot_repairs": [],
+      "state": "dot_initial_review_passed_waiting_batch_confirmation",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+        "bytes": 3256482,
+        "origin_tool_file": "exec-69e41bbe-8f4e-4582-82a6-39b4dcd01b81.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/A07_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-02-SCENE-HOME-EAVES-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-02-SCENE-HOME-EAVES-PRESENTATION-01",
+        "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
+        "starting_version": "v001",
+        "starting_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+        "current_version": "v001",
+        "current_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+        "budget_id": "DS20261126-02-SCENE-HOME-EAVES",
         "current_round": 1
       },
       "next_action": "统一初审后继续完整确认；一次不放行"
