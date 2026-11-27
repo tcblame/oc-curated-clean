@@ -17,7 +17,7 @@
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-stories/automation.toml",
       "first_run_verified": false,
       "previous_independent_time": "20:00",
-      "trigger": "after_actual_main_review_completed",
+      "trigger": "all_active_batch_stories_pass_final",
       "orchestrator_config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
       "previous_observed_task_row": "未央每日十篇故事与分镜今天 20时每天 20:00",
       "previous_runtime_registration_verified": true,
@@ -35,8 +35,9 @@
       "sequence": [
         "main_review_committed_images",
         "main_iterate_previous_day_abandoned_descriptions",
-        "DS_ten_stories_and_main_storyboards",
-        "eligible_true_4k"
+        "eligible_true_4k",
+        "all_active_batch_stories_pass_final",
+        "DS_ten_stories_and_main_storyboards"
       ],
       "previous_observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
       "previous_runtime_registration_verified": true,
@@ -129,6 +130,12 @@
         "five_failure_abandon_runtime_verified": false,
         "next_day_description_iteration_runtime_verified": false,
         "receipt_path": "OC_Twilight_Observer/04_制作/日志/五轮返修上限与终版三次通过配置核验_20261125.json"
+      },
+      "story_rotation": {
+        "cycle_id": "WEIYANG-20261126",
+        "completed_in_round": [],
+        "round": 1,
+        "current_story_id": null
       }
     }
   },
@@ -40425,6 +40432,7 @@
       "dot_image_git",
       "later_main_review",
       "main_iterate_abandoned_presentation_descriptions",
+      "all_active_batch_stories_pass_final",
       "DS_ten_stories",
       "main_storyboards_text_git"
     ],
@@ -40435,7 +40443,9 @@
     "idempotency_key": "Asia/Shanghai date + cycle_id",
     "review_may_finish_with_recorded_rework": true,
     "unreadable_due_images_block_review_completion": true,
-    "empty_due_scope_may_complete_after_check": true
+    "empty_due_scope_may_complete_after_check": true,
+    "active_cycle_id": "WEIYANG-20261126",
+    "queued_cycle_id": "WEIYANG-20261127"
   },
   "daily_cycles": [
     {
