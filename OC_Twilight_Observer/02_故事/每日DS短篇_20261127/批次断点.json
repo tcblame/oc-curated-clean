@@ -1,0 +1,249 @@
+{
+  "cycle_id": "WEIYANG-20261127",
+  "as_of": "2026-11-27T09:25:03+08:00",
+  "planned_slots": [
+    {
+      "story_id": "DS20261127-01",
+      "title": "纸片卡在最后一排"
+    },
+    {
+      "story_id": "DS20261127-02",
+      "title": "盐罐放到右边"
+    },
+    {
+      "story_id": "DS20261127-03",
+      "title": "你先下车"
+    },
+    {
+      "story_id": "DS20261127-04",
+      "title": "刚才那盘没算"
+    },
+    {
+      "story_id": "DS20261127-05",
+      "title": "糖纸留着吗"
+    },
+    {
+      "story_id": "DS20261127-06",
+      "title": "楼梯口少一箱"
+    },
+    {
+      "story_id": "DS20261127-07",
+      "title": "别把香味带出去"
+    },
+    {
+      "story_id": "DS20261127-08",
+      "title": "手写的那把尺"
+    },
+    {
+      "story_id": "DS20261127-09",
+      "title": "车铃不是给你的"
+    },
+    {
+      "story_id": "DS20261127-10",
+      "title": "广播里空了三秒"
+    }
+  ],
+  "story_ids": [
+    "DS20261127-01"
+  ],
+  "pending_story_slots": [
+    "DS20261127-02",
+    "DS20261127-03",
+    "DS20261127-04",
+    "DS20261127-05",
+    "DS20261127-06",
+    "DS20261127-07",
+    "DS20261127-08",
+    "DS20261127-09",
+    "DS20261127-10"
+  ],
+  "ds_requests_sent": 3,
+  "new_story_requests": 2,
+  "targeted_author_revisions": 1,
+  "receipts": {
+    "new_story_01": {
+      "stage": "new_story",
+      "story_id": "DS20261127-01",
+      "state": {
+        "state": "completed",
+        "started_at": "2026-11-27T09:14:23.213584+08:00",
+        "provider": "boft",
+        "model": "deepseek-v4.1-flash",
+        "cache_prefix_sha256": "4fa1d0325a392ced801b03f6556336e05cf1562c50b8c3ece6766d78fc6cf1ce",
+        "network_tools_requested": true,
+        "completed_at": "2026-11-27T09:15:54.401935+08:00",
+        "cached_input_tokens": null
+      },
+      "http_response_metadata": {
+        "http_status": 200,
+        "content_type": "text/event-stream",
+        "request_id": "a9e18d0a-8ab9-478b-950b-7485c7c3f1b8"
+      },
+      "request_settings": {
+        "model": "deepseek-v4.1-flash",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "tools": [
+          {
+            "type": "deepseek_web_search"
+          },
+          {
+            "type": "deepseek_read_url"
+          }
+        ],
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "max_tokens": 12000
+      },
+      "request_body_sha256": "d3f09e8245a0309cba44bf1e92b68cecb2be33af7987fd81bb721629411ace82",
+      "actual_prompt_ends_with_title": true,
+      "result": {
+        "provider": "boft",
+        "model": "deepseek-v4.1-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 9966,
+          "completion_tokens_details": {
+            "reasoning_tokens": 8351
+          },
+          "prompt_tokens": 1351,
+          "prompt_tokens_details": {},
+          "total_tokens": 11317
+        },
+        "cached_input_tokens": null,
+        "reasoning_enabled": true,
+        "reasoning_chars": 13333,
+        "network_tools_requested": true,
+        "observed_tool_events": [],
+        "actual_search_status": "not_confirmed_by_response",
+        "content_unmodified": true
+      }
+    },
+    "new_story_02": {
+      "stage": "new_story",
+      "story_id": "DS20261127-02",
+      "state": {
+        "state": "needs_verification",
+        "started_at": "2026-11-27T09:16:34.781186+08:00",
+        "provider": "boft",
+        "model": "deepseek-v4.1-flash",
+        "cache_prefix_sha256": "4fa1d0325a392ced801b03f6556336e05cf1562c50b8c3ece6766d78fc6cf1ce",
+        "network_tools_requested": true,
+        "error_type": "ProviderResponseError",
+        "http_status": null,
+        "received_story_chars": 0,
+        "message": "原请求已发出，核实后再决定是否补作",
+        "provider_error": {
+          "code": "reasoning_exhausted",
+          "message": "输出额度不足，未能生成完整回答，请提高输出额度后重试。",
+          "param": null,
+          "type": "invalid_request_error"
+        }
+      },
+      "http_response_metadata": {
+        "http_status": 200,
+        "content_type": "text/event-stream",
+        "request_id": "f0b08506-44b0-49bc-a9a8-b2c36d386f6f"
+      },
+      "request_settings": {
+        "model": "deepseek-v4.1-flash",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "tools": [
+          {
+            "type": "deepseek_web_search"
+          },
+          {
+            "type": "deepseek_read_url"
+          }
+        ],
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "max_tokens": 12000
+      },
+      "request_body_sha256": "aabd0ff1419ea6e57772a1183ea6a2afa7a171c54b382c44ccf92bbcbacdbd76",
+      "actual_prompt_ends_with_title": true,
+      "result": {
+        "terminal_service_error": {
+          "code": "reasoning_exhausted",
+          "message": "输出额度不足，未能生成完整回答，请提高输出额度后重试。",
+          "param": null,
+          "type": "invalid_request_error"
+        },
+        "usage": null,
+        "cached_input_tokens": null,
+        "complete_story_written": false
+      }
+    },
+    "author_revision_01": {
+      "stage": "author_targeted_revision",
+      "story_id": "DS20261127-01",
+      "state": {
+        "state": "completed",
+        "started_at": "2026-11-27T09:20:01.093081+08:00",
+        "provider": "boft",
+        "model": "deepseek-v4.1-flash",
+        "cache_prefix_sha256": "6221f4fb4734bf741481b56d414b8492fe8ce96f7c0d7fe8483d980bc232d9fb",
+        "network_tools_requested": false,
+        "completed_at": "2026-11-27T09:20:30.392066+08:00",
+        "cached_input_tokens": 0
+      },
+      "http_response_metadata": {
+        "http_status": 200,
+        "content_type": "text/event-stream",
+        "request_id": "09480b99-0919-4b1e-b394-627d896e0236"
+      },
+      "request_settings": {
+        "model": "deepseek-v4.1-flash",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "max_tokens": 12000
+      },
+      "request_body_sha256": "ddf58edbae54291d59d26f762ee75d8595c24cd8ddbbd984062a3ed1e5088999",
+      "actual_prompt_ends_with_title": true,
+      "result": {
+        "provider": "boft",
+        "model": "deepseek-v4.1-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 3967,
+          "completion_tokens_details": {
+            "reasoning_tokens": 3822
+          },
+          "prompt_tokens": 417,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 4384
+        },
+        "cached_input_tokens": 0,
+        "reasoning_enabled": true,
+        "reasoning_chars": 5560,
+        "network_tools_requested": false,
+        "observed_tool_events": [],
+        "actual_search_status": "not_confirmed_by_response",
+        "content_unmodified": true
+      }
+    }
+  },
+  "cache_verification": {
+    "verified_hit": false,
+    "batch_prefix_sha256": "4fa1d0325a392ced801b03f6556336e05cf1562c50b8c3ece6766d78fc6cf1ce",
+    "observed": "正文02服务返回终止错误，正文01用量没有缓存字段。局部修订另用纯文本前缀，缓存计数0，不计作批量写作命中。"
+  },
+  "next_action": "沿用本批次和已完成篇目。核验线上写作缓存回执及第二槽位终止请求后续办法，再补02至10。当前保持已授权模型、思考和输出配置。"
+}
