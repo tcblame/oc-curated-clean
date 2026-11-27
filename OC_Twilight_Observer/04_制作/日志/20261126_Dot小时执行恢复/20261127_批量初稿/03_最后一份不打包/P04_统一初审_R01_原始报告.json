@@ -1,0 +1,190 @@
+{
+  "image_id": "DS20261126-03-P04",
+  "batch_id": "DS20261126-03-P04-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "3b4b2302d699b5687e993e82cc1114fbf46b25c7e46ce351e8f8e2ee4c61f35f",
+  "original_bytes": 2705625,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "reviewer": "OpenAI subagent /root/wonton_p04_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09a49f-de30-83ea-ae1f-e8b13892d0cd",
+  "context_evidence": "在独立审查子代理中执行；CODEX_THREAD_ID 来自当前进程；有普通环境记忆和继承上下文，仅查阅本页原 PNG、现行验收与其明确批准的三张参考，没有打开旧审查、生产提示词或个人 KB。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T15:41:27Z",
+  "reviewed_at": "2026-11-27T15:42:29Z",
+  "evidence": {
+    "image_path": "comic_queue_sync/ds20261126_03/P04_v001.png",
+    "acceptance_path": "comic_queue_sync/ds20261126_03/P04_统一初审验收_现行.json",
+    "checked_original_with": "tools.view_image, sha256sum, stat/ls, identify",
+    "verified_approved_references": [
+      {
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "role": "仅未央v002完整身份、头身、发夹马尾",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png",
+        "role": "未央本篇课内米白开衫深蓝裙，白中筒袜黑低帮鞋",
+        "sha256": "dbb8a8cf6e0dd9cb3898b3ae716f78f97bf8279ce22ac7016437b49c51f6179a"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_03/01_张姐_v002.png",
+        "role": "张姐暗红衫、旧白围裙黑裤、炭袜黑鞋",
+        "sha256": "611fe5e46fa96aafe73a5dc0097afb6066b41ff19f952ad3c5a027095dc04c2f"
+      }
+    ],
+    "coordinates": "原图像素 [x0,y0,x1,y1]，左上角为原点"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "bbox": [
+        8,
+        5,
+        1017,
+        386
+      ],
+      "observation": "前厅，张姐在左伸开拦手，短发朋友居中张手对着青花碗，右侧未央护碗。桌面两大碗摞起，旁边小碗可见。"
+    },
+    {
+      "panel": 2,
+      "bbox": [
+        8,
+        394,
+        1017,
+        722
+      ],
+      "observation": "张姐留在左侧前厅且未碰碗，未央托碗走向画面右侧后厨，短发朋友抬右侧帘子并回头。"
+    },
+    {
+      "panel": 3,
+      "bbox": [
+        8,
+        730,
+        1017,
+        1052
+      ],
+      "observation": "左侧有门帘及画外对话，未央右手持清洁剂瓶往海绵滴，短发朋友在右扳红色水阀，未见出水或蒸汽。"
+    },
+    {
+      "panel": 4,
+      "bbox": [
+        8,
+        1060,
+        1017,
+        1529
+      ],
+      "observation": "左下汤渣桶已盛有残汤，未央用海绵刷碗、短发朋友在右冲碗；右上架上三只翻扣沥水，灶台及台面相对整洁，右下叠放抹布。仍各有人手持一只碗。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "会不会因角色互换、参考服装混用或某格漂移而认错人？",
+      "location": "1–4 格",
+      "observation": "未央四格均是黑高马尾、金色发饰、有露眼的格可见金棕眼，白领红结和米白麻花开衫相符，2/4 格可见纯深蓝褶裙；没有采用身份参考中的格纹裙。张姐 1/2 格的盘发、暗红卷袖衫和旧米白围裙一致。友人三格以后仍为紫色短发深蓝上衣。鞋袜裤脚无完整可见画幅，不能误记为缺失。",
+      "result": "pass"
+    },
+    {
+      "category": "identity_outfit",
+      "question": "从正/侧/背角分别看，马尾是发夹固定还是混成散发？",
+      "location": "1格 [754,6,1006,292]；2格 [490,396,658,601]；3/4格马尾根部",
+      "observation": "四格持续有金色有棱角的饰物，位置在高马尾根部；侧后角保留主要长马尾轮廓，比例未见明显漂移。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "手有没有脱离角色、拿错道具或碰错东西？",
+      "location": "1–4 格手和道具",
+      "observation": "1 格张姐伸手而未触碗，未央近手托碗底、远侧手被碗部分遮挡；2 格未央端碗、朋友掀帘；3 格近侧未央手持瓶、另手托海绵，友人转红把手；4 格刷洗和在龙头下冲洗的分工明确。未见确定的断肢/穿插错误。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "六句逐字标点是否准确？",
+      "location": "1–3 格所有对白",
+      "observation": "读到：放着放着，哪能让你们洗。／抵饭钱。／一份剩馄饨抵什么饭钱。／那更得洗了，白吃啊？／热水器有点毛病，得放一会儿才热！／知道了！。末格无对白。墙上背景小字不属于要求的标识。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "阅读顺序或尾巴会不会让人物说错话？",
+      "location": "1格 [258,6,602,237]；2格 [348,410,535,535]；3格 [25,748,405,875]",
+      "observation": "1 格前三句气泡顶边高低明确，尾分别向张姐、友人、张姐；2 格尾向未央近旁；3 格第一尾朝左侧门帘画外，与动作的画外张姐一致（通用尾规则与该句画外要求存在字面冲突，不因此要求露头），第二尾朝未央马尾/头部旁。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "版面实际为每排两格吗？",
+      "location": "全页 [8,5,1017,1529]",
+      "observation": "四个横向满宽格纵排，三道横沟且没有左右竖沟；不是现行 layout_rows [2,2]。不影响顺序可读，但不满足版式。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "凉水等待及之后的三碗结尾是否从画内可辨？",
+      "location": "3格 [827,796,987,1046]；4格 [49,1101,976,1525]",
+      "observation": "3 格可见扳阀但龙头嘴下没有可辨水流，仍可作开启瞬间；4 格同一画内架上三只碗外又有两只正在洗冲，而从前两格端来的仅三只，没有可辨的时间分段或新增碗来源。残汤已在桶中，没直接表现倒汤先于清洗。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "bbox": [
+        8,
+        5,
+        1017,
+        1529
+      ],
+      "panel": "whole",
+      "severity": "major",
+      "observation": "验收 [2,2]；实际四格一列，行间横沟位于 y≈389、726、1056。"
+    },
+    {
+      "category": "continuity_regression",
+      "bbox": [
+        381,
+        1102,
+        969,
+        1457
+      ],
+      "panel": 4,
+      "severity": "major",
+      "observation": "架端三只沥水与盆前两只在洗同时出现，无分时画法或新增碗依据，与前厅只端三只及‘末端架上三只’的收束不符。"
+    },
+    {
+      "category": "continuity_regression",
+      "bbox": [
+        825,
+        796,
+        987,
+        1046
+      ],
+      "panel": 3,
+      "severity": "minor",
+      "observation": "可辨红阀开启动作，但龙头嘴下未画出可辨凉水流；‘凉水下’仅能推知，不算蒸汽错误。"
+    }
+  ],
+  "outcome": "fail"
+}

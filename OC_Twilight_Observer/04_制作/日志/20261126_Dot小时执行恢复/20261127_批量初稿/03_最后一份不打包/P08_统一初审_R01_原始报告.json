@@ -1,0 +1,141 @@
+{
+  "image_id": "DS20261126-03-P08",
+  "batch_id": "DS20261126-03-P08-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "7a63f94b6de5c4df3254519f741ea6b2af49d792992fa193319d2d8600733a48",
+  "reviewer": "/root/wonton_p08_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09a4d9-3640-83ea-895c-3a293554e0cc",
+  "context_evidence": "本独立初审代理的 CODEX_THREAD_ID；有继承的启动对话及可见环境记忆摘要，但未检查历史评审、生产提示、记忆文件或知识库。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T15:42:24Z",
+  "reviewed_at": "2026-11-27T15:43:26Z",
+  "evidence": {
+    "image": "P08_v001.png",
+    "method": "实际通过 view_image 打开整页，另局部放大招牌复读；文件经 sha256sum/stat/file 核对",
+    "sha256": "7a63f94b6de5c4df3254519f741ea6b2af49d792992fa193319d2d8600733a48",
+    "bytes": 2617069,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "acceptance": "P08_统一初审验收_现行.json",
+    "opened_approved_references": [
+      "/workspace/scratch/4456b5005361/weiyang4k.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_03/04_馄饨铺空景_v001.png"
+    ],
+    "coordinate_system": "左上为原点，像素，bbox=[x1,y1,x2,y2]"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "bbox": [
+        0,
+        0,
+        597,
+        940
+      ],
+      "observation": "秋日街口，绿行人灯，未央左前回首笑，紫棕短发友人右后、抓着浅色背包肩带。两人走在同一道斑马线上，四气泡分两人交替。"
+    },
+    {
+      "panel": 2,
+      "bbox": [
+        609,
+        0,
+        1024,
+        940
+      ],
+      "observation": "右上店铺近景空无人物，木框招牌四块暖亮，下方半幅透明门帘，门内可见烟罩、钢炉锅具、吊灯、桌和红凳。"
+    },
+    {
+      "panel": 3,
+      "bbox": [
+        0,
+        951,
+        1024,
+        1536
+      ],
+      "observation": "通栏左边露出同类门面，只有一个写馄的格亮，地面无可读投字；右边夜色、树和纵深路灯下，两人背对镜头远行。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "location": "左上人物约 [12,132,590,912]；末格背影约 [708,1247,797,1415]",
+      "question": "未央参考的高黑马尾、金星形发夹、金棕眼和轮廓是否漂移？本篇服装是否误套身份图的黑长袜/格裙？",
+      "observation": "左上金星夹、高黑马尾、金棕眼可辨，头身和参考相容；白领红蝴蝶结、米白绞花开衫、深蓝素色百褶裙、白中筒袜和黑低帮乐福鞋对应本篇服装图而非身份图服装。短发友人与未央分明，两人的发型、外搭、裙、鞋、友人浅书包在末格仍一致；远景小配件不判缺。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "location": "左上约 [8,125,592,915]；末格约 [706,1244,802,1416]",
+      "question": "步态、人数和站位是否与镜头动作冲突，是否有明显多肢或错接？",
+      "observation": "未央画面左侧领先并半回头，短发友人在右后随行，两人同向过街，行人灯绿；四条腿与四鞋的归属清楚，手部自然被握姿部分遮挡。末格仍是两个各自成形的背影。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "location": "四气泡约 [7,14,590,390]；第二格招牌 [658,112,994,280]；末格 [257,1031,339,1126]",
+      "question": "逐字与标点能否核对？灯箱是否有错字或异处重复？",
+      "observation": "四条文案可逐字读为“走了走了，再磨蹭张姐该收摊了。”“人家早收摊了。”“那明天见。”“明天见。”；第二格可辨“张姐馄饨”，末格仅“馄”，未见额外字样或字的投影。灯箱笔画书写风格不改变可读文字。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "location": "左上第三泡约 [8,305,150,388]；第四泡约 [465,300,590,382]",
+      "question": "四句是否由对应角色说出，并在留白内严格自上而下读成 1→2→3→4？",
+      "observation": "尾巴方向对应左右两人；但第四泡顶缘和主体均略高于第三泡，两个下方泡基本同一高度，只借左到右才能得到 3→4，不符合验收逐条明示的自上而下。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "第二格灯箱约 [658,112,994,280]、店内约 [656,285,1010,745]；末格左侧店门与灯箱 [22,961,534,1535]",
+      "question": "是否是同一店，能否表现由半暗四字到只剩馄字一侧的递进，且没有多余投字？",
+      "observation": "两格门帘、左炉台与排烟罩、吊灯、木桌红凳对应获准空景，柜台自然出框不算缺。不见投字，末格其它灯箱格不亮，仅馄可见；第二格四块面板却整体呈饱满暖亮、自发光外观，无明显半暗阶段，影响灯箱临灭的叙事递进。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "panel": 1,
+      "bbox": [
+        8,
+        300,
+        590,
+        390
+      ],
+      "description": "第4句气泡和第3句基本横排且第4略高，与验收3先4后的逐条上下摆位不符；文本与人物归属不受影响。"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 2,
+      "bbox": [
+        658,
+        112,
+        994,
+        280
+      ],
+      "description": "四个字的灯箱面板都呈明显暖亮发光，未表现半暗但仍可辨四字的状态；下一格单字独亮本身符合。"
+    }
+  ],
+  "outcome": "fail"
+}

@@ -1,0 +1,198 @@
+{
+  "image_id": "DS20261126-03-SCENE-WONTON-KITCHEN",
+  "batch_id": "DS20261126-03-SCENE-WONTON-KITCHEN-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "8ad55c8c449ac66114d8f58ccb8ee32a63d51cad4bdc2c4a622fbc36949e6bbb",
+  "reviewer": "wonton_kitchen_rr01",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09a517-b4ec-83ea-adeb-dfe00dd780fb",
+  "context_evidence": {
+    "CODEX_THREAD_ID": "6b09a517-b4ec-83ea-adeb-dfe00dd780fb",
+    "assignment": "/root/wonton_kitchen_rr01",
+    "scope": "仅打开当前完整图片和批准参考，读相邻验收；未读取前轮报告或制作提示。"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T15:43:33Z",
+  "reviewed_at": "2026-11-27T15:44:05Z",
+  "evidence": {
+    "accepted_input": "A06_统一初审验收_现行.json",
+    "image": "06_馄饨铺小后厨_v001.png",
+    "observed_file_sha256": "8ad55c8c449ac66114d8f58ccb8ee32a63d51cad4bdc2c4a622fbc36949e6bbb",
+    "observed_bytes": 2385897,
+    "observed_dimensions": [
+      1024,
+      1536
+    ],
+    "image_integrity_matches": true,
+    "open_method": "tools.view_image，未裁切",
+    "opened_at_basis": "view_image 后第一条 UTC 系统时间",
+    "coordinate_format": "[x0,y0,x1,y1]，左上原点，原始文件像素；reference_coordinates 为批准图坐标",
+    "approved_reference": {
+      "image": "04_馄饨铺空景_v001.png",
+      "sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 2223120,
+      "digest_matches": true,
+      "opened_full": true
+    }
+  },
+  "focus": "continuity_regression",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "静态空景，门帘、龙头、水槽、带盖桶、放碗架均可独立读出。",
+    "暖色和材质语言相容，但未完成后厨门帘与池边沥水架两个指定锚点的接续。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否要求人物或服装；空景能否识别为同一家馄饨铺？",
+      "location": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "observation": "无人，人物身份和服装不适用。暖米色方砖、木护墙板、木顶及吊灯与前厅相容；同店具体空间锚点另判。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "是否需审核人体、姿态或正在动作的手？物件相对位置是否可读？",
+      "location": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "observation": "无人，人体与姿态不适用；门边到水池有通行地面，可辨龙头、盆、左侧带盖桶及上方放碗架。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否存在应逐字核验的对白或其他指定文字？",
+      "location": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "observation": "全幅无可见印刷对白或规定文字；为空景，逐字审核不适用。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否有需要核验指向、遮挡或阅读顺序的气泡？",
+      "location": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "observation": "全幅无气泡，不是分镜成片，气泡及阅读顺序不适用。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "从同一通道两面能否确认批准前厅的后厨入口及门帘？",
+      "location": [
+        0,
+        0,
+        193,
+        1265
+      ],
+      "observation": "目标图左是木框、暖浅色不透明布帘及红褐色镶边。批准前厅中部通往可见水池的木框开口未见布帘，左边露出带把手门扇；其最左透光帘是另一开口的透明纵向条帘。不能把这扇外侧条帘当作后厨通道帘。换观察方向并不单独构成错误。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "同一水池及放碗/沥水架的位置能否完成洗、冲、放的镜头接续？",
+      "location": [
+        540,
+        275,
+        1024,
+        1010
+      ],
+      "observation": "目标右墙上挂金属网架且倒置三只碗，下方为龙头与水槽，水槽左边有带盖桶。批准前厅透过后厨门看到水池以及紧邻水池右侧独立台面上的丝网沥水架，另有更高的平墙搁板；目标中可辨的沥水架改到水池上方，无法对应批准图已定的台面锚点。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "暖色、照度与入口的光是否相容；是否误把未发生的后续动作算缺失？",
+      "location": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "observation": "木色、奶油瓷砖、吊灯与暖色视觉调性相近；后厨比前厅透门所见明亮且门帘处有暖斑，可能受视角和照明影响，不单独判错。无演员、流动水或蒸汽均不算缺失。",
+      "result": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "id": "R01-A06-01",
+      "category": "continuity_regression",
+      "severity": "blocking",
+      "coordinates": [
+        0,
+        0,
+        193,
+        1265
+      ],
+      "reference_coordinates": [
+        [
+          857,
+          108,
+          1122,
+          514
+        ],
+        [
+          0,
+          0,
+          355,
+          941
+        ]
+      ],
+      "description": "批准前厅后厨入口不见对应布帘，现有最左透明条帘属于另一开口；当前厚布帘与木门通道关系不足以确认同一连续空间。"
+    },
+    {
+      "id": "R01-A06-02",
+      "category": "continuity_regression",
+      "severity": "blocking",
+      "coordinates": [
+        645,
+        282,
+        1024,
+        850
+      ],
+      "reference_coordinates": [
+        [
+          904,
+          183,
+          1105,
+          457
+        ]
+      ],
+      "description": "已定沥水架由池边独立台面变为水池上方壁挂；未看见批准图台面架在本图的明确对应。问题是器材安装及相对布局，而不是左右镜像、机位或视角变化。"
+    }
+  ],
+  "outcome": "fail"
+}
