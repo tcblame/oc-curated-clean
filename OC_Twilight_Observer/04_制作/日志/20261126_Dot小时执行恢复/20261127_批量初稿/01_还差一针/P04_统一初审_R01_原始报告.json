@@ -1,0 +1,212 @@
+{
+  "image_id": "DS20261126-01-P04",
+  "batch_id": "DS20261126-01-P04-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "a6f8f4a39c0516242e8638fd81126888236d3b1ca4add20223ebe8db9df76ff3",
+  "reviewer": "tailor_p04_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09b490-d274-83ea-9c92-35cba7e760c9",
+  "context_evidence": "独立子代理 /root/tailor_p04_r1；实际 CODEX_THREAD_ID；继承外层历史及环境背景记忆，未见或读取旧审稿与生产提示。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T16:49:28Z",
+  "reviewed_at": "2026-11-27T16:50:20Z",
+  "evidence": {
+    "image": "P04_v001.png",
+    "original_bytes": 2743989,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "open_method": "tools.view_image 完整原图",
+    "acceptance": "P04_统一初审验收_现行.json",
+    "approved_references": [
+      "weiyang4k.png",
+      "02_未央校服全身_v002.png",
+      "03_周荞校服全身_v001.png"
+    ],
+    "coordinates": "原图左上角为原点，bbox 为 [x0,y0,x1,y1]，近似像素"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "location": [
+        8,
+        7,
+        1016,
+        495
+      ],
+      "observation": "左未央黑高马尾、金星夹、琥珀眼、米开衫及红结，摊掌。右周荞灰紫波波、深蓝滚边西装及红结，右手捏针状线／长线，左手贴白布，未见左手稳针眼、右手送线的配合。缝纫机、窗和开盖铁盒。台词两条可读。"
+    },
+    {
+      "panel": 2,
+      "location": [
+        8,
+        503,
+        1016,
+        773
+      ],
+      "observation": "只见米开衫袖口及红结下端，未央右手握可辨针，左手捏抬白衬衫布边；针尖在扣左侧，白线绕圈，被分在不同位置的指尖与针尖没有明显重叠。两句清楚，第一气泡尾出左框，第二未见尾。"
+    },
+    {
+      "panel": 3,
+      "location": [
+        8,
+        781,
+        1016,
+        1150
+      ],
+      "observation": "左未央右手持针，向画右下伸；右周荞贴近肩侧低头，手从画右自身左侧袖管接出，往左下指布面，未明确指布底；不见实质换位过程。长说明右上、短回复左下，两尾贴各自人物。"
+    },
+    {
+      "panel": 4,
+      "location": [
+        8,
+        1158,
+        1016,
+        1529
+      ],
+      "observation": "右周荞指尖压布和扣旁，右手从上方抓针，见针杆落向一个扣眼，未表现从布下向上穿出第二孔；左未央凑近看。右上先说、左下后问，均有尾。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否有把身份参考中的常服直接套成本篇校服，或者角色串位？",
+      "location": "格1左头胸与袖、格2双袖、格3左上身、格4左上身；格1/3/4右周荞",
+      "observation": "身份各自可认。未央画成身份参考中米开衫与红领结，批准的本篇服装参考为藏蓝翻领外套；周荞可见灰紫短波波及深蓝外套相符。下装鞋袜均被桌挡或自然裁切，不作缺失。",
+      "result": "fail"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "手的归属、左右、针和布的因果动作是否符合逐格要求？",
+      "location": "格1桌中央、格2按布双手、格3白布、格4扣近处",
+      "observation": "未见明确多肢；格2右持针左捻布能读。格1左手按布而非稳针眼，格3从周荞左侧伸出的手指到布面，格4抓针手和针杆在布上而非验收要求的下方起针。",
+      "result": "fail"
+    },
+    {
+      "category": "exact_text",
+      "question": "逐条核对 22–29 号文本含标点，是否有漏改重复或额外文本？",
+      "location": "四格八泡",
+      "observation": "依次可读：你嘴里有磁铁啊？／你嘴里有相声。／这不对，／怎么跟捆螃蟹似的。／你先从布下面穿上来，别从扣子眼直接怼，布是软的，扣子是硬的，你拿硬碰软，当然偏。／你行你上。／我上就我上。／你练过啊？。最后一条中的全角问号为原字，分句说明的句号不是泡中文字。无明显额外招牌。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "双泡阅读顺序可判断且各尾落说话人头旁？",
+      "location": "四格，尤其格2左侧 x8–277、y518–693",
+      "observation": "格1左右次序明确，格3与4用上下高差提示。格2两句上下明确，但第一尾朝画外并不落可见说话人头旁，第二泡不见独立尾；近裁本身不扣分，明确尾规未落实。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "验收2×2及穿针、走偏、讲解、重起针各节奏是否保留？",
+      "location": "全页格框与格1/4针扣",
+      "observation": "图为四条全宽横格纵列，不是两行每行双格。桌、窗、布扣和角色方位连续；起始穿针眼以及结尾从下方起针的视觉对照未建立。未把空景缺参考或自然遮挡作为问题。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "identity_outfit",
+      "panels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "bbox": [
+        212,
+        220,
+        519,
+        425
+      ],
+      "description": "未央可见上装使用米色针织开衫及红结，明确不是本篇批准的藏蓝翻领校服外套；格1最完整可证。"
+    },
+    {
+      "category": "continuity_regression",
+      "panels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "bbox": [
+        8,
+        7,
+        1016,
+        1529
+      ],
+      "description": "四条全宽横格，未遵从 layout_rows [2,2]。"
+    },
+    {
+      "category": "anatomy_position",
+      "panels": [
+        1
+      ],
+      "bbox": [
+        517,
+        308,
+        788,
+        438
+      ],
+      "description": "周荞左手放布面、右手捏线/针，未组成左右手稳针眼并送线的穿针动作。"
+    },
+    {
+      "category": "anatomy_position",
+      "panels": [
+        3
+      ],
+      "bbox": [
+        524,
+        1019,
+        752,
+        1118
+      ],
+      "description": "周荞指手从自身左侧袖伸出，指布的上表面；不是验收的右手指布底。"
+    },
+    {
+      "category": "anatomy_position",
+      "panels": [
+        4
+      ],
+      "bbox": [
+        370,
+        1350,
+        861,
+        1520
+      ],
+      "description": "针杆从布上方的右手斜向扣眼，不能读成右手在衣料下向上从第二个扣眼穿出。"
+    },
+    {
+      "category": "balloons_reading",
+      "panels": [
+        2
+      ],
+      "bbox": [
+        8,
+        517,
+        277,
+        694
+      ],
+      "description": "第一泡尾指框外、第二无可辨尾，没有指向可见的未央头部。"
+    }
+  ],
+  "outcome": "fail"
+}

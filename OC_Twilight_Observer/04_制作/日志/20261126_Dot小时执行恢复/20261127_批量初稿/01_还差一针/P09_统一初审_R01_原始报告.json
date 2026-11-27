@@ -1,0 +1,123 @@
+{
+  "image_id": "DS20261126-01-P09",
+  "batch_id": "DS20261126-01-P09-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "2517117e1f9c52913a99d0a6bc4c9fedfc8fc859cf2112a7cce040ae326fe3f6",
+  "reviewer": "/root/tailor_p09_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09b4d8-75fc-83ea-89c5-379a083840d4",
+  "context_evidence": {
+    "spawned_as": "/root/tailor_p09_r1",
+    "full_page_tool": "tools.view_image",
+    "scope_deviation": "首次无精确目录的定位命令误读同名P09的另一批验收文本；未打开该批图像或其参考，未采纳其文本。随即以明确目标目录重新读取。"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T16:50:39Z",
+  "reviewed_at": "2026-11-27T16:51:35Z",
+  "evidence": {
+    "image_path": "P09_v001.png",
+    "acceptance": "P09_统一初审验收_现行.json",
+    "original_bytes": 2165254,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "coordinate_system": "完整PNG左上为原点，像素[x1,y1,x2,y2]均为近似范围",
+    "approved_refs": [
+      {
+        "path": "weiyang4k.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "use": "仅身份、头身、发夹马尾"
+      },
+      {
+        "path": "02_未央校服全身_v002.png",
+        "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+        "use": "本篇校服形制"
+      }
+    ]
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "全页两格，上方冷色便利店货架之间为未央全身。她一手举起挂卡包装的白袜，另一手握米色托特包带；左侧冷柜有布丁和空档。",
+    "下方暖色结账台前为未央近景。她双手按住米色包口，里面露出折叠白衬衫；台面有同款袜包与并排两杯布丁，窗外是夜色。",
+    "两格无旁白框、对白气泡或指定招牌文字。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否同一角色且校服按本篇批准版，而非混用身份底图？",
+      "location": "上格头部[455,18,654,251]、领口[490,174,555,241]、裤鞋[463,409,614,796]；下格头部[495,811,849,1182]、领口[603,1100,705,1221]",
+      "observation": "两格琥珀眼、黑高马尾、金星发饰与身份参考吻合；上格藏蓝外套、直筒裤、白短袜和黑低帮系带鞋吻合。两格却都明确穿着外露白衬衫翻领，批准校服正面为无白翻领的深色V领，白衬衫另拿；下格同时画出包中另一件白衬衫。",
+      "result": "fail"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "持袜是角色右手而非画面右手？下格包口双手位置合理？",
+      "location": "上格[351,165,636,350]；下格[545,1202,851,1369]",
+      "observation": "举袜手在近正面角色的自身右侧（画面左），另一手握肩带；下格两手分别抓住包口两端，手腕从各自袖口连接，未见明显多肢或反接。近景未画出裤鞋属自然裁切。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "无指定文字的静默页是否添入台词或可读说明？",
+      "location": "全页[9,9,1015,1528]",
+      "observation": "未见台词、叙述文字或独立可读招牌；商品包装微小图样非规定台词或招牌。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "有无误加气泡，是否按先挑选后结账阅读？",
+      "location": "全页，格间约y=803–811",
+      "observation": "无气泡、尾巴；两道横向大格上下顺读，货架在上，结账台在下。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "两个布丁空位、袜包、结账台两杯、包内衬衫及冷暖夜景是否可追踪？",
+      "location": "上格冷柜[145,225,280,298]和袜包[353,167,427,254]；下格窗景[113,813,900,1287]、台面[128,1358,521,1505]、包口[559,1239,852,1399]",
+      "observation": "冷柜布丁排的三道相邻斜隔条之间有两个完整空档。包装白袜由手持转移到台面，两只布丁并排，折叠衬衫可见；同一米色托特包，环境由冷荧光转为暖台面、玻璃外为夜色。",
+      "result": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "category": "identity_outfit",
+      "panel": 1,
+      "bbox": [
+        490,
+        174,
+        555,
+        241
+      ],
+      "issue": "批准本篇校服V领无外露白翻领；图中加入了穿在身上的白衬衫翻领。"
+    },
+    {
+      "category": "identity_outfit",
+      "panel": 2,
+      "bbox": [
+        603,
+        1100,
+        705,
+        1221
+      ],
+      "issue": "下格同样加入外露白翻领，且独立的折叠白衬衫已经另画在包内。"
+    }
+  ],
+  "outcome": "fail"
+}
