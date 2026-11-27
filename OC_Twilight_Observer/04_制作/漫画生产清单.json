@@ -466,7 +466,13 @@
           "DS20261126-05-P02",
           "DS20261126-05-P04",
           "DS20261126-05-P05",
-          "DS20261126-05-P06"
+          "DS20261126-05-P06",
+          "DS20261126-10-P01",
+          "DS20261126-10-P02",
+          "DS20261126-10-P03",
+          "DS20261126-10-P04",
+          "DS20261126-10-P05",
+          "DS20261126-10-P06"
         ],
         "blocked_images": [
           {
@@ -20558,102 +20564,1163 @@
       "story_id": "DS20261126-10",
       "page": 1,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "batch_id": "DS20261126-10-P01-B01",
+          "round": 1,
+          "reviewer": "map_p01_first_full",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b096ed5-7ffc-83ea-b76c-f943c4e1a0cc",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P01_统一初审_R01_创建.json",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "image_version": "v001",
+          "image_sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
+          "opened_image": true,
+          "opened_at": "2026-11-27T11:51:54Z",
+          "reviewed_at": "2026-11-27T11:52:47Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P01_统一初审_R01_原始报告.json",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "exact_text",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            {
+              "panel": 1,
+              "location": [
+                9,
+                9,
+                504,
+                761
+              ],
+              "observation": "学校门口全景，未央 x42–253 走车左前并回望，短发朋友 x347–478 双手扶把；旧红架暗布车斗三箱。左上『这车驾龄比咱俩加起来都大吧。』；右上『能转就行。』；其下『你看路。』。"
+            },
+            {
+              "panel": 2,
+              "location": [
+                521,
+                9,
+                1015,
+                761
+              ],
+              "observation": "手机在 x724–793/y263–376，蓝箭头朝右折；未央双手举机，朋友两手扶把，车斗及车头自然裁出。导航『前方直行三百米，右转。』，右『举那么高干什么，又没下雨。』，左『信号不好。』。"
+            },
+            {
+              "panel": 3,
+              "location": [
+                9,
+                775,
+                503,
+                1526
+              ],
+              "observation": "窄巷侧中景，未央 x34–250 朝行进方向看手机，朋友 x351–502 扶把看向未央；旧车与大中小三箱仍同布局，车前缘脚轮 x155–198/y1404–1478 有偏转姿态。对白『跟避雷针似的。』尾朝朋友。"
+            },
+            {
+              "panel": 4,
+              "location": [
+                520,
+                775,
+                1015,
+                1526
+              ],
+              "observation": "纵深巷内有衣物和头顶晾杆，左下 x521–737/y1109–1493 低髻阿姨择豆角、脚边红袋，茶色衫、灰裤、黑中筒袜和棕鞋；两人同装同车三箱。蓝框『直行五十米，到达目的地附近』尾朝手机。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "逐字复核8条时，有没有相似字、漏字、多标点或额外字牌？",
+              "location": "P1 x21–477/y30–220；P2 x538–1015/y51–312；P3 x239–470/y843–968；P4 x591–977/y935–1002",
+              "observation": "以对白顺序逐字与现行 JSON 对读，文字和标点均相符；第4格末字近后无句号；未见额外说明字牌。",
+              "result": "pass"
+            },
+            {
+              "question": "第一格右上的两句是否各有尾落朋友头旁？",
+              "location": "P1 x300–477/y61–271",
+              "observation": "上球底边为完整弧线，紧贴下球上沿；仅下球可见一条尖尾落在朋友头左侧。相邻可暗示共用说话人，但不满足每条独立尾规则。",
+              "result": "fail"
+            },
+            {
+              "question": "第二格右球是否比左球先排、人物尾是否串位？",
+              "location": "P2 x538–1015/y150–342",
+              "observation": "右球上沿与首行文字明确高于左球，两球高度重叠，且左球底、尾明显高于右球底、尾；人物尾各指对，能据垂直起点读右再左，但左至右习惯有竞争。",
+              "result": "pass"
+            },
+            {
+              "question": "两条导航尾是否错指人物，或指向不同道具？",
+              "location": "P2 x764–800/y129–261；P4 x716–735/y997–1068",
+              "observation": "蓝尾分别指向屏幕手机上端和手握手机上端，尖端离机身有小留白；没有落进人物头/手作发话人。",
+              "result": "pass"
+            },
+            {
+              "question": "P2 是右手举、左手未参与，还是双手持握？",
+              "location": "P2 x710–795/y324–439",
+              "observation": "画左手握手机左缘，画右手也夹住手机右缘及底部；两只手均参与持机。验收只明确指定右手举，未明写左手禁止辅助，因此双手画法与独立右手举的目标有差异，但右手参与。",
+              "result": "observed_difference"
+            },
+            {
+              "question": "遮挡是否造成多肢、袜鞋错配或角色互换？",
+              "location": "P1 x42–478/y205–730；P2 x521–1015/y299–761；P3 x33–503/y943–1457；P4 x521–989/y1019–1490",
+              "observation": "未央星夹高马尾、琥珀瞳及米白开衫浅灰裤，朋友紫灰齐颌波波和灰紫外套深裤；可见袜口与鞋型对应，远脚、脚部和车头部分被自然遮挡或裁切；未见异肢或互换。",
+              "result": "pass"
+            },
+            {
+              "question": "三箱及车辆是否跨格增减，是否把不同时间合画？",
+              "location": "P1 x181–448/y381–715；P2 x716–1015/y641–761；P3 x154–475/y1147–1487；P4 x790–979/y1159–1440",
+              "observation": "可完整看车斗的三格都为三箱，大箱在靠把手端、小箱在车前；P2只露把手不判失箱。P1门口、P3入巷、P4巷内；无重复角色时态。P2车头方向不可从裁切证实，不按明确画反判。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-10-P01-INITIAL-R01-01"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
       "budget_id": "DS20261126-10-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
+        "bytes": 2843766,
+        "origin_tool_file": "exec-14b47afa-7ab8-451c-8221-a5052bce29e0.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "receipt_source": "DS20261126-10 原生调用事实.jsonl",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P01_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-10-P01-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-10-P01-PRESENTATION-01",
+        "description_source_revision": "1dc58a797fa248a54b5169128186af78d9cc7142",
+        "starting_version": "v001",
+        "starting_sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
+        "current_version": "v001",
+        "current_sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
+        "budget_id": "DS20261126-10-P01",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-10-P02",
       "story_id": "DS20261126-10",
       "page": 2,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "batch_id": "DS20261126-10-P02-B01",
+          "round": 1,
+          "reviewer": "map_p02_first_full",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b096ef6-fc68-83ea-9d47-b1f9f25760e1",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_创建.json",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "image_version": "v001",
+          "image_sha256": "e4406edb85e22760b4ad53b78f778f0bffcfcf1aea073d0cfb1ca4100b166c5b",
+          "opened_image": true,
+          "opened_at": "2026-11-27T11:52:29Z",
+          "reviewed_at": "2026-11-27T11:53:42Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "anatomy_position",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "outcome": "fail",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_原始报告.json",
+          "observations": [
+            {
+              "panel": 1,
+              "bbox_xyxy": [
+                0,
+                0,
+                507,
+                763
+              ],
+              "observation": "左未央背侧，星夹高垂马尾、米白开衫和浅灰裤对；手机在手、当下视线朝下看手机。右短发朋友灰紫波波/外套及深裤，手在车把。鞋自然出格。车内三箱，巷轴正对绿棚，但中央约 x175–366,y382–485 的阶梯近侧可见连续竖面，往远处读作往上。左泡‘没写有台阶。’尾对未央，右泡‘导航什么时候写过台阶。’尾对朋友；右泡却比左泡先起，违反指定的垂直顺序。"
+            },
+            {
+              "panel": 2,
+              "bbox_xyxy": [
+                517,
+                0,
+                1024,
+                763
+              ],
+              "observation": "左朋友按住车把，未央右侧手把手机插进浅灰裤袋；人物身份与衣装连续，未央鞋袜自然截出画框。车轮与朋友的后脚在上方平地，前鞋横落在下一级、没有清楚的脚尖点触与抬跟。朋友后鞋上方白袜只见窄浅色侧缘、主要被裤脚和鞋遮，不判漏袜。仅一箱能独立辨认，前景未央和车布遮住区域，不据此判少箱。‘推不下去。’‘搬吧。’字句完整、泡尾分别指左朋友、右未央，近同高且顺左至右。绿棚位于车后景的上端一侧。"
+            },
+            {
+              "panel": 3,
+              "bbox_xyxy": [
+                0,
+                773,
+                507,
+                1536
+              ],
+              "observation": "左朋友一手贴箱侧、一手从下托箱；车内两箱，合计三。未央站右侧观察，脸朝朋友和箱区；下缘未入镜，不虚报鞋袜或地面接触。台词‘嚯’‘托着点，快递箱底软。’‘托着呢。’均对；首泡实尾向左侧朋友，近右缘有浅色短岔，下泡仍归左，提示泡归右。"
+            },
+            {
+              "panel": 4,
+              "bbox_xyxy": [
+                517,
+                773,
+                1024,
+                1536
+              ],
+              "observation": "左短发朋友在先，后右未央同向下楼，膝弯，均各持一箱；远侧手可被箱遮；两人的双白短袜和深灰鞋可见，落脚相距约两级。同款旧折车留楼梯平地，车内一箱；无台词。台阶下端在画面前景，绿棚却处在平台后方的远景。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "是否错把身份参考服装用于本页，或角色互换？",
+              "location": "全页；格1头部 x15–470,y215–357；格2头部 x560–1023,y140–360；格4全身",
+              "observation": "未央为星夹和高垂马尾，格2可见金瞳与素领；搬运衣装取专用参照而不是制服。朋友波波头、灰紫外套深裤；格4两人双白袜和深鞋均可辨，无角色互换。",
+              "result": "pass"
+            },
+            {
+              "question": "格2是否仅脚尖试探，后脚与车轮仍在平地？",
+              "location": "格2 x532–756,y600–750",
+              "observation": "后鞋及可见轮在上端边线后；前鞋鞋底基本横置在下一级前缘，后跟没有明显抬起，画面读成前脚已踩下一级。",
+              "result": "fail"
+            },
+            {
+              "question": "格3下托与格4落脚是否有明显断肢、穿插或距离不符？",
+              "location": "格3 x70–263,y1135–1303；格4 x540–890,y1060–1420",
+              "observation": "格3两手分别从两袖接到箱侧和箱底；格4各有两腿和前后落点，同向相隔约两级，未发现明显穿插。",
+              "result": "pass"
+            },
+            {
+              "question": "七句是否逐字正确，含全角标点，且无新增台词/标识？",
+              "location": "格1–3全部气泡；格4全格",
+              "observation": "核对七句，‘嚯’无标点，余句标点完整，格4无字泡。箱贴纸不构成新增规定招牌。",
+              "result": "pass"
+            },
+            {
+              "question": "即便按画面读序，格1是否满足由上往下先未央后朋友？",
+              "location": "格1 x46–485,y84–226",
+              "observation": "左到右可读先未央，但右泡顶缘约 y85、文字首行约 y110，左泡顶缘约 y101、首行约 y126；指定的垂直次序倒置，泡尾本身归属正确。",
+              "result": "fail"
+            },
+            {
+              "question": "格3首泡是否确实指两人或导致错读？",
+              "location": "格3 x65–146,y794–922",
+              "observation": "右缘短色岔不落到另一说话人附近；主要长尾直向左侧朋友上方，三泡自上而下仍可确定，属次要描线瑕疵。",
+              "result": "pass"
+            },
+            {
+              "question": "是否能把首格读成车在顶边且绿棚在下端，而不是把坡向翻转？",
+              "location": "格1 x170–363,y205–488；格2 x689–949,y118–677；格4 x731–999,y835–1450",
+              "observation": "首格从车后可见连续朝近侧的竖直踢面，绿棚处在阶组远侧更高的平台方向；另两格从下方看，绿棚又出现在上端车后，核对未能支持下端正对绿棚。",
+              "result": "fail"
+            },
+            {
+              "question": "是否证实换车、少箱或多箱？",
+              "location": "格1中央旧车；格2前景遮挡区；格3中央箱/旧车；格4全格",
+              "observation": "三格可完整核算为3，格2只一箱露出且其余被挡，不能据此判缺。X形旧车架连续，格2和格4可见车轮留平台。",
+              "result": "pass"
+            }
+          ],
+          "issue_ids": [
+            "DS20261126-10-P02-INITIAL-R01-01",
+            "DS20261126-10-P02-INITIAL-R01-02",
+            "DS20261126-10-P02-INITIAL-R01-03"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
       "budget_id": "DS20261126-10-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "e4406edb85e22760b4ad53b78f778f0bffcfcf1aea073d0cfb1ca4100b166c5b",
+        "bytes": 2934687,
+        "origin_tool_file": "exec-df036a30-a36b-4f14-a45c-1728918b6a54.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "receipt_source": "DS20261126-10 原生调用事实.jsonl",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-10-P02-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-10-P02-PRESENTATION-01",
+        "description_source_revision": "1dc58a797fa248a54b5169128186af78d9cc7142",
+        "starting_version": "v001",
+        "starting_sha256": "e4406edb85e22760b4ad53b78f778f0bffcfcf1aea073d0cfb1ca4100b166c5b",
+        "current_version": "v001",
+        "current_sha256": "e4406edb85e22760b4ad53b78f778f0bffcfcf1aea073d0cfb1ca4100b166c5b",
+        "budget_id": "DS20261126-10-P02",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-10-P03",
       "story_id": "DS20261126-10",
       "page": 3,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "batch_id": "DS20261126-10-P03-B01",
+          "round": 1,
+          "reviewer": "map_p03_first_full",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b096f17-f390-83ea-835c-941232ec10da",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_创建.json",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "image_version": "v001",
+          "image_sha256": "9a20fe1b01a60cc532b4fe205cda406eb926292a90b418408a2999947ef03145",
+          "opened_image": true,
+          "opened_at": "2026-11-27T11:53:00Z",
+          "reviewed_at": "2026-11-27T11:54:00Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "continuity_regression",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            {
+              "panel": 1,
+              "bounds": [
+                10,
+                9,
+                506,
+                794
+              ],
+              "observation": "左短发朋友处较低阶，右未央处较高侧，二人对视围着同一扁塌大箱。朋友一手在箱顶约(215,341)、另一手明显在左下底沿(215,470)；未央一手在右下底沿(310,459)，远手未清楚显露。两对白逐字正确，但右气泡中心及基线高于左。"
+            },
+            {
+              "panel": 2,
+              "bounds": [
+                519,
+                9,
+                1014,
+                794
+              ],
+              "observation": "无人物文字；下端右墙堆两箱(854,558)–(974,722)，第三箱在顶端展开车内(738,250)–(792,273)，车轮停在上平台，绿棚、台阶及上下平台大致同轴。"
+            },
+            {
+              "panel": 3,
+              "bounds": [
+                10,
+                805,
+                506,
+                1527
+              ],
+              "observation": "无对白。未央在左正抱箱向右；短发朋友在右，一手抓折车，另一手空出，面朝右。两人右向鞋尖、前足在高阶、后足在低阶。左下可见暂存两箱局部。"
+            },
+            {
+              "panel": 4,
+              "bounds": [
+                519,
+                805,
+                1014,
+                1527
+              ],
+              "observation": "底端平地车展开叠三箱，底箱前左角凹且朋友用掌接触；未央在右蹲着，双手将手机对阶梯。对白三句逐字正确且垂直次序正确；第一泡尾顶到第三泡上边，第三泡另有尾指未央。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "是否把批准参考中的制服混入搬运衣装，或将身份互换？",
+              "location": "P1(110,185),(390,145)；P3(155,954),(382,895)；P4(600,1158),(945,1129)",
+              "observation": "右/左换位随镜头，但未央始终金星、高垂马尾、米白开衫浅灰裤；朋友为紫灰下颌波波与灰紫外套深直裤。可见鞋袜维持白短袜深鞋；无阿姨。",
+              "result": "pass"
+            },
+            {
+              "question": "第一格是否只是遮住了未央远手，实际上仍由未央独立托底？",
+              "location": "P1(187,329)–(340,485)",
+              "observation": "即使远手被挡，朋友的另一手手指从箱左下边包住底沿，另手压上沿；画面明确为共同托箱，不是短发朋友只提醒。",
+              "result": "fail"
+            },
+            {
+              "question": "第二趟会不会只是镜头反转，而非上楼？",
+              "location": "P3(26,1192)–(499,1505)",
+              "observation": "看每个人各自的脚而不是沿用镜头方位：两人前脚都向右并落在更高踏步，下端暂存箱在左后方。换机位不能解释其向高阶跨步。",
+              "result": "fail"
+            },
+            {
+              "question": "对白是否存在错字、标点缺失或多余可读文字？",
+              "location": "P1及P4全部五泡、P2/P3背景",
+              "observation": "逐字对照「别晃。」「没晃，底软。」「我要给导航打差评。」「有用吗？」「没用，解气。」一致；无其他清晰应验招牌。",
+              "result": "pass"
+            },
+            {
+              "question": "左到右默认能否抵消第一格反序？第四格首尾是否均直接落在可见发言者头像旁？",
+              "location": "P1(71,44)–(449,176)；P4(932,948)–(949,1002)",
+              "observation": "验收明定自上而下，首格第二句基线约y=97，第一句约y=114；左右顺序虽正确仍不符合垂直顺序。第四格首句尾被第三泡上缘截住，可以推断同侧同人，但没有直达头旁；后两句各有独立正确指向。",
+              "result": "fail"
+            },
+            {
+              "question": "三箱、车与损伤是否在两趟之间丢失或复制，最后是否误把车停在阶梯上？",
+              "location": "P2车与两处箱组、P3左下和两人手中、P4(629,1077)–(860,1480)",
+              "observation": "P2为2+1、P3为局部2+怀中1且折车、P4展开车上三箱，底箱保留凹折；末格轮子在平台，台阶后置。",
+              "result": "pass"
+            },
+            {
+              "question": "末格仅取拍摄一瞬能否满足站侧拍摄？",
+              "location": "P4(854,1190)–(1011,1516)",
+              "observation": "不将未同时收起手机视为错误，但未央双腿屈曲降重心、蹲于轮旁，明确不站立。",
+              "result": "fail"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-10-P03-INITIAL-R01-01",
+            "DS20261126-10-P03-INITIAL-R01-02",
+            "DS20261126-10-P03-INITIAL-R01-03",
+            "DS20261126-10-P03-INITIAL-R01-04",
+            "DS20261126-10-P03-INITIAL-R01-05"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
       "budget_id": "DS20261126-10-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "9a20fe1b01a60cc532b4fe205cda406eb926292a90b418408a2999947ef03145",
+        "bytes": 3135019,
+        "origin_tool_file": "exec-65757bb2-00b6-41e0-b525-30f06cc00380.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "receipt_source": "DS20261126-10 原生调用事实.jsonl",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-10-P03-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-10-P03-PRESENTATION-01",
+        "description_source_revision": "1dc58a797fa248a54b5169128186af78d9cc7142",
+        "starting_version": "v001",
+        "starting_sha256": "9a20fe1b01a60cc532b4fe205cda406eb926292a90b418408a2999947ef03145",
+        "current_version": "v001",
+        "current_sha256": "9a20fe1b01a60cc532b4fe205cda406eb926292a90b418408a2999947ef03145",
+        "budget_id": "DS20261126-10-P03",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-10-P04",
       "story_id": "DS20261126-10",
       "page": 4,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "batch_id": "DS20261126-10-P04-B01",
+          "round": 1,
+          "reviewer": "map_p04_first_full",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b096f5b-04b4-83ea-bd47-159b68ad70e6",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_创建.json",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "image_version": "v001",
+          "image_sha256": "9c48d1e80033d544a277e515a2bd65002d47b126e8e937a433927c27996ab6b2",
+          "opened_image": true,
+          "opened_at": "2026-11-27T11:54:12Z",
+          "reviewed_at": "2026-11-27T11:55:36+00:00",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "balloons_reading",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            {
+              "panel": 1,
+              "bounds": [
+                7,
+                6,
+                507,
+                772
+              ],
+              "observation": "阿姨(150,128)茶开衫低髻、右手绿豆角探身；短发朋友(90,255)紫灰波波及灰紫外套，双手搭横把。未央(443,285)高位黑马尾金星夹、米白开衫、素领与浅灰裤，空手指向阶上来路，另一手自然下垂，鞋袜边缘裁切。车在台阶底，前后两箱轮廓明确，右侧窄面与后箱同高，不能独立计为第三。",
+              "dialogue": [
+                {
+                  "text": "小姑娘，你们从哪儿搬过来的？",
+                  "body": [
+                    188,
+                    20,
+                    433,
+                    124
+                  ],
+                  "tail": [
+                    200,
+                    138
+                  ],
+                  "speaker": "阿姨"
+                },
+                {
+                  "text": "上面那条街。",
+                  "body": [
+                    304,
+                    149,
+                    485,
+                    222
+                  ],
+                  "tail": [
+                    384,
+                    250
+                  ],
+                  "speaker": "未央"
+                }
+              ]
+            },
+            {
+              "panel": 2,
+              "bounds": [
+                518,
+                6,
+                1017,
+                772
+              ],
+              "observation": "阿姨(642,126)立在左上平台，手指画面右后巷，不指楼梯；红袋(557,403)已装绿豆角，画面表现放稳后的一个时点。两学生在左右互看。阿姨鞋为棕，露出的袜口偏灰褐而非明确黑色。台阶仍隔开上下。",
+              "dialogue": [
+                {
+                  "text": "那边有坡道啊。",
+                  "body": [
+                    678,
+                    16,
+                    889,
+                    91
+                  ],
+                  "tail": [
+                    684,
+                    114
+                  ],
+                  "speaker": "阿姨"
+                },
+                {
+                  "text": "绕一下，多走五十米。",
+                  "body": [
+                    732,
+                    92,
+                    924,
+                    187
+                  ],
+                  "tail": [
+                    696,
+                    139
+                  ],
+                  "speaker": "阿姨"
+                },
+                {
+                  "text": "……现在知道了。",
+                  "body": [
+                    721,
+                    333,
+                    928,
+                    410
+                  ],
+                  "tail": [
+                    742,
+                    444
+                  ],
+                  "speaker": "短发朋友"
+                }
+              ]
+            },
+            {
+              "panel": 3,
+              "bounds": [
+                7,
+                782,
+                507,
+                1529
+              ],
+              "observation": "绿雨棚侧门，墨绿工作衣黑裤、低马尾接收点姐姐从门内迈出(104,1008)。朋友与未央背侧身向门，衣装和鞋袜与本页对照一致。红架灰布折叠车(265,1320)朝左侧门，可分辨前箱(281,1290)、左后低箱(213,1267)及后高箱(270,1243)，三箱；可见近侧单手扶把，另一手未清晰展示。",
+              "dialogue": [
+                {
+                  "text": "来了来了，辛苦。你们走的哪边？",
+                  "body": [
+                    89,
+                    824,
+                    323,
+                    924
+                  ],
+                  "tail": [
+                    129,
+                    976
+                  ],
+                  "speaker": "接收点姐姐"
+                },
+                {
+                  "text": "台阶那边。",
+                  "body": [
+                    221,
+                    946,
+                    373,
+                    1009
+                  ],
+                  "tail": [
+                    304,
+                    1038
+                  ],
+                  "speaker": "短发朋友"
+                },
+                {
+                  "text": "哎呀，那边有坡道，绕一下就行。",
+                  "body": [
+                    38,
+                    1095,
+                    278,
+                    1193
+                  ],
+                  "tail": [
+                    121,
+                    1068
+                  ],
+                  "speaker": "接收点姐姐"
+                }
+              ]
+            },
+            {
+              "panel": 4,
+              "bounds": [
+                518,
+                782,
+                1017,
+                1529
+              ],
+              "observation": "接收姐姐(921,969)门内抬手，短发朋友先扶车过门槛(795,1170)，未央(604,978)在外侧随后；身份和衣装仍然成立，动作无可确认的肢体畸形。车为红架灰布，转入右方门内与P3不同机位相容，但装载可见只有前、后高两箱，P3左后低箱未见。两气球横排，右侧第二条的顶边及中心反而更高。",
+              "dialogue": [
+                {
+                  "text": "刚知道。",
+                  "body": [
+                    551,
+                    837,
+                    687,
+                    905
+                  ],
+                  "tail": [
+                    623,
+                    940
+                  ],
+                  "speaker": "未央"
+                },
+                {
+                  "text": "没事，搬都搬来了。进来喝杯水。",
+                  "body": [
+                    729,
+                    813,
+                    990,
+                    916
+                  ],
+                  "tail": [
+                    881,
+                    947
+                  ],
+                  "speaker": "接收点姐姐"
+                }
+              ]
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "未央会不会是不同身份，或错用校服版？",
+              "location": "四格金星夹与马尾约 (465,243)、(957,438)、(453,989)、(580,932)，衣裤及第3格鞋袜",
+              "observation": "批准身份对应高位下垂尾、黑发和星夹；搬运衣装对应米白开衫、素领、浅灰裤与可见白袜/深灰鞋，不使用校服裙和红领结。短发朋友与画右批准紫灰短波波相符，验收当前服装优先。",
+              "result": "pass"
+            },
+            {
+              "question": "动作、朝向或解剖是否显得错误，还是正确单一时点/换机位？",
+              "location": "P1(330,270)指阶、P2(728,165)指外巷、P3(264,1208)与P4(792,1170)扶把",
+              "observation": "P1手空、P2袋中已有豆角并指外巷，学生互看；P3迎接、P4转入门且姐姐邀请。透视变化不单独证明车反向，手腕连续，未发现可确指的不可能姿态；遮挡侧不作强判。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有错字、漏字、错标点或多字？",
+              "location": "全部十枚，重点P2第三枚(824,369)、P3第三枚(153,1146)、P4第二枚(860,868)",
+              "observation": "逐字逐标点与#21–#30对应；P2第三句显示六个点后接“现在知道了。”，P3第三句有两个逗号，P4第二句中间和句末为句号，断行无增删。",
+              "result": "pass"
+            },
+            {
+              "question": "尾可能串到别人吗，第三条是否会被看成接续上一条？",
+              "location": "P2(684,114)/(696,139)/(742,444)，P3(129,976)/(304,1038)/(121,1068)，P4(623,940)/(881,947)",
+              "observation": "各尾独立并朝向正确可见说话人头部一侧；P3第三尾向门中姐姐，有近肩而非落在脸上的空间，但无更近竞争说话人。",
+              "result": "pass"
+            },
+            {
+              "question": "末格是否真的把#29排在#30上方，非只盒头高度不同？",
+              "location": "P4左(551–687,837–905)、右(729–990,813–916)",
+              "observation": "比较上缘和中心，右#30均在左#29之上；只能借左到右横排稳定得到正确语义顺序，不能通过本格验收指定的自上而下。",
+              "result": "fail"
+            },
+            {
+              "question": "P1/P4的第三箱是否有可分割轮廓，或可仅凭遮挡确认？",
+              "location": "P1(110–269,543–668)、P3(197–321,1230–1339)、P4(732–894,1201–1329)",
+              "observation": "同样查看近景放大：P3左后低箱有独立顶面/高度；P1右边窄面与后箱连贯；P4亦只可分前后两箱。布挡可遮物，不能断言实物必定少一，但页图未保持三箱的明确可见证据。",
+              "result": "uncertain"
+            },
+            {
+              "question": "阿姨袜色偏灰是否只是亮部，仍可读为黑中袜？",
+              "location": "P2(601–641,438–478)",
+              "observation": "露出连续中袜区域明确偏灰褐，连较暗区域也不读作验收指定的黑色；与右侧遮挡无关。",
+              "result": "fail"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-10-P04-INITIAL-R01-01",
+            "DS20261126-10-P04-INITIAL-R01-02",
+            "DS20261126-10-P04-INITIAL-R01-03",
+            "DS20261126-10-P04-INITIAL-R01-04"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
       "budget_id": "DS20261126-10-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "9c48d1e80033d544a277e515a2bd65002d47b126e8e937a433927c27996ab6b2",
+        "bytes": 3002745,
+        "origin_tool_file": "exec-2418746e-7f28-465d-b1d2-ab8fdabe1478.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "receipt_source": "DS20261126-10 原生调用事实.jsonl",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-10-P04-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-10-P04-PRESENTATION-01",
+        "description_source_revision": "1dc58a797fa248a54b5169128186af78d9cc7142",
+        "starting_version": "v001",
+        "starting_sha256": "9c48d1e80033d544a277e515a2bd65002d47b126e8e937a433927c27996ab6b2",
+        "current_version": "v001",
+        "current_sha256": "9c48d1e80033d544a277e515a2bd65002d47b126e8e937a433927c27996ab6b2",
+        "budget_id": "DS20261126-10-P04",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-10-P05",
       "story_id": "DS20261126-10",
       "page": 5,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "batch_id": "DS20261126-10-P05-B01",
+          "round": 1,
+          "reviewer": "map_p05_first_full",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b096f7a-26e0-83ea-9089-0a54ebcb40fe",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P05_统一初审_R01_创建.json",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "image_version": "v001",
+          "image_sha256": "feb8efbb290e9afe86f3e76f8d6f8af50a8a300f4503a2b690e62bdde65c5cc3",
+          "opened_image": true,
+          "opened_at": "2026-11-27T11:54:38Z",
+          "reviewed_at": "2026-11-27T11:55:38Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P05_统一初审_R01_原始报告.json",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "continuity_regression",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            {
+              "panel": 1,
+              "location": [
+                10,
+                10,
+                514,
+                697
+              ],
+              "observation": "室内左侧墨绿衣低马尾姐姐，双手在两杯一杯一吸管处；未央居中，朋友在右。桌前三个并列纸箱；门边同式红架黑布车斗露出盘绳。无气泡或可辨牌文。"
+            },
+            {
+              "panel": 2,
+              "location": [
+                524,
+                10,
+                1014,
+                697
+              ],
+              "observation": "朋友左边斜看、未央右边闭眼用吸管喝；各自一手一杯，未央杯壁圆柠檬片显著。左泡“你毛病吧。”右泡“酸得过瘾。”，两泡几乎同排且右略高，尾各自指下方角色。"
+            },
+            {
+              "panel": 3,
+              "location": [
+                10,
+                709,
+                500,
+                1525
+              ],
+              "observation": "路口朋友左、未央右。朋友两袖各连一手握车把；车头左下，斗里只见卷绳。未央持自己的杯，另一手自然垂，不碰车箱。高左“下次走坡道吧。”，低右“嗯。”，尾分别指朋友、未央。"
+            },
+            {
+              "panel": 4,
+              "location": [
+                509,
+                709,
+                1014,
+                1525
+              ],
+              "observation": "朋友在左偏头回看，紫袖的手仍握黑横把；右边未央面向她、举起有柠檬圆片的杯。高左“你别答应了又忘。”，低右“记着呢。”，尾各归本格其人。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "三箱是否仍在车里或有第四箱？",
+              "location": "P05.1 [105,502,513,692]／[430,233,513,456]；P05.3 [28,1220,282,1514]",
+              "observation": "桌前并排三个独立纸箱；门边、出门后的红架黑布车斗都无箱，可见盘绳。室内货架库存不是桌上交接箱。",
+              "result": "pass"
+            },
+            {
+              "question": "第三格是否确为朋友右手单独压把向右？",
+              "location": "P05.3 [145,1078,281,1159]",
+              "observation": "画左的手属于朋友右手，画右另一只手连着朋友左衣袖，也实握同一把，不是擦过或未央之手；双手对称握持不能支持指定的右手单独向右施力。",
+              "result": "fail"
+            },
+            {
+              "question": "车头有否明确画反？",
+              "location": "P05.3 [28,1122,285,1511]",
+              "observation": "前端位于左下，后把在右上，透视可支持车头略向画左；不据此推断右手施力。",
+              "result": "pass"
+            },
+            {
+              "question": "第四格有无保持朋友抬把？",
+              "location": "P05.4 [510,1213,687,1525]",
+              "observation": "紫袖接着唯一可见的扣握手，红把上弯仍抬在身前；另一手可在自然画外。",
+              "result": "pass"
+            },
+            {
+              "question": "杯口或手是否重复？各杯是否串用？",
+              "location": "P05.2 [546,449,933,638]；P05.3 [284,992,419,1203]；P05.4 [770,1065,858,1220]",
+              "observation": "第二格两人各一杯，各一手握，可见杯盖边和杯沿，不是重杯。未央第二、四格的杯有明显整圆柠檬断面，第三格仍独立端杯；朋友手中没画杯不等于交替使用。未央第三格换手不等于换杯。P06 不在本次材料。",
+              "result": "pass"
+            },
+            {
+              "question": "四格身份或搬运装有否穿回身份参考旧服？",
+              "location": "P05.1 [12,119,429,537]；P05.2–4 角色主体",
+              "observation": "未央各格金星、高位下垂黑马尾、米白开衫素领；第三格浅灰裤、可见白短袜与两只深灰黑底鞋，后足袜口不清不直接判错。短发朋友紫灰齐颌波波、灰紫外套深直裤，鞋袜被遮；接收姐姐黑低马尾、墨绿工作衣黑裤，脚在桌下不可验。批准参考只判身份，搬运衣装以专用图为准。",
+              "result": "pass"
+            },
+            {
+              "question": "逐标点是否与验收相同、有无多字牌？",
+              "location": "P05.1 全格；P05.2–4 上方气泡",
+              "observation": "六句含中文句号全部逐字相符，无额外可辨对话、字幕或功能性标牌。",
+              "result": "pass"
+            },
+            {
+              "question": "每句尾是否独立归说话人、并符合由上到下？",
+              "location": "P05.2 [553,30,996,169]；P05.3 [49,745,465,893]；P05.4 [527,728,998,881]",
+              "observation": "三对各有独立尾朝本格相应角色头侧。第三、四格首泡文字行和泡体明显更高。第二格并排，右泡上缘与字行均略高于左泡，左右读可恢复预期顺序，但未满足格内明确的自上而下排序。",
+              "result": "fail"
+            },
+            {
+              "question": "是否强求单幅画出两个喝水时点？",
+              "location": "P05.2 [779,285,997,539]",
+              "observation": "未央闭眼皱脸、吸管贴口，酸感和啜饮同一时点成立；不强求第二个时点。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-10-P05-INITIAL-R01-01",
+            "DS20261126-10-P05-INITIAL-R01-02"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
       "budget_id": "DS20261126-10-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "feb8efbb290e9afe86f3e76f8d6f8af50a8a300f4503a2b690e62bdde65c5cc3",
+        "bytes": 2668901,
+        "origin_tool_file": "exec-e14d341e-78cb-4198-aeb8-a3c4e559a9ad.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "receipt_source": "DS20261126-10 原生调用事实.jsonl",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P05_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-10-P05-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-10-P05-PRESENTATION-01",
+        "description_source_revision": "1dc58a797fa248a54b5169128186af78d9cc7142",
+        "starting_version": "v001",
+        "starting_sha256": "feb8efbb290e9afe86f3e76f8d6f8af50a8a300f4503a2b690e62bdde65c5cc3",
+        "current_version": "v001",
+        "current_sha256": "feb8efbb290e9afe86f3e76f8d6f8af50a8a300f4503a2b690e62bdde65c5cc3",
+        "budget_id": "DS20261126-10-P05",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-10-P06",
       "story_id": "DS20261126-10",
       "page": 6,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "batch_id": "DS20261126-10-P06-B01",
+          "round": 1,
+          "reviewer": "map_p06_first_full",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b096f9b-1404-83ea-8ab3-13499e2320d2",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P06_统一初审_R01_创建.json",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "image_version": "v001",
+          "image_sha256": "296c1d632c1bf63cee475a97d789c7a41b5fdfbcf5ecb7ca9d347c42b997e6fc",
+          "opened_image": true,
+          "opened_at": "2026-11-27T11:55:15Z",
+          "reviewed_at": "2026-11-27T11:56:14Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P06_统一初审_R01_原始报告.json",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "continuity_regression",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            {
+              "panel": 1,
+              "location": [
+                7,
+                5,
+                509,
+                702
+              ],
+              "observation": "左上手杯近景：画左短发朋友着灰紫拉链外套，低头就杯，画左前臂（正面解剖右）从袖口连到握把手；画右未央金星高马尾、素圆领、米白开衫，手持透明柠檬杯贴朋友嘴。顶部唯一对白逐字为「喝一口，酸得提神。」，独尾落未央头旁。下半身和车斗自然画外。"
+            },
+            {
+              "panel": 2,
+              "location": [
+                517,
+                5,
+                1018,
+                702
+              ],
+              "observation": "右上并行近景：短发朋友画左抬头皱脸，解剖右手仍握同形红架黑握把；未央画右手持透明杯，柠檬片见于杯下半。左侧泡略高对应朋友，右侧泡对应未央，逐字「你故意的。」「真酸。」；独立尾分别指各自头部。画面至髋止，地面和影子自然画外。"
+            },
+            {
+              "panel": 3,
+              "location": [
+                7,
+                710,
+                1018,
+                1530
+              ],
+              "observation": "底部通栏背视：朋友左、未央右，衣装延续，深鞋，白袜可见（迈步中部分受遮挡）。巷中光照，两道人影向画面近侧斜投。红框折叠菜车位于朋友画左，空斗只留绳圈。朋友用背向构图中位于画左的左臂/左手握把。未央眯眼举同型杯贴唇，杯内仍见偏黄片形。无文字或泡。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "category": "identity_outfit",
+              "question": "是否将旧制服错当本篇装束，或身份/衣装在切镜时互换？",
+              "location": "全幅三格",
+              "observation": "金星、偏分刘海、垂落高马尾与未央身份图一致；米白开衫、素领、浅灰裤、短袜与深灰鞋对应搬运衣装；朋友紫灰齐下颌波波对应 N20261121_025 画右身份，实际灰紫夹克、深裤依现行验收；尾格短白袜与深鞋可辨，不拿参考身份图的制服作服装要求。",
+              "result": "pass"
+            },
+            {
+              "category": "anatomy_position",
+              "question": "尾格是否只是看错左右，或右手跨身握把？",
+              "location": "P3 x390–600 y863–1046",
+              "observation": "人物背向、双肩背轮廓清楚；把手上的手经外侧袖口、屈肘直接回连画左肩，为解剖左手，无跨身路径。P1 P2 为正面画左侧解剖右手。",
+              "result": "fail"
+            },
+            {
+              "category": "exact_text",
+              "question": "是否有错字、错标点、额外字或缺句？",
+              "location": "P1 x167–349 y23–130；P2 x613–783 y38–124 / x858–976 y46–116；P3 全格",
+              "observation": "「喝一口，酸得提神。」「你故意的。」「真酸。」逐字和标点均相符；尾格无多字。",
+              "result": "pass"
+            },
+            {
+              "category": "balloons_reading",
+              "question": "气泡是否串人、共尾，或右上格逆序？",
+              "location": "P1 x263–290 y129–162；P2 x692–716 y118–160 / x886–905 y111–141",
+              "observation": "第一格独尾靠未央；第二格朋友泡略高且在左，独尾各落各自头旁，从左上至右次序明确；尾格空白。",
+              "result": "pass"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "车是否新增箱子/换车，尾格是否能成立为右手向右修正？",
+              "location": "P1/P2 握把；P3 x115–455 y993–1427",
+              "observation": "同型红架黑握把，尾格空车画左，绳留存；但已由上两格右手换成左手握持，不能按规定读为朋友右手带正。",
+              "result": "fail"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "朋友是否接手或错用自己的杯，末格柠檬是否消失？",
+              "location": "P1 x194–325 y334–443；P2 x855–945 y439–529；P3 x648–701 y788–827",
+              "observation": "三格透明杯内都有黄色片形，P1 由未央持杯贴朋友嘴，P2 在未央手中，P3 未央自己饮用；未见额外杯或交流错杯。单时点不要求表现片形转动全过程。",
+              "result": "pass"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "双影是否必须在上方并行近景额外入框，或全页根本未画？",
+              "location": "P2 镜底 y701；P3 x460–963 y1345–1528",
+              "observation": "P2 裁在髋部不见路面，按自然画外处理；P3 地面有二人的斜长影与落地阳光。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-10-P06-INITIAL-R01-01"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
       "budget_id": "DS20261126-10-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "296c1d632c1bf63cee475a97d789c7a41b5fdfbcf5ecb7ca9d347c42b997e6fc",
+        "bytes": 2859793,
+        "origin_tool_file": "exec-eef69b52-6924-4924-8143-b25f63fd334b.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "receipt_source": "DS20261126-10 原生调用事实.jsonl",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P06_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-10-P06-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-10-P06-PRESENTATION-01",
+        "description_source_revision": "1dc58a797fa248a54b5169128186af78d9cc7142",
+        "starting_version": "v001",
+        "starting_sha256": "296c1d632c1bf63cee475a97d789c7a41b5fdfbcf5ecb7ca9d347c42b997e6fc",
+        "current_version": "v001",
+        "current_sha256": "296c1d632c1bf63cee475a97d789c7a41b5fdfbcf5ecb7ca9d347c42b997e6fc",
+        "budget_id": "DS20261126-10-P06",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-08-P01",
@@ -42850,6 +43917,310 @@
         "DS20261126-05-P06": {
           "status": "open",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/05_洗衣机还剩七分钟/P06_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P01-INITIAL-R01-01",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P01"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1格 x299–478,y60–255",
+      "detail": "现行验收 P1 第2条要求尾巴落在本格可见说话人头部旁；『能转就行。』未见尾，下格同侧『你看路。』有指向朋友的尾，不替代第2条。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P01_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P01": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P01_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P02-INITIAL-R01-01",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P02"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "格1 x170–363,y205–488；格2/4绿棚相对上端平台的位置",
+      "detail": "见原始报告",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P02": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P02-INITIAL-R01-02",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P02"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "格2 x533–600,y665–748",
+      "detail": "见原始报告",
+      "category": "anatomy_position",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P02": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P02-INITIAL-R01-03",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P02"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "格1 x46–485,y84–226",
+      "detail": "见原始报告",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P02": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P02_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P03-INITIAL-R01-01",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1格 x188–340,y327–485",
+      "detail": "见原始报告",
+      "category": "anatomy_position",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P03": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P03-INITIAL-R01-02",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1格 x70–450,y43–177",
+      "detail": "见原始报告",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P03": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P03-INITIAL-R01-03",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第3格 x12–502,y1191–1524",
+      "detail": "见原始报告",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P03": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P03-INITIAL-R01-04",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第4格 x928–949,y945–1002",
+      "detail": "见原始报告",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P03": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P03-INITIAL-R01-05",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第4格 x855–1012,y1195–1519",
+      "detail": "见原始报告",
+      "category": "anatomy_position",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P03": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P04-INITIAL-R01-01",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P04"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第4格 x551–990,y813–916",
+      "detail": "验收#29与#30明确各是本格自上而下第1、2条；右#30高于左#29，二者横排。左→右可读不等同满足纵向顺序。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P04": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P04-INITIAL-R01-02",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P04"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1,4格 x110,543,269,668–undefined,y732,1201,894,1329–undefined",
+      "detail": "交接前三箱；与P3明确三箱相比，两格只可独立辨认两箱，不能以遮挡假定补齐。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P04": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P04-INITIAL-R01-03",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P04"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第2格 x601–641,y438–478",
+      "detail": "阿姨可见袜口是灰褐，不读为验收黑中袜。",
+      "category": "identity_outfit",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P04": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P04-INITIAL-R01-04",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P04"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "P1(110–269,543–668)、P3(197–321,1230–1339)、P4(732–894,1201–1329)",
+      "detail": "待确认：同样查看近景放大：P3左后低箱有独立顶面/高度；P1右边窄面与后箱连贯；P4亦只可分前后两箱。布挡可遮物，不能断言实物必定少一，但页图未保持三箱的明确可见证据。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P04": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P04_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P05-INITIAL-R01-01",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P05"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第3格 x145–281,y1078–1159",
+      "detail": "现行 P05.3 单手推空车、右手给把向右施力。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P05_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P05": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P05_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P05-INITIAL-R01-02",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P05"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第2格 x553–996,y30–169",
+      "detail": "现行 P05.2 要求朋友先且排在上、未央次且排在下；两泡尾归属正确。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P05_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P05": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P05_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-P06-INITIAL-R01-01",
+      "story_id": "DS20261126-10",
+      "image_ids": [
+        "DS20261126-10-P06"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "[object Object]",
+      "detail": "现行验收 P3 友人将把手向自己右侧带正，页注指明朋友右手压把；P1/P2 也是右手。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P06_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-P06": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P06_统一初审_R01_原始报告.json"
         }
       }
     }

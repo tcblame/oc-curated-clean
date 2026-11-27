@@ -1,0 +1,140 @@
+{
+  "batch_id": "DS20261126-10-P01-B01",
+  "round": 1,
+  "reviewer": "map_p01_first_full",
+  "reviewer_role": "independent_reviewer",
+  "context_id": "6b096ed5-7ffc-83ea-b76c-f943c4e1a0cc",
+  "context_evidence": "本独立子代理同次工具记录的 CODEX_THREAD_ID；继承会话含环境和环境记忆；未读取此前评审、制作提示或KB。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "image_version": "v001",
+  "image_sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
+  "opened_image": true,
+  "opened_at": "2026-11-27T11:51:54Z",
+  "reviewed_at": "2026-11-27T11:52:47Z",
+  "evidence": {
+    "method": "tools.view_image opens original full PNG in same functions.exec call as date -u, CODEX_THREAD_ID, stat and sha256sum",
+    "file": "P01_v001.png",
+    "original_bytes": 2843766,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "coordinates": "原图左上为原点，像素坐标为约数"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "location": [
+        9,
+        9,
+        504,
+        761
+      ],
+      "observation": "学校门口全景，未央 x42–253 走车左前并回望，短发朋友 x347–478 双手扶把；旧红架暗布车斗三箱。左上『这车驾龄比咱俩加起来都大吧。』；右上『能转就行。』；其下『你看路。』。"
+    },
+    {
+      "panel": 2,
+      "location": [
+        521,
+        9,
+        1015,
+        761
+      ],
+      "observation": "手机在 x724–793/y263–376，蓝箭头朝右折；未央双手举机，朋友两手扶把，车斗及车头自然裁出。导航『前方直行三百米，右转。』，右『举那么高干什么，又没下雨。』，左『信号不好。』。"
+    },
+    {
+      "panel": 3,
+      "location": [
+        9,
+        775,
+        503,
+        1526
+      ],
+      "observation": "窄巷侧中景，未央 x34–250 朝行进方向看手机，朋友 x351–502 扶把看向未央；旧车与大中小三箱仍同布局，车前缘脚轮 x155–198/y1404–1478 有偏转姿态。对白『跟避雷针似的。』尾朝朋友。"
+    },
+    {
+      "panel": 4,
+      "location": [
+        520,
+        775,
+        1015,
+        1526
+      ],
+      "observation": "纵深巷内有衣物和头顶晾杆，左下 x521–737/y1109–1493 低髻阿姨择豆角、脚边红袋，茶色衫、灰裤、黑中筒袜和棕鞋；两人同装同车三箱。蓝框『直行五十米，到达目的地附近』尾朝手机。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "逐字复核8条时，有没有相似字、漏字、多标点或额外字牌？",
+      "location": "P1 x21–477/y30–220；P2 x538–1015/y51–312；P3 x239–470/y843–968；P4 x591–977/y935–1002",
+      "observation": "以对白顺序逐字与现行 JSON 对读，文字和标点均相符；第4格末字近后无句号；未见额外说明字牌。",
+      "result": "pass"
+    },
+    {
+      "question": "第一格右上的两句是否各有尾落朋友头旁？",
+      "location": "P1 x300–477/y61–271",
+      "observation": "上球底边为完整弧线，紧贴下球上沿；仅下球可见一条尖尾落在朋友头左侧。相邻可暗示共用说话人，但不满足每条独立尾规则。",
+      "result": "fail"
+    },
+    {
+      "question": "第二格右球是否比左球先排、人物尾是否串位？",
+      "location": "P2 x538–1015/y150–342",
+      "observation": "右球上沿与首行文字明确高于左球，两球高度重叠，且左球底、尾明显高于右球底、尾；人物尾各指对，能据垂直起点读右再左，但左至右习惯有竞争。",
+      "result": "pass"
+    },
+    {
+      "question": "两条导航尾是否错指人物，或指向不同道具？",
+      "location": "P2 x764–800/y129–261；P4 x716–735/y997–1068",
+      "observation": "蓝尾分别指向屏幕手机上端和手握手机上端，尖端离机身有小留白；没有落进人物头/手作发话人。",
+      "result": "pass"
+    },
+    {
+      "question": "P2 是右手举、左手未参与，还是双手持握？",
+      "location": "P2 x710–795/y324–439",
+      "observation": "画左手握手机左缘，画右手也夹住手机右缘及底部；两只手均参与持机。验收只明确指定右手举，未明写左手禁止辅助，因此双手画法与独立右手举的目标有差异，但右手参与。",
+      "result": "observed_difference"
+    },
+    {
+      "question": "遮挡是否造成多肢、袜鞋错配或角色互换？",
+      "location": "P1 x42–478/y205–730；P2 x521–1015/y299–761；P3 x33–503/y943–1457；P4 x521–989/y1019–1490",
+      "observation": "未央星夹高马尾、琥珀瞳及米白开衫浅灰裤，朋友紫灰齐颌波波和灰紫外套深裤；可见袜口与鞋型对应，远脚、脚部和车头部分被自然遮挡或裁切；未见异肢或互换。",
+      "result": "pass"
+    },
+    {
+      "question": "三箱及车辆是否跨格增减，是否把不同时间合画？",
+      "location": "P1 x181–448/y381–715；P2 x716–1015/y641–761；P3 x154–475/y1147–1487；P4 x790–979/y1159–1440",
+      "observation": "可完整看车斗的三格都为三箱，大箱在靠把手端、小箱在车前；P2只露把手不判失箱。P1门口、P3入巷、P4巷内；无重复角色时态。P2车头方向不可从裁切证实，不按明确画反判。",
+      "result": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "panel": 1,
+      "location": [
+        299,
+        60,
+        478,
+        255
+      ],
+      "basis": "现行验收 P1 第2条要求尾巴落在本格可见说话人头部旁；『能转就行。』未见尾，下格同侧『你看路。』有指向朋友的尾，不替代第2条。",
+      "severity": "blocking"
+    }
+  ],
+  "outcome": "fail"
+}

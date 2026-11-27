@@ -1,0 +1,165 @@
+{
+  "batch_id": "DS20261126-10-P02-B01",
+  "round": 1,
+  "reviewer": "map_p02_first_full",
+  "reviewer_role": "independent_reviewer",
+  "context_id": "6b096ef6-fc68-83ea-9d47-b1f9f25760e1",
+  "context_evidence": "独立子代理工作线程；继承父线程上下文，附带环境记忆摘要，未看见、打开或检索先前审阅、制作提示词或KB；只据现行成图、验收输入及指定身份/衣装参照。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "image_version": "v001",
+  "image_sha256": "e4406edb85e22760b4ad53b78f778f0bffcfcf1aea073d0cfb1ca4100b166c5b",
+  "opened_image": true,
+  "opened_at": "2026-11-27T11:52:29Z",
+  "reviewed_at": "2026-11-27T11:53:42Z",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "anatomy_position",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail",
+  "evidence": [
+    {
+      "tool": "tools.view_image",
+      "file": "P02_v001.png",
+      "opened_at": "2026-11-27T11:52:29Z",
+      "codex_thread_id": "6b096ef6-fc68-83ea-9d47-b1f9f25760e1",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2934687,
+      "sha256": "e4406edb85e22760b4ad53b78f778f0bffcfcf1aea073d0cfb1ca4100b166c5b",
+      "scope": "完整原图；另对同一原图的台阶、足底区域放大反查"
+    },
+    {
+      "acceptance": "P02_统一初审验收_现行.json",
+      "references_opened": [
+        "01_未央搬运衣装_v002.png",
+        "weiyang4k.png",
+        "N20261121_025.png（仅取画右身份）"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "bbox_xyxy": [
+        0,
+        0,
+        507,
+        763
+      ],
+      "observation": "左未央背侧，星夹高垂马尾、米白开衫和浅灰裤对；手机在手、当下视线朝下看手机。右短发朋友灰紫波波/外套及深裤，手在车把。鞋自然出格。车内三箱，巷轴正对绿棚，但中央约 x175–366,y382–485 的阶梯近侧可见连续竖面，往远处读作往上。左泡‘没写有台阶。’尾对未央，右泡‘导航什么时候写过台阶。’尾对朋友；右泡却比左泡先起，违反指定的垂直顺序。"
+    },
+    {
+      "panel": 2,
+      "bbox_xyxy": [
+        517,
+        0,
+        1024,
+        763
+      ],
+      "observation": "左朋友按住车把，未央右侧手把手机插进浅灰裤袋；人物身份与衣装连续，未央鞋袜自然截出画框。车轮与朋友的后脚在上方平地，前鞋横落在下一级、没有清楚的脚尖点触与抬跟。朋友后鞋上方白袜只见窄浅色侧缘、主要被裤脚和鞋遮，不判漏袜。仅一箱能独立辨认，前景未央和车布遮住区域，不据此判少箱。‘推不下去。’‘搬吧。’字句完整、泡尾分别指左朋友、右未央，近同高且顺左至右。绿棚位于车后景的上端一侧。"
+    },
+    {
+      "panel": 3,
+      "bbox_xyxy": [
+        0,
+        773,
+        507,
+        1536
+      ],
+      "observation": "左朋友一手贴箱侧、一手从下托箱；车内两箱，合计三。未央站右侧观察，脸朝朋友和箱区；下缘未入镜，不虚报鞋袜或地面接触。台词‘嚯’‘托着点，快递箱底软。’‘托着呢。’均对；首泡实尾向左侧朋友，近右缘有浅色短岔，下泡仍归左，提示泡归右。"
+    },
+    {
+      "panel": 4,
+      "bbox_xyxy": [
+        517,
+        773,
+        1024,
+        1536
+      ],
+      "observation": "左短发朋友在先，后右未央同向下楼，膝弯，均各持一箱；远侧手可被箱遮；两人的双白短袜和深灰鞋可见，落脚相距约两级。同款旧折车留楼梯平地，车内一箱；无台词。台阶下端在画面前景，绿棚却处在平台后方的远景。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否错把身份参考服装用于本页，或角色互换？",
+      "location": "全页；格1头部 x15–470,y215–357；格2头部 x560–1023,y140–360；格4全身",
+      "observation": "未央为星夹和高垂马尾，格2可见金瞳与素领；搬运衣装取专用参照而不是制服。朋友波波头、灰紫外套深裤；格4两人双白袜和深鞋均可辨，无角色互换。",
+      "result": "pass"
+    },
+    {
+      "question": "格2是否仅脚尖试探，后脚与车轮仍在平地？",
+      "location": "格2 x532–756,y600–750",
+      "observation": "后鞋及可见轮在上端边线后；前鞋鞋底基本横置在下一级前缘，后跟没有明显抬起，画面读成前脚已踩下一级。",
+      "result": "fail"
+    },
+    {
+      "question": "格3下托与格4落脚是否有明显断肢、穿插或距离不符？",
+      "location": "格3 x70–263,y1135–1303；格4 x540–890,y1060–1420",
+      "observation": "格3两手分别从两袖接到箱侧和箱底；格4各有两腿和前后落点，同向相隔约两级，未发现明显穿插。",
+      "result": "pass"
+    },
+    {
+      "question": "七句是否逐字正确，含全角标点，且无新增台词/标识？",
+      "location": "格1–3全部气泡；格4全格",
+      "observation": "核对七句，‘嚯’无标点，余句标点完整，格4无字泡。箱贴纸不构成新增规定招牌。",
+      "result": "pass"
+    },
+    {
+      "question": "即便按画面读序，格1是否满足由上往下先未央后朋友？",
+      "location": "格1 x46–485,y84–226",
+      "observation": "左到右可读先未央，但右泡顶缘约 y85、文字首行约 y110，左泡顶缘约 y101、首行约 y126；指定的垂直次序倒置，泡尾本身归属正确。",
+      "result": "fail"
+    },
+    {
+      "question": "格3首泡是否确实指两人或导致错读？",
+      "location": "格3 x65–146,y794–922",
+      "observation": "右缘短色岔不落到另一说话人附近；主要长尾直向左侧朋友上方，三泡自上而下仍可确定，属次要描线瑕疵。",
+      "result": "pass"
+    },
+    {
+      "question": "是否能把首格读成车在顶边且绿棚在下端，而不是把坡向翻转？",
+      "location": "格1 x170–363,y205–488；格2 x689–949,y118–677；格4 x731–999,y835–1450",
+      "observation": "首格从车后可见连续朝近侧的竖直踢面，绿棚处在阶组远侧更高的平台方向；另两格从下方看，绿棚又出现在上端车后，核对未能支持下端正对绿棚。",
+      "result": "fail"
+    },
+    {
+      "question": "是否证实换车、少箱或多箱？",
+      "location": "格1中央旧车；格2前景遮挡区；格3中央箱/旧车；格4全格",
+      "observation": "三格可完整核算为3，格2只一箱露出且其余被挡，不能据此判缺。X形旧车架连续，格2和格4可见车轮留平台。",
+      "result": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "category": "continuity_regression",
+      "severity": "blocking",
+      "location": "格1 x170–363,y205–488；格2/4绿棚相对上端平台的位置",
+      "evidence": "格1确认可见近侧连续踢面，读成从车后往上；格2/4绿棚又处在上端平台后景。违背从楼梯顶端看下去及底端巷口正对绿棚。"
+    },
+    {
+      "category": "anatomy_position",
+      "severity": "major",
+      "location": "格2 x533–600,y665–748",
+      "evidence": "后脚与车轮留平地符合；但前鞋底基本横贴下一级，脚跟没有明显抬起，读成迈下踩实而非脚尖轻试。"
+    },
+    {
+      "category": "balloons_reading",
+      "severity": "major",
+      "location": "格1 x46–485,y84–226",
+      "evidence": "左侧未央首泡顶边与首行低于右侧朋友第二泡，指定由上而下的次序被倒置；仅按左到右能补救。"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "batch_id": "DS20261126-10-P03-B01",
+  "round": 1,
+  "reviewer": "map_p03_first_full",
+  "reviewer_role": "independent_reviewer",
+  "context_id": "6b096f17-f390-83ea-835c-941232ec10da",
+  "context_evidence": "实测 CODEX_THREAD_ID；子代理继承上文；环境包含通用记忆摘要，但未检索记忆、KB、旧审或生产提示，未见旧审结论。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "image_version": "v001",
+  "image_sha256": "9a20fe1b01a60cc532b4fe205cda406eb926292a90b418408a2999947ef03145",
+  "opened_image": true,
+  "opened_at": "2026-11-27T11:53:00Z",
+  "reviewed_at": "2026-11-27T11:54:00Z",
+  "evidence": {
+    "image": "P03_v001.png，tools.view_image 同次实开全图，原图1024×1536，3135019字节；另放大核验第四格气泡。",
+    "acceptance": "P03_统一初审验收_现行.json，尺寸、字节及 SHA-256 一致。",
+    "references": [
+      "01_未央搬运衣装_v002.png：搬运衣装正面",
+      "weiyang4k.png：缩放读正侧背身份",
+      "N20261121_025.png：仅用画右人身份，不套入制服"
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "bounds": [
+        10,
+        9,
+        506,
+        794
+      ],
+      "observation": "左短发朋友处较低阶，右未央处较高侧，二人对视围着同一扁塌大箱。朋友一手在箱顶约(215,341)、另一手明显在左下底沿(215,470)；未央一手在右下底沿(310,459)，远手未清楚显露。两对白逐字正确，但右气泡中心及基线高于左。"
+    },
+    {
+      "panel": 2,
+      "bounds": [
+        519,
+        9,
+        1014,
+        794
+      ],
+      "observation": "无人物文字；下端右墙堆两箱(854,558)–(974,722)，第三箱在顶端展开车内(738,250)–(792,273)，车轮停在上平台，绿棚、台阶及上下平台大致同轴。"
+    },
+    {
+      "panel": 3,
+      "bounds": [
+        10,
+        805,
+        506,
+        1527
+      ],
+      "observation": "无对白。未央在左正抱箱向右；短发朋友在右，一手抓折车，另一手空出，面朝右。两人右向鞋尖、前足在高阶、后足在低阶。左下可见暂存两箱局部。"
+    },
+    {
+      "panel": 4,
+      "bounds": [
+        519,
+        805,
+        1014,
+        1527
+      ],
+      "observation": "底端平地车展开叠三箱，底箱前左角凹且朋友用掌接触；未央在右蹲着，双手将手机对阶梯。对白三句逐字正确且垂直次序正确；第一泡尾顶到第三泡上边，第三泡另有尾指未央。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否把批准参考中的制服混入搬运衣装，或将身份互换？",
+      "location": "P1(110,185),(390,145)；P3(155,954),(382,895)；P4(600,1158),(945,1129)",
+      "observation": "右/左换位随镜头，但未央始终金星、高垂马尾、米白开衫浅灰裤；朋友为紫灰下颌波波与灰紫外套深直裤。可见鞋袜维持白短袜深鞋；无阿姨。",
+      "result": "pass"
+    },
+    {
+      "question": "第一格是否只是遮住了未央远手，实际上仍由未央独立托底？",
+      "location": "P1(187,329)–(340,485)",
+      "observation": "即使远手被挡，朋友的另一手手指从箱左下边包住底沿，另手压上沿；画面明确为共同托箱，不是短发朋友只提醒。",
+      "result": "fail"
+    },
+    {
+      "question": "第二趟会不会只是镜头反转，而非上楼？",
+      "location": "P3(26,1192)–(499,1505)",
+      "observation": "看每个人各自的脚而不是沿用镜头方位：两人前脚都向右并落在更高踏步，下端暂存箱在左后方。换机位不能解释其向高阶跨步。",
+      "result": "fail"
+    },
+    {
+      "question": "对白是否存在错字、标点缺失或多余可读文字？",
+      "location": "P1及P4全部五泡、P2/P3背景",
+      "observation": "逐字对照「别晃。」「没晃，底软。」「我要给导航打差评。」「有用吗？」「没用，解气。」一致；无其他清晰应验招牌。",
+      "result": "pass"
+    },
+    {
+      "question": "左到右默认能否抵消第一格反序？第四格首尾是否均直接落在可见发言者头像旁？",
+      "location": "P1(71,44)–(449,176)；P4(932,948)–(949,1002)",
+      "observation": "验收明定自上而下，首格第二句基线约y=97，第一句约y=114；左右顺序虽正确仍不符合垂直顺序。第四格首句尾被第三泡上缘截住，可以推断同侧同人，但没有直达头旁；后两句各有独立正确指向。",
+      "result": "fail"
+    },
+    {
+      "question": "三箱、车与损伤是否在两趟之间丢失或复制，最后是否误把车停在阶梯上？",
+      "location": "P2车与两处箱组、P3左下和两人手中、P4(629,1077)–(860,1480)",
+      "observation": "P2为2+1、P3为局部2+怀中1且折车、P4展开车上三箱，底箱保留凹折；末格轮子在平台，台阶后置。",
+      "result": "pass"
+    },
+    {
+      "question": "末格仅取拍摄一瞬能否满足站侧拍摄？",
+      "location": "P4(854,1190)–(1011,1516)",
+      "observation": "不将未同时收起手机视为错误，但未央双腿屈曲降重心、蹲于轮旁，明确不站立。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "panel": 1,
+      "location": [
+        188,
+        327,
+        340,
+        485
+      ],
+      "evidence": "短发朋友两手实际参加扶/托底；未央仅近手可证，不能当成独立两手托。",
+      "expected": "未央独立双手托底，朋友在低阶转头提醒。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 1,
+      "location": [
+        70,
+        43,
+        450,
+        177
+      ],
+      "evidence": "第二句整泡整体更高（字基线约y=97对y=114），与验收强制的纵向秩序相反。",
+      "expected": "「别晃。」在上，「没晃，底软。」在下并保持现有说话人侧。"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 3,
+      "location": [
+        12,
+        1191,
+        502,
+        1524
+      ],
+      "evidence": "两人朝右上高阶，左后下端的暂存箱被留在身后，运动方向反了。",
+      "expected": "折车及第三箱向下端移动。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 4,
+      "location": [
+        928,
+        945,
+        949,
+        1002
+      ],
+      "evidence": "首泡尾巴终止于第三泡上边，未到右侧说话人头旁。",
+      "expected": "每个气泡的尾落在本格可见说话人头旁。"
+    },
+    {
+      "category": "anatomy_position",
+      "panel": 4,
+      "location": [
+        855,
+        1195,
+        1012,
+        1519
+      ],
+      "evidence": "未央在轮旁深屈膝蹲姿拍摄。",
+      "expected": "未央站车侧拍摄。"
+    }
+  ],
+  "outcome": "fail"
+}
