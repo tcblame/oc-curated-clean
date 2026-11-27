@@ -47603,7 +47603,7 @@
       "story_id": "DS20261126-01",
       "kind": "reference",
       "path": null,
-      "version": "v001",
+      "version": "v002",
       "main_review": null,
       "budget_id": "DS20261126-01-SCENE-TAILOR-BENCH",
       "budget_scope": "single_image",
@@ -47693,21 +47693,129 @@
           "normalization_notes": [
             "原始无KB使用清单为空且注明未主动调取，归一为 false；原报告不更改"
           ]
+        },
+        {
+          "image_id": "DS20261126-01-SCENE-TAILOR-BENCH",
+          "batch_id": "DS20261126-01-SCENE-TAILOR-BENCH-B01",
+          "round": 2,
+          "image_version": "v002",
+          "image_sha256": "b3d8fb64ceb89b0560c3e081003354a55b6f689a44fedd01d1a5b29be525f206",
+          "reviewer": "/root/tailor_board_v002_full_r2",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b09d0b6-4b28-83e9-b9e3-32409f27a031",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_v002_R02_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T18:49:33Z",
+          "reviewed_at": "2026-11-27T18:50:00Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_v002_R02_原始报告.json",
+          "focus": "exact_text",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "画面从狭窄绿木门框向内看。右上门柱四角固定浅色价目纸板；左边门内是带踏板、轮和木台的缝纫机，左后架叠布，后墙中央垂花纹布帘。画右门侧是空木桌与两把椅子，中央从门槛可通往店内。灯和门外阳光为暖色。未见人、猫、气泡或额外可读标识。",
+            "完整图用于全幅布局和额外元素检查；纸板文字再按同图局部放大逐字检查，坐标均为原图像素（原点左上）。"
+          ],
+          "challenge_checks": [
+            {
+              "category": "identity_outfit",
+              "question": "空景是否误入人物、猫或有人穿着的服装？",
+              "location": "全图 [0,0,1024,1536]；台面布料 [45,590,244,752]",
+              "observation": "未见人物或猫，台面衣料为静物。没有人物身份或穿着可核对。",
+              "result": "N/A"
+            },
+            {
+              "category": "anatomy_position",
+              "question": "机台、踏板、工作桌、双椅和走道是否齐全且彼此不冲突？",
+              "location": "左机台及踏板 [44,475,397,1079]；右桌椅 [429,652,792,1381]；中央空地约 [368,740,431,1040]，向前景放宽",
+              "observation": "缝纫机及踏板同在门内左；双椅贴着右桌，桌面空且可供两人并坐合作；中央可从门槛走入。人体解剖子项为空景不适用。",
+              "result": "pass"
+            },
+            {
+              "category": "exact_text",
+              "question": "三行每一字及末尾标点是否吻合，有无补字、漏字、换字？",
+              "location": "纸板 [828,177,970,550]；字区第一行 [837,240,960,286]、第二行 [837,315,958,355]、第三行 [837,385,957,432]",
+              "observation": "按行逐字读为「改 裤 脚 十 元 ，」「换 拉 链 二 十 ，」「缝 扣 子 免 费 。」；前两行各一枚逗号，末行是空心句号，第二行无额外「元」。合读为「改裤脚十元，换拉链二十，缝扣子免费。」",
+              "result": "pass"
+            },
+            {
+              "category": "balloons_reading",
+              "question": "有无多余对白、尾线或影响价目顺序的覆盖？",
+              "location": "全幅；右上纸板 [828,177,970,550]",
+              "observation": "未见气泡或尾线，符合空景；纸板清晰按自上而下、每行自左向右读。对白排序不适用。",
+              "result": "pass"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "以现行验收为准，纸板、布堆和门后布帘是否到位，光线、空间和空景纯度是否符合？",
+              "location": "右上门柱 [828,177,970,550]；左后布堆 [45,158,214,535]；后布帘 [287,259,463,560]；全幅",
+              "observation": "纸板在右上门柱，左后能看见布料堆叠，布帘在店后；吊灯与日光保持暖光，门道未堵。未观察到额外人物、猫、气泡或可读文字。未提供旧版，不声称跨版本比对。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass",
+          "issue_ids": []
         }
       ],
-      "dot_repairs": [],
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-01-SCENE-TAILOR-BENCH-B01",
+          "round": 1,
+          "input_version": "v001",
+          "input_sha256": "7f00ba88f8e0add3b6dfd0d0675fd59be6b8df0b97240736832987b8c2135d7d",
+          "output_version": "v002",
+          "output_sha256": "b3d8fb64ceb89b0560c3e081003354a55b6f689a44fedd01d1a5b29be525f206",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_统一初审_R01_原始报告.json",
+          "completed_at": "2026-11-27T18:49:09.923Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_v002_第2次原生调用事实.json",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-01-SCENE-TAILOR-BENCH-INITIAL-R01-01"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-06dab4f9-f5c9-4361-a803-e772635b0712.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_裁缝铺价目板_v002_返修_Prompt.txt",
+          "budget_id": "DS20261126-01-SCENE-TAILOR-BENCH"
+        },
+        {
+          "batch_id": "DS20261126-01-SCENE-TAILOR-BENCH-B01",
+          "round": 2,
+          "input_version": "v002",
+          "input_sha256": "b3d8fb64ceb89b0560c3e081003354a55b6f689a44fedd01d1a5b29be525f206",
+          "output_version": "v002",
+          "output_sha256": "b3d8fb64ceb89b0560c3e081003354a55b6f689a44fedd01d1a5b29be525f206",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_v002_R02_原始报告.json",
+          "completed_at": "2026-11-27T18:50:11.786Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_v002_R02_原始报告.json",
+          "action": "no_repair_needed"
+        }
+      ],
+      "state": "dot_repair_waiting_full_confirmation",
       "release_eligible": false,
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "7f00ba88f8e0add3b6dfd0d0675fd59be6b8df0b97240736832987b8c2135d7d",
-        "bytes": 2601455,
-        "origin_tool_file": "exec-1afa34df-e65d-4c86-b2bc-b437f2ff98db.png"
+        "sha256": "b3d8fb64ceb89b0560c3e081003354a55b6f689a44fedd01d1a5b29be525f206",
+        "bytes": 2299969,
+        "origin_tool_file": "exec-06dab4f9-f5c9-4361-a803-e772635b0712.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
-        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_统一初审_R01_原始报告.json"
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_统一初审_R01_原始报告.json",
+        "current_output_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_v002_第2次原生调用事实.json"
       },
       "review_batch": {
         "batch_id": "DS20261126-01-SCENE-TAILOR-BENCH-B01",
@@ -47718,12 +47826,12 @@
         "description_source_revision": "ed5caf06bbe2220ba7e2f030851af8bd14cf3aca",
         "starting_version": "v001",
         "starting_sha256": "7f00ba88f8e0add3b6dfd0d0675fd59be6b8df0b97240736832987b8c2135d7d",
-        "current_version": "v001",
-        "current_sha256": "7f00ba88f8e0add3b6dfd0d0675fd59be6b8df0b97240736832987b8c2135d7d",
+        "current_version": "v002",
+        "current_sha256": "b3d8fb64ceb89b0560c3e081003354a55b6f689a44fedd01d1a5b29be525f206",
         "budget_id": "DS20261126-01-SCENE-TAILOR-BENCH",
-        "current_round": 1
+        "current_round": 2
       },
-      "next_action": "统一初审结束后才返修"
+      "next_action": "当前v002通过一次完整复核；继续当前图独立完整确认，最终仍需五个阶段且终版三次连续通过。"
     },
     {
       "image_id": "DS20261126-01-PROP-TIN-SEWING-BOX",
@@ -56213,7 +56321,7 @@
       "image_ids": [
         "DS20261126-01-SCENE-TAILOR-BENCH"
       ],
-      "status": "open",
+      "status": "resolved",
       "stage": "dot_initial_review",
       "location": "第?格 x825–970,y177–549",
       "detail": "{\"category\":\"exact_text\",\"severity\":\"blocking\",\"coordinates\":[825,177,970,549],\"observed\":\"门旁纸板整张空白\",\"expected\":\"改裤脚十元，换拉链二十，缝扣子免费。\",\"impact\":\"依赖分镜将此纸板作为唯一明确价目载体，现版无法逐字读出所需内容。\"}",
@@ -56221,8 +56329,10 @@
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_统一初审_R01_原始报告.json",
       "resolutions": {
         "DS20261126-01-SCENE-TAILOR-BENCH": {
-          "status": "open",
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_统一初审_R01_原始报告.json"
+          "status": "resolved",
+          "verified_version": "v002",
+          "verified_sha256": "b3d8fb64ceb89b0560c3e081003354a55b6f689a44fedd01d1a5b29be525f206",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/01_还差一针/A13_v002_R02_原始报告.json"
         }
       }
     },
