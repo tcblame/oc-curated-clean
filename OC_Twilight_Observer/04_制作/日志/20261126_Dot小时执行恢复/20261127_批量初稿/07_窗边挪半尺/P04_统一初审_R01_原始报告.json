@@ -1,0 +1,151 @@
+{
+  "batch_id": "DS20261126-07-P04-B01",
+  "round": 1,
+  "reviewer": "win_p04_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_id": "6b098afb-f584-83ea-9e8c-1110f75720d8",
+  "context_evidence": "同次全图工具调用内 shell 输出 CODEX_THREAD_ID；新子代理继承当前线程上下文，其中有系统提供的用户记忆摘要，但未见本图早先验收报告或判定。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "image_version": "v001",
+  "image_sha256": "131167a00d237c809a618add5b7c22e7f9bb31cd6eddb1f933b3192b5b85c7d3",
+  "opened_image": true,
+  "opened_at": "2026-11-27T13:52:02Z",
+  "reviewed_at": "2026-11-27T13:53:17Z",
+  "evidence": {
+    "full_image_tool": "tools.view_image(P04_v001.png)，同次 date -u / CODEX_THREAD_ID / sha256sum / identify / stat；shell chunk 59c2c6",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "bytes": 2376984,
+    "supplement": "批准五参考均经 tools.view_image；额外将格3末泡裁切放大仅用于字形复核。坐标为原图左上原点近似像素。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "location": [
+        8,
+        6,
+        1017,
+        379
+      ],
+      "identity_outfit": "金星夹、高垂马尾、白衬红结、米白开衫符合未央。",
+      "anatomy_position": "右手约(378,285)压住透明袋卷边，左手约(544,349)夹蓝灰文件夹；标签在夹顶约(560,273)，单帧不另要求前后动作。",
+      "exact_text": "无应显示对白；词签无可读字。",
+      "balloons_reading": "无泡。",
+      "continuity_regression": "窗格、木桌排和操场对应场景参考；墙上有迟光、顶上亮白灯；左下桌面留本子。"
+    },
+    {
+      "panel": 2,
+      "location": [
+        8,
+        387,
+        1017,
+        795
+      ],
+      "identity_outfit": "左方灰紫齐颌短发、灰蓝薄开衫；右方未央发夹、马尾、米白针织、深蓝裙延续；鞋袜自然裁外。",
+      "anatomy_position": "友人双手持画夹和包口，各有接点；未央左手夹文件夹、右掌伸向友人。",
+      "exact_text": "「走啊，」「去买布丁。义卖的标签我贴完了，明天她们来收就行。现在买的是咱自己吃的。」「今天光还行。」逐字可读。",
+      "balloons_reading": "三泡各有独立尾；朋友泡置于左上并高于第二泡的顶部和文字，天然先于未央长泡；首泡尾端(575,443)停在无人背景，与未央头缘有显著空距且向右下指。",
+      "continuity_regression": "绿画夹入包，蓝灰义卖夹另持，桌上本子留在窗边；布丁只出现在准确对白，未与义卖标签实物混淆。"
+    },
+    {
+      "panel": 3,
+      "location": [
+        8,
+        802,
+        1017,
+        1118
+      ],
+      "identity_outfit": "两人脸型、发色和服装接前格。",
+      "anatomy_position": "未央歪头右手拇指、食指张开比量，友人看窗；手臂连接可解释。",
+      "exact_text": "「我挪的那半尺功劳？」「是光自己走得好。」字面合格；末泡字形右部不是「戚」，不符合「嘁。」。",
+      "balloons_reading": "前两泡自上缘与文字基线看为未央先、友人后，但上下区间大幅交叠且友人左置，固定左至右的直觉与指定顺序有竞争；末泡虽独立，尾尖(846,1030)落在未央马尾区域而非脸旁，未与友人混淆。",
+      "continuity_regression": "左窗与上一格一致，近景取舍未构成物件缺失。"
+    },
+    {
+      "panel": 4,
+      "location": [
+        8,
+        1125,
+        1017,
+        1529
+      ],
+      "identity_outfit": "未央与友人背影可辨；前方抱本女生深蓝带浅边运动服、半扎深色发、浅色鞋，符合隔壁班参考，后两人鞋袜自然裁外。",
+      "anatomy_position": "女生双臂抱住本摞；未央文件夹在画面右侧即背面人物右侧，可见右手于夹底边、左手垂在另一侧。",
+      "exact_text": "无对白、无可读标识。",
+      "balloons_reading": "无泡。",
+      "continuity_regression": "走廊左窗保留暮色，前方有错身空间；两主角近似并肩、未央稍前，未强读为明显前后队列。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "纵向四条是否只是2×2的视觉误读？",
+      "location": "全图 x8–1017, y6–1529",
+      "observation": "只有三条贯通水平格沟（约y383/798/1121），无任一分栏；验收 layout_rows 是[2,2]。",
+      "result": "确认版式不符"
+    },
+    {
+      "question": "格2能否不靠已经知道台词而按1→2→3读？",
+      "location": "格2首泡(436,393)-(575,452)，长泡(415,447)-(677,635)，友人泡(104,428)-(269,524)",
+      "observation": "朋友泡上缘约428、字基线约472；长泡上缘约447、首行基线约495。一般自上而下先碰到第三句，且左侧布局强化它。",
+      "result": "确认读序冲突"
+    },
+    {
+      "question": "气泡有尾是否等于贴近说话人？",
+      "location": "格2首尾(575,443)，P3末尾(846,1030)",
+      "observation": "P2首尾前方只有背景，沿向量也偏离右上未央头缘；格3末尾在未央马尾上，人物归属不混淆，头部近接性较弱。",
+      "result": "确认格2首尾不合格，格3末尾有近接风险"
+    },
+    {
+      "question": "格3末字会不会是缩小造成的误读？",
+      "location": "格3右泡 x875–960 y1010–1074",
+      "observation": "裁切四倍确认右半边的笔画结构与「嘁」的「戚」不同，尤其无应见戌部斜钩，底部为向下弯回的形。",
+      "result": "确认字形不符"
+    },
+    {
+      "question": "格4灰蓝夹是否与友人的绿画夹混淆，是否仍是左手？",
+      "location": "格4 x518–588 y1372–1474",
+      "observation": "仍是未央的蓝灰夹，与友人背包明确区分；改到右手，画面未画交接。格4没有明定左持，不以此单独阻断。",
+      "result": "记录连续性变化，不判硬失败"
+    }
+  ],
+  "issues": [
+    {
+      "category": "continuity_regression",
+      "location": "全图 y6–1529",
+      "basis": "验收 layout_rows=[2,2]，成图4×1，且无竖向格沟。"
+    },
+    {
+      "category": "balloons_reading",
+      "location": "格2 x104–677 y393–635",
+      "basis": "第3泡高于第2泡且位于左侧，未按验收的留白中自上而下顺序排列。"
+    },
+    {
+      "category": "balloons_reading",
+      "location": "格2 x542–674 y422–454",
+      "basis": "第1泡尾尖落在空背景，远离未央头缘。"
+    },
+    {
+      "category": "exact_text",
+      "location": "格3 x901–936 y1030–1054",
+      "basis": "末泡要求「嘁。」；放大可见首字口右非「戚」。"
+    }
+  ],
+  "outcome": "fail"
+}
