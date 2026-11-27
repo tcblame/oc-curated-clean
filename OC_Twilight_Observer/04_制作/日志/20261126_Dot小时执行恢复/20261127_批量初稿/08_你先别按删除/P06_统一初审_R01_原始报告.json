@@ -1,0 +1,185 @@
+{
+  "image_id": "DS20261126-08-P06",
+  "batch_id": "DS20261126-08-P06-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "139725554a67287edc063292ddba0eea8fb97949a6499e641cf94bb6faefd7ff",
+  "reviewer": "/root/delete_p06_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09984e-6a94-83ea-b9eb-48e296f700ed",
+  "context_evidence": "独立子代理 /root/delete_p06_r1，父上下文继承且含环境级记忆；未主动调取任何记忆、KB、制作提示或历史评审。context_id 来自 CODEX_THREAD_ID。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": [],
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P06_v001.png",
+  "opened_at": "2026-11-27T14:48:54Z",
+  "reviewed_at": "2026-11-27T14:49:53Z",
+  "evidence": {
+    "method": "tools.view_image 打开完整当前 PNG，随后对照验收文件及其四张授权参考（服装及场景参考亦以缩略拼图查看）",
+    "acceptance": "P06_统一初审验收_现行.json",
+    "bytes": 2504336,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "coordinate_system": "1024×1536 原图像素，左上为原点，bbox=[x1,y1,x2,y2]"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "bbox": [
+        8,
+        10,
+        509,
+        764
+      ],
+      "description": "左至右为未央与短发友人坐在木课桌前；未央嘴角有碎屑，两手收合黄色干脆面袋，短发友人侧望并双手持浅紫手机；板前有三泡。"
+    },
+    {
+      "panel": 2,
+      "bbox": [
+        516,
+        10,
+        1017,
+        764
+      ],
+      "description": "未央在左站起举双手伸懒腰，嘴角仍有屑；短发友人在右侧托腮瞥桌上黄面袋，右窗后是操场远处学生；两泡。"
+    },
+    {
+      "panel": 3,
+      "bbox": [
+        8,
+        773,
+        509,
+        1526
+      ],
+      "description": "左门框和把手可见，短发友人贴门回头；右后未央挎深色书包、侧脸开口，教室桌椅背景，左一独立泡、右两连泡。"
+    },
+    {
+      "panel": 4,
+      "bbox": [
+        516,
+        773,
+        1017,
+        1526
+      ],
+      "description": "短发友人在左闭眼笑，未央从右跟上，二人各抓肩带，走廊沿右方栏杆透入夕光，并向后延伸；上下各两泡。静态画面只清楚呈现笑，不将同格未画第二时相的抿嘴单列失败。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "四格是否将未央和短发友人的身份或衣装交换？",
+      "location": "P1 (20,211)-(505,643)；P2 (532,151)-(985,670)；P3 (66,1022)-(505,1525)；P4 (540,963)-(1011,1524)",
+      "observation": "未央各格维持黑色高马尾及吊在扎发处的金色立体星形发饰；在可见视角的琥珀瞳、分束刘海、红领结、米白麻花开衫与可见的纯深蓝百褶裙符合对应参考用途。友人维持齐下颌紫灰波波、深色蓝灰校服外套、浅色衬衫，第三格清楚露出灰百褶裙。袜鞋未进入视图或被家具遮挡，不能凭自然裁切判错；不把完整身份图的格纹裙和深袜当作本篇服装基准。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "双手、门前站位及过肩方向是否明显错位或不可读？",
+      "location": "P1 (78,480)-(479,698)；P2 (550,61)-(690,330)；P3 (45,1018)-(506,1488)；P4 (546,1206)-(977,1350)",
+      "observation": "未央双手收面袋，友人两手握手机；未央举双臂、手在头顶相叠可读，未发现足以定失败的肢体断裂。第三格短发友人贴门框回头、左侧手到门把，未央位于右后抓背包带；第四格两人沿走廊并排靠近。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "12 条台词逐条核对是否有漏句、字形、大小写或标点偏差？",
+      "location": "P1 #39–41；P2 #42–43；P3 #44–46；P4 #47–50",
+      "observation": "12 条齐全，pocky 均小写；核心字词与句末标点相符。#46 的两组引号及 #47 的引号与验收的弯单引号不一致：#46 第一组为双引号，第二组至少闭引号为双形；#47 显示双引号。",
+      "result": "fail"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "台词是否按规定可读，且每个尾巴落在本格可见发言人头旁？",
+      "location": "P1 #41 (234,585)-(454,750)；P3 #45/46 (230,786)-(507,1101)；P4 #49 (539,1306)-(704,1414)、#50 (794,1296)-(982,1440)",
+      "observation": "四格及每格阅读顺序可读（P3/4 顶部先左后右）。P3 #45 与 #46 融成连泡，只有下泡的尾巴靠近未央头部；P1 #41 尾端落在未央靠桌一侧袖边，P4 #49 与 #50 尾端分别落在两位发言人的上躯干附近，未达硬性头旁要求。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "手机归属、门口先后、书包和右侧夕阳教室/走廊关系是否自洽？",
+      "location": "P1 (415,480)-(475,577)；P2 右窗及桌面；P3 左门与右后背包；P4 (521,906)-(1013,1300)",
+      "observation": "只在第一格明确见短发友人拿手机，后续无手机易手证据。黄色面袋留在课桌区域。右侧夕阳、课桌与黑板延续；门口短发友人先到并回头，未央右后戴深蓝书包，末格未央持续抓带并出现向远处延伸的走廊。此前页面不在授权参考内，不能证实原书包的跨页细节，但本页无相反证据。",
+      "result": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "category": "exact_text",
+      "panel": 3,
+      "coordinates": [
+        269,
+        934,
+        483,
+        1024
+      ],
+      "source_quote_index": 46,
+      "issue": "验收使用‘欢迎收听’和‘欢迎偷听’的弯单引号；图中字词可辨，但第一组双引号，第二组闭合处可见双引号。"
+    },
+    {
+      "category": "exact_text",
+      "panel": 4,
+      "coordinates": [
+        551,
+        805,
+        797,
+        873
+      ],
+      "source_quote_index": 47,
+      "issue": "验收‘要不要重录’使用弯单引号，图上为双引号。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 1,
+      "coordinates": [
+        236,
+        583,
+        454,
+        751
+      ],
+      "source_quote_index": 41,
+      "issue": "泡尾尖约 (261,587)，贴近未央袖边而非头部。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 3,
+      "coordinates": [
+        229,
+        784,
+        507,
+        1103
+      ],
+      "source_quote_index": 45,
+      "issue": "第2条和第3条连泡，尾巴只从第3条下泡引向未央，未满足第2条自身尾巴要求。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 4,
+      "coordinates": [
+        538,
+        1297,
+        981,
+        1439
+      ],
+      "source_quote_index": [
+        49,
+        50
+      ],
+      "issue": "两个下方泡的尾尖分别约 (626,1312) 与 (905,1298)，指到友人衣襟与未央胸前开衫区域，不在可见头部旁。"
+    }
+  ],
+  "outcome": "fail"
+}

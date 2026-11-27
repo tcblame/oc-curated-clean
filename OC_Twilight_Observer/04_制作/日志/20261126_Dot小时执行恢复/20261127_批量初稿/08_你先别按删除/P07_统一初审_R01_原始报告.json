@@ -1,0 +1,170 @@
+{
+  "image_id": "DS20261126-08-P07",
+  "batch_id": "DS20261126-08-P07-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "2659c808278e76479edb324d3271f0f2f1ccbd5b5ce071eae83edd1e05cbb136",
+  "original_bytes": 2683009,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "reviewer": "/root/delete_p07_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b099856-4230-83ea-9de2-c1a18838f0df",
+  "context_evidence": {
+    "CODEX_THREAD_ID": "6b099856-4230-83ea-9de2-c1a18838f0df",
+    "reviewer_context": "本轮独立启动；fork 继承任务对话并可见环境附带的通用记忆摘要，未主动调取任何记忆、历史判定或制作提示；实际证据仅当前图与现行验收及其引用。"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "P07_v001.png",
+  "opened_at": "2026-11-27T14:49:01.420Z",
+  "reviewed_at": "2026-11-27T14:50:03.169319+00:00",
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail",
+  "evidence": {
+    "image_open": "以 view_image 打开 1024×1536 完整现行 PNG，整页目视；SHA256、文件字节及尺寸与现行验收一致。",
+    "acceptance": "P07_统一初审验收_现行.json",
+    "references": [
+      "weiyang4k.png：目视三视图，Git blob 一致，仅作身份/头身/头发依据。",
+      "01_未央擦板服装_v001.png：目视，SHA256 一致。",
+      "02_程栗擦板服装_v001.png：目视，SHA256 一致。"
+    ],
+    "coordinate_system": "原图左上角为 (0,0)，框用 [x1,y1,x2,y2]，近似。"
+  },
+  "observations": [
+    {
+      "panel": 1,
+      "bbox": [
+        7,
+        7,
+        508,
+        761
+      ],
+      "observation": "从人物背后俯见楼梯与远端的晚光；紫灰波波头在左侧栏杆边先行、未回头，右边近处较高的未央抓背包带，远端出口框可见；两条对白。"
+    },
+    {
+      "panel": 2,
+      "bbox": [
+        520,
+        7,
+        1017,
+        761
+      ],
+      "observation": "楼梯中景，程栗左前、背部朝未央而脸轮廓稍朝右，抬右手竖两指；未央在右后迈步并扶包；两条对白。"
+    },
+    {
+      "panel": 3,
+      "bbox": [
+        7,
+        773,
+        508,
+        1529
+      ],
+      "observation": "双人已经在出口，开门外为暖色树和校园步道。程栗回眸小笑，未央侧视程栗；中近景在大腿裁切；两条对白。"
+    },
+    {
+      "panel": 4,
+      "bbox": [
+        520,
+        773,
+        1017,
+        1529
+      ],
+      "observation": "从门内/门边看双人并肩走向外部晚光。程栗头顶有翘起发束，未央左手掌直接搭上她的后脑，右手在身侧竖握亮屏手机；手机似相机界面，预览见亮色景物；未见对白。未央整个后背可见却不见背包或背带。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是不是把未央身份主参的袜子误当本篇服装，或丢失金色绑发件？",
+      "location": "1–4格未央；4格 [751,867,899,1482]",
+      "observation": "黑色外卷高马尾、扎点金色发件均可见，2/3格侧脸与参考轮廓相符，3格可见暖金眼；米白绞花开衫、深蓝素褶裙、白中筒袜、深色低帮鞋与本篇服装一致；未将身份图长黑袜当要求。3格袜鞋自然裁去。",
+      "result": "pass"
+    },
+    {
+      "category": "identity_outfit",
+      "question": "是不是把程栗画成长发或画成与未央同套衣服？",
+      "location": "1–4格程栗；3格 [66,954,261,1220]，4格 [587,900,756,1484]",
+      "observation": "发尾齐下颌、灰紫发与浅紫眼，深蓝西装外套及灰褶裙，白短袜、灰白系带鞋可与未央区分；2格因迈步、视角与透视袜口高度读感略变，但4格清楚是较短白袜。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "阶梯的前后位、扶带、两指和出口的表情是否读得出？",
+      "location": "1格 [155,218,507,759]；2格 [568,162,1015,759]；3格 [63,947,502,1251]",
+      "observation": "1格前左/后右、未央抓带清楚；未直接看到程栗推门动作，画面已先行。2格左前和右后及两指都清楚，躯干仍朝前。3格回眸小笑与双人抵达清楚，步速变化在该裁幅不宜单独断言。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "末格可否读成未央从背后拍到程栗的后脑，而不是摸头加持机？",
+      "location": "4格 [604,870,914,1048]",
+      "observation": "未央左手掌和五指贴在程栗后脑上；右手在画面右外侧，手机位置/画面未显示对准或拍到程栗后脑，预览亮色颜景，快门样图标可见，无发送界面。腾出的持手机手和对方后脑之间不是画面所表达的主要动作。",
+      "result": "fail"
+    },
+    {
+      "category": "exact_text",
+      "question": "逐条字与标点有无替换、少字、加字？",
+      "location": "1–3格六气泡，4格静默",
+      "observation": "按顺序逐字为：明天早点起，别我到了你家门口你还在被窝里吃麦片。｜我吃麦片怎么了？｜看着太可怜。我给你带两个包子。｜肉的？｜素的。｜也行。均符合。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "读序和说话人是否清楚，尾巴是否误指？",
+      "location": "1格 [26,31,500,255]；2格 [550,25,990,185]；3格 [90,833,452,961]",
+      "observation": "三格均短发朋友左上先读、未央右侧略低后读，六尾分别落于各自说话人头部旁或沿同一方向指向头部，无交叉；第4格无气泡。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "由楼梯到校园出口是否通顺，同一场景中的人物随身物是否凭空消失？",
+      "location": "3格 [310,1103,506,1442] → 4格 [728,990,881,1155]",
+      "observation": "晚光、门框、树和教学楼步道连贯；程栗肩包贯穿。未央前3格可见黑色背包，4格未央背面与肩线充分可见，未出现背包、背带或改拎包的迹象，未给出取下动作。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "severity": "blocking",
+      "panel": 4,
+      "coordinates": [
+        606,
+        871,
+        914,
+        1045
+      ],
+      "expected": "未央在后方用手中手机拍下被风吹起头发的程栗后脑，且不发送。",
+      "observed": "左手正在摸程栗后脑；右手持机于身侧，手机屏未见后脑构图，无法读出已拍下后脑。"
+    },
+    {
+      "category": "continuity_regression",
+      "severity": "blocking",
+      "panel": 4,
+      "coordinates": [
+        730,
+        994,
+        883,
+        1155
+      ],
+      "expected": "同一连续行走中的黑背包保持，除非有画面交代改变。",
+      "observed": "未央第3格大黑背包清晰，第4格无遮蔽的后背和肩部无包无带；两手分别摸头及握手机，亦未见改拎。"
+    }
+  ]
+}

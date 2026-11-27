@@ -1,0 +1,159 @@
+{
+  "image_id": "DS20261126-08-P09",
+  "batch_id": "DS20261126-08-P09-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "cdc4013dc4c4ec3293d4ffd52f0a21747f9c9ac6b28239edf4300d0924296bcf",
+  "original_bytes": 2677251,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "reviewer": "/root/delete_p09_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b099865-2e88-83ea-990c-e0e91f6b60e0",
+  "context_evidence": {
+    "CODEX_THREAD_ID": "6b099865-2e88-83ea-990c-e0e91f6b60e0",
+    "scope": "独立子代理；继承环境上下文，无先前审稿作依据；未检索额外资料。"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "P09_v001.png",
+  "opened_at": "2026-11-27T14:49:17Z",
+  "reviewed_at": "2026-11-27T14:50:17Z",
+  "evidence": {
+    "image": "原始整页PNG通过view_image打开；另做第一格原图局部放大以核对手数。",
+    "acceptance": "P09_统一初审验收_现行.json",
+    "references": [
+      "weiyang4k.png",
+      "02_未央早餐衣装_v001.png",
+      "03_友人早餐衣装_v001.png",
+      "01_未央妈妈_v001.png"
+    ],
+    "reference_integrity": "三份SHA-256及一份Git blob均与验收一致。",
+    "coordinate_system": "原图左上为原点，xyxy像素近似范围。"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "description": "第一条满宽横格。未央左坐，黑色星夹高马尾，奶油麻花开衫，眼看画右，包子在嘴边，旁同时有竖持手机（可见背壳）；妈妈穿浅青开衫坐右看左；门框内的灰紫短发朋友在阳台蹲靠紫花盆。"
+    },
+    {
+      "panel": 2,
+      "description": "第二条满宽横格。阳台日光，灰紫短发朋友侧蹲回头，两个空手在已在地面的紫花盆旁，浅蓝卫衣与灰裤明确，单个话泡。"
+    },
+    {
+      "panel": 3,
+      "description": "第三条满宽横格。早餐桌母女仍左未央右妈妈，前者双手捧包子，后者托脸说话；桌上二人之间手机横置，屏有方块按钮；右上妈妈泡，左边略低未央泡。"
+    },
+    {
+      "panel": 4,
+      "description": "第四条满宽横格。杯边近景，左未央拿包，右妈妈倾身微笑并从画面右侧向左推豆浆，四个气泡从高到低交错；不见再递手机。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "三人有串脸、发型错误或服装换回旧装吗？",
+      "location": "格1、3、4未央和妈妈；格1、2友人",
+      "observation": "未央黑高马尾金色星形饰、金棕眼，米色麻花针织浅内搭；妈妈深棕低束发、独立成熟脸、浅青开衫奶白内搭；朋友灰紫齐下颌短发、浅蓝卫衣灰长裤，远景浅灰白鞋，符合相应参考。未央和妈妈下身及友人袜口细节属自然遮挡或远景，不给已确认结论也不计错。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "包和手机是否由未央正常两只手拿？",
+      "location": "格1 x200–350 y207–354",
+      "observation": "可见包子左边手、包子右边手，及独立握手机的另一只手，放大后各组手指和袖口可分辨。",
+      "result": "fail"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "友人有没有放稳花盆再回答，妈妈是不是用左手推杯？",
+      "location": "格1–2花盆；格4 x489–964 y1360–1505",
+      "observation": "友人在格2双手均已离盆且回头，盆底落在阳台地面。格4伸出推杯的是从靠画面左侧的妈妈右肩连出的右臂，另一臂留在桌面；与明确指定左手冲突。",
+      "result": "fail"
+    },
+    {
+      "category": "exact_text",
+      "question": "八条对白是否逐字及标点符合脚本？",
+      "location": "格1–4所有话泡",
+      "observation": "按文本预定的说话人顺序读：我妈以前也做过广播，我想给她听你那段，只听，不外传，行吗？｜行。别转发。｜这姑娘声音挺好听，就是听着有点紧张。｜她紧张的时候比较可爱。｜你当面这么说过吗？｜没有。当面说她会打我。｜那你现在发微信跟她说。｜我傻啊，发微信留证据？。末条本身以问号结束，未见漏字、错字或额外文字。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "布局2×2、格内顺序及泡尾符合指定吗？",
+      "location": "整页；格3 x305–696 y767–938",
+      "observation": "实际四行，每行一格，非两行各两格。格3妈妈泡上缘较高，在右，与未央左泡垂直重叠但可由上缘顺序、发言关联辨明；格4四泡清楚逐级下降。八个泡尾可归属相应说话人，无串线。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "先授权后播完、桌上手机朝妈妈、末格未再递手机可核实吗？",
+      "location": "格1手机；格2话泡；格3 x452–562 y1040–1086；格4桌面",
+      "observation": "格1屏幕背向观者、未见播放动作，格2先明确同意，格3听后评论，格4未见再递。格3屏幕近正对读者而非明显向右边妈妈，且中心为常作停止操作的实心方块按钮，无结束进度或完成态；无法从画面单独确认已播完，至少手机朝向不符。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "panel": "whole_page",
+      "coordinates": [
+        0,
+        0,
+        1023,
+        1535
+      ],
+      "issue": "必须两行、每行两格；现为四条满宽横格。分隔约 y389–397、753–761、1100–1108。"
+    },
+    {
+      "category": "anatomy_position",
+      "panel": 1,
+      "coordinates": [
+        204,
+        212,
+        348,
+        350
+      ],
+      "issue": "未央同时用两手捧包并额外有第三手握手机。"
+    },
+    {
+      "category": "anatomy_position",
+      "panel": 4,
+      "coordinates": [
+        491,
+        1355,
+        953,
+        1510
+      ],
+      "issue": "妈妈实际从右肩伸右臂推杯，非要求左手。"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 3,
+      "coordinates": [
+        451,
+        1039,
+        563,
+        1087
+      ],
+      "issue": "桌上横放手机的屏朝读者，不明确朝右侧妈妈；方块图示也没有清楚表现播完。先征得同意的事件顺序本身成立。"
+    }
+  ],
+  "outcome": "fail"
+}

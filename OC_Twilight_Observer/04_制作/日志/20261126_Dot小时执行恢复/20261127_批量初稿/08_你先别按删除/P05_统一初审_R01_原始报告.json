@@ -1,0 +1,120 @@
+{
+  "image_id": "DS20261126-08-P05",
+  "batch_id": "DS20261126-08-P05-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "2102db214f0a159ecb11937c59e0a367eb3274030cf559765f836fc853cb5d2c",
+  "reviewer": "/root/delete_p05_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b099846-ed88-83ea-8dd6-495f050da0df",
+  "context_evidence": "独立分派；运行环境 CODEX_THREAD_ID；仅查阅当前图、验收和批准参考，未查看既有审稿或提示词。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "P05_v001.png",
+  "opened_at": "2026-11-27T14:48:44Z",
+  "reviewed_at": "2026-11-27T14:49:39Z",
+  "evidence": {
+    "open_method": "tools.view_image, full current original PNG",
+    "bytes": 2389722,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "acceptance": "P05_统一初审验收_现行.json",
+    "approved_references": [
+      "/workspace/scratch/4456b5005361/weiyang4k.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/02_程栗擦板服装_v001.png",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/03_夕阳教室空景_v001.png"
+    ],
+    "coordinate_system": "image pixels, x/y from upper-left; bounds [x1,y1,x2,y2]"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "observation": "左上：未央坐在左侧，右掌已从手机松开；右侧短发朋友持手机，屏幕可见音频波形，两个气泡在未央上方。"
+    },
+    {
+      "panel": 2,
+      "observation": "右上：未央左侧脸，短发朋友正面抬眼，手里仍握手机；较长气泡在朋友上方，简短答复在左下。"
+    },
+    {
+      "panel": 3,
+      "observation": "左下：两人中景，短发朋友看向未央，右手把可见 U 盘向右侧外套兜收；未央闭眼点头，手留桌上。"
+    },
+    {
+      "panel": 4,
+      "observation": "右下：两张脸近景，朋友伸食指指向未央脸颊上橙黄色粉点，未央微笑；三只气泡从高到低。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否有可见身份或课内服装串人、变色、换款？",
+      "location": "P1–P4；尤其 P3 两人上装与桌下裙摆",
+      "observation": "未央始终是黑色高马尾、金色立体发夹、可见时为琥珀瞳，米白开衫、白领红蝴蝶结，P3 深蓝褶裙。朋友的齐下颌紫灰短波波、深蓝灰校服外套、浅衬衣和 P3 灰褶裙与批准整身图一致。两人鞋袜均未入镜，不判错。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "递接是否双重持机、错手，U盘是否进本人右兜，或指脸时手指不成立？",
+      "location": "P1 (96,575)-(360,751)，P3 (279,1231)-(402,1360)，P4 (727,1170)-(878,1336)",
+      "observation": "P1 未央伸开右掌无接触，友人独持手机；P3 友人用右手把 U 盘收入自己右侧外套口袋，P4 指尖在粉末一侧脸前、未央未抬手擦；未见明显多肢或左右错置。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "九条对白及标点是否与验收逐字一致？",
+      "location": "P1–P4 全部九泡",
+      "observation": "顺读：交这个版本吧，开头加句提示就行。／交不交、交哪个版本，你定。／不剪了。开头加一句‘本期开头有意外’，其他不动。／行。／你别外传。／知道。／你脸上有东西。／这叫生活感。／这叫邋遢。未发现缺字、错字或多加对白。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否从上至下易读、且每个尾尖都在可见说话人头部旁？",
+      "location": "P1–P4；P4 第三泡尾尖约 (910,1341)",
+      "observation": "四格排布与泡序明确，首八泡尾尖可定位到对应头部附近；P4 末泡轴向仍可推断是朋友，但尾尖落在她抬起的深色衣袖上，明显在脸／下颌以下，不满足头旁位置要求。",
+      "result": "fail"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "环境、人物相对位置、手机／U 盘、现场声与设备声是否相互矛盾？",
+      "location": "P1–P4，尤其 P1 手机界面、P3 右兜、P4 粉末",
+      "observation": "四格保持左未央右朋友及右窗夕照、绿黑板与木课桌；P1 手机为静止波形及播放按钮，P2 朋友持机抬眼，P3 转至收 U 盘，P4 指向未央脸颊可见粉点。没有设备声音冒作人物台词；翻看、停播等瞬时过程未直接画出，不构成相反动作。",
+      "result": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "severity": "hard",
+      "panel": 4,
+      "coordinates": [
+        880,
+        1313,
+        944,
+        1401
+      ],
+      "tail_tip": [
+        910,
+        1341
+      ],
+      "description": "第三泡「这叫邋遢。」的尾尖落在短发朋友的深蓝袖管上而不是可见头部旁；说话人虽可推断，但与本格明确尾尖规则不符。"
+    }
+  ],
+  "outcome": "fail"
+}
