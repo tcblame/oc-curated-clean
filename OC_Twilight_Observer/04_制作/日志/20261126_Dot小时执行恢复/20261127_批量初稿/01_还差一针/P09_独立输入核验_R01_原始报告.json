@@ -1,0 +1,131 @@
+{
+  "image_id": "DS20261126-01-P09",
+  "batch_id": "DS20261126-01-P09-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "2517117e1f9c52913a99d0a6bc4c9fedfc8fc859cf2112a7cce040ae326fe3f6",
+  "reviewer": "/root/tailor_p09_input_clean_audit",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09b545-22a0-83ea-9564-94e26581b0ee",
+  "context_evidence": {
+    "assignment": "Sole independent initial audit; full image opened directly via view_image; acceptance and exact approved references only; no history or prior verdict used as evidence.",
+    "shell_thread_env": "CODEX_THREAD_ID"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T16:52:27Z",
+  "reviewed_at": "2026-11-27T16:53:08Z",
+  "evidence": {
+    "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/P09_v001.png",
+    "original_bytes": 2165254,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/P09_统一初审验收_现行.json",
+    "approved_references": [
+      {
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "role": "仅未央v002完整身份、头身、发夹马尾",
+        "verified": true,
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_01/02_未央校服全身_v002.png",
+        "role": "未央本篇藏蓝校服外套和直筒校裤、白短袜和黑低帮布鞋",
+        "verified": true,
+        "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd"
+      }
+    ],
+    "coordinate_convention": "原图 1024×1536，左上为原点，bbox=[x1,y1,x2,y2]，目测近似"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    {
+      "panel": 1,
+      "observation": "上格荧光灯冷白，左边冷柜多层甜点。未央朝左斜站在过道，右手举透明包装白袜，左手捏米色肩包带，头至黑鞋完整入画。"
+    },
+    {
+      "panel": 2,
+      "observation": "下格收银台近景，未央低眼微笑捏米色包口，白衬衫折在里面；台面左起包装白袜、两盒焦糖布丁，后有玻璃夜景与暖色光。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "两格是未央且服装使用本篇版本？",
+      "location": "上格脸发与全身 (460,19)-(655,794)；下格脸发与躯干 (500,812)-(854,1220)",
+      "observation": "琥珀眼、黑色刘海和高马尾、马尾根金星，与身份图一致；藏蓝金扣外套、直筒校裤、白短袜与黑色低帮系带鞋与服装图一致。页图露出白内搭领，服装图领口不同；验收未限定内搭，且包内另有折叠的白衬衫。下格腿鞋被收银台自然裁切。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "首格是中景且袜子在未央右手，下格护包动作正确吗？",
+      "location": "上格 (352,19)-(669,794)；下格 (548,1207)-(851,1370)",
+      "observation": "画面左侧拿袜子的手连向未央自身右臂；左手捏肩带。下格手腕和抓包动作可读，未见明确多指或断肢。首格却完整收录头、两脚和脚下地面，实际是全身景而非规定中景。",
+      "result": "fail"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否误加对白、旁白或独立招牌字？",
+      "location": "两格全画面；上格右侧商品包装 (903,92)-(1012,780)",
+      "observation": "无旁白、对白、独立招牌；货架商品有极小装饰性拟字，不是独立标牌或剧情文本。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否多出气泡，读序是否正确？",
+      "location": "整页与横向分格 (8,801)-(1015,812)",
+      "observation": "无气泡，两格单列，上至下，分隔明确。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "冷柜能否直接读成两个布丁空位；结账道具和夜景是否承接？",
+      "location": "上格冷柜 (133,223)-(281,299)；下格台面 (128,1247)-(868,1499)、玻璃 (94,814)-(884,1286)",
+      "observation": "相邻布丁右方有多个透明斜隔板或托口，能读出空货位，但其边界不够明确，无法稳定地数为恰好两位。下格白袜与两盒布丁并排，米色袋口露出折白衬衫，两手捏包口两侧；窗外深蓝夜色，台面暖光。",
+      "result": "uncertain"
+    }
+  ],
+  "issues": [
+    {
+      "panel": 1,
+      "category": "anatomy_position",
+      "bbox": [
+        352,
+        19,
+        669,
+        795
+      ],
+      "status": "confirmed",
+      "observation": "规定中景，实为从头到脚的全身构图。"
+    },
+    {
+      "panel": 1,
+      "category": "continuity_regression",
+      "bbox": [
+        133,
+        223,
+        281,
+        299
+      ],
+      "status": "uncertain",
+      "observation": "透明分隔及托口未明确限定恰好两个布丁空位。"
+    }
+  ],
+  "outcome": "fail"
+}
