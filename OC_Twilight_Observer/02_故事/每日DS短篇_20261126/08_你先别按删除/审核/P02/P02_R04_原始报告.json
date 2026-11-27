@@ -1,0 +1,115 @@
+{
+  "batch_id": "DS20261126-08-P02-B01",
+  "round": 4,
+  "reviewer": "no_delete_p02_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v004",
+  "image_sha256": "a1174ec4dcb3f77c568d9f6dfac6fdcb263cb76dcf0dd67eefdf8f096b6be411",
+  "context_id": "6b08cde1-9c3c-83ea-955c-762466a900d2",
+  "context_evidence": "从本审图线程命令实际读取 CODEX_THREAD_ID；未查旧审图或制作提示词。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": null,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P02_v004.png",
+  "reviewed_at": "2026-11-27T00:25:11.714Z",
+  "evidence": {
+    "width": 1024,
+    "height": 1536,
+    "bytes": 2286166,
+    "method": "sha256sum、identify、stat；tools.view_image 实开全页，同一函数调用采集 UTC；另开批准对照及当前图P2台词与P3手部放大，坐标按原图左上原点。",
+    "reference_paths": [
+      "ds20261126_08/P02_验收.json",
+      "ds20261126_08/独立审图回执字段.json",
+      "ds20261126_08/P01_v003.png",
+      "/workspace/scratch/4456b5005361/weiyang4k.png",
+      "ds20261126_09/01_未央擦板服装_v001.png",
+      "ds20261126_09/02_程栗擦板服装_v001.png",
+      "ds20261126_09/03_夕阳教室空景_v001.png"
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    {
+      "panel": 1,
+      "text": [
+        "……然后呢，让我们把目光投向——"
+      ],
+      "observation": "左上录音框(x100–424,y54–263)有录音标签和由平稳转骤密的波形，白引线从框左边折向未央可见耳塞(x113,y486)，未落向右侧闭嘴朋友。未央持紫手机，机底可见唯一白插头(x210,y725)，线垂至画外；U盘独立在右侧桌面，零食袋在左。"
+    },
+    {
+      "panel": 2,
+      "text": [
+        "校稿念错行，把下一段标题念进去了。",
+        "卡壳之后我又假装这是节目效果，即兴说了一段‘生活就像随机播放”，越说越乱。最后三分钟全是车祸。"
+      ],
+      "observation": "先上短泡后下长泡；上泡尾向右下至朋友右上发区(x965,y370)，下泡尾向右下至朋友脸侧(x867,y507)，无交叉、无归给未央。长泡右引号明显为双弯号 ” 而非应有单弯号 ’。手机波形承载设备声响，无新角色拟声泡；不能仅凭波形逐一辨认瓶响与咳嗽。未央从画面左侧伸出的右拇指压住暂停键左缘，耳塞与颈前白线可见，机底唯一白插头延伸下出格；本格没露桌面，不能把未见U盘判丢失。"
+    },
+    {
+      "panel": 3,
+      "text": [
+        "那你打算怎么办？",
+        "删了重录，省得明早传错版本。"
+      ],
+      "observation": "高处问泡尾落向左侧未央，较低答泡尾落向右侧朋友。朋友右手由其近侧袖口向左下伸，指尖与手机右上沿有清楚桌面细缝；放大未见触屏。未央可见侧白耳塞、白线与手机底唯一插头；U盘单独在右侧桌面。"
+    },
+    {
+      "panel": 4,
+      "text": [
+        "哎——你先别按删除。",
+        "你让我听完再决定。"
+      ],
+      "observation": "上泡尾落向未央发髻，次泡尾落向未央头部右缘。未央握手机平贴桌面，机身右侧运动线交代横移；朋友的手退回、双臂交叉，视线偏向手机，眉眼有不耐，无重影。耳塞侧线部分被袖遮挡，桌面白线回到唯一机底插头，U盘与手机分离。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否串人、换装、误加红结？",
+      "location": "四格人物发眼与领口；P01及批准人设图",
+      "observation": "未央持续黑色高马尾、金色发饰、琥珀眼、奶油绞花开衫与浅色衬衫；遵循本页不戴红结口径。朋友紫短发、灰深西装浅衬衫，未串换；下装多因取景未露。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "暂停、未触、横移收手是否三个不同瞬间？",
+      "location": "P2 (740,700)、P3 (210,1415)、P4 (630,1410)/(900,1300)",
+      "observation": "右拇指贴暂停键；短发朋友伸右手而食指与手机有缝；末格未央握机，朋友已抱臂。没用手部重影混合三拍。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "七句逐字及标点是否与验收完全相同？",
+      "location": "P2 长泡第3行‘播放’后约(852,254)",
+      "observation": "其余六句可读且对照一致；P2长句左弯单引号‘，但播放后实画右弯双引号”，放大可见两笔；要求为右弯单引号’。",
+      "result": "fail"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "录音是否误归闭嘴人？P2两泡能否读对顺序和归属？P3、P4尾巴是否误指？",
+      "location": "P1录音框至耳塞；P2上、下泡双尾；P3、P4四个泡尾",
+      "observation": "录音框实连耳塞；P2短句在上且双尾都在右边朋友头区，长句在下，尾尖未交叉；P3一左一右，P4两尾向左侧同一人。P2泡缘接近但上下和轮廓可辨。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "有线耳机、入机接头、U盘和教室是否断戏？",
+      "location": "P1机底(210,725)，P2(738,795)，P3(221,1504)，P4(743,1505)及各格桌面/窗位",
+      "observation": "四格都见未央耳塞/白线和手机唯一白色入机头，有些连续线段被手袖或画框遮住。P1/P3/P4右侧桌面独立U盘，P2为无桌面半身近景。紫手机、零食袋及右窗夕阳绿黑板和P01接续。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail",
+  "required_correction": "只将P2第二泡‘生活就像随机播放”中的右双引号改成右弯单引号’，保留其后的中文逗号和两条泡尾。"
+}
