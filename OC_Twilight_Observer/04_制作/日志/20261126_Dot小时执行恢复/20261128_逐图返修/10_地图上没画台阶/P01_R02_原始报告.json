@@ -1,0 +1,199 @@
+{
+  "reviewer": "map_p01_repair_r2",
+  "reviewer_role": "independent_reviewer",
+  "batch_id": "DS20261126-10-P01-B01",
+  "round": 2,
+  "image_version": "v002",
+  "image_sha256": "3687db68c69b7c3604747e3804c9f39cbf7280dfc1f06bec57b84480a4cc85eb",
+  "context_id": "6b09dd7b-df98-83ea-a25b-1b00e27840ce",
+  "context_evidence": "同次工具调用读得 CODEX_THREAD_ID，并用 tools.view_image 打开整幅 PNG。",
+  "context_mode": "forked_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/P01_v002.png",
+  "opened_at": "2026-11-27T19:44:00Z",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "evidence": {
+    "bytes": 2550129,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "acceptance_file": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/P01_v002_逐格验收.json",
+    "coordinates": "原图左上为原点，像素坐标近似"
+  },
+  "outcome": "fail",
+  "observations": [
+    {
+      "panel": 1,
+      "identity_outfit": "(150,252)星夹高马尾、米白开衫、浅灰裤；(420,281)紫灰短发、灰紫外套深裤；可见白袜深鞋。",
+      "anatomy_position": "朋友居把手后，未央在前侧回头，双手位置自然。",
+      "exact_text": "(140,107) 这车驾龄比咱俩加起来都大吧。；(386,102) 能转就行。；(396,179) 你看路。逐字及句号匹配。",
+      "balloons_reading": "长句左上，第二句右上且顶缘约低32px，第三句在其正下；三尾约(110,216)、(453,247)、(385,251)分别到未央及朋友两侧，第二尾绕过第三框不穿字。",
+      "continuity_regression": "学校铁门、旧折叠车及三只大小不同纸箱有交代。"
+    },
+    {
+      "panel": 2,
+      "identity_outfit": "同一星夹高马尾、米白开衫和紫灰短发、灰紫外套，近景自然不见鞋袜。",
+      "anatomy_position": "未央在(740,369)和(775,375)两手托举手机，与指定右手举起的动作不符；朋友两手握把。只露把手，不能从该裁切独立确认车头偏转。",
+      "exact_text": "(770,93) 前方直行三百米，右转。；(921,229) 举那么高干什么，又没下雨。；(633,230) 信号不好。逐字及标点匹配。",
+      "balloons_reading": "导航框首位明确；短发朋友框右侧顶约150，未央框左侧顶约182，但两句主文字中心在同高，左侧短句会抢读。人物尾分别到(954,341)、(645,312)且归属对。导航尾(764,260)对准手机上缘(765,264)，有细小间隙。",
+      "continuity_regression": "同样的旧车把手，车斗及纸箱自然裁出。蓝色右折箭头明确；双手举机与指定画面不合。"
+    },
+    {
+      "panel": 3,
+      "identity_outfit": "(178,966)星夹高马尾及米白开衫浅灰裤、(399,1031)紫灰齐下颌发及灰紫外套深裤，边缘裁切不判缺失。",
+      "anatomy_position": "二人窄巷侧面，未央举机面向前，朋友扶把看向她；轮子朝向非完全一致，有偏斜感。",
+      "exact_text": "(352,904) 跟避雷针似的。逐字及句号匹配。",
+      "balloons_reading": "单框，尾约(360,999)到朋友头部左上，无跨栏。",
+      "continuity_regression": "三箱仍为后大、前两个较小；旧折车重复。"
+    },
+    {
+      "panel": 4,
+      "identity_outfit": "两女孩装束连续；(604,1158)阿姨低髻、茶色开衫青灰裤、黑袜棕鞋，仅此格出现。",
+      "anatomy_position": "阿姨在门槛前择豆角，鞋边红袋；未央持机，朋友推车，晾衣杆在头顶。",
+      "exact_text": "(782,967) 直行五十米，到达目的地附近；逗号匹配，词末无句号。",
+      "balloons_reading": "唯一蓝框的尾约(733,1067)指向手机顶部(732,1073)而非人物，中间见小间隔；没有实际连上机身。",
+      "continuity_regression": "同一风格车架及三箱，窄巷位置自然延续。"
+    }
+  ],
+  "issues": [
+    {
+      "panel": 2,
+      "category": "anatomy_position",
+      "location": [
+        713,
+        326,
+        797,
+        440
+      ],
+      "outcome": "fail",
+      "observation": "两只手都在托握同一支手机，而验收指定未央右手举起导航。"
+    },
+    {
+      "panel": 2,
+      "category": "balloons_reading",
+      "location": [
+        538,
+        150,
+        1015,
+        341
+      ],
+      "outcome": "uncertain",
+      "observation": "朋友气泡顶缘更高约32像素，但两句主文字中心几乎齐平，第三句在左，不能排除按同排左至右先读回应。"
+    },
+    {
+      "panel": 2,
+      "category": "balloons_reading",
+      "location": [
+        755,
+        251,
+        774,
+        271
+      ],
+      "outcome": "fail",
+      "observation": "设备语音尾指向正确手机但与机身留细隙，未达到文字规定的尾到机身。"
+    },
+    {
+      "panel": 4,
+      "category": "balloons_reading",
+      "location": [
+        724,
+        1058,
+        741,
+        1078
+      ],
+      "outcome": "fail",
+      "observation": "蓝尾指向正确手机但尖端在机身上方收住，未连到机身。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "P1第二尾是否误连第三框或另一角色？",
+      "location": [
+        367,
+        117,
+        491,
+        253
+      ],
+      "observation": "外绕到朋友头像右侧，第三尾独立落在其左侧。",
+      "result": "pass"
+    },
+    {
+      "question": "P2去掉依赖语意，能否无歧义先读朋友再读未央？",
+      "location": [
+        538,
+        150,
+        1015,
+        341
+      ],
+      "observation": "框顶支持规定顺序，文字中心高度与左短右长并排造成逆读风险。",
+      "result": "uncertain"
+    },
+    {
+      "question": "P2是否只由未央右手举机？",
+      "location": [
+        704,
+        329,
+        797,
+        441
+      ],
+      "observation": "两腕分别从自己的两只米白袖口出来，双手均接触手机。",
+      "result": "fail"
+    },
+    {
+      "question": "P2及P4的尾是落到同一手机机身，还是仅指向？",
+      "location": [
+        [
+          755,
+          251,
+          774,
+          271
+        ],
+        [
+          724,
+          1058,
+          741,
+          1078
+        ]
+      ],
+      "observation": "两格均指向手机而非人物，但端点收在机身之前。",
+      "result": "fail"
+    },
+    {
+      "question": "P3是否漏箱或尾误指未央？",
+      "location": [
+        216,
+        839,
+        474,
+        1300
+      ],
+      "observation": "后大前二共三箱；尾收于紫灰短发头部旁。",
+      "result": "pass"
+    },
+    {
+      "question": "P4附近后二字是否多句号？",
+      "location": [
+        853,
+        949,
+        962,
+        983
+      ],
+      "observation": "末尾停在近，无附加标点。",
+      "result": "pass"
+    }
+  ],
+  "reviewed_at": "2026-11-27T19:44:32Z"
+}
