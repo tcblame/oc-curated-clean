@@ -1,0 +1,150 @@
+{
+  "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
+  "reviewer": "/root/recorder_stairs_initial_full",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09cfd2-74bc-83e9-9422-fd78fbb84003",
+  "context_evidence": "独立分派的子代理；可见继承会话与环境记忆摘要，未检索记忆、旧审或生成提示；未见旧审结论。只打开交付 PNG 和现行验收文件。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T18:45:46Z",
+  "reviewed_at": "2026-11-27T18:46:09Z",
+  "evidence": {
+    "image_filename": "04_教学楼楼梯_v001.png",
+    "acceptance_filename": "A04_统一初审验收_现行.json",
+    "open_method": "tools.view_image (full PNG); opened_at is the immediately following UTC shell timestamp",
+    "sha256_verified_against_acceptance": true,
+    "original_bytes": 2606619,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "coordinate_origin": "top_left",
+    "coordinate_format": "[x1,y1,x2,y2] in pixels",
+    "source_page": 7,
+    "approved_references": []
+  },
+  "focus": "continuity_regression",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "左上露出上层台阶和成组竖栏杆；近景可见宽台阶，左侧扶手有明确转折，中段有平台和下一段下行阶梯。",
+    "室内是暗梯、墙体及顶灯；带玻璃上窗与双门框的出口将其与室外区分。门槛外见铺装小路、植被和教学楼外墙，晚光由出口投向台阶及内墙。",
+    "左栏杆至右墙之间留出未遮挡的阶梯与平台空间，可以在前景右后与中远景左前布置错位通过的学生。全景无人、无对白。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "画面中是否误入人物、局部身影或任何服装？",
+      "location": {
+        "bbox": [
+          0,
+          0,
+          1023,
+          1535
+        ]
+      },
+      "observation": "扫视前后楼梯、门洞和室外路面均未见人物或服装；栏杆和树叶投影属于环境。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "有无错入人物导致人体或站位问题？空景有无实际容纳前后错位的位置？",
+      "location": {
+        "bbox": [
+          300,
+          735,
+          1015,
+          1410
+        ]
+      },
+      "observation": "无人，无人体可验；右侧近阶与左侧中后阶之间存在清楚的前后层次及可通行面。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "exact_text",
+      "question": "门窗、墙面或阶梯是否出现不应有的对白、字形或标识？",
+      "location": {
+        "bbox": [
+          0,
+          0,
+          1023,
+          1535
+        ]
+      },
+      "observation": "未见文字或对白，亦无需逐字比对的内容。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否出现气泡、尾巴或拟声布局干扰空景？",
+      "location": {
+        "bbox": [
+          0,
+          0,
+          1023,
+          1535
+        ]
+      },
+      "observation": "未见气泡、尾巴或拟声，无阅读顺序要素。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "台阶、栏杆转折和向出口下行的路线是否连贯？门外小路是否被误读为室内？学生能否前后错位放置？",
+      "location": {
+        "bbox": [
+          0,
+          0,
+          1023,
+          1535
+        ],
+        "detail_bboxes": [
+          [
+            0,
+            0,
+            351,
+            580
+          ],
+          [
+            0,
+            565,
+            489,
+            1090
+          ],
+          [
+            327,
+            760,
+            876,
+            1055
+          ],
+          [
+            449,
+            312,
+            777,
+            718
+          ]
+        ]
+      },
+      "observation": "上层梯段与栏杆在左上独立可读；近梯、扶手折线、平台、远梯及门槛构成连续下行方向，门框和门槛后才出现外墙、树木和外小路。左侧扶手旁可作先行位置，右侧靠近镜头的台阶可作追随位置。未提供已批准参考，判断限于现行验收锚点。",
+      "result": "pass"
+    }
+  ],
+  "issues": [],
+  "outcome": "pass"
+}
