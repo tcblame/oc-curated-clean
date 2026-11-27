@@ -1,0 +1,86 @@
+{
+  "batch_id": "DS20261126-10-FRIEND-A-OUTFIT-B01",
+  "round": 1,
+  "reviewer": "steps_friend_r1",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v001",
+  "image_sha256": "386f81065b597afaa1a42a15cadbb23f344227d9c3973d5440852d025a0536ed",
+  "context_id": "6b09363a-e9d4-83ea-adde-40f30ef0e0e8",
+  "context_evidence": "首次整图实开同一 functions.exec 内用 shell printf 读取 CODEX_THREAD_ID，有环境上下文继承但未读取历史审图、制作者提示词、记忆文件或 KB。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/02_友人推车衣装_v001.png",
+  "reviewed_at": "2026-11-27T07:50:24.398Z",
+  "evidence": {
+    "dimensions": "1024×1536 PNG，RGB 8 位",
+    "bytes": 1326576,
+    "method": "同一 functions.exec 中 new Date().toISOString() 取 UTC，file 核尺寸，wc -c 核字节，sha256sum 核摘要，tools.view_image 打开两张原图全幅；以下坐标为左上原点的近似像素范围。",
+    "related_paths": [
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/02_友人推车衣装_验收.json",
+      "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/独立审图回执字段.json",
+      "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png"
+    ],
+    "coordinates": {
+      "hair_face": "x398–625,y27–249；对照 N025 末格右人 x638–817,y1173–1349",
+      "reference_proportions": "对照 N025 第二格右人 x664–788,y621–1074",
+      "outerwear": "x307–702,y242–750",
+      "trousers": "x340–646,y718–1372",
+      "left_hand": "x326–381,y743–839",
+      "right_hand": "x642–690,y740–836",
+      "left_sock_shoe": "x308–417,y1364–1501",
+      "right_sock_shoe": "x516–681,y1364–1496"
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "identity_outfit",
+  "observations": [
+    "发长在颌线附近，灰紫斜分短波波、眼鼻口与脸型及头身观感与 N025 画右一致；新角度不改变身份辨识。",
+    "灰紫轻薄拉链外套搭深炭灰直筒长裤；左右白短袜可见，两只深灰同型低帮系带鞋均完整，无可辨品牌字样或独立徽记，侧面明暗条为鞋面拼接造型。",
+    "双手空、双脚着地、人物全身和鞋底外缘均在画内；仅中性背景及接地影。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否串成画左人物、偏离画右身份，或外套/裤袜鞋的规定有缺项？",
+      "location": "当前 x398–625,y27–249；x307–702,y242–1501；对照末格右人及第二格右人",
+      "observation": "当前为灰紫斜分齐颌短波波，面部和比例与对照画右吻合；无画左高马尾或星夹；灰紫拉链薄外套、深直筒长裤、两条白短袜边及同型深灰低帮运动鞋可逐项识别，无可辨商标。",
+      "result": "pass"
+    },
+    {
+      "question": "是否裁脚、浮脚、手被遮挡或持物，或出现肢体错接？",
+      "location": "手 x326–381,y743–839 与 x642–690,y740–836；鞋袜 x308–417、x516–681,y1364–1501",
+      "observation": "两只手从各自袖口接出并自然下垂，轮廓清楚且空手；两鞋袜不互遮，鞋底边界完整，双鞋接地有连续阴影支撑。",
+      "result": "pass"
+    },
+    {
+      "question": "要求无字，是否混入对白字、标签字或伪字？",
+      "location": "整幅 1024×1536，重点 x480–570,y245–738 衣襟及 x308–681,y1381–1501 双鞋",
+      "observation": "全幅没有可辨文字；衣襟细线属拉链，双鞋细线属鞋带与拼片。",
+      "result": "pass"
+    },
+    {
+      "question": "是否存在空泡、尾巴或读序残留？",
+      "location": "整幅画面，尤其头肩两侧留白",
+      "observation": "无对白框、气泡或指向尾巴，无读序要素。",
+      "result": "pass"
+    },
+    {
+      "question": "是否误继承原场景、原服装、原站姿或其他人物/道具？",
+      "location": "全幅及轮廓外留白；对照仅核右人身份",
+      "observation": "单人为近正面自然立姿，与对照侧向交会/站立不同；原针织外衣、裙、靴与走廊均未复现，无其他人物和道具。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
