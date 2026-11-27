@@ -1,0 +1,230 @@
+{
+  "batch_id": "DS20261126-05-P06-B01",
+  "image_id": "DS20261126-05-P06",
+  "round": 1,
+  "reviewer": "laundry_p06_initial_full",
+  "reviewer_role": "independent_reviewer",
+  "context_id": "6b096df9-b470-83ea-a5e2-4264270470d3",
+  "context_evidence": "独立分配的子代理首轮；CODEX_THREAD_ID 由同次全图打开调用内的 printenv 取得；继承对话包含环境摘要、任务和验收输入路径，不含先前评审",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "image_version": "v001",
+  "image_sha256": "f75aab06b7c949840cfe6a5aaee7141fbba433d76f78ad926afd29025df7e21c",
+  "original_bytes": 2339767,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "opened_image": true,
+  "opened_at": "2026-11-27T11:48:15Z",
+  "reviewed_at": "2026-11-27T11:49:33Z",
+  "evidence": [
+    {
+      "tool": "tools.view_image",
+      "file": "P06_v001.png"
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "01_未央宿舍衣装_v001.png"
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "02_友人宿舍衣装_v001.png"
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "03_周韵_v002.png"
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "05_洗衣房空景_v002.png"
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "../../weiyang4k.png"
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "/tmp/p06full1.png"
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "/tmp/p06full3.png"
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "/tmp/p06full4.png"
+    },
+    {
+      "tool": "tools.exec_command",
+      "file": "P06_统一初审验收_现行.json",
+      "action": "cat；同次 date -u、printenv CODEX_THREAD_ID、stat、sha256sum、identify 记录；后续 convert 对当前原图作局部放大，不修改原图"
+    }
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "coordinate_system": "原图像素 [左,上,右,下]；左上原点",
+  "observations": [
+    {
+      "panel": 1,
+      "bbox": [
+        10,
+        13,
+        507,
+        764
+      ],
+      "identity_outfit": "左友人灰紫波波、灰绿卫衣、深灰裤，足部出框；右未央金星高马尾下垂、米白开衫、藏蓝裤、白袜、深灰鞋。",
+      "anatomy_position": "朋友 (187–239,325–381) 空手指向后排实物机器方向，未央 (331–380,297–340) 笑摆手，另一手支台。人物与物件接触合理；滚筒在 (246–321,290–387)，P1 转动感弱于 P4。",
+      "exact_text": "三条逐字为「看洗衣机啊。」「万一有人想动你的桶呢。」「快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。」无额外字幕。",
+      "balloons_reading": "第一泡通过短连桥合入第二泡，第二尾在 (171,237) 抵友人头右侧，第三尾在 (358,231) 指未央。可依同侧分组读对，但第三泡顶与首行更高，不满足明写的从上到下顺序；第一泡无独立落头旁的尾。",
+      "continuity_regression": "左奶白篮与橘袋同归友人，右蓝灰篮 (453–507,391–485) 在未央旁；窗、后墙滚筒+方门机、塑料椅与右桌对应空景。"
+    },
+    {
+      "panel": 2,
+      "bbox": [
+        519,
+        13,
+        1015,
+        764
+      ],
+      "identity_outfit": "友人发型、灰绿帽衫、深灰束口裤、白袜浅灰鞋连续；未央金星、垂马尾、米白开衫藏蓝裤和可见白袜深灰鞋连续。",
+      "anatomy_position": "弯身手在 (753–821,467–525) 与整橘接触，橘 (778–820,501–540) 落膝；另一手臂夹稳奶白篮。未央坐椅，鞋被自然切边。",
+      "exact_text": "一泡「留着这个。这个最甜。」逐字对；无额外字幕。",
+      "balloons_reading": "单泡 (698,39) 至尾尖约 (766,175)，指向左侧友人头旁，无顺序歧义。",
+      "continuity_regression": "友人的橘袋仍挂在奶白篮侧；镜头截取放橘瞬间，不单凭袋中未展示其他橘判错；蓝灰篮仍留在未央旁右桌。"
+    },
+    {
+      "panel": 3,
+      "bbox": [
+        10,
+        776,
+        507,
+        1525
+      ],
+      "identity_outfit": "左门内外边缘的友人背影保持发型、卫衣、裤袜鞋，周韵黑后低马尾、浅藕外套、灰蓝长裤、米袜黑鞋；未央仍是宿舍衣装，足部自然切边。",
+      "anatomy_position": "左 (22–88,941–1312) 友人背向出门；周韵左望，橘瓣举到唇边 (184–205,1083–1100)；未央手从身体右侧落到膝橘左上，与另一手同围 (352–419,1254–1305)，未见切手错位。",
+      "exact_text": "两泡「你朋友真好。」「还行吧。」逐字对；无额外字幕。",
+      "balloons_reading": "左泡较高，尾尖 (235,978) 指周韵；右泡较低，尾尖 (405,985) 指未央，顺序及归属明确。",
+      "continuity_regression": "友人挎原奶白篮，右侧有橘袋露角；周韵手中的果瓣与未央膝上完整橘明确不同。右桌不在此取景中，不把被裁的蓝灰篮记丢失。"
+    },
+    {
+      "panel": 4,
+      "bbox": [
+        519,
+        776,
+        1015,
+        1525
+      ],
+      "identity_outfit": "未央独坐画面，金星与高马尾、米白开衫、白内搭、藏蓝裤连续，袜鞋为自然裁切。",
+      "anatomy_position": "未央松弛坐姿，头朝后排滚筒，手拢住膝橘 (753–828,1254–1303)，有前后景；后排滚筒 (688–807,1030–1178) 玻璃见转动模糊。",
+      "exact_text": "无对白、字幕或额外可读文字；但显示窗 (744–773,1039–1051) 无可辨数字，倒计时看不出来。",
+      "balloons_reading": "无泡与尾巴，符合收尾静默。",
+      "continuity_regression": "同橘、同右桌蓝灰篮、同窗光与后排机组合；友人已离开，周韵未在此选景中可见，不能独立据此判消失。整页明确要求 2/2，右下格按该布局核对，不将 shot 标签「收尾通栏」判为独立缺陷。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "首格是不是仅仅可自然先读左侧连泡，因此也满足字面自上而下/尾巴要求？",
+      "location": [
+        88,
+        20,
+        496,
+        237
+      ],
+      "observation": "左两泡连读能推导语义和归属，但第三泡顶约 y20，首泡约 y32，第二泡约 y121；第三泡首行约 y47，也在第二泡之前。首泡短引线接入第二泡，并不终止在人物头旁。",
+      "result": "语义顺序可推导，明确视觉排序和第1条逐泡尾规则未满足"
+    },
+    {
+      "question": "朋友是否误指空处或者同篮错归属？",
+      "location": [
+        18,
+        289,
+        507,
+        704
+      ],
+      "observation": "放大看食指方向可延伸到后排滚筒机器面板一带，不是指持篮的手；好友奶白篮与右台未央蓝灰篮分色。P1 玻璃凝固感较强但有状态灯，P4 同机出现明显转动，不确证指错机器。",
+      "result": "未证实指错或换篮"
+    },
+    {
+      "question": "P2 到 P4 的橘子是否被替换、友人是否拿错篮？",
+      "location": [
+        [
+          751,
+          468,
+          823,
+          542
+        ],
+        [
+          27,
+          995,
+          93,
+          1158
+        ],
+        [
+          354,
+          1254,
+          420,
+          1306
+        ],
+        [
+          753,
+          1254,
+          828,
+          1304
+        ]
+      ],
+      "observation": "整圆橘经放膝、围住到收尾始终连贯；周韵另持果瓣。出门背影保有奶白篮与橘袋。",
+      "result": "连续性通过"
+    },
+    {
+      "question": "P4 是否有极小倒计时，或黑屏只是缩放假象？",
+      "location": [
+        741,
+        1037,
+        799,
+        1054
+      ],
+      "observation": "原图像素局部 2 倍复看，只有暗矩形窗口与三粒亮灯；滚筒旋转清楚，但窗口没有可辨数字。",
+      "result": "运转通过，读数字往下走的视觉线索缺失"
+    }
+  ],
+  "issues": [
+    {
+      "panel": 1,
+      "category": "balloons_reading",
+      "location": [
+        88,
+        20,
+        496,
+        237
+      ],
+      "severity": "major",
+      "basis": "验收 Q41–43 明定逐条自上至下、各自尾落说话人头旁。Q43 超前于 Q42，且 Q41 通过短连桥接入 Q42，没有自身终止于头旁的尾；两人归属与台词本身仍正确。"
+    },
+    {
+      "panel": 4,
+      "category": "continuity_regression",
+      "location": [
+        744,
+        1039,
+        773,
+        1051
+      ],
+      "severity": "minor",
+      "basis": "P4 验收动作指定未央看机器数字往下走；虽然视线、运转滚筒、亮灯都在，但显示窗暗无可辨数字。无新增对白/字幕恰合验收，不把这一项混作对白错字。"
+    }
+  ],
+  "outcome": "fail"
+}
