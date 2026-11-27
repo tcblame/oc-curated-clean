@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-11-27",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -1530,9 +1530,91 @@
         "bytes": 1847561,
         "sha256": "ec5976ab24cf7ff1c77f6d2fb5f83baac934ffb076dbefe92a1ad35189ce36b8"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_01",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-09-SCENE",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "ec5976ab24cf7ff1c77f6d2fb5f83baac934ffb076dbefe92a1ad35189ce36b8",
+        "image_commit": "f57e9ec60ad9f7a1dfc00c9eb0fc4b3409cff1ea",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a86-59b6-76e1-bab3-b440fc4be0f7",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-SCENE-SUNSET-FRONT-CLASSROOM.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:02:42.604Z",
+        "reviewed_at": "2026-11-27T09:04:12+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-SCENE-SUNSET-FRONT-CLASSROOM.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "视点从课桌区朝教室前墙。深绿黑板占画面中上部，完整右边框、右下角及下托槽末端均可辨；木讲台立在黑板下方。",
+          "右侧窗中可见橘粉天空、树和楼体。暖色斜光从画面右上向室内左下投在黑板、前墙与地砖上，窗格影与桌角亮边同时可见。",
+          "前景中央椅背位于桌子的观者一侧，座位朝向讲台。两侧桌椅的可见脚端在同一地砖平面，讲台右边与右排课桌之间留有连续过道，过道向中央桌侧和讲台前方延伸。",
+          "室内和可见窗景无人。黑板、讲台台面和可见课桌面无字、饼干或抹布；整张画面没有气泡、插入画面或分格。前景中央椅背的下部随画框裁切。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "黑板是否位于中上部，右下角是否被家具、强光或裁切挡住？",
+            "location": "画面上半部的黑板及靠右窗一端的下框",
+            "observation": "黑板横跨中上部，讲台顶低于下托槽；右下角、垂直边和托槽端点同处画框内，斜光落区仍能辨认板面和角点。",
+            "result": "pass"
+          },
+          {
+            "question": "暖光是否确实来自右窗并呈放学夕阳的斜照？",
+            "location": "右侧窗框、黑板右半、黑板下方前墙和右侧地砖",
+            "observation": "右窗外是橘粉天空，黑板上的亮带由右上向左下延伸，前墙和瓷砖上可见相应的斜光和窗格影。",
+            "result": "pass"
+          },
+          {
+            "question": "第一排座位是否朝向讲台，桌椅是否像悬浮或与场景脱开？",
+            "location": "前景中央课桌椅、两侧排桌及讲台底座",
+            "observation": "中央座位的椅背在桌子的观者一侧，桌前是木讲台。两侧可见桌椅脚端和讲台底座均接入同一地砖平面，中央椅子下半部出画。",
+            "result": "pass"
+          },
+          {
+            "question": "中央课桌和讲台是否把通路封死？",
+            "location": "讲台右侧、中央课桌右上边缘和贴窗课桌之间",
+            "observation": "裸露地砖由中央课桌右侧向前连至右排桌与讲台之间，并续到讲台前方露出的地面；这段没有家具横挡。",
+            "result": "pass"
+          },
+          {
+            "question": "画框内外景是否有误入的人物、人物片段或验收禁用道具？",
+            "location": "窗外、教室边缘、黑板托槽、讲台及两侧可见课桌面",
+            "observation": "可见窗外只有天空、树与楼体；室内为固定陈设和家具。未见人物、肢体、饼干或抹布，身份服装、鞋袜和人物解剖因此不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "空黑板或画面其他部位是否有真字、假字或旁白？",
+            "location": "黑板四边、墙面、课桌和右窗外",
+            "observation": "板面只有光影明暗，周边和窗外可见区域无成形字迹及旁白。画面无台词，逐字匹配不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "边缘构件或窗景是否构成气泡、图中图或第二机位？",
+            "location": "全画幅，重点看左沿窄框、右窗及四角",
+            "observation": "左沿窄框贴合前墙，右侧外景延续在同一组窗框后；没有单独画格、插入图、气泡及尾巴。说话人归属和格间阅读序不适用。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "reference_scope": "本篇制作参考；不改主用身份和长期Canon，不是漫画成页。",
       "dot_reviews": [
         {
@@ -1936,9 +2018,92 @@
         "bytes": 1475770,
         "sha256": "a42bf08b05ec054e3684b6b64cc57f068436908b551c68d3f943a93bac755bd3"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_02",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-09-FRIEND-A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "a42bf08b05ec054e3684b6b64cc57f068436908b551c68d3f943a93bac755bd3",
+        "image_commit": "3b10747edf4831840f2179380927db841c3e1ac3",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a86-8fd4-76f2-a3cb-24f2ab74c0fb",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-OUTFIT-FRIEND-A.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:02:53.321Z",
+        "reviewed_at": "2026-11-27T09:03:07+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-OUTFIT-FRIEND-A.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "浅灰背景中央一名正面站立的学生年龄女性，头顶、双手及双鞋外缘四周都有留白。",
+          "头发呈紫灰色，斜刘海向一侧掠过额头，波波发尾齐下颌。正脸下颌轮廓、眼型和发型与 N025 画右角色可对应。",
+          "深灰蓝翻领校服外套下露浅色衬衫，纯深灰百褶裙；左右各有一只白短袜及一只浅灰系带帆布低帮鞋。",
+          "双臂和双手在身体两侧自然下垂，两腿分开，脚踝到鞋口连接清楚，两只鞋底处于同一自然站立面。",
+          "画面为一个连续的单视角，只有人物、素背景和鞋下阴影，未见文字、气泡或道具。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "是否混入 N025 另一人物的身份特征，或程栗的发型、轮廓和年龄不符？",
+            "location": "候选头部及整体比例，参照 N025 各格画右人物，尤其末格近景",
+            "observation": "同为齐下颌的紫灰短波波与侧斜刘海，眼型和下颌轮廓相符，整体为相近的学生年龄比例。候选无高马尾或星形发饰。",
+            "result": "pass"
+          },
+          {
+            "question": "是否沿用了旧绿开衫或旧格纹，或外套和裙子颜色不符？",
+            "location": "从肩部到裙摆",
+            "observation": "外套为有翻领、扣子和翻盖袋的深灰蓝校服外套；百褶裙为统一深灰底色，深浅变化沿褶面走向，未见格纹。",
+            "result": "pass"
+          },
+          {
+            "question": "两只袜子和两只鞋是否完整清晰，是否残留深袜、棕靴或裁切？",
+            "location": "双侧脚踝、鞋口、鞋头及鞋底",
+            "observation": "两侧白短袜袜口和袜身都可见。两只浅灰帆布鞋均为低鞋口和白色橡胶鞋头，外轮廓及鞋底完整。",
+            "result": "pass"
+          },
+          {
+            "question": "手脚是否存在缺失、接错、异常重叠或不自然接触？",
+            "location": "两袖口至指尖、两侧膝腿至鞋底、鞋底与地面",
+            "observation": "每个袖口各接一只手，手指自然微屈。两腿分别经脚踝接到独立鞋内，双鞋同面站立。手在身体两侧，无道具或人物接触需要对应。",
+            "result": "pass"
+          },
+          {
+            "question": "是否有误生成的对白、旁白、文字标签或可见字样？",
+            "location": "全画面，含背景留白、衣物和鞋面",
+            "observation": "未见文字。验收要求服装参考图无文字，本项无逐字对白或旁白需要对照。",
+            "result": "pass"
+          },
+          {
+            "question": "是否有气泡、错误尾巴或额外视角造成阅读顺序歧义？",
+            "location": "全幅及人物四周留白",
+            "observation": "只见一个连续的正面站姿。画面无气泡、尾巴或分格，本项无说话人或格序需要对照。",
+            "result": "pass"
+          },
+          {
+            "question": "画面是否夹带第二人物、道具、转面小图或其他影响单人全身交付的元素？",
+            "location": "全幅，从头顶留白到鞋底留白及四角",
+            "observation": "仅一人和素背景，肩、髋、双腿及双鞋朝向协调，头顶至两只鞋底均在画面内。无道具、第二人物及第二视角。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "reference_scope": "本篇制作参考；不改主用身份和长期Canon，不是漫画成页。",
       "dot_reviews": [
         {
@@ -2343,9 +2508,92 @@
         "bytes": 1789865,
         "sha256": "dbb8a8cf6e0dd9cb3898b3ae716f78f97bf8279ce22ac7016437b49c51f6179a"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_03",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-09-WEIYANG",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "dbb8a8cf6e0dd9cb3898b3ae716f78f97bf8279ce22ac7016437b49c51f6179a",
+        "image_commit": "5e365e4db7ac9c4fd69bdc2f8185e344929fe37e",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a86-c778-70b2-bf1f-e4eda8ab2732",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-OUTFIT-WEIYANG.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:03:12.187Z",
+        "reviewed_at": "2026-11-27T09:04:29+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-OUTFIT-WEIYANG.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "中性暖浅灰背景中央只有一位正面站立人物，双臂下垂、双脚分开，发顶和双鞋底轮廓间均有画面留边。",
+          "头部可见琥珀双眼、斜分碎刘海和脸侧短发，金色星饰位于头顶中部发束根部，墨黑主发束从顶中拢起，向画面右侧落到肩后。",
+          "米白开衫有绞花针织纹、罗纹门襟与袖口，内为白领衬衫和酒红领结，藏蓝裙身以纵向百褶形成深浅。",
+          "两条裸露小腿各接一只白色罗纹中筒袜，配同款黑色低帮便鞋，从袜口到两鞋底外缘均可见；双手由袖口自然伸出，手指内收。",
+          "全幅只见人物和脚下浅投影，无道具、他人、字标、对白、旁白、分格或气泡。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "脸型、眼色和年龄比例是否偏离 v002？",
+            "location": "单图脸部 x390–582 / y80–292，整身轮廓",
+            "observation": "面颊至下巴的轮廓、斜分刘海、眼形和两只琥珀虹膜与 v002 正面视图一致，头身及肩宽保持相近的角色年龄比例。",
+            "result": "pass"
+          },
+          {
+            "question": "高马尾是否侧扎、松散成两束或从头顶断开？",
+            "location": "单图头顶至画面右肩后 x453–685 / y13–438",
+            "observation": "金星发饰两侧的发流在头顶中部汇入同一高扎点，根部与头发相接。束身从右侧连续下垂，侧缘少量发丝随主束弯曲。",
+            "result": "pass"
+          },
+          {
+            "question": "开衫与藏蓝裙能否区分，裙身是否混入旧格纹、裤装或字标？",
+            "location": "单图躯干和裙摆 x283–702 / y313–887",
+            "observation": "开衫可辨米白绞花、纽扣和罗纹。裙摆连续为纯藏蓝百褶，深浅沿褶线变化，裙下可见裸腿；衣裙与鞋袜未见格纹或字标。",
+            "result": "pass"
+          },
+          {
+            "question": "画幅是否漏掉发顶、任一袜口或鞋底，手脚是否有异常连接？",
+            "location": "单图发顶 y13、两侧袖口及手 y780–875、小腿及双鞋 y1239–1485",
+            "observation": "完整发顶和两只黑低帮鞋的鞋底边缘均与画框留开距离，双白中筒袜袜口和延至鞋内的袜身清楚。双腕各接一个袖口，手指自然内收和前后叠合。两条小腿各自落入相应鞋袜，双脚站姿合理。",
+            "result": "pass"
+          },
+          {
+            "question": "画内是否出现文字、旁白或衣物字标？",
+            "location": "全幅，复查领结、门襟、裙面、袜身与背景",
+            "observation": "衣物表面和背景无字样。当前验收为单人服装参考图，逐字对白和旁白核对不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否误加气泡、尾巴或会造成阅读顺序混乱的画面元素？",
+            "location": "全幅背景与人物四周",
+            "observation": "整图为一幅正面单人参考，无分格、气泡或尾巴。说话人和阅读顺序不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否混入剧情道具或第二个人，背景是否喧宾夺主？",
+            "location": "全幅，含双手与脚边",
+            "observation": "双手空置，背景为中性浅灰，脚下仅有柔和投影；边缘留白无其他对象。这是一张静态单图，跨格连续性不适用。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "reference_scope": "本篇制作参考；不改主用身份和长期Canon，不是漫画成页。",
       "dot_reviews": [
         {
@@ -2750,9 +2998,79 @@
         "bytes": 2088360,
         "sha256": "bcce6ac39068d2e6936afa601e2f60f94d9fb303c26341dd38028a069770258d"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_04",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-02-CLASSROOM",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "bcce6ac39068d2e6936afa601e2f60f94d9fb303c26341dd38028a069770258d",
+        "image_commit": "1b11ab04e49eb64f59a79e47d1e9215bdce5486d",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a86-fd83-76f1-b411-a685c82e2c79",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-SCENE-CLASSROOM-CORRIDOR.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:03:15.876Z",
+        "reviewed_at": "2026-11-27T09:04:41+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-SCENE-CLASSROOM-CORRIDOR.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "单幅横向空景。左侧的成列教室窗玻璃有雨痕，窗外可见树和对侧楼，窗帘束向窗边。数排木面钢架课桌椅和过道位于教室内。",
+          "画面右侧的开门设在桌排右侧尽头，门槛后可连贯读到走廊灰地面。墙、柱、矮栏和顶盖沿走廊连成一体，栏外开敞处可见清楚的落雨。",
+          "室内木面和地面只有平滑的光泽，窗外及廊外开口处雨线、湿亮地面明显。室内和走廊受阴天的柔光照亮，廊顶可见灯具。",
+          "画面无人物、伞、可读文字、气泡和分格。身份服饰、手脚数量、逐字对白和气泡尾巴因空景不适用。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "玻璃反光、座位间和走廊尽头会不会藏有入镜人物或附带人物道具？",
+            "location": "左窗、前景桌椅之间、右侧门后及走廊深处",
+            "observation": "窗外深色轮廓是树叶和窗框。桌椅间是椅背、座面和钢架，走廊纵深能分辨柱、窗和内墙。全图保持空场，无人物或雨伞。",
+            "result": "pass"
+          },
+          {
+            "question": "窗和门的画面方位是否颠倒，门槛处能否读出同一地面的空间交接？",
+            "location": "画面左半窗墙、右半开门与门槛、门内桌椅及门外廊地",
+            "observation": "窗墙和明确的玻璃雨痕在左。开门在右侧桌排尽头，门槛分隔室内与廊地，两侧灰地接合，门洞后的廊面沿墙脚和列柱延伸。",
+            "result": "pass"
+          },
+          {
+            "question": "远处窗框、门上横窗或右边窄露的板面会不会出现标牌字或伪文字？",
+            "location": "左窗对楼、门上横窗、右缘板面、廊内墙窗和桌面",
+            "observation": "可见成排窗框和墙面、素色板面、灯具及门把细节。全图无可读文字、台词或标牌字。",
+            "result": "pass"
+          },
+          {
+            "question": "画面是否被门窗边框或文字容器切成多个机位，妨碍顺序读图？",
+            "location": "中部窗墙转角、门框、廊柱与廊檐之间",
+            "observation": "墙、地面和建筑构件连续。可在同一幅中顺着室内课桌、右门、廊地、列柱和廊檐读到露天侧。画内无气泡或分格。",
+            "result": "pass"
+          },
+          {
+            "question": "门边亮带或桌面光泽是否体现室内被雨淋湿，廊檐能否读出遮雨边界？",
+            "location": "窗玻璃和窗帘、前景木桌及门槛内外地面、走廊外开口与顶盖",
+            "observation": "玻璃有水滴和雨痕，走廊列柱、顶盖与矮栏框出的敞开侧有明显落雨，远一点的露天边缘地面湿亮。室内亮带柔和并沿采光方向扩散，桌面木纹连续，室内和有顶部分未见雨线、水滴飞溅或积水边界。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "reference_scope": "本篇制作参考；不改主用身份和长期Canon，不是漫画成页。",
       "dot_reviews": [
         {
@@ -3155,9 +3473,80 @@
         "bytes": 1546068,
         "sha256": "03f1278b281542c1de058e10ad60d13f89fa3cfae7e8d171f1c7e5226ed0e273"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_05",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-02-FOLDING-UMB",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "03f1278b281542c1de058e10ad60d13f89fa3cfae7e8d171f1c7e5226ed0e273",
+        "image_commit": "a59fee75ea5212d29950188442bd4f2957a2dbc4",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a87-318a-7fc0-a9d8-c83900577c35",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-PROP-FOLDING-UMBRELLA.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:03:38.118Z",
+        "reviewed_at": "2026-11-27T09:05:08+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-PROP-FOLDING-UMBRELLA.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "左侧收合态深灰短圆柄在上，腕带接在柄侧并在右边成环。柄下可见成束的骨件，透明薄膜层叠，中央有带圆扣的束带。",
+          "右侧撑开态深灰短圆柄在下，腕带也从柄侧成环。透明伞面有光泽和分片线，顶帽、中轴的套管台阶、滑套、支撑臂、外段骨和伞缘骨尖可见。",
+          "两态的柄、腕带和伞布可辨认对应。以各自握柄作比例参照，左态收合束长度约为右态全高的一半，窄于展开伞面的横展；图上未设实际尺寸标尺，侧袋收纳是依据便携折伞形态判断。",
+          "identity_outfit 的人物、衣着和鞋袜不适用。anatomy_position 的肢体和人物接触不适用，按物件零部件的相对位置和连接检查。",
+          "exact_text 的对白和旁白不适用，整画面检查额外字样。balloons_reading 的气泡、尾巴、说话人与分格顺序不适用，整画面检查额外气泡。continuity_regression 覆盖同一伞在两态中的造型对应。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "左右是否画成两把不同的伞？",
+            "location": "左上握柄和腕带、左侧膜束、右下握柄和腕带及右侧伞面",
+            "observation": "两侧均为深灰圆角短柄、从柄侧锚接成环的深灰腕带和带明亮反光的透明膜。左态的收纳带收住折起的膜片。",
+            "result": "pass"
+          },
+          {
+            "question": "撑开态会不会是长伞，或收合态没有真正缩短？",
+            "location": "右侧中轴至握柄、左侧柄下至膜束末端",
+            "observation": "右侧银色中轴有多段可见套接台阶，伞骨上有折铰。左侧中轴收在密集骨件内，全部伞布绕轴束起，图面显示便携折叠结构。",
+            "result": "pass"
+          },
+          {
+            "question": "伞骨是否在中部或伞缘悬空、断开，或把交叠误当作接点？",
+            "location": "右侧中央顶轴、骨架枢纽和滑套，向两侧铰接处及八处可见伞缘骨尖",
+            "observation": "下部滑套周围可见向外伸的支臂和铰接处，外段骨顺向接至伞缘骨尖。两翼远端沿伞面拱缘到端帽，中心密集线条的局部遮挡和透明膜反光未出现可辨认的断口或离体骨尖。",
+            "result": "pass"
+          },
+          {
+            "question": "柄的方向会不会把某一态画反，或有裁切导致零件无法判断？",
+            "location": "左态从上方握柄到下方完整膜束，右态从顶帽到最下方腕带，并核对四周画边",
+            "observation": "左态为握柄朝上摆放，柄下对应收拢骨件与膜片。右态顶帽在伞面上，握柄接在伞面下的中轴末端。两态都在画框内，腕带末端、伞缘两翼和伞布端部可见。",
+            "result": "pass"
+          },
+          {
+            "question": "透明高光、部件标记或背景里是否夹带标识、文字、气泡、人物或其他物件？",
+            "location": "全画面，重点为两态握柄、伞面、收合束带圆扣及背景空白",
+            "observation": "只见同一伞的两态、浅背景与地面阴影。没有可辨认的印字、标识、气泡、人物或额外物件。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "reference_scope": "本篇制作参考；不改主用身份和长期Canon，不是漫画成页。",
       "dot_reviews": [
         {
@@ -3557,9 +3946,91 @@
         "bytes": 1356370,
         "sha256": "460be5d9dab563ebdf5c23acecbd2f561f90dd71bee531bb9ba1a6fe24edddf6"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_06",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-02-FRIEND-A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "460be5d9dab563ebdf5c23acecbd2f561f90dd71bee531bb9ba1a6fe24edddf6",
+        "image_commit": "36bbcaef9707a8f213ea3432bb331da99396eb1f",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a88-5ac6-7b62-a4a6-0e34e10d057d",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-OUTFIT-FRIEND-A.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:05:02.219Z",
+        "reviewed_at": "2026-11-27T09:06:23+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-OUTFIT-FRIEND-A.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "画面中央一名年轻女性正面自然站立，从头顶到两只鞋底均可见。紫灰短波波头齐下颌，斜分刘海，眼形柔和，脸型和年轻学生比例与 N025 画右人物相合。",
+          "深蓝翻领校服外套配浅色衬衣、深蓝直筒长裤。衣裤表面只有明暗和褶皱。两侧裤脚下各可见一段白色短袜和一只同款素白低帮系带帆布鞋。",
+          "两腕从袖口接出，手掌随臂自然下垂，指尖自然叠合。两裤管分别接向对应脚踝，两脚落地。正视角下后跟背面被鞋帮和脚本身遮住。",
+          "画面为灰色背景和一张单人全身站姿。逐画面检查未见额外人物、伞、包、文字、气泡或其他视图。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "短发人物是否有可能认成 N025 画左人物，或面部和年龄比例已经偏离画右人物？",
+            "location": "单图上方头脸和全身比例。N025 前两格画右与末格画右。",
+            "observation": "紫灰齐下颌波波头、斜分刘海、柔和面部与年轻学生比例均与参考的画右人物一致。全身仅一人。",
+            "result": "pass"
+          },
+          {
+            "question": "裤缝、褶皱或高光是否掩盖了错误版型、干湿状态或旧装？",
+            "location": "单图中段翻领外套至两侧裤脚。",
+            "observation": "深蓝校服外套两襟、衣袖和两条直落长裤完整，明暗沿面料结构和褶皱分布，未见湿斑、水滴或参考图的旧裙装。",
+            "result": "pass"
+          },
+          {
+            "question": "白色部分是否只是鞋舌，是否误画成灰白平底鞋，或者缺少一侧鞋袜？",
+            "location": "单图底部两脚踝及鞋底。",
+            "observation": "两条裤脚和各自鞋口之间分别有连贯的白色袜筒。两鞋可见系带、帆布鞋面、低鞋口及浅色橡胶底，均在画内。后跟背面因正面视角自然遮挡。",
+            "result": "pass"
+          },
+          {
+            "question": "两手下垂时是否出现悬空指节、手腕错接、重复手脚或裁切？",
+            "location": "单图中部两侧袖口至指尖、下方两脚至四边画框。",
+            "observation": "两腕均与袖口连续，手指随掌缘弯曲并叠合，未见多出或断开的手指。两脚分别从各自裤管延至鞋内，画框保留头顶至鞋底。",
+            "result": "pass"
+          },
+          {
+            "question": "是否有违反无文字要求的对白、旁白、标注或可读字样？",
+            "location": "整张单图。",
+            "observation": "无可见文字。逐字对白和旁白不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否藏有气泡、尾巴、分格或可误读为第二视图的图形？",
+            "location": "整张单图及背景边缘。",
+            "observation": "只有一个全身视图，背景无气泡和分格。说话人与跨格顺序不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否误沿用了其他状态的服装或物件？",
+            "location": "背景、双手、衣裤及双脚。",
+            "observation": "双手空着，画面干燥，背景无额外人物、伞、包或重复视图。旧服装未沿用。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "reference_scope": "本篇制作参考；不改主用身份和长期Canon，不是漫画成页。",
       "dot_reviews": [
         {
@@ -3976,9 +4447,92 @@
         "bytes": 1546374,
         "sha256": "b66350dd9c9b5c7513288fe58235c43343027332662f06945cad66782a77370c"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_07",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-02-WEIYANG-v001",
+        "reviewed_through_round": 5,
+        "image_version": "v002",
+        "image_sha256": "b66350dd9c9b5c7513288fe58235c43343027332662f06945cad66782a77370c",
+        "image_commit": "f9fc49348db21b01ced39bff2fd08c9d07e7f5f6",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a88-8b9c-77a3-a6c7-d0ade6532215",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-OUTFIT-WEIYANG.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:05:08.385Z",
+        "reviewed_at": "2026-11-27T09:06:43+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-OUTFIT-WEIYANG.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "画面中央仅一人，正面自然站立，从高马尾顶部到两只鞋底完整入画，四周为浅色空底。",
+          "两眼呈琥珀金色，黑色碎刘海和脸侧发束勾出相同的脸部轮廓，脸颊收向下巴。高扎处有金色星形饰物，成束黑发沿画面右侧往下到肩后，发尾完整入画。",
+          "白衬衫与红领结外穿藏蓝翻领校服外套。两根裤线各自从大腿向下延伸到直筒长裤脚。画面左右裤口下各露一段白色短袜，接到同款深灰系带低帮运动鞋。",
+          "双臂下垂，左右手分别与袖口连接，手指放松微曲。两条腿和两只鞋分别对齐，站姿稳定。",
+          "衣料有常规褶皱与明暗。全幅仅有该次衣装展示。按验收核对了画面文字、对白与气泡，均为不适用。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "是否只是保留发饰，脸部特征或整体比例已经偏离批准身份？",
+            "location": "单图头脸 x405–590、y74–284，及从肩到鞋的完整站姿",
+            "observation": "琥珀双眼、碎刘海、脸侧细发、收拢的下巴与轻微弧形嘴角均与批准正视图相符。肩至腰、腰至脚的尺度保持相近，正面比例与本篇中性站姿吻合。",
+            "result": "pass"
+          },
+          {
+            "question": "金星是否缺失，马尾是否被裁掉或横扬？",
+            "location": "单图 x468–680、y20–403",
+            "observation": "高扎处金星清楚，黑马尾从发根向画面右侧连续下垂，分束和卷曲发尾均在画内。",
+            "result": "pass"
+          },
+          {
+            "question": "是否误用原参考衣装，或裤脚、白袜、低帮鞋是否有一侧缺失或混在一起？",
+            "location": "外套 x322–690、y290–757，双裤腿至鞋底 x372–642、y727–1501",
+            "observation": "外层是藏蓝翻领校服夹克，配两条各有裤线的直筒长裤。左右裤口下各能辨出白袜，再下方各有一只带灰鞋底的深灰低帮鞋，鞋底完整可见。",
+            "result": "pass"
+          },
+          {
+            "question": "自然站姿里是否存在重复、断开的手脚，或不自然的连接？",
+            "location": "画面左手 x324–372、右手 x641–689，y751–867，双脚 x385–620、y1354–1502",
+            "observation": "两手分别接在对应的腕及袖口，微曲的手指自然重叠，可见拇指和指尖。两裤管分别接各自的袜和鞋，鞋尖向前，落脚高度相近。",
+            "result": "pass"
+          },
+          {
+            "question": "背景或服装表面是否混入标注、对白或旁白？",
+            "location": "全幅，含衣料、鞋面及画面边缘",
+            "observation": "可见的是领结、衣缝、纽扣、鞋带和浅色留白。逐字文字核验为不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否出现气泡、气泡尾巴或分格造成阅读顺序问题？",
+            "location": "全幅，重点为脸部周围和两侧留白",
+            "observation": "画面只有单一连续底色和一个人物轮廓。气泡、说话人与分格顺序均为不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "本篇服装是否出现湿痕、浅蓝防晒衣，或者带进包、伞、额外人物或重复视图？",
+            "location": "外套及双裤腿表面，双手和两侧留白",
+            "observation": "外套和裤腿呈干燥的常规布料明暗，白色区域为衬衫和短袜。双手自然放空，画面仅一位未央、一个正面视图。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "reference_scope": "本篇服装制作参考，不更新主用身份或 Canon，不是漫画成页。",
       "dot_reviews": [
         {
@@ -6795,7 +7349,13 @@
           "DOT-20261126-FOURLEGS-P01-P01-STICK-FIGURE",
           "MAIN-20261126-FOURLEGS-P01-P06-REACTIONS"
         ],
-        "next_earliest_business_date": "2026-11-27"
+        "next_earliest_business_date": "2026-11-27",
+        "main_iteration_last_check": {
+          "at": "2026-11-27T09:12:09+08:00",
+          "by": "main",
+          "result": "waiting_for_read_only_original",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/次日描述迭代待续.json"
+        }
       }
     },
     {
@@ -8068,7 +8628,13 @@
           "DOT-DS20261126-01-P01-THREADS",
           "DOT-DS20261126-01-P01-OUTFIT"
         ],
-        "next_earliest_business_date": "2026-11-27"
+        "next_earliest_business_date": "2026-11-27",
+        "main_iteration_last_check": {
+          "at": "2026-11-27T09:12:09+08:00",
+          "by": "main",
+          "result": "waiting_for_read_only_original",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/次日描述迭代待续.json"
+        }
       }
     },
     {
@@ -8214,8 +8780,153 @@
       "kind": "comic",
       "version": "v006",
       "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/在制/P01/P01_v006.png",
-      "main_review": null,
-      "state": "dot_review_passed_main_review_pending",
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_08",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-06-P01-20261126A",
+        "reviewed_through_round": 8,
+        "image_version": "v006",
+        "image_sha256": "6fc1ecd18264a98ff8dac1053b560c57be3c4ed973a61374e3daccadc615757c",
+        "image_commit": "d4972bde6d180912ed55f7fa7cb8c7934e45c7d8",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a85-5008-76c0-bc05-8cf88d88fe49",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P01.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:01:27.282Z",
+        "reviewed_at": "2026-11-27T09:05:32+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P01.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          {
+            "panel": 1,
+            "location": "左上",
+            "visible": "窗在左、闭合馆门和门把在右、顶灯亮。未央金星黑高马尾、米白开衫红领结深裙，左侧侧倾，近侧肩缘贴上短发朋友的肩部，脸朝朋友。两人各有两条腿与完整鞋袜，未央白色较长中筒袜和黑低帮鞋，朋友浅灰较短袜和白色低帮系带鞋，两鞋脚尖偏右朝门。朋友抱深蓝闭合书。",
+            "text_seen": [
+              "走不走？",
+              "我饿。",
+              "等一下。"
+            ],
+            "speakers_seen": [
+              "未央",
+              "未央",
+              "短发朋友"
+            ],
+            "crop_or_occlusion": "远侧肢体由相邻身体遮住。"
+          },
+          {
+            "panel": 2,
+            "location": "右上",
+            "visible": "未央仍在左侧看朋友，嘴边糖柄可见；朋友在右侧，手跨书封收拢，深蓝封面有金色书名，书脊下端有白底红色签。窗光、门框、衣服、单肩包和双肩包的相对位置与第1格接续。",
+            "text_seen": [
+              "等什么？",
+              "……我把书还了。",
+              "那还呗。"
+            ],
+            "signs_seen": [
+              "大众天文学"
+            ],
+            "speakers_seen": [
+              "未央",
+              "短发朋友",
+              "未央"
+            ],
+            "crop_or_occlusion": "近景裁在上身，鞋袜在框外。"
+          },
+          {
+            "panel": 3,
+            "location": "左下",
+            "visible": "未央脸略斜，白糖柄从朝画面右的一侧嘴角外露。友人把书交叉护在胸前，脸朝画面左边的走廊侧，门把留在友人右侧。两人衣装及背包、深蓝书与红白签接续。",
+            "text_seen": [
+              "书长牙了？",
+              "没有。",
+              "就是……算了，明天再还也行。"
+            ],
+            "speakers_seen": [
+              "未央",
+              "短发朋友",
+              "短发朋友"
+            ],
+            "crop_or_occlusion": "近景裁在裙上缘附近，鞋袜在框外。"
+          },
+          {
+            "panel": 4,
+            "location": "右下",
+            "visible": "未央在左后方朝右，嘴边糖柄向前探出，伸出的近侧右手在朋友肩后扣住深色肩带，指尖跨在带边、手指弯曲收拢；朋友朝右看闭合馆门，靠门的可见手与门把有间距。",
+            "text_seen": [
+              "不是，你都走到门口了，进去递一下的事。",
+              "老师快关门了。",
+              "那正好，你赶紧去，别耽误人家下班。"
+            ],
+            "speakers_seen": [
+              "未央",
+              "短发朋友",
+              "未央"
+            ],
+            "crop_or_occlusion": "双人右侧近景中鞋袜超出画框，友人胸前被侧身与前臂遮住，未见书的状态改变。"
+          }
+        ],
+        "challenge_checks": [
+          {
+            "question": "是否把常服参考的长黑袜带入本篇，或漏画其中一只鞋袜？",
+            "location": "第1格两人下肢，约 x185–355、y445–598",
+            "observation": "两张入库衣装参照证实未央为白色中筒袜和黑低帮便鞋，友人为更短的浅灰袜和白色低帮系带布面鞋。候选第1格分别清楚露出同类鞋袜且四只鞋落地，其他三格鞋袜在画外。",
+            "result": "pass"
+          },
+          {
+            "question": "第一格只有头部靠近，还是确有肩部接触和朝门的鞋尖？",
+            "location": "第1格肩部约 x265–293、y229–259；友人鞋尖约 x324–354、y559–582",
+            "observation": "米白肩缘和友人靠左的深蓝肩缘相贴并局部遮叠，友人两只白鞋的前端都朝右侧馆门。",
+            "result": "pass"
+          },
+          {
+            "question": "是否把气泡读序读成第二列抢读，或把同侧气泡分给另一人？",
+            "location": "第1、3格；第3格尾尖约 x157、y777；x446、y870；x308、y892",
+            "observation": "第1格先读同侧上下两泡，再读起点更低的右泡。第3格第一泡接未央，右侧较高的没有以斜尾接友人，较低的就是……算了，明天再还也行。尾尖落在友人左侧头缘。",
+            "result": "pass"
+          },
+          {
+            "question": "逐字核对是否漏了标点、标题中的字或不给说话人可定位的气泡尾？",
+            "location": "全页12个对白泡与第2格书封",
+            "observation": "12句按行还原均与逐字验收一致，两个省略号均看见六点。第2格书封金字为大众天文学。两格上排及第4格气泡尾可对应未央、短发朋友与本格复说的未央。",
+            "result": "pass"
+          },
+          {
+            "question": "第三格棒棒糖位置与友人转向能否从可见状态读出，门把或道具有无跳位？",
+            "location": "第2–3格嘴边、胸前抱书处和画面右侧门扇",
+            "observation": "第3格未央的糖柄从画面右侧嘴角斜出，友人抱紧同一深蓝书朝左方走廊看，门把仍在右侧木门同一部位。",
+            "result": "pass"
+          },
+          {
+            "question": "第四格是抓肩带，还是只点在肩膀上，或出现错接的手？",
+            "location": "第4格 x867–965、y991–1100",
+            "observation": "从未央近侧肩和袖口能连续追到右手；指尖横过肩带外缘，弯指从另一侧扣住，带子仍连接友人身后的包。友人手未碰门把，停看馆门的姿态成立。",
+            "result": "pass"
+          },
+          {
+            "question": "第四格的最后一句是否由朋友说，或跨泡读回上一格？",
+            "location": "第4格末句底部气泡及长尾，约 x625–891、y972–1272",
+            "observation": "末句泡位于前两条下方，长尾直指左侧未央嘴边，与右侧朋友上方独立的老师快关门了。泡尾错开。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
+      "state": "main_review_passed",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -9557,8 +10268,104 @@
       "kind": "comic",
       "version": "v004",
       "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/在制/P02/P02_v004.png",
-      "main_review": null,
-      "state": "dot_review_passed_main_review_pending",
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_09",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-06-P02-20261126A",
+        "reviewed_through_round": 7,
+        "image_version": "v004",
+        "image_sha256": "409e3c1f39f5182ae198633c653920ffe87dba4e0f12c9fe5f43f3f1f59db5ed",
+        "image_commit": "f213ac38ea1056c9ee9e01b4fa2796a3dacc0a8a",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a85-85ea-7f53-80ac-e309aee288e0",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P02.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:01:48.668Z",
+        "reviewed_at": "2026-11-27T09:06:25+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P02.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "G1 左侧未央黑色高马尾配金星，米白绞花开衫、红领结、深蓝裙、白袜及左肩浅蓝包。右侧短发友人穿藏蓝开衫、灰裙和浅灰袜。下边框在两人小腿处，四只鞋都在画外。未央左手拿粉糖、右手接书左端。友人一手掌在书下方摊开，另一手仍包住深蓝书的右下缘。只有未央说「我看看。」。",
+          "G2 双头可见。未央的手捏起封三纸袋里的借书卡，卡片下部有褪色红圈，右下角翘折。友人的手扣住右边的书板，眼珠偏向画面右侧。由上往下是未央「折了。」、友人「我知道。」、友人「就是因为这个。还书的时候老师肯定要问，怎么折的？是不是你弄的？万一让我赔——」。",
+          "G3 未央一手持原粉糖、一手拇指和食指比小角。友人一手托书，另一手的拇指按在露出卡的右下折角处，目光落在书上。由上往下是未央「就一个角，赔什么啊。」、友人「你不懂。我们班上次有人把图书角的书弄湿了，班主任让写检查。」、未央「那是弄湿了，这是卡折了个角，两码事。」。",
+          "G4 深蓝书已翻到有「黑洞」标题的内页，浅色折角露出右侧页缘，未央在左下扶书、友人右侧的手已经离开书缘。页边只有统一的印刷行纹。随后由左上到右下读未央「你拿卡当书签用了？」及友人「……夹着方便。看到哪儿就夹哪儿，忘了拿书签。」。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "两人是否有身份或本篇衣装错位，鞋袜在镜头里能看到多少？",
+            "location": "G1 人物全身入画部分，G2–G4 头部和袖口",
+            "observation": "未央高马尾与金星、米白开衫、深色裙及可见白袜与身份和本篇服装参考匹配。友人的灰紫短波波头、藏蓝开衫、灰褶裙与灰袜也匹配。最远的 G1 截在袜筒，鞋在画外，P01 批准参考可见对应黑便鞋及白布面鞋。",
+            "result": "pass"
+          },
+          {
+            "question": "递书落点到达友人手掌已离开书底的阶段了吗？",
+            "location": "G1 两人中间，原图 x=225–382、y=300–402",
+            "observation": "原像素下未央右手已握住左端，友人下方的一只空手明显离书。友人靠书的另一手拇指从上扣着右端，掌指从侧面包到右下缘，书右端仍被抓牢。",
+            "result": "fail"
+          },
+          {
+            "question": "封三卡片由谁拿起，友人是否接住书并真的避开视线？",
+            "location": "G2 纸袋、右书板和右侧眼睛",
+            "observation": "未央米白袖捏卡上缘，友人藏蓝袖手指扣住书板，右侧眼珠明显转向右方而未看卡。",
+            "result": "pass"
+          },
+          {
+            "question": "红圈和折纸是否是验收所说的旧印痕与右下角？",
+            "location": "G2 封三纸袋口和 G3 卡底",
+            "observation": "硬质浅黄表格卡的磨淡红印在底部格线，右下折线及浅色三角均可辨。批准道具参考也是跨低部数行的褪色圆戳，验收要求保留的印痕可见。",
+            "result": "pass"
+          },
+          {
+            "question": "友人拇指是否压着折处，未央是否以空出的右手比划？",
+            "location": "G3 卡右下角、两人双手",
+            "observation": "原像素可见友人右侧近手的拇指指腹盖住折角边，另一手托住书底。未央持糖的手与比划小角的手明确分开，指头与袖口连接可追踪。",
+            "result": "pass"
+          },
+          {
+            "question": "翻开后卡片是否真夹在章节页间，是否提前泄露铅笔边注？",
+            "location": "G4 右页及边缘，原图 x=822–1077、y=714–1037",
+            "observation": "「黑洞」在右内页上端，右页边可见浅黄卡折角的投影。卡角不在纸袋里，页面无独立边注，左侧未央手实扶深蓝书脊下边。",
+            "result": "pass"
+          },
+          {
+            "question": "是否存在漏字、替字或标点变化？",
+            "location": "G1–G4 九个对白泡及「黑洞」",
+            "observation": "对照两份 P02 规格逐字读出记录所列九句与章名。G2 末句两道破折线清楚，G4 开头原像素可见六个点。",
+            "result": "pass"
+          },
+          {
+            "question": "尾巴是否错给对方，读序是否被气泡高低或左右位置打断？",
+            "location": "G1–G4 所有气泡与 G4 页内章名",
+            "observation": "G1 唯一尾巴指向未央。G2 尾巴依次到左、右、右，G3 到左、右、左。G4 上方页内章名先见，两泡左上后右下，尾巴分别指向两侧对应头部。四格整体按两排各自左后右读。",
+            "result": "pass"
+          },
+          {
+            "question": "门边场景、糖、包与同一本深蓝书有断续或回归吗？",
+            "location": "G1、G3 的走廊与其他两格的手部道具",
+            "observation": "P01 批准参考中的暖廊、左窗、右木门和靠墙台在本页有对应构件，G1 门把区域为友人身影所挡。G1 到 G3 粉糖由未央持用，左肩包和深蓝书保持同一侧及相同外观。G4 的糖所在下部超出取景。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "fail",
+        "issue_ids": [
+          "MAIN-20261127-DS20261126-06-P02-01"
+        ]
+      },
+      "state": "main_review_rework_pending_dot",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -10343,7 +11150,7 @@
         "bytes": 2154284,
         "sha256": "409e3c1f39f5182ae198633c653920ffe87dba4e0f12c9fe5f43f3f1f59db5ed"
       },
-      "release_eligible": true,
+      "release_eligible": false,
       "review_batch": {
         "batch_id": "DS20261126-06-P02-20261126A",
         "presentation_id": "DS20261126-06-P02-20261126A",
@@ -11448,8 +12255,94 @@
       "kind": "comic",
       "version": "v003",
       "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/在制/P01/P01_v003.png",
-      "main_review": null,
-      "state": "dot_review_passed_main_review_pending",
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_10",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-09-P01",
+        "reviewed_through_round": 5,
+        "image_version": "v003",
+        "image_sha256": "354e82f580917b458ec3fb6ba761667d7784a32ab2587473d51c86e75caf42c1",
+        "image_commit": "f433fa4e531892bee8e8c2a7bb43de3208a2ff35",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a85-bb2b-7df3-b23d-7d0aaad3dd10",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P01.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:02:01.784Z",
+        "reviewed_at": "2026-11-27T09:05:43+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P01.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "第1格，右窗夕阳斜照，前景桌和左侧讲台清楚。未央站在黑板前，金星黑高马尾、米白开衫、藏蓝裙、白色中筒袜和黑色低帮便鞋可见，右手垂持滴水布，嘴边有叹气线。程栗灰紫短发，深灰蓝西装外套配深灰百褶裙、白短袜及浅灰帆布鞋，坐桌沿垂双腿、两手拆透明饼干袋。两句文字依次为「叹什么气，」「就剩右下角了。」",
+          "第2格，未央持同一滴水布，转头说话并朝板面方向摊手，程栗抱透明饼干袋、继续坐桌沿。未央连泡文字为「我知道就剩右下角了。」「你吃饼干能不能顺便帮我擦？」。程栗回话为「不能。我今天倒垃圾，你擦黑板。分工明确，童叟无欺。」。三条归属清楚，回话首行比第2条高。双人中景在腿部取景。",
+          "第3格，未央近侧右臂从肩、袖口连续接到压布手掌，另一手垂在体侧。布压在黑板右侧，左方有变淡的弧形擦痕，通知在布下方保留，后景左下桌上可见打开的饼干包装和饼干。",
+          "第4格，右缘及下沿框住黑板右下区域，手与滴水布在通知左侧。正文字迹为「英语练习册P32-P35，明天早读前放讲台。没交的记名字。」，下方较小署名「课代表」。布紧靠黑板，右沿投影与轮廓相接。",
+          "两张指定参考用于核对未央的金星、黑色高马尾及琥珀眼和程栗的灰紫齐颌短发及侧分刘海。鞋袜和衣装按本篇要求核对。P01 尚未抄写或收纸，范围说明已明确左手持纸属于后续情节。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "是否用错身份或把身份参考原服装带入本篇？",
+            "location": "第1格两人全身，第2、3格头发和衣着",
+            "observation": "未央和程栗各保留可辨身份特征，第1格可辨两双完整鞋袜和本篇外套、裙装。两张身份参考的鞋袜样式不同，本篇验收另行明确了衣装。",
+            "result": "pass"
+          },
+          {
+            "question": "手臂、腿部、布和饼干袋的接触是否清楚？",
+            "location": "第1至3格人物和道具",
+            "observation": "第1格程栗双手抓袋、坐姿双腿垂在桌沿下，未央右侧手握布。第2格两人保留各自道具和位置，摊手伸至黑板前。第3格近侧右臂连到擦板手，另一手可见，湿布、擦痕和后景桌上饼干同时可辨。",
+            "result": "pass"
+          },
+          {
+            "question": "对白、标点、页码和署名是否逐字齐全？",
+            "location": "第1、2格五句对白，第4格板书和右下署名",
+            "observation": "五句对白逐字匹配规定文字和标点，板书 P32-P35 及三句文字齐全，落在正文下方的「课代表」小于正文。",
+            "result": "pass"
+          },
+          {
+            "question": "气泡尾端是否指错人或落向画外？",
+            "location": "第1、2格五条气泡",
+            "observation": "第1格两尾都向画右程栗头侧收束。第2格左边两个相连泡的尾分别指向未央，右边一尾落在程栗头侧。",
+            "result": "pass"
+          },
+          {
+            "question": "第2格第三条气泡是否按验收要求从上到下排在第二条之后？",
+            "location": "第2格 x≈775–1160，y≈115–226",
+            "observation": "画右第三条泡从 y≈115 开始，首行「不能。我今天」在 y≈151；左侧第2条首行「你吃饼干能不能」在 y≈166。左边连泡给出了说话分组，第三条的起读位置仍高于第二条。",
+            "result": "fail"
+          },
+          {
+            "question": "第4格抹布能否明确读作悬在完整通知旁？",
+            "location": "第4格抹布右缘和板面 x≈700–760，y≈897–1105",
+            "observation": "布停在板书左侧，字面间距保留；右缘紧接板面的贴边暗影，看不出布背与黑板之间的空间。画面无法确定是悬停还是仍压在板上。",
+            "result": "uncertain"
+          },
+          {
+            "question": "从对话到擦拭是否丢掉本页已有物件或误加收来的纸？",
+            "location": "第1至4格",
+            "observation": "开袋、持袋、桌面开袋饼干随格承接，滴水布从持有转入擦板，右下通知保留。左手空着符合验收范围说明的时序。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "fail",
+        "issue_ids": [
+          "MAIN-20261127-DS20261126-09-P01-01",
+          "MAIN-20261127-DS20261126-09-P01-02"
+        ]
+      },
+      "state": "main_review_rework_pending_dot",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -11835,7 +12728,7 @@
         "bytes": 2093148,
         "sha256": "354e82f580917b458ec3fb6ba761667d7784a32ab2587473d51c86e75caf42c1"
       },
-      "release_eligible": true,
+      "release_eligible": false,
       "review_batch": {
         "batch_id": "DOT-DS261126-09-P01",
         "presentation_id": "DOT-DS261126-09-P01",
@@ -11892,8 +12785,118 @@
       "kind": "comic",
       "version": "v003",
       "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/在制/P02/P02_v003.png",
-      "main_review": null,
-      "state": "dot_review_passed_main_review_pending",
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_11",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-09-P01",
+        "reviewed_through_round": 5,
+        "image_version": "v003",
+        "image_sha256": "94aa3eecd4a955f0dfe14f45c402321e66593cffd91901ec458d46b35f4e3ebc",
+        "image_commit": "c864a1439c8b46d9ca9f2998b886234cb0ba2474",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a85-ef6f-7bb1-ae16-405c8ff1370b",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P02.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:02:15.631Z",
+        "reviewed_at": "2026-11-27T09:04:54+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P02.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          {
+            "panel": 1,
+            "location": "左上",
+            "image_observation": "未央穿米白开衫与藏蓝裙，金色星发饰固定黑色高马尾，从面向黑板的身位转头向右。她屈右臂握住滴水灰紫抹布，前景桌边遮住鞋和白袜下段。灰紫短发的程栗在右方课桌边，一手扶桌、一手持小片点孔饼干，屈腿落脚，一脚在近处着地，另一脚脚尖靠近地面，白短袜和两只浅灰系带鞋可辨。未央左上气泡先读，程栗右上气泡偏低，尾尖分别在两人头旁。",
+            "dialogue_as_seen": [
+              "程栗，你过来看这个。",
+              "英语课代表写的呗。"
+            ]
+          },
+          {
+            "panel": 2,
+            "location": "右上",
+            "image_observation": "未央左，程栗右。未央左腕接空掌，手朝黑板通知下方张开，右手在身前握布，程栗面部朝左偏向板。通知三行及落款仍可辨。高左气泡尾指未央，高右小气泡尾指程栗，低位气泡的长尾绕在未央左臂前侧接近她嘴旁。两人半身构图遮住脚位。",
+            "dialogue_as_seen": [
+              "我知道是课代表写的。问题是值日要求把黑板擦干净。",
+              "那就擦。",
+              "可这明天早读要收的。擦了她明天还得重新写一遍，万一忘了呢。"
+            ]
+          },
+          {
+            "panel": 3,
+            "location": "左下",
+            "image_observation": "未央自左前伸右臂，手实际握住布，布从编号右下方垂到板框并滴水，程栗从右俯看，两人分处原来的左右。板书首两行可读为「英语练习册P32-P35，」「明天早读前放讲台。」编号的短横和行尾均保留。三个气泡由上而下是程栗、未央、未央，分别以右倾尾和两个朝左人脸的尾对应。",
+            "dialogue_as_seen": [
+              "所以你想留着？",
+              "也不是想留着。就是觉得擦了好浪费。而且——",
+              "你看她写‘P32-P35’，中间还特意划了杠，多认真。"
+            ]
+          },
+          {
+            "panel": 4,
+            "location": "右下",
+            "image_observation": "程栗右侧鼓腮，手指夹着点孔饼干放在嘴边，未央在左侧以侧脸回应，仍握湿布。黑板通知三行和落款继续显示。程栗的大泡更高且以尾指右，未央的小泡在下方偏左，尾落在未央脸旁。近景截在脚以上，两人画面左右位置保持。",
+            "dialogue_as_seen": [
+              "你管这叫认真。她上回写作业把‘解’字写成‘姐’字。",
+              "那是语文课代表，两码事。"
+            ]
+          }
+        ],
+        "challenge_checks": [
+          {
+            "question": "第1格会不会把程栗的位置、落脚或鞋袜画错，或者未央的黑鞋应在本格显示？",
+            "location": "第1格，原像素 x54–566、y310–670",
+            "observation": "程栗在未央右侧，画面左边的鞋尖靠近地面阴影处，右边的脚掌着地，搭桌手与桌面边缘相接，另一手拿饼干。浅灰鞋与白短袜成对。未央白袜在前桌上沿露出，鞋在遮挡后，指定 P01 续页参考可见她的白袜和黑低帮鞋。第1格明确的落脚动作为程栗。",
+            "result": "pass"
+          },
+          {
+            "question": "第2格会不会交换用手，或在收纸发生前出现纸？",
+            "location": "第2格，原像素 x646–1107、y213–583",
+            "observation": "未央近侧右袖接握布的腕手，远侧左袖接掌心向前的空手，拇指在伸向画面右方的掌上缘，摊掌指示板书区域。没有手持纸。页约束已明确本页未收纸，衣装总要求中的持纸属于其他动作时点。",
+            "result": "pass"
+          },
+          {
+            "question": "第3格抹布是否擦到通知、盖住短横，或把 P32-P35 画成两串互不相连的数字？",
+            "location": "第3格，原像素 x124–532、y790–1303；与 P01 第4格、第2及第4格对读",
+            "observation": "首行 P32 和 P35 中间保留一条短横，次行完整到句号。布尖位于编号行尾右下，布身垂在两行右下并滴水，没有压到字形或可见擦痕。程栗靠近俯视该区域。第2格和第4格仍画有第三行与课代表署名，第3格范围要求为首两行可辨。",
+            "result": "pass"
+          },
+          {
+            "question": "逐句读图时，短横、长划线、问号或「解」「姐」有没有改变原话？",
+            "location": "四格十个气泡，重点第3格 x124–532、y790–1089 与第4格 x754–1109、y693–929",
+            "observation": "十句可见文字与分镜逐句吻合。第3格的问号和「而且」后的长划线清楚，下一泡可见单引号间的 P32、短横和 P35。第4格依次为「解」「姐」，可见单引号、句号与逗号。",
+            "result": "pass"
+          },
+          {
+            "question": "同格多泡或气泡交叠是否把台词给错人，或使首读顺序反转？",
+            "location": "第1至第4格全部气泡，与两人头部的相对位置",
+            "observation": "按气泡顶部层级自上至下与尾尖复核，四格依次为未央→程栗、未央→程栗→未央、程栗→未央→未央、程栗→未央。第2格低泡长尾上绕但终点在未央嘴旁，第4格两泡错位交叠仍各自有明确尾尖。",
+            "result": "pass"
+          },
+          {
+            "question": "换景别后，人物身份、左右位置或同一块黑板是否出现跳变？",
+            "location": "四格全页及 P01 续页参考",
+            "observation": "未央的高马尾、金星、琥珀眼和开衫稳定，程栗的灰紫短发、深灰蓝外套与灰色裙稳定。本篇衣装按本篇要求核对。二人始终未央左、程栗右。同一深色板面带金属板框，窗光始终来自右侧，板书和湿布从前页延续，程栗从桌边活动过渡到近板阅读再咀嚼，饼干状态顺接。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
+      "state": "main_review_passed",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -12340,8 +13343,165 @@
       "kind": "comic",
       "version": "v003",
       "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/在制/P03/P03_v003.png",
-      "main_review": null,
-      "state": "dot_review_passed_main_review_pending",
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_12",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DOT-DS261126-09-P01",
+        "reviewed_through_round": 5,
+        "image_version": "v003",
+        "image_sha256": "aae19d1c9b007ccc699808f45ff0c31c517cf005d86e78c83a0ed51ba53adc47",
+        "image_commit": "61cc27482c899a3e87a6e1e8b64cefbd61142654",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a86-2419-72c0-a344-f11bc6ba16a8",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:02:29.110Z",
+        "reviewed_at": "2026-11-27T09:07:29+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          {
+            "panel": 1,
+            "image_region": "左上",
+            "visible": "程栗灰紫短发、深灰蓝校服外套，右手举蓝色圆珠笔，左手摊开灰紫色小线圈本。镜头主要呈现她的头和上身。左缘有窄段木讲台，黑板右上部保留粉笔通知和落款。气泡尾指程栗头侧。",
+            "dialogue": [
+              "抄下来呗。"
+            ]
+          },
+          {
+            "panel": 2,
+            "image_region": "右上",
+            "visible": "未央在左侧面向程栗，深色高马尾有金星、米白开衫配红领结和藏蓝裙，用近侧手抓着滴水的紫灰抹布。程栗在右侧俯身，右手笔尖靠住小本和左手扶页，右侧桌面有扁平透明包装。黑板在后，气泡位置上、下各一条。",
+            "dialogue": [
+              "你不是不帮我擦黑板吗？",
+              "我这是帮你擦黑板吗？我这是帮你当好人。两码事。"
+            ]
+          },
+          {
+            "panel": 3,
+            "image_region": "左下",
+            "visible": "未央在左侧举着手机，正面有红色低电图标和白字。程栗在右侧俯视本子，右手持笔、左手扶本，小本有两行字。通知和课代表落款位于黑板下部，空包装在讲台右侧。两条气泡同排，从左向右分别指未央与程栗。",
+            "dialogue": [
+              "……你带了充电宝吗？",
+              "没有。我从来不借你充电宝，你上次把我充电宝借走还回来的时候，里面的电比借走时还少。"
+            ],
+            "screen_text": "电量不足，将在30秒后关机。",
+            "notebook_text": [
+              "英语练习册P32-P35，",
+              "明天早读前放讲台。"
+            ]
+          },
+          {
+            "panel": 4,
+            "image_region": "右下",
+            "visible": "未央将黑屏手机握近胸侧，面朝程栗写字处。程栗继续低头，右手持笔、左手扶页。小本仍有前两行，右侧透明包装仍在，黑板下部仍有通知与落款。三个气泡由上到下分别指未央、程栗、程栗。",
+            "dialogue": [
+              "那叫自然损耗。",
+              "那叫未央损耗。",
+              "擦你的黑板。"
+            ],
+            "notebook_text": [
+              "英语练习册P32-P35，",
+              "明天早读前放讲台。"
+            ]
+          }
+        ],
+        "challenge_checks": [
+          {
+            "question": "可见人物是否换身份或穿错本篇校服？",
+            "location": "第1至4格人物",
+            "observation": "未央的高马尾、金星和琥珀色眼睛与主用身份图相符，画到的米白开衫、红领结和藏蓝裙保持一致。程栗的灰紫短发与指定身份图可对应，深灰蓝外套跨格一致并与P02承接。两人的鞋袜都在画框外，验收范围允许此取景。",
+            "result": "pass"
+          },
+          {
+            "question": "第1格是否已经完成纸笔取用，左右手和道具接触是否成立？",
+            "location": "第1格 x148–448、y408–652",
+            "observation": "程栗面对画面，画面左侧接她右袖的手夹住笔，画面右侧接她左袖的手把小本摊开。该格呈现取用到位的阶段。",
+            "result": "pass"
+          },
+          {
+            "question": "第1格是否是指定的桌面特写？",
+            "location": "第1格全框",
+            "observation": "画面中心与下方主要由程栗头部、上半身和举到胸前的小本占据，木讲台只在左边露出小段。",
+            "result": "fail"
+          },
+          {
+            "question": "第2格侧身停布与伏案抄写的空间关系是否成立？",
+            "location": "第2格未央手、程栗双手、讲台右侧",
+            "observation": "未央在黑板前朝右侧程栗，手抓抹布可见滴水并与黑板分开。程栗双前臂与袖口可接，右手笔尖贴到本页，左手压住页面，右侧有透明空包装。",
+            "result": "pass"
+          },
+          {
+            "question": "手机与小本是否各在人手上呈现指定状态？",
+            "location": "第3格手机与第4格手机、小本、两人手腕",
+            "observation": "第3格未央指腹包住手机侧边，第4格握持点随手机收近胸侧。程栗两格都是右手执笔、左手扶小本，手腕与袖口相接。手指自然遮挡处可由握姿解释。",
+            "result": "pass"
+          },
+          {
+            "question": "八条对白是否有漏句、同音替换或句尾标点错位？",
+            "location": "四格内八只气泡",
+            "observation": "按每格1、2、2、3条逐字比对第17至24句。第20句以双省略号起句，第21句含「我充电宝」「借走还回来的时候」和「借走时还少」字样。其余逐格全文见本报告 observations，字句与验收规格一致。",
+            "result": "pass"
+          },
+          {
+            "question": "第3格手机是否逐字显示指定提醒，黑板是否误载提醒？",
+            "location": "第3格手机 x131–225、y978–1131 及全页黑板",
+            "observation": "原像素裁切读到三行「电量不足，」「将在30秒后」「关机。」。红色电池图标与提醒同屏，黑板四格呈现的是英语练习册通知。",
+            "result": "pass"
+          },
+          {
+            "question": "原通知的字句与小本先抄两行是否对应？",
+            "location": "第1至4格黑板与第3、4格小本",
+            "observation": "黑板读到「英语练习册P32-P35，明天早读前放讲台。没交的记名字。」及「课代表」。两个小本原像素区域都读到开头两行。",
+            "result": "pass"
+          },
+          {
+            "question": "尾巴归属或同格读序是否会倒置？",
+            "location": "第1至4格八只气泡",
+            "observation": "第1格尾至程栗。第2格上方至未央、下方至程栗。第3格两泡同排，左尾向未央头侧、右尾向程栗头侧。第4格三尾从上到下依次至未央、程栗、程栗，末句尾靠程栗左侧头缘。",
+            "result": "pass"
+          },
+          {
+            "question": "通知是否一直留在同一黑板的同一实体位置？",
+            "location": "第1格 x268–454、y128–222，第3格 x229–379、y1020–1106，第4格 x756–943、y1013–1107",
+            "observation": "可用同一绿色板面的上框和粉笔槽定位。第1格通知在板面自上而下约13%–34%深度，后两格在约70%–90%处。画中两条框边都可见，位移发生在板面内部。",
+            "result": "fail"
+          },
+          {
+            "question": "小本抄写朝向是否与讲台位置、手和执笔方向一致？",
+            "location": "第3格 x293–499、y1220–1287，第4格 x898–1088、y1220–1286",
+            "observation": "两格里本子的远缘靠程栗和她的两只手，近缘朝镜头。两行字的字头却朝远缘、字底朝近缘，读者一侧可正读，程栗一侧看字是倒立的。",
+            "result": "fail"
+          },
+          {
+            "question": "是否提前进入擦板、交纸或手机恢复环节？",
+            "location": "第2至4格",
+            "observation": "第2格抹布离开板面，第3和第4格可见通知与落款依旧完整，小本始终在程栗面前，手机从低电提示转成黑屏。画面停留在将通知抄到小本的阶段。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "fail",
+        "issue_ids": [
+          "MAIN-20261127-DS20261126-09-P03-01",
+          "MAIN-20261127-DS20261126-09-P03-02",
+          "MAIN-20261127-DS20261126-09-P03-03"
+        ]
+      },
+      "state": "main_review_rework_pending_dot",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -12722,7 +13882,7 @@
         "bytes": 2169573,
         "sha256": "aae19d1c9b007ccc699808f45ff0c31c517cf005d86e78c83a0ed51ba53adc47"
       },
-      "release_eligible": true,
+      "release_eligible": false,
       "review_batch": {
         "batch_id": "DOT-DS261126-09-P01",
         "presentation_id": "DOT-DS261126-09-P01",
@@ -13674,7 +14834,13 @@
           "DOT-DS20261126-09-P04-OUTFIT-REGRESSION",
           "DOT-DS20261126-09-P04-READ-ORDER-REGRESSION"
         ],
-        "next_earliest_business_date": "2026-11-27"
+        "next_earliest_business_date": "2026-11-27",
+        "main_iteration_last_check": {
+          "at": "2026-11-27T09:12:09+08:00",
+          "by": "main",
+          "result": "waiting_for_read_only_original",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/次日描述迭代待续.json"
+        }
       }
     },
     {
@@ -14325,7 +15491,13 @@
           "DOT-DS261126-02-P01-G2-BAG-RIGHT",
           "DOT-DS261126-02-P01-G1-CHEEK-SIDE"
         ],
-        "next_earliest_business_date": "2026-11-27"
+        "next_earliest_business_date": "2026-11-27",
+        "main_iteration_last_check": {
+          "at": "2026-11-27T09:12:09+08:00",
+          "by": "main",
+          "result": "waiting_for_read_only_original",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/次日描述迭代待续.json"
+        }
       }
     },
     {
@@ -18749,9 +19921,108 @@
         "bytes": 1276982,
         "sha256": "72feb9e82ab7f2fd80b2a52f64eac970d2a6674df8fd2a860824a219c46984f2"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_13",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-06-FRIEND-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "72feb9e82ab7f2fd80b2a52f64eac970d2a6674df8fd2a860824a219c46984f2",
+        "image_commit": "6136078d19e70f7b4bac6321b490969d76f48cb0",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a88-ba38-7522-a9d4-8904a548106b",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-OUTFIT-FRIEND-A.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:05:19.760Z",
+        "reviewed_at": "2026-11-27T09:06:32+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-OUTFIT-FRIEND-A.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          {
+            "category": "identity_outfit",
+            "location": "头顶至两只鞋底",
+            "observation": "画面居中一名女性，灰紫色侧分短发到下颌，内穿浅色翻领衬衫，外搭藏蓝扣式开襟校服，灰色素面百褶裙。脚穿浅灰罗纹短袜及白色布面观感的系带低帮鞋。头顶、袜口、左右鞋底外缘都在画面内。"
+          },
+          {
+            "category": "anatomy_position",
+            "location": "双袖口至指尖、裙摆下至鞋底",
+            "observation": "双臂各自接到袖口外的手，手自然下垂并稍屈指，分别在裙侧。两条小腿各自连续接到袜口与低帮鞋，双脚分开站立。"
+          },
+          {
+            "category": "exact_text",
+            "status": "not_applicable",
+            "location": "全图，含衣襟、口袋、裙面、袜身、鞋面和背景",
+            "observation": "验收卡无对白及文字交付项。画面无文字、徽标或标牌。"
+          },
+          {
+            "category": "balloons_reading",
+            "status": "not_applicable",
+            "location": "全图",
+            "observation": "独立单幅衣装卡，无对话框、气泡尾巴、漫画格或跨格阅读顺序。"
+          },
+          {
+            "category": "continuity_regression",
+            "location": "人物周围空白、脚下及服装正面",
+            "observation": "暖灰背景连续，脚下仅有淡投影。人物空手，没有书、包、他人或走廊布景，衣装的衣襟、口袋及裙褶可见。"
+          }
+        ],
+        "challenge_checks": [
+          {
+            "question": "是否借用了未央身份，或照搬批准身份参考的旧衣装？",
+            "location": "候选头部及衣装、参考图右侧人物",
+            "observation": "短发颜色、侧分刘海和到下颌的轮廓与批准参考右侧短发人物吻合。候选改用藏蓝开襟校服与浅灰短袜、白色低帮鞋，参考里的橄榄绿开衫、深色袜、棕色靴及走廊布景均未带入。",
+            "result": "pass"
+          },
+          {
+            "question": "是否有鞋袜不全、错款或裙面混入图样？",
+            "location": "裙摆及图下部双脚",
+            "observation": "裙褶是素灰色块和褶影，无拼色图样。双侧浅灰袜口、白鞋低帮轮廓、系带和鞋底边均可辨，脚没有裁切或相互遮挡。",
+            "result": "pass"
+          },
+          {
+            "question": "袖口、手指和双脚有无明显断接、异常并合或不合理遮挡？",
+            "location": "裙身左右两侧、双腿下方",
+            "observation": "手腕各自从对应袖口伸出，手指微屈，两手相离且各有可见轮廓。双腿各接各自袜鞋，双脚之间留有间距。",
+            "result": "pass"
+          },
+          {
+            "question": "无需文字的衣装卡是否误留对白、乱码或徽标？",
+            "location": "衣襟、口袋、裙面、鞋面和背景",
+            "observation": "只看到纽扣、缝线、褶皱、鞋带等衣装细节。没有可见文字或徽标，逐字对白和旁白核对不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "画面是否误成漫画分格，或加入气泡、尾巴与阅读顺序？",
+            "location": "整张衣装卡",
+            "observation": "单幅立像，人物周围无框线、气泡及尾巴，对话归属和阅读顺序不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "独立衣装卡是否误用了背景、道具或额外角色，遮住验收部位？",
+            "location": "人物周边、躯干、双手和足下",
+            "observation": "浅暖灰背景无具体布景，只有脚下淡影。可见一名女性，双手空着，无书包和其他道具挡身，无第二人物。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-06",
       "reference_scope": "仅本篇衣装；不改Canon，不是漫画成页。",
       "dot_reviews": [
@@ -19260,9 +20531,86 @@
         "bytes": 1482114,
         "sha256": "7f5458b3687426a8ade00d34ff9cff6ccc41b75e192e1a41efe35e5a312085df"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_14",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-06-TEACHER-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "7f5458b3687426a8ade00d34ff9cff6ccc41b75e192e1a41efe35e5a312085df",
+        "image_commit": "27eb65f51c68bbd0dda0b2f3ef2bac00933c3eed",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a89-689f-7a02-be25-4ed55fd35bbb",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-LIBRARIAN.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:06:01.757Z",
+        "reviewed_at": "2026-11-27T09:06:22+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-LIBRARIAN.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "主图单人站姿，身体和脸略转向画面右侧。深棕发低束至肩区，脸颊和下颌线偏长，微笑、目光平和，呈成年学校值班老师造型。验收卡给出的身份参考来源为空，本件本身用于首次确认该身份和衣装。",
+          "衣装为深墨绿开衫、两只浅灰护袖、深色完整长裤、藏蓝袜和黑色低跟便鞋。裤脚有平整下摆，位于踝部，两侧袜色在裤脚与鞋面间可辨。画面右下独立展示一双中筒袜及一双同式黑色便鞋。",
+          "画面左手自然下垂，右手微屈自然露出，每只手均连至独立护袖开口。两条裤腿分别连到两只穿着的鞋，头顶轮廓与两只鞋底外缘均留有画内余量。",
+          "整张无可见文字、标识或袖章，故无对白或旁白逐字内容。角色展示为单幅，无气泡、尾巴或跨格阅读顺序。",
+          "暖灰底干净，光影简洁，主图和右下配件有清晰间隔。图内没有图书架、柜台或分镜框。配件的藏蓝色、袜纹、鞋型和低跟可与主图对应。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "是否出现人物裁切，或角色呈学生造型而非成人教师？",
+            "location": "主图发顶、脸部和最下方鞋底",
+            "observation": "发顶与鞋底外缘均完整留在画面内。肩区深棕低束发、偏长成人脸和温和平静表情与值班老师身份一致。",
+            "result": "pass"
+          },
+          {
+            "question": "是否靠卷裤脚或提高裤长来露袜，或袜、鞋与要求有出入？",
+            "location": "主图双踝及右下鞋袜角",
+            "observation": "深色裤管保持完整垂坠，踝位下摆平整。鞋口至裤脚局部露出藏蓝袜，右下两只袜的完整中筒高度可见，两只黑鞋呈低粗跟。",
+            "result": "pass"
+          },
+          {
+            "question": "两腕附近的手或右下配件是否出现额外肢体、异常接连或遮挡？",
+            "location": "主图双前臂和双脚，右下配件区",
+            "observation": "两只手各自与一个袖口相连，左手垂放，右手自然微屈。两条裤腿分别到达两只穿着的鞋。右下配件与人物之间有明显空隙，袜口为空筒，鞋内为空。",
+            "result": "pass"
+          },
+          {
+            "question": "开衫、护袖或右下配件是否引入文字、标志或袖章？",
+            "location": "主图领口、开衫、两护袖及右下鞋袜角",
+            "observation": "可见纽扣、接缝、罗纹及鞋面横饰，未见文字、标志或袖章。台词和旁白逐字核对不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "配件角是否被画成分镜，或是否出现气泡、尾巴及阅读次序冲突？",
+            "location": "全图及右下背景",
+            "observation": "配件和人物位于同一暖灰无框底上。全图无气泡轮廓及尾巴，分镜和气泡阅读顺序不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否加入柜台、图书馆背景或与主图不一致的备用服装？",
+            "location": "暖灰背景及右下配件角",
+            "observation": "背景只有暖灰底与鞋下投影。右下袜色、罗纹和黑色低跟便鞋与人物穿着对应。画面没有桌柜、书架或可见身份标志。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-06",
       "reference_scope": "仅本篇衣装；不改Canon，不是漫画成页。",
       "dot_reviews": [
@@ -19734,9 +21082,95 @@
         "bytes": 1888854,
         "sha256": "08020e60c5bce4ad79a8843bc49fb9611f3cb2d43d5e23376693c78f40822e2a"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
-      "release_eligible": true,
-      "main_review": null,
+      "state": "main_review_rework_pending_dot",
+      "release_eligible": false,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_15",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-06-SCENE-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v002",
+        "image_sha256": "08020e60c5bce4ad79a8843bc49fb9611f3cb2d43d5e23376693c78f40822e2a",
+        "image_commit": "c007789f2771d141eb21062b55995bae95f3aab9",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a89-9630-7d50-8751-75ad59b507ac",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-SCENE-LIBRARY-ENTRY.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:06:11.797Z",
+        "reviewed_at": "2026-11-27T09:07:29+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-SCENE-LIBRARY-ENTRY.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "横向白缝分开两幅场景参考，左框暖色走廊，右框冷色图书室，两个框内均无人。",
+          "左框走廊沿纵深延伸，整排外窗和夕照在画左。右侧纵墙近景有木质馆门、矩形门玻璃、上亮窗和独立金属横把。门外平台贴同一侧墙，开关在门右边。",
+          "右框左墙排列书架，右侧柜台带成组抽屉，台面放着叠放书和一本摊开的书。木门在对墙的固定玻璃左侧，门上矩形玻璃中可见一排暖色走廊外窗和沿纵深排列的灯具，独立横把在门的画右。",
+          "身份、服装、鞋袜和人体结构因两框皆为空景而不适用。两框均无对白、旁白、气泡或尾巴，文字和气泡逐字逐项核对不适用，两个机位以白缝明确分隔。",
+          "门墙没有可读牌，书脊和标签没有可辨标题，摊开书的细线只表现页面纹理。柜台、架面和平台未见借书卡。窗外可见晴暖树影，两框均无雨伞、雨线或旧教室黑板。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "两框是否混进角色或剧情成页元素？",
+            "location": "全图两框、白边、走廊尽端及玻璃内的可见区域",
+            "observation": "两幅各呈一个连续空间，白缝分隔，无人、无标题、无编号、无气泡。",
+            "result": "pass"
+          },
+          {
+            "question": "门体、把手、平台与门旁开关是否缺项或错位？",
+            "location": "左框右侧近景门墙",
+            "observation": "木门自带矩形玻璃与独立金属横把，门洞上方有亮窗。平台贴门外同一侧墙，独立开关位于门框右侧。",
+            "result": "pass"
+          },
+          {
+            "question": "右框是否交付冷荧光馆内及可平放书的柜台？",
+            "location": "右框左墙、天花板及右前景",
+            "observation": "冷白荧光灯照亮左墙高书架。右前景柜台正面可见数个抽屉，台面平放一本摊开的书及一摞书。",
+            "result": "pass"
+          },
+          {
+            "question": "翻到馆内后，门材、玻璃和把手能否按同一扇门追踪？",
+            "location": "左框右侧馆门及右框中左背墙馆门",
+            "observation": "两扇所见门均为深木色，矩形门玻璃、上亮窗、单横把相互呼应。固定玻璃由门的画左换到画右，门把由画左换到画右。",
+            "result": "pass"
+          },
+          {
+            "question": "馆内门玻璃显示的走廊朝向能否接回左框的同一扇侧墙馆门？",
+            "location": "左框馆门沿走廊右纵墙的位置，右框中左门框和门玻璃",
+            "observation": "左框门面平行于走廊长轴。右框门框与门侧固定玻璃近正视，门玻璃却呈现外窗和天花灯沿正前方纵深缩小，走廊被画成从门前向远端伸去。",
+            "result": "fail"
+          },
+          {
+            "question": "按机位1画面方向，暖夕照是否来自验收卡要求的右窗？",
+            "location": "左框左侧整排外窗、走廊地面和右门墙",
+            "observation": "亮天空和树叶紧贴画左窗外，光斑和窗框影从画左延伸到地面和右墙。右墙固定玻璃内是冷光书架。",
+            "result": "fail"
+          },
+          {
+            "question": "角落、书架或柜台是否藏有可读牌、题字、借书卡或旧篇元素？",
+            "location": "全图门墙和窗外、右框书脊、开页和台面",
+            "observation": "可见书脊色块和开页细线，未见可读标题或招牌、散放借书卡、雨线、伞、黑板。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "fail",
+        "issue_ids": [
+          "MAIN-20261127-DS20261126-06-SCENE-LIBRARY-ENTRY-01",
+          "MAIN-20261127-DS20261126-06-SCENE-LIBRARY-ENTRY-02"
+        ]
+      },
       "budget_id": "DS20261126-06",
       "reference_scope": "只作本篇空景连续性参照，不是漫画成页。",
       "dot_reviews": [
@@ -20267,9 +21701,85 @@
         "bytes": 2397215,
         "sha256": "df438b91b6db46cee8c679954d9df6352b3f58d5d0817a39ee988c9dd3f58f99"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_16",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-06-PROP-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "df438b91b6db46cee8c679954d9df6352b3f58d5d0817a39ee988c9dd3f58f99",
+        "image_commit": "dc89d8db9cdb9642d6463044e2551df1b68516ca",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a89-c817-7202-8a7d-a7e1b21d81b3",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-PROP-LIBRARY-BOOK.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:06:23.677Z",
+        "reviewed_at": "2026-11-27T09:08:00+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-PROP-LIBRARY-BOOK.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "左视图是一册带布纹和边角磨损的深蓝硬封图书，白底红框脊签在左侧书脊下部。封面逐字读为「大」「众」「天」「文」「学」。",
+          "中视图的奶油色后内封左缘可见装订折线，深蓝硬封沿与左视图对应。下部贴有一只带弧形拾取口的纸袋，浅色卡片的上半段在袋口上方露出，卡片下半段由纸袋正面遮住。",
+          "右视图独立卡片的上部横线、下部三栏横格、色泽和上部圆角与中视图可见区域对应。右下角向上折起，斜折线和三角翻面可见，左下角保持圆钝轮廓。卡片下部有淡红色未填圈印。",
+          "全图无人物、肢体、鞋袜、气泡、旁白、图书馆或视图标注。书脊签、内封、袋面和卡片上无可读姓名、日期、页码、额外题名、作者或后续铅笔边注。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "书名是否存在错字或额外字，脊签和书封是否符合？",
+            "location": "左视图 x54–600，书名约 x181–540 / y238–300，脊签约 x57–94 / y673–775",
+            "observation": "封面从左向右依次读为「大、众、天、文、学」五字；脊签白底红框；封板厚边及布纹可见。",
+            "result": "pass"
+          },
+          {
+            "question": "第二视图是否把纸袋和卡片画成了悬浮或放错到书之外？",
+            "location": "中视图 x685–1232，袋口约 y463–512",
+            "observation": "纸袋位于后内封下部，袋边与内封背景有贴合和浅接触影。卡片上沿超过袋口，卡面继续向下并被前唇遮挡，中央凹口露出更低一段卡面。",
+            "result": "pass"
+          },
+          {
+            "question": "两视图是否出现不同制式的借书卡或镜像？",
+            "location": "中视图卡片约 x816–1114 / y308–510，右视图全卡约 x1338–1685 / y262–783",
+            "observation": "两处卡片均为暖米色、上端圆角，先有贯通全宽的横线，随后从第三条可见横线起出现位置比例相符的两道竖分栏。中视图的卡片下部被袋面正常遮挡。",
+            "result": "pass"
+          },
+          {
+            "question": "独立卡的折角是否落在观者右下，且是真折角而非印上斜线或边缘破损？",
+            "location": "右视图约 x1590–1686 / y703–782",
+            "observation": "右边缘下端与底边右端之间有斜折线，内侧可见带高光和阴影的翻起三角纸面，左下圆角轮廓完整，其余角无折叠。这个可见折角具备夹书时露出的形态。",
+            "result": "pass"
+          },
+          {
+            "question": "母版是否把日期、持卡人或剧情末尾的笔记提前写入？",
+            "location": "全图，重点为脊签、内封、卡片下部约 x1490–1647 / y581–726 的淡红圈印",
+            "observation": "可辨文字仅是封面五字。淡红圈印中无可读数字或姓名，笔记「好看。」未在物件上出现。",
+            "result": "pass"
+          },
+          {
+            "question": "人物、肢体、气泡、台词或阅读顺序是否出现影响验收的问题？",
+            "location": "全图三视图及其背景",
+            "observation": "道具板仅有三个静物视图，顺序为书封、后内封袋中卡、独立卡。无角色、肢体、鞋袜、气泡、台词或旁白，相应人物与对白核验项不适用。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-06",
       "reference_scope": "仅本篇同一实体书与借书卡，不改Canon，不是漫画成页。",
       "dot_reviews": [
@@ -20762,9 +22272,80 @@
         "bytes": 1576468,
         "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_17",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-01-WY-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v002",
+        "image_sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+        "image_commit": "7830c79ad81dcee82e0a1730c8adb9fae1b46372",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a89-fc02-7f72-9142-6e9002f33d74",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-OUTFIT-WEIYANG.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:06:39.636Z",
+        "reviewed_at": "2026-11-27T09:07:12+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-OUTFIT-WEIYANG.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": {
+          "identity_outfit": "琥珀色眼睛、偏分黑刘海、立体金色星饰与主用参考一致。黑色高马尾从发束根部连到背后卷曲发梢。藏蓝翻领外套与藏蓝直筒长裤配成套装，左右脚都露出白色罗纹短袜，黑色低帮系带鞋面呈哑光布面质感。",
+          "anatomy_position": "画布只见一人，发顶至两只外底都在画内。画面左手托住折好的白色翻领衬衫，拇指按在衣料前面，其余手指依握持姿势部分遮挡。画面右手自然垂下，腕部与袖口连接，两条裤管分别连到各自的脚踝和鞋。",
+          "exact_text": "本资产为单人服装参考图，验收卡无对白或旁白，逐字核对不适用；画面无另加文字、标贴或徽章。",
+          "balloons_reading": "单一服装展示构图无分格、气泡或叙事阅读顺序，此类核对不适用。",
+          "continuity_regression": "白色有领衬衫以折叠物件拿在手里。白袜只见于脚上，画中未出现末页才购买的新白袜、雨伞或后台环境。"
+        },
+        "challenge_checks": [
+          {
+            "question": "转为三分之四视角后是否偏离未央的身份，金星或马尾是否缺失？",
+            "location": "画幅上方 x≈389–695，y≈16–451",
+            "observation": "双眼呈琥珀色，黑刘海两侧收于面部，头顶立体金星与参考形态相符。高马尾从星饰后方束起，外部轮廓和内部发束顺势向背后延伸至卷曲末端。",
+            "result": "pass"
+          },
+          {
+            "question": "外套和裤子是否分别呈现两种不同款色，或沿用了旧章与错误鞋袜？",
+            "location": "胸口至裤脚 x≈375–660，y≈320–1375；双脚 x≈356–629，y≈1350–1503",
+            "observation": "外套和长直裤管均为同一藏蓝色系，局部明暗来自褶皱。胸袋为素面，金色圆扣为闭合件。两侧裤脚下各有白色罗纹袜，均配黑色哑光低帮布鞋且鞋底外缘完整。",
+            "result": "pass"
+          },
+          {
+            "question": "头鞋是否被裁切，衬衫附近是否有断手或多手，另一手和双脚是否自然？",
+            "location": "发顶 y≈16，双手 x≈248–657、y≈683–865，鞋底 y≈1502",
+            "observation": "发顶和鞋底离画框均留有空隙。白衬衫前的拇指与下方托握轮廓连到同一腕部，衣料挡住部分手指。右侧袖口下是一只自然下垂的手，双脚沿双裤管分别接入鞋口。",
+            "result": "pass"
+          },
+          {
+            "question": "是否出现额外标签、字样或气泡造成误读？",
+            "location": "全幅，含胸袋、领口、袖口、裤腿、鞋袜及背景",
+            "observation": "胸袋、衣料和背景没有可见标注，构图里没有文字或气泡。验收卡为服装参考图，逐字对白、说话人和气泡次序不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "可见袜子是否把后续才购买的新袜提前画成道具，或把衬衫变成了身上穿的合唱服？",
+            "location": "画面左侧髋部 x≈268–397、y≈600–853；双脚及全背景",
+            "observation": "折叠白衣露出清楚的翻领和下垂布料，与藏蓝外套分开并由手持。可见白袜只贴合两脚，无备用袜、包装、雨伞或后台布景。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-01",
       "reference_scope": "本篇独立未央衣装及手持合唱白衬衫参照。不改主用身份；不用于要求不持衬衫的格，不是漫画成页。",
       "dot_reviews": [
@@ -21284,9 +22865,85 @@
         "bytes": 1335887,
         "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_18",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-01-FRIEND-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+        "image_commit": "8982e1990d35db275e3c14778c30693308297b00",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a8a-5120-7060-a872-2e58f15c5c97",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-OUTFIT-FRIEND-A.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:07:04.196Z",
+        "reviewed_at": "2026-11-27T09:08:26+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-OUTFIT-FRIEND-A.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "画面中央仅一名侧向画左的站姿少女，灰紫齐颌波波头斜分，近侧耳朵露出，发尾沿下颌收拢。",
+          "画面上半身是深蓝西装式校服外套，内见白领和浅色针织背心，颈前有暗红领结。外套下可见灰蓝横纵格线和独立百褶。",
+          "双袖口各接一只下垂手，内侧手少量贴叠裙边。两条腿各接一只白短袜和浅灰低帮系带鞋，两只鞋头、鞋帮和外底均在画内。",
+          "暖灰底铺满画面，仅鞋底附近有贴地阴影。全图无文字、分格、气泡或其他人物。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "是否误用了N025画左角色，或把画右角色的识别特征画错了？",
+            "location": "待验图上部头脸，参照N025各格画右，尤其第三格近景",
+            "observation": "灰紫斜分齐颌波波、耳侧发束与露耳轮廓、紫灰眼与小巧脸部一致。待图的头身及下肢比例与参考作画相称，亦没有画左角色的长马尾和星形发饰。",
+            "result": "pass"
+          },
+          {
+            "question": "是否仍穿参考旧装，或有灰蓝格裙、低帮鞋与两只短袜的缺失或误读？",
+            "location": "待验图胸前至裙摆及双脚；参考第一、二格画右",
+            "observation": "深蓝翻领外套下为灰蓝格纹百褶裙，两只白短袜分别露在浅灰低帮系带帆布鞋鞋口上方。参考右侧的橄榄绿开衫、纯色灰裙、深袜和棕靴均未延续。",
+            "result": "pass"
+          },
+          {
+            "question": "两手、两脚是否因交叠、裁边或异常连接而不可辨？",
+            "location": "待验图左右袖口与裙边、裙摆至画底",
+            "observation": "左右手均自各自袖口延伸，手指自然下垂，画左手部分指节与裙缘在投影上邻近，手的轮廓仍可辨。两条腿与各自袜鞋相接，两只鞋轮廓和底缘清楚，头顶及鞋底距画边均有余量。",
+            "result": "pass"
+          },
+          {
+            "question": "构图是否带入参考场景、其他人物或排除的道具，腿部色块是否是伤口？",
+            "location": "待验图全画、手部、膝部及背景",
+            "observation": "全画只有一名人物和暖灰净底，脚边是短接触影；画面没有走廊、门、纸张或其他人物，两手无物。膝部浅粉形状随膝面起伏，未见划痕、破皮或伤口边缘。此衣装卡无需展示针。",
+            "result": "pass"
+          },
+          {
+            "question": "画面里是否有需要核读或应去除的文字？",
+            "location": "待验图全画，含外套、裙格和鞋面",
+            "observation": "未见任何字样；纽扣、格线、鞋带和缝线可辨为衣装结构。没有逐字对白或旁白，逐字核对不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否有气泡、尾巴、分格或阅读次序引入参考页面内容？",
+            "location": "待验图所有背景区域及人物四周",
+            "observation": "单幅立绘无分格、气泡和尾巴，画面空白处没有标题、对话标记或顺序元素。说话人和多格读序不适用。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-01",
       "reference_scope": "仅本篇衣装；不改Canon，不是漫画成页。",
       "dot_reviews": [
@@ -21790,9 +23447,85 @@
         "bytes": 1581959,
         "sha256": "169481ff96d81d4dfb51f46f0ba17a22fb3031157d61922ef203169c748cad52"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_19",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-01-SHOP-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "169481ff96d81d4dfb51f46f0ba17a22fb3031157d61922ef203169c748cad52",
+        "image_commit": "f1aad7bc18ea11cb2d6e7b516f81203f204d0365",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a8a-7eb5-7003-ab58-84e033e26698",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-SHOP.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:07:10.546Z",
+        "reviewed_at": "2026-11-27T09:08:09+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-SHOP.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "单幅灰褐纯背景图。中央略偏左是一位独立站立的成年女性，深栗色短发贴近耳侧，双颊圆润、表情温和。整颗头、双手、两脚完整入画。",
+          "米灰圆领衫外系灰蓝挂脖围裙，前腰蝴蝶结及围裙大口袋均可见。黑色长裤下露出一段深色罗纹袜，双脚各穿一只黑面厚底便鞋。右下陈列两只独立深色中筒袜和两只同款黑鞋，外侧鞋底有明显防滑齿纹。",
+          "双上肢沿身体两侧下垂，袖口、双腕和双手连贯，半弯手指互有遮挡。两裤管分别衔接相应脚踝与鞋。右下鞋袜示意独立于人体，没有重复肢体。",
+          "画面无品牌标志、文字、旁白或气泡，逐字校对、气泡尾巴归属和多格阅读顺序不适用。纯背景中仅有人物和允许的鞋袜示意。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "头顶或鞋尖是否被裁切，发型与身份是否符合单一成年女性？",
+            "location": "中央主体 x≈215–664，y≈14–1516",
+            "observation": "头顶、头发侧缘和两只鞋的外轮廓均与画框留有间隙。深栗短发围绕双耳，双颊圆润并带微笑。全图只有一个人体。",
+            "result": "pass"
+          },
+          {
+            "question": "长裤是否完全遮住袜子，鞋袜示意能否核实袜型与鞋型？",
+            "location": "人物脚踝与右下示意 x≈312–987，y≈1248–1517",
+            "observation": "两个裤脚下可见深色罗纹袜。右下独立双袜的袜筒长度符合中筒，旁边黑面鞋的鞋头缝线及厚齿纹底与人物脚上同类鞋相符。",
+            "result": "pass"
+          },
+          {
+            "question": "双手和双脚是否有断接、重复或错连？",
+            "location": "双袖口至指尖 x≈215–275 与 x≈604–664、y≈653–865；裤脚至双鞋 x≈312–567、y≈1368–1517",
+            "observation": "两只手各自接在可见腕部，手指轮廓在自然半弯时叠压。两条裤管各接一只袜和鞋，鞋尖与鞋底完整，右下示意和人体有空隙。",
+            "result": "pass"
+          },
+          {
+            "question": "衣装和鞋面是否混入品牌、文字或伪字？",
+            "location": "领口、围裙胸片和口袋、人物鞋面及右下鞋袜",
+            "observation": "可辨线条为衣料和鞋袜的褶皱、车线与罗纹，无品牌、对白、旁白或其他可读字。逐字要求按禁字核对。",
+            "result": "pass"
+          },
+          {
+            "question": "画面是否误带对白容器或多格结构？",
+            "location": "全幅，含头部两侧、背景边缘和右下鞋袜区",
+            "observation": "无气泡、尾巴、旁白框、格线或序号。尾巴归属及多格阅读顺序不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "右下示意是否引入多余场景、道具或服装款式矛盾？",
+            "location": "四边背景及右下 x≈633–987，y≈1248–1480",
+            "observation": "背景素净，无店面、课室或其他道具。右下只有同款鞋和深色罗纹袜的独立视图，鞋袜颜色与主视图一致。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-01",
       "reference_scope": "仅本篇单人服装、鞋袜和身份参考，不是漫画成页。",
       "dot_reviews": [
@@ -22277,9 +24010,86 @@
         "bytes": 1658529,
         "sha256": "29ead0a9aa5fb91b2200c94667f2d46a90f2d714e79eaddb9739137a29a987bf"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_20",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-01-TAILOR-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "29ead0a9aa5fb91b2200c94667f2d46a90f2d714e79eaddb9739137a29a987bf",
+        "image_commit": "dfcfdc14b23db17d8338448708ee21030147f425",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a8a-bb5d-7d93-8edd-731a41dfa5a7",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-TAILOR.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:07:25.533Z",
+        "reviewed_at": "2026-11-27T09:08:25+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-TAILOR.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "正面居中的单人全身像，黑发侧分低盘，脸略长，可见眼角、面颊纹理，戴深色粗框眼镜，平视且轻微微笑。",
+          "浅褐针织上衣，袖口可见罗纹。米棕围裙有明显的口袋、车缝及腰结，围裙下露出深灰裤。",
+          "从头顶到双鞋外轮廓均在画框内。左右前臂分别连到自然放松的双手，手指内屈并有正常互遮。双脚从裤脚经可见灰短袜连到黑色布面工作鞋。",
+          "灰色素背景，人物未持物，周围无其他人物或道具。皮肤和衣装未见伤口、血迹或绷带。",
+          "全图无题字、对白、旁白或气泡。单张人物参考无分格、说话人或阅读顺序。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "低盘发、年龄感和深框眼镜是否都能从正面识别？",
+            "location": "画面上部头脸及画面左侧耳后",
+            "observation": "耳下偏后的黑色发髻从颈旁露出，长脸、细纹和成熟五官可读，深色框架横跨双眼，正视时神情温和。",
+            "result": "pass"
+          },
+          {
+            "question": "衣装是否分得清浅褐针织、米棕围裙、深灰裤、灰短袜和黑工作鞋？",
+            "location": "胸口、双袖口、围裙下缘及双脚踝",
+            "observation": "袖边有针织纹理，棕米色围裙由肩带、缝线及口袋界定，裤腿深灰；两侧裤脚和黑色布鞋之间均有一段有罗纹的灰袜。",
+            "result": "pass"
+          },
+          {
+            "question": "手是否被围裙吞掉或断开，头、足是否有画外裁切？",
+            "location": "头顶、腰下围裙两侧及底缘",
+            "observation": "双手在围裙侧缘外各自完整落在画内，腕部连到对应前臂，手指内屈处为局部自然互遮；头顶和两只鞋都与画缘留有间隙。",
+            "result": "pass"
+          },
+          {
+            "question": "围裙缝线、口袋或阴影里是否混入文字？",
+            "location": "围裙胸前、腰侧及全图四周",
+            "observation": "围裙上可见布面、纽扣、车线、口袋和腰带，画面无可见文字。本卡要求无文字，逐字对白核对不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否有气泡、尾巴或阅读顺序错误？",
+            "location": "人物头部至四周空白",
+            "observation": "人物周围只有素背景，无气泡及尾巴。人物参考只有一幅画面，说话人归属和阅读顺序不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "画面是否加入伤痕、额外人物或裁缝道具，衣装在左右或上下是否中断？",
+            "location": "脸、颈、双前臂、双手、围裙、裤脚和灰背景",
+            "observation": "无伤口、血迹、绷带、外人或外置道具，各部位由同一套服装在单幅内连贯呈现。腰结、纽扣和口袋属于围裙。正文动作和铺景按卡不适用。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-01",
       "reference_scope": "仅本篇单人服装、鞋袜和身份参考，不是漫画成页。",
       "dot_reviews": [
@@ -22778,9 +24588,85 @@
         "bytes": 1663093,
         "sha256": "ee9768ea8fe13803a60a6f8c840827d14b7022e9b3d078444dfbbf87f337d6b3"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_21",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-01-VENDOR-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "ee9768ea8fe13803a60a6f8c840827d14b7022e9b3d078444dfbbf87f337d6b3",
+        "image_commit": "be7d4fff6833f659823932e4918e36a59c7b8985",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a8a-e985-7dc3-a388-0ca8da40acec",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-VENDOR.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:07:38.826Z",
+        "reviewed_at": "2026-11-27T09:07:53+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-VENDOR.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "浅暖灰背景中有一名正面站立的成年女性，深棕卷发低束，头顶到鞋底均在画内。脸部眼角和嘴角可见自然纹理，宽眉、眯眼和微露齿的笑容清楚。肩身较厚实，双肩放松。",
+          "深紫色拉链夹克叠穿麦色围裙，围裙有两根肩带和前袋。下身为蓝灰长裤，两根裤管下方分别露出短段黑袜，两只深棕鞋有深色分块厚鞋底。",
+          "双袖各连到一只下垂的手，双手手指微弯，部分指缘因自然收拢重叠。两腿各连至一只朝前略外开的鞋。能看到发梢、两只手的外轮廓、鞋尖和鞋底轮廓。",
+          "全幅无文字、气泡、旁白、外人或独立道具。可见脸和双手无伤，套装从上至下连续。单幅衣装参考，铺景及动作留待正文。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "是否画成错龄、错发型或错衣装，或将短袜和鞋底藏在裁边？",
+            "location": "全身，头脸、肩胸、裤脚至下沿",
+            "observation": "眼角纹理和笑貌符合约五十岁设定，低束发髻从画面左侧颈后可见。深紫夹克、麦色围裙、蓝灰裤、双侧黑袜与深棕厚底防滑样式鞋可辨。两鞋底与裁边之间均有底色。",
+            "result": "pass"
+          },
+          {
+            "question": "摊主的体态能否与何姐、小卖部阿姨相区分？",
+            "location": "三张正面图的肩臂和腰侧外轮廓，及下缘附近的双裤管和双踝间隔",
+            "observation": "候选红薯摊主的肩臂横向轮廓更宽，躯干外形较厚实，腰侧内收较少，双裤管与双踝间隔更大。何姐肩臂线条较窄，腰侧收束更明显，小卖部阿姨肩躯轮廓更窄，双腿与双足站得更拢。三张图同为正面站姿，正面外形和站距可区分。",
+            "result": "pass"
+          },
+          {
+            "question": "是否有缺手、手腕断接、明显多指、腿脚错接或裁切？",
+            "location": "袖口和围裙左右侧，围裙下缘至鞋底",
+            "observation": "左右腕各从对应袖口连续伸出，两手均在图内，拇指分别面向躯干，微弯手指的边缘有自然重叠且无明显额外指形。两根裤管各接一只脚，鞋轮廓完好。",
+            "result": "pass"
+          },
+          {
+            "question": "衣装、口袋或背景是否混入文字，导致逐字项意外出现？",
+            "location": "画面全幅，尤其围裙前袋、拉链及留白",
+            "observation": "只看到衣缝、拉链、纹理与留白，均无文字。单幅衣装参考无要求核对的对白或旁白。",
+            "result": "pass"
+          },
+          {
+            "question": "是否出现气泡、尾巴或额外阅读单元？",
+            "location": "画面全幅，尤其脸两侧及边缘留白",
+            "observation": "一幅单人画像，无气泡、尾巴或分格。说话人、气泡归属及分格阅读次序不适用。",
+            "result": "pass"
+          },
+          {
+            "question": "是否混入摊景、外人、独立道具或伤势，或出现同幅衣装不连续？",
+            "location": "四周背景、脸、两手及衣装各处",
+            "observation": "背景仅有素色，一位人物，无可见伤势与独立道具。围裙肩带与围身连续，两侧衣裤和鞋袜配套。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-01",
       "reference_scope": "仅本篇单人服装、鞋袜和身份参考，不是漫画成页。",
       "dot_reviews": [
@@ -23285,9 +25171,86 @@
         "bytes": 1319565,
         "sha256": "cce36fd5eed96106eaa89a37eceaa0abe18240be3ec0106169852152a6a7aea7"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_22",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-04-PARCEL-CLERK-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v001",
+        "image_sha256": "cce36fd5eed96106eaa89a37eceaa0abe18240be3ec0106169852152a6a7aea7",
+        "image_commit": "ed43e8b4c090020e95e7754400b65cdcd5ae67e3",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a8b-16d8-7cf2-87c2-67848f04003a",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-04-PARCEL-CLERK.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:07:47.749Z",
+        "reviewed_at": "2026-11-27T09:10:11+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-04-PARCEL-CLERK.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "浅米空底中央仅一位成年女性，从发顶至鞋底完整可见。深棕辫发，蓝灰翻领工作马甲、白色长袖内搭和黑色收口长裤。",
+          "两只深灰短袜的上沿和袜身各自可见，分别与黑裤、黑色系带运动鞋区分。双鞋向两侧略外转，鞋尖、后跟与鞋底轮廓均在画内。",
+          "画面左侧手掌展开，五指轮廓可追踪。画面右侧手自然垂于裤侧，拇指分开，其余手指因视角部分重叠，指形和腕部连接自然。双臂和双腿姿态无明显形体错误。",
+          "画面右侧前胸的浅底胸牌从左至右为“小”“周”，整张独立角色图未见其他文字、页码、标识、二维码、对白、旁白或气泡。",
+          "背景为空，周身无驿站、胶带盒、包裹、地址、号码或人物复影。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "工作马甲、内搭和长裤的颜色或服装类别有无错配？头脚是否裁切？",
+            "location": "中央人物全身",
+            "observation": "可见一位辫发成年女性，着蓝灰色工作马甲、白色长袖和黑色长裤，发顶及双鞋底部都留有画面边距。",
+            "result": "pass"
+          },
+          {
+            "question": "裤口下会不会是裸踝、鞋帮或连成一块的黑色，从而看不清两只深灰短袜？鞋尖或鞋跟有没有出画？",
+            "location": "画面底部左右裤脚和鞋袜",
+            "observation": "两边卷裤口下均有少量踝部肤色，再接清晰的灰色袜口与袜身，随后才接黑色鞋帮；两只黑色运动鞋的鞋尖、鞋跟完整可见。",
+            "result": "pass"
+          },
+          {
+            "question": "双手手腕连接有无断裂，手指是否存在增生、位置错误或明显融合，双腿是否有异常交叠？",
+            "location": "画面中下部双袖口、双手、膝至脚踝",
+            "observation": "局部中画面左侧展开的手掌与五指连贯。右侧垂手的拇指分开，余指自然并拢并有透视遮挡，轮廓沿腕部接至袖口；两条裤腿分别接向各自的踝和鞋。",
+            "result": "pass"
+          },
+          {
+            "question": "胸牌是否逐字为“小周”，有无代字、缺笔造成的错读或多出文字？",
+            "location": "画面右侧前胸浅色胸牌",
+            "observation": "左字为“小”，右字为“周”。胸牌上只有这两个正向汉字，全图没有其他字样。",
+            "result": "pass"
+          },
+          {
+            "question": "是否混入对话气泡、尾巴或其他阅读顺序元素？",
+            "location": "人物头肩周围及全图空底",
+            "observation": "单人空底角色图仅有胸牌，无气泡、尾巴、对话或旁白，胸牌两字从左至右读取。",
+            "result": "pass"
+          },
+          {
+            "question": "人物外轮廓和背景是否混入复影、第二人、驿站道具、地址、号码、标识、页码或二维码？",
+            "location": "人物轮廓、衣物与四周背景",
+            "observation": "发辫与肩颈相连，为同一人物的一部分。背景及周边为空，衣物与鞋面未见其他标识，图中没有上述对象。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-04",
       "reference_scope": "仅本篇单人服装、鞋袜和身份参考，不是漫画成页。",
       "dot_reviews": [
@@ -23745,9 +25708,91 @@
         "bytes": 1733657,
         "sha256": "3cf7f712b801ae1ba842b006be7e1e7b122a6ff39cba90af75ddd2d67c219ab3"
       },
-      "state": "dot_review_passed_reference_main_review_pending",
+      "state": "main_review_passed_reference",
       "release_eligible": true,
-      "main_review": null,
+      "main_review": {
+        "reviewer": "main",
+        "actual_reader": "/root/review_23",
+        "reviewer_role": "independent_reviewer",
+        "batch_id": "DS20261126-04-RECIPIENT-20261126A",
+        "reviewed_through_round": 5,
+        "image_version": "v002",
+        "image_sha256": "3cf7f712b801ae1ba842b006be7e1e7b122a6ff39cba90af75ddd2d67c219ab3",
+        "image_commit": "325055f0a9a82ad93487431a0c1c4626e9679943",
+        "context_mode": "fresh_subagent",
+        "context_id": "01a21a8b-44ef-7c40-9a90-f465edbfd76a",
+        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-04-RECIPIENT.json#creation",
+        "history_inherited": false,
+        "memory_attached": true,
+        "previous_reviews_visible": false,
+        "kb_used": false,
+        "opened_image": true,
+        "opened_at": "2026-11-27T01:08:06.931Z",
+        "reviewed_at": "2026-11-27T09:08:23+08:00",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-04-RECIPIENT.json#read_receipts",
+        "review_scope": "full_image",
+        "checked_categories": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ],
+        "decision_basis": "current_image_and_acceptance",
+        "prior_verdict_used_as_evidence": false,
+        "observations": [
+          "单个成年女性近正面站立，黑棕侧分低发髻，枣红翻领外套、米色内搭、浅灰直筒长裤，头顶与双鞋完整。",
+          "画面左侧手自同侧衣袖伸出，屈指压住米色帆布袋的提带，袋体自然下垂。画面右侧手伸出另一衣袖，放松且空手。",
+          "两侧裤口以下均有深灰袜面，袜面沿鞋背延伸至带直前沿与两侧折角的开口，棕鞋的双鞋尖和鞋跟轮廓在画内。",
+          "暖白底单幅角色图，没有对白、文字、文字容器、包裹、二维码、布景或第二个人物。"
+        ],
+        "challenge_checks": [
+          {
+            "question": "手提袋是否落在本人解剖左手，或左右判断受镜像误导？",
+            "location": "单幅上中部面部与双肩，下接双袖到画面左手约 (302, 793)、右手约 (701, 827)",
+            "observation": "面与胸廓近正面，画面左侧为本人右侧，右袖连续接到握提带的腕手。对侧手掌空着。",
+            "result": "pass"
+          },
+          {
+            "question": "袋把是否悬空、穿过指面或接到腕部？",
+            "location": "画面左手约 (260–338, 743–844)，提带至袋体上沿约 y=980",
+            "observation": "提带汇到屈曲手指下方，被握拳轮廓正常遮住一段，随后从握持点两侧连续向下接到袋口。腕部与袖口相连，两侧手的轮廓均未见错接或额外分支。",
+            "result": "pass"
+          },
+          {
+            "question": "两只袜面是否与裤口和棕鞋混色，方形是否只出现在鞋尖，头顶或鞋跟是否被画框截掉？",
+            "location": "头顶约 (503, 25)，下缘双鞋袜约 (357–654, 1387–1513)",
+            "observation": "两只深灰袜的色块均从浅灰裤口下伸到鞋面，边界可辨。两只鞋面开口的前沿较直，与双侧形成角点。棕鞋鞋尖及后部低跟均在画内，头顶留有背景。",
+            "result": "pass"
+          },
+          {
+            "question": "人物是否符合新角色卡指定的身份范围与服装？",
+            "location": "单幅人物全身",
+            "observation": "画内仅一位成年女性，枣红外套、浅灰直筒裤、深灰短袜和棕色方口便鞋均可定位。验收卡给出的身份无需比对既定外貌源。",
+            "result": "pass"
+          },
+          {
+            "question": "空对白清单是否被画内文字、旁白或拟声破坏？",
+            "location": "单幅全域，含衣物、袋面和背景",
+            "observation": "未见文字。袋口处交叉线为落在两条提带根部的缝线。",
+            "result": "pass"
+          },
+          {
+            "question": "气泡、尾巴或分格是否引入错误说话人或阅读顺序？",
+            "location": "单幅轮廓四周及留白区",
+            "observation": "仅一幅人物与随身袋的角色图，未见气泡、尾巴、旁白框或分格。",
+            "result": "pass"
+          },
+          {
+            "question": "是否夹带故事场景、包裹、二维码或其他人物，或将帆布袋画成包裹？",
+            "location": "单幅背景及画面左下提袋区",
+            "observation": "背景为单色暖白，袋体可见柔软折痕、缝合提带与袋口。未见额外人物、场景、包裹或二维码。",
+            "result": "pass"
+          }
+        ],
+        "outcome": "pass",
+        "issue_ids": []
+      },
       "budget_id": "DS20261126-04",
       "reference_scope": "仅本篇单人服装、鞋袜和身份参考，不是漫画成页。",
       "dot_reviews": [
@@ -25081,7 +27126,13 @@
         "source_revision_before": "325055f0a9a82ad93487431a0c1c4626e9679943",
         "failed_image_sha256": "120ff62603d6a70a33ea29ca8c683afa6613d6be6cd3072e14b8b9c383de3e89",
         "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/审核/驿站空景/R08_原始报告.json",
-        "next_action": "待主Agent实际说明迭代（必须北京日 2026-11-26 之后、保留故事/角色/原预算）；区分空景物理锚点与只能在P01场景中核验的人体方向，勿要求空景画出人物或用标牌代替剧情。"
+        "next_action": "待主Agent实际说明迭代（必须北京日 2026-11-26 之后、保留故事/角色/原预算）；区分空景物理锚点与只能在P01场景中核验的人体方向，勿要求空景画出人物或用标牌代替剧情。",
+        "main_iteration_last_check": {
+          "at": "2026-11-27T09:12:09+08:00",
+          "by": "main",
+          "result": "waiting_for_read_only_original",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/次日描述迭代待续.json"
+        }
       }
     },
     {
@@ -35841,6 +37892,190 @@
           "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/审核/P01/P01_R05_原始报告.json"
         }
       }
+    },
+    {
+      "issue_id": "MAIN-20261127-DS20261126-06-P02-01",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261126-06-P02"
+      ],
+      "owner": "Dot",
+      "state": "open",
+      "priority": "blocking",
+      "severity": "fail",
+      "location": "G1 递书，原图 x=225–382、y=300–402",
+      "description": "未央左手拿糖、右手接深蓝书，友人已把书递过，支撑书底的手掌离开。 未央抓住左端时，友人有一只手在下方摊开，靠书的另一只手仍以拇指和掌指扣住书的右侧与右下缘，书处在双方抓持的阶段。",
+      "next_action": "保留未央左手的糖，让她的右掌托稳全书。将友人的靠书手从右下缘撤开，留出可见间隙，明确她已经交出书。",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P02.json",
+      "created_at": "2026-11-27T09:06:25+08:00",
+      "resolutions": {
+        "DS20261126-06-P02": {
+          "status": "open",
+          "observed_version": "v004",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P02.json"
+        }
+      }
+    },
+    {
+      "issue_id": "MAIN-20261127-DS20261126-09-P01-01",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261126-09-P01"
+      ],
+      "owner": "Dot",
+      "state": "open",
+      "priority": "blocking",
+      "severity": "fail",
+      "location": "第2格程栗第3条气泡",
+      "description": "从上往下第3条，接续未央第2条，让回话起读位置落在第2条下方。 第3条首行约 y=151，比第2条首行约 y=166 高，连泡的分组只解决了说话人归属。",
+      "next_action": "下移程栗回话的起读位置，保留三句原文和指向程栗头侧的泡尾。",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P01.json",
+      "created_at": "2026-11-27T09:05:43+08:00",
+      "resolutions": {
+        "DS20261126-09-P01": {
+          "status": "open",
+          "observed_version": "v003",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P01.json"
+        }
+      }
+    },
+    {
+      "issue_id": "MAIN-20261127-DS20261126-09-P01-02",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261126-09-P01"
+      ],
+      "owner": "Dot",
+      "state": "open",
+      "priority": "blocking",
+      "severity": "fail",
+      "location": "第4格板书左侧抹布",
+      "description": "右下通知完整保留，湿抹布悬在旁边。 湿布右缘仅见紧贴轮廓的暗影，悬空与贴板难以区分。",
+      "next_action": "在保持完整板书及署名的前提下，给布边和黑板之间留可辨间隙，或用与布边分开的近投影明确悬停。",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P01.json",
+      "created_at": "2026-11-27T09:05:43+08:00",
+      "resolutions": {
+        "DS20261126-09-P01": {
+          "status": "open",
+          "observed_version": "v003",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P01.json"
+        }
+      }
+    },
+    {
+      "issue_id": "MAIN-20261127-DS20261126-09-P03-01",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261126-09-P03"
+      ],
+      "owner": "Dot",
+      "state": "open",
+      "priority": "blocking",
+      "severity": "fail",
+      "location": "第1格与第3、4格黑板，以上框和粉笔槽作参照",
+      "description": "P03保留P02黑板原通知，程栗抄写期间粉笔字维持原来在板面上的位置。 第1格粉笔字在板面上部，第3、4格同样四行移到板面下部。上框和粉笔槽在各格均可定位，文本相对板框的高度明显跳变。",
+      "next_action": "按P02选定同一黑板上固定的文字坐标和右侧落款，套用各镜头透视，使通知至上框、粉笔槽的相对距离连续。",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json",
+      "created_at": "2026-11-27T09:07:29+08:00",
+      "resolutions": {
+        "DS20261126-09-P03": {
+          "status": "open",
+          "observed_version": "v003",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json"
+        }
+      }
+    },
+    {
+      "issue_id": "MAIN-20261127-DS20261126-09-P03-02",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261126-09-P03"
+      ],
+      "owner": "Dot",
+      "state": "open",
+      "priority": "blocking",
+      "severity": "fail",
+      "location": "第3、4格讲台小线圈本",
+      "description": "两行抄写与程栗坐在讲台远侧、右手书写的动作共同成立。 她双手都由讲台远侧伸向本子。两行文字按镜头近侧朝向书写，对程栗是倒立的。原像素裁切确认两格都如此。",
+      "next_action": "让小本字头朝向程栗的对侧，调整本页角度与透视，使程栗能正常落笔。用俯视或侧肩镜头让两行抄写仍可核对。",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json",
+      "created_at": "2026-11-27T09:07:29+08:00",
+      "resolutions": {
+        "DS20261126-09-P03": {
+          "status": "open",
+          "observed_version": "v003",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json"
+        }
+      }
+    },
+    {
+      "issue_id": "MAIN-20261127-DS20261126-09-P03-03",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261126-09-P03"
+      ],
+      "owner": "Dot",
+      "state": "open",
+      "priority": "blocking",
+      "severity": "fail",
+      "location": "第1格全框",
+      "description": "按当页分镜采用桌面特写，重点交代右手圆珠笔、左手摊开小线圈本，并保留可辨认的说话人头部供气泡尾指向。 程栗从头到腰的半身占主画面，纸笔在胸前，左边仅露木讲台边缘。",
+      "next_action": "将机位拉到讲台桌面和手部上方或斜侧，突出摊本与笔，同时给程栗头部和对白尾保留可读空间。",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json",
+      "created_at": "2026-11-27T09:07:29+08:00",
+      "resolutions": {
+        "DS20261126-09-P03": {
+          "status": "open",
+          "observed_version": "v003",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json"
+        }
+      }
+    },
+    {
+      "issue_id": "MAIN-20261127-DS20261126-06-SCENE-LIBRARY-ENTRY-01",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261126-06-SCENE-LIBRARY-ENTRY"
+      ],
+      "owner": "Dot",
+      "state": "open",
+      "priority": "blocking",
+      "severity": "fail",
+      "location": "左框走廊右侧馆门，右框中左馆门玻璃",
+      "description": "室内外两机位以同一扇馆门回接，馆内所见走廊保留门在长走廊侧墙上的空间关系。 门在左框沿走廊纵向侧墙设置，右框近正视门面时却透见走廊以纵深朝视线前方展开。",
+      "next_action": "按走廊横穿门前的关系重画门玻璃外景，使近处对墙、外窗和走廊长轴与左框的门位相符。若需看见走廊远端，同步调整内框门面的斜视透视。",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-SCENE-LIBRARY-ENTRY.json",
+      "created_at": "2026-11-27T09:07:29+08:00",
+      "resolutions": {
+        "DS20261126-06-SCENE-LIBRARY-ENTRY": {
+          "status": "open",
+          "observed_version": "v002",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-SCENE-LIBRARY-ENTRY.json"
+        }
+      }
+    },
+    {
+      "issue_id": "MAIN-20261127-DS20261126-06-SCENE-LIBRARY-ENTRY-02",
+      "source": "main_independent_post_commit_review",
+      "image_ids": [
+        "DS20261126-06-SCENE-LIBRARY-ENTRY"
+      ],
+      "owner": "Dot",
+      "state": "open",
+      "priority": "blocking",
+      "severity": "fail",
+      "location": "左框外窗及通向右侧馆门的日照",
+      "description": "按验收卡的机位1方向，暖夕照由右窗进入，光向连续。 暖夕照明确从画左整排外窗投向地面与画右门墙。",
+      "next_action": "核实右窗以哪个方向为参照。按机位1画面右侧验收时，同步调整外窗、馆门墙与光影方向，并与馆内反视画面对应。",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-SCENE-LIBRARY-ENTRY.json",
+      "created_at": "2026-11-27T09:07:29+08:00",
+      "resolutions": {
+        "DS20261126-06-SCENE-LIBRARY-ENTRY": {
+          "status": "open",
+          "observed_version": "v002",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-SCENE-LIBRARY-ENTRY.json"
+        }
+      }
     }
   ],
   "handoffs": [
@@ -35990,6 +38225,86 @@
       "staged_page_count": 74,
       "next_action": "按各篇 TaskSpec 核对参考，待条件齐全逐页制作及连续审修。",
       "recorded_at": "2026-11-26T10:22:12+08:00"
+    },
+    {
+      "handoff_id": "DOT-WEIYANG-20261127-MAIN-REWORK",
+      "cycle_id": "WEIYANG-20261127",
+      "owner": "Dot",
+      "state": "awaiting_dot",
+      "scope": "本轮独立复核退修图",
+      "image_ids": [
+        "DS20261126-06-P02",
+        "DS20261126-09-P01",
+        "DS20261126-09-P03",
+        "DS20261126-06-SCENE-LIBRARY-ENTRY"
+      ],
+      "rows": [
+        {
+          "image_id": "DS20261126-06-P02",
+          "current_image_commit": "f213ac38ea1056c9ee9e01b4fa2796a3dacc0a8a",
+          "current_image_version": "v004",
+          "current_image_sha256": "409e3c1f39f5182ae198633c653920ffe87dba4e0f12c9fe5f43f3f1f59db5ed",
+          "source_review_batch_id": "DS20261126-06-P02-20261126A",
+          "budget_id": "DS20261126-06",
+          "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
+          "native_request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用事实.jsonl",
+          "issue_ids": [
+            "MAIN-20261127-DS20261126-06-P02-01"
+          ],
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P02.json"
+        },
+        {
+          "image_id": "DS20261126-09-P01",
+          "current_image_commit": "f433fa4e531892bee8e8c2a7bb43de3208a2ff35",
+          "current_image_version": "v003",
+          "current_image_sha256": "354e82f580917b458ec3fb6ba761667d7784a32ab2587473d51c86e75caf42c1",
+          "source_review_batch_id": "DOT-DS261126-09-P01",
+          "budget_id": "DS20261126-09",
+          "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
+          "native_request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用事实.jsonl",
+          "issue_ids": [
+            "MAIN-20261127-DS20261126-09-P01-01",
+            "MAIN-20261127-DS20261126-09-P01-02"
+          ],
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P01.json"
+        },
+        {
+          "image_id": "DS20261126-09-P03",
+          "current_image_commit": "61cc27482c899a3e87a6e1e8b64cefbd61142654",
+          "current_image_version": "v003",
+          "current_image_sha256": "aae19d1c9b007ccc699808f45ff0c31c517cf005d86e78c83a0ed51ba53adc47",
+          "source_review_batch_id": "DOT-DS261126-09-P01",
+          "budget_id": "DS20261126-09",
+          "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
+          "native_request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用事实.jsonl",
+          "issue_ids": [
+            "MAIN-20261127-DS20261126-09-P03-01",
+            "MAIN-20261127-DS20261126-09-P03-02",
+            "MAIN-20261127-DS20261126-09-P03-03"
+          ],
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json"
+        },
+        {
+          "image_id": "DS20261126-06-SCENE-LIBRARY-ENTRY",
+          "current_image_commit": "c007789f2771d141eb21062b55995bae95f3aab9",
+          "current_image_version": "v002",
+          "current_image_sha256": "08020e60c5bce4ad79a8843bc49fb9611f3cb2d43d5e23376693c78f40822e2a",
+          "source_review_batch_id": "DS20261126-06-SCENE-20261126A",
+          "budget_id": "DS20261126-06",
+          "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
+          "native_request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用事实.jsonl",
+          "issue_ids": [
+            "MAIN-20261127-DS20261126-06-SCENE-LIBRARY-ENTRY-01",
+            "MAIN-20261127-DS20261126-06-SCENE-LIBRARY-ENTRY-02"
+          ],
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-SCENE-LIBRARY-ENTRY.json"
+        }
+      ],
+      "budget_reset": false,
+      "max_repair_rounds": 5,
+      "minimum_final_consecutive_full_passes": 3,
+      "next_action": "按本图问题定位及验收补查。先核验既有累计授权和在途请求。每次真实改图立即交真实新上下文完整审核，同一终版连续三次通过后才提交。额度不够时保留待续。",
+      "recorded_at": "2026-11-27T09:12:09+08:00"
     }
   ],
   "runtime_limits": {
@@ -36821,6 +39136,519 @@
           "quoted_text_count": 71,
           "source_preflight_hold_released": true
         }
+      ]
+    },
+    {
+      "cycle_id": "WEIYANG-20261127",
+      "timezone": "Asia/Shanghai",
+      "date": "2026-11-27",
+      "review_cutoff_date": "2026-11-26",
+      "review_started_at": "2026-11-27T09:00:33+08:00",
+      "review_source_commit": "b9535834c4fa91a89867b347a5d658be3f20608b",
+      "review_scope_image_ids": [
+        "DS20261126-09-SCENE-SUNSET-FRONT-CLASSROOM",
+        "DS20261126-09-OUTFIT-FRIEND-A",
+        "DS20261126-09-OUTFIT-WEIYANG",
+        "DS20261126-02-SCENE-CLASSROOM-CORRIDOR",
+        "DS20261126-02-PROP-FOLDING-UMBRELLA",
+        "DS20261126-02-OUTFIT-FRIEND-A",
+        "DS20261126-02-OUTFIT-WEIYANG",
+        "DS20261126-06-P01",
+        "DS20261126-06-P02",
+        "DS20261126-09-P01",
+        "DS20261126-09-P02",
+        "DS20261126-09-P03",
+        "DS20261126-06-OUTFIT-FRIEND-A",
+        "DS20261126-06-LIBRARIAN",
+        "DS20261126-06-SCENE-LIBRARY-ENTRY",
+        "DS20261126-06-PROP-LIBRARY-BOOK",
+        "DS20261126-01-OUTFIT-WEIYANG",
+        "DS20261126-01-OUTFIT-FRIEND-A",
+        "DS20261126-01-SHOP",
+        "DS20261126-01-TAILOR",
+        "DS20261126-01-VENDOR",
+        "DS20261126-04-PARCEL-CLERK",
+        "DS20261126-04-RECIPIENT"
+      ],
+      "review_preflight": {
+        "SUBAGENT_DECISION": "每张具备条件的当前提交图由一个真实新子Agent整图独立复核，fork_turns=none",
+        "SUBAGENT_TRIGGER": "Dot提交后的五类完整视觉复核与主动质疑",
+        "IMAGE_READ_REGISTER": [
+          {
+            "image_id": "DS20261126-09-SCENE-SUNSET-FRONT-CLASSROOM",
+            "batch_id": "DOT-DS261126-09-SCENE",
+            "version": "v001",
+            "sha": "ec5976ab24cf7ff1c77f6d2fb5f83baac934ffb076dbefe92a1ad35189ce36b8",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_黑板右下角/右窗夕阳教室空景_v001.png",
+            "worker": "review_01",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_01",
+            "context_id": "01a21a86-59b6-76e1-bab3-b440fc4be0f7",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-SCENE-SUNSET-FRONT-CLASSROOM.json"
+          },
+          {
+            "image_id": "DS20261126-09-OUTFIT-FRIEND-A",
+            "batch_id": "DOT-DS261126-09-FRIEND-A",
+            "version": "v001",
+            "sha": "a42bf08b05ec054e3684b6b64cc57f068436908b551c68d3f943a93bac755bd3",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_黑板右下角/程栗_擦板全身服装_v001.png",
+            "worker": "review_02",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_02",
+            "context_id": "01a21a86-8fd4-76f2-a3cb-24f2ab74c0fb",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-OUTFIT-FRIEND-A.json"
+          },
+          {
+            "image_id": "DS20261126-09-OUTFIT-WEIYANG",
+            "batch_id": "DOT-DS261126-09-WEIYANG",
+            "version": "v001",
+            "sha": "dbb8a8cf6e0dd9cb3898b3ae716f78f97bf8279ce22ac7016437b49c51f6179a",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_黑板右下角/未央_擦板全身服装_v001.png",
+            "worker": "review_03",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_03",
+            "context_id": "01a21a86-c778-70b2-bf1f-e4eda8ab2732",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-OUTFIT-WEIYANG.json"
+          },
+          {
+            "image_id": "DS20261126-02-SCENE-CLASSROOM-CORRIDOR",
+            "batch_id": "DOT-DS261126-02-CLASSROOM",
+            "version": "v001",
+            "sha": "bcce6ac39068d2e6936afa601e2f60f94d9fb303c26341dd38028a069770258d",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_二中雨天教室走廊/雨天教室走廊空景_v001.png",
+            "worker": "review_04",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_04",
+            "context_id": "01a21a86-fd83-76f1-b411-a685c82e2c79",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-SCENE-CLASSROOM-CORRIDOR.json"
+          },
+          {
+            "image_id": "DS20261126-02-PROP-FOLDING-UMBRELLA",
+            "batch_id": "DOT-DS261126-02-FOLDING-UMB",
+            "version": "v001",
+            "sha": "03f1278b281542c1de058e10ad60d13f89fa3cfae7e8d171f1c7e5226ed0e273",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/物件/本篇临时/DS20261126_透明折伞/透明折伞_开合_v001.png",
+            "worker": "review_05",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_05",
+            "context_id": "01a21a87-318a-7fc0-a9d8-c83900577c35",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-PROP-FOLDING-UMBRELLA.json"
+          },
+          {
+            "image_id": "DS20261126-02-OUTFIT-FRIEND-A",
+            "batch_id": "DOT-DS261126-02-FRIEND-A",
+            "version": "v001",
+            "sha": "460be5d9dab563ebdf5c23acecbd2f561f90dd71bee531bb9ba1a6fe24edddf6",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_伞往你那边倒/友人A_裤装全身_v001.png",
+            "worker": "review_06",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_06",
+            "context_id": "01a21a88-5ac6-7b62-a4a6-0e34e10d057d",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-OUTFIT-FRIEND-A.json"
+          },
+          {
+            "image_id": "DS20261126-02-OUTFIT-WEIYANG",
+            "batch_id": "DOT-DS261126-02-WEIYANG-v001",
+            "version": "v002",
+            "sha": "b66350dd9c9b5c7513288fe58235c43343027332662f06945cad66782a77370c",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_伞往你那边倒/未央_裤装全身_v002.png",
+            "worker": "review_07",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_07",
+            "context_id": "01a21a88-8b9c-77a3-a6c7-d0ade6532215",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-02-OUTFIT-WEIYANG.json"
+          },
+          {
+            "image_id": "DS20261126-06-P01",
+            "batch_id": "DS20261126-06-P01-20261126A",
+            "version": "v006",
+            "sha": "6fc1ecd18264a98ff8dac1053b560c57be3c4ed973a61374e3daccadc615757c",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/在制/P01/P01_v006.png",
+            "worker": "review_08",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_08",
+            "context_id": "01a21a85-5008-76c0-bc05-8cf88d88fe49",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P01.json"
+          },
+          {
+            "image_id": "DS20261126-06-P02",
+            "batch_id": "DS20261126-06-P02-20261126A",
+            "version": "v004",
+            "sha": "409e3c1f39f5182ae198633c653920ffe87dba4e0f12c9fe5f43f3f1f59db5ed",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/在制/P02/P02_v004.png",
+            "worker": "review_09",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_09",
+            "context_id": "01a21a85-85ea-7f53-80ac-e309aee288e0",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-P02.json"
+          },
+          {
+            "image_id": "DS20261126-09-P01",
+            "batch_id": "DOT-DS261126-09-P01",
+            "version": "v003",
+            "sha": "354e82f580917b458ec3fb6ba761667d7784a32ab2587473d51c86e75caf42c1",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/在制/P01/P01_v003.png",
+            "worker": "review_10",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_10",
+            "context_id": "01a21a85-bb2b-7df3-b23d-7d0aaad3dd10",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P01.json"
+          },
+          {
+            "image_id": "DS20261126-09-P02",
+            "batch_id": "DOT-DS261126-09-P01",
+            "version": "v003",
+            "sha": "94aa3eecd4a955f0dfe14f45c402321e66593cffd91901ec458d46b35f4e3ebc",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/在制/P02/P02_v003.png",
+            "worker": "review_11",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_11",
+            "context_id": "01a21a85-ef6f-7bb1-ae16-405c8ff1370b",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P02.json"
+          },
+          {
+            "image_id": "DS20261126-09-P03",
+            "batch_id": "DOT-DS261126-09-P01",
+            "version": "v003",
+            "sha": "aae19d1c9b007ccc699808f45ff0c31c517cf005d86e78c83a0ed51ba53adc47",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/在制/P03/P03_v003.png",
+            "worker": "review_12",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_12",
+            "context_id": "01a21a86-2419-72c0-a344-f11bc6ba16a8",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-09-P03.json"
+          },
+          {
+            "image_id": "DS20261126-06-OUTFIT-FRIEND-A",
+            "batch_id": "DS20261126-06-FRIEND-20261126A",
+            "version": "v001",
+            "sha": "72feb9e82ab7f2fd80b2a52f64eac970d2a6674df8fd2a860824a219c46984f2",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_借书卡折了角/短发友人_藏蓝校服_v001.png",
+            "worker": "review_13",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_13",
+            "context_id": "01a21a88-ba38-7522-a9d4-8904a548106b",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-OUTFIT-FRIEND-A.json"
+          },
+          {
+            "image_id": "DS20261126-06-LIBRARIAN",
+            "batch_id": "DS20261126-06-TEACHER-20261126A",
+            "version": "v001",
+            "sha": "7f5458b3687426a8ade00d34ff9cff6ccc41b75e192e1a41efe35e5a312085df",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/本篇临时/DS20261126_借书卡折了角/女图书室老师_全身_v001.png",
+            "worker": "review_14",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_14",
+            "context_id": "01a21a89-689f-7a02-be25-4ed55fd35bbb",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-LIBRARIAN.json"
+          },
+          {
+            "image_id": "DS20261126-06-SCENE-LIBRARY-ENTRY",
+            "batch_id": "DS20261126-06-SCENE-20261126A",
+            "version": "v002",
+            "sha": "08020e60c5bce4ad79a8843bc49fb9611f3cb2d43d5e23376693c78f40822e2a",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_借书卡折了角/图书室入口暖廊冷馆_v002.png",
+            "worker": "review_15",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_15",
+            "context_id": "01a21a89-9630-7d50-8751-75ad59b507ac",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-SCENE-LIBRARY-ENTRY.json"
+          },
+          {
+            "image_id": "DS20261126-06-PROP-LIBRARY-BOOK",
+            "batch_id": "DS20261126-06-PROP-20261126A",
+            "version": "v001",
+            "sha": "df438b91b6db46cee8c679954d9df6352b3f58d5d0817a39ee988c9dd3f58f99",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/物件/本篇临时/DS20261126_借书卡折了角/深蓝天文学与右下折角卡_v001.png",
+            "worker": "review_16",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_16",
+            "context_id": "01a21a89-c817-7202-8a7d-a7e1b21d81b3",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-06-PROP-LIBRARY-BOOK.json"
+          },
+          {
+            "image_id": "DS20261126-01-OUTFIT-WEIYANG",
+            "batch_id": "DS20261126-01-WY-20261126A",
+            "version": "v002",
+            "sha": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+            "worker": "review_17",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_17",
+            "context_id": "01a21a89-fc02-7f72-9142-6e9002f33d74",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-OUTFIT-WEIYANG.json"
+          },
+          {
+            "image_id": "DS20261126-01-OUTFIT-FRIEND-A",
+            "batch_id": "DS20261126-01-FRIEND-20261126A",
+            "version": "v001",
+            "sha": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+            "worker": "review_18",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_18",
+            "context_id": "01a21a8a-5120-7060-a872-2e58f15c5c97",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-OUTFIT-FRIEND-A.json"
+          },
+          {
+            "image_id": "DS20261126-01-SHOP",
+            "batch_id": "DS20261126-01-SHOP-20261126A",
+            "version": "v001",
+            "sha": "169481ff96d81d4dfb51f46f0ba17a22fb3031157d61922ef203169c748cad52",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/本篇临时/DS20261126_还差一针/小卖部阿姨_灰蓝围裙全身_v001.png",
+            "worker": "review_19",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_19",
+            "context_id": "01a21a8a-7eb5-7003-ab58-84e033e26698",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-SHOP.json"
+          },
+          {
+            "image_id": "DS20261126-01-TAILOR",
+            "batch_id": "DS20261126-01-TAILOR-20261126A",
+            "version": "v001",
+            "sha": "29ead0a9aa5fb91b2200c94667f2d46a90f2d714e79eaddb9739137a29a987bf",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/本篇临时/DS20261126_还差一针/何姐_米棕围裙全身_v001.png",
+            "worker": "review_20",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_20",
+            "context_id": "01a21a8a-bb5d-7d93-8edd-731a41dfa5a7",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-TAILOR.json"
+          },
+          {
+            "image_id": "DS20261126-01-VENDOR",
+            "batch_id": "DS20261126-01-VENDOR-20261126A",
+            "version": "v001",
+            "sha": "ee9768ea8fe13803a60a6f8c840827d14b7022e9b3d078444dfbbf87f337d6b3",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/本篇临时/DS20261126_还差一针/红薯摊主_麦色围裙全身_v001.png",
+            "worker": "review_21",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_21",
+            "context_id": "01a21a8a-e985-7dc3-a388-0ca8da40acec",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-01-VENDOR.json"
+          },
+          {
+            "image_id": "DS20261126-04-PARCEL-CLERK",
+            "batch_id": "DS20261126-04-PARCEL-CLERK-20261126A",
+            "version": "v001",
+            "sha": "cce36fd5eed96106eaa89a37eceaa0abe18240be3ec0106169852152a6a7aea7",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/本篇临时/DS20261126_多出来的取件码/01_驿站小周_v001.png",
+            "worker": "review_22",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_22",
+            "context_id": "01a21a8b-16d8-7cf2-87c2-67848f04003a",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-04-PARCEL-CLERK.json"
+          },
+          {
+            "image_id": "DS20261126-04-RECIPIENT",
+            "batch_id": "DS20261126-04-RECIPIENT-20261126A",
+            "version": "v002",
+            "sha": "3cf7f712b801ae1ba842b006be7e1e7b122a6ff39cba90af75ddd2d67c219ab3",
+            "read_path": "/mnt/c/Users/15875/Documents/Codex/2026-11-27/oc-ds-4k-ubuntu-24-04/work/review-repo/OC_Twilight_Observer/03_资产/角色/本篇临时/DS20261126_多出来的取件码/02_陈丽_v002.png",
+            "worker": "review_23",
+            "stage": "read_and_reviewed",
+            "actual_reader": "/root/review_23",
+            "context_id": "01a21a8b-44ef-7c40-9a90-f465edbfd76a",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/DS20261126-04-RECIPIENT.json"
+          }
+        ],
+        "PARENT_VIEW_IMAGE_CALLS": 0
+      },
+      "pending_dot_image_ids": [
+        "DS20261124-FOURLEGS-P02",
+        "DS20261124-FOURLEGS-P03",
+        "DS20261124-FOURLEGS-P04",
+        "DS20261124-FOURLEGS-P05",
+        "DS20261124-FOURLEGS-P06",
+        "DS20261124-THREEBRANCHES-P01",
+        "DS20261124-THREEBRANCHES-P02",
+        "DS20261124-THREEBRANCHES-P03",
+        "DS20261124-THREEBRANCHES-P04",
+        "DS20261124-THREEBRANCHES-P05",
+        "DS20261124-THREEBRANCHES-P06",
+        "DS20261124-THREEBRANCHES-P07",
+        "DS20261126-01-P02",
+        "DS20261126-01-P03",
+        "DS20261126-01-P04",
+        "DS20261126-01-P05",
+        "DS20261126-01-P06",
+        "DS20261126-01-P07",
+        "DS20261126-01-P08",
+        "DS20261126-01-P09",
+        "DS20261126-06-P03",
+        "DS20261126-06-P04",
+        "DS20261126-06-P05",
+        "DS20261126-06-P06",
+        "DS20261126-06-P07",
+        "DS20261126-06-P08",
+        "DS20261126-09-P05",
+        "DS20261126-09-P06",
+        "DS20261126-09-P07",
+        "DS20261126-09-P08",
+        "DS20261126-02-P02",
+        "DS20261126-02-P03",
+        "DS20261126-02-P04",
+        "DS20261126-02-P05",
+        "DS20261126-02-P06",
+        "DS20261126-02-P07",
+        "DS20261126-03-P02",
+        "DS20261126-03-P03",
+        "DS20261126-03-P04",
+        "DS20261126-03-P05",
+        "DS20261126-03-P06",
+        "DS20261126-03-P07",
+        "DS20261126-03-P08",
+        "DS20261126-04-P01",
+        "DS20261126-04-P02",
+        "DS20261126-04-P03",
+        "DS20261126-04-P04",
+        "DS20261126-04-P05",
+        "DS20261126-04-P06",
+        "DS20261126-05-P02",
+        "DS20261126-05-P03",
+        "DS20261126-05-P04",
+        "DS20261126-05-P05",
+        "DS20261126-05-P06",
+        "DS20261126-07-P02",
+        "DS20261126-07-P03",
+        "DS20261126-07-P04",
+        "DS20261126-07-P05",
+        "DS20261126-07-P06",
+        "DS20261126-10-P01",
+        "DS20261126-10-P02",
+        "DS20261126-10-P03",
+        "DS20261126-10-P04",
+        "DS20261126-10-P05",
+        "DS20261126-10-P06",
+        "DS20261126-08-P02",
+        "DS20261126-08-P03",
+        "DS20261126-08-P04",
+        "DS20261126-08-P05",
+        "DS20261126-08-P06",
+        "DS20261126-08-P07",
+        "DS20261126-08-P08",
+        "DS20261126-08-P09",
+        "DS20261126-08-P10"
+      ],
+      "deferred_today_image_ids": [
+        "DS20261126-08-P01",
+        "DS20261126-03-FOOD-OWNER",
+        "DS20261126-03-NEIGHBOR",
+        "DS20261126-03-WONTON-SHOP",
+        "DS20261126-05-WEIYANG-OUTFIT",
+        "DS20261126-05-FRIEND-A-OUTFIT",
+        "DS20261126-05-ZHOUYUN",
+        "DS20261126-05-LAUNDRY-EXTRA",
+        "DS20261126-05-LAUNDRY-ROOM",
+        "DS20261126-07-FRIEND-A-OUTFIT",
+        "DS20261126-07-WANGWAN",
+        "DS20261126-07-STUDENT",
+        "DS20261126-07-SHOP",
+        "DS20261126-07-CLASSROOM",
+        "DS20261126-08-WEIYANG-MOTHER",
+        "DS20261126-08-WEIYANG-HOME-OUTFIT",
+        "DS20261126-08-FRIEND-A-HOME-OUTFIT"
+      ],
+      "presentation_due_ids": [
+        "FOURLEGS-P01-SCHOOLGATE-REACTIONS-20261126",
+        "DS20261126-01-P01-20261126A",
+        "DS20261126-09-P04-20261126A",
+        "DOT-DS261126-02-P01",
+        "DS20261126-04-PARCEL-INTERIOR-20261126A"
+      ],
+      "future_presentation_followups": [
+        {
+          "image_id": "DS20261126-03-P01",
+          "presentation_id": "DS20261126-03-P01-20261127A",
+          "date": "2026-11-27"
+        },
+        {
+          "image_id": "DS20261126-05-P01",
+          "presentation_id": "DS20261126-05-P01-B01",
+          "date": "2026-11-27"
+        },
+        {
+          "image_id": "DS20261126-07-P01",
+          "presentation_id": "DS20261126-07-P01-B01",
+          "date": "2026-11-27"
+        }
+      ],
+      "story_ids": [],
+      "story_count": 0,
+      "reviewed_image_ids": [
+        "DS20261126-09-SCENE-SUNSET-FRONT-CLASSROOM",
+        "DS20261126-09-OUTFIT-FRIEND-A",
+        "DS20261126-09-OUTFIT-WEIYANG",
+        "DS20261126-02-SCENE-CLASSROOM-CORRIDOR",
+        "DS20261126-02-PROP-FOLDING-UMBRELLA",
+        "DS20261126-02-OUTFIT-FRIEND-A",
+        "DS20261126-02-OUTFIT-WEIYANG",
+        "DS20261126-06-P01",
+        "DS20261126-06-P02",
+        "DS20261126-09-P01",
+        "DS20261126-09-P02",
+        "DS20261126-09-P03",
+        "DS20261126-06-OUTFIT-FRIEND-A",
+        "DS20261126-06-LIBRARIAN",
+        "DS20261126-06-SCENE-LIBRARY-ENTRY",
+        "DS20261126-06-PROP-LIBRARY-BOOK",
+        "DS20261126-01-OUTFIT-WEIYANG",
+        "DS20261126-01-OUTFIT-FRIEND-A",
+        "DS20261126-01-SHOP",
+        "DS20261126-01-TAILOR",
+        "DS20261126-01-VENDOR",
+        "DS20261126-04-PARCEL-CLERK",
+        "DS20261126-04-RECIPIENT"
+      ],
+      "passed_image_ids": [
+        "DS20261126-09-SCENE-SUNSET-FRONT-CLASSROOM",
+        "DS20261126-09-OUTFIT-FRIEND-A",
+        "DS20261126-09-OUTFIT-WEIYANG",
+        "DS20261126-02-SCENE-CLASSROOM-CORRIDOR",
+        "DS20261126-02-PROP-FOLDING-UMBRELLA",
+        "DS20261126-02-OUTFIT-FRIEND-A",
+        "DS20261126-02-OUTFIT-WEIYANG",
+        "DS20261126-06-P01",
+        "DS20261126-09-P02",
+        "DS20261126-06-OUTFIT-FRIEND-A",
+        "DS20261126-06-LIBRARIAN",
+        "DS20261126-06-PROP-LIBRARY-BOOK",
+        "DS20261126-01-OUTFIT-WEIYANG",
+        "DS20261126-01-OUTFIT-FRIEND-A",
+        "DS20261126-01-SHOP",
+        "DS20261126-01-TAILOR",
+        "DS20261126-01-VENDOR",
+        "DS20261126-04-PARCEL-CLERK",
+        "DS20261126-04-RECIPIENT"
+      ],
+      "rework_image_ids": [
+        "DS20261126-06-P02",
+        "DS20261126-09-P01",
+        "DS20261126-09-P03",
+        "DS20261126-06-SCENE-LIBRARY-ENTRY"
+      ],
+      "blocked_review_image_ids": [],
+      "iterated_presentation_ids": [],
+      "blocked_presentation_ids": [
+        "FOURLEGS-P01-SCHOOLGATE-REACTIONS-20261126",
+        "DS20261126-01-P01-20261126A",
+        "DS20261126-09-P04-20261126A",
+        "DOT-DS261126-02-P01",
+        "DS20261126-04-PARCEL-INTERIOR-20261126A"
+      ],
+      "presentation_iteration_check_at": "2026-11-27T09:12:09+08:00",
+      "presentation_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261127_主Agent逐图复核/次日描述迭代待续.json",
+      "review_completed_at": "2026-11-27T09:12:09+08:00",
+      "pending_story_slots": [
+        "DS20261127-01",
+        "DS20261127-02",
+        "DS20261127-03",
+        "DS20261127-04",
+        "DS20261127-05",
+        "DS20261127-06",
+        "DS20261127-07",
+        "DS20261127-08",
+        "DS20261127-09",
+        "DS20261127-10"
       ]
     }
   ],
