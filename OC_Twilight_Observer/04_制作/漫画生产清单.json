@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-27T23:42:14.842Z",
+  "updated_at": "2026-11-27T23:44:30.532Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -52719,7 +52719,7 @@
       "image_id": "DS20261126-04-SCENE-STATION-OUTSIDE",
       "story_id": "DS20261126-04",
       "kind": "reference",
-      "path": null,
+      "path": "OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_多出来的取件码/06_驿站外檐文具店_v002.png",
       "version": "v002",
       "main_review": null,
       "budget_id": "DS20261126-04-SCENE-STATION-OUTSIDE",
@@ -52765,55 +52765,38 @@
               "question": "是否误加角色或身份/服装标记？",
               "location": "全图，尤其门玻璃左前景与右侧橱窗",
               "observation": "只有景物、倒影和货物，未见角色或服装。",
-              "result": "N/A"
+              "result": "pass"
             },
             {
               "question": "是否有人体、动作或站位使空景变成叙事分镜？",
               "location": "左门、中央路面、右侧店门",
               "observation": "无人、无人体与动作，门前可通行。",
-              "result": "N/A"
+              "result": "pass"
             },
             {
               "question": "有无误印消息、文字或错文？",
               "location": "右上方店招、左右玻璃与橱窗",
               "observation": "店招是无字色板，远处本册未呈现可读文字，无消息文本；不要求复现分镜原文。",
-              "result": "N/A"
+              "result": "pass"
             },
             {
               "question": "是否误加气泡或阅读顺序框？",
               "location": "全幅及空白天空、路面",
               "observation": "无对白气泡、聊天框或字幕。",
-              "result": "N/A"
+              "result": "pass"
             },
             {
               "question": "能否在同一路线上从左侧外檐走到右侧亮窗/门框，视点是否误作驿站内景？",
-              "location": {
-                "awning": [
-                  4,
-                  125,
-                  512,
-                  490
-                ],
-                "lane": [
-                  350,
-                  790,
-                  925,
-                  1520
-                ],
-                "shop": [
-                  745,
-                  581,
-                  982,
-                  840
-                ]
-              },
+              "location": "{\"awning\":[4,125,512,490],\"lane\":[350,790,925,1520],\"shop\":[745,581,982,840]}",
               "observation": "左前景外门与雨檐、连贯向右的石板路、右后景临路透光店面同时可读。中央可通行，花坛与围栏划出路缘，没有障碍阻断两点。无驿站招牌但不属现行要求；现行批准参照为空，不外推其他图的连续性。",
               "result": "pass"
             }
           ],
           "outcome": "pass",
           "issue_ids": [],
-          "normalization_notes": []
+          "normalization_notes": [
+            "保留原初审报告。原四项 N/A 问的是空景是否误入角色/动作、文字或气泡；原报告已实际检查并明确记无，规范为各项排除通过。"
+          ]
         },
         {
           "reviewer": "parcel_exterior_r2",
@@ -52889,6 +52872,236 @@
           "issue_ids": [
             "DS20261126-04-SCENE-STATION-OUTSIDE-R02-1"
           ]
+        },
+        {
+          "reviewer": "/root/parcel_exterior_r3",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b0a153e-ff78-83ea-a1e6-70d779ea001a",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "batch_id": "DS20261126-04-SCENE-STATION-OUTSIDE-B01",
+          "round": 3,
+          "image_version": "v002",
+          "image_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "opened_image": true,
+          "opened_at": "2026-11-27T23:41:58Z",
+          "reviewed_at": "2026-11-27T23:42:12Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "exact_text",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "左前景支架雨檐覆盖玻璃入口，门把手、门槛清楚，玻璃上的手托包裹图标与门后可见的两个纸箱共同指示取件功能。",
+            "石板路从左侧驿站入口前延伸，经花坛与右侧护栏之间转向右后方暖亮店面，亮窗、玻璃门框与把手、成排笔记本状文具陈列可辨。",
+            "整幅为无人暮色外景；未见对白、聊天消息、手机屏幕、动作或事件。"
+          ],
+          "outcome": "pass",
+          "challenge_checks": [
+            {
+              "question": "是否藏有角色、服饰或疑似人物？",
+              "location": "整幅，尤其左门玻璃与右后亮窗",
+              "observation": "门玻璃映出树影和天色，店窗内为陈列和灯具，未见人物或服饰。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有角色肢体或动作误印？",
+              "location": "左门白色图示、巷道、店门",
+              "observation": "白色手形是门面包裹服务图标的一部分，不是场景内的人体或行为；路上和门口无人。",
+              "result": "pass"
+            },
+            {
+              "question": "是否误印消息或其他可读字串？",
+              "location": "左门图示、箱面，右店店楣、门窗和货架",
+              "observation": "左门仅手托包裹图示，纸箱只见封带；右店楣无字，货架未见可辨识字串，无消息。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有气泡、尾巴或可被读成对话的 UI？",
+              "location": "全图，尤其两处玻璃门窗",
+              "observation": "未见气泡、尾巴或手机聊天界面；门上是实体功能图示。",
+              "result": "pass"
+            },
+            {
+              "question": "驿站檐下与入口是否可读，还是把画面画成内景？",
+              "location": "左侧前景",
+              "observation": "金属雨檐、支架、门把与门槛可读；纸箱隔玻璃局部可见，视点和主体空间明确在室外。",
+              "result": "pass"
+            },
+            {
+              "question": "两处地点能否沿同一条路抵达，文具店亮窗和门框是否可辨？",
+              "location": "下半幅至右后方拐弯与店面",
+              "observation": "同一石板铺装直接经过驿站门前并转到文具店玻璃门槛前，未见隔断；店面亮窗、把手、门框和货架都可辨。",
+              "result": "pass"
+            }
+          ],
+          "image_id": "DS20261126-04-SCENE-STATION-OUTSIDE",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R03_创建.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R03_原始报告.json",
+          "opened_image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_04/06_驿站外檐文具店_v002.png",
+          "normalization_notes": [
+            "原始报告以实际打开的路径记录 opened_image；清单拆为路径和工具门禁所需布尔值，原报告保留。"
+          ],
+          "issue_ids": []
+        },
+        {
+          "reviewer": "parcel_exterior_r4",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b0a1567-a7f8-83ea-886e-75713a4a903f",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "batch_id": "DS20261126-04-SCENE-STATION-OUTSIDE-B01",
+          "round": 4,
+          "image_version": "v002",
+          "image_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "opened_image": true,
+          "opened_at": "2026-11-27T23:42:38.639Z",
+          "reviewed_at": "2026-11-27T23:42:55.524Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "balloons_reading",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "左前是贴有白色托包裹图标的玻璃门，能见把手、门槛，玻璃后有纸箱，门上方伸出带斜撑的雨檐。",
+            "石板路从左门口前向画面中后部延伸并朝右侧暖光玻璃店面打开。右店面可辨玻璃门、把手、门框和陈列多排彩色册本的亮窗。",
+            "全图为傍晚外景。无人物、对白框、消息、可读字样或叙事动作；玻璃后仅露出局部陈列。",
+            "有随上下文提供的一般用户摘要，未主动读取记忆、知识库或任何旧审。验收表无批准参考。"
+          ],
+          "outcome": "pass",
+          "challenge_checks": [
+            {
+              "question": "是否有容易误认为人物、服饰或登场角色的剪影？",
+              "location": "全图，尤其左门玻璃、巷道转角及右店玻璃后",
+              "observation": "只有树影、反光、纸箱、门窗和货架。左门白色手形是静态托包裹标识，没有人物或服饰。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有人体部位、姿态或位置错误，或者有实际叙事动作？",
+              "location": "全图，两侧入口与整段石板路",
+              "observation": "未见人物或真实肢体；白色手形属于门贴。路面、门框和门槛为空景，无动作。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有印入的文字、编号、聊天内容或易当成字的招牌？",
+              "location": "左门图标、右店红褐横幅及窗后陈列、远处窗面",
+              "observation": "左门只有图形标识，右店横幅无可读字，商品上无可读字样；无手机界面或消息。",
+              "result": "pass"
+            },
+            {
+              "question": "是否存在对白框、旁白、尾巴或会破坏空景阅读的误认？",
+              "location": "全图，尤其左门白色图案、上方天空及右侧亮窗",
+              "observation": "无对话框、旁白框、尾巴或消息。白图案嵌在门玻璃上并由纸箱语义印证，读作包裹服务标识。",
+              "result": "pass"
+            },
+            {
+              "question": "两个地点是否接在同一路上？驿站檐下、入口及文具店功能是否可读，又会不会误作驿站内景？",
+              "location": "左前檐下玻璃门和门槛，经中央连续石板巷道，至右后台阶、玻璃门和亮窗",
+              "observation": "檐与斜撑覆盖左门，门把、门槛、包裹标识和玻璃后纸箱共同建立驿站入口；不中断的同段石板路从门前通至右侧店门前，左侧花池与右栏杆没有切断路径；右店暖亮窗里的册本陈列和玻璃门框可辨。镜头站在室外，驿站不被呈现为定稿内景；无批准参考可做版本间对照。",
+              "result": "pass"
+            }
+          ],
+          "image_id": "DS20261126-04-SCENE-STATION-OUTSIDE",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R04_创建.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R04_原始报告.json",
+          "opened_image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_04/06_驿站外檐文具店_v002.png",
+          "normalization_notes": [
+            "原始报告以实际打开的路径记录 opened_image；清单拆为路径和工具门禁所需布尔值，原报告保留。"
+          ],
+          "issue_ids": []
+        },
+        {
+          "reviewer": "parcel_exterior_r5",
+          "reviewer_role": "independent_reviewer",
+          "context_id": "6b0a158c-58fc-83ea-902d-8387bdecd020",
+          "context_mode": "fresh_subagent",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "batch_id": "DS20261126-04-SCENE-STATION-OUTSIDE-B01",
+          "round": 5,
+          "image_version": "v002",
+          "image_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "opened_image": true,
+          "opened_at": "2026-11-27T23:43:15.381Z",
+          "reviewed_at": "2026-11-27T23:43:28.317Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "focus": "identity_outfit",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "左前近景为旧墙上的玻璃门，门上白色手托纸箱图标、门内可见两只纸箱；门上方为连续金属檐及三角撑，门把和门槛可见。",
+            "石板步道从近景门口延伸到右后亮窗门面前，沿花坛边继续伸向两处建筑之间的背景。",
+            "右后玻璃门框有把手，门旁暖光窗内陈列成排本册类商品；树干遮住最右一角但未挡住入口。",
+            "步道、两处门窗及远景内未见人物；没有叠加文字、聊天消息或气泡。"
+          ],
+          "outcome": "pass",
+          "challenge_checks": [
+            {
+              "question": "左侧是否只是一般住宅门，或被误作定稿驿站内景？",
+              "location": "左前玻璃门、雨檐与门槛",
+              "observation": "手托纸箱图标配合门后纸箱指向取件功能；镜头在门外，门槛和雨檐清楚，室内只露少量陈设。",
+              "result": "pass"
+            },
+            {
+              "question": "右侧是否仅有亮窗而无可定位的文具店入口？",
+              "location": "右后暖光店面",
+              "observation": "窗后成排本册类货品提供店铺功能线索，亮窗左邻玻璃门框及竖把手完整可辨；无需文字店招。",
+              "result": "pass"
+            },
+            {
+              "question": "两门是否被绿化或栏杆隔开，或巷口无方向？",
+              "location": "前景至中后景石板路",
+              "observation": "驿站门槛下可进入同一石板步道，步道延至右后店前并往背景留出通路；栏杆和花坛在步道两侧。",
+              "result": "pass"
+            },
+            {
+              "question": "图标、反光或窗内物件是否是人物、肢体或角色动作？",
+              "location": "玻璃门、亮窗、路面、树影及后景窗户",
+              "observation": "白手形是门贴的一部分，与纸箱组成静态标志；反光和窗内陈列未形成真实人物，未见角色、服装、肢体或事件。",
+              "result": "pass"
+            },
+            {
+              "question": "门面或货物是否出现文字、消息、对白或易误读的气泡？",
+              "location": "门贴、店檐招牌位置、货架与全幅",
+              "observation": "门贴为图形，红色店檐留空，货架没有可辨文字；全幅未见聊天界面、对白、气泡或尾巴。",
+              "result": "pass"
+            }
+          ],
+          "image_id": "DS20261126-04-SCENE-STATION-OUTSIDE",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R05_创建.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R05_原始报告.json",
+          "opened_image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_04/06_驿站外檐文具店_v002.png",
+          "normalization_notes": [
+            "原始报告以实际打开的路径记录 opened_image；清单拆为路径和工具门禁所需布尔值，原报告保留。"
+          ],
+          "issue_ids": []
         }
       ],
       "dot_repairs": [
@@ -52923,10 +53136,46 @@
           "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R02_返修_原生回执.json",
           "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_v002_取件口识别返修_Prompt.txt",
           "budget_id": "DS20261126-04-SCENE-STATION-OUTSIDE"
+        },
+        {
+          "batch_id": "DS20261126-04-SCENE-STATION-OUTSIDE-B01",
+          "round": 3,
+          "input_version": "v002",
+          "output_version": "v002",
+          "input_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "output_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R03_原始报告.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R03_原始报告.json",
+          "completed_at": "2026-11-27T23:42:12Z",
+          "action": "no_repair_needed"
+        },
+        {
+          "batch_id": "DS20261126-04-SCENE-STATION-OUTSIDE-B01",
+          "round": 4,
+          "input_version": "v002",
+          "output_version": "v002",
+          "input_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "output_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R04_原始报告.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R04_原始报告.json",
+          "completed_at": "2026-11-27T23:42:55.524Z",
+          "action": "no_repair_needed"
+        },
+        {
+          "batch_id": "DS20261126-04-SCENE-STATION-OUTSIDE-B01",
+          "round": 5,
+          "input_version": "v002",
+          "output_version": "v002",
+          "input_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "output_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R05_原始报告.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R05_原始报告.json",
+          "completed_at": "2026-11-27T23:43:28.317Z",
+          "action": "no_repair_needed"
         }
       ],
-      "state": "dot_repair_output_pending_independent_review",
-      "release_eligible": false,
+      "state": "dot_review_passed_main_review_pending",
+      "release_eligible": true,
       "width": 1024,
       "height": 1536,
       "identity": {
@@ -52941,7 +53190,7 @@
       "review_batch": {
         "batch_id": "DS20261126-04-SCENE-STATION-OUTSIDE-B01",
         "execution_mode": "continuous_review_repair",
-        "status": "in_progress",
+        "status": "completed",
         "presentation_status": "active",
         "presentation_id": "DS20261126-04-SCENE-STATION-OUTSIDE-PRESENTATION-01",
         "description_source_revision": "8d04799e2085f7b989a464f3e3ece98500591dfc",
@@ -52950,13 +53199,14 @@
         "current_version": "v002",
         "current_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
         "budget_id": "DS20261126-04-SCENE-STATION-OUTSIDE",
-        "current_round": 2,
+        "current_round": 5,
         "start_image_version": "v001",
         "start_image_sha256": "3fcc2e8ed5abdab10d488bb8bc06a968b43b2495737f60c16d6ae14d026ca722",
         "image_version": "v002",
-        "image_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f"
+        "image_sha256": "73af38a6dfcf3eaa2802fc8c85c219e7c3481755d0f33b55bb347e6b6bc1182f",
+        "completed_at": "2026-11-27T23:43:28.317Z"
       },
-      "next_action": "同批继续全图验证；只在终版至少三次连续完整通过后放行"
+      "next_action": "待主Agent独立复核；可用作后续页的驿站入口接续锚点，不替代室内描述修订。"
     }
   ],
   "issues": [
@@ -60130,7 +60380,7 @@
       "image_ids": [
         "DS20261126-04-SCENE-STATION-OUTSIDE"
       ],
-      "status": "open",
+      "status": "resolved",
       "stage": "dot_repair_review",
       "location": "左前景雨檐下入口",
       "detail": "檐、入口与站位关系清楚，但左门自身只显出普通临巷入口的特征；可按场景位置理解是驿站外檐，画内看不到能正面区分是驿站还是普通入口的线索。不是缺少规定字样，也不要求补画驿站内景。",
@@ -60138,8 +60388,9 @@
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R02_原始报告.json",
       "resolutions": {
         "DS20261126-04-SCENE-STATION-OUTSIDE": {
-          "status": "open",
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R02_原始报告.json"
+          "status": "resolved",
+          "verified_version": "v002",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_R05_原始报告.json"
         }
       }
     }
