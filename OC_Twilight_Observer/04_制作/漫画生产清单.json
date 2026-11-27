@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-27T19:44:46.286Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -26295,10 +26295,10 @@
       "story_id": "DS20261126-10",
       "page": 1,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_independent_review",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -26422,8 +26422,29 @@
           ]
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-10-P01-B01",
+          "round": 1,
+          "input_version": "v001",
+          "input_sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
+          "output_version": "v002",
+          "output_sha256": "3687db68c69b7c3604747e3804c9f39cbf7280dfc1f06bec57b84480a4cc85eb",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P01_统一初审_R01_原始报告.json",
+          "completed_at": "2026-11-27T19:43:46.884Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/10_地图上没画台阶/P01_R01_返修_原生回执.json",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-10-P01-INITIAL-R01-01"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/10_地图上没画台阶/P01_R01_返修_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/10_地图上没画台阶/P01_v002_气泡尾返修_Prompt.txt",
+          "budget_id": "DS20261126-10-P01"
+        }
+      ],
+      "next_action": "第2轮已创建，等待真实全图报告",
       "budget_id": "DS20261126-10-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -26431,9 +26452,9 @@
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
-        "bytes": 2843766,
-        "origin_tool_file": "exec-14b47afa-7ab8-451c-8221-a5052bce29e0.png"
+        "sha256": "3687db68c69b7c3604747e3804c9f39cbf7280dfc1f06bec57b84480a4cc85eb",
+        "bytes": 2550129,
+        "origin_tool_file": "exec-e94d6718-c0b2-4010-aa90-014098abea81.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -26449,10 +26470,14 @@
         "description_source_revision": "1dc58a797fa248a54b5169128186af78d9cc7142",
         "starting_version": "v001",
         "starting_sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
-        "current_version": "v001",
-        "current_sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe",
+        "current_version": "v002",
+        "current_sha256": "3687db68c69b7c3604747e3804c9f39cbf7280dfc1f06bec57b84480a4cc85eb",
         "budget_id": "DS20261126-10-P01",
-        "current_round": 1
+        "current_round": 2,
+        "image_version": "v002",
+        "image_sha256": "3687db68c69b7c3604747e3804c9f39cbf7280dfc1f06bec57b84480a4cc85eb",
+        "start_image_version": "v001",
+        "start_image_sha256": "ee9d4fd04eef0929951914cf502a0a8b84c56d5980f09a68f649f1f04ee730fe"
       }
     },
     {
@@ -58692,6 +58717,20 @@
       "image_id": "DS20261126-09-CASHIER",
       "stage_at_report": "review_initials",
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/统一初审封账与返修接续.json"
+    },
+    {
+      "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-27T19:43:33+00:00",
+      "scheduled_at": "2026-11-27T19:43:33+00:00",
+      "reported_at": "2026-11-27T19:41:13.774223+00:00",
+      "message_id": "Sentinel_b5c471551bd08191a889d0f13ec9f2fb",
+      "report_source": "original_dot_chat_message",
+      "send_status": "accepted",
+      "body_readback_verified": false,
+      "delivery_status": "unknown",
+      "story_id": "DS20261126-10",
+      "image_id": "DS20261126-10-P01",
+      "stage_at_report": "repair",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/10_地图上没画台阶/P01_0343_小时回执.json"
     }
   ],
   "daily_native_budget_authorizations": [
