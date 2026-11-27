@@ -1,0 +1,138 @@
+{
+  "batch_id": "DS20261126-08-P03-B01",
+  "round": 3,
+  "reviewer": "no_delete_p03_r3",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v003",
+  "image_sha256": "5d34aac83ec1abdaafeba600d2dbeae8f8c7ee071aee4d7e88e583cad61dec0d",
+  "context_id": "6b08f4a9-7c1c-83ea-bd53-b22faaebd0ca",
+  "context_evidence": "实读本审查执行环境 CODEX_THREAD_ID；当前图和验收独立审看片；未读取旧审图记录或制作提示词。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-27T03:10:42.104Z",
+  "evidence": {
+    "image": "P03_v003.png",
+    "size_bytes": 2164877,
+    "width_px": 1024,
+    "height_px": 1536,
+    "method": "stat 字节数、identify 读取 PNG 尺寸、sha256sum；tools.view_image 实开 1024×1536 整页，同一调用用 new Date().toISOString() 记开图 UTC。ImageMagick 原坐标裁片放大 250–400% 复查尾线和引号，用 tools.view_image 实看。坐标为原图左上起算近似值。",
+    "related_paths": [
+      "comic_queue_sync/ds20261126_08/P03_验收.json",
+      "comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+      "comic_queue_sync/ds20261126_08/P02_v006.png（仅连戏）",
+      "weiyang4k.png（仅身份）",
+      "comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png（不采用红结）",
+      "comic_queue_sync/ds20261126_09/02_程栗擦板服装_v001.png",
+      "comic_queue_sync/ds20261126_09/03_夕阳教室空景_v001.png"
+    ]
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "exact_text",
+  "observations": [
+    "第1格 y8–513：未央画左扶左近侧白耳塞，另一手举紫手机；程栗画右闭口，背景女声未入镜。两条录音框上下先后明确，但尾线共用的白点落在鼻侧外轮廓（约321,278），与真实耳塞（约192,275）分离。",
+    "第2格 y524–1020：未央在左持手机静听，程栗在右垂眼闭口。长录音按五行顺排；白尾沿头发到近侧耳外缘，实际耳塞主体在耳轮内，结构上未明确接到耳塞。",
+    "第3格 x8–496/y1030–1527：未央抬眼、嘴鼓着做含食状，一手握机一手伸指到控件旁。圆形播放三角配进度滑块可读为当前暂停状态，不应要求暂停后继续显示双竖线。对白尾指未央头旁。",
+    "第4格 x507–1017/y1030–1527：程栗侧别脸、耳根微红、一手由交臂式放出、另一手留在臂上；两条是按顺序读出的现场对白，尾都指向同一可见头部旁。底部取景不覆盖原桌面全宽。",
+    "六个原字单位逐项人工校对，换行不计字差；详见逐项反证。硬伤在设备尾线，并不是引号或文字错误。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "未央或程栗身份、发饰衣服互换，或误加红结？",
+      "location": "全页四格人物可见区域",
+      "observation": "未央黑高马尾、金色折纸发饰、琥珀眼、浅针织和衬衫、无红结；程栗紫灰短发、深灰西服和浅衬衫。半身裁切不据以判定裙袜缺失。",
+      "result": "pass"
+    },
+    {
+      "question": "位置/动作是否被置换；下排是否真正由两人现场说话？",
+      "location": "G1–2 画左/画右；G3 x100–390,y1210–1520；G4 x550–990,y1180–1515",
+      "observation": "上两格左未央右程栗，程栗闭口；下左未央抬眼伸手停录音、鼓嘴含食表情，下右程栗红耳侧脸与松臂摊掌动作可辨，未见肢体异常；三个现场白色椭圆尾指对应头旁。",
+      "result": "pass"
+    },
+    {
+      "question": "原字单位15有无漏、改、增、乱序？",
+      "location": "G1 x395–685,y68–160",
+      "observation": "与验收一致：……不好意思，稿子有点问题，我再看一下。大家就当没听见。",
+      "result": "pass"
+    },
+    {
+      "question": "原字单位16有无漏、改、增、乱序？",
+      "location": "G1 x410–590,y249–274",
+      "observation": "与验收一致：没事，慢慢来。",
+      "result": "pass"
+    },
+    {
+      "question": "原字单位17有无漏、改、增、乱序？",
+      "location": "G2 x293–790,y561–721",
+      "observation": "与验收一致：其实刚才那一下，让我想起件事。我们做校园电台，好像每次都得特别顺、特别标准才对。上周写食堂阿姨手抖那段，我一开始也念岔了，后来把错版和改版放一起听，错版反而有人发弹幕说‘笑死’。",
+      "result": "pass"
+    },
+    {
+      "question": "原字单位18有无漏、改、增、乱序？",
+      "location": "G3 x292–455,y1090–1122",
+      "observation": "与验收一致：你还看弹幕？",
+      "result": "pass"
+    },
+    {
+      "question": "原字单位19有无漏、改、增、乱序？",
+      "location": "G4 x567–749,y1079–1145",
+      "observation": "与验收一致：站里内测，就几个人能听见。",
+      "result": "pass"
+    },
+    {
+      "question": "原字单位20有无漏、改、增、乱序？",
+      "location": "G4 x593–691,y1220–1251",
+      "observation": "与验收一致：你继续。",
+      "result": "pass"
+    },
+    {
+      "question": "‘笑死’是否错用直引号、双引号、多笔或将句号放到引号内？",
+      "location": "G2 x411–506,y694–718",
+      "observation": "400% 裁片确认左右各一枚方向相反弯单钩，句号在右钩后。",
+      "result": "pass"
+    },
+    {
+      "question": "首条录音框的尾是否独立指向实际耳塞，而非脸部或共点？",
+      "location": "G1 从约(367,173)至(321,278)；耳塞约(192,275)",
+      "observation": "300% 裁片确认此尾止于鼻侧/右脸外沿白点，并非近侧真实耳塞；下一条尾共指同点。",
+      "result": "fail"
+    },
+    {
+      "question": "第二条录音框的尾是否独立指向实际耳塞，而非脸部或共点？",
+      "location": "G1 从约(384,263)至(321,278)；耳塞约(192,275)",
+      "observation": "独立出框但落点与首尾同一白点，且白点距实际耳塞约129像素；无另一路尾穿过脸连接耳塞。",
+      "result": "fail"
+    },
+    {
+      "question": "长录音尾能否确认独立指到实际耳塞？",
+      "location": "G2 (266,612) 经发侧至约(135,783)；耳塞约(148,792)",
+      "observation": "曲线指到近侧耳外缘并被耳形遮断，方向可推断是耳机而非友人；250% 裁片仍未能确认落到白色耳塞本体，不作确定性通过。",
+      "result": "uncertain"
+    },
+    {
+      "question": "四格顺序或设备/现场框类型是否混淆？",
+      "location": "全页边框与六个文字区",
+      "observation": "1/1/2，下排左到右；上方三框为圆角矩形描边，首两枚带波形，下面三个为椭圆对白。前两格现场程栗无对白。",
+      "result": "pass"
+    },
+    {
+      "question": "暂停、白线、U盘或空间是否出现实物错接、重复或位置回归？",
+      "location": "G1–2 桌面 y418–1018；G3 手机 x254–396,y1336–1527；四格背景",
+      "observation": "前页紫手机、白线、紫零食包与桌面独立深壳裸接头U盘延续。G1/G2 U盘约 x554–632，与手机不相连；白线一近端入耳，一端进手机底，不把设备框描线当实体耳机线。G3 进度滑块加播放三角表示暂停，手机底仍插白线。下排近景裁去道具的部分不认定为删除。黑板、右窗夕照和木课桌连续。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}

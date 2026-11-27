@@ -1,0 +1,121 @@
+{
+  "batch_id": "DS20261126-08-P03-B01",
+  "round": 5,
+  "reviewer": "no_delete_p03_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v005",
+  "image_sha256": "ddda02d85554723cccc9bad317c714556a253945f5084e4250f4a7faae997ed1",
+  "context_id": "6b08fe27-2b14-83ea-9e5e-8f465e80a0c1",
+  "context_evidence": "独立子代理在 shell 中以 printf 读取 CODEX_THREAD_ID；父任务交接上下文和极少量环境背景可见，但无旧回执、旧结论、生产提示词进入审查。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "reviewed_at": "2026-11-27T03:51:12.434Z",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "evidence": {
+    "size": {
+      "bytes": 2136664,
+      "width": 1024,
+      "height": 1536
+    },
+    "method": "stat -c %s、ImageMagick identify、sha256sum；tools.view_image 实际打开全幅，另以 ImageMagick convert 裁切像素放大和 tools.view_image 复核耳塞端点、引号、线与手机。坐标近似，左上原点。",
+    "related_paths": [
+      "comic_queue_sync/ds20261126_08/P03_v005.png",
+      "comic_queue_sync/ds20261126_08/P03_验收.json",
+      "comic_queue_sync/ds20261126_08/独立审图回执字段.json",
+      "comic_queue_sync/ds20261126_08/P02_v006.png",
+      "weiyang4k.png",
+      "comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png",
+      "comic_queue_sync/ds20261126_09/02_程栗擦板服装_v001.png",
+      "comic_queue_sync/ds20261126_09/03_夕阳教室空景_v001.png"
+    ]
+  },
+  "observations": [
+    "上宽、次宽、下双，按 1/1/2。P1 未央一手扶近侧白耳塞、一手持紫手机，友人右侧闭口；两条录音引线指向耳区，却没有分别接到白耳塞。",
+    "P2 未央双手持机平静听，友人仍右侧闭口别开眼，长录音居上，框与友人头没有尾线连接。第三根引线蓝点落耳廓上、不是白耳塞本体。",
+    "P3 未央抬眼、指按手机主控，三角续播键和有游标的进度条表达已暂停，抿鼓嘴表现嚼碎面的余态，无需外露碎面。现场尾归未央头旁。",
+    "P4 友人开口、脸偏开且耳根暖红，一手离开抱臂摊开，另一手仍在原臂上；两条现场尾均归她头旁。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "identity_outfit｜是否换人、增加红结或让录中女声入镜？",
+      "location": "P1–P4 人物头肩",
+      "observation": "未央黑高马尾、金色发饰和琥珀眼按 weiyang4k 身份；浅麻花针织和衬衫、无红领结按当场要求。友人紫灰短发、紫眼、烟灰西装和米衬衫。未见第三人。下装被桌及画幅挡住，不算缺件。",
+      "result": "pass"
+    },
+    {
+      "question": "anatomy_position｜左右或操作动作是否串位？",
+      "location": "P1 x418–649/y245–446；P2 x220–378/y840–973；P3 x105–396/y1190–1518；P4 x550–1005/y1384–1505",
+      "observation": "人物和座位不换；戴稳耳机、双手捧机、单指触控、松开一臂摊掌四个动作可读。近景手指部分被手掌或手机遮挡，无确认的肢体错误。",
+      "result": "pass"
+    },
+    {
+      "question": "exact_text｜#15、#16 是否原字、顺序对？",
+      "location": "P1 x23–330/y97–347",
+      "observation": "先「……不好意思，稿子有点问题，我再看一下。大家就当没听见。」后「没事，慢慢来。」；省略号六点。",
+      "result": "pass"
+    },
+    {
+      "question": "exact_text｜#17 是否全字并且引号不是双引号？",
+      "location": "P2 x264–807/y544–743，单引号 x413–480/y696–710",
+      "observation": "「其实刚才那一下，让我想起件事。我们做校园电台，好像每次都得特别顺、特别标准才对。上周写食堂阿姨手抖那段，我一开始也念岔了，后来把错版和改版放一起听，错版反而有人发弹幕说‘笑死’。」；开、闭引号各是一枚单逗形笔画，不是双引号，圈点句号单独在右引号外。",
+      "result": "pass"
+    },
+    {
+      "question": "exact_text｜#18–20 是否原字且读序对？",
+      "location": "P3 x267–480/y1051–1205；P4 x528–767/y1043–1286",
+      "observation": "「你还看弹幕？」「站里内测，就几个人能听见。」「你继续。」；P4 阅读先上后下，无额外文本。",
+      "result": "pass"
+    },
+    {
+      "question": "balloons_reading｜第一条设备引线端点实际接到哪？",
+      "location": "P1 上框右缘 (327,211) → (438,251)，耳塞头约 (451,253)",
+      "observation": "400% 下上箭头终在可见耳朵左缘接近耳廓；同一水平的白耳塞在其右，箭头与白塞之间仍见一段肤色，未实际到设备。",
+      "result": "fail"
+    },
+    {
+      "question": "balloons_reading｜第二条设备引线端点实际接到哪？",
+      "location": "P1 下框右缘 (299,299) → (440,258)，耳塞约 (451,253)",
+      "observation": "400% 下下箭头独立、方向正确，终点贴在近侧耳廓左缘略低处，仍以肤色与白耳塞隔开；并非手指或机位遮挡。",
+      "result": "fail"
+    },
+    {
+      "question": "balloons_reading｜第三条设备引线终点实际接到哪？",
+      "location": "P2 录音框左缘 (267,607) → 蓝点约 (144,777)，白耳塞约 (148,788)",
+      "observation": "250% 下蓝描边圆点落在可见耳廓内、白耳塞头正上；下缘视觉相邻，点主体仍未落在白色耳塞上，不能把它当作已可靠接到设备。",
+      "result": "fail"
+    },
+    {
+      "question": "balloons_reading｜设备与现场会否误读，现场各尾指谁？",
+      "location": "P1/P2 全格；P3 尾尖约 (303,1205)；P4 尾尖约 (745,1200)、(751,1276)",
+      "observation": "前两格圆角设备框不同于下排黑边圆泡，P1 另有蓝波形，友人在前两格无自己的现场泡；下排三个现场尾均落各自发言人头部旁，不接设备。仅设备末端问题另计。",
+      "result": "pass"
+    },
+    {
+      "question": "continuity_regression｜暂停是否可读？",
+      "location": "P3 手机 x258–396/y1340–1517；主键约 (330,1409)、游标约 (316,1447)",
+      "observation": "食指按近主控，三角继续按钮而非正在播放时的双竖条，配停在轨道上的游标可读成刚暂停；一张静帧不推断游标时间值。P1/P2 手机朝角色，屏幕遮挡属正常。",
+      "result": "pass"
+    },
+    {
+      "question": "continuity_regression｜手机、白线、U盘、紫袋及空间是否连戏？",
+      "location": "P1 x12–775/y245–502；P2 x12–635/y770–1016；P3 x120–400/y1275–1527；P4 近景",
+      "observation": "同一紫色手机、近侧白耳塞到手机底部的单根白线（P1 可见 U 形、P2 袖及格底挡中段、P3 前臂和格底截线）、左侧紫袋碎面和分置右方的银头深壳 U 盘，与 P02 实物同形；字幕三条白蓝引线有蓝边标记，不是物理耳机线。下双格未拍到全桌，不能算 U 盘或零食消失。黑板、右窗夕照、木桌椅与空景及前页一致。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail"
+}
