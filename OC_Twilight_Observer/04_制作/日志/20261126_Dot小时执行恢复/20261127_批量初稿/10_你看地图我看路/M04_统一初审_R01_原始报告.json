@@ -1,0 +1,150 @@
+{
+  "image_id": "DS20261126-10-RECEIVER",
+  "batch_id": "DS20261126-10-RECEIVER-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "3f0fd2762131e2e8b8e8448b1a6aa418f9c30036c43eb137e852efed4471fcf2",
+  "reviewer": "/root/map_receiver_initial",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09c0ce-c0b8-83e9-ac25-0165fdb19008",
+  "context_evidence": "独立子代理 /root/map_receiver_initial；继承会话上下文及环境摘要，但没有查看旧审查、制作者提示词或额外记忆文件。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T17:41:39Z",
+  "reviewed_at": "2026-11-27T17:42:02Z",
+  "evidence": {
+    "image": "04_接收点姐姐_v001.png",
+    "acceptance": "M04_统一初审验收_现行.json",
+    "original_bytes": 1303924,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "method": "view_image 加载完整原图；sha256sum、stat 和 identify 实测与验收一致。",
+    "coordinate_space": "原图左上角为原点，坐标为像素；范围以 x1,y1,x2,y2 表示。"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "浅色素背景，一名成年女性近正面自然站立，头顶、马尾、两手与两鞋均在画幅内。",
+    "黑发扎低马尾，穿带翻领、门襟、双翻盖口袋及收口袖的墨绿工作外套，领口露出白内搭；黑色直腿裤下露出双侧灰短袜，双脚为白底平跟系带运动鞋。",
+    "两臂下垂、双手空置，双脚略分开，画面右脚朝外；无场景、文字或气泡。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否实际扎黑马尾，而非披发或肩后阴影？服装和配件是否有遗漏、错色、鞋跟变化或裁切？",
+      "location": {
+        "head_and_ponytail": [
+          414,
+          18,
+          592,
+          264
+        ],
+        "work_jacket": [
+          302,
+          220,
+          722,
+          737
+        ],
+        "black_trousers": [
+          355,
+          696,
+          658,
+          1368
+        ],
+        "both_socks_and_shoes": [
+          345,
+          1356,
+          654,
+          1500
+        ]
+      },
+      "observation": "头后画面左侧可辨扎起的黑色发束；外套为墨绿工装结构，裤为黑色；双灰短袜袜面均可辨，双鞋鞋头、鞋跟和白色平底没有裁出。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "双侧手脚是否有明显多肢、错接、异常反折、被画幅截断或悬空？",
+      "location": {
+        "left_in_frame_hand": [
+          323,
+          721,
+          381,
+          855
+        ],
+        "right_in_frame_hand": [
+          647,
+          719,
+          704,
+          851
+        ],
+        "feet": [
+          345,
+          1356,
+          654,
+          1500
+        ]
+      },
+      "observation": "腕袖和踝脚连贯，手指呈自然松弯与叠挡，未见可辨的增生或断裂；两鞋落地并有接触影。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否误加被要求的对白、标字或可读文字？",
+      "location": {
+        "frame": [
+          0,
+          0,
+          1024,
+          1536
+        ]
+      },
+      "observation": "当前验收明确无需对白；图中无对白或可读文字，因无对白无需对词。",
+      "result": "N/A"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否出现意外气泡、尾巴、对白读序歧义？",
+      "location": {
+        "frame": [
+          0,
+          0,
+          1024,
+          1536
+        ]
+      },
+      "observation": "无对白和气泡，因此无气泡归属和阅读顺序可查。",
+      "result": "N/A"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "是否出现会妨碍同一角色在侧门接收和桌边复用的身份、服装或固定道具冲突？",
+      "location": {
+        "figure": [
+          301,
+          18,
+          723,
+          1501
+        ]
+      },
+      "observation": "单人全身且双手空置，马尾、工装和鞋袜可作为两段的统一锚点。验收未提供已批准参考图，故只核对当前素材与验收兼容性；三箱、杯、车是后续场景要求，不是独立角色图要求。",
+      "result": "pass"
+    }
+  ],
+  "issues": [],
+  "outcome": "pass"
+}

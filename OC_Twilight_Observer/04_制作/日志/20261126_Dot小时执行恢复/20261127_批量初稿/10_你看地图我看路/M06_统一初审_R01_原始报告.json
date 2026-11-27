@@ -1,0 +1,117 @@
+{
+  "image_id": "DS20261126-10-SCENE-STAIR-AXIS",
+  "batch_id": "DS20261126-10-SCENE-STAIR-AXIS-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "a73389e8e0cea670bb534a84e21d90f499b797f227e45ccdde71aa069f986ed4",
+  "original_bytes": 3020203,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "reviewer": "map_steps_initial",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b09c0dd-1278-83e9-99e6-64119a761001",
+  "context_evidence": "新启动独立子代理；当前消息含继承会话和环境记忆摘要；未检索任何额外历史、记忆、旧审或制作提示；只读取现行验收与打开指定整图。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": [],
+  "opened_image": true,
+  "opened_at": "2026-11-27T17:41:53Z",
+  "reviewed_at": "2026-11-27T17:42:23Z",
+  "evidence": {
+    "image": "06_台阶纵轴空景_v001.png",
+    "acceptance": "M06_统一初审验收_现行.json",
+    "actual_sha256": "a73389e8e0cea670bb534a84e21d90f499b797f227e45ccdde71aa069f986ed4",
+    "actual_bytes": 3020203,
+    "actual_dimensions": [
+      1024,
+      1536
+    ],
+    "view": "tools.view_image displayed the full original image; metadata verified locally."
+  },
+  "focus": "continuity_regression",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "竖幅空巷，左右旧墙；左上晾衣，右上树叶，光斑落在阶梯和平地。",
+    "前景大块平地接中央八级无扶手混凝土台阶；上方平巷通往远端绿雨棚与棕门。",
+    "踢面朝近端，证明远端抬高，雨棚位于上行方向而不是下行方向。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否藏有人物或有人物服饰违例？",
+      "location": "全画面；晾衣重点区 x300–464, y50–260",
+      "observation": "没有可见人物；左上几件浅色物有明确晾晒横杆和悬挂关系，是空景环境物，不是穿在人物身上的服装。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "是否有人体或持物站位要核对，阶面是否支持错级行走？",
+      "location": "全画面；台阶和两端落脚面 x0–1023, y500–1535",
+      "observation": "无人体，故不判解剖、手脚、持物姿势或角色站位；阶面确实提供一至两级纵深间距，行走顺序并不阻碍，但下行朝向的场景错误按连续性判定。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否意外出现文字，是否有应逐字核对的台词？",
+      "location": "全画面；门窗、墙面、雨棚",
+      "observation": "没有台词、标题、招牌可读字或其他文字。空景不要求任何目标字串。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否有误画的气泡、尾巴或阅读顺序冲突？",
+      "location": "全画面",
+      "observation": "没有对白框、尾巴、说明框和漫画分格需要排序；绿色物为带边沿的实体雨棚，不是气泡。",
+      "result": "not_applicable"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "阶数、无扶手、两端留空、实际下行朝向和绿雨棚/侧门关系是否同时吻合？",
+      "location": "阶梯 x145–866, y785–1177；雨棚及门 x521–725, y308–502；近端 x0–1023, y1174–1535",
+      "observation": "约八级混凝土阶，左右无扶手。可见的竖直踢面连续朝向画面下方/前景，因此前景是低端，远处平巷是高端；绿色雨棚和门位于高端巷道尽头，并非沿台阶下行可见的底端方向。近端低平台有靠墙摆箱空间，远端高平台接可通行平巷，车箱为预留而非必须入画。未见独立侧门缓坡，也未见明确将缓坡画成这一阶梯的反向端；但雨棚与高端同轴的直接证据已经违背下行轴线要求。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "continuity_regression",
+      "severity": "blocking",
+      "description": "台阶上下与绿色雨棚朝向接反：画面低端在前景，绿雨棚在从前景登阶后所到的高端巷道方向。违反 P2 的下行见棚与 P4 离开梯底再向棚方向移动的连续性。",
+      "coordinates": {
+        "space": "pixel, origin upper-left, x_min/y_min/x_max/y_max",
+        "stairs": [
+          145,
+          785,
+          866,
+          1177
+        ],
+        "awning_door": [
+          521,
+          308,
+          725,
+          502
+        ],
+        "low_landing": [
+          0,
+          1174,
+          1023,
+          1535
+        ]
+      }
+    }
+  ],
+  "outcome": "fail"
+}
