@@ -1,43 +1,166 @@
 {
-  "schema": "twilight.native-image-request-budget/v1",
-  "task_id": "DS20261126-02",
-  "budget_id": "DS20261126-02",
-  "scope_date": "2026-11-26",
+  "schema": "twilight.native-image-request-budget/v2",
+  "story_id": "DS20261126-02",
   "story_title": "伞往你那边倒",
+  "budget_scope": "image",
+  "per_image_max_requests": 20,
   "authorization_status": "user_confirmed",
-  "authorized_at": "2026-11-26T15:40:48+08:00",
-  "authorization_source": "用户本轮选择“每篇最多20次，共200次（推荐）”",
-  "total_authorized_requests": 20,
-  "scope": "本篇必要身份/衣装/场景/道具参考、基础页初稿及返修；只用内置imagegen",
+  "authorized_at": "2026-11-27T14:51:38+08:00",
+  "authorization_source": "用户更正每个图片限制20次，先全批生成初稿再统一检查并按原规则迭代",
   "request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用事实.jsonl",
-  "initial_requests_verified": 0,
-  "in_flight_requests_verified": 0,
-  "counter_rule": "同budget_id实际started请求逐次占用，失败也计；完成回执绑定原attempt。预算身份不因页、版本、返修、停用、重启或次日重置；未知/在途先核对。",
-  "record_before_call": [
-    "budget_id",
-    "attempt",
-    "state=started",
-    "started_at",
-    "target_kind",
-    "target_id",
-    "prompt_path",
-    "ordered_references"
-  ],
-  "record_after_call": [
-    "attempt",
-    "state",
-    "completed_at",
-    "tool",
-    "tool_receipt",
-    "output_path_or_error"
-  ],
-  "reference_accounting": "先为本篇生成的独立素材归本篇预算；其他篇复用同一文件不重复生图也不重复记请求。不得为页/素材另开预算规避本篇20次。",
-  "quality_rules": [
-    "当前展示方案最多五轮返修",
-    "每次改图后立即新Agent完整审",
-    "终版同版连续三次完整通过才提交",
-    "五轮后只补确认；仍失败则次日主Agent实际改描述",
-    "预算先耗尽则如实待续，不伪造通过或上调上限"
-  ],
-  "excluded": "旧DS_TWO_STORIES_20261124/P01；付费第三方接口及未核对的4K调用；新DS正文调用"
+  "counter_rule": "每个独立 image_id（角色、衣装、场景、道具参考和漫画每页）各自最多20次内置imagegen。初稿、返修及失败均计入该图，版本、方案、日期和执行环境不清零。历史每篇20次及共200次由本次用户更正替代。旧原生调用事实.jsonl原样保留，按started的target_id归入该图；调用前还须合并Dot本地未提交事实和在途请求。新事实使用budget_id=image_id、target_id=image_id和本图累计attempt，任务仍绑定story_id。审核本身不消耗生图次数。复用同一文件计零，真实新图先以稳定image_id登记，再取得该图20次额度；4K仍在整篇基础页复核后按原路线重绘，每个4K image_id独立记账。旧DS_TWO_STORIES_20261124的24/24保留。",
+  "snapshot": {
+    "source_commit": "1ef24e322ffd3219d6486cc5cc1a6f4d9fd32af4",
+    "observed_at": "2026-11-27T14:51:38+08:00",
+    "scope": "committed_facts_only_merge_live_records_before_call"
+  },
+  "legacy_authorization": {
+    "schema": "twilight.native-image-request-budget/v1",
+    "task_id": "DS20261126-02",
+    "budget_id": "DS20261126-02",
+    "authorized_at": "2026-11-26T15:40:48+08:00",
+    "authorization_source": "用户本轮选择“每篇最多20次，共200次（推荐）”",
+    "total_authorized_requests": 20,
+    "scope": "本篇必要身份/衣装/场景/道具参考、基础页初稿及返修；只用内置imagegen",
+    "reference_accounting": "先为本篇生成的独立素材归本篇预算；其他篇复用同一文件不重复生图也不重复记请求。不得为页/素材另开预算规避本篇20次。"
+  },
+  "images": {
+    "DS20261126-02-OUTFIT-FRIEND-A": {
+      "image_id": "DS20261126-02-OUTFIT-FRIEND-A",
+      "budget_id": "DS20261126-02-OUTFIT-FRIEND-A",
+      "total_authorized_requests": 20,
+      "historical_started_count": 1,
+      "snapshot_remaining_requests": 19,
+      "legacy_request_refs": [
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 3
+        }
+      ]
+    },
+    "DS20261126-02-OUTFIT-WEIYANG": {
+      "image_id": "DS20261126-02-OUTFIT-WEIYANG",
+      "budget_id": "DS20261126-02-OUTFIT-WEIYANG",
+      "total_authorized_requests": 20,
+      "historical_started_count": 2,
+      "snapshot_remaining_requests": 18,
+      "legacy_request_refs": [
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 1
+        },
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 2
+        }
+      ]
+    },
+    "DS20261126-02-P01": {
+      "image_id": "DS20261126-02-P01",
+      "budget_id": "DS20261126-02-P01",
+      "total_authorized_requests": 20,
+      "historical_started_count": 6,
+      "snapshot_remaining_requests": 14,
+      "legacy_request_refs": [
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 6
+        },
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 7
+        },
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 8
+        },
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 9
+        },
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 10
+        },
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 11
+        }
+      ]
+    },
+    "DS20261126-02-P02": {
+      "image_id": "DS20261126-02-P02",
+      "budget_id": "DS20261126-02-P02",
+      "total_authorized_requests": 20,
+      "historical_started_count": 0,
+      "snapshot_remaining_requests": 20,
+      "legacy_request_refs": []
+    },
+    "DS20261126-02-P03": {
+      "image_id": "DS20261126-02-P03",
+      "budget_id": "DS20261126-02-P03",
+      "total_authorized_requests": 20,
+      "historical_started_count": 0,
+      "snapshot_remaining_requests": 20,
+      "legacy_request_refs": []
+    },
+    "DS20261126-02-P04": {
+      "image_id": "DS20261126-02-P04",
+      "budget_id": "DS20261126-02-P04",
+      "total_authorized_requests": 20,
+      "historical_started_count": 0,
+      "snapshot_remaining_requests": 20,
+      "legacy_request_refs": []
+    },
+    "DS20261126-02-P05": {
+      "image_id": "DS20261126-02-P05",
+      "budget_id": "DS20261126-02-P05",
+      "total_authorized_requests": 20,
+      "historical_started_count": 0,
+      "snapshot_remaining_requests": 20,
+      "legacy_request_refs": []
+    },
+    "DS20261126-02-P06": {
+      "image_id": "DS20261126-02-P06",
+      "budget_id": "DS20261126-02-P06",
+      "total_authorized_requests": 20,
+      "historical_started_count": 0,
+      "snapshot_remaining_requests": 20,
+      "legacy_request_refs": []
+    },
+    "DS20261126-02-P07": {
+      "image_id": "DS20261126-02-P07",
+      "budget_id": "DS20261126-02-P07",
+      "total_authorized_requests": 20,
+      "historical_started_count": 0,
+      "snapshot_remaining_requests": 20,
+      "legacy_request_refs": []
+    },
+    "DS20261126-02-PROP-FOLDING-UMBRELLA": {
+      "image_id": "DS20261126-02-PROP-FOLDING-UMBRELLA",
+      "budget_id": "DS20261126-02-PROP-FOLDING-UMBRELLA",
+      "total_authorized_requests": 20,
+      "historical_started_count": 1,
+      "snapshot_remaining_requests": 19,
+      "legacy_request_refs": [
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 4
+        }
+      ]
+    },
+    "DS20261126-02-SCENE-CLASSROOM-CORRIDOR": {
+      "image_id": "DS20261126-02-SCENE-CLASSROOM-CORRIDOR",
+      "budget_id": "DS20261126-02-SCENE-CLASSROOM-CORRIDOR",
+      "total_authorized_requests": 20,
+      "historical_started_count": 1,
+      "snapshot_remaining_requests": 19,
+      "legacy_request_refs": [
+        {
+          "budget_id": "DS20261126-02",
+          "attempt": 5
+        }
+      ]
+    }
+  }
 }

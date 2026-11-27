@@ -1,0 +1,111 @@
+{
+  "observed_at": "2026-11-27T14:51:38+08:00",
+  "source_commit": "1ef24e322ffd3219d6486cc5cc1a6f4d9fd32af4",
+  "user_confirmation": "每个图片限制20次，先一次读完所有需求并生成全部图片和漫画初稿，再统一检查，检查完按之前规则迭代",
+  "budget_migration": [
+    {
+      "story_id": "DS20261126-01",
+      "historical_started": 12,
+      "registered_images": 14,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-06",
+      "historical_started": 20,
+      "registered_images": 12,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-09",
+      "historical_started": 18,
+      "registered_images": 11,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-02",
+      "historical_started": 11,
+      "registered_images": 11,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-03",
+      "historical_started": 10,
+      "registered_images": 11,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-04",
+      "historical_started": 9,
+      "registered_images": 9,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-05",
+      "historical_started": 14,
+      "registered_images": 11,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-07",
+      "historical_started": 13,
+      "registered_images": 11,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-08",
+      "historical_started": 18,
+      "registered_images": 13,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json"
+    },
+    {
+      "story_id": "DS20261126-10",
+      "historical_started": 0,
+      "registered_images": 6,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json"
+    }
+  ],
+  "historical_started_total": 125,
+  "raw_facts_modified": false,
+  "native_image_calls_by_this_task": 0,
+  "runtime_execution_verified": false,
+  "dot_task_saved_and_reopened": true,
+  "daily_task_saved_and_reopened": true,
+  "validation_status": "passed_budget_migration_structure_and_preservation_checks",
+  "validation": {
+    "all_checks_passed": true,
+    "preserved_started_count": 125,
+    "budget_indexes": 10,
+    "delete_story_page_used": [
+      3,
+      6,
+      6
+    ],
+    "delete_story_missing_pages_each_remaining": 20,
+    "image_states_and_reviews_preserved": true,
+    "raw_facts_unchanged": true,
+    "source_code_modified": false
+  },
+  "task_configuration": {
+    "dot": {
+      "name": "持续创作未央漫画",
+      "frequency": "hourly",
+      "readback_rules": [
+        "per_image_20",
+        "all_initials_then_all_reviews_then_repairs"
+      ]
+    },
+    "main": {
+      "name": "未央复核后十篇故事与4K",
+      "frequency": "daily_09:00",
+      "readback_rules": [
+        "per_image_20",
+        "batch_initials_then_review",
+        "DS_after_all_final_gates"
+      ]
+    },
+    "standalone_DS": {
+      "status": "PAUSED",
+      "frequency": "daily_20:00"
+    }
+  }
+}
