@@ -1,0 +1,165 @@
+{
+  "image_id": "DS20261126-09-P05",
+  "batch_id": "DS20261126-09-P05-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "58f221663db51f460774b6267ea0926958b48c311b4316e04517d2e89611f592",
+  "reviewer": "/root/board_p05_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b0998bd-54a8-83ea-918b-de5b962f10ff",
+  "context_evidence": {
+    "source": "shell CODEX_THREAD_ID",
+    "agent": "/root/board_p05_r1"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T14:50:41Z",
+  "reviewed_at": "2026-11-27T14:51:40Z",
+  "evidence": {
+    "image": "P05_v001.png",
+    "bytes": 2691520,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "hash_verified": true,
+    "acceptance": "P05_统一初审验收_现行.json",
+    "approved_references_viewed": [
+      {
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "role": "仅未央v002完整身份、头身、发夹马尾",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png",
+        "role": "未央本篇课内米白开衫深蓝裙，白中筒袜黑低帮鞋",
+        "sha256": "dbb8a8cf6e0dd9cb3898b3ae716f78f97bf8279ce22ac7016437b49c51f6179a"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/02_程栗擦板服装_v001.png",
+        "role": "友人紫灰齐下颌短波波及本篇深蓝校服外套灰裙白短袜灰白鞋",
+        "sha256": "a42bf08b05ec054e3684b6b64cc57f068436908b551c68d3f943a93bac755bd3"
+      }
+    ],
+    "all_reference_hashes_verified": true,
+    "coordinate_basis": "1024x1536 top-left origin; inclusive approximate xyxy"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "第1格 y5–442：窗侧后楼梯，左边池沿挂白抹布；短波波在左前平台回头；未央右侧下楼，左手提金属桶并向外晃，右手伸开；两气泡。",
+    "第2格 y448–778：两人头部均出画。左边程栗一手已抓直立桶把、另一手张开靠近，未央右侧近桶一手松开；三气泡。",
+    "第3格 y785–1137：操场旁低墙、夕阳、远处球网；两人几乎正面并行，短发程栗用右手提桶，未央双手空着；四气泡。",
+    "第4格 y1144–1530：两人仍并肩转头交流，远处女生打排球，右侧固定垃圾桶有闭合盖，程栗右手仍拎直立小桶；三气泡。",
+    "身份：未央黑高马尾、金星发夹、金棕眼，在可见处均具辨识度；红领结、米白绞花开衫和深蓝褶裙吻合该篇专属服装，第1格的白袜及黑低帮鞋可见。程栗齐下颌紫灰短波波、深冷蓝灰西装外套、浅色衬衣、灰褶裙均吻合；鞋袜始终自然出画，不判硬伤。",
+    "逐条目视通读12句，未见增删或错字；换行不算差异，破折号和省略号有绘出。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否把身份图的黑长袜误当本篇服装，或程栗短发/外套串色？",
+      "location": "第1格(250,135)及(510,12)至(720,440)，第3/4格双方",
+      "observation": "本篇衣装按01/02而非身份三视图的黑长袜；白中筒袜和黑鞋可见，双方发型、外衣分工清晰；程栗鞋袜自然裁切。",
+      "result": "no_counterexample"
+    },
+    {
+      "question": "接桶手的左右与换手是否都可读？",
+      "location": "第2格(280,560)至(590,778)；第3格(306,1020)至(385,1137)",
+      "observation": "正面近景中，程栗画面右侧的自身左手握把、自身右手悬开，只有一个瞬间，未表现右手先接；下一格改由自身右手持桶，反向于第2格所要求的结束状态。未见明确多余肢体。",
+      "result": "counterexample_found"
+    },
+    {
+      "question": "对话有无漏字、错句或新增？",
+      "location": "全页12气泡",
+      "observation": "台词顺序对应35–46，逐句可辨，未见硬性字面差错。",
+      "result": "no_counterexample"
+    },
+    {
+      "question": "气泡尾必须靠本格可见说话人的头，近景是否满足？",
+      "location": "第2格(10,449)至(1011,734)",
+      "observation": "程栗两条指向外套/躯干附近，未央的尾巴向下指开衫一侧，两个头都不在该格，违反明写的尾巴约束；这是显式例外而非普通裁切扣分。",
+      "result": "counterexample_found"
+    },
+    {
+      "question": "四格是否按每排两格，结尾是否有倒完桶的清楚证据？",
+      "location": "全幅分格；第4格(325,1335)至(1018,1530)",
+      "observation": "全幅为四个上下堆叠的横格。结尾小桶仍直立手持，固定桶闭盖，无明确已倒入的视觉动作/状态；开口中也未看见垃圾，不能凭此断定没倒。",
+      "result": "counterexample_found"
+    }
+  ],
+  "issues": [
+    {
+      "category": "continuity_regression",
+      "panel": "all",
+      "coordinates": [
+        6,
+        5,
+        1018,
+        1530
+      ],
+      "observation": "要求 layout_rows=[2,2]，实际为 [1,1,1,1] 四条横格堆叠。",
+      "severity": "major"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 2,
+      "coordinates": [
+        10,
+        449,
+        1011,
+        734
+      ],
+      "observation": "本格两位说话人的头部均不在画面内，三条尾巴无法落在可见说话人头部旁。",
+      "severity": "major"
+    },
+    {
+      "category": "anatomy_position",
+      "panel": 2,
+      "coordinates": [
+        280,
+        560,
+        590,
+        778
+      ],
+      "observation": "只可见程栗自身左手握把、右手悬开，未明确表现条目要求的先右手接稳再换左手；第3格右手拎桶加重了换手逻辑缺失。",
+      "severity": "major"
+    },
+    {
+      "category": "anatomy_position",
+      "panel": 3,
+      "coordinates": [
+        326,
+        791,
+        683,
+        1136
+      ],
+      "observation": "要求侧面并行镜头，实际为几乎迎面并走的正面中景，只有脸相互侧转。",
+      "severity": "minor"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 4,
+      "coordinates": [
+        325,
+        1335,
+        1018,
+        1530
+      ],
+      "observation": "固定站点虽可辨，未明确建立已将桶内垃圾倒入的状态。画出仍手持直立桶及闭盖站点，不足以证明相反，仅为完成状态不清。",
+      "severity": "uncertain"
+    }
+  ],
+  "outcome": "fail"
+}

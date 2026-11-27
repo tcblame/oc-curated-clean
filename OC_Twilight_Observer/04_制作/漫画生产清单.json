@@ -490,7 +490,11 @@
           "DS20261126-08-P07",
           "DS20261126-08-P08",
           "DS20261126-08-P09",
-          "DS20261126-08-P10"
+          "DS20261126-08-P10",
+          "DS20261126-09-P05",
+          "DS20261126-09-P06",
+          "DS20261126-09-P07",
+          "DS20261126-09-P08"
         ],
         "blocked_images": [
           {
@@ -15435,68 +15439,536 @@
       "story_id": "DS20261126-09",
       "page": 5,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "image_id": "DS20261126-09-P05",
+          "batch_id": "DS20261126-09-P05-B01",
+          "round": 1,
+          "image_version": "v001",
+          "image_sha256": "58f221663db51f460774b6267ea0926958b48c311b4316e04517d2e89611f592",
+          "reviewer": "/root/board_p05_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b0998bd-54a8-83ea-918b-de5b962f10ff",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T14:50:41Z",
+          "reviewed_at": "2026-11-27T14:51:40Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json",
+          "focus": "identity_outfit",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "第1格 y5–442：窗侧后楼梯，左边池沿挂白抹布；短波波在左前平台回头；未央右侧下楼，左手提金属桶并向外晃，右手伸开；两气泡。",
+            "第2格 y448–778：两人头部均出画。左边程栗一手已抓直立桶把、另一手张开靠近，未央右侧近桶一手松开；三气泡。",
+            "第3格 y785–1137：操场旁低墙、夕阳、远处球网；两人几乎正面并行，短发程栗用右手提桶，未央双手空着；四气泡。",
+            "第4格 y1144–1530：两人仍并肩转头交流，远处女生打排球，右侧固定垃圾桶有闭合盖，程栗右手仍拎直立小桶；三气泡。",
+            "身份：未央黑高马尾、金星发夹、金棕眼，在可见处均具辨识度；红领结、米白绞花开衫和深蓝褶裙吻合该篇专属服装，第1格的白袜及黑低帮鞋可见。程栗齐下颌紫灰短波波、深冷蓝灰西装外套、浅色衬衣、灰褶裙均吻合；鞋袜始终自然出画，不判硬伤。",
+            "逐条目视通读12句，未见增删或错字；换行不算差异，破折号和省略号有绘出。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "是否把身份图的黑长袜误当本篇服装，或程栗短发/外套串色？",
+              "location": "第1格(250,135)及(510,12)至(720,440)，第3/4格双方",
+              "observation": "本篇衣装按01/02而非身份三视图的黑长袜；白中筒袜和黑鞋可见，双方发型、外衣分工清晰；程栗鞋袜自然裁切。",
+              "result": "no_counterexample"
+            },
+            {
+              "question": "接桶手的左右与换手是否都可读？",
+              "location": "第2格(280,560)至(590,778)；第3格(306,1020)至(385,1137)",
+              "observation": "正面近景中，程栗画面右侧的自身左手握把、自身右手悬开，只有一个瞬间，未表现右手先接；下一格改由自身右手持桶，反向于第2格所要求的结束状态。未见明确多余肢体。",
+              "result": "counterexample_found"
+            },
+            {
+              "question": "对话有无漏字、错句或新增？",
+              "location": "全页12气泡",
+              "observation": "台词顺序对应35–46，逐句可辨，未见硬性字面差错。",
+              "result": "no_counterexample"
+            },
+            {
+              "question": "气泡尾必须靠本格可见说话人的头，近景是否满足？",
+              "location": "第2格(10,449)至(1011,734)",
+              "observation": "程栗两条指向外套/躯干附近，未央的尾巴向下指开衫一侧，两个头都不在该格，违反明写的尾巴约束；这是显式例外而非普通裁切扣分。",
+              "result": "counterexample_found"
+            },
+            {
+              "question": "四格是否按每排两格，结尾是否有倒完桶的清楚证据？",
+              "location": "全幅分格；第4格(325,1335)至(1018,1530)",
+              "observation": "全幅为四个上下堆叠的横格。结尾小桶仍直立手持，固定桶闭盖，无明确已倒入的视觉动作/状态；开口中也未看见垃圾，不能凭此断定没倒。",
+              "result": "counterexample_found"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-09-P05-INITIAL-R01-01",
+            "DS20261126-09-P05-INITIAL-R01-02",
+            "DS20261126-09-P05-INITIAL-R01-03",
+            "DS20261126-09-P05-INITIAL-R01-04",
+            "DS20261126-09-P05-INITIAL-R01-05"
+          ],
+          "normalization_notes": []
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修",
       "budget_id": "DS20261126-09-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "58f221663db51f460774b6267ea0926958b48c311b4316e04517d2e89611f592",
+        "bytes": 2691520,
+        "origin_tool_file": "exec-4e7e9ac2-1bff-41c3-bea4-f3f2507352b6.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-09-P05-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-09-P05-PRESENTATION-01",
+        "description_source_revision": "93ee19e4bbd36bcb0fb4d54ad81e701ed164d20d",
+        "starting_version": "v001",
+        "starting_sha256": "58f221663db51f460774b6267ea0926958b48c311b4316e04517d2e89611f592",
+        "current_version": "v001",
+        "current_sha256": "58f221663db51f460774b6267ea0926958b48c311b4316e04517d2e89611f592",
+        "budget_id": "DS20261126-09-P05",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-09-P06",
       "story_id": "DS20261126-09",
       "page": 6,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "image_id": "DS20261126-09-P06",
+          "batch_id": "DS20261126-09-P06-B01",
+          "round": 1,
+          "image_version": "v001",
+          "image_sha256": "b701d4c4fa1ffff9e38f812e99b0e16b632c12b5176f40dce65417323d0eb08b",
+          "reviewer": "/root/board_p06_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b0998c5-cca0-83ea-b24a-9bb648aa40d5",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T14:51:18Z",
+          "reviewed_at": "2026-11-27T14:51:57Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json",
+          "focus": "identity_outfit",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "实际四格为四条全宽单格，y=0–430、441–747、759–1126、1137–1535；非要求的两行各两格。",
+            "格1：夕照下垃圾站旁，左未央惊讶看向短发程栗，右程栗递黄饼干袋，垃圾大箱在最右；三句文字齐。小提桶放稳未见，画框在腰部截断。",
+            "格2：手部近景，仅见两人各夹一片，右边程栗另一手握已展开袋口的黄袋；三句文字齐；无法在此手部构图内确认收袋或朝右走。",
+            "格3：未央手持饼干贴近嘴，目光放远，程栗转头；亮窗可见白板；手机从未央身体左边的异常高位小口袋探出。两句文字齐。",
+            "格4：绿门楼梯前，左程栗一手提空桶一手指，右未央抬眼；露出的深蓝、灰百褶裙分别符合配置，未央开衫恢复低位两口袋。两句文字齐。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "区分两人是否依赖衣色？找装束漂移及缺席元素。",
+              "location": "格1、格3、格4人物；重点格3 (388,1075)–(447,1125)，格4 (682,1432)–(816,1508)",
+              "observation": "未央琥珀眼黑高马尾金星形夹，程栗紫灰下颌波波，衣色与领结/西装识别稳定；格3未央多出上身高位口袋，参考及格4均为两个低位贴袋；袜鞋未入镜。",
+              "result": "fail"
+            },
+            {
+              "question": "找拿饼干、指路、提桶时手指错误或肢体穿插，也检查明确构位。",
+              "location": "格2 (333,491)–(767,742)，格4 (245,1266)–(494,1467)；全图四道横格",
+              "observation": "主要握捏手势能读，未见确证多指或断肢；指定 [2,2] 构位与实际 [1,1,1,1] 不符。",
+              "result": "fail"
+            },
+            {
+              "question": "有无错字、漏句、改标点或对白串格？",
+              "location": "全页十个对白框",
+              "observation": "47–56 依次逐句一致，含第53句问号及其余要求标点；包装印刷细纹非验收指定对白或标牌。",
+              "result": "pass"
+            },
+            {
+              "question": "读序及尾巴是否确实落到格内可见说话人头部旁？",
+              "location": "格1 (763,243)–(797,270)；格2 (150,442)–(839,650)",
+              "observation": "各句按高度可读；格1第三尾指程栗肩侧而非头旁；格2两头均出画，三尾只能指上边缘或上身一带，不能满足明文尾巴规则。",
+              "result": "fail"
+            },
+            {
+              "question": "手机位置、饼干袋及桶是否延续？",
+              "location": "格1 (424,239)–(512,339)，格2 (607,581)–(745,735)，格3 (388,1075)–(447,1125)，格4 (245,1391)–(328,1528)",
+              "observation": "黄袋连贯，格1顶部看似压封、未见清楚开孔，格2明确展开银色开口，此点不独判硬伤。格3确有手机且是穿着者左侧，但错误高位口袋，格4上身同位置无袋；电量不能由背面确认。格1小桶落地被裁不可证，格4口沿内无可见内容。",
+              "result": "fail"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-09-P06-INITIAL-R01-01",
+            "DS20261126-09-P06-INITIAL-R01-02",
+            "DS20261126-09-P06-INITIAL-R01-03",
+            "DS20261126-09-P06-INITIAL-R01-04",
+            "DS20261126-09-P06-INITIAL-R01-05"
+          ],
+          "normalization_notes": [
+            "已读图路径归一为 true；原路径见原报告"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修",
       "budget_id": "DS20261126-09-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "b701d4c4fa1ffff9e38f812e99b0e16b632c12b5176f40dce65417323d0eb08b",
+        "bytes": 2656899,
+        "origin_tool_file": "exec-481381ad-e027-4824-8923-ff9d75650a95.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-09-P06-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-09-P06-PRESENTATION-01",
+        "description_source_revision": "93ee19e4bbd36bcb0fb4d54ad81e701ed164d20d",
+        "starting_version": "v001",
+        "starting_sha256": "b701d4c4fa1ffff9e38f812e99b0e16b632c12b5176f40dce65417323d0eb08b",
+        "current_version": "v001",
+        "current_sha256": "b701d4c4fa1ffff9e38f812e99b0e16b632c12b5176f40dce65417323d0eb08b",
+        "budget_id": "DS20261126-09-P06",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-09-P07",
       "story_id": "DS20261126-09",
       "page": 7,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "image_id": "DS20261126-09-P07",
+          "batch_id": "DS20261126-09-P07-B01",
+          "round": 1,
+          "image_version": "v001",
+          "image_sha256": "9a039220cbf796539b351f716db938e33ef9c7308dea6653b674f41a72c50cc0",
+          "reviewer": "/root/board_p07_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b0998ce-1bbc-83ea-a850-650967dc20e7",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T14:50:58Z",
+          "reviewed_at": "2026-11-27T14:51:54Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json",
+          "focus": "identity_outfit",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            {
+              "panel": 1,
+              "bounds": [
+                7,
+                6,
+                1017,
+                399
+              ],
+              "observation": "走廊望入晚照教室，左程栗右未央，程栗抬指。黑板右下方四角固定的纸可见；两盏吊灯看不出点亮或刚关变化。4泡。"
+            },
+            {
+              "panel": 2,
+              "bounds": [
+                7,
+                409,
+                1017,
+                828
+              ],
+              "observation": "左未央握棕肩包带，右程栗用两手食指比画；银空桶和蓝拖把桶有分辨，门后教室转暗。2泡。"
+            },
+            {
+              "panel": 3,
+              "bounds": [
+                7,
+                836,
+                1017,
+                1155
+              ],
+              "observation": "右侧关起的木门与锁眼突出；两人走向楼梯，程栗回看，未央背面马尾与肩包可见。4泡。"
+            },
+            {
+              "panel": 4,
+              "bounds": [
+                7,
+                1163,
+                1017,
+                1529
+              ],
+              "observation": "楼梯口近景，未央侧脸向右，程栗向前浅笑；两人服装发型连贯。4泡。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "category": "identity_outfit",
+              "question": "未央与程栗是否换脸、换发型或穿错课内服装？",
+              "location": "四格；尤以首格 x341–657/y80–397 与末格 x122–818/y1165–1527",
+              "observation": "未央为琥珀眼、黑色高马尾配金色发夹，米白针织、红领结、深蓝百褶裙；程栗紫灰齐下颌波波发、蓝灰深色校服上衣、灰百褶裙。首格未央开衫敞开、次格扣合，版型/颜色仍同款。鞋袜超出画框，不据此推定服装错。",
+              "result": "核心身份与可见服装无确定错误；开合变化见连续性"
+            },
+            {
+              "category": "anatomy_position",
+              "question": "手指虚接、角色左右错误或关键姿势缺失吗？",
+              "location": "首格 x466–507/y188–243；次格 x529–698/y593–652；第三格 x244–558/y853–1150",
+              "observation": "首格程栗举指，次格程栗双手食指朝内、未央握肩带，手与袖接续清楚；第三格两人背向教室，程栗回首。未见实质解剖错误；人物在首、二格左右互换但角度/走位允许。",
+              "result": "未确认解剖缺陷"
+            },
+            {
+              "category": "exact_text",
+              "question": "台词或标点有漏写、错字、增补吗？",
+              "location": "四格全部气泡，57–70",
+              "observation": "按气泡自上而下逐句比对，14/14文本及标点符合，包括“事儿多”“张雨她们”“吗。”；未见多余文字。",
+              "result": "通过"
+            },
+            {
+              "category": "balloons_reading",
+              "question": "格序、泡序及指向是否符合两个并排两格和说话人头边？",
+              "location": "页框 x7–1017/y6–1529；首格第2、3泡尾 (638,118)、(334,207)",
+              "observation": "实际每排仅一个横幅格，四排，非2×2。首格第2尾落在未央右上较远黑板处；第3尾近水平朝右，落在门框左并比程栗的脸低，未落头旁。",
+              "result": "失败"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "纸张/灯光/锁与动作是否延续，还是只靠对白提示？",
+              "location": "首格 x360–914/y18–273、x496–657/y184–380；次格 x191–375/y534–800；第三格 x815–892/y977–1105",
+              "observation": "纸在前两格位置关系延续，室内由暖亮到暗，第三格门闭且见锁眼、末格楼梯背景延续。首格未央肩带/包不见而次格清楚，且针织开襟状态突变；首格只呈现纸已稳贴、二人门前，未明确把检查或熄灯动作画出来。闭门外观不能确认已上锁。",
+              "result": "部分演出未明确；包与开襟有跨格可见差异"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-09-P07-INITIAL-R01-01",
+            "DS20261126-09-P07-INITIAL-R01-02",
+            "DS20261126-09-P07-INITIAL-R01-03",
+            "DS20261126-09-P07-INITIAL-R01-04"
+          ],
+          "normalization_notes": [
+            "已读图路径归一为 true；原路径见原报告"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修",
       "budget_id": "DS20261126-09-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "9a039220cbf796539b351f716db938e33ef9c7308dea6653b674f41a72c50cc0",
+        "bytes": 2127359,
+        "origin_tool_file": "exec-78f18be7-31c4-43d5-bc57-eee17b05808c.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-09-P07-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-09-P07-PRESENTATION-01",
+        "description_source_revision": "93ee19e4bbd36bcb0fb4d54ad81e701ed164d20d",
+        "starting_version": "v001",
+        "starting_sha256": "9a039220cbf796539b351f716db938e33ef9c7308dea6653b674f41a72c50cc0",
+        "current_version": "v001",
+        "current_sha256": "9a039220cbf796539b351f716db938e33ef9c7308dea6653b674f41a72c50cc0",
+        "budget_id": "DS20261126-09-P07",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-09-P08",
       "story_id": "DS20261126-09",
       "page": 8,
       "kind": "comic",
-      "version": null,
+      "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "awaiting_assets_and_new_render",
+      "state": "dot_initial_review_failed_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
-      "dot_reviews": [],
+      "dot_reviews": [
+        {
+          "image_id": "DS20261126-09-P08",
+          "batch_id": "DS20261126-09-P08-B01",
+          "round": 1,
+          "image_version": "v001",
+          "image_sha256": "93ccfac1c0b6ed0ba9e7ca5072b0bcc68c495839ef024c42b05f460d3decf584",
+          "reviewer": "/root/board_p08_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b0998d6-e598-83ea-a56b-2f72cb8a50ef",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-27T14:51:08Z",
+          "reviewed_at": "2026-11-27T14:51:54Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_原始报告.json",
+          "focus": "identity_outfit",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "第1格 y=5–453：校门居中作岔路，两人分别朝左/右走并回头，画内没有待散女学生。未央黑高马尾、金发夹、琥珀眼、红领结、米白开衫、白中筒袜黑低鞋；程栗紫灰齐颌波波深色制服外套灰褶裙白短袜灰白运动鞋。三个对白文本均可辨。",
+            "第2格 y=460–846：柜台后的女收银员在右，未央侧身于左，黑屏机底正对充电插头，巧克力泡芙盒放在柜台。",
+            "第3格 y=855–1126：未央以右手举亮屏手机扫描，机底接白线，屏内仅模糊码块；泡芙在透明盒中留台。",
+            "第4格 y=1133–1530：未央挎蓝包走出便利店，包口露出部分透明泡芙盒，隔壁面包店暖光、外部路灯已亮。下肢自然出框。",
+            "四格各自横向满宽、纵向堆叠，不是要求的两列两排。"
+          ],
+          "outcome": "fail",
+          "challenge_checks": [
+            {
+              "question": "未央有无与本篇服装图混接，程栗有无换身份？",
+              "location": "第1格 x166–352、x656–844；第2–4格可见头部上身",
+              "observation": "未央身份、米白开衫、白袜黑鞋保留，但第1格裙面明显深蓝格纹，吻合仅供身份的 weiyang4k.png 而非本篇服装图的无格纹深蓝裙。程栗头发、衣裙、鞋袜与本篇参考相符。",
+              "result": "fail"
+            },
+            {
+              "question": "分岔、右手与裁切是否构成反例？",
+              "location": "第1格全宽；第3格 x478–590,y940–1125；第4格底缘",
+              "observation": "校门左右分流清楚；第3格右手握手机与构图协调，未见足以确认的手部结构错误，近景及出门格自然裁切。",
+              "result": "pass"
+            },
+            {
+              "question": "三条对白是否逐字正确或画入可用二维码？",
+              "location": "第1格三个气泡、第3格手机屏 x445–569,y880–1058",
+              "observation": "可读出「哎——」「明天记得带泡芙。」「知道了知道了。」；屏中方块明显模糊，不见可还原码。",
+              "result": "pass"
+            },
+            {
+              "question": "气泡是否按指定纵序且尾巴贴近说话人头部？",
+              "location": "第1格 x27–983,y24–180",
+              "observation": "「知道了知道了。」在左上，中心高于右侧「明天记得带泡芙。」；传统左至右也会先读回应。两条程栗气泡尾巴指向其所在一侧；未央回应气泡指向她一侧但位置破坏纵序。",
+              "result": "fail"
+            },
+            {
+              "question": "布局与充电/泡芙连续性是否满足页表？",
+              "location": "全页；第2–4格道具",
+              "observation": "四横条不符合 layout_rows [2,2]。黑屏插头、亮屏接线、盒入包的主要连贯动作成立。第2格线段一端见于插口、右侧另见台面弯线，中间未显完整接续，仅说明画面可见程度，不单列硬伤。",
+              "result": "fail"
+            }
+          ],
+          "issue_ids": [
+            "DS20261126-09-P08-INITIAL-R01-01",
+            "DS20261126-09-P08-INITIAL-R01-02",
+            "DS20261126-09-P08-INITIAL-R01-03"
+          ],
+          "normalization_notes": [
+            "已读图路径归一为 true；原路径见原报告"
+          ]
+        }
+      ],
       "dot_repairs": [],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "统一初审结束后才返修",
       "budget_id": "DS20261126-09-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "release_eligible": false,
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "sha256": "93ccfac1c0b6ed0ba9e7ca5072b0bcc68c495839ef024c42b05f460d3decf584",
+        "bytes": 2624813,
+        "origin_tool_file": "exec-2f23548d-0c20-4d99-bf5c-1e8a7085350e.png"
+      },
+      "initial_draft_evidence": {
+        "scope": "cloud_workspace_only_not_in_git",
+        "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_原始报告.json"
+      },
+      "review_batch": {
+        "batch_id": "DS20261126-09-P08-B01",
+        "execution_mode": "continuous_review_repair",
+        "status": "in_progress",
+        "presentation_status": "active",
+        "presentation_id": "DS20261126-09-P08-PRESENTATION-01",
+        "description_source_revision": "93ee19e4bbd36bcb0fb4d54ad81e701ed164d20d",
+        "starting_version": "v001",
+        "starting_sha256": "93ccfac1c0b6ed0ba9e7ca5072b0bcc68c495839ef024c42b05f460d3decf584",
+        "current_version": "v001",
+        "current_sha256": "93ccfac1c0b6ed0ba9e7ca5072b0bcc68c495839ef024c42b05f460d3decf584",
+        "budget_id": "DS20261126-09-P08",
+        "current_round": 1
+      }
     },
     {
       "image_id": "DS20261126-02-P01",
@@ -48373,6 +48845,329 @@
         "DS20261126-08-P10": {
           "status": "open",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/08_你先别按删除/P10_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P05-INITIAL-R01-01",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P05"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第all格 x6–1018,y5–1530",
+      "detail": "要求 layout_rows=[2,2]，实际为 [1,1,1,1] 四条横格堆叠。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P05": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P05-INITIAL-R01-02",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P05"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第2格 x10–1011,y449–734",
+      "detail": "本格两位说话人的头部均不在画面内，三条尾巴无法落在可见说话人头部旁。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P05": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P05-INITIAL-R01-03",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P05"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第2格 x280–590,y560–778",
+      "detail": "只可见程栗自身左手握把、右手悬开，未明确表现条目要求的先右手接稳再换左手；第3格右手拎桶加重了换手逻辑缺失。",
+      "category": "anatomy_position",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P05": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P05-INITIAL-R01-04",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P05"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第3格 x326–683,y791–1136",
+      "detail": "要求侧面并行镜头，实际为几乎迎面并走的正面中景，只有脸相互侧转。",
+      "category": "anatomy_position",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P05": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P05-INITIAL-R01-05",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P05"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第4格 x325–1018,y1335–1530",
+      "detail": "固定站点虽可辨，未明确建立已将桶内垃圾倒入的状态。画出仍手持直立桶及闭盖站点，不足以证明相反，仅为完成状态不清。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P05": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P05_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P06-INITIAL-R01-01",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P06"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第all格 x0–1023,y0–1535",
+      "detail": "排版四条横幅为 [1,1,1,1]，验收要求 [2,2]。",
+      "category": "anatomy_position",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P06": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P06-INITIAL-R01-02",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P06"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第3格 x388–447,y1075–1125",
+      "detail": "未央米白开衫出现参考无有的高位胸部贴袋；格4还原参考的低位双袋。不是画框裁切所致。",
+      "category": "identity_outfit",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P06": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P06-INITIAL-R01-03",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P06"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第3格 x397–441,y1076–1107",
+      "detail": "手机明示装入新增高位袋，与本篇已批准开衫的左低位贴袋不匹配；不主张把身体左侧画反或能判断电量。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P06": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P06-INITIAL-R01-04",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P06"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第2格 x150–839,y442–650",
+      "detail": "三个对话都不能落在格内可见人头旁；手部近景不能免除明定尾巴规则。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P06": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P06-INITIAL-R01-05",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P06"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1格 x763–797,y243–270",
+      "detail": "第三框尾朝程栗肩头附近，不到头部旁；说话人及读序仍能分辨。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P06": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P06_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P07-INITIAL-R01-01",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P07"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第?格 x7–1017,y6–1529",
+      "detail": "当前验收 layout_rows=[2,2]，成图为四条全宽横格，即 [1,1,1,1]。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P07": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P07-INITIAL-R01-02",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P07"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1格 x112–753,y55–343",
+      "detail": "首格“有道理。”气泡中心约 y81，高于第1条“你拿个东西压着。”中心约 y93；两泡纵区重叠且分居左右，无法保证规定逐条自上而下顺序；“你有时候就是事儿多。”泡尾约 (334,207)，与程栗头部之间隔门框及垂直高度差，未落头旁。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P07": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P07-INITIAL-R01-03",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P07"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1格 x496–657,y184–381",
+      "detail": "正面两肩到腰部均未见次格清楚的棕色包带；首格针织开襟露衬衫到腰，次格前身基本扣合。无过渡动作；不判身份错，包体也可能位于身后。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P07": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P07-INITIAL-R01-04",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P07"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第3格 x815–892,y977–1105",
+      "detail": "门、把手和锁眼呈现明确，但画面无可见锁定状态，不能单凭锁孔确认“落锁”。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P07": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P07_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P08-INITIAL-R01-01",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P08"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1格 x221–310,y247–289",
+      "detail": "未央裙面用明显深蓝格纹，错用了仅供身份参考中的裙面；本篇服装批准图为纯深蓝无格纹褶裙。",
+      "category": "identity_outfit",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P08": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P08-INITIAL-R01-02",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P08"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第1格 x27–983,y24–180",
+      "detail": "第3条回应位于左上，早于第2条气泡；未落实第1、2、3条自上而下的明示要求。",
+      "category": "balloons_reading",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P08": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-09-P08-INITIAL-R01-03",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P08"
+      ],
+      "status": "open",
+      "stage": "dot_initial_review",
+      "location": "第?格 x5–1019,y5–1530",
+      "detail": "实图为 1+1+1+1 四横条，与 2+2 页格结构不符。",
+      "category": "continuity_regression",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-09-P08": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/P08_统一初审_R01_原始报告.json"
         }
       }
     }

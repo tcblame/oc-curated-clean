@@ -1,0 +1,137 @@
+{
+  "image_id": "DS20261126-09-P06",
+  "batch_id": "DS20261126-09-P06-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "b701d4c4fa1ffff9e38f812e99b0e16b632c12b5176f40dce65417323d0eb08b",
+  "reviewer": "/root/board_p06_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b0998c5-cca0-83ea-b24a-9bb648aa40d5",
+  "context_evidence": "当前独立协作子代理 /root/board_p06_r1，读取当前执行 shell 的 CODEX_THREAD_ID；继承父线程上下文含环境及环境记忆，未打开前次审查、制作提示或记忆文件。",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/P06_v001.png",
+  "opened_at": "2026-11-27T14:51:18Z",
+  "reviewed_at": "2026-11-27T14:51:57Z",
+  "evidence": [
+    "tools.view_image 打开原始 PNG 整页；SHA-256 与现行单相符，1024×1536、2656899 bytes 相符。坐标为原图像素，左上为原点。",
+    "打开 weiyang4k.png 和本篇两份服装参考（后两份以缩略图显示）；Git blob / SHA-256 均与现行验收清单匹配。",
+    "验收输入：P06_统一初审验收_现行.json；逐格核十句原文含标点、对话尾和开口/桶/手机及环境。"
+  ],
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "实际四格为四条全宽单格，y=0–430、441–747、759–1126、1137–1535；非要求的两行各两格。",
+    "格1：夕照下垃圾站旁，左未央惊讶看向短发程栗，右程栗递黄饼干袋，垃圾大箱在最右；三句文字齐。小提桶放稳未见，画框在腰部截断。",
+    "格2：手部近景，仅见两人各夹一片，右边程栗另一手握已展开袋口的黄袋；三句文字齐；无法在此手部构图内确认收袋或朝右走。",
+    "格3：未央手持饼干贴近嘴，目光放远，程栗转头；亮窗可见白板；手机从未央身体左边的异常高位小口袋探出。两句文字齐。",
+    "格4：绿门楼梯前，左程栗一手提空桶一手指，右未央抬眼；露出的深蓝、灰百褶裙分别符合配置，未央开衫恢复低位两口袋。两句文字齐。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "区分两人是否依赖衣色？找装束漂移及缺席元素。",
+      "location": "格1、格3、格4人物；重点格3 (388,1075)–(447,1125)，格4 (682,1432)–(816,1508)",
+      "observation": "未央琥珀眼黑高马尾金星形夹，程栗紫灰下颌波波，衣色与领结/西装识别稳定；格3未央多出上身高位口袋，参考及格4均为两个低位贴袋；袜鞋未入镜。",
+      "result": "fail"
+    },
+    {
+      "question": "找拿饼干、指路、提桶时手指错误或肢体穿插，也检查明确构位。",
+      "location": "格2 (333,491)–(767,742)，格4 (245,1266)–(494,1467)；全图四道横格",
+      "observation": "主要握捏手势能读，未见确证多指或断肢；指定 [2,2] 构位与实际 [1,1,1,1] 不符。",
+      "result": "fail"
+    },
+    {
+      "question": "有无错字、漏句、改标点或对白串格？",
+      "location": "全页十个对白框",
+      "observation": "47–56 依次逐句一致，含第53句问号及其余要求标点；包装印刷细纹非验收指定对白或标牌。",
+      "result": "pass"
+    },
+    {
+      "question": "读序及尾巴是否确实落到格内可见说话人头部旁？",
+      "location": "格1 (763,243)–(797,270)；格2 (150,442)–(839,650)",
+      "observation": "各句按高度可读；格1第三尾指程栗肩侧而非头旁；格2两头均出画，三尾只能指上边缘或上身一带，不能满足明文尾巴规则。",
+      "result": "fail"
+    },
+    {
+      "question": "手机位置、饼干袋及桶是否延续？",
+      "location": "格1 (424,239)–(512,339)，格2 (607,581)–(745,735)，格3 (388,1075)–(447,1125)，格4 (245,1391)–(328,1528)",
+      "observation": "黄袋连贯，格1顶部看似压封、未见清楚开孔，格2明确展开银色开口，此点不独判硬伤。格3确有手机且是穿着者左侧，但错误高位口袋，格4上身同位置无袋；电量不能由背面确认。格1小桶落地被裁不可证，格4口沿内无可见内容。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "panel": "all",
+      "coordinates": [
+        0,
+        0,
+        1023,
+        1535
+      ],
+      "severity": "hard",
+      "observation": "排版四条横幅为 [1,1,1,1]，验收要求 [2,2]。"
+    },
+    {
+      "category": "identity_outfit",
+      "panel": 3,
+      "coordinates": [
+        388,
+        1075,
+        447,
+        1125
+      ],
+      "severity": "hard",
+      "observation": "未央米白开衫出现参考无有的高位胸部贴袋；格4还原参考的低位双袋。不是画框裁切所致。"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 3,
+      "coordinates": [
+        397,
+        1076,
+        441,
+        1107
+      ],
+      "severity": "hard",
+      "observation": "手机明示装入新增高位袋，与本篇已批准开衫的左低位贴袋不匹配；不主张把身体左侧画反或能判断电量。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 2,
+      "coordinates": [
+        150,
+        442,
+        839,
+        650
+      ],
+      "severity": "hard",
+      "observation": "三个对话都不能落在格内可见人头旁；手部近景不能免除明定尾巴规则。"
+    },
+    {
+      "category": "balloons_reading",
+      "panel": 1,
+      "coordinates": [
+        763,
+        243,
+        797,
+        270
+      ],
+      "severity": "minor",
+      "observation": "第三框尾朝程栗肩头附近，不到头部旁；说话人及读序仍能分辨。"
+    }
+  ],
+  "outcome": "fail"
+}
