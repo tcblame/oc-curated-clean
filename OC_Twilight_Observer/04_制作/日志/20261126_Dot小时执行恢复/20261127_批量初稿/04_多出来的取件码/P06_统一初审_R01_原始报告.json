@@ -1,0 +1,156 @@
+{
+  "image_id": "DS20261126-04-P06",
+  "batch_id": "DS20261126-04-P06-B01",
+  "round": 1,
+  "image_version": "v001",
+  "image_sha256": "8bacb247dac6c5c6c0552d83ed02307639b6a3c5b12650b78463f81ae59e686f",
+  "reviewer": "/root/parcel_p06_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "6b0998e7-c61c-83ea-9bc6-ab66fd7550cb",
+  "context_evidence": {
+    "id_source": "shell CODEX_THREAD_ID",
+    "reviewer_task_path": "/root/parcel_p06_r1",
+    "note": "独立子任务；继承外围会话可能带来环境背景，但未打开任何既往评审、生产提示词、KB或记忆文件。"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-27T14:51:24Z",
+  "reviewed_at": "2026-11-27T14:52:19Z",
+  "evidence": {
+    "image": "P06_v001.png",
+    "original_bytes": 2633410,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "verification": "sha256sum, wc -c, identify; 原图由 view_image 整页打开，另检查末格局部；三张批准图亦打开并校验其 blob/SHA。",
+    "acceptance": "P06_统一初审验收_现行.json",
+    "references": [
+      {
+        "path": "/workspace/scratch/4456b5005361/weiyang4k.png",
+        "role": "仅未央v002完整身份、头身、发夹马尾",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/01_未央擦板服装_v001.png",
+        "role": "未央本篇课内米白开衫深蓝裙，白中筒袜黑低帮鞋",
+        "sha256": "dbb8a8cf6e0dd9cb3898b3ae716f78f97bf8279ce22ac7016437b49c51f6179a"
+      },
+      {
+        "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/02_程栗擦板服装_v001.png",
+        "role": "友人紫灰齐下颌短波波及本篇深蓝校服外套灰裙白短袜灰白鞋",
+        "sha256": "a42bf08b05ec054e3684b6b64cc57f068436908b551c68d3f943a93bac755bd3"
+      }
+    ],
+    "coordinate_convention": "像素，左上原点，x1,y1,x2,y2"
+  },
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "1（左上）：晚光下的文具店门框，未央左、朋友右。未央托拿透明奶糖袋，朋友持蓝粉两笔及单颗糖，两人相视说话。",
+    "2（右上）：暖吊灯和货架，朋友左侧托蓝粉笔并翻选紫本，未央右侧翻贴纸；对白从笔架购物转到小周。",
+    "3（左下）：近景特写，短发朋友左侧闭眼笑且摊掌，未央在右，左下方向她掌心递糖并另持透明余糖袋；两人拌嘴。",
+    "4（右下）：无对白店内全景，两人背向观者面向柜台一带，友人左持笔、未央右举圆糖，远处玻璃门与紫橙晚光；友人鞋面与背身行进方向矛盾。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否串角色、误以身份图穿搭覆盖本篇服装，或后景鞋袜错配？",
+      "location": "1: (14,178)-(496,760); 4: (636,884)-(926,1480)",
+      "observation": "未央黑色高马尾、金色发夹、可见处琥珀眼；米白麻花开衫红领结、深蓝裙，末格白中筒袜、黑低帮鞋。友人灰紫齐颌短发、深蓝偏灰外套、灰裙，末格白短袜、灰白帆布鞋。未央身份稿的格裙/黑长袜并非本篇服装验收项。近中景自然裁切不作硬伤。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "左右站位及手脚是否出现不能由镜头解释的错误？",
+      "location": "2: (522,426)-(986,666); 4: (637,898)-(775,1471)",
+      "observation": "第2格友人左手在画面中部托笔，右手在左侧挑本，未央在右翻页。第4格友人后脑、外套后中缝和裙背朝观者，脚却向观者露出正面鞋带和鞋尖；相邻未央是真背向的鞋跟，排除统一镜头角度解释。",
+      "result": "fail"
+    },
+    {
+      "category": "exact_text",
+      "question": "落实每个字与标点且无追加对话？",
+      "location": "1–3上方；4全格",
+      "observation": "依表逐字读：还挺甜。／那当然。／你刚说加驿站店员微信了？／嗯，说以后有件能捎。／你连自己钥匙都找不着，还敢让人捎件。／吃你的吧。三格均相符，末格无对白或旁白。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否有抢读、反序、错连或跨格尾巴？",
+      "location": "1: (105,62)-(489,215); 2: (541,61)-(1013,223); 3: (37,790)-(478,991)",
+      "observation": "第1格右边短发朋友气泡起位更高，左边未央居次；第2格左朋友气泡顶部约高4px，常规左到右可辨；第3格左朋友顶部明显更高，右未央居次。各尾巴接近本格对应说话人头部，末格静默。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "分半袋、递糖路径、两支笔及末拍是否明确？",
+      "location": "1: (225,357)-(450,567); 3: (143,1145)-(441,1450); 4: (637,975)-(925,1218)",
+      "observation": "首格只画一袋仍在未央两手，朋友一手握笔、一手持一颗仍见包装翼的糖，半袋的实际交接未画清。第三格糖被递到摊开手掌上方，低于并未伸至嘴前；可读接糖笑。末格一手下垂可见蓝色笔状轮廓，但桃红笔未能独立辨出，未央有圆糖而薄荷口味无可视证据。场景从门口至暖灯货架再到柜台，晚光连贯。",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "panel": 4,
+      "coordinates": [
+        636,
+        899,
+        778,
+        1472
+      ],
+      "severity": "hard",
+      "observation": "友人是背身走向柜台的姿势，但两只灰白球鞋露正面鞋带与白鞋头且脚尖朝读者；与未央的背向鞋跟形成对照。"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 1,
+      "coordinates": [
+        226,
+        352,
+        455,
+        570
+      ],
+      "severity": "action_mismatch",
+      "observation": "透明奶糖袋还在未央手中，友人拿的是一颗带包装翼的奶糖；半袋交接、剥开动作未明确画出。"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 3,
+      "coordinates": [
+        144,
+        1136,
+        350,
+        1336
+      ],
+      "severity": "action_mismatch",
+      "observation": "未央把糖递到友人掌心区域，非页表规定的嘴前。"
+    },
+    {
+      "category": "continuity_regression",
+      "panel": 4,
+      "coordinates": [
+        636,
+        1162,
+        665,
+        1224
+      ],
+      "severity": "uncertain",
+      "observation": "前两格蓝、粉两笔清楚；末格下垂手边只有蓝色笔状区域，靠拢和遮挡使两支分辨不足。"
+    }
+  ],
+  "outcome": "fail"
+}
