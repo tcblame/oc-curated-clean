@@ -1542,7 +1542,20 @@
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "native_request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用事实.jsonl",
       "budget_status": "authorized_20_requests_per_image",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "reference_preparation_queue": [
+        {
+          "asset_id": "DS20261126-10-WEIYANG-OUTFIT",
+          "status": "dot_review_passed_reference_main_review_pending",
+          "current_image_id": "DS20261126-10-WEIYANG-OUTFIT",
+          "current_version": "v002",
+          "current_path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_地图上没画台阶/未央_搬运全身_v002.png",
+          "kind": "story_specific_full_body_reference",
+          "character_id": "WEIYANG",
+          "budget_id": "DS20261126-10",
+          "identity_created_by_this_asset": false
+        }
+      ]
     },
     {
       "story_id": "DS20261127-01",
@@ -37643,6 +37656,510 @@
       "dot_repairs": [],
       "budget_id": "DS20261127-01",
       "next_action": "核验本篇授权额度与在途，备齐参照后依分镜开始。"
+    },
+    {
+      "image_id": "DS20261126-10-WEIYANG-OUTFIT",
+      "story_id": "DS20261126-10",
+      "kind": "reference",
+      "version": "v002",
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_地图上没画台阶/未央_搬运全身_v002.png",
+      "width": 1024,
+      "height": 1536,
+      "identity": {
+        "bytes": 1631818,
+        "sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae"
+      },
+      "state": "dot_review_passed_reference_main_review_pending",
+      "release_eligible": true,
+      "main_review": null,
+      "budget_id": "DS20261126-10",
+      "reference_scope": "仅本篇单人服装、鞋袜和身份参考，不是漫画成页。",
+      "dot_reviews": [
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 1,
+          "focus": "identity_outfit",
+          "reviewer": "/root/steps_weiyang_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b091db3-fff0-83ea-ab71-c0e2e90240c4",
+          "context_uuid": "6b091db3-fff0-83ea-ab71-c0e2e90240c4",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R01_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-27T06:05:45.914Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "image_version": "v001",
+          "image_sha256": "a56e98b9da4a28163783be34d1330a248b889eda6169d5fd5f19e5e0ef7a747c",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R01_原始报告.json",
+          "observations": [
+            "琥珀眼、面容、星夹与束状高马尾可辨；星夹约 (525,62)，束尾向画面右侧下垂至 y≈425，头身比例与批准图无明显冲突。",
+            "米白开衫、浅灰运动长裤、两只白短袜和两只同款深灰黑底低帮运动鞋均可见；两鞋的可见表面无标。",
+            "领口复现了批准图的红色双尾蝴蝶结及白色尖领扣衬衫组合。米白开衫虽是本轮要求，红蝴蝶结与白尖领扣衬衫并非本轮要求，且是批准图旧衣组合的直接可辨特征，与仅继承指定身份特征、不得继承旧衣冲突。",
+            "只有一位全身人物，双手空，双脚分开、鞋底轮廓落在近同一水平；无多余肢体、文字、字泡、格线或道具。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "是否换脸、漏金星夹或把马尾画成松散披发？",
+              "location": "候选 x392–687 y16–425；批准图正面约 x750–1200 y25–615",
+              "observation": "正面琥珀眼、小尖下颌、分束刘海和星形金夹对应；可追踪从高扎点向下的连续发束。",
+              "result": "pass"
+            },
+            {
+              "question": "两只袜、两只鞋及两只鞋的黑底能否分别核实？",
+              "location": "候选画面左袜 x404–460 y1346–1391，右袜 x543–597 y1346–1392；左鞋 x383–476 y1375–1490，右鞋 x528–620 y1375–1490",
+              "observation": "左右各有独立的白色罗纹短袜露段，各有一只同款深灰系带低帮鞋且前缘呈独立黑底；未见标识，不要求展示底面。",
+              "result": "pass"
+            },
+            {
+              "question": "发顶鞋底有没有出框，是否多手多脚、手持物、双脚并拢或悬空？",
+              "location": "候选发顶 y16；两手约 x260–326 / x676–744 y735–827；脚约 x383–620 y1375–1490",
+              "observation": "发顶与双鞋底外轮廓均在框内；两手分别与袖口连通、手中无物；两脚有空隙，鞋底近同水平，未见悬空姿态或额外肢体。",
+              "result": "pass"
+            },
+            {
+              "question": "有没有正文、伪字、水印或鞋标？",
+              "location": "全图，尤其四周空白区及双鞋鞋舌、鞋面",
+              "observation": "未见字形、水印或鞋标。",
+              "result": "pass"
+            },
+            {
+              "question": "是否存在空字泡、疑似框线或阅读顺序干扰？",
+              "location": "全图四周与人物轮廓外",
+              "observation": "单幅空白背景，未见字泡轮廓、尾巴、格线或阅读顺序。",
+              "result": "pass"
+            },
+            {
+              "question": "是否带入旧服装特征、旧三视图布局或三视图外的其他人物/道具？",
+              "location": "候选领口 x450–549 y285–435；批准图正面相应区约 x827–978 y427–655；候选全幅",
+              "observation": "无旧格裙、深长袜、棕色便鞋或三视图布局；但旧图的白尖领扣衬衫配红色双尾蝴蝶结在新图领口清晰复现，属于未授权继承的旧衣搭配。",
+              "result": "fail"
+            }
+          ],
+          "outcome": "fail",
+          "issue_ids": [
+            "DS20261126-10-WEIYANG-OUTFIT-001"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 2,
+          "focus": "anatomy_position",
+          "reviewer": "/root/steps_weiyang_r2",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b09230d-7674-83ea-9854-22a6a3e060fa",
+          "context_uuid": "6b09230d-7674-83ea-9854-22a6a3e060fa",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R02_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-27T06:28:36.817Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "image_version": "v002",
+          "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R02_原始报告.json",
+          "observations": [
+            "单一正面全身像，发顶约 y=16，双鞋底约 y=1488，均未裁切。",
+            "双肩、双袖、两腕接续，双手自然下垂且空；画面右手内侧手指在斜侧机位下互相遮挡，不是断指或附肢。",
+            "两腿各自连续落在完整袜鞋上，鞋底最低处近水平，双脚之间有约 52 像素水平间隙。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "脸、眼、金星夹、高马尾和体型有无偏离批准对照；新衣是否不符？",
+              "location": "脸 (432–575,135–284)，金星 (492–554,42–86)，发束 (536–684,84–424)，开衫 (284–714,302–752)，裤 (363–633,717–1350)",
+              "observation": "深发刘海、琥珀眼、脸形和整体头身比例与批准图吻合；金星在高束根处，单束沿肩后下垂；暖米白针织开衫配浅灰运动长裤。",
+              "result": "pass"
+            },
+            {
+              "question": "双手是否空、腕掌是否断开或多长肢体；两腿是否错接、漂浮或被裁？",
+              "location": "画面左手 (259–324,736–829)，右手 (673–744,734–829)，裤腿至双鞋 (362–634,717–1490)",
+              "observation": "200% 复核显示两手分别从各自袖口自然延出，左手五个指端可循；右手拇指与斜侧可见指端的轮廓连续，位于后侧的一指与相邻手指重叠。双手无持物，无额外手臂或手掌。两鞋与裤腿着力方向连续、分开、底沿同高。",
+              "result": "pass"
+            },
+            {
+              "question": "是否任一白袜、黑底运动鞋被遮至不可见，或两侧鞋型不同？",
+              "location": "画面左袜鞋 (382–477,1344–1490)，右袜鞋 (526–622,1344–1490)",
+              "observation": "两侧裤口与鞋口之间各露出独立白色短袜；两鞋同款深灰系带低帮运动鞋，黑色外底清楚，鞋头完整，未见品牌标。",
+              "result": "pass"
+            },
+            {
+              "question": "有无不应出现的标题、签名、水印、拟声或鞋标？",
+              "location": "全幅 (0–1023,0–1535)，重点鞋舌与鞋面 (383–620,1370–1490)",
+              "observation": "整幅未见字符、拟声、水印或品牌标识；鞋面线条是鞋带和鞋面接缝。",
+              "result": "pass"
+            },
+            {
+              "question": "有无字泡、空泡、尾线或格线形成的阅读顺序？",
+              "location": "全幅及人物周围留白",
+              "observation": "没有字泡、气泡尾线或格线，单幅无阅读顺序问题。",
+              "result": "pass"
+            },
+            {
+              "question": "有无把旧衣鞋或三视图版式误带回来，或加入道具、第二人物？",
+              "location": "全幅；重点衣装及手边 (259–744,302–1490)",
+              "observation": "仅有一位人物，空白底无道具或第二人物；现为运动长裤、白短袜、黑底运动鞋，无对照中的校服裙、黑长袜、乐福鞋或三视图版式。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass"
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 3,
+          "focus": "exact_text",
+          "reviewer": "/root/steps_weiyang_r3",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b09252d-e72c-83ea-8f68-168fe51620ea",
+          "context_uuid": "6b09252d-e72c-83ea-8f68-168fe51620ea",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R03_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-27T06:37:42.060Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "image_version": "v002",
+          "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R03_原始报告.json",
+          "observations": [
+            "琥珀金眼、黑色刘海和金色星夹保留，高扎深色马尾为一束且向下垂；暖米白开衫、浅灰运动长裤、两只可见白短袜及成对深灰黑底低帮系带运动鞋均见，鞋面未见标志。",
+            "发顶、指尖和两鞋底轮廓均完整；两腕各接一手，局部放大见相邻手指的正常透视重叠，未见异生指节或持物。双脚分开，鞋底落于同一视觉水平。",
+            "逐区扫描，未见可读字或伪字；钮扣孔、裤褶和鞋带轨迹是服装结构，不构成文字或标识。",
+            "单幅淡色背景仅一人，未见封闭气泡、尾巴、格线、道具或他人，无阅读顺序问题。",
+            "脸眼、发夹位置、发束从高处向肩后下垂的形态和头身比例对应；服装替换为当轮款式，画面未带入旧衣鞋、三视图背景或将旧站姿作为要求。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "脸、金星夹或马尾是否换人，袜鞋是否误用旧款？",
+              "location": "脸 x394–577 y16–284，马尾 x530–687 y67–424，衣裤 x285–714 y296–1349，袜鞋 x383–621 y1343–1490",
+              "observation": "琥珀金眼、黑色刘海和金色星夹保留，高扎深色马尾为一束且向下垂；暖米白开衫、浅灰运动长裤、两只可见白短袜及成对深灰黑底低帮系带运动鞋均见，鞋面未见标志。",
+              "result": "pass"
+            },
+            {
+              "question": "有裁切、额外肢体、持物或足部悬空吗？",
+              "location": "全身 x259–745 y15–1490；手 x259–322、674–745 y735–829；鞋 x383–621 y1373–1490",
+              "observation": "发顶、指尖和两鞋底轮廓均完整；两腕各接一手，局部放大见相邻手指的正常透视重叠，未见异生指节或持物。双脚分开，鞋底落于同一视觉水平。",
+              "result": "pass"
+            },
+            {
+              "question": "全图是否出现标题、对白、拟声、残字、水印或衣鞋上的微字？",
+              "location": "全图 x0–1023 y0–1535，重点门襟与裤面 x361–633 y442–1348、鞋 x383–621 y1373–1490",
+              "observation": "逐区扫描，未见可读字或伪字；钮扣孔、裤褶和鞋带轨迹是服装结构，不构成文字或标识。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有空白气泡、尾巴、格线、道具或第二人物？",
+              "location": "全图及负空间 x0–258、746–1023 y0–1535；双手 x259–322、674–745 y735–829",
+              "observation": "单幅淡色背景仅一人，未见封闭气泡、尾巴、格线、道具或他人，无阅读顺序问题。",
+              "result": "pass"
+            },
+            {
+              "question": "下垂束状高马尾、脸、金星夹、比例是否偏离批准对照，或误继承旧衣鞋和三视图？",
+              "location": "当前 x393–687 y16–424及全身；批准参考正视 x510–1375 y25–2095，侧/背仅参照发束",
+              "observation": "脸眼、发夹位置、发束从高处向肩后下垂的形态和头身比例对应；服装替换为当轮款式，画面未带入旧衣鞋、三视图背景或将旧站姿作为要求。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass"
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 4,
+          "focus": "balloons_reading",
+          "reviewer": "/root/steps_weiyang_r4",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b09295d-2d98-83ea-af98-d0c45ab330ee",
+          "context_uuid": "6b09295d-2d98-83ea-af98-d0c45ab330ee",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R04_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-27T06:55:32.554Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "image_version": "v002",
+          "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R04_原始报告.json",
+          "observations": [
+            "画面唯一未央全身，保留琥珀眼、相近轮廓及头身、金星夹和发根高束、发尾下垂的黑马尾。",
+            "米白开衫、浅灰运动长裤、双侧白短袜和同款深灰黑底低帮系带运动鞋均可辨认。",
+            "双手空且双脚分开，鞋底同一基线；整图无文本、字泡、格线、道具或其他人物。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "是否错脸、错眼、错发夹，或是披发而非下垂束状高马尾？",
+              "location": "v002 x390–690,y16–425；批准对照左幅头脸及中幅束根至发尾",
+              "observation": "脸型、琥珀眼和金星夹均对应；发束从头顶高点汇聚，并在画面右侧延至肩下，外侧少量离束发丝不改变束状结构。",
+              "result": "pass"
+            },
+            {
+              "question": "衣鞋不符或有任何一侧白短袜被遮住？",
+              "location": "开衫 x285–715,y303–754；长裤 x365–631,y715–1348；左袜鞋 x382–476,y1342–1491，右袜鞋 x527–621,y1342–1491",
+              "observation": "米白开衫、浅灰运动长裤；两处裤脚与鞋口之间均见肋纹白短袜，两鞋同造型、深灰鞋面、黑底、低鞋口，未见标志。",
+              "result": "pass"
+            },
+            {
+              "question": "有裁切、重复肢体、手中物体或脚未自然支撑吗？",
+              "location": "发顶 y16；手 x260–325,y739–828 和 x669–744,y732–828；两鞋底 y1488–1490",
+              "observation": "两袖各接一只空手，2×视图中微弯手指有前后遮挡，无独立额外轮廓或抓握道具。两腿各接一只鞋，足间有背景空隙，鞋底同一近水平基线且留有画布底边。",
+              "result": "pass"
+            },
+            {
+              "question": "是否存在漏查的文字、拟声字、标签或水印？",
+              "location": "全幅 x0–1023,y0–1535；尤其胸前纽扣、裤腿、双鞋舌和空白四边",
+              "observation": "纽扣和鞋带仅为重复结构，不构成可辨文字；未见标记、水印和拟声字。",
+              "result": "pass"
+            },
+            {
+              "question": "有空泡、尾巴、旁白框、格线或可误读为分镜／对话的封闭区域吗？",
+              "location": "全画布；头侧 x685–1023,y0–550、左留白 x0–250、脚下 y1491–1535，人物内部复核口袋、星夹、发丝间隙",
+              "observation": "两侧留白连续且无分隔。闭合形分别是服装结构、星夹、鞋眼和受发束环绕的背景间隙；没有独立字泡、尾巴、旁白或其阅读次序。",
+              "result": "pass"
+            },
+            {
+              "question": "批准图的旧衣鞋或多视图是否误带入，或人物比例有可见回退？",
+              "location": "批准图三视图全幅 vs v002 人物 x260–745,y16–1490 和两侧留白",
+              "observation": "批准图只用作脸、眼、星夹、头身比例和高束下垂马尾核对；新图单人自然低放空手，未带入原领结、格裙、过膝深袜、棕鞋或多视图。头至下巴与全身占比视觉相近。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass"
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 5,
+          "focus": "continuity_regression",
+          "reviewer": "/root/steps_weiyang_r5",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "6b092b6e-54c4-83ea-9516-798edbbc40e1",
+          "context_uuid": "6b092b6e-54c4-83ea-9516-798edbbc40e1",
+          "context_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R05_创建.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "reviewed_at": "2026-11-27T07:04:20.046Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "image_version": "v002",
+          "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R05_原始报告.json",
+          "observations": [
+            "琥珀双眼、斜刘海、相近脸型及发根金星夹与批准参考一致；暖米白针织开衫与浅灰宽松运动长裤俱在。",
+            "双手分别与袖口相连，自然垂于身体两侧，局部放大见自然指形叠挡、无多生分叉与持物；双脚有清晰间距，鞋底处同一水平，发顶与鞋底边缘均未裁。",
+            "未见文字、水印、字样或品牌标；纽扣、针织纹理和鞋带为衣物结构。",
+            "只有单一女性和浅色净背景，无字泡、气泡尾巴、格线、道具或其他人物。",
+            "发根高束、主发束向画面右肩后下垂，尾端仅轻卷；相对头身、肩宽观感与参考一致。两侧各有露出的白短袜，鞋舌、系带、深灰鞋面与黑底轮廓配成同款低帮运动鞋，无旧领结、格裙、黑长袜、棕乐福鞋或三视图。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "脸眼、金星夹和新服装是否缺项或串款？",
+              "location": "整图像素左上原点：脸(400,85)–(575,285)，星夹(491,41)–(553,81)，开衫(283,303)–(715,754)，长裤(363,714)–(632,1349)",
+              "observation": "琥珀双眼、斜刘海、相近脸型及发根金星夹与批准参考一致；暖米白针织开衫与浅灰宽松运动长裤俱在。",
+              "result": "pass"
+            },
+            {
+              "question": "双手是否空、有额外或断裂肢体；双脚是否分开自然落地？",
+              "location": "画面左手(259,740)–(324,828)，右手(673,740)–(744,828)；双鞋(382,1375)–(620,1490)",
+              "observation": "双手分别与袖口相连，自然垂于身体两侧，局部放大见自然指形叠挡、无多生分叉与持物；双脚有清晰间距，鞋底处同一水平，发顶与鞋底边缘均未裁。",
+              "result": "pass"
+            },
+            {
+              "question": "背景、衣物或鞋袜有无文字、标识或乱码？",
+              "location": "全图(0,0)–(1023,1535)，重点胸襟、裤面及鞋面(382,1375)–(620,1490)",
+              "observation": "未见文字、水印、字样或品牌标；纽扣、针织纹理和鞋带为衣物结构。",
+              "result": "pass"
+            },
+            {
+              "question": "是否混入字泡、格线、额外人物或搬运道具？",
+              "location": "全图四边留白、双手外侧、两腿之间及脚底附近",
+              "observation": "只有单一女性和浅色净背景，无字泡、气泡尾巴、格线、道具或其他人物。",
+              "result": "pass"
+            },
+            {
+              "question": "高马尾有无改为横飘或散发？有无退回旧校服、左右袜鞋漏画或错配、三视图残留？",
+              "location": "发束(463,16)–(686,425)，双袜约(404,1344)–(459,1390)及(543,1344)–(598,1390)，双鞋(382,1375)–(620,1490)；参考前视脸/发约(750,25)–(1190,615)",
+              "observation": "发根高束、主发束向画面右肩后下垂，尾端仅轻卷；相对头身、肩宽观感与参考一致。两侧各有露出的白短袜，鞋舌、系带、深灰鞋面与黑底轮廓配成同款低帮运动鞋，无旧领结、格裙、黑长袜、棕乐福鞋或三视图。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass"
+        }
+      ],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 1,
+          "input_version": "v001",
+          "input_sha256": "a56e98b9da4a28163783be34d1330a248b889eda6169d5fd5f19e5e0ef7a747c",
+          "output_version": "v002",
+          "output_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "action": "repaired",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R01_原始报告.json",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/返修版本链.json",
+          "completed_at": "2026-11-27T06:24:02.175Z",
+          "target": "image",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-6c9b62e0-7db1-49c2-93b9-69dec38aa989.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+          "prompt_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/替换旧领结_Prompt.txt",
+          "budget_id": "DS20261126-10",
+          "addressed_issue_ids": [
+            "DS20261126-10-WEIYANG-OUTFIT-001"
+          ]
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 2,
+          "input_version": "v002",
+          "input_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "output_version": "v002",
+          "output_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "action": "no_repair_needed",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R02_原始报告.json",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R02_原始报告.json",
+          "completed_at": "2026-11-27T06:28:36.817Z"
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 3,
+          "input_version": "v002",
+          "input_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "output_version": "v002",
+          "output_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "action": "no_repair_needed",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R03_原始报告.json",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R03_原始报告.json",
+          "completed_at": "2026-11-27T06:37:42.060Z"
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 4,
+          "input_version": "v002",
+          "input_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "output_version": "v002",
+          "output_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "action": "no_repair_needed",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R04_原始报告.json",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R04_原始报告.json",
+          "completed_at": "2026-11-27T06:55:32.554Z"
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+          "round": 5,
+          "input_version": "v002",
+          "input_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "output_version": "v002",
+          "output_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "action": "no_repair_needed",
+          "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R05_原始报告.json",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R05_原始报告.json",
+          "completed_at": "2026-11-27T07:04:20.046Z"
+        }
+      ],
+      "review_batch": {
+        "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+        "presentation_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+        "description_source_revision": "51e0c4c7da7bd14dabfcbe2b366f90263f46d07c",
+        "description_source_blob": "1dc58a797fa248a54b5169128186af78d9cc7142",
+        "execution_mode": "continuous_review_repair",
+        "image_id": "DS20261126-10-WEIYANG-OUTFIT",
+        "budget_id": "DS20261126-10",
+        "start_image_version": "v001",
+        "start_image_sha256": "a56e98b9da4a28163783be34d1330a248b889eda6169d5fd5f19e5e0ef7a747c",
+        "image_version": "v002",
+        "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+        "status": "completed",
+        "presentation_status": "active",
+        "actual_new_reviews": 5,
+        "actual_repair_stages": 5,
+        "actual_image_repairs": 1,
+        "final_same_version_full_passes": 4,
+        "completed_at": "2026-11-27T07:04:20.046Z",
+        "PARENT_VIEW_IMAGE_CALLS": 1,
+        "IMAGE_READ_REGISTER": [
+          {
+            "round": 1,
+            "reviewer": "/root/steps_weiyang_r1",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R01_原始报告.json"
+          },
+          {
+            "round": 2,
+            "reviewer": "/root/steps_weiyang_r2",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R02_原始报告.json"
+          },
+          {
+            "round": 3,
+            "reviewer": "/root/steps_weiyang_r3",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R03_原始报告.json"
+          },
+          {
+            "round": 4,
+            "reviewer": "/root/steps_weiyang_r4",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R04_原始报告.json"
+          },
+          {
+            "round": 5,
+            "reviewer": "/root/steps_weiyang_r5",
+            "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R05_原始报告.json"
+          }
+        ]
+      }
     }
   ],
   "issues": [
@@ -40528,6 +41045,25 @@
         "DS20261126-08-P03": {
           "status": "open",
           "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/审核/P03/P03_R06_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-10-WEIYANG-OUTFIT-001",
+      "story_id": "DS20261126-10",
+      "status": "resolved",
+      "image_ids": [
+        "DS20261126-10-WEIYANG-OUTFIT"
+      ],
+      "stage": "dot",
+      "location": "v001 x450–549 y285–435",
+      "detail": "批准身份图的白尖领和红色双尾蝴蝶结被错误继承；验收要求：身份来源只锁脸、星夹、身形和长马尾；本篇替换为素色圆领、无旧制服结",
+      "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R01_原始报告.json",
+      "resolutions": {
+        "DS20261126-10-WEIYANG-OUTFIT": {
+          "status": "resolved",
+          "verified_version": "v002",
+          "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R05_原始报告.json"
         }
       }
     }

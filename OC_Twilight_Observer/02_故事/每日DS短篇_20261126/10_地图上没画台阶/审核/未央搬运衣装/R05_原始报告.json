@@ -1,0 +1,84 @@
+{
+  "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+  "round": 5,
+  "reviewer": "steps_weiyang_r5",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+  "context_id": "6b092b6e-54c4-83ea-9516-798edbbc40e1",
+  "context_evidence": "当前独立子代理环境直接读取 CODEX_THREAD_ID；继承分派上下文，未查审图历史或 KB。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/01_未央搬运衣装_v002.png",
+  "reviewed_at": "2026-11-27T07:04:20.046Z",
+  "evidence": {
+    "size_bytes": 1631818,
+    "width": 1024,
+    "height": 1536,
+    "method": "wc -c 核字节、sha256sum 核内容、ImageMagick identify 核原 PNG 尺寸；tools.view_image 查看整幅原图及整幅批准参考，另用 ImageMagick 裁出双手并放大 350% 后查看。坐标均为各原图左上为原点的近似值。",
+    "acceptance": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/01_未央搬运衣装_验收.json",
+    "receipt_fields": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/独立审图回执字段.json",
+    "approved_reference": "/workspace/scratch/4456b5005361/weiyang4k.png",
+    "reference_size": "3840×2160",
+    "reference_viewed_at": "2026-11-27T07:04:23.038Z"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "continuity_regression",
+  "observations": [
+    "琥珀双眼、斜刘海、相近脸型及发根金星夹与批准参考一致；暖米白针织开衫与浅灰宽松运动长裤俱在。",
+    "双手分别与袖口相连，自然垂于身体两侧，局部放大见自然指形叠挡、无多生分叉与持物；双脚有清晰间距，鞋底处同一水平，发顶与鞋底边缘均未裁。",
+    "未见文字、水印、字样或品牌标；纽扣、针织纹理和鞋带为衣物结构。",
+    "只有单一女性和浅色净背景，无字泡、气泡尾巴、格线、道具或其他人物。",
+    "发根高束、主发束向画面右肩后下垂，尾端仅轻卷；相对头身、肩宽观感与参考一致。两侧各有露出的白短袜，鞋舌、系带、深灰鞋面与黑底轮廓配成同款低帮运动鞋，无旧领结、格裙、黑长袜、棕乐福鞋或三视图。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "脸眼、金星夹和新服装是否缺项或串款？",
+      "location": "整图像素左上原点：脸(400,85)–(575,285)，星夹(491,41)–(553,81)，开衫(283,303)–(715,754)，长裤(363,714)–(632,1349)",
+      "observation": "琥珀双眼、斜刘海、相近脸型及发根金星夹与批准参考一致；暖米白针织开衫与浅灰宽松运动长裤俱在。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "双手是否空、有额外或断裂肢体；双脚是否分开自然落地？",
+      "location": "画面左手(259,740)–(324,828)，右手(673,740)–(744,828)；双鞋(382,1375)–(620,1490)",
+      "observation": "双手分别与袖口相连，自然垂于身体两侧，局部放大见自然指形叠挡、无多生分叉与持物；双脚有清晰间距，鞋底处同一水平，发顶与鞋底边缘均未裁。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "背景、衣物或鞋袜有无文字、标识或乱码？",
+      "location": "全图(0,0)–(1023,1535)，重点胸襟、裤面及鞋面(382,1375)–(620,1490)",
+      "observation": "未见文字、水印、字样或品牌标；纽扣、针织纹理和鞋带为衣物结构。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "是否混入字泡、格线、额外人物或搬运道具？",
+      "location": "全图四边留白、双手外侧、两腿之间及脚底附近",
+      "observation": "只有单一女性和浅色净背景，无字泡、气泡尾巴、格线、道具或其他人物。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "高马尾有无改为横飘或散发？有无退回旧校服、左右袜鞋漏画或错配、三视图残留？",
+      "location": "发束(463,16)–(686,425)，双袜约(404,1344)–(459,1390)及(543,1344)–(598,1390)，双鞋(382,1375)–(620,1490)；参考前视脸/发约(750,25)–(1190,615)",
+      "observation": "发根高束、主发束向画面右肩后下垂，尾端仅轻卷；相对头身、肩宽观感与参考一致。两侧各有露出的白短袜，鞋舌、系带、深灰鞋面与黑底轮廓配成同款低帮运动鞋，无旧领结、格裙、黑长袜、棕乐福鞋或三视图。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}

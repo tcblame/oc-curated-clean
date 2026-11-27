@@ -1,0 +1,89 @@
+{
+  "batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01",
+  "round": 4,
+  "reviewer": "steps_weiyang_r4",
+  "reviewer_role": "independent_reviewer",
+  "image_version": "v002",
+  "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+  "context_id": "6b09295d-2d98-83ea-af98-d0c45ab330ee",
+  "context_evidence": "执行环境实际读取 CODEX_THREAD_ID；独立子代理，未打开或采用旧审图或提示词。",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": "01_未央搬运衣装_v002.png",
+  "reviewed_at": "2026-11-27T06:55:32.554Z",
+  "evidence": {
+    "size": "1024×1536 px；1631818 B",
+    "method": "sha256sum、stat -c %s、ImageMagick identify；tools.view_image 实开 v002 全图和批准原图，实际 UTC 在首次调用所在 cell 取值；另查看同版本双手区域 2× 放大。",
+    "related_paths": [
+      "01_未央搬运衣装_v002.png",
+      "01_未央搬运衣装_验收.json",
+      "独立审图回执字段.json",
+      "/workspace/scratch/4456b5005361/weiyang4k.png"
+    ],
+    "coordinates": "原图左上为 (0,0)；人物约 x260–745,y16–1490，分项坐标见 challenge_checks。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "focus": "balloons_reading",
+  "observations": [
+    "画面唯一未央全身，保留琥珀眼、相近轮廓及头身、金星夹和发根高束、发尾下垂的黑马尾。",
+    "米白开衫、浅灰运动长裤、双侧白短袜和同款深灰黑底低帮系带运动鞋均可辨认。",
+    "双手空且双脚分开，鞋底同一基线；整图无文本、字泡、格线、道具或其他人物。"
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "是否错脸、错眼、错发夹，或是披发而非下垂束状高马尾？",
+      "location": "v002 x390–690,y16–425；批准对照左幅头脸及中幅束根至发尾",
+      "observation": "脸型、琥珀眼和金星夹均对应；发束从头顶高点汇聚，并在画面右侧延至肩下，外侧少量离束发丝不改变束状结构。",
+      "result": "pass"
+    },
+    {
+      "category": "identity_outfit",
+      "question": "衣鞋不符或有任何一侧白短袜被遮住？",
+      "location": "开衫 x285–715,y303–754；长裤 x365–631,y715–1348；左袜鞋 x382–476,y1342–1491，右袜鞋 x527–621,y1342–1491",
+      "observation": "米白开衫、浅灰运动长裤；两处裤脚与鞋口之间均见肋纹白短袜，两鞋同造型、深灰鞋面、黑底、低鞋口，未见标志。",
+      "result": "pass"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "有裁切、重复肢体、手中物体或脚未自然支撑吗？",
+      "location": "发顶 y16；手 x260–325,y739–828 和 x669–744,y732–828；两鞋底 y1488–1490",
+      "observation": "两袖各接一只空手，2×视图中微弯手指有前后遮挡，无独立额外轮廓或抓握道具。两腿各接一只鞋，足间有背景空隙，鞋底同一近水平基线且留有画布底边。",
+      "result": "pass"
+    },
+    {
+      "category": "exact_text",
+      "question": "是否存在漏查的文字、拟声字、标签或水印？",
+      "location": "全幅 x0–1023,y0–1535；尤其胸前纽扣、裤腿、双鞋舌和空白四边",
+      "observation": "纽扣和鞋带仅为重复结构，不构成可辨文字；未见标记、水印和拟声字。",
+      "result": "pass"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "有空泡、尾巴、旁白框、格线或可误读为分镜／对话的封闭区域吗？",
+      "location": "全画布；头侧 x685–1023,y0–550、左留白 x0–250、脚下 y1491–1535，人物内部复核口袋、星夹、发丝间隙",
+      "observation": "两侧留白连续且无分隔。闭合形分别是服装结构、星夹、鞋眼和受发束环绕的背景间隙；没有独立字泡、尾巴、旁白或其阅读次序。",
+      "result": "pass"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "批准图的旧衣鞋或多视图是否误带入，或人物比例有可见回退？",
+      "location": "批准图三视图全幅 vs v002 人物 x260–745,y16–1490 和两侧留白",
+      "observation": "批准图只用作脸、眼、星夹、头身比例和高束下垂马尾核对；新图单人自然低放空手，未带入原领结、格裙、过膝深袜、棕鞋或多视图。头至下巴与全身占比视觉相近。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
