@@ -1,0 +1,82 @@
+{
+  "image_id": "DS20261126-06-P04",
+  "review_batch": "DS20261126-06-P04-B01",
+  "review_round": 4,
+  "image_version": "v004",
+  "image_sha256": "11a7687044f87a1045c1a64437b050abdfb3730f2071ad97bfe4d7f1eda8e2a2",
+  "codex_thread_id": "6b0a5db4-0bb4-83ea-8a84-de6eed9190d0",
+  "opened_image": true,
+  "opened_image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/P04_v004.png",
+  "opened_at": "2026-11-28T04:51:05Z",
+  "reviewed_at": "2026-11-28T04:51:35Z",
+  "history_inherited": null,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "focus": "balloons_reading",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "格1：未央深色高马尾、金色发饰、米白开衫红结深蓝裙，双手贴平置台面的深蓝硬皮书。老师棕发后束、墨绿开衫和浅灰护袖，转头相看。左书架右工作区，冷光室内与暖走廊分明。两泡从上到下，尾各向头侧。",
+    "格2：未央扶打开的书边，老师食指贴近封三袋中唯一硬卡的右下折角。三泡自左上到右上再到左下，长尾通向未央下颌，其他两尾靠各自说话人头侧；长尾不盖卡。",
+    "格3：先见左上啪，后见老师续借对白；老师可见，但泡的椭圆与右方白尖弧不相接。老师灰护袖，手握直压的圆章；一张横放的折角卡有左侧浅旧圆印，章脚下沿同心露出一道鲜红圆印边，右下角折痕可见。",
+    "格4：未央环抱竖起离柜的合书，老师手已经放回台面且不碰书；看不到外露第二张卡，合书可读作已收卡。未央泡尾接泡指向头侧。",
+    "字序核对：老师，这本书能续借吗？／没看完？／最后两章了，讲黑洞的。她想自己看完，说特别有意思。／这个怎么弄的？／她拿卡当书签使了。下回不这样了。／啪／续两周。下回注意啊，别折了，扫描的时候容易卡机器。／知道了，谢谢老师。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "两格对话会被错读或误认说话者吗？",
+      "location": "格1、2",
+      "observation": "格1左上未央右下老师；格2左上未央右中老师左下未央，底泡虽有长尾但尖端到未央下颌旁；同排位置与纵向阶梯合看没有逆序。",
+      "result": "pass"
+    },
+    {
+      "question": "格3右侧白尖是否仅被袖子自然遮挡，实际仍是同一泡的可读尾？",
+      "location": "格3 x91–461, y954–1153",
+      "observation": "原像素放大见圆泡右壁完整闭合；白弧与圆泡之间隔护袖／背景，白弧上端窄尖贴领口，下端另成窄尖朝左下。画面无读得出的从泡连向老师头旁的尾根；唯一可见人物让台词归属可猜，但不满足气泡尾规则。",
+      "result": "fail"
+    },
+    {
+      "question": "是否出现第二张借书卡、相离的新印，或章没压中足迹？",
+      "location": "格2封三袋至格3卡面 x25–370, y1185–1435",
+      "observation": "唯一浅色格线卡右下折角延续；淡旧圆印在左，鲜红弧紧沿章底同一轴心，符合压章静帧，不以不可见的完整新印中心或微字判缺。",
+      "result": "pass"
+    },
+    {
+      "question": "两主角服装与馆内轴线是否回归错误？",
+      "location": "格1、2、3、4",
+      "observation": "对照批准参考，可见发型发饰和衣色、灰护袖均一致，鞋袜被景别合理裁去；首尾格左架右柜台且室冷走廊暖。",
+      "result": "pass"
+    },
+    {
+      "question": "交接终态需要看到卡或反复过程才能成立吗？",
+      "location": "格4",
+      "observation": "老师松手放在台面，未央抱起已离桌合书，静态足够读作合书收卡后接过，表情和头旁动作线支持点头。",
+      "result": "pass"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "panel": 3,
+      "category": "balloons_reading",
+      "bbox": [
+        91,
+        954,
+        461,
+        1153
+      ],
+      "bbox_format": "xyxy_pixel",
+      "expected": "续两周对白的可读尾从对应泡引向本格可见老师头部旁。",
+      "evidence": "泡轮廓闭合，右侧弯尖白块完全分离，两端都收尖；隔着老师灰袖，不能由泡连续追到头旁。"
+    }
+  ]
+}
