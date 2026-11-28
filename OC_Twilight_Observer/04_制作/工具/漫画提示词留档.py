@@ -216,6 +216,18 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
             raise ValueError(f"{path} 实发全文缺失、不可读或与实际调用摘要不符")
         return raw.decode("utf-8")
 
+    shared_failures = defaultdict(list)
+    for other in images.values():
+        for read in [*other.get("dot_reviews", []), other.get("main_review") or {}]:
+            when = timestamp(read.get("reviewed_at"))
+            if not (when and read.get("opened_image") is True and read.get("image_sha256") and read.get("evidence")):
+                continue
+            for key in read.get("issue_ids") or []:
+                issue = issues.get(key, {})
+                if issue.get("shared_prompt_key") and issue.get("prompt_problem_key"):
+                    shared_failures[issue["shared_prompt_key"], issue["prompt_problem_key"]].append(
+                        (when, other["image_id"], read["image_sha256"]))
+
     if candidate is not None:
         if not isinstance(candidate, dict):
             raise ValueError("拟发请求须为 JSON 对象")
@@ -226,7 +238,7 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
             raise ValueError("返修调用缺少实发全文摘要")
         proposal = dict(candidate, started_at=datetime.now(timezone.utc).isoformat())
         body = prompt(source, proposal.get("prompt_path"), proposal["prompt_sha256"])
-        check_change(proposal, proposal.get("prompt_change"), body, source, prompt, images[iid], issues, all_outputs)
+        check_change(proposal, proposal.get("prompt_change"), body, source, prompt, images[iid], issues, all_outputs, shared_failures)
 
     archived = []
     for (iid, time), events in states.items():
@@ -252,13 +264,17 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
             if kind not in {"reference", "draft", "repair", "4k"}:
                 raise ValueError("缺少调用用途 prompt_use")
             change = start.get("prompt_change")
+            receipt = {"image_id": iid, "started_at": time, "attempt": start["attempt"], "prompt_use": kind,
+                       "image_version": start["image_version"], "state": final_state,
+                       "prompt_path": path, "prompt_sha256": start["prompt_sha256"]}
+            if view == "remote":
+                receipt["prompt_commit"] = revision
             if kind == "repair":
-                check_change(start, change, body, revision, prompt, images[iid], issues, all_outputs)
+                check_change(start, change, body, revision, prompt, images[iid], issues, all_outputs, shared_failures)
+                receipt["repair"] = repair_summary(images[iid], issues, start, end)
             elif change:
                 raise ValueError("含返修说明的调用须登记为 repair")
-            archived.append({"image_id": iid, "started_at": time, "attempt": start["attempt"],
-                             "image_version": start["image_version"], "state": final_state, "prompt_path": path,
-                             **({"prompt_commit": revision} if view == "remote" else {})})
+            archived.append(receipt)
         except (ValueError, UnicodeError) as exc:
             errors.append(f"{iid} {time} {exc}")
     baseline_images = json.loads(blob(baseline, MANIFEST_PATH) or b"{}").get("images", [])
@@ -281,7 +297,7 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
     return list(dict.fromkeys(errors)), detail
 
 
-def check_change(start, change, body, revision, prompt, image, issues, outputs):
+def check_change(start, change, body, revision, prompt, image, issues, outputs, shared_failures):
     if not isinstance(change, dict):
         raise ValueError("返修缺少 prompt_change")
     old_sha = change.get("input_sha256")
@@ -326,8 +342,42 @@ def check_change(start, change, body, revision, prompt, image, issues, outputs):
             raise ValueError(f"{key} 原句和改句与两版实际全文不符")
         affected = {r.get("image_sha256") for r in reviews if r.get("image_sha256") and any(
             issues.get(issue_id, {}).get("prompt_problem_key") == family for issue_id in (r.get("issue_ids") or []))}
-        if len(affected) >= 2 and not text_value(e.get("changed_approach")):
+        common = shared_failures.get((issue.get("shared_prompt_key"), family), ())
+        cross_page = {(target, sha) for when, target, sha in common if when <= timestamp(start["started_at"])}
+        if max(len(affected), len(cross_page)) >= 2 and not text_value(e.get("changed_approach")):
             raise ValueError(f"{key} 同类问题已在两版图出现，须主动换具体画法并记录 changed_approach")
+
+
+def following_review(image, fix):
+    following = (r for r in image.get("dot_reviews", []) if r.get("batch_id") == fix.get("batch_id")
+                 and type(r.get("round")) is int and r["round"] > fix.get("round", 0))
+    return min(following, key=lambda r: r["round"], default=None)
+
+
+def repair_summary(image, issues, start, end):
+    change = start["prompt_change"]
+    fix = next((f for f in image.get("dot_repairs", []) if f.get("started_at") == start["started_at"]
+                and f.get("action") == "repaired" and f.get("target") == "image"), None)
+    review = following_review(image, fix) if fix else None
+    if (not review or review.get("opened_image") is not True or review.get("image_sha256") != end.get("sha256")
+            or review.get("image_version") != start["image_version"]):
+        review = {}
+    edits = []
+    for edit in change["edits"]:
+        key = edit["issue_id"]
+        issue = issues[key]
+        original = next((c for r in image.get("dot_reviews", []) if r.get("image_sha256") == change["input_sha256"]
+                         for c in (r.get("challenge_checks") or []) if c.get("issue_id") == key), {})
+        outcome = (review.get("prompt_issue_results") or {}).get(key)
+        edits.append({**edit, "location": original.get("location") or issue.get("location"),
+                      "problem": original.get("observation") or issue.get("detail") or issue.get("description") or issue.get("observation"),
+                      "rereview": outcome or {"result": "no_output" if end["state"] == "failed" else "pending"}})
+    receipt = {"input_version": change["input_version"], "previous_prompt_path": change["previous_prompt_path"],
+               "edits": edits}
+    if review:
+        receipt["rereview_evidence"] = review.get("evidence")
+        receipt["reviewed_at"] = review.get("reviewed_at")
+    return receipt
 
 
 def check_receipts(image, attempts, states, cutoff, require_review, issues):
@@ -349,13 +399,11 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues):
                 or start.get("prompt_path") != fix.get("prompt_path") or change.get("input_sha256") != fix.get("input_sha256")
                 or change.get("input_version") != fix.get("input_version") or edits != set(fix.get("addressed_issue_ids") or [])):
             errors.append(f"{iid} {time} 返修版本、问题或提示词与实际调用不符")
-        following = sorted((r for r in image.get("dot_reviews", []) if r.get("batch_id") == fix.get("batch_id")
-                            and type(r.get("round")) is int and r["round"] > fix.get("round", 0)), key=lambda r: r["round"])
-        if not following:
+        first = following_review(image, fix)
+        if not first:
             if require_review:
                 errors.append(f"{iid} {time} 修后问题等待整批实际复审")
             continue
-        first = following[0]
         results = first.get("prompt_issue_results") or {}
         if (first.get("opened_image") is not True or first.get("image_sha256") != result.get("sha256")
                 or first.get("image_version") != start.get("image_version") or not first.get("evidence")

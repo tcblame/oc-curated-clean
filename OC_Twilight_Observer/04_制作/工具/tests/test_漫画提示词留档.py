@@ -194,7 +194,14 @@ class PromptArchiveTests(unittest.TestCase):
             "issue-2": {"result": "resolved", "location": "P1 插头两侧", "observation": "侧面可见金属头与两指间隙。"}}
         self.save()
         self.commit(push=True)
-        self.assertEqual(self.audit(require_review=True)[0], [])
+        errors, report = self.audit(require_review=True, image_id="P", started_at=three["started_at"])
+        self.assertEqual(errors, [])
+        receipt = report["prompt_attempts"][0]
+        self.assertEqual(receipt["prompt_commit"], self.git("rev-parse", "HEAD~1"))
+        self.assertEqual(receipt["repair"]["rereview_evidence"], "real-read-fixture-3")
+        item = receipt["repair"]["edits"][0]
+        self.assertEqual((item["before"], item["after"], item["problem"], item["rereview"]["result"]),
+                         (new, final, "掌根挡住插口", "resolved"))
         self.image["dot_reviews"][-1]["prompt_issue_results"]["issue-2"]["result"] = "uncertain"
         self.save()
         self.commit(push=True)
@@ -229,6 +236,21 @@ class PromptArchiveTests(unittest.TestCase):
         self.write_rows(next_row, self.end(next_row))
         self.commit(push=True)
         self.assertTrue(any("缺少逐图返修回执" in e for e in self.audit(require_review=True)[0]))
+
+    def test_shared_problem_clause_across_pages_triggers_new_approach(self):
+        one = self.start()
+        self.write_rows(one, self.end(one))
+        first = self.review(1, "left-hand")
+        second = dict(first, issue_ids=["same-clause"], image_sha256=digest("another page"), evidence="page-Q-read")
+        self.data["images"].append({"image_id": "Q", "story_id": "story", "dot_reviews": [second]})
+        self.data["issues"][0]["shared_prompt_key"] = "双手插头构图"
+        self.data["issues"].append(dict(self.data["issues"][0], issue_id="same-clause", image_ids=["Q"]))
+        self.save()
+        self.commit(push=True)
+        repair = self.repair(2, one, "left-hand", "画出两只手。", "侧面分开两手，露出接点。")
+        self.assertTrue(any("两版图" in e for e in self.audit(view="work", image_id="P", candidate=repair)[0]))
+        repair["prompt_change"]["edits"][0]["changed_approach"] = "换侧面并分开两手。"
+        self.assertEqual(self.audit(view="work", image_id="P", candidate=repair)[0], [])
 
     def test_failure_for_new_request_without_timestamp_and_for_rewritten_history(self):
         row = self.start()
