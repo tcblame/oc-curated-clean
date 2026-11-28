@@ -411,52 +411,55 @@ class GateTests(unittest.TestCase):
         self.data.update(schedule={"dot": {"batch_workflow": workflow}}, daily_production_policy={"active_cycle_id": "ten"})
         return workflow, wave, second
 
+    def check_batch(self, step, image=None):
+        return gate.batch_gate(self.data, step, image, root=self.root)
+
     def test_two_failed_pages_must_be_reviewed_then_repaired_then_reread_together(self):
         _, _, second = self.batch_pair()
         r1, r2 = second["dot_reviews"]
         fix = second["dot_repairs"].pop()
         second["dot_reviews"].clear()
-        self.assertTrue(gate.batch_gate(self.data, "repair", "page")[0])
+        self.assertTrue(self.check_batch("repair", "page")[0])
         second["dot_reviews"].append(r1)
-        errors, scope = gate.batch_gate(self.data, "repair", "second")
+        errors, scope = self.check_batch("repair", "second")
         self.assertEqual(errors, [])
         self.assertEqual(set(scope["repair_image_ids"]), {"page", "second"})
-        self.assertTrue(gate.batch_gate(self.data, "rereview")[0])
+        self.assertTrue(self.check_batch("rereview")[0])
         second["dot_repairs"].append(fix)
-        self.assertFalse(gate.batch_gate(self.data, "rereview", "second")[0])
-        self.assertTrue(gate.batch_gate(self.data, "submit")[0])
+        self.assertFalse(self.check_batch("rereview", "second")[0])
+        self.assertTrue(self.check_batch("submit")[0])
         second["dot_reviews"].append(r2)
-        self.assertEqual(gate.batch_gate(self.data, "submit")[0], [])
+        self.assertEqual(self.check_batch("submit")[0], [])
 
     def test_late_records_do_not_hide_early_edits_or_rereads(self):
         self.batch_pair()
         fix = self.image["dot_repairs"][0]
         start = fix["started_at"]
         fix["started_at"] = self.image["dot_reviews"][0]["opened_at"]
-        self.assertTrue(gate.batch_gate(self.data, "rereview")[0])
+        self.assertTrue(self.check_batch("rereview")[0])
         fix["started_at"] = start
         self.image["dot_reviews"][1]["opened_at"] = fix["completed_at"]
-        self.assertTrue(gate.batch_gate(self.data, "submit")[0])
+        self.assertTrue(self.check_batch("submit")[0])
 
     def test_missing_initial_and_omitted_wave_member_block_progress(self):
         workflow, wave, _ = self.batch_pair()
         del wave["members"]["second"]
-        self.assertTrue(gate.batch_gate(self.data, "repair")[0])
+        self.assertTrue(self.check_batch("repair")[0])
         workflow["initial_generated_image_ids"].remove("second")
-        self.assertTrue(gate.batch_gate(self.data, "plan")[0])
+        self.assertTrue(self.check_batch("plan")[0])
         workflow["blocked_images"] = [{"image_id": "second", "reason": "no interior", "dependency": "scene"}]
-        self.assertEqual(gate.batch_gate(self.data, "plan")[0], [])
+        self.assertEqual(self.check_batch("plan")[0], [])
 
     def test_reread_receipts_are_unique_even_when_the_reader_is_shared(self):
         _, _, second = self.batch_pair()
         second["dot_reviews"][1]["evidence"] = self.image["dot_reviews"][1]["evidence"]
-        self.assertTrue(gate.batch_gate(self.data, "submit")[0])
+        self.assertTrue(self.check_batch("submit")[0])
         self.image["dot_repairs"].append(dict(self.image["dot_repairs"][0], round=2))
-        self.assertTrue(gate.batch_gate(self.data, "repair")[0])
+        self.assertTrue(self.check_batch("repair")[0])
 
     def test_staged_release_requires_all_eligible_pages_in_the_same_commit(self):
         _, wave, second = self.batch_pair(5)
-        self.assertEqual(gate.batch_gate(self.data, "submit")[1]["submit_image_ids"], ["page", "second"])
+        self.assertEqual(self.check_batch("submit")[1]["submit_image_ids"], ["page", "second"])
         manifest = self.root / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
         manifest.parent.mkdir(parents=True)
         wave["closed_at"] = "2026-11-28T09:30:00+08:00"
@@ -469,21 +472,41 @@ class GateTests(unittest.TestCase):
 
     def test_resumes_open_wave_and_carries_only_its_actual_reread_to_next_wave(self):
         workflow, wave, _ = self.batch_pair()
-        self.assertEqual(gate.batch_gate(self.data, "plan")[1]["resume_round_id"], "wave")
-        self.assertEqual(gate.batch_gate(self.data, "submit")[0], [])
+        self.assertEqual(self.check_batch("plan")[1]["resume_round_id"], "wave")
+        self.assertEqual(self.check_batch("submit")[0], [])
         wave["closed_at"] = "2026-11-28T09:30:00+08:00"
-        members = gate.batch_gate(self.data, "plan")[1]["suggested_members"]
+        members = self.check_batch("plan")[1]["suggested_members"]
         self.assertEqual({m["round"] for m in members.values()}, {2})
         workflow["rounds"].append({"round_id": "next", "members": members, "opened_at": wave["closed_at"]})
-        self.assertEqual(gate.batch_gate(self.data, "repair")[0], [])
+        self.assertEqual(self.check_batch("repair")[0], [])
         self.image["dot_reviews"][1]["batch_round_id"] = "unrelated-wave"
-        self.assertTrue(gate.batch_gate(self.data, "repair")[0])
+        self.assertTrue(self.check_batch("repair")[0])
 
     def test_existing_session_does_not_replace_main_review_fresh_context(self):
         self.batch_pair(5)
         self.assertFalse(gate.image_gate(self.data, self.image, self.root))
         self.image["main_review"].update(context_mode="existing_session", batch_round_id="wave")
         self.assertTrue(gate.main_review_errors(self.image))
+
+    def test_release_keeps_reviewed_bytes_already_in_git_and_includes_every_new_file(self):
+        _, wave, second = self.batch_pair(5)
+        manifest = self.root / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
+        manifest.parent.mkdir(parents=True)
+        old = copy.deepcopy(self.data)
+        old["schedule"]["dot"]["batch_workflow"]["rounds"] = []
+        old["images"][0]["review_batch"]["batch_id"] = "previous-release"
+        manifest.write_text(json.dumps(old))
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "--", self.image["path"], manifest.relative_to(self.root)], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                        "commit", "-qm", "fixture"], cwd=self.root, check=True)
+        second["state"] = "dot_review_passed_main_review_pending"
+        self.assertIn("second", self.check_batch("plan")[1]["due_image_ids"])
+        self.assertEqual(self.check_batch("submit")[1]["already_tracked_image_ids"], ["page"])
+        wave["closed_at"] = "2026-11-28T09:30:00+08:00"
+        manifest.write_text(json.dumps(self.data))
+        subprocess.run(["git", "add", "--", second["path"], manifest.relative_to(self.root)], cwd=self.root, check=True)
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
 
 
 if __name__ == "__main__":

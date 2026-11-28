@@ -336,7 +336,7 @@ def round_read_errors(review, member, earliest, allowed_round_ids):
         return ["缺少本图本轮完整审图回执"]
     errors = context_errors(review, batch_read=True) + critical_review_errors(review)
     if ((review.get("image_version"), review.get("image_sha256")) != member
-            or review.get("opened_image") is not True or not review.get("evidence")
+            or review.get("opened_image") is not True or not isinstance(review.get("evidence"), str) or not review["evidence"]
             or not review.get("observations") or not review.get("reviewer")
             or review.get("reviewer_role") != "independent_reviewer"
             or review.get("review_scope") != "full_image"
@@ -353,7 +353,38 @@ def round_read_errors(review, member, earliest, allowed_round_ids):
     return errors
 
 
-def batch_scope(data, workflow, images):
+def published_versions(images, root):
+    """用已提交清单与同一 Git 树确认哪些字节和审修批次真正入库。"""
+    paths = {i["path"] for i in images.values() if i.get("path")}
+    if not paths:
+        return set(), set()
+    head = subprocess.run(["git", "rev-parse", "--verify", "HEAD"], cwd=root, capture_output=True, text=True)
+    if head.returncode:
+        return set(), set()
+    commit = head.stdout.strip()
+    show = subprocess.run(["git", "show", f"{commit}:OC_Twilight_Observer/04_制作/漫画生产清单.json"],
+                          cwd=root, capture_output=True)
+    if show.returncode:
+        return set(), set()
+    tracked = subprocess.check_output(["git", "ls-tree", "-rz", "--name-only", commit, "--", *sorted(paths)], cwd=root)
+    files = {p.decode() for p in tracked.split(b"\0") if p}
+    pixels, batches = set(), set()
+    for old in json.loads(show.stdout).get("images", []):
+        iid = old["image_id"]
+        current = images.get(iid)
+        if (not current or old.get("path") not in files or old["path"] != current.get("path")
+                or old.get("version") != current.get("version") or not (old.get("identity") or {}).get("sha256")
+                or old["identity"]["sha256"] != (current.get("identity") or {}).get("sha256")):
+            continue
+        pixels.add(iid)
+        old_batch = old.get("review_batch") or {}
+        if (old_batch.get("status") == "completed" and old_batch.get("batch_id")
+                and old_batch.get("batch_id") == (current.get("review_batch") or {}).get("batch_id")):
+            batches.add(iid)
+    return pixels, batches
+
+
+def batch_scope(data, workflow, images, published):
     active = data.get("daily_production_policy", {}).get("active_cycle_id")
     planned = set(workflow.get("planned_image_ids", []))
     if not active or workflow.get("cycle_id") != active or not planned:
@@ -385,7 +416,7 @@ def batch_scope(data, workflow, images):
         if (batch.get("presentation_status") == "abandoned"
                 and (image.get("presentation_iteration") or {}).get("status") == "pending"):
             continue
-        if (image.get("path") and batch.get("status") == "completed"
+        if (i in published and batch.get("status") == "completed"
                 and state.startswith(("main_review_passed", "dot_review_passed"))):
             continue
         due.add(i)
@@ -412,10 +443,11 @@ def proposed_member(image, previous_members, first_wave):
     return member
 
 
-def batch_gate(data: dict, step: str, requested_image=None):
+def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     images = {i["image_id"]: i for i in data["images"]}
-    errors, planned, due = batch_scope(data, workflow, images)
+    published_pixels, published_batches = published_versions(images, root)
+    errors, planned, due = batch_scope(data, workflow, images, published_batches)
     rounds = workflow.get("rounds") or []
     result = {"due_image_ids": sorted(due), "repair_image_ids": [], "recheck_image_ids": [], "submit_image_ids": []}
     if step == "plan":
@@ -428,6 +460,8 @@ def batch_gate(data: dict, step: str, requested_image=None):
     if not isinstance(rounds, list) or not rounds or any(not isinstance(r, dict) for r in rounds):
         return errors + ["先用 plan 核对全批并登记本轮范围"], result
     wave = rounds[-1]
+    if wave.get("closed_at") and step != "submit":
+        return errors + ["该轮已收尾，用 plan 核对下一轮范围"], result
     rid, members = wave.get("round_id"), wave.get("members")
     opened = review_time(wave.get("opened_at"))
     if (not isinstance(rid, str) or not rid or not opened or not isinstance(members, dict)
@@ -573,6 +607,7 @@ def batch_gate(data: dict, step: str, requested_image=None):
                 errors.append(f"{i}: 五轮后的确认仍有问题，须停用方案并交次日迭代")
     if not errors:
         result["submit_image_ids"] = sorted(i for i in inputs if not image_record_errors(data, images[i]))
+        result["already_tracked_image_ids"] = sorted(published_pixels.intersection(result["submit_image_ids"]))
     if "closed_at" in wave and (not review_time(wave["closed_at"]) or review_time(wave["closed_at"]) < last_event):
         errors.append("轮末时间早于本轮最后的真实处理或复审")
     return errors, result
@@ -636,10 +671,13 @@ def staged_gate(data: dict, root: Path) -> list[str]:
                 and not previous_rounds[-1].get("closed_at")):
             errors.append("请先核验并收尾上一整轮，再登记下一轮")
         if rounds[-1].get("closed_at") and (not previous_rounds or rounds[-1] != previous_rounds[-1]):
-            finish_errors, report = batch_gate(data, "submit")
+            finish_errors, report = batch_gate(data, "submit", root=root)
             errors += finish_errors
-            if report["submit_image_ids"]:
+            already_tracked = set(report.get("already_tracked_image_ids", []))
+            if set(report["submit_image_ids"]) - already_tracked:
                 errors.append("本轮有达标图，请与轮末清单一起集中暂存")
+            for iid in already_tracked:
+                errors.extend(identity_errors(next(i for i in data["images"] if i["image_id"] == iid), root))
     if image_paths or (manifest_path in paths and "rounds" in wf):
         staged = subprocess.run(["git", "show", ":OC_Twilight_Observer/04_制作/漫画生产清单.json"], cwd=root, capture_output=True)
         try:
@@ -655,11 +693,14 @@ def staged_gate(data: dict, root: Path) -> list[str]:
         batch_images = {registered[p]["image_id"] for p in image_paths if p in registered
                         and (registered[p]["image_id"] in planned or registered[p].get("story_id") in active_stories)}
         if "rounds" in wf and batch_images:
-            batch_errors, report = batch_gate(data, "submit")
+            batch_errors, report = batch_gate(data, "submit", root=root)
             errors += batch_errors
             if not rounds or not rounds[-1].get("closed_at"):
                 errors.append("整轮复审结束后登记轮末时间，再集中提交达标图")
-            if batch_images != set(report["submit_image_ids"]):
+            already_tracked = set(report.get("already_tracked_image_ids", []))
+            for iid in already_tracked:
+                errors.extend(identity_errors(next(i for i in data["images"] if i["image_id"] == iid), root))
+            if batch_images | already_tracked != set(report["submit_image_ids"]):
                 errors.append("本次图片暂存范围必须等于整轮达标图集合")
     for path in paths:
         if Path(path).suffix.lower() not in IMAGE_SUFFIXES:
