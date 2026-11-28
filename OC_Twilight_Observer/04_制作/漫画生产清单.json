@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T04:06:28.061Z",
+  "updated_at": "2026-11-28T04:48:12.316Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -14943,10 +14943,10 @@
       "story_id": "DS20261126-06",
       "page": 4,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_pending",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -15073,10 +15073,126 @@
             "DS20261126-06-P04-INITIAL-R01-04"
           ],
           "normalization_notes": []
+        },
+        {
+          "CODEX_THREAD_ID": "6b0a5cb1-5768-83ea-81e9-da728ee710e3",
+          "review_batch": "DS20261126-06-P04-B01",
+          "round": 2,
+          "image_version": "v002",
+          "image_sha256": "423209193cfec2a7556c2eae6947b89941544d2a85045683d7ec3b532786aeae",
+          "opened_image": true,
+          "opened_image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_06/P04_v002.png",
+          "opened_at": "2026-11-28T04:46:47.900Z",
+          "reviewed_at": "2026-11-28T04:47:13.214Z",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "focus": "anatomy_position",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "整页是2×2，左至右、上至下。格1与格4共同建立左侧书架、右侧柜台工作区；室内冷蓝灰，开门后走廊暖橙。格2、3近景裁切不视为场景缺失。",
+            "格1：未央高黑马尾、金色发夹、米白开衫、红领结、深蓝裙；老师棕色低束发、墨绿开衫与浅灰护袖，回头看未央；两句原文完整，尾尖分落两人头旁。合起的书平放柜台，未央两手接触书边。袜鞋被景别裁切。",
+            "格2：三句原文完整、泡体从上到下次序正确；前两泡尾尖落对应头部旁，第3泡尾尖止于未央扶书手下缘，未到头旁。老师伸指点右下折角，未央扶左书边；书底边、书脊阴影与台面支撑相容。封三袋内只见一张卡。",
+            "格3：老师头部、深绿衣与灰袖可辨，泡尾在头旁；原台词与拟音「啪」都完整。手握印柄，印章底实触唯一一张折角卡；新旧红印有深浅区别，但鲜印与底座足迹明显错位。气泡位于拟音上方，实际读序与指定相反。",
+            "格4：未央的识别特征和可见衣着一致，点头动作线与抱书动作可读。老师手落柜面，不再扶书；同一本深蓝《大众天文学》已离台，闭合书内的卡不可见，无第二卡出现。原台词完整，尾尖落未央头旁。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "格1两句是否可能错配，书是否悬空？",
+              "location": "格1 双泡及台面",
+              "observation": "两尾分别指左侧未央与右侧老师；书底邻台面阴影，两手接书边。",
+              "result": "pass"
+            },
+            {
+              "question": "格2第3泡尾尖会不会继续延伸至未央头旁？",
+              "location": "格2 [530,525,805,763]",
+              "observation": "原像素局部放大后，白色尾部明确收尖在扶书手下方、贴书左缘；上方没有连至头侧的尾线。",
+              "result": "fail"
+            },
+            {
+              "question": "格2封三袋与手指是否画成第二卡或未指折角？",
+              "location": "格2 [718,426,934,608]",
+              "observation": "整张浅色格线卡插入封三袋，右下翻折三角与卡边相接，老师指尖抵在该三角边旁。",
+              "result": "pass"
+            },
+            {
+              "question": "格3拟音是否可按指定读为第一？",
+              "location": "格3 [12,811,355,1186]",
+              "observation": "老师泡先占较高整片留白，泡底约 y998；「啪」在约 y1040–1117，自上而下先读老师台词。",
+              "result": "fail"
+            },
+            {
+              "question": "格3是否只是底座遮住鲜印的一部分，仍可能同心？",
+              "location": "格3 [206,1186,358,1397]",
+              "observation": "放大后鲜印圆周基本完整，中心约 (300,1349)，底座接触足迹中心约 (267,1286)，两者仅近边接邻，不能读成同一落点。两个红印中心字符都不清晰，不能确认确切日期；规格未指定日期字符串。",
+              "result": "fail"
+            },
+            {
+              "question": "格4是否书仍在台上、老师仍扶书，或画了第二卡？",
+              "location": "格4 [526,935,1008,1431]",
+              "observation": "未央抱闭合书，书与台面分开，老师双手所在区域在台面，画内无外露卡；卡入袋只能由跨格推断。",
+              "result": "pass"
+            },
+            {
+              "question": "规定衣着与光区是否被身份参考中非职责元素误判？",
+              "location": "全页",
+              "observation": "身份、篇内服装、老师、道具和布局分别按对应参考看；参考身份图袜鞋不是本篇服装基准，当前未见袜鞋的景别不扣。",
+              "result": "pass"
+            }
+          ],
+          "spec_conflicts": [],
+          "outcome": "fail",
+          "image_id": "DS20261126-06-P04",
+          "batch_id": "DS20261126-06-P04-B01",
+          "context_id": "6b0a5cb1-5768-83ea-81e9-da728ee710e3",
+          "reviewer": "/root/library_p04_live_r2",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R02_创建.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R02_原始报告.json",
+          "issue_ids": [
+            "DS20261126-06-P04-R02-1",
+            "DS20261126-06-P04-R02-2",
+            "DS20261126-06-P04-R02-3"
+          ]
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-06-P04-B01",
+          "round": 1,
+          "input_version": "v001",
+          "input_sha256": "d68c6387e0dd7d03633cb89c5af061ab5d4d99cb515c87d86ba2f416dfbc8ec5",
+          "output_version": "v002",
+          "output_sha256": "423209193cfec2a7556c2eae6947b89941544d2a85045683d7ec3b532786aeae",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-06-P04-INITIAL-R01-01",
+            "DS20261126-06-P04-INITIAL-R01-02",
+            "DS20261126-06-P04-INITIAL-R01-03",
+            "DS20261126-06-P04-INITIAL-R01-04"
+          ],
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/06_借书卡折了角/P04_统一初审_R01_原始报告.json",
+          "completed_at": "2026-11-28T04:46:32.026Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R01_返修原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_v002_五图四格落章_Prompt.txt",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R01_返修原生回执.json",
+          "budget_id": "DS20261126-06-P04"
+        }
+      ],
+      "next_action": "先处理R02实际问题，再交R03审核新图",
       "budget_id": "DS20261126-06-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -15084,9 +15200,9 @@
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "d68c6387e0dd7d03633cb89c5af061ab5d4d99cb515c87d86ba2f416dfbc8ec5",
-        "bytes": 2485665,
-        "origin_tool_file": "exec-10d17770-c93b-441f-bf10-be0ee625815e.png"
+        "sha256": "423209193cfec2a7556c2eae6947b89941544d2a85045683d7ec3b532786aeae",
+        "bytes": 2446201,
+        "origin_tool_file": "exec-fef917d4-3243-4719-95c6-897ea1aa3f78.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -15101,10 +15217,14 @@
         "description_source_revision": "fa6e2924f393ced5511c7ac1b7efbd7adccdc157",
         "starting_version": "v001",
         "starting_sha256": "d68c6387e0dd7d03633cb89c5af061ab5d4d99cb515c87d86ba2f416dfbc8ec5",
-        "current_version": "v001",
-        "current_sha256": "d68c6387e0dd7d03633cb89c5af061ab5d4d99cb515c87d86ba2f416dfbc8ec5",
+        "current_version": "v002",
+        "current_sha256": "423209193cfec2a7556c2eae6947b89941544d2a85045683d7ec3b532786aeae",
         "budget_id": "DS20261126-06-P04",
-        "current_round": 1
+        "current_round": 2,
+        "start_image_version": "v001",
+        "start_image_sha256": "d68c6387e0dd7d03633cb89c5af061ab5d4d99cb515c87d86ba2f416dfbc8ec5",
+        "image_version": "v002",
+        "image_sha256": "423209193cfec2a7556c2eae6947b89941544d2a85045683d7ec3b532786aeae"
       }
     },
     {
@@ -63464,6 +63584,63 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P03_R06_原始报告.json"
         }
       }
+    },
+    {
+      "issue_id": "DS20261126-06-P04-R02-1",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P04"
+      ],
+      "status": "open",
+      "stage": "dot_repair_review",
+      "category": "balloons_reading",
+      "location": "第2格 [530,525,805,763]",
+      "detail": "尾尖约 (570,530)，止在未央扶书手下缘、书左边，不在其头旁。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R02_原始报告.json",
+      "resolutions": {
+        "DS20261126-06-P04": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R02_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-06-P04-R02-2",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P04"
+      ],
+      "status": "open",
+      "stage": "dot_repair_review",
+      "category": "balloons_reading",
+      "location": "第3格 [12,811,355,1186]",
+      "detail": "老师泡在 y811–998；「啪」在下方约 y1040–1117，颠倒指定自上而下读序。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R02_原始报告.json",
+      "resolutions": {
+        "DS20261126-06-P04": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R02_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-06-P04-R02-3",
+      "story_id": "DS20261126-06",
+      "image_ids": [
+        "DS20261126-06-P04"
+      ],
+      "status": "open",
+      "stage": "dot_repair_review",
+      "category": "continuity_regression",
+      "location": "第3格 [206,1186,358,1397]",
+      "detail": "印章实压约 (267,1286)，鲜红印完整主体却在右下约 (300,1349)，只近边接邻，不能读为画中这一压所留下。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R02_原始报告.json",
+      "resolutions": {
+        "DS20261126-06-P04": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_R02_原始报告.json"
+        }
+      }
     }
   ],
   "handoffs": [
@@ -65979,6 +66156,20 @@
       "image_id": "DS20261126-06-SCENE-LIBRARY-DESK",
       "stage_at_report": "repair",
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/A21_1143_小时回执.json"
+    },
+    {
+      "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T04:43:33+00:00",
+      "scheduled_at": "2026-11-28T04:43:33+00:00",
+      "reported_at": "2026-11-28T04:44:32.329849+00:00",
+      "message_id": "Sentinel_a32f7a94d4448191b474d0d3a49271e9",
+      "report_source": "original_dot_chat_message",
+      "send_status": "accepted",
+      "delivery_status": "unknown",
+      "body_readback_verified": false,
+      "story_id": "DS20261126-06",
+      "image_id": "DS20261126-06-P04",
+      "stage_at_report": "repair",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/06_借书卡折了角/P04_1243_小时回执.json"
     }
   ],
   "daily_native_budget_authorizations": [
