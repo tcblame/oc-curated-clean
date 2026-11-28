@@ -1,0 +1,46 @@
+{
+  "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T18:43:33+00:00",
+  "scheduled_at": "2026-11-28T18:43:33+00:00",
+  "reported_at": "2026-11-28T18:46:25.459969+00:00",
+  "message_id": "Sentinel_2cf48ef267108191abe5d6a5a4aedd10",
+  "report_source": "original_dot_chat_message",
+  "send_status": "accepted",
+  "delivery_status": "unknown",
+  "body_readback_verified": false,
+  "stage_at_report": "batch_repair",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01_0243_小时回执.json",
+  "observed_head": "91ded2a69dc989d78c78779aa9f331ffec5f7777",
+  "beijing_report_period": "2026-11-29 02:43",
+  "context_version": "1d72082ad4c4f1316a9e7b61692f13700c123fe55281fed9bff12e91b80a6ff4",
+  "report_text": "北京时间 02:43｜W01 这一小时没新增出图或复审。基础页仍是 70/74，首轮已审 66 张、实际返修 38 张，18 张待发，另 1 张图书室入口待确认。\n\n这轮把复审文档里 8 张图的 15 处错位坐标按原报告校正，另给 6 项主复核问题补了分类和出处（`91ded2a`）。比如《还差一针》第 2 页的对白倒序，现在明确标到第 3 格。坐标修好了，不代表图修好了。\n\n继续发图前还差两件事：确认那 7 次历史调用的归档处理方式，以及在可用的 Git 工作树跑通返修预检。没有新调用，也没占额度。",
+  "real_state": {
+    "batch_round_id": "WEIYANG-20261126-W01-20261128",
+    "reviewed": 66,
+    "edit_outputs": 38,
+    "prepared_unissued": 18,
+    "held_reference": 1,
+    "base_pages": 70,
+    "base_pages_planned": 74,
+    "new_requests": 0,
+    "new_rereview": 0,
+    "new_image_commits": 0
+  },
+  "document_correction": {
+    "sha": "91ded2a69dc989d78c78779aa9f331ffec5f7777",
+    "blob": "8ea08cb5b152d59a2bdb780fd8358eecbad6707a",
+    "visual_reviews": 0
+  },
+  "environment_status": "unavailable",
+  "pending": {
+    "state": "blocked_waiting_main_migration_decision",
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/逐次归档切换断点.json",
+    "affected_real_calls": 7,
+    "prepared_unissued": 18,
+    "preflight_example": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_预检交接.json",
+    "preflight_candidate": {
+      "request": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检请求_未发送.json",
+      "static_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检静态检查.json",
+      "state": "isolated_content_pass_live_git_pending"
+    }
+  }
+}
