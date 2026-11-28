@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T10:51:43.938Z",
+  "updated_at": "2026-11-28T10:52:17.159Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -54810,7 +54810,7 @@
       "story_id": "DS20261126-08",
       "kind": "reference",
       "version": "v002",
-      "path": null,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_你先别按删除/未央_早餐全身_v002.png",
       "width": 1024,
       "height": 1536,
       "identity": {
@@ -54818,8 +54818,8 @@
         "bytes": 1643346,
         "origin_tool_file": "exec-4e2d9fab-7513-466e-ad95-2823a2ba6a91.png"
       },
-      "state": "dot_current_version_confirmation_pending",
-      "release_eligible": false,
+      "state": "dot_review_passed_reference_main_review_pending",
+      "release_eligible": true,
       "main_review": null,
       "budget_id": "DS20261126-08-WEIYANG-HOME-OUTFIT",
       "reference_scope": "仅本篇单人服装、鞋袜和身份参考，不是漫画成页。",
@@ -55565,6 +55565,113 @@
           "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R04_创建.json",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R04_原始报告.json",
           "issue_ids": []
+        },
+        {
+          "context_id": "6b0ab237-fa14-83ea-a125-5f41e7b6f00e",
+          "opened_image": true,
+          "opened_at": "2026-11-28T10:51:43.882Z",
+          "reviewed_at": "2026-11-28T10:52:08.157984604Z",
+          "read_evidence": [
+            {
+              "tool": "functions.exec → tools.view_image",
+              "receipt": "原始候选图像块可视，1024×1536，回执 UTC 10:51:43.882，单人竖幅"
+            },
+            {
+              "tool": "functions.exec → tools.view_image",
+              "receipt": "独立调用收到完整 weiyang4k.png 原图图像块，3840×2160，回执 UTC 10:51:48.243，横排三视图"
+            },
+            {
+              "tool": "functions.exec → tools.exec_command",
+              "receipt": "cat 回显验收 JSON 及发束补充全文；sha256sum 与给定候选散列一致，identify 确认双图尺寸"
+            }
+          ],
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "image_version": "v002",
+          "image_sha256": "af77a91c2f257de26fe14b8834b385c141410de4c8b62258eaa67b483194439e",
+          "focus": "continuity_regression",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            "琥珀眼、黑刘海及脸侧发绺、微笑脸型、纤细体型及高束根金星饰保留。",
+            "竖幅单人，双臂更贴身、指尖松垂；麻花针织与圆领搭配深灰长裤、浅灰短袜和米色室内拖鞋，未见原领结、格裙、黑长袜、棕乐福鞋或并排三视图。",
+            "中段深色发体连成一束；几条灰黑线是束内高光，没有发丝围闭的透白长洞。星夹上方束根的小白隙不是右缘中段长环。",
+            "主束连续下行，末尖向下收窄，尖端向右稍偏；边缘的开放弧形没有形成独立上挑的第二尾尖。",
+            "左右手分别在身体两侧自然垂下，手中无物；两脚分开不交叉，头顶及两只鞋底边完整且有留白。",
+            "裤脚下两段浅灰袜皆可见，两只米色包头拖鞋款式一致，与深灰裤和浅灰袜可区分。",
+            "未见可读字符、标注或签名；开衫门襟下端短痕是服装线条，不见成字。",
+            "留白背景只见单人，无气泡、阅读序、分格、其他人物或道具。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "脸、身形和星饰是否偏离批准身份？",
+              "location": "头部及全身",
+              "observation": "琥珀眼、黑刘海及脸侧发绺、微笑脸型、纤细体型及高束根金星饰保留。",
+              "result": "pass"
+            },
+            {
+              "question": "是否照搬参考衣装、站姿或三视图版式？",
+              "location": "全画面、衣领、手与下身",
+              "observation": "竖幅单人，双臂更贴身、指尖松垂；麻花针织与圆领搭配深灰长裤、浅灰短袜和米色室内拖鞋，未见原领结、格裙、黑长袜、棕乐福鞋或并排三视图。",
+              "result": "pass"
+            },
+            {
+              "question": "右侧马尾中段是否仍被外侧发丝封出明显透白长环？",
+              "location": "画面右侧马尾中段，约 x600–674/y150–380",
+              "observation": "中段深色发体连成一束；几条灰黑线是束内高光，没有发丝围闭的透白长洞。星夹上方束根的小白隙不是右缘中段长环。",
+              "result": "pass"
+            },
+            {
+              "question": "尾端是否另有明显右上回钩？",
+              "location": "画面右肩外，约 x630–655/y388–448",
+              "observation": "主束连续下行，末尖向下收窄，尖端向右稍偏；边缘的开放弧形没有形成独立上挑的第二尾尖。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有持物、异常交叠或头脚裁切？",
+              "location": "双手及全身轮廓",
+              "observation": "左右手分别在身体两侧自然垂下，手中无物；两脚分开不交叉，头顶及两只鞋底边完整且有留白。",
+              "result": "pass"
+            },
+            {
+              "question": "袜鞋是否双侧齐全且颜色分明？",
+              "location": "两脚踝及鞋底",
+              "observation": "裤脚下两段浅灰袜皆可见，两只米色包头拖鞋款式一致，与深灰裤和浅灰袜可区分。",
+              "result": "pass"
+            },
+            {
+              "question": "是否混入任何应逐字核验的字符？",
+              "location": "背景、人物、服装与鞋",
+              "observation": "未见可读字符、标注或签名；开衫门襟下端短痕是服装线条，不见成字。",
+              "result": "pass"
+            },
+            {
+              "question": "是否有气泡、分格、道具或其他人物？",
+              "location": "全画面及人物周边",
+              "observation": "留白背景只见单人，无气泡、阅读序、分格、其他人物或道具。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "batch_id": "DS20261126-08-WEIYANG-HOME-OUTFIT-MAIN-RETURN-20261128A",
+          "round": 5,
+          "image_id": "DS20261126-08-WEIYANG-HOME-OUTFIT",
+          "reviewer": "/root/home_outfit_return_r5",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R05_创建.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R05_原始报告.json",
+          "issue_ids": []
         }
       ],
       "dot_repairs": [
@@ -55683,6 +55790,18 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R04_原始报告.json",
           "completed_at": "2026-11-28T10:51:24.311690Z",
           "action": "no_repair_needed"
+        },
+        {
+          "batch_id": "DS20261126-08-WEIYANG-HOME-OUTFIT-MAIN-RETURN-20261128A",
+          "round": 5,
+          "input_version": "v002",
+          "input_sha256": "af77a91c2f257de26fe14b8834b385c141410de4c8b62258eaa67b483194439e",
+          "output_version": "v002",
+          "output_sha256": "af77a91c2f257de26fe14b8834b385c141410de4c8b62258eaa67b483194439e",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R05_原始报告.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R05_原始报告.json",
+          "completed_at": "2026-11-28T10:52:08.157984604Z",
+          "action": "no_repair_needed"
         }
       ],
       "review_batch": {
@@ -55691,14 +55810,14 @@
         "description_source_revision": "f478233d275a2b522382bada95cd6920e61c26b9",
         "main_return_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_主Agent逐图复核/DS20261126-08-WEIYANG-HOME-OUTFIT.json",
         "execution_mode": "continuous_review_repair",
-        "status": "in_progress",
+        "status": "completed",
         "presentation_status": "active",
         "budget_id": "DS20261126-08-WEIYANG-HOME-OUTFIT",
         "start_image_version": "v001",
         "start_image_sha256": "2ca9b3babda17fe2cd280752ddbcae8d44e863525dccb406dfa07950a336a2be",
         "image_version": "v002",
         "image_sha256": "af77a91c2f257de26fe14b8834b385c141410de4c8b62258eaa67b483194439e",
-        "current_round": 4,
+        "current_round": 5,
         "PARENT_VIEW_IMAGE_CALLS": 1,
         "IMAGE_READ_REGISTER": [
           {
@@ -55715,8 +55834,18 @@
             "round": 4,
             "reviewer": "/root/home_outfit_return_r4",
             "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R04_原始报告.json"
+          },
+          {
+            "round": 5,
+            "reviewer": "/root/home_outfit_return_r5",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R05_原始报告.json"
           }
-        ]
+        ],
+        "completed_at": "2026-11-28T10:52:08.157984604Z",
+        "actual_new_reviews": 5,
+        "actual_image_repairs": 1,
+        "final_same_version_full_passes": 3,
+        "actual_repair_stages": 5
       },
       "budget_scope": "image",
       "review_batch_history": [
@@ -55866,7 +55995,7 @@
         },
         "closed_batch_id": "DS20261126-08-WEIYANG-HOME-OUTFIT-B01"
       },
-      "next_action": "继续同一候选完整复核，未放行。"
+      "next_action": "仅作为本篇新版衣装参考，待后续主Agent独立视觉复核。"
     },
     {
       "image_id": "DS20261126-08-FRIEND-A-HOME-OUTFIT",
@@ -69051,7 +69180,7 @@
         "DS20261126-08-WEIYANG-HOME-OUTFIT"
       ],
       "owner": "Dot",
-      "state": "open",
+      "state": "resolved",
       "priority": "blocking",
       "severity": "fail",
       "location": "画面右侧马尾中段至画面右肩外侧",
@@ -69061,12 +69190,15 @@
       "created_at": "2026-11-28T09:09:55+08:00",
       "resolutions": {
         "DS20261126-08-WEIYANG-HOME-OUTFIT": {
-          "status": "open",
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R02_原始报告.json"
+          "status": "resolved",
+          "verified_version": "v002",
+          "verified_sha256": "af77a91c2f257de26fe14b8834b385c141410de4c8b62258eaa67b483194439e",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R05_原始报告.json",
+          "previous_resolution_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R02_原始报告.json"
         }
       },
       "dot_confirmation": "OC_Twilight_Observer/04_制作/日志/20261128_逐图返修/08_你先别按删除/未央早餐衣装/HOME_R02_原始报告.json",
-      "status": "open"
+      "status": "resolved"
     },
     {
       "issue_id": "MAIN-20261128-DS20261126-10-WEIYANG-OUTFIT-01",
