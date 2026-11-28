@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 import socket
 import subprocess
+import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 spec = importlib.util.spec_from_file_location("comic_manifest", Path(__file__).parents[1] / "漫画生产清单.py")
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)

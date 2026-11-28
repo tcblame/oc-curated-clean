@@ -1,0 +1,378 @@
+"""从调用事实、实发文本、逐图实读及 Git 发布记录核对日更漫画的提示词。"""
+from __future__ import annotations
+
+from collections import defaultdict
+from datetime import datetime, timezone
+from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+
+MANIFEST_PATH = "OC_Twilight_Observer/04_制作/漫画生产清单.json"
+FACT_NAME = "原生调用事实.jsonl"
+BRANCH = "refs/heads/codex/curated"
+
+
+def timestamp(value):
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed if parsed.utcoffset() is not None else None
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+def text_value(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def repo_path(value):
+    return (text_value(value) and not value.startswith(("/", "-")) and
+            not any(c in value for c in ("\\", ":", "\0", "\n")) and
+            all(part not in ("", ".", "..", ".git") for part in value.split("/")))
+
+
+def git(root, *args, check=True):
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True)
+    if check and result.returncode:
+        raise ValueError(f"Git {args[0]} 未能取得所需证据")
+    return result
+
+
+def remote_revision(root):
+    lines = git(root, "ls-remote", "--exit-code", "origin", BRANCH).stdout.splitlines()
+    if len(lines) != 1 or lines[0].split()[1].decode() != BRANCH:
+        raise ValueError("无法核对 codex/curated 的真实远端引用")
+    revision = lines[0].split()[0].decode()
+    if git(root, "cat-file", "-e", revision + "^{commit}", check=False).returncode:
+        git(root, "fetch", "--quiet", "--no-tags", "origin", revision)
+    return revision
+
+
+def ledger_paths(data):
+    paths = set()
+    for story in data.get("stories", []):
+        source = story.get("native_budget_source") or story.get("source_story")
+        if repo_path(source):
+            paths.add(str(PurePosixPath(source).with_name(FACT_NAME)))
+    return paths
+
+
+def rows_from(raw, name):
+    rows = []
+    for n, line in enumerate((raw or b"").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+            if not isinstance(row, dict):
+                raise ValueError
+        except (UnicodeError, ValueError) as exc:
+            raise ValueError(f"{name} 第 {n} 行不是调用事实对象") from exc
+        rows.append((n, row))
+    return rows
+
+
+def signature(row):
+    return json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def occurrence_key(row):
+    return row.get("target_id"), row.get("started_at")
+
+
+def prompt_digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def prompt_archive_gate(root, expected, *, view="remote", image_id=None, story_id=None,
+                        started_at=None, local_facts=(), require_review=False, candidate=None):
+    """remote 从服务器固定提交取证，staged 检查索引，work 用于本轮在制门禁。"""
+    try:
+        return _audit(Path(root), expected, view, image_id, story_id, started_at, local_facts, require_review, candidate)
+    except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+        return [f"提示词核验待续：{exc}"], {}
+
+
+def _audit(root, expected, view, image_id, story_id, started_at, local_facts, require_review, candidate):
+    policy = expected.get("daily_production_policy", {}).get("prompt_archive")
+    if not policy:
+        return ["清单未启用逐次提示词核验"], {}
+    cutoff = timestamp(policy.get("effective_at"))
+    baseline = policy.get("baseline_commit", "")
+    if not cutoff or not re.fullmatch("[0-9a-f]{40}", baseline):
+        raise ValueError("缺少提示词规则的生效时间或历史基线")
+    tip = remote_revision(root) if view == "remote" else "HEAD"
+    if git(root, "merge-base", "--is-ancestor", baseline, tip, check=False).returncode:
+        raise ValueError("无法核对历史基线与当前分支的继承关系")
+
+    @lru_cache(maxsize=None)
+    def blob(ref, path):
+        if not repo_path(path):
+            return None
+        if ref == "work":
+            local = root / path
+            if local.is_file() and local.resolve().is_relative_to(root.resolve()):
+                return local.read_bytes()
+            ref = "index"  # sparse checkout 中的已跟踪文件
+        spec = ("" if ref == "index" else ref) + ":" + path
+        result = git(root, "show", spec, check=False)
+        return result.stdout if result.returncode == 0 else None
+
+    source = {"work": "work", "staged": "index", "remote": tip}[view]
+    data = json.loads(blob(source, MANIFEST_PATH) or b"{}")
+    if data.get("daily_production_policy", {}).get("prompt_archive") != policy:
+        raise ValueError("核验清单与目标 Git 版本的提示词规则不一致")
+    images = {i["image_id"]: i for i in data["images"]}
+    issues = {i["issue_id"]: i for i in data["issues"]}
+    if image_id and image_id not in images:
+        raise ValueError(f"{image_id} 没有逐图登记")
+    if started_at and not image_id:
+        raise ValueError("按调用核对需要 --image 和 --started-at")
+    def selected(iid):
+        return (not image_id or iid == image_id) and (not story_id or images.get(iid, {}).get("story_id") == story_id)
+
+    # 已发布、暂存、未暂存、稀疏检出以及 Dot 显式交来的在途账本都纳入核对。
+    paths = ledger_paths(data) | ledger_paths(expected)
+    def files_at(ref):
+        if ref == "index":
+            result = git(root, "ls-files", "-z", "--", ":(glob)**/" + FACT_NAME)
+        else:
+            result = git(root, "ls-tree", "-r", "--name-only", "-z", ref, "--", "OC_Twilight_Observer/02_故事")
+        return {p.decode() for p in result.stdout.split(b"\0") if p.endswith(("/" + FACT_NAME).encode())}
+    paths |= files_at("index") | files_at(baseline) | files_at(tip)
+    errors, attempts = [], {}
+    all_outputs = defaultdict(list)
+    states = defaultdict(dict)
+    new_in_index = []
+    publications = defaultdict(list)
+    ledger_signatures = set()
+    known = []
+    def current(row, old):
+        if signature(row) in old:
+            return False
+        stamp = timestamp(row.get("started_at"))
+        return stamp is None or stamp >= cutoff
+
+    @lru_cache(maxsize=None)
+    def origins(path):
+        blame = git(root, "blame", "--line-porcelain", tip, "--", path).stdout
+        return {int(m[2]): m[1].decode() for m in re.finditer(rb"^([0-9a-f]{40}) \d+ (\d+)(?: \d+)?$", blame, re.M)}
+
+    for path in sorted(paths):
+        raw = blob(source, path)
+        old_bytes = blob(baseline, path) or b""
+        prior = (blob("HEAD", path) or b"") if view == "staged" else old_bytes
+        if prior and not (raw or b"").startswith(prior.rstrip(b"\r\n") + b"\n") and raw != prior:
+            errors.append(f"{path} 已登记的调用事实被删除或改写")
+        old = {signature(row) for _, row in rows_from(old_bytes, path)}
+        head_rows = {signature(row) for _, row in rows_from(prior, path)} if view == "staged" else set()
+        if view == "remote":
+            for local in {blob("work", path), blob("index", path)} - {raw, None}:
+                known.extend(row for _, row in rows_from(local, path) if current(row, old))
+        for line, row in rows_from(raw, path):
+            sig = signature(row)
+            ledger_signatures.add(sig)
+            iid, time = occurrence_key(row)
+            state = row.get("state")
+            if state == "completed" and iid and row.get("sha256"):
+                all_outputs[(iid, row["sha256"])].append(row)
+            if not current(row, old):
+                continue
+            if view == "staged" and state == "started" and sig not in head_rows:
+                new_in_index.append((iid, time))
+            if not selected(iid):
+                continue
+            label = f"{iid or path} {time or '缺 started_at'}"
+            if (iid not in images or not timestamp(time) or row.get("budget_id") != iid
+                    or type(row.get("attempt")) is not int or row["attempt"] < 1 or not text_value(row.get("tool"))):
+                errors.append(label + " 缺少稳定图片、调用次数、工具或实际起始时间")
+                continue
+            if state not in {"started", "completed", "failed"} or state in states[(iid, time)]:
+                errors.append(label + " 调用状态未知或重复")
+                continue
+            states[(iid, time)][state] = row
+            if state != "started":
+                continue
+            revision = origins(path)[line] if view == "remote" else source
+            if view == "remote":
+                publications[revision].append((iid, time))
+            attempts[(iid, time)] = (row, revision)
+    for extra in local_facts:
+        known.extend(row for _, row in rows_from(Path(extra).read_bytes(), str(extra))
+                     if not timestamp(row.get("started_at")) or timestamp(row["started_at"]) >= cutoff)
+    for row in known:
+        if selected(row.get("target_id")) and signature(row) not in ledger_signatures:
+            errors.append(f"{row.get('target_id')} {row.get('started_at')} {row.get('state')} 的已知调用事实未见于远端")
+    if len(new_in_index) > 1 or any(len(v) > 1 for v in publications.values()):
+        errors.append("多个实际请求的 started 攒在同一提交，请逐次发布实发提示词并保留原始事实")
+    if started_at and (image_id, started_at) not in attempts:
+        errors.append(f"{image_id} {started_at} 没有查到生效后的实发提示词")
+
+    def prompt(ref, path, digest=None):
+        raw = blob(ref, path)
+        if raw is None or not raw.strip() or b"\x00" in raw or (digest is not None and prompt_digest(raw) != digest):
+            raise ValueError(f"{path} 实发全文缺失、不可读或与实际调用摘要不符")
+        return raw.decode("utf-8")
+
+    if candidate is not None:
+        if not isinstance(candidate, dict):
+            raise ValueError("拟发请求须为 JSON 对象")
+        iid = candidate.get("target_id")
+        if not image_id or iid != image_id or candidate.get("prompt_use") != "repair":
+            raise ValueError("返修调用预检需要匹配的 --image、target_id 和 prompt_use=repair")
+        if not re.fullmatch("[0-9a-f]{64}", str(candidate.get("prompt_sha256"))):
+            raise ValueError("返修调用缺少实发全文摘要")
+        proposal = dict(candidate, started_at=datetime.now(timezone.utc).isoformat())
+        body = prompt(source, proposal.get("prompt_path"), proposal["prompt_sha256"])
+        check_change(proposal, proposal.get("prompt_change"), body, source, prompt, images[iid], issues, all_outputs)
+
+    archived = []
+    for (iid, time), events in states.items():
+        if "started" not in events or ("failed" in events and "completed" in events):
+            errors.append(f"{iid} {time} 缺少起始或存在矛盾的调用终态")
+            continue
+        start, revision = attempts[(iid, time)]
+        try:
+            if not text_value(start.get("image_version")) or not re.fullmatch("[0-9a-f]{64}", str(start.get("prompt_sha256"))):
+                raise ValueError("缺少目标版本或实发提示词 SHA-256")
+            path = start.get("prompt_path")
+            body = prompt(revision, path, start["prompt_sha256"])
+            prompt(source, path, start["prompt_sha256"])
+            final_state = next((s for s in ("completed", "failed") if s in events), "started")
+            end = events[final_state]
+            if final_state != "started":
+                if (any(end.get(k) != start.get(k) for k in ("attempt", "tool", "prompt_path", "prompt_sha256", "image_version"))
+                        or not timestamp(end.get("completed_at")) or timestamp(end["completed_at"]) < timestamp(time)
+                        or not end.get("tool_receipt") or not text_value(end.get("output_path_or_error"))
+                        or (final_state == "completed" and not re.fullmatch("[0-9a-f]{64}", str(end.get("sha256"))))):
+                    raise ValueError("终态与调用/提示词不匹配，或缺少工具结果")
+            kind = start.get("prompt_use")
+            if kind not in {"reference", "draft", "repair", "4k"}:
+                raise ValueError("缺少调用用途 prompt_use")
+            change = start.get("prompt_change")
+            if kind == "repair":
+                check_change(start, change, body, revision, prompt, images[iid], issues, all_outputs)
+            elif change:
+                raise ValueError("含返修说明的调用须登记为 repair")
+            archived.append({"image_id": iid, "started_at": time, "attempt": start["attempt"],
+                             "image_version": start["image_version"], "state": final_state, "prompt_path": path,
+                             **({"prompt_commit": revision} if view == "remote" else {})})
+        except (ValueError, UnicodeError) as exc:
+            errors.append(f"{iid} {time} {exc}")
+    baseline_images = json.loads(blob(baseline, MANIFEST_PATH) or b"{}").get("images", [])
+    previous_pixels = {(i["image_id"], (i.get("identity") or {}).get("sha256")) for i in baseline_images}
+    for iid, image in images.items():
+        if not selected(iid):
+            continue
+        pixels = (image.get("identity") or {}).get("sha256")
+        if pixels and (iid, pixels) not in previous_pixels and not all_outputs.get((iid, pixels)):
+            reuse = image.get("reuse_source_image_id")
+            if not reuse or not ((reuse, pixels) in previous_pixels or all_outputs.get((reuse, pixels))):
+                errors.append(f"{iid} 新登记图像没有对应的真实调用输出或同像素复用来源")
+        must_read = require_review is True or (isinstance(require_review, set) and iid in require_review)
+        errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues))
+    if started_at:
+        archived = [a for a in archived if a["image_id"] == image_id and a["started_at"] == started_at]
+    detail = {"archive_view": view, "prompt_attempt_count": len(archived), "prompt_attempts": archived}
+    if view == "remote":
+        detail["remote_commit"] = tip
+    return list(dict.fromkeys(errors)), detail
+
+
+def check_change(start, change, body, revision, prompt, image, issues, outputs):
+    if not isinstance(change, dict):
+        raise ValueError("返修缺少 prompt_change")
+    old_sha = change.get("input_sha256")
+    predecessors = outputs.get((image["image_id"], old_sha), ())
+    old_path = change.get("previous_prompt_path")
+    old_digest = change.get("previous_prompt_sha256")
+    original_path = change.get("previous_prompt_source") or old_path
+    if (not repo_path(old_path) or not re.fullmatch("[0-9a-f]{64}", str(old_digest))
+            or not any(p.get("prompt_path") == original_path and
+                       (not p.get("prompt_sha256") or p["prompt_sha256"] == old_digest) and
+                       timestamp(p.get("completed_at")) and timestamp(p["completed_at"]) <= timestamp(start["started_at"])
+                       for p in predecessors)):
+        raise ValueError("旧提示词未绑定该图真实前版的调用输出与全文摘要")
+    old = prompt(revision, old_path, old_digest)
+    if old == body or not text_value(change.get("input_version")):
+        raise ValueError("返修需要前版身份和实际改变的提示词")
+    reviews = [r for r in image.get("dot_reviews", []) if r.get("opened_image") is True
+               and timestamp(r.get("reviewed_at")) and timestamp(r["reviewed_at"]) <= timestamp(start["started_at"])]
+    reviews += [r for r in [image.get("main_review") or {}] if r.get("opened_image") is True
+                and timestamp(r.get("reviewed_at")) and timestamp(r["reviewed_at"]) <= timestamp(start["started_at"])]
+    source_issues = {k for r in reviews if r.get("image_sha256") == old_sha and
+                     r.get("image_version") == change["input_version"] for k in (r.get("issue_ids") or [])}
+    edits = change.get("edits")
+    if not isinstance(edits, list) or not edits or not all(isinstance(e, dict) for e in edits):
+        raise ValueError("缺少逐问题的提示词原句、改句和改法")
+    seen = set()
+    for e in edits:
+        key = e.get("issue_id")
+        issue = issues.get(key, {})
+        family = issue.get("prompt_problem_key")
+        if key not in source_issues or key in seen or not text_value(family) or not text_value(e.get("reason")):
+            raise ValueError(f"{key} 缺少前版实读问题、稳定问题键或改词原因")
+        located = issue.get("location") and any(issue.get(k) for k in ("detail", "description", "observation"))
+        if not located and not any(c.get("issue_id") == key and c.get("location") and c.get("observation")
+                for r in reviews if r.get("image_sha256") == old_sha for c in (r.get("challenge_checks") or [])):
+            raise ValueError(f"{key} 缺少真实问题的位置和所见")
+        seen.add(key)
+        before, after = e.get("before"), e.get("after")
+        if (not isinstance(before, str) or not isinstance(after, str) or before.strip() == after.strip()
+                or before not in old or after not in body
+                or not ((before and old.count(before) > body.count(before)) or (after and body.count(after) > old.count(after)))):
+            raise ValueError(f"{key} 原句和改句与两版实际全文不符")
+        affected = {r.get("image_sha256") for r in reviews if r.get("image_sha256") and any(
+            issues.get(issue_id, {}).get("prompt_problem_key") == family for issue_id in (r.get("issue_ids") or []))}
+        if len(affected) >= 2 and not text_value(e.get("changed_approach")):
+            raise ValueError(f"{key} 同类问题已在两版图出现，须主动换具体画法并记录 changed_approach")
+
+
+def check_receipts(image, attempts, states, cutoff, require_review, issues):
+    errors = []
+    iid = image["image_id"]
+    fixes = {f.get("started_at"): f for f in image.get("dot_repairs", []) if f.get("action") == "repaired"
+             and f.get("target") == "image" and timestamp(f.get("started_at")) and timestamp(f["started_at"]) >= cutoff}
+    for time, fix in fixes.items():
+        key = (iid, time)
+        record = attempts.get(key)
+        result = states.get(key, {}).get("completed")
+        if not record or not result or record[0].get("prompt_use") != "repair":
+            errors.append(f"{iid} {time} 图片返修回执未关联实际完成调用和实发提示词")
+            continue
+        start = record[0]
+        change = start.get("prompt_change") or {}
+        edits = {e.get("issue_id") for e in change.get("edits", []) if isinstance(e, dict)}
+        if (result.get("sha256") != fix.get("output_sha256") or start.get("image_version") != fix.get("output_version")
+                or start.get("prompt_path") != fix.get("prompt_path") or change.get("input_sha256") != fix.get("input_sha256")
+                or change.get("input_version") != fix.get("input_version") or edits != set(fix.get("addressed_issue_ids") or [])):
+            errors.append(f"{iid} {time} 返修版本、问题或提示词与实际调用不符")
+        following = sorted((r for r in image.get("dot_reviews", []) if r.get("batch_id") == fix.get("batch_id")
+                            and type(r.get("round")) is int and r["round"] > fix.get("round", 0)), key=lambda r: r["round"])
+        if not following:
+            if require_review:
+                errors.append(f"{iid} {time} 修后问题等待整批实际复审")
+            continue
+        first = following[0]
+        results = first.get("prompt_issue_results") or {}
+        if (first.get("opened_image") is not True or first.get("image_sha256") != result.get("sha256")
+                or first.get("image_version") != start.get("image_version") or not first.get("evidence")
+                or not timestamp(first.get("reviewed_at")) or not timestamp(result.get("completed_at"))
+                or timestamp(first["reviewed_at"]) < timestamp(result["completed_at"])):
+            errors.append(f"{iid} {time} 缺少对实际修后版本的完整复审回执")
+            continue
+        continuing = {issues.get(k, {}).get("prompt_problem_key") for k in (first.get("issue_ids") or [])}
+        for key in edits:
+            outcome = results.get(key, {})
+            if (outcome.get("result") not in {"resolved", "still_present", "uncertain"}
+                    or not text_value(outcome.get("location")) or not text_value(outcome.get("observation"))
+                    or (outcome.get("result") != "resolved" and (first.get("outcome") == "pass"
+                        or issues.get(key, {}).get("prompt_problem_key") not in continuing))):
+                errors.append(f"{iid} {time} {key} 缺少与整批复审结论一致的问题位置、观察或结果")
+    if require_review:
+        for (target, time), (row, _) in attempts.items():
+            if target == iid and row.get("prompt_use") == "repair" and "completed" in states[(target, time)] and time not in fixes:
+                errors.append(f"{iid} {time} 已生成的返修图缺少逐图返修回执")
+    return errors

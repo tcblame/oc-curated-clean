@@ -13,6 +13,8 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
+from 漫画提示词留档 import prompt_archive_gate
+
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
 FOCUSES = {"identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"}
@@ -720,10 +722,13 @@ def staged_gate(data: dict, root: Path) -> list[str]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
-    parser.add_argument("--gate", choices=["staged", "dot-review", "batch", "4k", "final"])
+    parser.add_argument("--gate", choices=["staged", "dot-review", "batch", "4k", "final", "prompts", "prompt-plan"])
     parser.add_argument("--step", choices=["plan", "review", "repair", "rereview", "submit"])
     parser.add_argument("--story")
     parser.add_argument("--image")
+    parser.add_argument("--started-at", help="只回读该图的一个实际请求")
+    parser.add_argument("--local-facts", type=Path, action="append", default=[], help="并入 Dot 在途账本，可多次传入")
+    parser.add_argument("--request", type=Path, help="拟发的返修请求 JSON，仅用于 prompt-plan，不登记调用")
     args = parser.parse_args(argv)
     data = json.loads(args.manifest.read_text(encoding="utf-8"))
     errors = check_manifest(data)
@@ -737,6 +742,27 @@ def main(argv=None) -> int:
         errors += image_gate(data, image, ROOT, require_main=False) if image else ["找不到待核对图片"]
     elif not errors and args.gate in {"4k", "final"}:
         errors += story_gate(data, args.story or "", ROOT, final=args.gate == "final")
+    if args.gate in {"prompts", "prompt-plan"}:
+        if args.gate == "prompt-plan" and not (args.request and args.image):
+            errors.append("返修预检需要 --request 与 --image")
+        if not errors:
+            try:
+                request = json.loads(args.request.read_text(encoding="utf-8")) if args.gate == "prompt-plan" else None
+                extra, detail = prompt_archive_gate(ROOT, data, view="work" if request is not None else "remote",
+                    image_id=args.image, story_id=args.story, started_at=args.started_at,
+                    local_facts=args.local_facts, candidate=request)
+                errors.extend(extra)
+            except (OSError, ValueError) as exc:
+                errors.append(f"无法读取拟发请求：{exc}")
+    elif data.get("daily_production_policy", {}).get("prompt_archive") and (
+            args.gate in {"staged", "dot-review", "4k", "final"}
+            or args.gate == "batch" and args.step in {"rereview", "submit"}):
+        require_review = args.gate in {"dot-review", "final", "4k"}
+        if args.gate == "batch" and args.step == "submit":
+            require_review = set(detail.get("recheck_image_ids", []))
+        extra, _ = prompt_archive_gate(ROOT, data, view="staged" if args.gate == "staged" else "work",
+            image_id=args.image, story_id=args.story, require_review=require_review)
+        errors.extend(extra)
     print(json.dumps({"ok": not errors, "gate": args.gate or "structure",
                       "stories": len(data.get("stories", [])), "images": len(data.get("images", [])),
                       **detail, "errors": errors, "visual_quality_verified_by_this_tool": False}, ensure_ascii=False, indent=2))

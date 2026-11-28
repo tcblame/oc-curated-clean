@@ -2,6 +2,7 @@ import argparse
 import base64
 from contextlib import ExitStack
 import fcntl
+import hashlib
 from importlib.util import find_spec
 from io import BytesIO
 import json
@@ -230,10 +231,12 @@ def print_json(value):
 
 def main():
     args = parse_args()
+    prompt_sha256 = None
     try:
         with ExitStack() as resources:
             if not args.check_model:
                 prompt_file, payload, images, mask = prepare(args)
+                prompt_sha256 = hashlib.sha256(payload["prompt"].encode("utf-8")).hexdigest()
                 endpoint = "/images/edits" if images else "/images/generations"
                 settings = {k: v for k, v in payload.items() if k != "prompt"}
                 if not args.execute:
@@ -241,6 +244,7 @@ def main():
                         "endpoint": API_URL + endpoint,
                         "parameters": settings,
                         "prompt_file": str(prompt_file) if prompt_file else None,
+                        "prompt_sha256": prompt_sha256,
                         "images": [str(path) for path in images],
                         "mask": str(mask) if mask else None,
                         "mode": "dry-run",
@@ -280,6 +284,7 @@ def main():
             "endpoint": API_URL + endpoint,
             "parameters": settings,
             "request_id": request_id,
+            "prompt_sha256": prompt_sha256,
             "usage": response.get("usage"),
             "outputs": outputs,
         })
@@ -294,6 +299,8 @@ def main():
         print(str(error), file=sys.stderr)
     except (KeyError, TypeError, AttributeError):
         print("官方 API 返回的图片数据结构不完整。", file=sys.stderr)
+    if prompt_sha256:
+        print(f"prepared_prompt_sha256={prompt_sha256}", file=sys.stderr)
     return 1
 
 

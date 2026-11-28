@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:56:30.735Z",
+  "updated_at": "2026-11-28T21:59:57+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -74982,6 +74982,21 @@
       ],
       "prompt_followup": "fix_confirmed_instruction_cause_then_verify_next_comparable_natural_run",
       "main_review_reader": "one_fresh_gpt-6-luna_max_per_daily_review"
+    },
+    "prompt_archive": {
+      "effective_at": "2026-11-28T21:59:57+08:00",
+      "baseline_commit": "027438a5aeb6fcd4fe1520e7f12d49fd0f32a195",
+      "scope": "every_dispatched_reference_draft_repair_and_official_4k_including_failed_inflight_and_abandoned",
+      "facts": "per_story_existing_原生调用事实.jsonl",
+      "identity": [
+        "target_id",
+        "started_at"
+      ],
+      "publish": "one_request_actual_full_prompt_and_started_per_commit_push_immediately_to_codex/curated",
+      "repeat": "at_second_distinct_reviewed_version_with_same_problem_change_visual_approach_before_retry",
+      "rereview": "first_actual_full_reread_of_output_records_each_addressed_issue_result",
+      "remote_gate": "prompts",
+      "repair_preflight": "prompt-plan"
     }
   },
   "daily_cycles": [

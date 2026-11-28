@@ -1,0 +1,245 @@
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from 漫画提示词留档 import FACT_NAME, MANIFEST_PATH, prompt_archive_gate
+
+
+def digest(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+class PromptArchiveTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name) / "work"
+        self.root.mkdir()
+        self.git("init", "-q", "-b", "codex/curated")
+        self.git("config", "user.name", "fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+        remote = self.root.parent / "origin.git"
+        self.git("init", "-q", "--bare", str(remote))
+        self.git("remote", "add", "origin", str(remote))
+        self.story_dir = Path("OC_Twilight_Observer/02_故事/story")
+        (self.root / self.story_dir).mkdir(parents=True)
+        self.facts = self.root / self.story_dir / FACT_NAME
+        self.facts.write_text('{"state":"failed","attempt":1}\n')
+        self.image = {"image_id": "P", "story_id": "story", "dot_reviews": [], "dot_repairs": []}
+        self.data = {"stories": [{"story_id": "story", "source_story": str(self.story_dir / "DS.md")}],
+                     "images": [self.image], "issues": []}
+        self.manifest = self.root / MANIFEST_PATH
+        self.manifest.parent.mkdir(parents=True)
+        self.save()
+        self.commit()
+        base = self.git("rev-parse", "HEAD")
+        self.data["daily_production_policy"] = {"prompt_archive": {"effective_at": self.time(0), "baseline_commit": base}}
+        self.save()
+        self.commit(push=True)
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True, stderr=subprocess.PIPE).strip()
+
+    def save(self):
+        self.manifest.write_text(json.dumps(self.data, ensure_ascii=False))
+
+    def commit(self, push=False):
+        self.git("add", "-A")
+        self.git("commit", "-qm", "fixture")
+        if push:
+            self.git("push", "-q", "origin", "HEAD:refs/heads/codex/curated")
+        return self.git("rev-parse", "HEAD")
+
+    @staticmethod
+    def time(number):
+        return f"2020-01-01T12:{number:02d}:00+08:00"
+
+    def write_rows(self, *rows):
+        with self.facts.open("a") as f:
+            for row in rows:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+    def start(self, n=1, body="画出两只手。\n", kind="draft"):
+        path = self.story_dir / f"P-{n}.txt"
+        (self.root / path).write_text(body)
+        return {"task_id": "story", "target_id": "P", "budget_id": "P", "tool": "fixture-image-tool",
+                "started_at": self.time(n * 4), "state": "started", "attempt": n, "image_version": f"v{n}",
+                "prompt_path": str(path), "prompt_sha256": digest(body), "prompt_use": kind}
+
+    def end(self, start, success=True):
+        return dict(start, state="completed" if success else "failed", completed_at=self.time(start["attempt"] * 4 + 1),
+                    tool_receipt="fixture-tool-receipt", output_path_or_error="private/P.png" if success else "fixture tool error",
+                    sha256=digest(start["image_version"]) if success else None)
+
+    def review(self, n, issue, *, issue_results=None):
+        r = {"batch_id": "B", "round": n, "image_version": f"v{n}", "image_sha256": digest(f"v{n}"),
+             "opened_image": True, "reviewed_at": self.time(n * 4 + 2), "evidence": f"real-read-fixture-{n}",
+             "outcome": "fail" if issue else "pass", "issue_ids": [issue] if issue else []}
+        if issue:
+            self.data["issues"].append({"issue_id": issue, "prompt_problem_key": "P1-left-hand-contact", "image_ids": ["P"],
+                                        "location": "P1 左手旁", "detail": "掌根挡住插口"})
+        if issue_results is not None:
+            r["prompt_issue_results"] = issue_results
+        self.image["dot_reviews"].append(r)
+        self.save()
+        return r
+
+    def repair(self, n, previous, issue, old, new):
+        row = self.start(n, new, "repair")
+        row["prompt_change"] = {"input_version": previous["image_version"], "input_sha256": digest(previous["image_version"]),
+            "previous_prompt_path": previous["prompt_path"], "previous_prompt_sha256": previous["prompt_sha256"],
+            "edits": [{"issue_id": issue, "before": old, "after": new, "reason": "拳头遮住接点，须让手掌与接点同时可见。"}]}
+        return row
+
+    def record_fix(self, row):
+        change = row["prompt_change"]
+        self.image["dot_repairs"].append({"action": "repaired", "target": "image", "round": row["attempt"] - 1,
+            "batch_id": "B", "started_at": row["started_at"], "prompt_path": row["prompt_path"],
+            "input_sha256": change["input_sha256"], "input_version": change["input_version"],
+            "output_sha256": digest(row["image_version"]), "output_version": row["image_version"],
+            "addressed_issue_ids": [e["issue_id"] for e in change["edits"]]})
+        self.save()
+
+    def audit(self, **kwargs):
+        return prompt_archive_gate(self.root, self.data, **kwargs)
+
+    def test_old_data_and_empty_new_scope(self):
+        errors, report = self.audit()
+        self.assertEqual((errors, report["prompt_attempt_count"]), ([], 0))
+        self.assertTrue(self.audit(image_id="P", started_at=self.time(4))[0])
+
+    def test_local_unpublished_then_remote_inflight_failed_and_4k(self):
+        row = self.start(kind="reference")
+        self.write_rows(row)
+        self.git("add", "-A")
+        self.assertEqual(self.audit(view="staged")[0], [])
+        self.assertTrue(self.audit(image_id="P", started_at=row["started_at"])[0])
+        first = self.commit(push=True)
+        errors, report = self.audit(image_id="P", started_at=row["started_at"])
+        self.assertEqual(errors, [])
+        self.assertEqual(report["prompt_attempts"][0]["prompt_commit"], first)
+        self.assertEqual(report["prompt_attempts"][0]["state"], "started")
+        self.write_rows(self.end(row, False))
+        self.assertTrue(self.audit()[0])
+        self.commit(push=True)
+        four_k = self.start(2, "完整的 4K 提示词\n", "4k")
+        self.write_rows(four_k, self.end(four_k))
+        second = self.commit(push=True)
+        errors, report = self.audit()
+        self.assertEqual(errors, [])
+        self.assertEqual([(r["state"], r["prompt_commit"]) for r in report["prompt_attempts"]],
+                         [("failed", first), ("completed", second)])
+
+    def test_missing_changed_blob_staged_bytes_and_external_local_facts(self):
+        row = self.start()
+        self.write_rows(row)
+        self.git("add", str(self.facts))
+        self.assertTrue(self.audit(view="staged")[0])
+        self.git("add", row["prompt_path"])
+        (self.root / row["prompt_path"]).write_text("未暂存的另一份提示词")
+        self.assertEqual(self.audit(view="staged")[0], [])
+        self.assertTrue(self.audit(view="work")[0])
+        (self.root / row["prompt_path"]).write_text("画出两只手。\n")
+        self.commit(push=True)
+        extra = self.root.parent / "private.jsonl"
+        extra.write_text(json.dumps(self.end(row, False)) + "\n")
+        self.assertTrue(self.audit(local_facts=[extra])[0])
+        (self.root / row["prompt_path"]).write_text("这与首次发布的原文不同")
+        self.commit(push=True)
+        self.assertTrue(self.audit()[0])
+
+    def test_separate_publication_for_each_started(self):
+        self.write_rows(self.start(), self.start(2))
+        self.git("add", "-A")
+        self.assertTrue(any("同一提交" in x for x in self.audit(view="staged")[0]))
+        self.commit(push=True)
+        self.assertTrue(any("同一提交" in x for x in self.audit()[0]))
+
+    def test_issue_reappears_on_second_version_and_actual_rereview(self):
+        old = "画出两只手。"
+        new = "左掌心朝上，右手指向接点。"
+        final = "改用侧面中景，左手托住插头，接点在两手之间可见。"
+        one = self.start(1, old)
+        self.write_rows(one, self.end(one))
+        self.review(1, "issue-1")
+        self.commit(push=True)
+        two = self.repair(2, one, "issue-1", old, new)
+        two["prompt_change"]["edits"][0]["before"] = "旧词里没有这一句"
+        self.assertTrue(self.audit(view="work", image_id="P", candidate=two)[0])
+        two["prompt_change"]["edits"][0]["before"] = old
+        self.assertEqual(self.audit(view="work", image_id="P", candidate=two)[0], [])
+        self.write_rows(two, self.end(two))
+        self.record_fix(two)
+        self.commit(push=True)
+        self.assertEqual(self.audit()[0], [])
+        self.assertTrue(self.audit(require_review=True)[0])
+        self.review(2, "issue-2", issue_results={"issue-1": {"result": "still_present", "location": "P1 插头左侧",
+                                                            "observation": "接点仍被掌根盖住。"}})
+        self.commit(push=True)
+        three = self.repair(3, two, "issue-2", new, final)
+        self.assertTrue(any("两版图" in e for e in self.audit(view="work", image_id="P", candidate=three)[0]))
+        three["prompt_change"]["edits"][0]["changed_approach"] = "俯拍换为侧面中景，两手分在插头两端。"
+        self.assertEqual(self.audit(view="work", image_id="P", candidate=three)[0], [])
+        self.write_rows(three, self.end(three))
+        self.record_fix(three)
+        self.review(3, None)
+        self.commit(push=True)
+        self.assertTrue(self.audit(require_review=True)[0])
+        self.image["dot_reviews"][-1]["prompt_issue_results"] = {
+            "issue-2": {"result": "resolved", "location": "P1 插头两侧", "observation": "侧面可见金属头与两指间隙。"}}
+        self.save()
+        self.commit(push=True)
+        self.assertEqual(self.audit(require_review=True)[0], [])
+        self.image["dot_reviews"][-1]["prompt_issue_results"]["issue-2"]["result"] = "uncertain"
+        self.save()
+        self.commit(push=True)
+        self.assertTrue(self.audit()[0])
+
+    def test_historical_prompt_recovered_from_real_private_source(self):
+        row = self.start(kind="draft")
+        row["started_at"] = "2019-12-31T12:00:00+08:00"
+        end = self.end(row)
+        end.update(completed_at="2019-12-31T12:10:00+08:00", prompt_path="/private/first.txt")
+        row["prompt_path"] = end["prompt_path"]
+        self.write_rows(row, end)
+        self.review(1, "issue-1")
+        self.commit(push=True)
+        new = self.repair(2, row, "issue-1", "画出两只手。", "换侧面手部近景。")
+        new["prompt_change"].update(previous_prompt_path=str(self.story_dir / "P-1.txt"),
+                                    previous_prompt_source="/private/first.txt")
+        self.assertEqual(self.audit(view="work", image_id="P", candidate=new)[0], [])
+        new["prompt_change"]["previous_prompt_source"] = "/private/unrelated.txt"
+        self.assertTrue(self.audit(view="work", image_id="P", candidate=new)[0])
+
+    def test_new_current_pixels_with_no_call_and_completed_repair_without_receipt(self):
+        self.image["identity"] = {"sha256": digest("v1")}
+        self.save()
+        self.git("add", str(self.manifest))
+        self.assertTrue(any("真实调用输出" in e for e in self.audit(view="staged")[0]))
+        first = self.start()
+        self.write_rows(first, self.end(first))
+        self.review(1, "issue-1")
+        self.commit(push=True)
+        next_row = self.repair(2, first, "issue-1", "画出两只手。", "改用侧面中景。")
+        self.write_rows(next_row, self.end(next_row))
+        self.commit(push=True)
+        self.assertTrue(any("缺少逐图返修回执" in e for e in self.audit(require_review=True)[0]))
+
+    def test_failure_for_new_request_without_timestamp_and_for_rewritten_history(self):
+        row = self.start()
+        del row["started_at"]
+        self.write_rows(row)
+        self.git("add", "-A")
+        self.assertTrue(self.audit(view="staged")[0])
+        self.facts.write_text("")
+        self.git("add", str(self.facts))
+        self.assertTrue(any("删除或改写" in e for e in self.audit(view="staged")[0]))
+
+
+if __name__ == "__main__":
+    unittest.main()
