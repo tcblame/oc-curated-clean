@@ -1,0 +1,104 @@
+{
+  "context_id": "6b0ab208-cae4-83ea-bc5e-17cea4b43020",
+  "opened_image": true,
+  "opened_at": "2026-11-28T10:50:58.819Z",
+  "reviewed_at": "2026-11-28T10:51:24.311690Z",
+  "read_evidence": [
+    {
+      "tool": "functions.exec → tools.view_image",
+      "file": "未央早餐全身_v002.png",
+      "receipt": "返回可读1024×1536直幅像素；可见白底单人、金星、肩外完整实心马尾、深灰长裤、浅灰袜和米色鞋。"
+    },
+    {
+      "tool": "functions.exec → tools.view_image",
+      "file": "weiyang4k.png",
+      "receipt": "单独调用返回可读3840×2160横幅；正侧背三视图，红领结、格裙、高袜、乐福鞋及透白发环、翘端可见；UTC 2026-11-28T10:51:02.397Z。"
+    },
+    {
+      "tool": "functions.exec → tools.exec_command",
+      "receipt": "cat 回执完整输出两个验收文件；sha256sum 匹配 v002，identify 回执核对两图尺寸。"
+    }
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "image_version": "v002",
+  "image_sha256": "af77a91c2f257de26fe14b8834b385c141410de4c8b62258eaa67b483194439e",
+  "focus": "balloons_reading",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "保留脸、琥珀眼、发星和高扎下垂黑马尾；米白麻花针织配深灰裤、浅灰袜和米色拖鞋。",
+    "anatomy_position": "一人完整头至鞋底，双空手下垂，脚并列不交叉。",
+    "exact_text": "预期无字，观察无字。",
+    "balloons_reading": "没有气泡、框、框尾或分镜，没有需要读取的视觉元素。",
+    "continuity_regression": "无旧校服组合、三视图及旧外展站姿；右侧马尾中段无封闭透白长环，末端单尖顺下，无显著右上回钩。"
+  },
+  "issues": [],
+  "challenge_checks": [
+    {
+      "question": "马尾右缘中段有无外发丝闭合的透白长环？",
+      "location": "画面右侧，耳后至肩外，约 x 590–675、y 145–405",
+      "observation": "中段外缘为连续实色发束，内部是深灰光泽线，无白底被发丝封闭；头顶扎束有小拱形透白，不在目标中段。",
+      "result": "pass"
+    },
+    {
+      "question": "末端是否另有明显右上回钩？",
+      "location": "右肩外发尾，约 x 632–657、y 399–446",
+      "observation": "主束收成一个向下偏右的尖端，无独立醒目的上翻发钩。",
+      "result": "pass"
+    },
+    {
+      "question": "脸型、眼睛、星夹与高束根是否偏离批准身份？",
+      "location": "头脸及束根",
+      "observation": "杏形琥珀眼、下巴轮廓、黑色偏分刘海和金色星夹与参考正面相符，束根高扎，体型轮廓仍细匀。",
+      "result": "pass"
+    },
+    {
+      "question": "一手是否藏起、持物、或姿态有明显异常？",
+      "location": "两侧袖口下",
+      "observation": "左右手均露出、自然垂放，手指放松微弯未持物，并非参考图手臂向外张开、手指伸展的站姿。",
+      "result": "pass"
+    },
+    {
+      "question": "两袜两鞋是否同款且层次可分？",
+      "location": "裤脚、两踝及鞋",
+      "observation": "两条深灰裤腿分别接浅灰罗纹短袜，底下各一只同式米色包头室内拖鞋，三层色差清楚。",
+      "result": "pass"
+    },
+    {
+      "question": "全身任一端是否裁切、双脚是否交叉？",
+      "location": "画布顶边、人物双脚与底边",
+      "observation": "发顶有留白，两鞋最下轮廓都完整，鞋前端并列且彼此分开。",
+      "result": "pass"
+    },
+    {
+      "question": "指定无字是否被可读字符、标题、标记或签名破坏？",
+      "location": "全画面，另查衣襟、背景及足部",
+      "observation": "未见可读字符；开衫门襟下端单一小竖线是衣物纽扣孔样细节，不构成文字。",
+      "result": "pass"
+    },
+    {
+      "question": "是否藏有对话框、旁白框或会形成阅读顺序的视觉元素？",
+      "location": "人物四周、画面边角与中央",
+      "observation": "单一白底直幅人物，无气泡、框尾、旁白框、分格或可读区域，阅读顺序不适用。",
+      "result": "pass"
+    },
+    {
+      "question": "旧衣、旧版式、旧姿势、道具或其他人物是否残留？",
+      "location": "全图对照批准三视图",
+      "observation": "仅一幅人物，双手放松下垂；无领结、白翻领衬衫、格裙、黑长袜、棕乐福鞋、三视图拼排、道具或第二人；米白麻花针织属本次要求，非原开襟校服组合。",
+      "result": "pass"
+    }
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}
