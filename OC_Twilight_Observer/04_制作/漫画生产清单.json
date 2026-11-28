@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T12:49:38.319Z",
+  "updated_at": "2026-11-28T13:00:16.690Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -613,7 +613,7 @@
           }
         ],
         "policy_confirmed_at": "2026-11-27T14:51:38+08:00",
-        "next_action": "W01 已完整审核；按 repair_image_ids 逐图各修一次，修完全部才统一复审。",
+        "next_action": "W01处于统一返修；保存了真实原生输出与每图修复事实，未提前统一复审或提交图片。",
         "plan_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/十篇初稿计划.json",
         "reused_references": [
           {
@@ -1111,7 +1111,14 @@
                 "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae"
               }
             },
-            "blocked": {},
+            "blocked": {
+              "DS20261126-06-SCENE-LIBRARY-ENTRY": {
+                "reason": "现行卡同时要求画右侧馆门与‘右窗光’。原图画左确为对侧外窗；TaskSpec 未说明‘右’的物理朝向，直接反转窗光可能破坏已观察到的侧墙关系。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/图书室窗光待明确.json",
+                "resume_when": "主Agent明确‘右窗’的观测基准，或更新含两视角同一门和光源关系的实际验收描述后补做。",
+                "blocked_at": "2026-11-28T12:59:45.891Z"
+              }
+            },
             "source_plan_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01_范围与门禁.json",
             "first_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01_全审完毕与统一返修门禁.json"
           }
@@ -43131,7 +43138,8 @@
           "sha256": "08020e60c5bce4ad79a8843bc49fb9611f3cb2d43d5e23376693c78f40822e2a"
         },
         "closed_batch_id": "DS20261126-06-SCENE-20261126A"
-      }
+      },
+      "next_action": "主Agent明确‘右窗’的观测基准，或更新含两视角同一门和光源关系的实际验收描述后补做。"
     },
     {
       "image_id": "DS20261126-06-PROP-LIBRARY-BOOK",
@@ -49786,15 +49794,16 @@
       "image_id": "DS20261126-03-WONTON-SHOP",
       "story_id": "DS20261126-03",
       "kind": "reference",
-      "version": "v001",
-      "path": "OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_最后一份不打包/04_馄饨铺空景_v001.png",
+      "version": "v002",
+      "path": null,
       "width": 1672,
       "height": 941,
       "identity": {
-        "bytes": 2223120,
-        "sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e"
+        "sha256": "3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6",
+        "bytes": 2026118,
+        "origin_tool_file": "exec-87fc8e94-085f-4d94-b036-9ee252f777e3.png"
       },
-      "state": "main_review_rework_pending_dot",
+      "state": "dot_repair_output_pending_batch_rereview",
       "release_eligible": false,
       "main_review": null,
       "budget_id": "DS20261126-03-WONTON-SHOP",
@@ -50344,6 +50353,29 @@
           "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/审核/馄饨铺空景/R05_原始报告.json",
           "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/审核/馄饨铺空景/R05_原始报告.json",
           "completed_at": "2026-11-26T17:10:08Z"
+        },
+        {
+          "batch_id": "DS20261126-03-WONTON-SHOP-MAIN-RETURN-20261128-W01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-03-WONTON-SHOP_R01_实际读图.json",
+          "output_version": "v002",
+          "output_sha256": "3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "MAIN-20261128-DS20261126-03-WONTON-SHOP-01",
+            "MAIN-20261128-DS20261126-03-WONTON-SHOP-02"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-WONTON-SHOP_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-WONTON-SHOP_Prompt.txt",
+          "budget_id": "DS20261126-03-WONTON-SHOP",
+          "started_at": "2026-11-28T12:53:26.300Z",
+          "completed_at": "2026-11-28T12:53:53.678Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-WONTON-SHOP_原生回执.json"
         }
       ],
       "review_batch": {
@@ -50358,8 +50390,8 @@
         "budget_id": "DS20261126-03-WONTON-SHOP",
         "start_image_version": "v001",
         "start_image_sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e",
-        "image_version": "v001",
-        "image_sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e",
+        "image_version": "v002",
+        "image_sha256": "3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6",
         "current_round": 1,
         "IMAGE_READ_REGISTER": [
           {
@@ -50504,7 +50536,8 @@
           "sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e"
         },
         "closed_batch_id": "DS20261126-03-WONTON-SHOP-20261127A"
-      }
+      },
+      "next_action": "本轮所有可修项完成后再统一开图复审。"
     },
     {
       "image_id": "DS20261126-05-WEIYANG-OUTFIT",
@@ -52777,15 +52810,16 @@
       "image_id": "DS20261126-05-LAUNDRY-ROOM",
       "story_id": "DS20261126-05",
       "kind": "reference",
-      "version": "v002",
-      "path": "OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_洗衣机还剩七分钟/洗衣房空景_v002.png",
+      "version": "v003",
+      "path": null,
       "width": 1753,
       "height": 897,
       "identity": {
-        "bytes": 1975609,
-        "sha256": "be37e20ec6aafb1dfc29dc5d2d99d9c8d926c458f25585d28919442507dd15ce"
+        "sha256": "fddf2e48cad1f3ee12aee240ef4d7590dbcf4ed443b280aeffc4820077230f51",
+        "bytes": 1959435,
+        "origin_tool_file": "exec-37d23f91-d499-4be0-bbfc-6ebe418be2c8.png"
       },
-      "state": "main_review_rework_pending_dot",
+      "state": "dot_repair_output_pending_batch_rereview",
       "release_eligible": false,
       "main_review": null,
       "budget_id": "DS20261126-05-LAUNDRY-ROOM",
@@ -53294,6 +53328,28 @@
           "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/审核/洗衣房空景/R05_原始报告.json",
           "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/审核/洗衣房空景/R05_原始报告.json",
           "completed_at": "2026-11-26T18:14:19Z"
+        },
+        {
+          "batch_id": "DS20261126-05-LAUNDRY-ROOM-MAIN-RETURN-20261128-W01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v002",
+          "input_sha256": "be37e20ec6aafb1dfc29dc5d2d99d9c8d926c458f25585d28919442507dd15ce",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-05-LAUNDRY-ROOM_R01_实际读图.json",
+          "output_version": "v003",
+          "output_sha256": "fddf2e48cad1f3ee12aee240ef4d7590dbcf4ed443b280aeffc4820077230f51",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "MAIN-20261128-DS20261126-05-LAUNDRY-ROOM-01"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-05-LAUNDRY-ROOM_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-05-LAUNDRY-ROOM_Prompt.txt",
+          "budget_id": "DS20261126-05-LAUNDRY-ROOM",
+          "started_at": "2026-11-28T12:53:54.834Z",
+          "completed_at": "2026-11-28T12:54:35.924Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-05-LAUNDRY-ROOM_原生回执.json"
         }
       ],
       "review_batch": {
@@ -53308,8 +53364,8 @@
         "budget_id": "DS20261126-05-LAUNDRY-ROOM",
         "start_image_version": "v002",
         "start_image_sha256": "be37e20ec6aafb1dfc29dc5d2d99d9c8d926c458f25585d28919442507dd15ce",
-        "image_version": "v002",
-        "image_sha256": "be37e20ec6aafb1dfc29dc5d2d99d9c8d926c458f25585d28919442507dd15ce",
+        "image_version": "v003",
+        "image_sha256": "fddf2e48cad1f3ee12aee240ef4d7590dbcf4ed443b280aeffc4820077230f51",
         "current_round": 1,
         "IMAGE_READ_REGISTER": [
           {
@@ -53446,7 +53502,8 @@
           "sha256": "be37e20ec6aafb1dfc29dc5d2d99d9c8d926c458f25585d28919442507dd15ce"
         },
         "closed_batch_id": "DS20261126-05-LAUNDRY-ROOM-B01"
-      }
+      },
+      "next_action": "本轮所有可修项完成后再统一开图复审。"
     },
     {
       "image_id": "DS20261126-07-FRIEND-A-OUTFIT",
@@ -58995,15 +59052,16 @@
       "image_id": "DS20261126-10-WEIYANG-OUTFIT",
       "story_id": "DS20261126-10",
       "kind": "reference",
-      "version": "v002",
-      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_地图上没画台阶/未央_搬运全身_v002.png",
+      "version": "v003",
+      "path": null,
       "width": 1024,
       "height": 1536,
       "identity": {
-        "bytes": 1631818,
-        "sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae"
+        "sha256": "0351d1c0c2e7ffc751731a202c3904c3ed0a472a7b83113aa380bbcc749460ef",
+        "bytes": 1648843,
+        "origin_tool_file": "exec-720509bd-e134-4e7c-8b5b-08123f421e85.png"
       },
-      "state": "main_review_rework_pending_dot",
+      "state": "dot_repair_output_pending_batch_rereview",
       "release_eligible": false,
       "main_review": null,
       "budget_id": "DS20261126-10",
@@ -59516,6 +59574,28 @@
           "review_evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R05_原始报告.json",
           "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/审核/未央搬运衣装/R05_原始报告.json",
           "completed_at": "2026-11-27T07:04:20.046Z"
+        },
+        {
+          "batch_id": "DS20261126-10-WEIYANG-OUTFIT-MAIN-RETURN-20261128-W01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v002",
+          "input_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-10-WEIYANG-OUTFIT_R01_实际读图.json",
+          "output_version": "v003",
+          "output_sha256": "0351d1c0c2e7ffc751731a202c3904c3ed0a472a7b83113aa380bbcc749460ef",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "MAIN-20261128-DS20261126-10-WEIYANG-OUTFIT-01"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-10-WEIYANG-OUTFIT_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-10-WEIYANG-OUTFIT_Prompt.txt",
+          "budget_id": "DS20261126-10-WEIYANG-OUTFIT",
+          "started_at": "2026-11-28T12:54:37.152Z",
+          "completed_at": "2026-11-28T12:55:00.463Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-10-WEIYANG-OUTFIT_原生回执.json"
         }
       ],
       "review_batch": {
@@ -59530,8 +59610,8 @@
         "budget_id": "DS20261126-10-WEIYANG-OUTFIT",
         "start_image_version": "v002",
         "start_image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
-        "image_version": "v002",
-        "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+        "image_version": "v003",
+        "image_sha256": "0351d1c0c2e7ffc751731a202c3904c3ed0a472a7b83113aa380bbcc749460ef",
         "current_round": 1,
         "IMAGE_READ_REGISTER": [
           {
@@ -59686,7 +59766,8 @@
           "sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae"
         },
         "closed_batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01"
-      }
+      },
+      "next_action": "本轮所有可修项完成后再统一开图复审。"
     },
     {
       "image_id": "DS20261126-03-OUTFIT-FRIEND-A",
@@ -60634,7 +60715,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-01-PROP-TIN-SEWING-BOX-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "9bc8c01221a491595f9d19f8fd790f7a9895ff3dff103f4d396239e274f3b13b",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-01-PROP-TIN-SEWING-BOX_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "9bc8c01221a491595f9d19f8fd790f7a9895ff3dff103f4d396239e274f3b13b",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T12:03:38.563Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-01-PROP-TIN-SEWING-BOX_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1536,
@@ -61318,7 +61413,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-10-ALLEY-NEIGHBOR-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "5fac2b798874265a2765bbdfae1b6280854ed48068f22eeafbf7fc99d3b35c78",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-10-ALLEY-NEIGHBOR_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "5fac2b798874265a2765bbdfae1b6280854ed48068f22eeafbf7fc99d3b35c78",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T11:58:03.630Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-10-ALLEY-NEIGHBOR_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1024,
@@ -61578,7 +61687,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-10-RECEIVER-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "3f0fd2762131e2e8b8e8448b1a6aa418f9c30036c43eb137e852efed4471fcf2",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-10-RECEIVER_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "3f0fd2762131e2e8b8e8448b1a6aa418f9c30036c43eb137e852efed4471fcf2",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T11:58:03.630Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-10-RECEIVER_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1024,
@@ -61820,7 +61943,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-10-PROP-FOLDING-CART-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "6c676b9352fd06a0cf3eff0ec5805f8714bdc037535a9a0e155c7fb9dc04427d",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-10-PROP-FOLDING-CART_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "6c676b9352fd06a0cf3eff0ec5805f8714bdc037535a9a0e155c7fb9dc04427d",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T12:03:38.564Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-10-PROP-FOLDING-CART_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1536,
@@ -62237,7 +62374,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-09-CASHIER-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "910bd2cd3fa9043173affe6139d1e7a222c40a4e9315ae8d9b9858987f906e4d",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-09-CASHIER_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "910bd2cd3fa9043173affe6139d1e7a222c40a4e9315ae8d9b9858987f906e4d",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T11:58:03.630Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-09-CASHIER_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1024,
@@ -62437,7 +62588,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-09-SCENE-WASTE-STATION-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "2d1433dfa1bc9f2f26d010cf9c6dd88a8ddb8ea2ff0c364f5c7d25f9f28b1b32",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-09-SCENE-WASTE-STATION_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "2d1433dfa1bc9f2f26d010cf9c6dd88a8ddb8ea2ff0c364f5c7d25f9f28b1b32",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T12:03:38.564Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-09-SCENE-WASTE-STATION_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1024,
@@ -62650,7 +62815,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-02-SCENE-RAIN-ALLEY-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-02-SCENE-RAIN-ALLEY_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T12:03:38.563Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-02-SCENE-RAIN-ALLEY_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1024,
@@ -62876,7 +63055,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-02-SCENE-HOME-EAVES-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-02-SCENE-HOME-EAVES_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T12:03:38.563Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-02-SCENE-HOME-EAVES_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1024,
@@ -63060,7 +63253,21 @@
           }
         }
       ],
-      "dot_repairs": [],
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-08-SCENE-SCHOOL-STAIRS_R01_重新实读.json",
+          "output_version": "v001",
+          "output_sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
+          "action": "no_repair_needed",
+          "completed_at": "2026-11-28T12:03:38.564Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-08-SCENE-SCHOOL-STAIRS_R01_重新实读.json"
+        }
+      ],
       "state": "dot_initial_review_passed_waiting_batch_confirmation",
       "release_eligible": false,
       "width": 1024,
