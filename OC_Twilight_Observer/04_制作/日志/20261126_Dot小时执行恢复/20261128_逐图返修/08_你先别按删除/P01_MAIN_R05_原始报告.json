@@ -1,0 +1,78 @@
+{
+  "context_id": "6b0a951a-cbd0-83ea-8a9b-28b92fb2a01d",
+  "opened_image": true,
+  "opened_at": "2026-11-28T08:47:30.522Z",
+  "reviewed_at": "2026-11-28T08:48:28.981975+00:00",
+  "open_tool": "functions.exec → tools.view_image",
+  "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P01_MAIN_v004.png",
+  "version": "v004",
+  "sha256": "b8dab52791e1a99fbdcc7d3c094b2011cb3b4ea3392d6ad542ff45d8841f8631",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "focus": "continuity_regression",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "1024×1536，左上/右上/左下/右下。仅以本版、P01_验收.json、weiyang4k 的人物身份和顺垂马尾，以及 DS09 三张指定服装/空间参考比对。",
+    "P1：未央在左侧趴桌拆紫袋，鼻前可见细黄粉；右边短发朋友从讲台过来，右手竖捏 U 盘。短发、灰西装/褶裙、浅衬衣、白袜灰鞋匹配；未央米色绞花开衫、浅衬衣、深蓝裙，去红结；金星在高马尾发根。绿板、右窗夕阳、木讲台和前排桌布置吻合。唯一对白尾尖朝右侧友人。",
+    "P2：未央闭眼小张嘴表现小喷嚏，金星发根与顺垂高马尾一致，画面右侧（本人左侧）肩袖连续至递袋手，袋口朝向画外/对侧。短发友人可见侧脸，抬手作推辞动作。三泡从上至下排开，前两尾指未央发根/头缘，第三尾独立指右侧友人发尖与颊侧，不指手。",
+    "P3：未央由紫袋抬眼看右边友人，友人头缘留在画右。两泡独立尾尖分别靠友人头缘不同高度。右手可由浅袖口、深灰袖追至其右侧躯干；指尖压着平放桌上的 U 盘；紫袋与 U 盘最近端沿桌面约 124 px，为同画面一掌量级。",
+    "P4：浅色针织袖双手沿用未央衣装；左手持机，右手食指点按播放，线自手机底口垂出本格。桌角另一件黑色盘体带银色连接头，与 P3 一致，不与手机混同。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "第1格角色、动线和道具身份是否成立？",
+      "location": "P1 全格",
+      "observation": "左未央开紫袋且鼻前粉扬，右短发朋友右手捏 U 盘；绿板、讲台、右窗、前排桌与批准空景同构。短发朋友对白尾在头部左旁。",
+      "result": "pass"
+    },
+    {
+      "question": "第2格未央是用可追到左肩的左手递紫袋吗？",
+      "location": "P2 x≈690–883 y≈441–698",
+      "observation": "人面向前略偏，画面右边为自身左；从 (728,455) 左肩沿米色袖到 (744,637) 屈肘，经袋下 (812,680) 袖口至 (852,620) 握袋手；开口可见内沿与面饼。",
+      "result": "pass"
+    },
+    {
+      "question": "第2格三泡是否按序且第三泡独立指短发友人？",
+      "location": "P2 x≈645–900 y≈28–409",
+      "observation": "第一尾瞄准未央发根，第二尾瞄准未央右上头缘。第三泡在中右，泡腹右下的独立尾伸至约 (891,405)，贴友人脸侧的紫发边缘而高于其抬手。",
+      "result": "pass"
+    },
+    {
+      "question": "第3格两泡是否各自指可见说话人头缘？",
+      "location": "P3 x≈92–378 y≈833–1056",
+      "observation": "两泡各有独立白尾，上尾尖约 (338,894) 靠短发上缘；下尾尖约 (368,973) 靠短发侧缘，两者不指手。",
+      "result": "pass"
+    },
+    {
+      "question": "第3格短发友人右手是否连接到本人，U盘是否平放且离袋约一掌？",
+      "location": "P3 x≈170–505 y≈1260–1500",
+      "observation": "手背的拇指位于画面下侧，腕由浅袖口经画右灰袖连到短发友人本人，右手读法成立。盘体约 x=321–402,y=1461–1488，接桌面且有贴桌弱阴影；袋近侧底角约 (197,1483)、盘银头近端约 (321,1477)，相距约124px；与同格掌部本体（不含手指）的投影尺度约一掌量级，略宽但未到两掌。",
+      "result": "pass"
+    },
+    {
+      "question": "第4格是否延续U盘和手机动作？",
+      "location": "P4 桌角 (908–1011,867–961)；手机及手部 (531–1016,875–1520)",
+      "observation": "同一银头/黑体 U 盘平放桌角，针织袖的未央右食指点播放，手机线从底部延至画外。",
+      "result": "pass"
+    },
+    {
+      "question": "全部六句与屏幕原文件名是否逐字一致？",
+      "location": "P1—P3六泡；P4 (633–852,1005–1077)",
+      "observation": "依序：你几岁？｜十七，花季少女。｜吃吗？｜不吃。你帮我听个东西。｜录砸了。｜传你手机了，听最后三分钟。｜广播稿_最终版_真的最终版_修改版（屏幕自然折行，真的最终版中的版位于第二行；下划线和用字齐全）。",
+      "result": "pass"
+    }
+  ],
+  "issues": [],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}
