@@ -1,0 +1,43 @@
+{
+  "change_id": "dot-batch-rounds-20261128",
+  "observed_at": "2026-11-28T19:32:14+08:00",
+  "baseline_commit": "047f7fba945bb2a78125ba3ed44f2b3566ada248",
+  "rules_commit": "2cb8bfc3cbbc28b1281f1e9d17fafcaddafc1da9",
+  "gate_commit": "29f75a20b86883786713218defebfde686b0b678",
+  "dot": {
+    "task": "持续创作未央漫画",
+    "saved_and_reopened": true,
+    "observed_at": "2026-11-28T19:28:08.3897506+08:00",
+    "task_row_after": "持续创作未央漫画今天 19:43每小时",
+    "old_prompt_chars": 4531,
+    "new_prompt_chars": 389,
+    "reopened_prompt": "你是小板栗 Dot，负责活动批十篇漫画的出图、审修与轮末提交。每次唤醒先取 tcblame/oc-curated 的 codex/curated 最新提交，读取 OC_Twilight_Observer/04_制作/模板/Dot漫画创作任务补充.md、日更漫画制作与审核.md 和漫画生产清单.json，按最新操作卡执行。核对本地在途和已用额度，在原任务会话报告实际进度，从未完阶段继续。 先生成必要参考和所有可生成基础页初稿。每轮先逐张完整审完所有应审图，汇总问题，再统一把本轮所有可修的问题图各修一次。改完立即整批复审，轮末集中提交所有达标图。Dot 可在当前会话批量实读，每图每次留下独有的真实读图回执。依次运行清单的 batch 阶段门禁和 staged。按图累计20次生图，每个展示方案最多五轮返修，终版同版连续三次完整通过且问题解决才提交。真实阻塞写凭据和恢复条件。"
+  },
+  "main": {
+    "id": "weiyang-daily-review",
+    "name": "未央复核后十篇故事与4K",
+    "observed_at": "2026-11-28T19:30:36.363235+08:00",
+    "file_and_live_scheduler_match": true,
+    "status": "ACTIVE",
+    "rrule": "FREQ=DAILY;BYHOUR=9;BYMINUTE=0;BYSECOND=0",
+    "standalone_writing_task": "PAUSED",
+    "old_prompt_chars": 3718,
+    "new_prompt_chars": 479,
+    "verified_prompt": "负责未央漫画每日巡检、独立复核和后续推进。在 Ubuntu-24.04 的 /mnt/d/th/oc-curated 工作，先预告，核对两级 AGENTS.md。每次从 tcblame/oc-curated 的 codex/curated 最新提交读取 OC_Twilight_Observer/04_制作/模板/次日逐页复核与4K.md、独立审图轮次卡和唯一漫画生产清单，以清单恢复活动批和断点。\n先查上次巡检以来 Dot 的真实小时简报、逐图调用、审核、返修和 Git 提交，对照整批阶段、应做图数与实际顺序。确认提示词造成偏差时自动修正相应提示词和操作卡，回读生效版本，在下一次有相应工作的自然运行核验结果，追踪至可判断。依赖和证据缺口按实解阻。\n对待复核的已提交图，每轮用一个全新的 gpt-6-luna（max）逐张完整独立审图，保留创建和逐图读图凭据。处理到期失败描述，整篇基础页复核并通过 4K 门禁后推进真正重绘。逐篇核验活动批十篇最终门禁，全过才让 DS 续原排队批缺口。按操作卡将实际巡检、改词验证、复核、4K、DS 和提交写回同一清单。"
+  },
+  "verification": {
+    "gate_tests": 52,
+    "staged_gate_passed": true,
+    "live_plan_due_images": 66,
+    "acceptance_cases": [
+      "两页先全审再统一修，修完立即全复审",
+      "实际操作早于整轮边界会被拒绝",
+      "当前会话批读仍需逐图独立读图回执",
+      "轮末漏暂存达标新图会被拒绝",
+      "已入库且字节相同可集中提交新审核证据",
+      "中断续同一轮，相邻轮复用同一实际复审回执只计一次"
+    ]
+  },
+  "production_effect": "pending_next_comparable_natural_run",
+  "image_or_story_calls": 0
+}
