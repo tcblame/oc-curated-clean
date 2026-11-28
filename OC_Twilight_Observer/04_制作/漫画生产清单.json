@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T09:44:28.582Z",
+  "updated_at": "2026-11-28T09:46:29.981Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -33330,10 +33330,10 @@
       "story_id": "DS20261126-08",
       "page": 2,
       "kind": "comic",
-      "version": "v007",
+      "version": "v008",
       "path": null,
       "main_review": null,
-      "state": "dot_current_version_confirmation_pending",
+      "state": "dot_repair_output_pending_independent_review",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -34412,6 +34412,101 @@
           "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R02_创建.json",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R02_原始报告.json",
           "issue_ids": []
+        },
+        {
+          "context_id": "6b0aa276-4a7c-83ea-9e03-b06de62b5000",
+          "opened_image": true,
+          "opened_at": "2026-11-28T09:44:27Z",
+          "reviewed_at": "2026-11-28T09:44:58Z",
+          "version": "v007",
+          "sha256": "70f81b0f3f3fb54e7c9f452e9d64ed5df72fcb4eee86518ef0a55f6c6644c242",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "focus": "exact_text",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "image_opening_tool": "functions.exec -> tools.view_image",
+          "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P02_MAIN_v007.png",
+          "reference_paths": [
+            "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P01_MAIN_v004.png",
+            "/workspace/scratch/4456b5005361/weiyang4k.png"
+          ],
+          "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P02_验收.json",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": {
+            "panel_notes": {
+              "1": "录音框先平稳后骤转杂波；细白框尾落在左耳的白耳塞，右边朋友闭嘴。紫壳手机、白插头、独立U盘及零食袋可见；耳机到手机的部分线迹被衣物、手或格界遮挡，不能全程追踪。",
+              "2": "右拇指按暂停键，朋友右侧两泡依序各指她头近处；屏幕小杯加撞击光芒对应高尖峰，再经空档达到双峰。两种波形不同，后段无独立的咳嗽语义标记。",
+              "3": "隔桌未央发问，朋友从右肩连至右手，食指与手机仍有间隔；U盘在桌面右方。两泡从左上至右下，尾分开。",
+              "4": "平移线和掌边握手机，朋友收回手抱臂、皱眉看向左下；暂停符及进度仍在。单根白线入手机，U盘在另一侧，未见动作重影。两泡由上而下均指未央。"
+            },
+            "identity_outfit": "左侧未央黑高马尾、金星、琥珀眼，与身份参考符合；针织衫和浅色翻领、右侧朋友紫短发及深外套与上页延续。不按人设图的红领结审衣。",
+            "verbatim_verified": [
+              "……然后呢，让我们把目光投向——",
+              "校稿念错行，把下一段标题念进去了。",
+              "卡壳之后我又假装这是节目效果，即兴说了一段‘生活就像随机播放’，越说越乱。最后三分钟全是车祸。",
+              "那你打算怎么办？",
+              "删了重录，省得明早传错版本。",
+              "哎——你先别按删除。",
+              "你让我听完再决定。"
+            ],
+            "recording_label": "录音"
+          },
+          "challenge_checks": [
+            {
+              "question": "七句（含省略号、双破折号、弯单引号）及录音标签是否逐字吻合？",
+              "location": "G1-G4的文字区域",
+              "observation": "七句逐一吻合；G1开头六点及末尾长双划，G4长划，G2左弯‘和右弯’及右引号后逗号均可见。",
+              "result": "pass"
+            },
+            {
+              "question": "录音框尾是否接到耳机而非朋友？",
+              "location": "G1 [63,239,120,497]",
+              "observation": "框尾沿左侧向下接白耳塞，右侧朋友嘴闭合。",
+              "result": "pass"
+            },
+            {
+              "question": "设备里能否区分杯碰与后一段咳嗽？",
+              "location": "G2 [715,611,805,677]",
+              "observation": "杯形及撞击星配单个尖峰，明显平直空档后为不同的紧邻双峰。事件可分；后一段自身未明确标示咳嗽，须由分镜语境推定。",
+              "result": "uncertain"
+            },
+            {
+              "question": "朋友右手伸出时是否自然且未触？",
+              "location": "G3 [202,1325,349,1424]",
+              "observation": "右肩和前臂相连；指尖至手机外缘有可见小间隔，U盘远离。",
+              "result": "pass"
+            },
+            {
+              "question": "平移后有无保留进度、抱臂及单白线？",
+              "location": "G4 [548,1115,1004,1519]",
+              "observation": "屏幕有同样的波形、暂停符和可见进度滑块；朋友收手抱臂且视线追向手机；手机底端单白线。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "uncertain",
+          "batch_id": "DS20261126-08-P02-MAIN-RETURN-20261128A",
+          "round": 3,
+          "image_id": "DS20261126-08-P02",
+          "image_version": "v007",
+          "image_sha256": "70f81b0f3f3fb54e7c9f452e9d64ed5df72fcb4eee86518ef0a55f6c6644c242",
+          "reviewer": "/root/radio_p02_return_r3",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R03_创建.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R03_原始报告.json",
+          "issue_ids": [
+            "DS20261126-08-P02-MAIN-R03-1"
+          ]
         }
       ],
       "dot_repairs": [
@@ -34584,17 +34679,37 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R02_原始报告.json",
           "completed_at": "2026-11-28T09:44:12Z",
           "action": "no_repair_needed"
+        },
+        {
+          "batch_id": "DS20261126-08-P02-MAIN-RETURN-20261128A",
+          "round": 3,
+          "input_version": "v007",
+          "input_sha256": "70f81b0f3f3fb54e7c9f452e9d64ed5df72fcb4eee86518ef0a55f6c6644c242",
+          "output_version": "v008",
+          "output_sha256": "a513ed5737baee32d1d60950520f16074e9c60f804e4941d88d4a5ccb4e080b3",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R03_原始报告.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R03_原生回执.json",
+          "completed_at": "2026-11-28T09:46:10.825Z",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-08-P02-MAIN-R03-1"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R03_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_v008_咳声加可辨图标_Prompt.txt",
+          "budget_id": "DS20261126-08-P02"
         }
       ],
-      "next_action": "继续同一候选完整复核，未放行。",
+      "next_action": "新图立即接续独立全图审核。",
       "budget_id": "DS20261126-08-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "70f81b0f3f3fb54e7c9f452e9d64ed5df72fcb4eee86518ef0a55f6c6644c242",
-        "bytes": 2222475,
-        "origin_tool_file": "exec-83ea7181-f379-481d-82a4-06dcdea43cc7.png"
+        "sha256": "a513ed5737baee32d1d60950520f16074e9c60f804e4941d88d4a5ccb4e080b3",
+        "bytes": 2220522,
+        "origin_tool_file": "exec-17a0a86c-dc4d-4add-9487-2f92160f5ab0.png"
       },
       "release_eligible": false,
       "review_batch": {
@@ -34608,9 +34723,9 @@
         "budget_id": "DS20261126-08-P02",
         "start_image_version": "v006",
         "start_image_sha256": "2e971b902638a7b64f9284b266db66f6a08eb08b123a744b4bd7d8d19285e0be",
-        "image_version": "v007",
-        "image_sha256": "70f81b0f3f3fb54e7c9f452e9d64ed5df72fcb4eee86518ef0a55f6c6644c242",
-        "current_round": 2
+        "image_version": "v008",
+        "image_sha256": "a513ed5737baee32d1d60950520f16074e9c60f804e4941d88d4a5ccb4e080b3",
+        "current_round": 3
       },
       "budget_scope": "image",
       "review_batch_history": [
@@ -68565,6 +68680,24 @@
         "DS20261126-09-P03": {
           "status": "open",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/09_黑板右下角/P03_MAIN_R07_原始报告.json"
+        }
+      }
+    },
+    {
+      "issue_id": "DS20261126-08-P02-MAIN-R03-1",
+      "story_id": "DS20261126-08",
+      "image_ids": [
+        "DS20261126-08-P02"
+      ],
+      "status": "open",
+      "category": "continuity_regression",
+      "location": "第2格 [715,611,805,677]",
+      "detail": "前段可识别杯碰；后段双峰和前段有空档，能区分为后一个声音，但单凭屏幕不能确定它就是咳嗽。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R03_原始报告.json",
+      "resolutions": {
+        "DS20261126-08-P02": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P02_MAIN_R03_原始报告.json"
         }
       }
     }

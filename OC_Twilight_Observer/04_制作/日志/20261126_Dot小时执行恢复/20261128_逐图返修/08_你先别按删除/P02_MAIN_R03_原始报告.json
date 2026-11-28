@@ -1,0 +1,96 @@
+{
+  "context_id": "6b0aa276-4a7c-83ea-9e03-b06de62b5000",
+  "opened_image": true,
+  "opened_at": "2026-11-28T09:44:27Z",
+  "reviewed_at": "2026-11-28T09:44:58Z",
+  "version": "v007",
+  "sha256": "70f81b0f3f3fb54e7c9f452e9d64ed5df72fcb4eee86518ef0a55f6c6644c242",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "focus": "exact_text",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "image_opening_tool": "functions.exec -> tools.view_image",
+  "image_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P02_MAIN_v007.png",
+  "reference_paths": [
+    "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P01_MAIN_v004.png",
+    "/workspace/scratch/4456b5005361/weiyang4k.png"
+  ],
+  "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_08/P02_验收.json",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": {
+    "panel_notes": {
+      "1": "录音框先平稳后骤转杂波；细白框尾落在左耳的白耳塞，右边朋友闭嘴。紫壳手机、白插头、独立U盘及零食袋可见；耳机到手机的部分线迹被衣物、手或格界遮挡，不能全程追踪。",
+      "2": "右拇指按暂停键，朋友右侧两泡依序各指她头近处；屏幕小杯加撞击光芒对应高尖峰，再经空档达到双峰。两种波形不同，后段无独立的咳嗽语义标记。",
+      "3": "隔桌未央发问，朋友从右肩连至右手，食指与手机仍有间隔；U盘在桌面右方。两泡从左上至右下，尾分开。",
+      "4": "平移线和掌边握手机，朋友收回手抱臂、皱眉看向左下；暂停符及进度仍在。单根白线入手机，U盘在另一侧，未见动作重影。两泡由上而下均指未央。"
+    },
+    "identity_outfit": "左侧未央黑高马尾、金星、琥珀眼，与身份参考符合；针织衫和浅色翻领、右侧朋友紫短发及深外套与上页延续。不按人设图的红领结审衣。",
+    "verbatim_verified": [
+      "……然后呢，让我们把目光投向——",
+      "校稿念错行，把下一段标题念进去了。",
+      "卡壳之后我又假装这是节目效果，即兴说了一段‘生活就像随机播放’，越说越乱。最后三分钟全是车祸。",
+      "那你打算怎么办？",
+      "删了重录，省得明早传错版本。",
+      "哎——你先别按删除。",
+      "你让我听完再决定。"
+    ],
+    "recording_label": "录音"
+  },
+  "challenge_checks": [
+    {
+      "question": "七句（含省略号、双破折号、弯单引号）及录音标签是否逐字吻合？",
+      "location": "G1-G4的文字区域",
+      "observation": "七句逐一吻合；G1开头六点及末尾长双划，G4长划，G2左弯‘和右弯’及右引号后逗号均可见。",
+      "result": "pass"
+    },
+    {
+      "question": "录音框尾是否接到耳机而非朋友？",
+      "location": "G1 [63,239,120,497]",
+      "observation": "框尾沿左侧向下接白耳塞，右侧朋友嘴闭合。",
+      "result": "pass"
+    },
+    {
+      "question": "设备里能否区分杯碰与后一段咳嗽？",
+      "location": "G2 [715,611,805,677]",
+      "observation": "杯形及撞击星配单个尖峰，明显平直空档后为不同的紧邻双峰。事件可分；后一段自身未明确标示咳嗽，须由分镜语境推定。",
+      "result": "uncertain"
+    },
+    {
+      "question": "朋友右手伸出时是否自然且未触？",
+      "location": "G3 [202,1325,349,1424]",
+      "observation": "右肩和前臂相连；指尖至手机外缘有可见小间隔，U盘远离。",
+      "result": "pass"
+    },
+    {
+      "question": "平移后有无保留进度、抱臂及单白线？",
+      "location": "G4 [548,1115,1004,1519]",
+      "observation": "屏幕有同样的波形、暂停符和可见进度滑块；朋友收手抱臂且视线追向手机；手机底端单白线。",
+      "result": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "panel": 2,
+      "category": "continuity_regression",
+      "bbox_px": [
+        715,
+        611,
+        805,
+        677
+      ],
+      "expected": "两段设备声有不同视觉节奏，后一段无需脱离设备也能强识读为咳嗽。",
+      "observed": "前段可识别杯碰；后段双峰和前段有空档，能区分为后一个声音，但单凭屏幕不能确定它就是咳嗽。"
+    }
+  ],
+  "outcome": "uncertain"
+}
