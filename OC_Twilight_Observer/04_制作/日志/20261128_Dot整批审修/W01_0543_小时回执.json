@@ -1,0 +1,50 @@
+{
+  "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T21:43:33+00:00",
+  "scheduled_at": "2026-11-28T21:43:33+00:00",
+  "reported_at": "2026-11-28T21:47:04.874057+00:00",
+  "message_id": "Sentinel_7cc36f2a33e88191aee71fb2669c497d",
+  "report_source": "original_dot_chat_message",
+  "send_status": "accepted",
+  "delivery_status": "unknown",
+  "body_readback_verified": false,
+  "stage_at_report": "batch_repair",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01_0543_小时回执.json",
+  "observed_head": "9fd923af65a950a81476254b6e77de7f03650b55",
+  "beijing_report_period": "2026-11-29 05:43",
+  "context_version": "1d72082ad4c4f1316a9e7b61692f13700c123fe55281fed9bff12e91b80a6ff4",
+  "report_text": "北京时间 05:43｜这一小时没有新增生图、复审或图片提交，也没消耗新额度。基础页仍是 70/74；W01 已审 66 张、实修 38 张，18 张尚未发，另 1 张图书室入口待确认。\n\n我回读了最新分支，7 次历史调用的对账仍未解决，《洗衣机还剩七分钟》第 2 页只通过了文本检查，真正的 Git 预检还没过。两项都落实后再继续发图，不重复生成已返修的 38 张。",
+  "state": {
+    "batch_round_id": "WEIYANG-20261126-W01-20261128",
+    "generated_base": 70,
+    "planned_base": 74,
+    "reviewed": 66,
+    "actual_edit_outputs": 38,
+    "prepared_unissued": 18,
+    "held_reference": 1,
+    "actual_image_starts": 0,
+    "actual_rereviews": 0,
+    "actual_image_commits": 0
+  },
+  "local_git_read_only": {
+    "environment_initial": "starting",
+    "environment_later": "connected",
+    "stale_gate_workspace_head": "4fd0d2124b4ad418c3a96b81307fb0659dd8ca6e",
+    "actual_history_mirror_head": null,
+    "required_baseline_object_present": false,
+    "observed_remote_head_object_present": false,
+    "probe": "git rev-parse --verify HEAD and git cat-file -t <fixed SHA>",
+    "full_prompt_plan_run": false
+  },
+  "pending": {
+    "state": "blocked_waiting_main_migration_decision",
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/逐次归档切换断点.json",
+    "affected_real_calls": 7,
+    "prepared_unissued": 18,
+    "preflight_example": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_预检交接.json",
+    "preflight_candidate": {
+      "request": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检请求_未发送.json",
+      "static_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检静态检查.json",
+      "state": "isolated_content_pass_live_git_pending"
+    }
+  }
+}
