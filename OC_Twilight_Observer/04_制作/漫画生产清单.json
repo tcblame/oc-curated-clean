@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-27T23:44:30.532Z",
+  "updated_at": "2026-11-28T00:47:54.729Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -33766,10 +33766,10 @@
       "story_id": "DS20261126-08",
       "page": 10,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_independent_review",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -33871,8 +33871,29 @@
           "normalization_notes": []
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-08-P10-B01",
+          "round": 1,
+          "input_version": "v001",
+          "input_sha256": "216f9a57625d9245bbe8baaef98b1cef787460318af23c835c21c9b88002dc70",
+          "output_version": "v002",
+          "output_sha256": "7fadcb72e18f4ecabad75ed89e55972ec1b2229b10324bc64d351d732fc0594a",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/08_你先别按删除/P10_统一初审_R01_原始报告.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P10_R01_返修_原生回执.json",
+          "completed_at": "2026-11-28T00:47:29.037Z",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-08-P10-INITIAL-R01-01"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P10_R01_返修_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P10_v002_同一条消息返修_Prompt.txt",
+          "budget_id": "DS20261126-08-P10"
+        }
+      ],
+      "next_action": "同批接续独立完整审核",
       "budget_id": "DS20261126-08-P10",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "budget_scope": "image",
@@ -33880,9 +33901,9 @@
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "216f9a57625d9245bbe8baaef98b1cef787460318af23c835c21c9b88002dc70",
-        "bytes": 2425308,
-        "origin_tool_file": "exec-47ac5b3d-a40f-4be2-972e-c4ad60dae02c.png"
+        "sha256": "7fadcb72e18f4ecabad75ed89e55972ec1b2229b10324bc64d351d732fc0594a",
+        "bytes": 2292198,
+        "origin_tool_file": "exec-e193c456-4a95-4fef-a80d-9fdbc8fdb8e3.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -33897,10 +33918,14 @@
         "description_source_revision": "bcf31f8a765948e27ae107181f27e0d7f22be0d9",
         "starting_version": "v001",
         "starting_sha256": "216f9a57625d9245bbe8baaef98b1cef787460318af23c835c21c9b88002dc70",
-        "current_version": "v001",
-        "current_sha256": "216f9a57625d9245bbe8baaef98b1cef787460318af23c835c21c9b88002dc70",
+        "current_version": "v002",
+        "current_sha256": "7fadcb72e18f4ecabad75ed89e55972ec1b2229b10324bc64d351d732fc0594a",
         "budget_id": "DS20261126-08-P10",
-        "current_round": 1
+        "current_round": 1,
+        "start_image_version": "v001",
+        "start_image_sha256": "216f9a57625d9245bbe8baaef98b1cef787460318af23c835c21c9b88002dc70",
+        "image_version": "v002",
+        "image_sha256": "7fadcb72e18f4ecabad75ed89e55972ec1b2229b10324bc64d351d732fc0594a"
       }
     },
     {
@@ -62180,6 +62205,20 @@
       "image_id": "DS20261126-04-SCENE-STATION-OUTSIDE",
       "stage_at_report": "repair",
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/04_多出来的取件码/A06_0743_小时回执.json"
+    },
+    {
+      "trigger_event_id": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T00:43:33+00:00",
+      "scheduled_at": "2026-11-28T00:43:33+00:00",
+      "reported_at": "2026-11-28T00:46:04.541992+00:00",
+      "message_id": "Sentinel_6b3c82147d60819191bc452ba76b93e4",
+      "report_source": "original_dot_chat_message",
+      "send_status": "accepted",
+      "delivery_status": "unknown",
+      "body_readback_verified": false,
+      "story_id": "DS20261126-08",
+      "image_id": "DS20261126-08-P10",
+      "stage_at_report": "repair",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P10_0843_小时回执.json"
     }
   ],
   "daily_native_budget_authorizations": [
