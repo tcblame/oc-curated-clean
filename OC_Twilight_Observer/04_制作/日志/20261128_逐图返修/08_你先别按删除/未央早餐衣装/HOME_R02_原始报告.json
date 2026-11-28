@@ -1,0 +1,100 @@
+{
+  "context_id": "6b0ab16c-d854-83ea-8669-7a32ce940032",
+  "opened_image": true,
+  "opened_at": "2026-11-28T10:48:25Z",
+  "reviewed_at": "2026-11-28T10:48:55Z",
+  "read_evidence": [
+    {
+      "tool": "functions.exec / exec_command",
+      "receipt": "chunk 589df4：读取验收 JSON 及发束补充；SHA256 与指定一致，当前图 1024×1536，批准图 3840×2160。"
+    },
+    {
+      "tool": "functions.exec / view_image",
+      "receipt": "返回两张可见图像：白底居中单人全身衣装图，及同一角色正侧背三视图；均实际目视阅读，opened_at 为首轮全图打开后取得的 UTC 时间。"
+    },
+    {
+      "tool": "functions.exec / exec_command + view_image",
+      "receipt": "chunk b721a1、48522a：分别由当前 PNG 裁切右侧发束、两手局部再打开，核实封闭的白色负形、向上回钩和空手。"
+    }
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "image_version": "v001",
+  "image_sha256": "2ca9b3babda17fe2cd280752ddbcae8d44e863525dccb406dfa07950a336a2be",
+  "focus": "anatomy_position",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "白底单幅，居中一名女性正面站立；发顶至左右鞋底均完整可见，双臂放松垂下，两手空，左右脚分开而不交叉。",
+    "黑发、琥珀色眼、脸型及身形比例与批准身份一致；金色星夹和高束根都在。米白绞花针织开衫及内搭、深灰长裤、左右浅灰袜和同款浅米色室内拖鞋可区分。",
+    "右侧马尾整体方向向下，但外缘可见分离又合拢的深色发丝、贯穿白底的长形负空间，以及低处两支方向不同的末端。",
+    "没有文字、气泡、分格、道具或其他人物。批准图的三视图版式、领结格裙与长黑袜鞋没有出现在当前图。"
+  ],
+  "issues": [
+    {
+      "category": "identity_outfit",
+      "location": "画面右侧马尾中段，约 x618–666、y166–265（左上为原点）",
+      "observation": "主束与右外弧深色发丝在上下两端接合，围出明显的细长透白闭环。白部与背景同色，边界闭合，不是高光或开放轮廓凹口。"
+    },
+    {
+      "category": "identity_outfit",
+      "location": "画面右肩外的马尾末段，约 x637–693、y350–438",
+      "observation": "主束低处有一个向下尾尖；其右上另有独立可辨的宽发束外拐并翻成右上回钩，明显不是单一向下收窄，也不是一根短细毛。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "脸、身形、星夹和高束根是否失配，或四样衣装是否有缺失和颜色混淆？",
+      "location": "头脸、全身、双足",
+      "observation": "身份锚点一致，居家针织、深灰裤、浅灰双袜、浅米同款拖鞋齐备且颜色可分。",
+      "result": "pass"
+    },
+    {
+      "question": "是否漏裁鞋底或发顶、双脚交叉、空手站姿或肢体连接有明显硬伤？",
+      "location": "头顶、手腕和双手、双腿及鞋底",
+      "observation": "上、下有白边，双鞋底完整，双腿脚分立；两手局部显示手指自然屈放，并无握物或明显多肢缺肢。",
+      "result": "pass"
+    },
+    {
+      "question": "逐字文字应为无，是否存在可读字或图标式文字？",
+      "location": "画面及服装配件",
+      "observation": "无可读文字，星形发夹与开衫小扣眼均非文字。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有气泡、读序负担、分格、其他人或道具？",
+      "location": "全图含背景",
+      "observation": "干净单幅白底，仅有该人物和其穿戴物。",
+      "result": "pass"
+    },
+    {
+      "question": "有无批准三视图制服或多视角版式被带入居家图？",
+      "location": "全身、背景",
+      "observation": "当前是单人居家站姿和衣装；没有继承领结、格裙、长黑袜、制服鞋或三视图版式。",
+      "result": "pass"
+    },
+    {
+      "question": "右侧中段的白形是高光或开放缺口，还是外侧发丝封闭的透白长环？",
+      "location": "右侧马尾中段外缘",
+      "observation": "裁切显示外弧发丝与主束上下相连，白色负形明显闭合；并非高光。参考图相似开口不作为豁免。",
+      "result": "fail"
+    },
+    {
+      "question": "末端是否只有单个向下收窄的尾尖，右侧翘起是否只是一根细毛？",
+      "location": "右肩外马尾末段",
+      "observation": "低处下向细尖与右外上翘卷曲分别可见，回钩较宽且突出。参考图的卷翘不作为豁免。",
+      "result": "fail"
+    }
+  ],
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}
