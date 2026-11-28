@@ -1,0 +1,90 @@
+{
+  "context_id": "6b0ab1d0-ef00-83ea-8d84-893c572e3019",
+  "opened_image": true,
+  "opened_at": "2026-11-28T10:50:06Z",
+  "reviewed_at": "2026-11-28T10:50:30Z",
+  "read_evidence": [
+    {
+      "tool": "functions.exec / tools.view_image",
+      "receipt": "分别返回完整 PNG 图像：当前 1024×1536 白底单人全身；批准基准 3840×2160 白底正/侧/背三视图。"
+    },
+    {
+      "tool": "functions.exec / tools.exec_command",
+      "receipt": "cat 返回 JSON 原验收及发束补充；identify 核对两张 PNG 尺寸，sha256sum 核对当前 v002 匹配指定哈希；date -u 于两图显示后确认 UTC。"
+    }
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "image_version": "v002",
+  "image_sha256": "af77a91c2f257de26fe14b8834b385c141410de4c8b62258eaa67b483194439e",
+  "focus": "exact_text",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "当前图是一张白底单人正面全身立绘。黑发从金星夹旁高扎，经画面右侧整束下垂，肩外最终收成一个细尖。",
+    "人物金棕瞳、轻微微笑，浅米白针织与深灰长裤，灰袜和米色鞋之间界线清楚，手臂自然落下。无字、气泡和分格。",
+    "批准图左侧的正面参考存在明显透白外缘长环和独立上钩；当前图中段与尾部未见同型结构；扎束顶部一小片透白与上述两处不是同一位置、同一结构。"
+  ],
+  "issues": [],
+  "challenge_checks": [
+    {
+      "question": "右缘中段是否有外侧发丝封闭明显透白长环？",
+      "location": "画面右侧马尾中段，约 x=605–674, y=155–390",
+      "observation": "深发主体连贯；内部线条是深灰光泽与发流，白底一直在外缘以外。星饰上方束根小透白弧不在中段，非被禁长环。",
+      "result": "pass"
+    },
+    {
+      "question": "尾端是否另有独立醒目的向上回钩？",
+      "location": "画面右肩外，约 x=630–655, y=388–446",
+      "observation": "主束收窄到单一下垂尖，极末端略向右弯但仍向下；没有另分一股向上开叉回钩。",
+      "result": "pass"
+    },
+    {
+      "question": "脸、体型、高扎束根和金色星夹是否仍可对上批准身份？",
+      "location": "上半图头部及全身轮廓",
+      "observation": "对照批准图左侧正面，黑色斜分刘海、两侧贴脸发片、琥珀双眼、微笑下颌、纤细整体比例及高束根处金色多面星形饰物相符。",
+      "result": "pass"
+    },
+    {
+      "question": "衣装颜色和各件是否分得开？",
+      "location": "领口、躯干、两腿脚踝及两鞋",
+      "observation": "米白绞花针织开衫叠浅色圆领；深灰直长裤；双踝露出浅灰短袜；两只同款米色室内拖鞋，各层颜色与边界清楚。",
+      "result": "pass"
+    },
+    {
+      "question": "手是否持物、畸变或被裁；脚是否交叉、全身是否出框？",
+      "location": "两袖口下方、画面上下边缘及鞋底",
+      "observation": "双手空、在体侧自然垂下，手指轻曲且无明显结构异常；双脚各自朝前并分开，头顶与双鞋底轮廓均有白边。",
+      "result": "pass"
+    },
+    {
+      "question": "是否含任何可读字符、标题、标识、签名或水印？",
+      "location": "由上到下查留白、发饰、针织门襟、裤腿/袜鞋与角落",
+      "observation": "未见文字、数字与水印；金色图形是星夹；门襟底部孤立短直线位于衣物结构内，对应钮孔/针织细节，不成文字。",
+      "result": "pass"
+    },
+    {
+      "question": "是否有气泡、拟声、阅读顺序、道具或分格？",
+      "location": "整幅白底、人物及双手周边",
+      "observation": "没有文字容器、指向尾巴、分格线、道具或第二人，因而无阅读顺序问题。",
+      "result": "pass"
+    },
+    {
+      "question": "是否回归原制服、原三视图版式或照搬参考站姿？",
+      "location": "胸前、腰腿与全图构图",
+      "observation": "没有制服红结、翻领衬衫、蓝格裙、黑长袜或棕乐福鞋；单正面图，手臂较参考正面更贴身，手自然弯曲下垂而不外展摊开。",
+      "result": "pass"
+    }
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}
