@@ -1,0 +1,79 @@
+{
+  "context_id": "6b0a78e7-a778-83ea-a03b-7f1b6dea1034",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "opened_image": true,
+  "opened_at": "2026-11-28T06:47:08Z",
+  "reviewed_at": "2026-11-28T06:47:34Z",
+  "version": "v002",
+  "sha256": "e1d02f9bed277fc679c65d13bdfa155340e8099a2ac9d36d40370da604b6ffeb",
+  "focus": "identity_outfit",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "image_tool_receipts": [
+    {
+      "tool": "functions.exec → tools.view_image",
+      "path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/02_友人推车衣装_v002.png",
+      "opened_at": "2026-11-28T06:47:08Z",
+      "receipt": "Script completed (1.2s); returned image_url and displayed full 1024×1536 PNG; paired time/hash command chunk 8a2d0e."
+    },
+    {
+      "tool": "functions.exec → tools.view_image",
+      "path": "/workspace/scratch/4456b5005361/count_again_1124/snapshot_c24630b/精选作品/N20261121_025.png",
+      "opened_at": "2026-11-28T06:47:11Z",
+      "receipt": "Script completed (1.2s); returned image_url and displayed full 1024×1536 three-panel PNG; paired time command chunk cacb5c."
+    }
+  ],
+  "acceptance_path": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_10/02_友人推车衣装_验收.json",
+  "observations": [
+    "在开参考前独立看当前全图：暖灰素底上只有一人，从头顶到双鞋底均未裁切；身子近正面、脸朝画左约四分之三侧，双手垂放，双脚有接地影。",
+    "当前灰紫短波波明显斜分，颊侧发束到下颌，耳侧露出一耳；紫灰眼、细鼻、微笑、小而柔和的下颌，与 N025 仅右侧女孩的发型和面部特征可对应。镜头与表情不同，不能要求轮廓逐像素一致。",
+    "当前头顶约 y136、下颌 y344、鞋底 y1440，约 6.3 头身；N025 中格右侧头顶约 y621、下颌约 y695、鞋底约 y1074，约 6.1 头身。仅凭同为 1024×1536 的展示图估算可见垂直比例，不是规格；参考更偏侧面且人物较小，当前微转头，发顶蓬松、下颌定位、鞋厚及视角均影响读数，未见显著比例漂移。",
+    "灰紫拉链立领薄风衣有松紧袖口和下摆，内露浅色领；深色直筒长裤、双白短袜、同款深灰低帮系带鞋可分辨。鞋侧有同色结构拼片但未见字标或独立可辨商标。",
+    "两手与身体轮廓可分，末节有自然叠挡但能辨轮廓，双手未持物；两只白袜和鞋均清楚，鞋底轮廓完整而非要求展示底面。",
+    "上下边缘及整幅留白未见任何文字、拟声、气泡、尾巴、道具或其他人物；仅素色底与接地影。未沿用参考开衫、裙装、靴、走廊或参考侧对站姿。"
+  ],
+  "outcome": "pass",
+  "challenge_checks": [
+    {
+      "question": "是否只是同色短发，斜分、齐颌与脸型其实不符？",
+      "location": "当前 y136–345；N025 仅画右，重点第三格脸和中格侧脸",
+      "observation": "当前颌侧前发束、斜分、紫灰眼与小圆尖下颌可对应；近正面转头使露眼与侧面不同，不见反证。",
+      "result": "pass"
+    },
+    {
+      "question": "当前是否显著拉长到不同头身？",
+      "location": "当前整身；N025 中格右侧站姿",
+      "observation": "当前约 6.3，参考约 6.1；为头顶、下颌、鞋底的近似像素估计，混合视角和鞋厚下差值不足以认定漂移。",
+      "result": "pass"
+    },
+    {
+      "question": "裤脚是否遮掉一只白袜，鞋带或鞋片是否构成明显商标？",
+      "location": "全图底部两脚",
+      "observation": "双侧白短袜均有完整可辨露段，鞋侧仅见低对比拼接线，无可识别文字或独立标识。",
+      "result": "pass"
+    },
+    {
+      "question": "是否截脚、悬脚、藏手或夹持物件？",
+      "location": "左右袖口至指尖及两只鞋底",
+      "observation": "手均自然垂且空，两足鞋底可见完整外轮廓，接地影连续，鞋口不遮没袜子。",
+      "result": "pass"
+    },
+    {
+      "question": "是否残留旧衣、场景、人物、文字或漏读气泡？",
+      "location": "全图四缘、人物轮廓区及留白",
+      "observation": "没有字、泡或阅读路径，也无道具、参考走廊、第二人和旧外衣裙靴。",
+      "result": "pass"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "kb_used": false
+}
