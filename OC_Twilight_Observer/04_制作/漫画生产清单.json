@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:23:49.845Z",
+  "updated_at": "2026-11-28T13:47:37.768Z",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -16719,10 +16719,10 @@
       "story_id": "DS20261126-06",
       "page": 8,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -16801,8 +16801,33 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-06-P08-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "a0634e0ae885da74ed827d231ab5ad78be3101c2deb2206dcdc266c3acd3cdde",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-06-P08_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "5711118deccd1b8d3f143fc819e2fefc368b73be148f0f9f5b7b31ab25206b88",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-06-P08-INITIAL-R01-01",
+            "DS20261126-06-P08-INITIAL-R01-02",
+            "DS20261126-06-P08-INITIAL-R01-03"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-06-P08_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-06-P08_Prompt.txt",
+          "budget_id": "DS20261126-06-P08",
+          "started_at": "2026-11-28T13:19:29.656Z",
+          "completed_at": "2026-11-28T13:20:21.410Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-06-P08_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-06-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -16810,9 +16835,9 @@
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "a0634e0ae885da74ed827d231ab5ad78be3101c2deb2206dcdc266c3acd3cdde",
-        "bytes": 2244952,
-        "origin_tool_file": "exec-6f5c05ff-6bc2-4c83-9e1e-abd613ae6d84.png"
+        "sha256": "5711118deccd1b8d3f143fc819e2fefc368b73be148f0f9f5b7b31ab25206b88",
+        "bytes": 2174453,
+        "origin_tool_file": "exec-2ecbecc8-61eb-42dd-9143-76efbd574f85.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -16830,7 +16855,9 @@
         "current_version": "v001",
         "current_sha256": "a0634e0ae885da74ed827d231ab5ad78be3101c2deb2206dcdc266c3acd3cdde",
         "budget_id": "DS20261126-06-P08",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "5711118deccd1b8d3f143fc819e2fefc368b73be148f0f9f5b7b31ab25206b88"
       },
       "legacy_review_evidence_history": [
         {
@@ -21323,10 +21350,10 @@
       "story_id": "DS20261126-09",
       "page": 5,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -21421,18 +21448,45 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-09-P05-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "58f221663db51f460774b6267ea0926958b48c311b4316e04517d2e89611f592",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-09-P05_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "8617fd28b92d198ca343d8fcabd78614aca1194367f3d7b92b6b5fa033c91d4a",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-09-P05-INITIAL-R01-01",
+            "DS20261126-09-P05-INITIAL-R01-02",
+            "DS20261126-09-P05-INITIAL-R01-03",
+            "DS20261126-09-P05-INITIAL-R01-04",
+            "DS20261126-09-P05-INITIAL-R01-05"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-09-P05_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-09-P05_Prompt.txt",
+          "budget_id": "DS20261126-09-P05",
+          "started_at": "2026-11-28T13:29:59.163Z",
+          "completed_at": "2026-11-28T13:31:05.294Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-09-P05_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-09-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "budget_scope": "image",
       "release_eligible": false,
-      "width": 1024,
-      "height": 1536,
+      "width": 1261,
+      "height": 1247,
       "identity": {
-        "sha256": "58f221663db51f460774b6267ea0926958b48c311b4316e04517d2e89611f592",
-        "bytes": 2691520,
-        "origin_tool_file": "exec-4e7e9ac2-1bff-41c3-bea4-f3f2507352b6.png"
+        "sha256": "8617fd28b92d198ca343d8fcabd78614aca1194367f3d7b92b6b5fa033c91d4a",
+        "bytes": 2620487,
+        "origin_tool_file": "exec-aef783da-a2ae-4b2b-ae11-984a0561a8c0.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -21450,7 +21504,9 @@
         "current_version": "v001",
         "current_sha256": "58f221663db51f460774b6267ea0926958b48c311b4316e04517d2e89611f592",
         "budget_id": "DS20261126-09-P05",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "8617fd28b92d198ca343d8fcabd78614aca1194367f3d7b92b6b5fa033c91d4a"
       },
       "legacy_review_evidence_history": [
         {
@@ -21665,10 +21721,10 @@
       "story_id": "DS20261126-09",
       "page": 7,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -21755,18 +21811,44 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-09-P07-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "9a039220cbf796539b351f716db938e33ef9c7308dea6653b674f41a72c50cc0",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-09-P07_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "8d431669ccbf71a3871dab8a7497caf87e55079af488f9f71545230b20bb8930",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-09-P07-INITIAL-R01-01",
+            "DS20261126-09-P07-INITIAL-R01-02",
+            "DS20261126-09-P07-INITIAL-R01-03",
+            "DS20261126-09-P07-INITIAL-R01-04"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-09-P07_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-09-P07_Prompt.txt",
+          "budget_id": "DS20261126-09-P07",
+          "started_at": "2026-11-28T13:31:06.467Z",
+          "completed_at": "2026-11-28T13:32:07.136Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-09-P07_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-09-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "budget_scope": "image",
       "release_eligible": false,
-      "width": 1024,
-      "height": 1536,
+      "width": 1199,
+      "height": 1312,
       "identity": {
-        "sha256": "9a039220cbf796539b351f716db938e33ef9c7308dea6653b674f41a72c50cc0",
-        "bytes": 2127359,
-        "origin_tool_file": "exec-78f18be7-31c4-43d5-bc57-eee17b05808c.png"
+        "sha256": "8d431669ccbf71a3871dab8a7497caf87e55079af488f9f71545230b20bb8930",
+        "bytes": 2172067,
+        "origin_tool_file": "exec-ad75f87d-9043-40fd-9ba6-8d152506a5e6.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -21784,7 +21866,9 @@
         "current_version": "v001",
         "current_sha256": "9a039220cbf796539b351f716db938e33ef9c7308dea6653b674f41a72c50cc0",
         "budget_id": "DS20261126-09-P07",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "8d431669ccbf71a3871dab8a7497caf87e55079af488f9f71545230b20bb8930"
       },
       "legacy_review_evidence_history": [
         {
@@ -26459,10 +26543,10 @@
       "story_id": "DS20261126-03",
       "page": 5,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -26557,18 +26641,45 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-03-P05-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "e87a9b446a8e9dcde5f93a17cc6de380efa4094e0b81c8f79de23f30622c584a",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-03-P05_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "fe4e360218417311d51931731eab601aef34378bbd2dca3d79f21058a437f578",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-03-P05-INITIAL-R01-01",
+            "DS20261126-03-P05-INITIAL-R01-02",
+            "DS20261126-03-P05-INITIAL-R01-03",
+            "DS20261126-03-P05-INITIAL-R01-04",
+            "DS20261126-03-P05-INITIAL-R01-05"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-P05_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-P05_Prompt.txt",
+          "budget_id": "DS20261126-03-P05",
+          "started_at": "2026-11-28T13:18:32.172Z",
+          "completed_at": "2026-11-28T13:19:28.390Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-P05_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-03-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
       "release_eligible": false,
-      "width": 1024,
-      "height": 1536,
+      "width": 1312,
+      "height": 1199,
       "identity": {
-        "sha256": "e87a9b446a8e9dcde5f93a17cc6de380efa4094e0b81c8f79de23f30622c584a",
-        "bytes": 2633228,
-        "origin_tool_file": "exec-0ac0e66a-66bb-484e-80f0-698e0d88f005.png"
+        "sha256": "fe4e360218417311d51931731eab601aef34378bbd2dca3d79f21058a437f578",
+        "bytes": 2520571,
+        "origin_tool_file": "exec-200c3799-7361-41c4-be7a-19e32ae48d52.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -26586,7 +26697,9 @@
         "current_version": "v001",
         "current_sha256": "e87a9b446a8e9dcde5f93a17cc6de380efa4094e0b81c8f79de23f30622c584a",
         "budget_id": "DS20261126-03-P05",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "fe4e360218417311d51931731eab601aef34378bbd2dca3d79f21058a437f578"
       },
       "legacy_review_evidence_history": [
         {
@@ -30896,10 +31009,10 @@
       "story_id": "DS20261126-07",
       "page": 2,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -30986,18 +31099,44 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-07-P02-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "a880faca8c4ed8689c39b7d36dd3da55eb51885185a0285700a0119e769a4b57",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-07-P02_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "d1b25846afd8fddf43d113a1eceeaa3bada508310eb4286682b4fb056cf9e82c",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-07-P02-INITIAL-R01-01",
+            "DS20261126-07-P02-INITIAL-R01-02",
+            "DS20261126-07-P02-INITIAL-R01-03",
+            "DS20261126-07-P02-INITIAL-R01-04"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P02_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P02_Prompt.txt",
+          "budget_id": "DS20261126-07-P02",
+          "started_at": "2026-11-28T13:20:22.643Z",
+          "completed_at": "2026-11-28T13:21:17.201Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P02_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-07-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
       "release_eligible": false,
-      "width": 1024,
-      "height": 1536,
+      "width": 1536,
+      "height": 1024,
       "identity": {
-        "sha256": "a880faca8c4ed8689c39b7d36dd3da55eb51885185a0285700a0119e769a4b57",
-        "bytes": 2607083,
-        "origin_tool_file": "exec-006f0c92-8c7f-4609-bbb6-3490f8ad6413.png"
+        "sha256": "d1b25846afd8fddf43d113a1eceeaa3bada508310eb4286682b4fb056cf9e82c",
+        "bytes": 2564724,
+        "origin_tool_file": "exec-ac5ecb7d-0236-4f4f-a737-48dbda75a32b.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -31015,7 +31154,9 @@
         "current_version": "v001",
         "current_sha256": "a880faca8c4ed8689c39b7d36dd3da55eb51885185a0285700a0119e769a4b57",
         "budget_id": "DS20261126-07-P02",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "d1b25846afd8fddf43d113a1eceeaa3bada508310eb4286682b4fb056cf9e82c"
       },
       "legacy_review_evidence_history": [
         {
@@ -31138,10 +31279,10 @@
       "story_id": "DS20261126-07",
       "page": 3,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -31236,18 +31377,45 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-07-P03-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "9fdd52efbb18e34b38069e7e54ce84862dee3ec02880a858485f0066111e864a",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-07-P03_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "c26f72132f5ee70655cc8c1a9fa609668263255a6f68de15532e5584a84356a8",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-07-P03-INITIAL-R01-01",
+            "DS20261126-07-P03-INITIAL-R01-02",
+            "DS20261126-07-P03-INITIAL-R01-03",
+            "DS20261126-07-P03-INITIAL-R01-04",
+            "DS20261126-07-P03-INITIAL-R01-06"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P03_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P03_Prompt.txt",
+          "budget_id": "DS20261126-07-P03",
+          "started_at": "2026-11-28T13:21:18.409Z",
+          "completed_at": "2026-11-28T13:23:49.545Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P03_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-07-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
       "release_eligible": false,
-      "width": 1024,
-      "height": 1536,
+      "width": 1199,
+      "height": 1312,
       "identity": {
-        "sha256": "9fdd52efbb18e34b38069e7e54ce84862dee3ec02880a858485f0066111e864a",
-        "bytes": 2645922,
-        "origin_tool_file": "exec-75b31535-2f34-4afa-9c98-5b8c755083ef.png"
+        "sha256": "c26f72132f5ee70655cc8c1a9fa609668263255a6f68de15532e5584a84356a8",
+        "bytes": 2599438,
+        "origin_tool_file": "exec-0c060999-1fae-4ed6-a66a-ec814631374f.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -31265,7 +31433,9 @@
         "current_version": "v001",
         "current_sha256": "9fdd52efbb18e34b38069e7e54ce84862dee3ec02880a858485f0066111e864a",
         "budget_id": "DS20261126-07-P03",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "c26f72132f5ee70655cc8c1a9fa609668263255a6f68de15532e5584a84356a8"
       },
       "legacy_review_evidence_history": [
         {
@@ -31441,10 +31611,10 @@
       "story_id": "DS20261126-07",
       "page": 4,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -31531,18 +31701,44 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-07-P04-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "131167a00d237c809a618add5b7c22e7f9bb31cd6eddb1f933b3192b5b85c7d3",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-07-P04_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "7cdadcd34c9ee4a58a7bdba0702003c05cbd7b98769d662a2686036c50f2e9aa",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-07-P04-INITIAL-R01-01",
+            "DS20261126-07-P04-INITIAL-R01-02",
+            "DS20261126-07-P04-INITIAL-R01-03",
+            "DS20261126-07-P04-INITIAL-R01-04"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P04_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P04_Prompt.txt",
+          "budget_id": "DS20261126-07-P04",
+          "started_at": "2026-11-28T13:24:00.831Z",
+          "completed_at": "2026-11-28T13:26:24.582Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P04_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-07-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
       "release_eligible": false,
-      "width": 1024,
-      "height": 1536,
+      "width": 1199,
+      "height": 1312,
       "identity": {
-        "sha256": "131167a00d237c809a618add5b7c22e7f9bb31cd6eddb1f933b3192b5b85c7d3",
-        "bytes": 2376984,
-        "origin_tool_file": "exec-62131154-c98d-40a1-9459-159a6130d7ac.png"
+        "sha256": "7cdadcd34c9ee4a58a7bdba0702003c05cbd7b98769d662a2686036c50f2e9aa",
+        "bytes": 2458146,
+        "origin_tool_file": "exec-461db14f-332c-43e8-a4b8-584e9d3bc1c6.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -31560,7 +31756,9 @@
         "current_version": "v001",
         "current_sha256": "131167a00d237c809a618add5b7c22e7f9bb31cd6eddb1f933b3192b5b85c7d3",
         "budget_id": "DS20261126-07-P04",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "7cdadcd34c9ee4a58a7bdba0702003c05cbd7b98769d662a2686036c50f2e9aa"
       },
       "legacy_review_evidence_history": [
         {
@@ -31697,10 +31895,10 @@
       "story_id": "DS20261126-07",
       "page": 5,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -31779,18 +31977,43 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-07-P05-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "ee5fb7a3f79de6234f357f5fea25d7511db5b7d1bcb7e016302bfbaa9ca470aa",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-07-P05_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "0c7618bcdc79819879a564116df377bc8eb9995abefc577e133b0d3037686545",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-07-P05-INITIAL-R01-01",
+            "DS20261126-07-P05-INITIAL-R01-02",
+            "DS20261126-07-P05-INITIAL-R01-03"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P05_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P05_Prompt.txt",
+          "budget_id": "DS20261126-07-P05",
+          "started_at": "2026-11-28T13:26:25.834Z",
+          "completed_at": "2026-11-28T13:27:30.018Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P05_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-07-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
       "release_eligible": false,
-      "width": 1024,
-      "height": 1536,
+      "width": 1199,
+      "height": 1312,
       "identity": {
-        "sha256": "ee5fb7a3f79de6234f357f5fea25d7511db5b7d1bcb7e016302bfbaa9ca470aa",
-        "bytes": 2511875,
-        "origin_tool_file": "exec-1de4a617-15f1-4c28-b833-be076d9f2944.png"
+        "sha256": "0c7618bcdc79819879a564116df377bc8eb9995abefc577e133b0d3037686545",
+        "bytes": 2496310,
+        "origin_tool_file": "exec-68842a88-9c84-4b57-987b-a404fdf28875.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -31808,7 +32031,9 @@
         "current_version": "v001",
         "current_sha256": "ee5fb7a3f79de6234f357f5fea25d7511db5b7d1bcb7e016302bfbaa9ca470aa",
         "budget_id": "DS20261126-07-P05",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "0c7618bcdc79819879a564116df377bc8eb9995abefc577e133b0d3037686545"
       },
       "legacy_review_evidence_history": [
         {
@@ -31934,10 +32159,10 @@
       "story_id": "DS20261126-07",
       "page": 6,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -32016,18 +32241,43 @@
           }
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-07-P06-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "ae24ebfe9072bb124abd6ff29ea4ee95379270cb8196c54fb2a483d3536c77af",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-07-P06_R01_重新实读.json",
+          "output_version": "v002",
+          "output_sha256": "0b053d725c615aca933606c8a34d34df83e5700532a7cee23735b9c5c79ede73",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-07-P06-INITIAL-R01-01",
+            "DS20261126-07-P06-INITIAL-R01-02",
+            "DS20261126-07-P06-INITIAL-R01-03"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P06_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P06_Prompt.txt",
+          "budget_id": "DS20261126-07-P06",
+          "started_at": "2026-11-28T13:27:31.503Z",
+          "completed_at": "2026-11-28T13:29:57.632Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-07-P06_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后再统一开图复审。",
       "budget_id": "DS20261126-07-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
       "release_eligible": false,
-      "width": 1024,
-      "height": 1536,
+      "width": 1199,
+      "height": 1312,
       "identity": {
-        "sha256": "ae24ebfe9072bb124abd6ff29ea4ee95379270cb8196c54fb2a483d3536c77af",
-        "bytes": 2597819,
-        "origin_tool_file": "exec-b601d8e6-9bfb-410e-9829-f0e0442ce3a6.png"
+        "sha256": "0b053d725c615aca933606c8a34d34df83e5700532a7cee23735b9c5c79ede73",
+        "bytes": 2666866,
+        "origin_tool_file": "exec-3fb1851f-9961-4f8e-a6f3-c41701c2ef5d.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -32045,7 +32295,9 @@
         "current_version": "v001",
         "current_sha256": "ae24ebfe9072bb124abd6ff29ea4ee95379270cb8196c54fb2a483d3536c77af",
         "budget_id": "DS20261126-07-P06",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "0b053d725c615aca933606c8a34d34df83e5700532a7cee23735b9c5c79ede73"
       },
       "legacy_review_evidence_history": [
         {
