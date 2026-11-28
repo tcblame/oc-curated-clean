@@ -1,0 +1,72 @@
+{
+  "context_id": "6b0a9467-cdc0-83ea-9078-da0ca4c7a01d",
+  "opened_image": true,
+  "opened_at": "2026-11-28T08:44:28Z",
+  "reviewed_at": "2026-11-28T08:45:14Z",
+  "version": "v004",
+  "sha256": "b8dab52791e1a99fbdcc7d3c094b2011cb3b4ea3392d6ad542ff45d8841f8631",
+  "history_inherited": true,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "focus": "anatomy_position",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "身份衣装：P1–P3 未央黑发、发根金星、高马尾顺重力向下，露眼时为琥珀色；奶油麻花针织开衫、浅衬衫与深蓝裙，未继承红结。朋友为短紫发、深西装外套、浅衬衫、深百褶裙，P1 可见白袜灰白系带鞋。P4 以奶油针织袖保持未央归属。",
+    "P1 未央在画左第一排伏桌拆紫袋、鼻前有粉，画右朋友沿讲台方向走来，右手捏着金属头向上的 U 盘。右窗、黑板、讲台和前排桌与空景一致。",
+    "P2 未央闭眼偏头、微张嘴，左手向右（画内）递开口向上并朝外的紫袋，右手悬在身前，两侧袖口归属清楚。",
+    "P3 左侧未央抬眼看右侧朋友；朋友右侧深色衣袖通到掌背和手指，指腹压到低矮盘体，银色接头和深色本体沿桌面铺平，有贴桌投影；紫袋、U盘之间未被其他物件占据。以同桌面平面和同景手掌作尺度，读为约一掌空隙。",
+    "P4 未央左手持手机，右手食指点播放，线从底端接入手机，带银色接头的深色 U 盘仍在桌面右上、与手机分立。",
+    "逐字：P1「你几岁？」；P2「十七，花季少女。」「吃吗？」「不吃。你帮我听个东西。」；P3「录砸了。」「传你手机了，听最后三分钟。」；P4「广播稿_最终版_真的最终版_修改版」，界面换行拆开第三段“最终版”，不改变字串。",
+    "阅读：四格按左至右、上至下；P1 一泡指向画右短发友人头缘；P2 上两泡向未央发侧，第三泡向朋友脸前；P3 两泡从上至下都向画右紫发头缘，与手在不同区域。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "递袋是否是未央左手？",
+      "location": "P2 x718–882 y518–699（原图）",
+      "observation": "从人物自身左肩沿画内右方奶油袖、腕到握袋的指节，开口朝外，另一手在身前。",
+      "result": "pass"
+    },
+    {
+      "question": "朋友右手是否与平放触桌的盘连续，最近端距紫袋约一掌？",
+      "location": "P3 x10–505 y1330–1505（原图）",
+      "observation": "画右深衣袖连续到腕手掌背，手指压盘体；盘体厚度较薄，银接头与深色外壳平铺且下缘贴桌见接触阴影。以袋右外缘至盘左银端的同景桌面空当、对照有缩短的右掌尺度，读为约一掌宽量级，未用固定像素阈值。",
+      "result": "pass"
+    },
+    {
+      "question": "是否为同一 U盘延续，且不同于手机？",
+      "location": "P3桌面至P4右上角",
+      "observation": "深色圆角盘体与凸出的银色USB接头连续；P4右上单独躺放，右手实际触手机播放按键。",
+      "result": "pass"
+    },
+    {
+      "question": "本页原字与气泡阅读是否有遗漏、错序或尾指手？",
+      "location": "全页文字区",
+      "observation": "六句及文件名逐字对应；P2和P3均自上而下，P3两尾指向友人可见头缘。",
+      "result": "pass"
+    },
+    {
+      "question": "是否错误继承红结、旧站姿或调换教室动线？",
+      "location": "P1–P3",
+      "observation": "未央未戴红结，服装件和右窗/前排桌/讲台布局符合批准作用范围。",
+      "result": "pass"
+    }
+  ],
+  "issues": [],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "method": "view_image 原尺寸全页直视、逐格逐字对照验收表；对比批准身份图及三张衣装/空景参考；P3在同一桌面以景深、掌宽、投影接触及指腕连线判断，P4核前后物件连续。",
+  "tool_receipts": [
+    "2026-11-28T08:44:28Z shell: sha256sum / identify / cat / printenv，退出0，PNG 1024×1536；打开时间为相邻 UTC 取样。",
+    "view_image(P01_MAIN_v004.png) 成功，回执呈现完整四格；view_image(weiyang4k.png) 成功，三视图可见。",
+    "三张 DS09 原图的 view_image 成功返回但一次转发触及输出上限；随后使用三张原图缩览拼版并经 view_image 成功呈现，确认衣装和空景。"
+  ]
+}
