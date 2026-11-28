@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import hashlib
 import json
 from pathlib import Path
@@ -7,6 +9,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from 漫画生产清单 import main, staged_gate
 from 漫画提示词留档 import FACT_NAME, MANIFEST_PATH, prompt_archive_gate
 
 
@@ -31,7 +34,7 @@ class PromptArchiveTests(unittest.TestCase):
         self.facts = self.root / self.story_dir / FACT_NAME
         self.facts.write_text('{"state":"failed","attempt":1}\n')
         self.image = {"image_id": "P", "story_id": "story", "dot_reviews": [], "dot_repairs": []}
-        self.data = {"stories": [{"story_id": "story", "source_story": str(self.story_dir / "DS.md")}],
+        self.data = {"schema_version": 1, "stories": [{"story_id": "story", "source_story": str(self.story_dir / "DS.md")}],
                      "images": [self.image], "issues": []}
         self.manifest = self.root / MANIFEST_PATH
         self.manifest.parent.mkdir(parents=True)
@@ -251,6 +254,20 @@ class PromptArchiveTests(unittest.TestCase):
         self.assertTrue(any("两版图" in e for e in self.audit(view="work", image_id="P", candidate=repair)[0]))
         repair["prompt_change"]["edits"][0]["changed_approach"] = "换侧面并分开两手。"
         self.assertEqual(self.audit(view="work", image_id="P", candidate=repair)[0], [])
+
+    def test_stale_manifest_cannot_erase_new_release_baseline(self):
+        del self.data["daily_production_policy"]["prompt_archive"]
+        self.save()
+        self.git("add", str(self.manifest))
+        self.assertTrue(any("提示词基线" in error for error in staged_gate(self.data, self.root)))
+
+    def test_null_plan_cannot_pass_as_empty_remote_archive(self):
+        candidate = self.root / "request.json"
+        candidate.write_text("null")
+        with redirect_stdout(StringIO()) as output:
+            status = main(["--manifest", str(self.manifest), "--gate", "prompt-plan", "--request", str(candidate), "--image", "P"])
+        self.assertEqual(status, 1)
+        self.assertIn("拟发请求须为 JSON 对象", output.getvalue())
 
     def test_failure_for_new_request_without_timestamp_and_for_rewritten_history(self):
         row = self.start()

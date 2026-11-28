@@ -655,6 +655,12 @@ def staged_gate(data: dict, root: Path) -> list[str]:
         previous = subprocess.run(["git", "show", f"HEAD:{manifest_path}"], cwd=root, capture_output=True)
         if previous.returncode == 0:
             old = json.loads(previous.stdout)
+            old_archive = old.get("daily_production_policy", {}).get("prompt_archive")
+            if old_archive and manifest_path in paths:
+                candidate = subprocess.run(["git", "show", ":" + manifest_path], cwd=root, capture_output=True, check=True)
+                archive = json.loads(candidate.stdout).get("daily_production_policy", {}).get("prompt_archive") or {}
+                if any(archive.get(k) != old_archive.get(k) for k in ("baseline_commit", "effective_at")):
+                    errors.append("暂存清单丢失或重置了既有逐次提示词基线，请合并最新记录")
             old_workflow = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
             wf = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
             if "rounds" in old_workflow and old_workflow.get("cycle_id") == wf.get("cycle_id"):
@@ -748,7 +754,9 @@ def main(argv=None) -> int:
         if not errors:
             try:
                 request = json.loads(args.request.read_text(encoding="utf-8")) if args.gate == "prompt-plan" else None
-                extra, detail = prompt_archive_gate(ROOT, data, view="work" if request is not None else "remote",
+                if args.gate == "prompt-plan" and not isinstance(request, dict):
+                    raise ValueError("拟发请求须为 JSON 对象")
+                extra, detail = prompt_archive_gate(ROOT, data, view="work" if args.gate == "prompt-plan" else "remote",
                     image_id=args.image, story_id=args.story, started_at=args.started_at,
                     local_facts=args.local_facts, candidate=request)
                 errors.extend(extra)
