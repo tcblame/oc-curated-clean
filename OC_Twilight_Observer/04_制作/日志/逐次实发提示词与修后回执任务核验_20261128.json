@@ -1,0 +1,64 @@
+{
+  "observed_at": "2026-11-28T22:07:42+08:00",
+  "repository": "tcblame/oc-curated",
+  "branch": "codex/curated",
+  "rules_commit": "2b6cb7a5a568ef5de486c73fd9855c26023f54cb",
+  "policy_effective_at": "2026-11-28T21:59:57+08:00",
+  "historical_observation": {
+    "commit": "027438a5aeb6fcd4fe1520e7f12d49fd0f32a195",
+    "batch_round": "WEIYANG-20261126-W01-20261128",
+    "due_image_ids_count_in_batch_plan": 66,
+    "evidence": "本次规则启用前的 W01 真实返修提交，单一提交内含 8 份 Prompt.txt 和对应的 8 份原生回执。",
+    "observed_gap": "同一提交汇集多次生成，已有阶段门禁只要求 prompt_path 非空。"
+  },
+  "original_tasks": {
+    "dot": {
+      "characters": 449,
+      "saved_reopened_matches": true,
+      "frequency_before": "1",
+      "frequency_after": "1",
+      "observed_at": "2026-11-28T22:01:34.9799217+08:00",
+      "unit_labels": [],
+      "task": "持续创作未央漫画",
+      "original_reopened_text": "把活动批 DS 写好的十篇正文和分镜做成完整漫画，跨唤醒接续，直到十篇全部验收。每次取 tcblame/oc-curated 的 codex/curated 最新提交，读 OC_Twilight_Observer/04_制作/模板/Dot漫画创作任务补充.md、日更漫画制作与审核.md 和唯一清单，合并本地在途。先出必要参考和全批可生成初稿。每轮完整审完全部应审图，再统一修改问题图，改完立即整批复审，轮末集中提交全部达标图。可在当前会话批量实读。每次实际生成或编辑都立即把该次实发的完整提示词及调用事实单独 Git 提交、推送并回读，包括参考、初稿、返修、4K、失败和在途。回执写清哪张图哪里错、哪句改成什么、为什么、提示词提交号，整批实读后补问题是否解决。同类问题在两版图第二次出现就主动换实质画法再生成。依卡运行 prompts、batch 各阶段和 staged 门禁，按图累计20次、每方案最多五轮返修、终版同版连续三次完整通过。每次报告已做、待做、真实阻塞和恢复条件，继续推进当前批。",
+      "actual_task_list_row": "持续创作未央漫画今天 22:43每小时"
+    },
+    "main": {
+      "id": "weiyang-daily-review",
+      "file_and_scheduler_match": true,
+      "characters": 535,
+      "status": "ACTIVE",
+      "rrule": "FREQ=DAILY;BYHOUR=9;BYMINUTE=0;BYSECOND=0",
+      "other_writing_task": "PAUSED",
+      "observed_at": "2026-11-28T22:01:38.128434+08:00",
+      "original_read_back_text": "负责把活动批 DS 故事推进到整篇漫画最终验收。在 Ubuntu-24.04 的 /mnt/d/th/oc-curated 先预告，核对两级 AGENTS.md，每次取 tcblame/oc-curated 的 codex/curated 最新提交，读取 OC_Twilight_Observer/04_制作/模板/次日逐页复核与4K.md、独立审图轮次卡和唯一清单，接续原批。\n检查上次以来 Dot 的真实运行、在途、逐图审核与 Git。逐次核对参考、初稿、返修、4K、失败的实发全文及其远端提交。查清同类问题第二次出现是否主动换画法，回执是否写明问题位置、实际改句、原因、提交号和修后实读结果。对照十篇初稿先出齐、每轮全审后统一修、立即整批复审、轮末交达标图。确认任务提示词造成偏差就自动修正原任务和操作卡，回读发布版本，跟踪下一次可比自然运行是否生效。\n每轮由一个全新 gpt-6-luna（max）逐张完整复核届期待审图，登记真实凭据，处理到期失败描述。整篇基础页通过 4K 门禁后用官方路线重绘，每次也推送实发全文。逐篇核验十篇 final，全过才让 DS 补原排队批剩余故事，主 Agent 拆分镜。将巡检、改词验证、复核、4K、DS 和实际提交写回原清单。",
+      "sources": [
+        "原 automation.toml",
+        "Windows 调度器 automations 同一 id 的记录"
+      ]
+    }
+  },
+  "verification": {
+    "regression_tests_passed": 63,
+    "git_checks": [
+      "在暂存索引核验文本与事实",
+      "在临时裸远端区分本地、已推、失败、在途、复发和修后实读",
+      "按实际远端 codex/curated 固定提交回读操作卡、规则、清单和工具"
+    ],
+    "deployed_remote_audit": {
+      "commit": "2b6cb7a5a568ef5de486c73fd9855c26023f54cb",
+      "ok": true,
+      "new_prompt_attempts": 0,
+      "errors": []
+    },
+    "official_4k": {
+      "dry_run_mode": "dry-run",
+      "size": "2160x3840",
+      "request_body_digest_matched": true,
+      "mocked_success_and_communication_error_checked": true,
+      "external_image_requests": 0
+    },
+    "production_generation_and_visual_review_performed_by_this_configuration_task": false
+  },
+  "followup": "待下次有实际任务的自然执行，核对触发记录、真实输入和当次推送；遇第二次同类问题再核对主动换词、整批复审和问题结果。"
+}

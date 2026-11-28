@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T21:59:57+08:00",
+  "updated_at": "2026-11-28T22:07:42+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -76160,6 +76160,19 @@
           "cause": "原 Dot 操作卡要求修完一张立即审这一张，远端记录连续完成单页多轮后才转别页。",
           "expected": "至少两张应审图时先全部实读，再统一返修全部可修问题图，修改结束后整批复审，轮末集中提交所有达标图。",
           "next_check": "取读取新操作卡后的首个可比自然运行，核对批次、逐图读图/编辑时间、范围及 Git 提交。未到对应阶段或证据不可读的部分继续待验。"
+        },
+        {
+          "change_id": "dot-actual-image-prompt-per-call-20261128",
+          "status": "pending",
+          "registered_at": "2026-11-28T22:07:42+08:00",
+          "baseline_commit": "027438a5aeb6fcd4fe1520e7f12d49fd0f32a195",
+          "rules_commit": "2b6cb7a5a568ef5de486c73fd9855c26023f54cb",
+          "readback_evidence": "OC_Twilight_Observer/04_制作/日志/逐次实发提示词与修后回执任务核验_20261128.json",
+          "cause": "W01 在一个提交集中同步多次实发提示词；原门禁只能确认路径字段存在。",
+          "expected": "每个真实请求立即单独推送实发全文。复发时主动换实质画法，回执用问题位置、真实旧句/改句、原因、提交号和修后实读结果串起一次返修。",
+          "next_check": "逐次比对原任务实际调用、服务器写入回执、Git 首次发布的全文与请求状态。另核对第二次同类问题和对该版的整批实读；无相应自然样本的部分持续待验证。",
+          "last_scanned_commit": "2b6cb7a5a568ef5de486c73fd9855c26023f54cb",
+          "post_change_prompt_attempts_observed": 0
         }
       ]
     }
