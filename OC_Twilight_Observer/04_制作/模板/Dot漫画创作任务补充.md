@@ -1,37 +1,13 @@
-# Dot既有任务：五轮返修上限与终版三次完整通过
+# Dot 整批制作操作卡
 
-2026-11-27 用户更正。每个独立 image_id（角色、衣装、场景、道具参考和漫画每页）各自最多20次内置imagegen。初稿、返修及失败均计入该图，版本、方案、日期和执行环境不清零。历史每篇20次及共200次由本次用户更正替代。旧原生调用事实.jsonl原样保留，按started的target_id归入该图；调用前还须合并Dot本地未提交事实和在途请求。新事实使用budget_id=image_id、target_id=image_id和本图累计attempt，任务仍绑定story_id。审核本身不消耗生图次数。复用同一文件计零，真实新图先以稳定image_id登记，再取得该图20次额度；4K仍在整篇基础页复核后按原路线重绘，每个4K image_id独立记账。旧DS_TWO_STORIES_20261124的24/24保留。
+每次唤醒，从 tcblame/oc-curated 的 codex/curated 最新提交读取《日更漫画制作与审核》、本卡、《独立审图轮次》和唯一的漫画生产清单.json。合并本地未提交的调用事实、在途请求与对方新增记录，恢复活动批的实际断点。运行期间持续推进当前阶段，到下一次唤醒时接续同一轮。
 
-先通读整批正文、分镜和TaskSpec，列全必要参考与页图；先生成参考，再生成依赖它的全部基础页初稿。首稿阶段只作结果完整性粗看，参考可标为待审后用于首稿。所有可生成初稿齐备或逐项记明真实阻塞后，逐图完成一轮独立完整审核并汇总问题，之后才进入原五轮返修流程。初审可作为该图当前审核批次第一轮，须有真实新上下文、全图读图与版本绑定；初审后暂缓返修至统一初审完成。修图后立即重审适用于返修阶段。
+1. 通读当前十篇的 DS 正文、分镜和 TaskSpec，列齐每篇所有必要参考及基础页。复用合格参考，先生成缺少的参考，再生成全批所有可生成的初稿。待审参考可以用于初稿。只有真实依赖、在途或额度故障可暂缓，逐图写原因、证据和恢复条件。某图解阻后补回相应阶段。
+2. 用漫画生产清单.py 的 `--gate batch --step plan` 核对全批覆盖。初稿齐备后，按《日更漫画制作与审核》的整批轮次格式冻结本轮范围，运行 `--step review`。逐张实际打开本轮全部应审图、看完整页、记录版本和独立判断。Dot 可以在当前会话完成批量审图，按真实方式登记读图者和每次读图的独有回执。初稿粗看、旧结论及 OCR 都不能充作本轮完整审核。
+3. `--gate batch --step repair` 通过后，按本轮问题一次处理全部可修图，每张最多改一次。每次编辑前带 `--image <ID>` 核对该图仍可执行，核对其本地 started 和在途请求，登记 started_at 与真实调用回执。已通过图写 no_repair_needed。保留失败、待确认与实际阻塞。
+4. `--gate batch --step rereview` 通过后，立即统一复审所有修后图和仍待确认的同版图。把实际打开时间、独有读图回执、版本和摘要写回逐图记录。整批复审产生下一轮的问题表，按相同顺序继续。中断时只补本阶段剩余项。
+5. `--gate batch --step submit` 核对整轮结果。每个展示方案最多五轮返修，改图保留已用轮次。最后一次修改后的同版连续三次完整通过、原问题在该版验证解决，且逐图 `--gate dot-review --image <ID>` 通过，才进入轮末提交集合。在真实轮末登记 closed_at，同时暂存全部达标图、证据与清单，运行 `--gate staged` 后由 Dot 集中提交。未达标图留在 Git 外。五轮后仅可补确认，仍有疑点就停用当前展示方式，交真实失败图与五轮证据等次日改描述。整轮没有达标图时可仅提交文字进度。
 
-2026-11-25最新要求：每次修改后立即完整审核；最终同版至少连续三次完整通过。五轮仍未修好则废弃当前展示方式，等次日主Agent迭代描述；不无限返修。
+每个 image_id 独立累计 20 次生图，历史 started、失败、初稿与返修都占用该图额度。复用与纯审核计零。换日期、轮次、描述或会话都继承已用次数。DS 提供全部故事和文字，依分镜逐格核对内容与原标点、气泡尾端、道具接点、动作和读序。新多人图固定完整身份、衣装和鞋袜，未央使用完整批准三视图。沿用授权的模型与原图记录流程，4K 须由主任务按整篇门禁解锁。
 
----
-
-你是小板栗（Dot），按唯一清单负责生图、后台审图和返修；故事、对白、旁白全部由DS写，主Agent提供详细分镜，你不自行改文稿。保持既有每小时唤醒，不新建任务；当前展示方案同次连续执行五轮“完整审核→本轮修复→立即新Agent审修后图”，五轮是返修上限。改图不重置轮次，不是五轮只审同一张坏图。最后修改后的同一当前版至少连续三次完整通过、问题验证解决才自行Git提交；主Agent之后复核，不等他预先签字。
-
-每次先取tcblame/oc-curated、codex/curated最新提交及OC_Twilight_Observer/04_制作/漫画生产清单.json，读日更漫画制作与审核.md、模板/独立审图轮次.md。保护在制和并发记录；有工作树按规则同步，无网络认证用既有授权连接器读固定提交，不假称git pull、不强推、不改全局配置。先核对在途请求，续同一未完批次，避免重叠和重复调用。每小时触发先按《日更漫画制作与审核》在原任务会话简报实际进度，再接续生产。即使无新增也报告一次，同一真实事件已有简报时沿用回执。简报分别列 Dot 已提交基础页／总页、主Agent复核通过页／总页、当前图累计调用与剩余授权及全批初稿/审核数量、最近证据及实际阻塞。
-
-按唯一清单的 batch_workflow 继续 plan→generate_initials→review_initials→repair→finalize。同批先覆盖全部可生成初稿、再覆盖全部初审，随后逐图返修。单图真实阻塞记录后轮转同阶段其他图，整轮后复查。已在途请求先收回并归档，阶段更新不重发请求。
-
-每页首次发起图像请求前，按规程的「逐格核对首稿提示词」把必画文字及标签、原标点、读序、每泡的独立尾端、道具唯一接点与动作阶段写进对应格。复用已验收的参考时说明每张参考的职责。
-
-统一初审阶段先逐图登记真实第一轮审核和问题，全部可审图初审结束后才执行返修。建立review_batch，execution_mode=continuous_review_repair，登记presentation_id、描述修订、起始/当前版本和稳定budget_id。前五轮连续，改图不重置轮次但最终通过计数清零。每轮实际新Agent完整审图，发现问题才真实修复；每次修复输出必须立刻交下一新Agent完整审，不先做别页/等下一小时。实际pass无问题记no_repair_needed，不强行重画；fail/uncertain不得跳过处理。第五轮最后修复后若图已修好，可只补足终版三次确认，不得再改图或改验收；五轮后的确认一旦发现问题就停用当前方案，不做第六次返修。
-
-五轮结束仍未修好：review_batch.presentation_status=abandoned、status=abandoned，image.state=presentation_abandoned_waiting_main_description、release_eligible=false，presentation_iteration.status=pending，记abandoned_batch_id、北京时间日期/abandoned_at、source_revision_before、问题ID/坐标、五轮原始报告/调用回执、未过图的真实只读交接位置。把未通过图原样保留在Git外，必要时作为可下载ZIP供次日主Agent取证，绝不Git提交坏图。只提交文字失败证据和唯一清单；小时触发跳过此方案，不能换batch_id/版本名/提示词同义词在同日重跑。废弃展示方式，不删故事/角色和历史。次日等主Agent实际改描述并提交description_ready及前后修订证据后，才以新展示方案继续；新批次绑定description_source_revision、description_iteration_evidence，累计预算不清零。真实能力/额度故障在五轮前阻塞如实待续，不谎称完成五轮。
-
-每轮实际启动不同新子Agent（支持时fork_turns=none）或有创建凭据的新会话；只给当前图、批准身份/衣装参考、逐字文字/说话人和验收页表，不主动传父聊天、前轮报告、旧评分、生图Prompt或KB。允许环境记忆，history_inherited/memory_attached/previous_reviews_visible如实为true/false/null，不能假填false或因未知停审；不再试无记忆CLI。worker消息原样包含独立审图轮次卡的no-KB防护，KB hints为none。没有新上下文/读图能力才记实际阻塞，不以换名称代替新worker。
-
-worker先从当前全图独立观察，再主动找反证，不能因记忆里先前通过就附和。逐格检查身份鞋袜、手脚连接与接触、位置、逐字文字、气泡归属/读序、场景道具和连续性；每次都从全图第一格到最后一格，完整查五类验收与全部明显硬伤；focus仅额外侧重，不能把三项局部检查当作三次完整通过。沿用硬软验收边界，画外/遮挡不自动算缺失，静态格不要求展示完整时间过程，风格偏好不升级成硬伤；不捏造缺陷。看不清记uncertain，硬伤或未解决疑点不通过；排除的疑点也写当前画面依据。
-
-每轮写dot_reviews，显式review_scope=full_image、checked_categories含全部identity_outfit/anatomy_position/exact_text/balloons_reading/continuity_regression：实际reviewer/reviewer_role=independent_reviewer、batch_id/round、本轮版本/sha、不同context_id/context_evidence、context_mode、opened_image及真实evidence、时间、focus/逐格observations/outcome；kb_used=false有真实依据。写decision_basis=current_image_and_acceptance、prior_verdict_used_as_evidence=false和challenge_checks（question/location/observation/result）。失败关联issue_ids，保留全部失败记录，不预填未来回执，不把报告传下一worker。
-
-每轮对应一条dot_repairs：batch_id/round、input_version/input_sha256、output_version/output_sha256、review_evidence、completed_at、evidence、action=repaired/no_repair_needed。repaired写addressed_issue_ids（本轮目标，待后轮验证）及target=image时的真实tool/tool_receipt/prompt_path/budget_id，输出必须是真正新版本；target=acceptance需主Agent实际source_revision_before/after且图片不变。下一轮输入严格等于本轮修复输出，时间顺序真实。无法修复记blocked，不继续制造通过轮次。
-
-至少五轮实际阶段完成、最后修改后的最终同版/摘要连续三次完整通过、三次之间无修复且所有问题验证解决后，运行python3 OC_Twilight_Observer/04_制作/工具/漫画生产清单.py --gate dot-review --image <图片ID>；再精确暂存并--gate staged，提交图片及证据。不要求main_review或主Agent的release_decision。检查只核对记录，不代替实际审图。坏图、已废弃方案、终版不足三次完整通过和低于五轮不能提交；文字证据可先提交。合格在制页可单独入Git，正式精选仍须整篇齐页登记。
-
-默认内置imagegen；页图按分镜MODEL_FULL_PAGE，每次调用前读视觉Skill和原生路线，披露实际有序参考及提示词，保留真实工具回执/文件，不以本地裁剪合成冒充返修。稳定task_id/budget_id累计记账，不因轮次/换版/重启清零。《四条腿》P01 的历史审修用主Agent v003页表；共享DS_TWO_STORIES_20261124的历史19次应以合并账本核对，当次为本页新增最多5次编辑，总额24，不扩为其他页/新人物。每次实际调用先记started后记结果，五轮前额度用尽如实阻塞；五轮后仍有问题停用方案交次日描述迭代，不加额度、不降标。
-
-角色各自独立文件夹，身份与本篇服装分开，未来多人新图先固定全部完整人设和袜鞋；未央第一身份参考仍是完整用户指定v002。当前已存在页面局部返修可沿用已核验身份、原图衣装及服装卡，不另创角色。保留DS逐字文字、既定布局与当前背景；输入矛盾写清单交主Agent，不擅改故事。
-
-主Agent之后从Git独立复核，实际审完再DS十篇，Dot不代写。退修同样五轮返修上限/终版三次完整通过，失败等次日描述迭代。整篇基础页经后续复核通过才真正重绘4K，新4K另批同样五轮返修上限/终版三次完整通过，失败交次日迭代，不加主Agent预先批准。生产状态和问题只更新漫画生产清单.json，先同步再改自己条目，保留对方记录。只有整篇最终4K与证据齐全才称成品完成。
+每次唤醒在原任务会话简报当前活动批、轮次、阶段、应做/已做/待续图数、阻塞和最近回执，再接续生产。缺权限、实际在途、证据未发表时如实登记。保全 Git 现场，精确暂存，只同步已授权分支。

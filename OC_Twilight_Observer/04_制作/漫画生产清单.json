@@ -33,6 +33,9 @@
       "first_run_verified": false,
       "approval_policy": "independent_review_after_dot_image_git",
       "sequence": [
+        "audit_actual_dot_runs",
+        "verify_previous_prompt_change",
+        "improve_prompt_when_causal",
         "main_review_committed_images",
         "main_iterate_previous_day_abandoned_descriptions",
         "eligible_true_4k",
@@ -53,10 +56,10 @@
       "chat_messages_sent": 0,
       "receipt_path": "OC_Twilight_Observer/04_制作/日志/五轮返修上限与终版三次通过配置核验_20261125.json",
       "observed_task_row": "持续创作未央漫画今天 17:43每小时",
-      "mode": "continuous_review_repair",
+      "mode": "batch_review_repair",
       "rereview_policy": {
-        "execution_mode": "continuous_review_repair",
-        "fresh_context_each_round": true,
+        "execution_mode": "batch_review_repair",
+        "fresh_context_each_round": false,
         "no_attached_memory": false,
         "main_approval_required_before_image_git": false,
         "no_one_round_per_hour": true,
@@ -64,7 +67,7 @@
         "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
         "interruption_policy": "resume_same_incomplete_batch_after_actual_interruption_only",
         "first_execution_verified": true,
-        "image_git_decider": "Dot_after_five_primary_rounds_and_three_consecutive_full_current_version_passes_and_resolved_issues",
+        "image_git_decider": "Dot_at_round_end_all_eligible_images",
         "memory_policy": "ambient_memory_allowed_record_exposure",
         "decision_basis": "current_image_and_acceptance",
         "active_challenge_required": true,
@@ -77,12 +80,13 @@
         "no_repair_only_after_actual_pass": true,
         "max_review_repair_rounds": 5,
         "minimum_final_consecutive_full_passes": 3,
-        "post_edit_review": "immediate_full_review_before_other_work",
+        "post_edit_review": "immediate_full_batch_rereview_after_all_due_repairs",
         "confirmation_only_after_round_five": true,
         "failed_after_round_five": "abandon_presentation_wait_next_day_main_description_iteration",
         "same_day_presentation_restart_forbidden": true,
         "description_iteration_owner": "main",
-        "iteration_timezone": "Asia/Shanghai"
+        "iteration_timezone": "Asia/Shanghai",
+        "batch_gate": "batch:plan,review,repair,rereview,submit"
       },
       "runtime_status": "verified_P01_review_repair_gates_passed",
       "runtime_validation": {
@@ -609,7 +613,7 @@
           }
         ],
         "policy_confirmed_at": "2026-11-27T14:51:38+08:00",
-        "next_action": "《地图上没画台阶》友人衣装通过同版复核；继续其它可执行返修，驿站P01–P04等内景描述。",
+        "next_action": "合并 Dot 本地在途与最新逐图证据。运行 batch plan，按现有初审和单图轮次登记首个整批审修范围，统一返修、整批复审，轮末集中提交达标图。",
         "plan_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/十篇初稿计划.json",
         "reused_references": [
           {
@@ -642,7 +646,8 @@
           }
         ],
         "initial_coverage_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/首稿阶段封账与初审接续.json",
-        "initial_review_closure_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/统一初审封账与返修接续.json"
+        "initial_review_closure_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/统一初审封账与返修接续.json",
+        "rounds": []
       }
     }
   },
@@ -70857,14 +70862,14 @@
   },
   "hourly_review_cycles": [],
   "review_policy": {
-    "execution_mode": "continuous_review_repair",
-    "fresh_context_each_round": true,
+    "execution_mode": "batch_review_repair",
+    "fresh_context_each_round": false,
     "no_attached_memory": false,
     "main_approval_required_before_image_git": false,
     "no_one_round_per_hour": true,
     "completed_versions_reaudit": "new_complete_batch_only_when_requested",
     "worker_contract": "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md",
-    "image_git_decider": "Dot_after_five_primary_rounds_and_three_consecutive_full_current_version_passes_and_resolved_issues",
+    "image_git_decider": "Dot_at_round_end_all_eligible_images",
     "memory_policy": "ambient_memory_allowed_record_exposure",
     "decision_basis": "current_image_and_acceptance",
     "active_challenge_required": true,
@@ -70876,20 +70881,23 @@
     "no_repair_only_after_actual_pass": true,
     "max_review_repair_rounds": 5,
     "minimum_final_consecutive_full_passes": 3,
-    "post_edit_review": "immediate_full_review_before_other_work",
+    "post_edit_review": "immediate_full_batch_rereview_after_all_due_repairs",
     "confirmation_only_after_round_five": true,
     "failed_after_round_five": "abandon_presentation_wait_next_day_main_description_iteration",
     "same_day_presentation_restart_forbidden": true,
     "description_iteration_owner": "main",
-    "iteration_timezone": "Asia/Shanghai"
+    "iteration_timezone": "Asia/Shanghai",
+    "batch_gate": "batch:plan,review,repair,rereview,submit"
   },
   "daily_production_policy": {
     "sequence": [
       "plan_all_batch_images",
       "generate_all_available_initials",
-      "review_all_available_initials",
-      "repair_images_max_five_and_final_three_passes",
-      "dot_image_git",
+      "review_all_due",
+      "repair_all_failed_once",
+      "rereview_all_due",
+      "submit_all_eligible_at_round_end",
+      "daily_dot_run_audit_and_prompt_followup",
       "later_main_review",
       "main_iterate_abandoned_presentation_descriptions",
       "eligible_true_4k",
@@ -70907,7 +70915,21 @@
     "empty_due_scope_may_complete_after_check": true,
     "active_cycle_id": "WEIYANG-20261126",
     "queued_cycle_id": "WEIYANG-20261127",
-    "per_image_max_requests": 20
+    "per_image_max_requests": 20,
+    "dot_run_audit": {
+      "registry": "daily_cycles[].dot_run_audit",
+      "window": "after_previous_observed_cutoff_through_current_evidence",
+      "sources": [
+        "hourly_progress_reports",
+        "original_task_run_records",
+        "per_image_started_and_inflight",
+        "dot_reviews",
+        "dot_repairs",
+        "git_commits"
+      ],
+      "prompt_followup": "fix_confirmed_instruction_cause_then_verify_next_comparable_natural_run",
+      "main_review_reader": "one_fresh_gpt-6-luna_max_per_daily_review"
+    }
   },
   "daily_cycles": [
     {
