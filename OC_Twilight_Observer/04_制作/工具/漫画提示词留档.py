@@ -82,6 +82,35 @@ def occurrence_key(row):
     return row.get("target_id"), row.get("started_at")
 
 
+def legacy_predecessors(rows, cutoff):
+    """从固定基线中的旧篇级调用补齐查找字段，原始账本保持原样。"""
+    calls = defaultdict(list)
+    for _, row in rows:
+        budget, attempt = row.get("budget_id"), row.get("attempt")
+        if text_value(budget) and type(attempt) is int:
+            calls[budget, attempt].append(row)
+    for (budget, _), pair in calls.items():
+        if len(pair) != 2:
+            continue
+        start, end = pair
+        if (start.get("state") != "started" or end.get("state") != "completed" or
+                start.get("task_id") != budget or end.get("task_id") != budget):
+            continue
+        target, path = start.get("target_id"), start.get("prompt_path")
+        began, finished = timestamp(start.get("started_at")), timestamp(end.get("completed_at"))
+        if (not text_value(target) or target == budget or not text_value(path) or
+                not began or not finished or not began <= finished < cutoff or
+                not text_value(start.get("tool")) or end.get("tool") != start["tool"] or
+                not re.fullmatch(r"[0-9a-f]{64}", str(end.get("sha256")))):
+            continue
+        if any(end.get(field) not in (None, start.get(field)) for field in
+               ("target_id", "started_at", "prompt_path", "prompt_sha256")):
+            continue
+        if not end.get("target_id") or not end.get("prompt_path"):
+            yield dict(end, target_id=target, prompt_path=path,
+                       prompt_sha256=end.get("prompt_sha256") or start.get("prompt_sha256"))
+
+
 def prompt_digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -232,7 +261,10 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
         prior = (blob("HEAD", path) or b"") if view == "staged" else old_bytes
         if prior and not (raw or b"").startswith(prior.rstrip(b"\r\n") + b"\n") and raw != prior:
             errors.append(f"{path} 已登记的调用事实被删除或改写")
-        old = {signature(row) for _, row in rows_from(old_bytes, path)}
+        old_rows = rows_from(old_bytes, path)
+        old = {signature(row) for _, row in old_rows}
+        for row in legacy_predecessors(old_rows, cutoff):
+            all_outputs[row["target_id"], row["sha256"]].append(row)
         head_rows = {signature(row) for _, row in rows_from(prior, path)} if view == "staged" else set()
         if view == "remote":
             for local in {blob("work", path), blob("index", path)} - {raw, None}:

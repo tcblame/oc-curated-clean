@@ -117,6 +117,27 @@ class PromptArchiveTests(unittest.TestCase):
         self.assertEqual((errors, report["prompt_attempt_count"]), ([], 0))
         self.assertTrue(self.audit(image_id="P", started_at=self.time(4))[0])
 
+    def test_repair_can_use_legacy_completed_output_without_rewriting_its_ledger(self):
+        before, after = "只画开关。", "保留开关，玻璃里看见对墙的窗。"
+        previous = self.start(1, before)
+        old_start = dict(previous, budget_id="story")
+        old_end = self.end(old_start)
+        for field in ("target_id", "started_at", "prompt_path", "prompt_sha256"):
+            del old_end[field]
+        self.write_rows(old_start, old_end)
+        original = self.facts.read_bytes()
+        baseline = self.commit()
+        self.data["daily_production_policy"]["prompt_archive"].update(
+            baseline_commit=baseline, effective_at=self.time(7))
+        self.review(1, "issue-1")
+        self.commit(push=True)
+
+        proposal = self.repair(2, previous, "issue-1", before, after)
+        self.assertEqual(self.audit(view="work", image_id="P", candidate=proposal)[0], [])
+        proposal["prompt_change"]["input_sha256"] = digest("wrong output")
+        self.assertTrue(self.audit(view="work", image_id="P", candidate=proposal)[0])
+        self.assertEqual(self.facts.read_bytes(), original)
+
     def test_local_unpublished_then_remote_inflight_failed_and_4k(self):
         row = self.start(kind="reference")
         self.write_rows(row)
