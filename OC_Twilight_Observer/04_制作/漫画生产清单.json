@@ -1126,7 +1126,7 @@
               "state": "cutover_records_verified_candidate_preflight_passed",
               "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/逐次归档切换断点.json",
               "affected_real_calls": 7,
-              "prepared_unissued": 18,
+              "prepared_unissued": 17,
               "preflight_example": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_预检交接.json",
               "preflight_candidate": {
                 "request": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检请求_未发送.json",
@@ -29342,10 +29342,10 @@
       "story_id": "DS20261126-05",
       "page": 2,
       "kind": "comic",
-      "version": "v001",
+      "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "dot_repair_output_pending_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -29523,8 +29523,39 @@
           ]
         }
       ],
-      "dot_repairs": [],
-      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
+      "dot_repairs": [
+        {
+          "batch_id": "DS20261126-05-P02-B01",
+          "round": 1,
+          "batch_round_id": "WEIYANG-20261126-W01-20261128",
+          "input_version": "v001",
+          "input_sha256": "eaac4d8183209a3c1317e794bc964beb4cf20a9e4422b9fae0d64919b6071517",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/05_洗衣机还剩七分钟/P02_统一初审_R01_原始报告.json",
+          "output_version": "v002",
+          "output_sha256": "384b536243f699b1755ab5acafb08adb27e82ba1232c4cdb160a9b3f74770324",
+          "action": "repaired",
+          "target": "image",
+          "addressed_issue_ids": [
+            "DS20261126-05-P02-INITIAL-R01-01",
+            "DS20261126-05-P02-INITIAL-R01-02",
+            "DS20261126-05-P02-INITIAL-R01-03",
+            "DS20261126-05-P02-INITIAL-R01-04",
+            "DS20261126-05-P02-INITIAL-R01-05",
+            "DS20261126-05-P02-INITIAL-R01-06",
+            "DS20261126-05-P02-INITIAL-R01-07"
+          ],
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_v002_attempt02_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_v002_attempt02_实发.txt",
+          "prompt_sha256": "d88be7e61280e880fba3d27bac07372e9bde246483b78c408e0e420529553bfb",
+          "prompt_commit": "cbe7450f58574c4d4ef5b95db1a9b946fbf2c985",
+          "budget_id": "DS20261126-05-P02",
+          "started_at": "2026-11-29T01:14:38.488Z",
+          "completed_at": "2026-11-29T01:15:24.218Z",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_v002_attempt02_原生回执.json"
+        }
+      ],
+      "next_action": "本轮所有可修项完成后统一开图复审，逐问题记录是否解决。",
       "budget_id": "DS20261126-05-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "budget_scope": "image",
@@ -29532,9 +29563,9 @@
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "eaac4d8183209a3c1317e794bc964beb4cf20a9e4422b9fae0d64919b6071517",
-        "bytes": 2197847,
-        "origin_tool_file": "exec-1ff68980-d55c-4ed0-abf1-ad1138373d47.png"
+        "sha256": "384b536243f699b1755ab5acafb08adb27e82ba1232c4cdb160a9b3f74770324",
+        "bytes": 2014886,
+        "origin_tool_file": "exec-f9caebe6-9a94-4f71-8fa2-c19088c61966.png"
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -29553,7 +29584,9 @@
         "current_version": "v001",
         "current_sha256": "eaac4d8183209a3c1317e794bc964beb4cf20a9e4422b9fae0d64919b6071517",
         "budget_id": "DS20261126-05-P02",
-        "current_round": 1
+        "current_round": 1,
+        "image_version": "v002",
+        "image_sha256": "384b536243f699b1755ab5acafb08adb27e82ba1232c4cdb160a9b3f74770324"
       }
     },
     {
