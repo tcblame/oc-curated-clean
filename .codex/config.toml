@@ -3,7 +3,7 @@ web_search = "disabled"
 
 [features]
 apps = false
-hooks = false
+hooks = true
 remote_plugin = false
 
 [apps._default]
@@ -11,3 +11,12 @@ enabled = false
 
 [sandbox_workspace_write]
 network_access = true
+
+[[hooks.PreToolUse]]
+matcher = "(^|[._])view_image$"
+
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/visual_context.py\" hook"
+timeout = 10
+status_message = "检查子 Agent 读图体积"
