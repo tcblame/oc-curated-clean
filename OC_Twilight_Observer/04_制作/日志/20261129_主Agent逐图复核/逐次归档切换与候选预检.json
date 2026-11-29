@@ -1,0 +1,413 @@
+{
+  "observed_at": "2026-11-29T09:11:54+08:00",
+  "source_commit": "8f0038ed00044a8d869f72f8f92161f6230fe93a",
+  "batch_round_id": "WEIYANG-20261126-W01-20261128",
+  "prior_transition": {
+    "state": "blocked_waiting_main_migration_decision",
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/逐次归档切换断点.json",
+    "affected_real_calls": 7,
+    "prepared_unissued": 18,
+    "preflight_example": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_预检交接.json",
+    "preflight_candidate": {
+      "request": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检请求_未发送.json",
+      "static_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检静态检查.json",
+      "state": "isolated_content_pass_live_git_pending"
+    }
+  },
+  "archive_gate_before": {
+    "ok": false,
+    "violation": "七个 started 首次同提交发布，原行没有现代提示词摘要及版本"
+  },
+  "archive_recovery": {
+    "archive_view": "work",
+    "prompt_attempt_count": 7,
+    "prompt_attempts": [
+      {
+        "image_id": "DS20261126-02-P05",
+        "started_at": "2026-11-28T14:15:15.861Z",
+        "attempt": 2,
+        "state": "completed",
+        "prompt_use": "repair",
+        "image_version": "v002",
+        "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/切换核对/DS20261126-02-P05_真实输入.txt",
+        "prompt_sha256": "f80b1911a5a6a7bd25d87bade97135137fe20ec511ce2e4818b53401787a131a",
+        "prompt_commit": "5bc19a4a845764e2e8fa35f26f720264fd67f817",
+        "original_started_commit": "4772a74b8299487df7f023b5b8594f9336bd4e3c",
+        "publication_status": "recovered_late",
+        "repair": {
+          "input_version": "v001",
+          "previous_prompt_path": null,
+          "edits": [
+            {
+              "issue_id": "DS20261126-02-P05-INITIAL-R01-01",
+              "location": "第2格 x669–871,y266–352",
+              "problem": "{\"panel\":2,\"category\":\"balloons_reading\",\"location\":[669,266,871,352],\"severity\":\"blocking\",\"evidence\":\"第3句必须由未央说，尾尖 (670,282) 指向左侧短发友人，右侧无尾。\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-02-P05-INITIAL-R01-02",
+              "location": "第2格 x590–818,y472–760",
+              "problem": "{\"panel\":2,\"category\":\"continuity_regression\",\"location\":[590,472,818,760],\"severity\":\"blocking\",\"evidence\":\"衣和糖所在的张开布边实读为友人西装前襟，贴在衣襟外下方的翻盖并非开口；没有可辨友人原包同侧兜。\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-02-P05-INITIAL-R01-03",
+              "location": "第1,4格 x131,651,229,711–undefined,y654,1408,757,1476–undefined",
+              "problem": "{\"panel\":[1,4],\"category\":\"continuity_regression\",\"location\":[[131,651,229,711],[654,1408,757,1476]],\"severity\":\"unconfirmed\",\"evidence\":\"鞋偏白帆布观感，未能证明不是验收后的灰白平底，实际双白袜未回退。\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "image_id": "DS20261126-03-P02",
+        "started_at": "2026-11-28T14:16:10.055Z",
+        "attempt": 2,
+        "state": "completed",
+        "prompt_use": "repair",
+        "image_version": "v002",
+        "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/切换核对/DS20261126-03-P02_真实输入.txt",
+        "prompt_sha256": "d9f3b9e01f53ceeb892429cee17f82c26b09667ec42fd6f3076f35d7a43f0522",
+        "prompt_commit": "5bc19a4a845764e2e8fa35f26f720264fd67f817",
+        "original_started_commit": "4772a74b8299487df7f023b5b8594f9336bd4e3c",
+        "publication_status": "recovered_late",
+        "repair": {
+          "input_version": "v001",
+          "previous_prompt_path": null,
+          "edits": [
+            {
+              "issue_id": "DS20261126-03-P02-INITIAL-R01-01",
+              "location": "第?格 x7–1017,y6–1528",
+              "problem": "验收 [2,2]，实画 [1,1,1,1] 四条通栏；不存在同排左右两格。",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P02-INITIAL-R01-02",
+              "location": "第1格 x41–330,y63–333",
+              "problem": "张姐朝画右看；手机画在画左身后，未落实看向手机。",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P02-INITIAL-R01-03",
+              "location": "第2格 x546–786,y550–785",
+              "problem": "朋友用本人左手扶左耳，本人右手握筷，与指定右手别发相反。",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P02-INITIAL-R01-04",
+              "location": "第4格 x445–654,y1320–1393",
+              "problem": "‘得，能拎了。’尾尖指向袖口/肘部，不是张姐头部旁。",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P02-INITIAL-R01-05",
+              "location": "第4格 x279–845,y1154–1529",
+              "problem": "可确认一盖一盒已经合好，但仅画张姐手扶额与桌上的闭盒，缺少她把盖按贴盒口的可见动作。",
+              "rereview": {
+                "result": "pending"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "image_id": "DS20261126-03-P03",
+        "started_at": "2026-11-28T14:17:20.615Z",
+        "attempt": 2,
+        "state": "completed",
+        "prompt_use": "repair",
+        "image_version": "v002",
+        "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/切换核对/DS20261126-03-P03_真实输入.txt",
+        "prompt_sha256": "09f5de4ca77edbe04b91abdcda2642a9120f0fd688de835c08ca3b731577795a",
+        "prompt_commit": "5bc19a4a845764e2e8fa35f26f720264fd67f817",
+        "original_started_commit": "4772a74b8299487df7f023b5b8594f9336bd4e3c",
+        "publication_status": "recovered_late",
+        "repair": {
+          "input_version": "v001",
+          "previous_prompt_path": null,
+          "edits": [
+            {
+              "issue_id": "DS20261126-03-P03-INITIAL-R01-01",
+              "location": "[object Object]",
+              "problem": "{\"issue_id\":\"R01-01\",\"category\":\"balloons_reading\",\"panel\":1,\"bbox_px\":[53,8,1004,207],\"coordinates\":{\"space\":\"original_png_xyxy_top_left\",\"bbox\":[53,8,1004,207]},\"expected\":\"从上到下 20→21→22\",\"observed\":\"22 位于最高且在中间；以从左到右读也会先读到22再读21。\",\"severity\":\"blocking\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P03-INITIAL-R01-02",
+              "location": "[object Object]",
+              "problem": "{\"issue_id\":\"R01-02\",\"category\":\"balloons_reading\",\"panel\":2,\"bbox_px\":[18,555,813,723],\"coordinates\":{\"space\":\"original_png_xyxy_top_left\",\"bbox\":[18,555,813,723]},\"expected\":\"从上到下 23→24→25\",\"observed\":\"25 顶沿高于24，且24位于最左，实际布局无法稳定获得指定顺序。\",\"severity\":\"blocking\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P03-INITIAL-R01-03",
+              "location": "[object Object]",
+              "problem": "{\"issue_id\":\"R01-03\",\"category\":\"balloons_reading\",\"panel\":4,\"bbox_px\":[715,1024,1018,1310],\"coordinates\":{\"space\":\"original_png_xyxy_top_left\",\"bbox\":[715,1024,1018,1310]},\"expected\":\"27 在28之前，28尾巴在未央头边\",\"observed\":\"28高于27且尾尖落在右侧短发朋友附近，未央在中央。\",\"severity\":\"blocking\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P03-INITIAL-R01-04",
+              "location": "[object Object]",
+              "problem": "{\"issue_id\":\"R01-04\",\"category\":\"continuity_regression\",\"panel\":4,\"bbox_px\":[625,1246,916,1499],\"coordinates\":{\"space\":\"original_png_xyxy_top_left\",\"bbox\":[625,1246,916,1499]},\"expected\":\"前格已有两只大食碗和张姐小碗；未央举自己的一只饮汤时不应多出第三只大碗\",\"observed\":\"面前桌上两只完整蓝花大碗，未央手里另有独立蓝花碗；小碗另在左下。\",\"severity\":\"blocking\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "image_id": "DS20261126-03-P04",
+        "started_at": "2026-11-28T14:18:17.636Z",
+        "attempt": 2,
+        "state": "completed",
+        "prompt_use": "repair",
+        "image_version": "v002",
+        "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/切换核对/DS20261126-03-P04_真实输入.txt",
+        "prompt_sha256": "59b9188959611a5fa8d9ab75a0ad0f839aafc6ec2620b245eca2429e5454be64",
+        "prompt_commit": "5bc19a4a845764e2e8fa35f26f720264fd67f817",
+        "original_started_commit": "4772a74b8299487df7f023b5b8594f9336bd4e3c",
+        "publication_status": "recovered_late",
+        "repair": {
+          "input_version": "v001",
+          "previous_prompt_path": null,
+          "edits": [
+            {
+              "issue_id": "DS20261126-03-P04-INITIAL-R01-01",
+              "location": "whole",
+              "problem": "验收 [2,2]；实际四格一列，行间横沟位于 y≈389、726、1056。",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P04-INITIAL-R01-02",
+              "location": "4",
+              "problem": "架端三只沥水与盆前两只在洗同时出现，无分时画法或新增碗依据，与前厅只端三只及‘末端架上三只’的收束不符。",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P04-INITIAL-R01-03",
+              "location": "3",
+              "problem": "可辨红阀开启动作，但龙头嘴下未画出可辨凉水流；‘凉水下’仅能推知，不算蒸汽错误。",
+              "rereview": {
+                "result": "pending"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "image_id": "DS20261126-03-P06",
+        "started_at": "2026-11-28T14:19:17.989Z",
+        "attempt": 2,
+        "state": "completed",
+        "prompt_use": "repair",
+        "image_version": "v002",
+        "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/切换核对/DS20261126-03-P06_真实输入.txt",
+        "prompt_sha256": "de97d5eda51f15297aabde4116972f79616eb37f074e1feea1d52b2c3f72b668",
+        "prompt_commit": "5bc19a4a845764e2e8fa35f26f720264fd67f817",
+        "original_started_commit": "4772a74b8299487df7f023b5b8594f9336bd4e3c",
+        "publication_status": "recovered_late",
+        "repair": {
+          "input_version": "v001",
+          "previous_prompt_path": null,
+          "edits": [
+            {
+              "issue_id": "DS20261126-03-P06-INITIAL-R01-01",
+              "location": "[object Object]",
+              "problem": "短发朋友的两句在左边，尾尖远离其头部，而且靠近未央马尾一侧；#52、#54 不满足明确的说话人尾巴规则。",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P06-INITIAL-R01-02",
+              "location": "[object Object]",
+              "problem": "验收 layout_rows=[2,2]，实际四条通栏依次向下，没有同行左右双格。",
+              "rereview": {
+                "result": "pending"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "image_id": "DS20261126-03-P07",
+        "started_at": "2026-11-28T14:20:25.670Z",
+        "attempt": 2,
+        "state": "completed",
+        "prompt_use": "repair",
+        "image_version": "v002",
+        "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/切换核对/DS20261126-03-P07_真实输入.txt",
+        "prompt_sha256": "90a88538784e35810984c1a013a98b650da4960b7dc48d7a979ac54e2011ec12",
+        "prompt_commit": "5bc19a4a845764e2e8fa35f26f720264fd67f817",
+        "original_started_commit": "4772a74b8299487df7f023b5b8594f9336bd4e3c",
+        "publication_status": "recovered_late",
+        "repair": {
+          "input_version": "v001",
+          "previous_prompt_path": null,
+          "edits": [
+            {
+              "issue_id": "DS20261126-03-P07-INITIAL-R01-01",
+              "location": "第all格 x7–1017,y6–1529",
+              "problem": "{\"category\":\"continuity_regression\",\"panel\":\"all\",\"coordinates\":[7,6,1017,1529],\"issue\":\"验收 layout_rows=[2,2]，原图为四层通栏，每行只有一格。\",\"severity\":\"major\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P07-INITIAL-R01-02",
+              "location": "第1格 x396–710,y27–495",
+              "problem": "{\"category\":\"anatomy_position\",\"panel\":1,\"coordinates\":[396,27,710,495],\"issue\":\"指定大半身双人，实际人物从头到鞋全身入镜。\",\"severity\":\"minor\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P07-INITIAL-R01-03",
+              "location": "第1格 x169–982,y39–213",
+              "problem": "{\"category\":\"balloons_reading\",\"panel\":1,\"coordinates\":[169,39,982,213],\"issue\":\"双泡顶沿约齐平，实际由左向右读，不是明确自上而下。\",\"severity\":\"major\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P07-INITIAL-R01-04",
+              "location": "第1格 x598–770,y41–145",
+              "problem": "{\"category\":\"balloons_reading\",\"panel\":1,\"coordinates\":[598,41,770,145],\"issue\":\"第二泡尾巴尖约 (727,134)，划入电线杆区域，未落至朋友头旁。\",\"severity\":\"major\"}",
+              "rereview": {
+                "result": "pending"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "image_id": "DS20261126-03-P08",
+        "started_at": "2026-11-28T14:21:15.366Z",
+        "attempt": 2,
+        "state": "completed",
+        "prompt_use": "repair",
+        "image_version": "v002",
+        "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/切换核对/DS20261126-03-P08_真实输入.txt",
+        "prompt_sha256": "8ae6bdc5fa1d2b75321df35d261e041e9ae978e9921fe3585a43daa2285b90db",
+        "prompt_commit": "5bc19a4a845764e2e8fa35f26f720264fd67f817",
+        "original_started_commit": "4772a74b8299487df7f023b5b8594f9336bd4e3c",
+        "publication_status": "recovered_late",
+        "repair": {
+          "input_version": "v001",
+          "previous_prompt_path": null,
+          "edits": [
+            {
+              "issue_id": "DS20261126-03-P08-INITIAL-R01-01",
+              "location": "1",
+              "problem": "第4句气泡和第3句基本横排且第4略高，与验收3先4后的逐条上下摆位不符；文本与人物归属不受影响。",
+              "rereview": {
+                "result": "pending"
+              }
+            },
+            {
+              "issue_id": "DS20261126-03-P08-INITIAL-R01-02",
+              "location": "2",
+              "problem": "四个字的灯箱面板都呈明显暖亮发光，未表现半暗但仍可辨四字的状态；下一格单字独亮本身符合。",
+              "rereview": {
+                "result": "pending"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "late_recovery_count": 7,
+    "errors": []
+  },
+  "preflight": {
+    "image_id": "DS20261126-05-P02",
+    "request": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检请求_未发送.json",
+    "proposed_edit_count": 7,
+    "proposed_edits": [
+      {
+        "issue_id": "DS20261126-05-P02-INITIAL-R01-01",
+        "before": "未央右手拿手机，屏幕够大清晰",
+        "after": "从她肩后向下看的唯一手机屏特写，屏幕玻璃朝阅读者",
+        "reason": "旧版只见背壳，两条消息缺失；改肩后画面，明确以屏幕平面为主体。"
+      },
+      {
+        "issue_id": "DS20261126-05-P02-INITIAL-R01-02",
+        "before": "左上景深近景：未央右手拿手机",
+        "after": "从她肩后向下看的唯一手机屏特写",
+        "reason": "旧构图以人物正面为主；预检明确换成俯看屏幕的可读近景。"
+      },
+      {
+        "issue_id": "DS20261126-05-P02-INITIAL-R01-03",
+        "before": "展示朋友原消息中的「求你了」",
+        "after": "‘求你了’，不附逗号",
+        "reason": "只取三个原字，不带后续逗号。"
+      },
+      {
+        "issue_id": "DS20261126-05-P02-INITIAL-R01-04",
+        "before": "尾各落她头侧，不误到未央",
+        "after": "G4朋友独立尾分别接头",
+        "reason": "同一说话人的两个泡也各留独立可追踪尾，不能只保留末泡一枚尾。"
+      },
+      {
+        "issue_id": "DS20261126-05-P02-INITIAL-R01-05",
+        "before": "一手提橘袋一手撑开袋口",
+        "after": "双手真实撑开橘袋两侧给看袋口",
+        "reason": "变更动作阶段：从提把展示改为两手分别拉开袋缘，露出内缘形状。"
+      },
+      {
+        "issue_id": "DS20261126-05-P02-INITIAL-R01-06",
+        "before": "无尾、无另一个设备，明白是强调前条三个字而非新发送",
+        "after": "连接线指回原灰泡位置",
+        "reason": "用一根原位连接线区分局部放大和新回复，不新增手机或新消息。"
+      },
+      {
+        "issue_id": "DS20261126-05-P02-INITIAL-R01-07",
+        "before": "窗格影落在稍向另一侧的位置",
+        "after": "等候时光可从地上斜窗格移动表达",
+        "reason": "初审换机位，不能确认约半格的时移；明确用地面斜窗格光的位移表达经过一点时间，实际能否连读留到修后核对。"
+      }
+    ],
+    "prompt_plan": {
+      "ok": true,
+      "gate": "prompt-plan",
+      "stories": 13,
+      "images": 152,
+      "archive_view": "work",
+      "prompt_attempt_count": 0,
+      "prompt_attempts": [],
+      "errors": [],
+      "visual_quality_verified_by_this_tool": false
+    },
+    "single_image_batch_repair": {
+      "ok": true,
+      "errors": []
+    },
+    "real_model_request": false
+  },
+  "operating_decision": "固定已有七次 started 和工具实际结果，补档仍明确晚于真实发送。继续W01现有完成图，完成其余图各自实际候选预检后再发；全部可修图处理完成后立即整批实读，逐项关联23个问题的实际位置和解决情况。",
+  "cloud_transport": "先用同一固定Git证据核对候选，允许已有仓库连接器按正式规则逐次发布并回读，由主任务核验实际远端。尚无候选实际发送或连接器自然运行的回执。"
+}

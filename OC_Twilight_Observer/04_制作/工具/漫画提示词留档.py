@@ -86,6 +86,70 @@ def prompt_digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def cutover_rows(root, tip, policy, cutoff, blob):
+    """核对固定的旧会话尾批证据，保留真实合并提交与后补时间。"""
+    ref = policy.get("cutover_evidence_commit")
+    if ref is None:
+        return {}
+    if (not re.fullmatch(r"[0-9a-f]{40}", str(ref)) or
+            git(root, "merge-base", "--is-ancestor", ref, tip, check=False).returncode):
+        raise ValueError("逐次留档切换凭据须来自当前分支的历史提交")
+    evidence = json.loads(blob(ref, policy.get("cutover_evidence_path")) or b"{}")
+    first_read = timestamp(evidence.get("first_observed_new_prompt"))
+    start_commit = evidence.get("publication_with_multiple_started")
+    if (timestamp(evidence.get("policy_effective_at")) != cutoff or not first_read or first_read <= cutoff or
+            not re.fullmatch(r"[0-9a-f]{40}", str(start_commit)) or
+            git(root, "merge-base", "--is-ancestor", start_commit, ref, check=False).returncode):
+        raise ValueError("逐次留档的切换时段或原始调用提交无法核对")
+    grouped = git(root, "show", "-s", "--format=%cI", start_commit).stdout.decode().strip()
+    grouped_at = timestamp(grouped)
+    if not grouped_at or not cutoff <= grouped_at < first_read:
+        raise ValueError("原始合并提交超出旧会话的切换时段")
+    entries = {}
+    for row in evidence["raw_results_after_cutoff"]:
+        key = (row["id"], row["started"])
+        start, end = timestamp(row["started"]), timestamp(row["completed"])
+        if (key in entries or not start or not end or not cutoff <= start <= end <= grouped_at or
+                row.get("original_start_commit") != start_commit):
+            raise ValueError("补档调用不属于已封存的切换窗口")
+        entries[key] = (row, ref, start_commit)
+    return entries
+
+
+def recover_cutover(entry, start, end, ledger, image, source, blob, prompt):
+    row, exact_commit, started_commit = entry
+    original_path, _ = row["prompt"]
+    receipt_path, _ = row["receipt"]
+    exact_path = row["exact_prompt_sidecar"]
+    digest = row["actual_prompt_sha256"]
+    original = blob(started_commit, original_path)
+    exact = blob(exact_commit, exact_path)
+    raw_receipt = blob(exact_commit, receipt_path)
+    receipt = json.loads(raw_receipt or b"{}")
+    original_rows = rows_from(blob(started_commit, ledger), ledger)
+    earlier_rows = rows_from(blob(started_commit + "^", ledger), ledger)
+    if (start.get("prompt_sha256") or start.get("prompt_use") or end.get("prompt_sha256") or
+            start.get("attempt") != row["attempt"] or end.get("attempt") != row["attempt"] or
+            end.get("completed_at") != row["completed"] or end.get("sha256") != row["sha"] or
+            start.get("prompt_path") != original_path or end.get("prompt_path") != original_path or
+            receipt.get("started") != start or receipt.get("result") != end or
+            blob(source, receipt_path) != raw_receipt or not any(r == start for _, r in original_rows) or
+            any(r == start for _, r in earlier_rows)):
+        raise ValueError("追加补档与原始调用、工具回执或账本首次发布不符")
+    if (exact is None or len(exact) != row["actual_prompt_utf8_bytes"] or exact + b"\n" != original or
+            blob(exact_commit + "^", exact_path) is not None or not row.get("published_prompt_has_extra_final_lf")):
+        raise ValueError("补档全文与原文件的行尾差异或首次补档提交不符")
+    prompt(exact_commit, exact_path, digest)
+    prompt(source, exact_path, digest)
+    fix = next((f for f in image.get("dot_repairs", []) if f.get("started_at") == row["started"]
+                and f.get("action") == "repaired" and f.get("target") == "image"), {})
+    if (fix.get("output_sha256") != end["sha256"] or fix.get("prompt_path") != original_path or
+            fix.get("tool_receipt") != receipt_path or fix.get("completed_at") != end["completed_at"] or
+            not all(fix.get(k) for k in ("input_version", "input_sha256", "output_version", "addressed_issue_ids"))):
+        raise ValueError("追加补档未能绑定实际返修输入、问题和输出")
+    return fix
+
+
 def prompt_archive_gate(root, expected, *, view="remote", image_id=None, story_id=None,
                         started_at=None, local_facts=(), require_review=False, candidate=None):
     """remote 从服务器固定提交取证，staged 检查索引，work 用于本轮在制门禁。"""
@@ -121,6 +185,7 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
         return result.stdout if result.returncode == 0 else None
 
     source = {"work": "work", "staged": "index", "remote": tip}[view]
+    cutover = cutover_rows(root, tip, policy, cutoff, blob)
     data = json.loads(blob(source, MANIFEST_PATH) or b"{}")
     if data.get("daily_production_policy", {}).get("prompt_archive") != policy:
         raise ValueError("核验清单与目标 Git 版本的提示词规则不一致")
@@ -147,6 +212,7 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
     states = defaultdict(dict)
     new_in_index = []
     publications = defaultdict(list)
+    attempt_ledgers = {}
     ledger_signatures = set()
     known = []
     def current(row, old):
@@ -199,14 +265,13 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
             if view == "remote":
                 publications[revision].append((iid, time))
             attempts[(iid, time)] = (row, revision)
+            attempt_ledgers[(iid, time)] = path
     for extra in local_facts:
         known.extend(row for _, row in rows_from(Path(extra).read_bytes(), str(extra))
                      if not timestamp(row.get("started_at")) or timestamp(row["started_at"]) >= cutoff)
     for row in known:
         if selected(row.get("target_id")) and signature(row) not in ledger_signatures:
             errors.append(f"{row.get('target_id')} {row.get('started_at')} {row.get('state')} 的已知调用事实未见于远端")
-    if len(new_in_index) > 1 or any(len(v) > 1 for v in publications.values()):
-        errors.append("多个实际请求的 started 攒在同一提交，请逐次发布实发提示词并保留原始事实")
     if started_at and (image_id, started_at) not in attempts:
         errors.append(f"{image_id} {started_at} 没有查到生效后的实发提示词")
 
@@ -241,12 +306,33 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
         check_change(proposal, proposal.get("prompt_change"), body, source, prompt, images[iid], issues, all_outputs, shared_failures)
 
     archived = []
+    recovered = set()
     for (iid, time), events in states.items():
         if "started" not in events or ("failed" in events and "completed" in events):
             errors.append(f"{iid} {time} 缺少起始或存在矛盾的调用终态")
             continue
         start, revision = attempts[(iid, time)]
         try:
+            key = (iid, time)
+            if key in cutover:
+                late, exact_commit, started_commit = cutover[key]
+                if view == "remote" and revision != started_commit:
+                    raise ValueError("切换补档所指的原始开始提交与远端历史不符")
+                end = events.get("completed") or {}
+                fix = recover_cutover(cutover[key], start, end, attempt_ledgers[key], images[iid], source, blob, prompt)
+                change = {k: fix[k] for k in ("input_version", "input_sha256")}
+                change["edits"] = [{"issue_id": k} for k in fix["addressed_issue_ids"]]
+                recovered_start = dict(start, prompt_use="repair", image_version=fix["output_version"],
+                                       prompt_change=change, cutover_recovered=True)
+                attempts[key] = (recovered_start, revision)
+                archived.append({"image_id": iid, "started_at": time, "attempt": start["attempt"],
+                                 "state": "completed", "prompt_use": "repair", "image_version": fix["output_version"],
+                                 "prompt_path": late["exact_prompt_sidecar"], "prompt_sha256": late["actual_prompt_sha256"],
+                                 "prompt_commit": exact_commit, "original_started_commit": started_commit,
+                                 "publication_status": "recovered_late",
+                                 "repair": repair_summary(images[iid], issues, recovered_start, end)})
+                recovered.add(key)
+                continue
             if not text_value(start.get("image_version")) or not re.fullmatch("[0-9a-f]{64}", str(start.get("prompt_sha256"))):
                 raise ValueError("缺少目标版本或实发提示词 SHA-256")
             path = start.get("prompt_path")
@@ -277,6 +363,8 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
             archived.append(receipt)
         except (ValueError, UnicodeError) as exc:
             errors.append(f"{iid} {time} {exc}")
+    if len(new_in_index) > 1 or any(len(group) > 1 and not set(group) <= recovered for group in publications.values()):
+        errors.append("多个实际请求的 started 攒在同一提交，请逐次发布实发提示词并保留原始事实")
     baseline_images = json.loads(blob(baseline, MANIFEST_PATH) or b"{}").get("images", [])
     previous_pixels = {(i["image_id"], (i.get("identity") or {}).get("sha256")) for i in baseline_images}
     for iid, image in images.items():
@@ -292,6 +380,8 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
     if started_at:
         archived = [a for a in archived if a["image_id"] == image_id and a["started_at"] == started_at]
     detail = {"archive_view": view, "prompt_attempt_count": len(archived), "prompt_attempts": archived}
+    if recovered:
+        detail["late_recovery_count"] = sum(r.get("publication_status") == "recovered_late" for r in archived)
     if view == "remote":
         detail["remote_commit"] = tip
     return list(dict.fromkeys(errors)), detail
@@ -365,14 +455,14 @@ def repair_summary(image, issues, start, end):
     edits = []
     for edit in change["edits"]:
         key = edit["issue_id"]
-        issue = issues[key]
+        issue = issues.get(key, {})
         original = next((c for r in image.get("dot_reviews", []) if r.get("image_sha256") == change["input_sha256"]
                          for c in (r.get("challenge_checks") or []) if c.get("issue_id") == key), {})
         outcome = (review.get("prompt_issue_results") or {}).get(key)
         edits.append({**edit, "location": original.get("location") or issue.get("location"),
                       "problem": original.get("observation") or issue.get("detail") or issue.get("description") or issue.get("observation"),
                       "rereview": outcome or {"result": "no_output" if end["state"] == "failed" else "pending"}})
-    receipt = {"input_version": change["input_version"], "previous_prompt_path": change["previous_prompt_path"],
+    receipt = {"input_version": change["input_version"], "previous_prompt_path": change.get("previous_prompt_path"),
                "edits": edits}
     if review:
         receipt["rereview_evidence"] = review.get("evidence")
@@ -417,7 +507,8 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues):
             if (outcome.get("result") not in {"resolved", "still_present", "uncertain"}
                     or not text_value(outcome.get("location")) or not text_value(outcome.get("observation"))
                     or (outcome.get("result") != "resolved" and (first.get("outcome") == "pass"
-                        or issues.get(key, {}).get("prompt_problem_key") not in continuing))):
+                        or (not start.get("cutover_recovered")
+                            and issues.get(key, {}).get("prompt_problem_key") not in continuing)))):
                 errors.append(f"{iid} {time} {key} 缺少与整批复审结论一致的问题位置、观察或结果")
     if require_review:
         for (target, time), (row, _) in attempts.items():

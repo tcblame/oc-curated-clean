@@ -661,6 +661,9 @@ def staged_gate(data: dict, root: Path) -> list[str]:
                 archive = json.loads(candidate.stdout).get("daily_production_policy", {}).get("prompt_archive") or {}
                 if any(archive.get(k) != old_archive.get(k) for k in ("baseline_commit", "effective_at")):
                     errors.append("暂存清单丢失或重置了既有逐次提示词基线，请合并最新记录")
+                cutover_fields = ("cutover_evidence_commit", "cutover_evidence_path")
+                if any(old_archive.get(k) and archive.get(k) != old_archive[k] for k in cutover_fields):
+                    errors.append("暂存清单丢失或更换了已固定的逐次归档切换凭据")
             old_workflow = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
             wf = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
             if "rounds" in old_workflow and old_workflow.get("cycle_id") == wf.get("cycle_id"):

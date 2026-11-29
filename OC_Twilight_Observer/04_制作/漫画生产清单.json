@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T14:33:59.397Z",
+  "updated_at": "2026-11-29T09:11:54+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -1123,7 +1123,7 @@
             "source_plan_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01_范围与门禁.json",
             "first_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01_全审完毕与统一返修门禁.json",
             "prompt_archive_transition": {
-              "state": "blocked_waiting_main_migration_decision",
+              "state": "cutover_records_verified_candidate_preflight_passed",
               "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/逐次归档切换断点.json",
               "affected_real_calls": 7,
               "prepared_unissued": 18,
@@ -1131,8 +1131,11 @@
               "preflight_candidate": {
                 "request": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检请求_未发送.json",
                 "static_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/预检交接/DS20261126-05-P02_候选预检静态检查.json",
-                "state": "isolated_content_pass_live_git_pending"
-              }
+                "state": "real_repository_prompt_plan_and_batch_repair_pass_not_dispatched"
+              },
+              "main_recovery_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/逐次归档切换与候选预检.json",
+              "affected_real_calls_accounted": 7,
+              "rereview_observed": false
             }
           }
         ]
@@ -75207,7 +75210,9 @@
       "repeat": "at_second_distinct_reviewed_version_with_same_problem_change_visual_approach_before_retry",
       "rereview": "first_actual_full_reread_of_output_records_each_addressed_issue_result",
       "remote_gate": "prompts",
-      "repair_preflight": "prompt-plan"
+      "repair_preflight": "prompt-plan",
+      "cutover_evidence_commit": "5bc19a4a845764e2e8fa35f26f720264fd67f817",
+      "cutover_evidence_path": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/逐次归档切换断点.json"
     }
   },
   "daily_cycles": [

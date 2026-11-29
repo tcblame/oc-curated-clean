@@ -2,6 +2,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -153,6 +154,62 @@ class PromptArchiveTests(unittest.TestCase):
         extra.write_text(json.dumps(self.end(row, False)) + "\n")
         self.assertTrue(self.audit(local_facts=[extra])[0])
         (self.root / row["prompt_path"]).write_text("这与首次发布的原文不同")
+        self.commit(push=True)
+        self.assertTrue(self.audit()[0])
+
+    def test_cutover_recovers_exact_input_without_rewriting_or_repeating_call(self):
+        actual = "画出手和插口。"
+        new = self.start(2, actual + "\n", "repair")
+        old = self.end(new)
+        for row in (new, old):
+            for key in ("image_version", "prompt_sha256", "prompt_use"):
+                del row[key]
+        self.write_rows(new, old)
+        before = self.git("rev-parse", "HEAD")
+        self.git("add", "-A")
+        stamp = self.time(11)
+        subprocess.check_call(["git", "commit", "-qm", "旧会话尾批"], cwd=self.root,
+                              env={**os.environ, "GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp})
+        started = self.git("rev-parse", "HEAD")
+        original_facts = self.facts.read_bytes()
+
+        receipt_path = str(self.story_dir / "receipt.json")
+        (self.root / receipt_path).write_text(json.dumps({"started": new, "result": old}))
+        prompt_path = str(self.story_dir / "exact.txt")
+        (self.root / prompt_path).write_text(actual)
+        evidence_path = str(self.story_dir / "cutover.json")
+        (self.root / evidence_path).write_text(json.dumps({
+            "policy_effective_at": self.time(0), "first_observed_new_prompt": self.time(12),
+            "publication_with_multiple_started": started, "raw_results_after_cutoff": [{
+                "id": "P", "started": new["started_at"], "completed": old["completed_at"],
+                "original_start_commit": started, "attempt": 2, "sha": old["sha256"],
+                "prompt": [new["prompt_path"], None], "receipt": [receipt_path, None],
+                "exact_prompt_sidecar": prompt_path, "actual_prompt_sha256": digest(actual),
+                "actual_prompt_utf8_bytes": len(actual.encode()), "published_prompt_has_extra_final_lf": True,
+            }]}))
+        exact = self.commit()
+        policy = self.data["daily_production_policy"]["prompt_archive"]
+        policy.update(cutover_evidence_path=evidence_path, cutover_evidence_commit=exact)
+        self.image["dot_repairs"].append({
+            "action": "repaired", "target": "image", "round": 1, "batch_id": "B",
+            "input_version": "v1", "input_sha256": digest("v1"), "output_version": "v2",
+            "output_sha256": old["sha256"], "prompt_path": new["prompt_path"],
+            "tool_receipt": receipt_path, "started_at": new["started_at"],
+            "completed_at": old["completed_at"], "addressed_issue_ids": ["I1"],
+        })
+        self.save()
+        self.git("add", "-A")
+        self.assertEqual(self.audit(view="staged")[0], [])
+        self.commit(push=True)
+        self.assertEqual(self.facts.read_bytes(), original_facts)
+        self.assertEqual(self.git("rev-parse", started + "^"), before)
+        errors, report = self.audit()
+        self.assertEqual(errors, [])
+        archived = report["prompt_attempts"][0]
+        self.assertEqual((archived["original_started_commit"], archived["prompt_commit"],
+                          archived["publication_status"]), (started, exact, "recovered_late"))
+        self.assertTrue(any("复审" in error for error in self.audit(require_review=True)[0]))
+        (self.root / prompt_path).write_text(actual + "\n")
         self.commit(push=True)
         self.assertTrue(self.audit()[0])
 
