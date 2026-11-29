@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T09:11:54+08:00",
+  "updated_at": "2026-11-29T09:15:09+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -1111,15 +1111,7 @@
                 "image_sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae"
               }
             },
-            "blocked": {
-              "DS20261126-06-SCENE-LIBRARY-ENTRY": {
-                "reason": "现行卡同时要求画右侧馆门与‘右窗光’。原图画左确为对侧外窗；TaskSpec 未说明‘右’的物理朝向，直接反转窗光可能破坏已观察到的侧墙关系。",
-                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/图书室窗光待明确.json",
-                "resume_when": "主Agent明确‘右窗’的观测基准，或更新含两视角同一门和光源关系的实际验收描述后补做。",
-                "blocked_at": "2026-11-28T12:59:45.891Z",
-                "additional_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/图书室窗墙溯源与主复核交接.md"
-              }
-            },
+            "blocked": {},
             "source_plan_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01_范围与门禁.json",
             "first_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01_全审完毕与统一返修门禁.json",
             "prompt_archive_transition": {
@@ -1136,6 +1128,19 @@
               "main_recovery_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/逐次归档切换与候选预检.json",
               "affected_real_calls_accounted": 7,
               "rereview_observed": false
+            },
+            "resolved_blockers": {
+              "DS20261126-06-SCENE-LIBRARY-ENTRY": {
+                "previous_hold": {
+                  "reason": "现行卡同时要求画右侧馆门与‘右窗光’。原图画左确为对侧外窗；TaskSpec 未说明‘右’的物理朝向，直接反转窗光可能破坏已观察到的侧墙关系。",
+                  "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/图书室窗光待明确.json",
+                  "resume_when": "主Agent明确‘右窗’的观测基准，或更新含两视角同一门和光源关系的实际验收描述后补做。",
+                  "blocked_at": "2026-11-28T12:59:45.891Z",
+                  "additional_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/图书室窗墙溯源与主复核交接.md"
+                },
+                "resolved_at": "2026-11-29T09:15:09+08:00",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/图书室反打验收澄清.json"
+              }
             }
           }
         ]
@@ -44078,7 +44083,14 @@
         },
         "closed_batch_id": "DS20261126-06-SCENE-20261126A"
       },
-      "next_action": "主Agent明确‘右窗’的观测基准，或更新含两视角同一门和光源关系的实际验收描述后补做。"
+      "next_action": "在 W01 续同图。按验收卡修正馆内反打，逐图预检后实发，保留版本、额度与原问题。",
+      "acceptance_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/场景_图书室入口/03_图书室入口空景验收.json",
+      "acceptance_revision": {
+        "blob_before": "c220d596c5e00dfeeec21fe15c7c943777918b66",
+        "blob_after": "fff62d543beb59b041433bb2f4ee82972ace3272",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/图书室反打验收澄清.json",
+        "revised_at": "2026-11-29T09:15:09+08:00"
+      }
     },
     {
       "image_id": "DS20261126-06-PROP-LIBRARY-BOOK",
