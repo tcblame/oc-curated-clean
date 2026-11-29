@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T11:25:03+00:00",
+  "updated_at": "2026-11-29T12:10:02+00:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -45846,6 +45846,94 @@
             "balloons_reading",
             "continuity_regression"
           ]
+        },
+        {
+          "image_id": "DS20261126-04-P01",
+          "version": "v005",
+          "read_started_at": "2026-11-29T11:30:54.439Z",
+          "opened_image": true,
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P01-v005",
+          "read_completed_at": "2026-11-29T11:33:16.969Z",
+          "observations": {
+            "identity_wardrobe": "格1–4未央黑高扎马尾金星、米白开衫深蓝裙、深蓝双肩包；格1可见白中筒袜与裁在边缘的黑鞋。小周蓝灰工作马甲白内搭、长辫，格2胸牌『小周』清楚，黑裤可见、鞋袜被柜挡。",
+            "anatomy_contact": "格1未央右持屏遮光的手机，仍站在两个顾客后。格2未央手托巴掌小盒、小周双手递盒。格3未央在柜沿停手不碰大箱。格4未央晃学生证，小周把大箱保持在自己柜面侧。",
+            "exact_text": "格1「两个码。」；格2胸牌『小周』及「这个。」「还有一个。」；格3姓名『陈丽』及两句；格4三句齐全，未见手机号码或地址明文。",
+            "bubble_reading_order": "2×2格。格1唯一泡、格3左未央后右小周、格4左两连泡归未央右泡归小周。格2小周「这个。」在画右，只高于左侧「还有一个。」约5像素，同排从左读将先读应答。",
+            "continuity_regression": "小礼盒与大纸箱大小分明。格3、4正面除『陈丽』还露黑白线性条码，旁侧灰线无可读数字。格1未央说两个码时没有画出已经轮到她就柜的站位。"
+          },
+          "challenge_checks": [
+            {
+              "question": "开场台词出现时是否已轮到未央？",
+              "location": "格1她与前面两人、台面纵深约x131–477、y202–566",
+              "observation": "两名顾客仍完整地挡在她与柜台之间，一个已面向小周；未央在隔离带外后方拿手机说话。",
+              "result": "fail"
+            },
+            {
+              "question": "先「这个。」再「还有一个。」的位置是否稳定？",
+              "location": "格2右泡上沿y约101，左泡上沿y约105",
+              "observation": "高度只差约4像素，两个泡主体几乎同高；上沿微差与页面从左到右相反。",
+              "result": "uncertain"
+            },
+            {
+              "question": "面单可见内容只有收件名吗？",
+              "location": "格3约(339,1293)、格4约(917,1334)",
+              "observation": "姓名陈丽清晰，没有地址或数字明文，但两处姓名上方另有高对比条码纹路。无法仅凭此图确认可扫性。",
+              "result": "fail"
+            }
+          ],
+          "outcome": "fail",
+          "prompt_issue_results": {
+            "DS20261126-04-P01-TAKEOVER-v004-R04-01": {
+              "location": "格4右长泡上沿y约779，左两泡上沿约829/911",
+              "observation": "小周的异常件决定在高度上先于未央两句，单靠同排左右才可延后读。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P01-TAKEOVER-v004-R04-02": {
+              "location": "格1x125–477、y200–565",
+              "observation": "未央拿着暗屏手机，前头仍隔两位完整站立的顾客，未呈现轮到她转屏向柜台。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P01-TAKEOVER-v004-R04-03": {
+              "location": "格4右侧长泡与左侧身份连泡",
+              "observation": "右泡先占上方，即使两句身份彼此连读，也没有改为纵向在小周长答之前。",
+              "result": "still_present"
+            }
+          },
+          "batch_id": "DS20261126-takeover-review:DS20261126-04-P01",
+          "batch_round_id": "DS20261126-takeover-review-R05",
+          "review_scope": "full_image",
+          "round": 5,
+          "image_version": "v005",
+          "image_sha256": "7cdb88e81e8a5f583c7ba1fe0d32410fc57616a18543acd05afba8168af825e4",
+          "reviewer": "/root/review08",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "existing_session",
+          "context_id": "/root/review08",
+          "context_evidence": "collaboration.followup_task /root/review08 round 5",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "continuity_regression",
+          "opened_at": "2026-11-29T11:30:54.439Z",
+          "reviewed_at": "2026-11-29T11:33:16.969Z",
+          "issue_ids": [
+            "DS20261126-04-P01-TAKEOVER-v005-R05-01",
+            "DS20261126-04-P01-TAKEOVER-v005-R05-02",
+            "DS20261126-04-P01-TAKEOVER-v005-R05-03",
+            "DS20261126-04-P01-TAKEOVER-v005-R05-04",
+            "DS20261126-04-P01-TAKEOVER-v005-R05-05",
+            "DS20261126-04-P01-TAKEOVER-v005-R05-06"
+          ],
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ]
         }
       ],
       "dot_repairs": [
@@ -46270,6 +46358,101 @@
           "issue_ids": [
             "DS20261126-04-P02-TAKEOVER-v004-R04-01"
           ],
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ]
+        },
+        {
+          "image_id": "DS20261126-04-P02",
+          "version": "v005",
+          "read_started_at": "2026-11-29T11:33:17.376Z",
+          "opened_image": true,
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P02-v005",
+          "read_completed_at": "2026-11-29T11:35:44.394Z",
+          "observations": {
+            "identity_wardrobe": "格1–3未央黑高马尾金星、琥珀眼、米白开衫深裙，鞋袜出框；小周蓝灰马甲白内搭、深辫和黑裤，格2/3小周胸牌清楚。格4陈丽贴下颌短发、枣红外套浅灰长裤、深灰短袜棕鞋，右手持帆布袋。",
+            "anatomy_contact": "格1小周两手在工作台与系统交界，未央双手打开盒，陈列八块。格2未央右手伸绿甜饼到中线，左手扶盒；店员抬眼看监控。格3小周持有已咬绿饼，嘴边见屑，未央盒已靠个人侧。格4陈丽左手扶玻璃门、右手拎袋，小周把异常箱置后方。",
+            "exact_text": "格1「尝一个。」；格2「上班呢，监控看着。」「监控又尝不出味儿。」；格3「挺好吃，哪买的？」「直播间，三十九块八两盒。」「第二盒呢？」「吃完了。」齐全。格4无对白，手机只有图形色块。",
+            "bubble_reading_order": "2×2格。格1唯一泡。格2高右小周先、低左未央后。格3自上到下右小周、左未央、右小周、左未央，四尾明确。格4静默。",
+            "continuity_regression": "八块绿位从格1第三格位变格2空位，格3手上的绿甜饼有咬痕。格4保持玻璃门、柜台和工作位，异常大箱在柜后，不在供顾客伸手的柜面。"
+          },
+          "challenge_checks": [
+            {
+              "question": "八块是否与浅绿那一块从盒中移出对应？",
+              "location": "格1盒内两排约x103–265、y674–710，格2盒第三位及手上约(814,435)",
+              "observation": "格1两排各四，绿饼位于上排第三；格2该位空，未央手中单块浅绿。",
+              "result": "pass"
+            },
+            {
+              "question": "陈丽是否按短发、右手包入场，异常箱是否已回柜后？",
+              "location": "格4陈丽头部约(642,970)、帆布袋和内台箱约(837,1051)",
+              "observation": "短至耳下及下颌，枣红衣与浅灰裤相符，近侧右手提袋；箱在带显示器的内侧工作台。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass",
+          "prompt_issue_results": {
+            "DS20261126-04-P02-TAKEOVER-v004-R04-01": {
+              "location": "格2未央左右臂与绿饼约(815,436)、左手约(677,715)",
+              "observation": "右手将浅绿甜饼伸过中线，另一手按盒缘。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P02-TAKEOVER-v001-R01-01": {
+              "location": "格1工作屏及小周手约(383,390)，格4内台约(838,1049)",
+              "observation": "小周从右侧工位操作，有抽象流程图和对勾；格4箱在公众柜面后内侧。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P02-TAKEOVER-v001-R01-02": {
+              "location": "格4门口陈丽约(638,963)",
+              "observation": "深发耳下及下颌结束，无盘发，成熟阿姨气质与短发一致。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P02-TAKEOVER-v002-R02-01": {
+              "location": "格1窗旁盒约x90–266、y672–723",
+              "observation": "两排各四块，合计八块。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P02-TAKEOVER-v002-R02-02": {
+              "location": "格1工作屏及手；格4柜后台面",
+              "observation": "小周在工作屏前使用，面板流程图标不露明文；异常箱在后工作台。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P02-TAKEOVER-v002-R02-03": {
+              "location": "格4门口陈丽头部",
+              "observation": "耳颌短发，独立于右侧小周的长辫。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P02-TAKEOVER-v003-R03-01": {
+              "location": "格4陈丽耳侧与肩部之间",
+              "observation": "发尾收在耳下，脖颈清晰无发髻。",
+              "result": "resolved"
+            }
+          },
+          "batch_id": "DS20261126-takeover-review:DS20261126-04-P02",
+          "batch_round_id": "DS20261126-takeover-review-R05",
+          "review_scope": "full_image",
+          "round": 5,
+          "image_version": "v005",
+          "image_sha256": "4f3202a5855b20552f2702865580ce4791e55575c4e8ee1ec74d23af5caec7f4",
+          "reviewer": "/root/review08",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "existing_session",
+          "context_id": "/root/review08",
+          "context_evidence": "collaboration.followup_task /root/review08 round 5",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "continuity_regression",
+          "opened_at": "2026-11-29T11:33:17.376Z",
+          "reviewed_at": "2026-11-29T11:35:44.394Z",
+          "issue_ids": [],
           "checked_categories": [
             "identity_outfit",
             "anatomy_position",
@@ -46725,6 +46908,105 @@
             "DS20261126-04-P03-TAKEOVER-v004-R04-03",
             "DS20261126-04-P03-TAKEOVER-v004-R04-04",
             "DS20261126-04-P03-TAKEOVER-v004-R04-05"
+          ],
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ]
+        },
+        {
+          "image_id": "DS20261126-04-P03",
+          "version": "v005",
+          "read_started_at": "2026-11-29T11:35:44.576Z",
+          "opened_image": true,
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P03-v005",
+          "read_completed_at": "2026-11-29T11:41:56.814Z",
+          "observations": {
+            "identity_wardrobe": "未央顶束黑发金星、琥珀眼、米白开衫深短裙，格1–4鞋袜均不入画。小周蓝灰马甲白内搭、长辫，胸牌可见。陈丽枣红外套浅灰裤和帆布袋延续，但格1–4后颈都有低发髻，和DS的短发及P02入门下颌短发冲突。",
+            "anatomy_contact": "格1小周双手稳住箱，没让陈丽触件。格2陈丽一手转手机给小周看锅，另一手开始托底，小周同时从柜内推箱。格3陈丽双手抱拍大箱，未央摊空手。格4陈丽抱稳锅箱，捏住奶糖袋扎口递给未央空掌。",
+            "exact_text": "四格各两条台词完整，格2『陈丽，手机尾号我报给你……买的是锅，麦饭石的，不粘。』含原省略号；只见订单锅的缩图和不可辨流程行，无号码明文。",
+            "bubble_reading_order": "2×2格。每格均先陈丽左泡、再右边小周或未央，无交错指称。",
+            "continuity_regression": "大箱先在柜内，核验时推出，收件后面单向背。陈丽入门短发变成盘低发髻；P02开着的无提手扁平斜纹马卡龙盒变为本页格1有粉色提把的印花甜点盒。"
+          },
+          "challenge_checks": [
+            {
+              "question": "陈丽是低髻盘发还是DS要求的短发？",
+              "location": "格1后颈约(168,388)；格2后颈约(540,374)，格3/4左后颈亦可见",
+              "observation": "后颈处有独立圆形拢起发团，鬓发梳向团心。P02造型为发梢至下颌的短发。",
+              "result": "fail"
+            },
+            {
+              "question": "箱子是否在核验之前已经交到她手上？",
+              "location": "格1箱子约(392,570)与格2箱底约(821,719)",
+              "observation": "格1双手按箱者为小周、陈丽手垂包旁；格2订单锅缩图出现后，陈丽才伸另一手托箱。",
+              "result": "pass"
+            },
+            {
+              "question": "未央手里是否还是上页拆开的同一甜盒？",
+              "location": "格1左边小盒约(92,533)，对照P02盒体",
+              "observation": "格1粉色礼物盒自带提手、正面蛋糕图；P02奶油底扁盒没有提手且面上是斜色带。",
+              "result": "fail"
+            }
+          ],
+          "outcome": "fail",
+          "prompt_issue_results": {
+            "DS20261126-04-P03-TAKEOVER-v004-R04-01": {
+              "location": "四格陈丽后颈，格2约(540,374)",
+              "observation": "原前页的耳颌短发换成低盘髻，存在独立圆团。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P03-TAKEOVER-v004-R04-02": {
+              "location": "格1未央小盒约(90,541)，对照P02扁盒和格4奶糖袋",
+              "observation": "甜点盒与透明奶糖袋能区分，但正面蛋糕图和粉色提手都不同于上页斜纹无提手扁盒。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P03-TAKEOVER-v004-R04-03": {
+              "location": "格2约(697,456)锅图，箱体约(807,598)",
+              "observation": "可认锅图和小周推箱，没有号码；屏幕主要正对观察者，未能确认小周能看清屏的角度。",
+              "result": "uncertain"
+            },
+            "DS20261126-04-P03-TAKEOVER-v004-R04-04": {
+              "location": "格2手机屏(697,454)与小周视线",
+              "observation": "订单缩略图清楚，但屏几乎正对镜头，无法确认是否侧转给柜台对面的小周。",
+              "result": "uncertain"
+            },
+            "DS20261126-04-P03-TAKEOVER-v004-R04-05": {
+              "location": "格1、2、3、4陈丽后颈和格1帆布袋",
+              "observation": "帆布袋仍在自身右臂一侧，四格均为盘发而非固定短发。",
+              "result": "still_present"
+            }
+          },
+          "batch_id": "DS20261126-takeover-review:DS20261126-04-P03",
+          "batch_round_id": "DS20261126-takeover-review-R05",
+          "review_scope": "full_image",
+          "round": 5,
+          "image_version": "v005",
+          "image_sha256": "eea9e8dbc21d47a5a7342448516f6881c73704c052137b61b0bfc805fe7a13b2",
+          "reviewer": "/root/review08",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "existing_session",
+          "context_id": "/root/review08",
+          "context_evidence": "collaboration.followup_task /root/review08 round 5",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "continuity_regression",
+          "opened_at": "2026-11-29T11:35:44.576Z",
+          "reviewed_at": "2026-11-29T11:41:56.814Z",
+          "issue_ids": [
+            "DS20261126-04-P03-TAKEOVER-v005-R05-01",
+            "DS20261126-04-P03-TAKEOVER-v005-R05-02",
+            "DS20261126-04-P03-TAKEOVER-v005-R05-03",
+            "DS20261126-04-P03-TAKEOVER-v005-R05-04",
+            "DS20261126-04-P03-TAKEOVER-v005-R05-05",
+            "DS20261126-04-P03-TAKEOVER-v005-R05-06",
+            "DS20261126-04-P03-TAKEOVER-v005-R05-07"
           ],
           "checked_categories": [
             "identity_outfit",
@@ -47261,6 +47543,149 @@
             "DS20261126-04-P04-TAKEOVER-v004-R04-10",
             "DS20261126-04-P04-TAKEOVER-v004-R04-11",
             "DS20261126-04-P04-TAKEOVER-v004-R04-12"
+          ],
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ]
+        },
+        {
+          "image_id": "DS20261126-04-P04",
+          "version": "v005",
+          "read_started_at": "2026-11-29T11:41:57.130Z",
+          "opened_image": true,
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+          "read_completed_at": "2026-11-29T11:49:21.895Z",
+          "observations": {
+            "identity_wardrobe": "未央金星高马尾、琥珀眼米白开衫深短裙，鞋袜出画。小周蓝灰工作马甲白内搭、黑裤及胸牌。陈丽枣红外套浅灰裤、右手帆布袋，耳后至后颈发团仍为盘起的低髻。",
+            "anatomy_contact": "格1陈丽右拎袋、左臂抱箱，转头欲说号码，小周从内挡掌。格2未央把甜盒插包的大开口，两人各持手机。格3两手机各朝持有人、未央仍面朝小周，没有可辨扫描或成功动作。",
+            "exact_text": "格1「以后有件直接打我电话啊，我号码——」及小周完整制止语；格2「那我走了啊。」与回答全文；格3「你不顺路吧？」「你管我呢。」正确，无可见号码或二维码。",
+            "bubble_reading_order": "2/1排版。格1陈丽高左先、小周右后。格2小周长泡上沿和主体均高于未央左侧起句，依从上向下易逆读。格3左未央后右小周，尾明确。",
+            "continuity_regression": "锅箱随陈丽出门。格2未央往大拉链主仓收甜盒，书包侧层仍不见；书包由P01的浅色拉链加菱形饰变为全深藏蓝带金星挂件。格3两机相隔，二维码不入画，但看不到实际扫码方向或完成反馈。"
+          },
+          "challenge_checks": [
+            {
+              "question": "陈丽出门的发尾是短发还是束髻？",
+              "location": "格1陈丽耳后下方约(107,357)",
+              "observation": "深发在耳后单点收为紧凑圆发团；P02入门时的短发梢是顺颈散开。",
+              "result": "fail"
+            },
+            {
+              "question": "格2的初句和加好友回应会不会先读反？",
+              "location": "格2左泡上沿y约130，右泡上沿y约92",
+              "observation": "右侧邀约泡在上，指定先读的未央左话靠下；横向习惯与竖向指令不同。",
+              "result": "fail"
+            },
+            {
+              "question": "画面有没有通过手机方向或操作表示扫出好友？",
+              "location": "格3两部手机约(410,1303)/(758,1290)",
+              "observation": "都从镜头露背，两块屏各朝自己，设备相隔数掌；动作和界面均无已扫的可见信号。",
+              "result": "uncertain"
+            }
+          ],
+          "outcome": "fail",
+          "prompt_issue_results": {
+            "DS20261126-04-P04-TAKEOVER-v004-R04-01": {
+              "location": "格1陈丽后颈约(108,354)",
+              "observation": "看到根部收拢的低髻，非P02锁定的耳颌短发。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-02": {
+              "location": "格2左泡上沿约y131，右泡上沿约y92",
+              "observation": "小周邀约泡位置更高，未央的告辞在左下。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-03": {
+              "location": "格2两手机边约x776及x816、格3手机约x412和x763",
+              "observation": "格2空距约一掌，二维码均隐；格3两人各看自己屏，距离拉开，过程和完成均不够可见。",
+              "result": "uncertain"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-04": {
+              "location": "格2左未央与右小周气泡",
+              "observation": "右长泡明显更高，仍有先读邀约的视觉引导。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-05": {
+              "location": "格2包口约(655,585)，两手机约(756,486)/(836,481)",
+              "observation": "未央收了马卡龙，手机近约一掌；屏各朝自己，未显示正在找相对焦点。",
+              "result": "uncertain"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-06": {
+              "location": "格3两手机约(412,1292)/(762,1283)",
+              "observation": "二维码留在画外，两机朝各自持有人，视线及动作无法核验已完成扫描。",
+              "result": "uncertain"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-07": {
+              "location": "格2包口、格3未央肩和手",
+              "observation": "可见马卡龙盒进包，没看到透明束口奶糖袋离店或同时收好。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-08": {
+              "location": "格2及3两设备位置",
+              "observation": "格2约一手掌且二维码画外，格3机距已拉开无明确扫码完成反馈。",
+              "result": "uncertain"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-09": {
+              "location": "格2两气泡的顶部位置",
+              "observation": "右邀约泡上沿比左告辞高约38像素，纵向逆。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-10": {
+              "location": "格1与格2两个说话对",
+              "observation": "格1陈丽先、小周后；格2小周邀约反在指定首句上方。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-11": {
+              "location": "格1陈丽头颈、手袋与抱箱约x70–255、y341–800",
+              "observation": "素纸箱有上封胶带，帆布袋仍右手，陈丽低髻残留。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P04-TAKEOVER-v004-R04-12": {
+              "location": "格2两手机近边约x774与x816",
+              "observation": "间距约一手掌，但两屏和人物眼线各向自己，是否已对准难定。",
+              "result": "uncertain"
+            }
+          },
+          "batch_id": "DS20261126-takeover-review:DS20261126-04-P04",
+          "batch_round_id": "DS20261126-takeover-review-R05",
+          "review_scope": "full_image",
+          "round": 5,
+          "image_version": "v005",
+          "image_sha256": "579176a1b1179382d124f314b27418580a20dd2dd58aa3bf0d5880b97466f330",
+          "reviewer": "/root/review08",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "existing_session",
+          "context_id": "/root/review08",
+          "context_evidence": "collaboration.followup_task /root/review08 round 5",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "continuity_regression",
+          "opened_at": "2026-11-29T11:41:57.130Z",
+          "reviewed_at": "2026-11-29T11:49:21.895Z",
+          "issue_ids": [
+            "DS20261126-04-P04-TAKEOVER-v005-R05-01",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-02",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-03",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-04",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-05",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-06",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-07",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-08",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-09",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-10",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-11",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-12",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-13",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-14",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-15",
+            "DS20261126-04-P04-TAKEOVER-v005-R05-16"
           ],
           "checked_categories": [
             "identity_outfit",
@@ -47810,6 +48235,92 @@
             "DS20261126-04-P05-TAKEOVER-v006-R04-01",
             "DS20261126-04-P05-TAKEOVER-v006-R04-02",
             "DS20261126-04-P05-TAKEOVER-v006-R04-03"
+          ],
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ]
+        },
+        {
+          "image_id": "DS20261126-04-P05",
+          "version": "v008",
+          "read_started_at": "2026-11-29T11:49:22.016Z",
+          "opened_image": true,
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P05-v008",
+          "read_completed_at": "2026-11-29T11:55:30.182Z",
+          "observations": {
+            "identity_wardrobe": "格1、2、4可见未央黑高扎马尾金星、米白开衫。格2全身深蓝短裙、白中筒袜、黑低帮便鞋；深蓝包上是浅色小圆挂饰，P04星饰在邻页。其它格仅头手上身或道具。",
+            "anatomy_contact": "格1未央双手持机；格2她在路边空处看手机；格3只拍到手掌上的奶糖袋，能逐个看到带花橙点包装；格4抬头笑，手机仍捧手中，合起收机未出现。",
+            "exact_text": "四格规定的十一条消息逐句清楚，字词标点相符，包括『核验流程才让人取走』『你是。』及『滚。』。四条顶栏另外印了『辰辰』，分镜及DS只称短发朋友。",
+            "bubble_reading_order": "2×2格。收件侧白框为短发朋友，发件侧绿框为未央。四格顺序均和TaskSpec一致；格3先未央文字、糖果照片、朋友回复。",
+            "continuity_regression": "格1驿站雨檐、格4暖灯的文具铺构成路线。照片保留P03透明束口袋和橙点独立奶糖，聊天无陈丽、箱图和号码。手机额外联系人名四格重复，超出文本安全范围。"
+          },
+          "challenge_checks": [
+            {
+              "question": "聊天是否只保留授权名称和正文？",
+              "location": "四格手机顶栏中央，格1约(268,303)",
+              "observation": "每屏顶栏都清楚显示『辰辰』，分镜和DS未给朋友这个名字。",
+              "result": "fail"
+            },
+            {
+              "question": "发给朋友的照片有无外露陈丽或锅箱？",
+              "location": "格3方形信息图片约(263,1116)",
+              "observation": "照片只有手上透明束口袋和奶糖，包裹标签或陈丽无入框。",
+              "result": "pass"
+            },
+            {
+              "question": "最后是正确送出『你先说句好听的。』并由朋友先后回复吗？",
+              "location": "格4右上画内手机约(865,911)/(825,961)",
+              "observation": "右绿框在上，左浅框在下是『滚。』，次序正确。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "prompt_issue_results": {
+            "DS20261126-04-P05-TAKEOVER-v006-R04-01": {
+              "location": "格3糖果方图约x149–361、y978–1236，对照P03格4奶糖袋",
+              "observation": "白底橙点包装和透明束口吻合；前格袋与本格照片包都多层重叠，无法核准严格数量。",
+              "result": "uncertain"
+            },
+            "DS20261126-04-P05-TAKEOVER-v006-R04-02": {
+              "location": "格2背包后侧吊饰约(565,400)、对照P04格2/3",
+              "observation": "仍是深蓝包，前页金星挂件变成浅色小圆挂饰。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P05-TAKEOVER-v006-R04-03": {
+              "location": "格3照片中的透明袋、小方糖包装及扎口，对照P03格4",
+              "observation": "外形和扎口、纹样能追踪；后排包装盖住，没法核实数量一致。",
+              "result": "uncertain"
+            }
+          },
+          "batch_id": "DS20261126-takeover-review:DS20261126-04-P05",
+          "batch_round_id": "DS20261126-takeover-review-R05",
+          "review_scope": "full_image",
+          "round": 5,
+          "image_version": "v008",
+          "image_sha256": "c2a6bd91c3a2eacd6030821987a75f8a54627c6cba49a75a81fc865ffd9f1f4b",
+          "reviewer": "/root/review08",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "existing_session",
+          "context_id": "/root/review08",
+          "context_evidence": "collaboration.followup_task /root/review08 round 5",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "continuity_regression",
+          "opened_at": "2026-11-29T11:49:22.016Z",
+          "reviewed_at": "2026-11-29T11:55:30.182Z",
+          "issue_ids": [
+            "DS20261126-04-P05-TAKEOVER-v008-R05-01",
+            "DS20261126-04-P05-TAKEOVER-v008-R05-02",
+            "DS20261126-04-P05-TAKEOVER-v008-R05-03",
+            "DS20261126-04-P05-TAKEOVER-v008-R05-04"
           ],
           "checked_categories": [
             "identity_outfit",
@@ -48425,6 +48936,130 @@
             "DS20261126-04-P06-TAKEOVER-v005-R04-08",
             "DS20261126-04-P06-TAKEOVER-v005-R04-09",
             "DS20261126-04-P06-TAKEOVER-v005-R04-10"
+          ],
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ]
+        },
+        {
+          "image_id": "DS20261126-04-P06",
+          "version": "v006",
+          "read_started_at": "2026-11-29T11:49:22.016Z",
+          "opened_image": true,
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P06-v006",
+          "read_completed_at": "2026-11-29T11:55:30.352Z",
+          "observations": {
+            "identity_wardrobe": "格1–4未央顶束高马尾金星、米白开衫深蓝裙；朋友灰紫短波波、暗蓝灰校服和灰褶裙。格4未央白中筒袜黑低帮鞋、朋友白袜浅灰布鞋。格4收银员的长辫、蓝灰工作马甲及胸牌『小周』与驿站店员吻合。",
+            "anatomy_contact": "格1未央持透明奶糖袋，朋友嘴边一块糖且另一手仍握粉蓝两笔，完整分半未明确画出。格2朋友以左手持两笔、右手托本，未央翻贴纸页。格3未央举裸糖至朋友嘴前，朋友张开掌接。格4朋友握两笔，未央手举薄荷包装。",
+            "exact_text": "格1「还挺甜。」「那当然。」；格2「你刚说加驿站店员微信了？」「嗯，说以后有件能捎。」；格3「你连自己钥匙都找不着，还敢让人捎件。」「吃你的吧。」文字齐全。格4末格出现未经分镜安排的『小周』胸牌。",
+            "bubble_reading_order": "2×2格。格1朋友首泡画右、只比左侧未央略高，同排默认读出左边应答提前。格2、3左朋友后右未央；格4无泡。",
+            "continuity_regression": "入店、书架和笔购买接单顺畅，橙点奶糖沿用。柜台是文具店，末格无来由出现先前驿站工作位的小周。未央金星包饰与P04重现，邻页P05另形。"
+          },
+          "challenge_checks": [
+            {
+              "question": "文具店收银台是否突然把驿站小周画了进来？",
+              "location": "格4右上店员约(963,977)，胸牌约(979,1018)",
+              "observation": "蓝灰马甲、白内搭及长辫同小周，胸牌可清楚读为『小周』，固定为先前驿站人物。",
+              "result": "fail"
+            },
+            {
+              "question": "开场两句有没有把朋友的第一句读得比未央的第二句更早？",
+              "location": "格1右泡上沿y约112、左泡上沿y约121",
+              "observation": "上沿差约9像素，两泡接近一排，左边『那当然。』会在同排读法中提早。",
+              "result": "uncertain"
+            },
+            {
+              "question": "短发朋友两支笔有没有跨场丢失？",
+              "location": "格1胸前左手、格2本边及格4左侧人物手中",
+              "observation": "三处均见粉、蓝两支笔；格4与未央手中薄荷包装分开。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "prompt_issue_results": {
+            "DS20261126-04-P06-TAKEOVER-v005-R04-01": {
+              "location": "格1门边未央双手持袋、朋友嘴边和握笔手",
+              "observation": "未央仍提整袋，朋友只持单颗和两笔，半份的递交没有明确画出。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-02": {
+              "location": "格3嘴前约(229,1216)与未央另一掌",
+              "observation": "右手捏的是黄白裸方糖，橙点包装另捏在左手和袋口。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-03": {
+              "location": "格4文具店柜台约(964,973)、胸牌约(978,1019)",
+              "observation": "长辫、蓝灰马甲和标为小周的胸牌继续出现，仍是前场驿站店员。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-04": {
+              "location": "格4笔架、文具货架及收银台右前场",
+              "observation": "文具店的门窗货架和收银台可辨，人物走向柜台；柜台角色串场在另一项有记录。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-05": {
+              "location": "格1糖袋和格3未央手持余糖",
+              "observation": "P03糖样沿用，未央格3拿一颗余糖；格1没出现把约一半交到朋友手里的动作。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-06": {
+              "location": "格1嘴边单件、格3裸糖约(227,1216)、格4绿色叶片包装约(858,1009)",
+              "observation": "格3裸奶糖、格4薄荷包装可辨；格1入口的黄小件仍贴着橙点包装，是否已剥开无法确证。",
+              "result": "uncertain"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-07": {
+              "location": "格4未央背包约(768,1132)、对照P05格2挂件",
+              "observation": "仍深蓝包但星形挂件又恢复，P05为浅色小团挂饰。",
+              "result": "still_present"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-08": {
+              "location": "格3嘴前右手与另手纸束",
+              "observation": "去包装的裸方糖抵嘴前，另手明显持橙点拆包。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-09": {
+              "location": "格1及格3透明袋，对照P05格3",
+              "observation": "透明扎口袋、白底橙点小方包装一致。格3大手近景中的包装仍为同一规格小糖。",
+              "result": "resolved"
+            },
+            "DS20261126-04-P06-TAKEOVER-v005-R04-10": {
+              "location": "P06格1/3糖袋、P05照片与P03赠礼",
+              "observation": "较小橙点方包装、透明束口与照片和赠礼相符。",
+              "result": "resolved"
+            }
+          },
+          "batch_id": "DS20261126-takeover-review:DS20261126-04-P06",
+          "batch_round_id": "DS20261126-takeover-review-R05",
+          "review_scope": "full_image",
+          "round": 5,
+          "image_version": "v006",
+          "image_sha256": "c992d0f213898fd48c7f8e8638495bbbdb4ec141e0fb00a3345e8cefea43801b",
+          "reviewer": "/root/review08",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "existing_session",
+          "context_id": "/root/review08",
+          "context_evidence": "collaboration.followup_task /root/review08 round 5",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "continuity_regression",
+          "opened_at": "2026-11-29T11:49:22.016Z",
+          "reviewed_at": "2026-11-29T11:55:30.352Z",
+          "issue_ids": [
+            "DS20261126-04-P06-TAKEOVER-v006-R05-01",
+            "DS20261126-04-P06-TAKEOVER-v006-R05-02",
+            "DS20261126-04-P06-TAKEOVER-v006-R05-03",
+            "DS20261126-04-P06-TAKEOVER-v006-R05-04",
+            "DS20261126-04-P06-TAKEOVER-v006-R05-05",
+            "DS20261126-04-P06-TAKEOVER-v006-R05-06",
+            "DS20261126-04-P06-TAKEOVER-v006-R05-07"
           ],
           "checked_categories": [
             "identity_outfit",
@@ -127083,6 +127718,674 @@
       "prompt_problem_key": "continuity:柜内靠窗侧低架右端:1",
       "shared_prompt_key": null,
       "continuing_issue_id": "DS20261126-04-PARCEL-INTERIOR-TAKEOVER-v011-R03-03",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P01-TAKEOVER-v005-R05-01",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P01"
+      ],
+      "version": "v005",
+      "location": "格1排队站位",
+      "observation": "未央还在两人身后便说『两个码。』。",
+      "expected": "轮到她转屏给小周时表达。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P01-v005",
+      "prompt_problem_key": "continuity:1:1",
+      "shared_prompt_key": null,
+      "severity": "required_action"
+    },
+    {
+      "issue_id": "DS20261126-04-P01-TAKEOVER-v005-R05-02",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P01"
+      ],
+      "version": "v005",
+      "location": "格3、4箱面姓名上方",
+      "observation": "正面带可清楚辨认的机器条码图形。",
+      "expected": "过肩面单角度仅让『陈丽』清楚。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P01-v005",
+      "prompt_problem_key": "continuity:3:2",
+      "shared_prompt_key": null,
+      "severity": "continuity"
+    },
+    {
+      "issue_id": "DS20261126-04-P01-TAKEOVER-v005-R05-03",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P01"
+      ],
+      "version": "v005",
+      "location": "格2左右两泡",
+      "observation": "主列几乎同高，左边应答抢在右起句前。",
+      "expected": "固定读成先『这个。』再『还有一个。』。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P01-v005",
+      "prompt_problem_key": "continuity:2:3",
+      "shared_prompt_key": null,
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P01-TAKEOVER-v005-R05-04",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P01"
+      ],
+      "version": "v005",
+      "location": "格4右长泡上沿y约779，左两泡上沿约829/911",
+      "observation": "小周的异常件决定在高度上先于未央两句，单靠同排左右才可延后读。",
+      "expected": "由上到下先读未央两句身份，再读小周异常件决定。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P01-v005",
+      "prompt_problem_key": "continuity:4:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P01-TAKEOVER-v004-R04-01",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P01-TAKEOVER-v005-R05-05",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P01"
+      ],
+      "version": "v005",
+      "location": "格1x125–477、y200–565",
+      "observation": "未央拿着暗屏手机，前头仍隔两位完整站立的顾客，未呈现轮到她转屏向柜台。",
+      "expected": "在排队交代后，画清轮到未央并把手机转向柜台，码仍遮挡。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P01-v005",
+      "prompt_problem_key": "continuity:G1:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P01-TAKEOVER-v004-R04-02",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P01-TAKEOVER-v005-R05-06",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P01"
+      ],
+      "version": "v005",
+      "location": "格4右侧长泡与左侧身份连泡",
+      "observation": "右泡先占上方，即使两句身份彼此连读，也没有改为纵向在小周长答之前。",
+      "expected": "未央两句身份声明完成后才读店员的较长回答。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P01-v005",
+      "prompt_problem_key": "speech_order:G4:3",
+      "shared_prompt_key": "takeover-full-page",
+      "continuing_issue_id": "DS20261126-04-P01-TAKEOVER-v004-R04-03",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P03-TAKEOVER-v005-R05-01",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P03"
+      ],
+      "version": "v005",
+      "location": "四格陈丽后颈",
+      "observation": "清楚的低盘髻。",
+      "expected": "DS短发，延续P02入门时的短发造型。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P03-v005",
+      "prompt_problem_key": "continuity:1:1",
+      "shared_prompt_key": null,
+      "severity": "identity_wardrobe"
+    },
+    {
+      "issue_id": "DS20261126-04-P03-TAKEOVER-v005-R05-02",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P03"
+      ],
+      "version": "v005",
+      "location": "格1未央提着的小盒",
+      "observation": "无提手马卡龙扁盒换成粉色有提手的礼盒。",
+      "expected": "收回自己的同一甜饼盒。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P03-v005",
+      "prompt_problem_key": "continuity:1:2",
+      "shared_prompt_key": null,
+      "severity": "continuity"
+    },
+    {
+      "issue_id": "DS20261126-04-P03-TAKEOVER-v005-R05-03",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P03"
+      ],
+      "version": "v005",
+      "location": "四格陈丽后颈，格2约(540,374)",
+      "observation": "原前页的耳颌短发换成低盘髻，存在独立圆团。",
+      "expected": "DS正文、已采用角色图与前页短发身份一致，保持耳颌短发。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P03-v005",
+      "prompt_problem_key": "continuity:1–4:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P03-TAKEOVER-v004-R04-01",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P03-TAKEOVER-v005-R05-04",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P03"
+      ],
+      "version": "v005",
+      "location": "格1未央小盒约(90,541)，对照P02扁盒和格4奶糖袋",
+      "observation": "甜点盒与透明奶糖袋能区分，但正面蛋糕图和粉色提手都不同于上页斜纹无提手扁盒。",
+      "expected": "未央收好的仍是 P01/P02 自己的同一甜点盒，与陈丽后来赠的透明奶糖袋易区分。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P03-v005",
+      "prompt_problem_key": "continuity:G1:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P03-TAKEOVER-v004-R04-02",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P03-TAKEOVER-v005-R05-05",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P03"
+      ],
+      "version": "v005",
+      "location": "格2约(697,456)锅图，箱体约(807,598)",
+      "observation": "可认锅图和小周推箱，没有号码；屏幕主要正对观察者，未能确认小周能看清屏的角度。",
+      "expected": "陈丽把订单屏向小周侧转展示可辨的锅缩略图，然后小周核验并推箱。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P03-v005",
+      "prompt_problem_key": "continuity:2:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P03-TAKEOVER-v004-R04-03",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P03-TAKEOVER-v005-R05-06",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P03"
+      ],
+      "version": "v005",
+      "location": "格2手机屏(697,454)与小周视线",
+      "observation": "订单缩略图清楚，但屏几乎正对镜头，无法确认是否侧转给柜台对面的小周。",
+      "expected": "陈丽把显示锅缩略图的屏幕侧转给小周进行核验。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P03-v005",
+      "prompt_problem_key": "continuity:2:2",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P03-TAKEOVER-v004-R04-04",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P03-TAKEOVER-v005-R05-07",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P03"
+      ],
+      "version": "v005",
+      "location": "格1、2、3、4陈丽后颈和格1帆布袋",
+      "observation": "帆布袋仍在自身右臂一侧，四格均为盘发而非固定短发。",
+      "expected": "陈丽以固定短发造型延续，帆布袋按本篇右手携带。",
+      "issue_family": "physical_contact",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P03-v005",
+      "prompt_problem_key": "physical_contact:1–4:3",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P03-TAKEOVER-v004-R04-05",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-01",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格1陈丽后颈",
+      "observation": "小低髻。",
+      "expected": "DS短发。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:1:1",
+      "shared_prompt_key": null,
+      "severity": "identity_wardrobe"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-02",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2两气泡的上沿及位置",
+      "observation": "小周邀约在未央道别之前占据上方。",
+      "expected": "依上到下先未央、后小周。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:2:2",
+      "shared_prompt_key": null,
+      "severity": "bubble_order"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-03",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2书包开放仓及外观",
+      "observation": "盒进大主仓，背包拉链和金星饰也换样。",
+      "expected": "同一背包同一侧层装马卡龙。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:2:3",
+      "shared_prompt_key": null,
+      "severity": "continuity"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-04",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格3两台手机",
+      "observation": "隐去二维码成功，但完成扫码缺动作证据。",
+      "expected": "用拿手机的关系明确动作已经完成。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:3:4",
+      "shared_prompt_key": null,
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-05",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格1陈丽后颈约(108,354)",
+      "observation": "看到根部收拢的低髻，非P02锁定的耳颌短发。",
+      "expected": "门边陈丽保持已锁定短发。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:1:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-01",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-06",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2左泡上沿约y131，右泡上沿约y92",
+      "observation": "小周邀约泡位置更高，未央的告辞在左下。",
+      "expected": "上到下先未央「那我走了啊。」，再小周邀约。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:2:2",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-02",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-07",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2两手机边约x776及x816、格3手机约x412和x763",
+      "observation": "格2空距约一掌，二维码均隐；格3两人各看自己屏，距离拉开，过程和完成均不够可见。",
+      "expected": "以两机隔一手掌找焦点，扫好友码过程明确，二维码不进入画面。",
+      "issue_family": "physical_contact",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "physical_contact:2、3:3",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-03",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-08",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2左未央与右小周气泡",
+      "observation": "右长泡明显更高，仍有先读邀约的视觉引导。",
+      "expected": "由上往下先读未央告辞，再读小周提出加微信。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:G2:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-04",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-09",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2包口约(655,585)，两手机约(756,486)/(836,481)",
+      "observation": "未央收了马卡龙，手机近约一掌；屏各朝自己，未显示正在找相对焦点。",
+      "expected": "未央将马卡龙盒收回书包并与小周的两部手机隔掌找焦。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:G2:2",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-05",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-10",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格3两手机约(412,1292)/(762,1283)",
+      "observation": "二维码留在画外，两机朝各自持有人，视线及动作无法核验已完成扫描。",
+      "expected": "二维码画外，人物和手机相对关系仍应清楚表达扫好友码完成。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "physical_contact:3:4",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-06",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-11",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2包口、格3未央肩和手",
+      "observation": "可见马卡龙盒进包，没看到透明束口奶糖袋离店或同时收好。",
+      "expected": "交代未央已经带走下一页在外展示的陈丽赠礼。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:G3:4",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-07",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-12",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2及3两设备位置",
+      "observation": "格2约一手掌且二维码画外，格3机距已拉开无明确扫码完成反馈。",
+      "expected": "先画出两手机相隔一掌，再由未央完成扫码动作，画框边缘或镜头角度继续遮住二维码。",
+      "issue_family": "physical_contact",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:2/3:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-08",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-13",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2两气泡的顶部位置",
+      "observation": "右邀约泡上沿比左告辞高约38像素，纵向逆。",
+      "expected": "先读未央告辞，再读小周提出微信，自上而下清楚错开。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:2:2",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-09",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-14",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格1与格2两个说话对",
+      "observation": "格1陈丽先、小周后；格2小周邀约反在指定首句上方。",
+      "expected": "G1陈丽先、小周后；G2未央先、小周后，依指定从上到下放置。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:1–2:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-10",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-15",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格1陈丽头颈、手袋与抱箱约x70–255、y341–800",
+      "observation": "素纸箱有上封胶带，帆布袋仍右手，陈丽低髻残留。",
+      "expected": "延续P03刚领到的封胶带素纸锅箱，角色是短发陈丽，帆布袋按固定设定位于右手。",
+      "issue_family": "physical_contact",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "physical_contact:1:2",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-11",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P04-TAKEOVER-v005-R05-16",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P04"
+      ],
+      "version": "v005",
+      "location": "格2两手机近边约x774与x816",
+      "observation": "间距约一手掌，但两屏和人物眼线各向自己，是否已对准难定。",
+      "expected": "两人掏出手机，手机隔一掌找焦点。",
+      "issue_family": "physical_contact",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P04-v005",
+      "prompt_problem_key": "continuity:2:3",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P04-TAKEOVER-v004-R04-12",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P05-TAKEOVER-v008-R05-01",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P05"
+      ],
+      "version": "v008",
+      "location": "格1–4顶栏联系人",
+      "observation": "四处印非原文的『辰辰』。",
+      "expected": "只显示DS给出的姓名及聊天字句。",
+      "issue_family": "exact_text",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P05-v008",
+      "prompt_problem_key": "exact_text:1:1",
+      "shared_prompt_key": "takeover-full-page",
+      "severity": "exact_text"
+    },
+    {
+      "issue_id": "DS20261126-04-P05-TAKEOVER-v008-R05-02",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P05"
+      ],
+      "version": "v008",
+      "location": "格3糖果方图约x149–361、y978–1236，对照P03格4奶糖袋",
+      "observation": "白底橙点包装和透明束口吻合；前格袋与本格照片包都多层重叠，无法核准严格数量。",
+      "expected": "照片拍的是同一包奶糖，包装外观与当前袋内数量承接前页。",
+      "issue_family": "layout",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P05-v008",
+      "prompt_problem_key": "continuity:3:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P05-TAKEOVER-v006-R04-01",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P05-TAKEOVER-v008-R05-03",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P05"
+      ],
+      "version": "v008",
+      "location": "格2背包后侧吊饰约(565,400)、对照P04格2/3",
+      "observation": "仍是深蓝包，前页金星挂件变成浅色小圆挂饰。",
+      "expected": "未央离开驿站后延用已建立的深蓝书包。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P05-v008",
+      "prompt_problem_key": "continuity:1、2、4:2",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P05-TAKEOVER-v006-R04-02",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P05-TAKEOVER-v008-R05-04",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P05"
+      ],
+      "version": "v008",
+      "location": "格3照片中的透明袋、小方糖包装及扎口，对照P03格4",
+      "observation": "外形和扎口、纹样能追踪；后排包装盖住，没法核实数量一致。",
+      "expected": "微信照片里的包是刚收下的同一袋，外形、束口和数量维持可追踪，再接续分出一半。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P05-v008",
+      "prompt_problem_key": "physical_contact:3:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P05-TAKEOVER-v006-R04-03",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P06-TAKEOVER-v006-R05-01",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P06"
+      ],
+      "version": "v006",
+      "location": "格4文具店柜台人员及胸牌",
+      "observation": "驿站店员小周造型和实名胸牌出现在文具店收银台。",
+      "expected": "两人在文具店走向柜台收尾，驿站店员不在该场。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P06-v006",
+      "prompt_problem_key": "continuity:4:1",
+      "shared_prompt_key": null,
+      "severity": "continuity"
+    },
+    {
+      "issue_id": "DS20261126-04-P06-TAKEOVER-v006-R05-02",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P06"
+      ],
+      "version": "v006",
+      "location": "格1同高左右气泡",
+      "observation": "左边回应与右边先句近同排。",
+      "expected": "稳定先读『还挺甜。』再『那当然。』。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P06-v006",
+      "prompt_problem_key": "continuity:1:2",
+      "shared_prompt_key": null,
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P06-TAKEOVER-v006-R05-03",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P06"
+      ],
+      "version": "v006",
+      "location": "格1门边未央双手持袋、朋友嘴边和握笔手",
+      "observation": "未央仍提整袋，朋友只持单颗和两笔，半份的递交没有明确画出。",
+      "expected": "门边可见未央分给朋友约半袋并由朋友拆其中一颗。",
+      "issue_family": "physical_contact",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P06-v006",
+      "prompt_problem_key": "continuity:1:1",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P06-TAKEOVER-v005-R04-01",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P06-TAKEOVER-v006-R05-04",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P06"
+      ],
+      "version": "v006",
+      "location": "格4文具店柜台约(964,973)、胸牌约(978,1019)",
+      "observation": "长辫、蓝灰马甲和标为小周的胸牌继续出现，仍是前场驿站店员。",
+      "expected": "文具店办理两支笔和薄荷糖的结尾，在柜台以文具店场景角色或不露脸呈现。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P06-v006",
+      "prompt_problem_key": "continuity:4:3",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P06-TAKEOVER-v005-R04-03",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P06-TAKEOVER-v006-R05-05",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P06"
+      ],
+      "version": "v006",
+      "location": "格1糖袋和格3未央手持余糖",
+      "observation": "P03糖样沿用，未央格3拿一颗余糖；格1没出现把约一半交到朋友手里的动作。",
+      "expected": "从同一袋实际分一半交给朋友，再从未央余糖中拿一颗。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P06-v006",
+      "prompt_problem_key": "physical_contact:G1:2",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P06-TAKEOVER-v005-R04-05",
+      "severity": "still_present"
+    },
+    {
+      "issue_id": "DS20261126-04-P06-TAKEOVER-v006-R05-06",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P06"
+      ],
+      "version": "v006",
+      "location": "格1嘴边单件、格3裸糖约(227,1216)、格4绿色叶片包装约(858,1009)",
+      "observation": "格3裸奶糖、格4薄荷包装可辨；格1入口的黄小件仍贴着橙点包装，是否已剥开无法确证。",
+      "expected": "G1 有拆开后的可食奶糖，G3 未央剥一颗再递，G4 未央拿的是一颗可区分的薄荷糖。",
+      "issue_family": "physical_contact",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P06-v006",
+      "prompt_problem_key": "physical_contact:G1:3",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P06-TAKEOVER-v005-R04-06",
+      "severity": "uncertain"
+    },
+    {
+      "issue_id": "DS20261126-04-P06-TAKEOVER-v006-R05-07",
+      "status": "open",
+      "image_ids": [
+        "DS20261126-04-P06"
+      ],
+      "version": "v006",
+      "location": "格4未央背包约(768,1132)、对照P05格2挂件",
+      "observation": "仍深蓝包但星形挂件又恢复，P05为浅色小团挂饰。",
+      "expected": "保持上一页未央自己的蓝背包，换场衔接可追踪。",
+      "issue_family": "continuity",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_04_实读.jsonl#DS20261126-04-P06-v006",
+      "prompt_problem_key": "continuity:G4:4",
+      "shared_prompt_key": null,
+      "continuing_issue_id": "DS20261126-04-P06-TAKEOVER-v005-R04-07",
       "severity": "still_present"
     }
   ],
