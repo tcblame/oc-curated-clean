@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:49:45+08:00",
+  "updated_at": "2026-11-30T11:50:04+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -72614,7 +72614,7 @@
       "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "next_day_full_review_waiting_batch_repair",
+      "state": "next_day_repair_output_waiting_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -74046,9 +74046,31 @@
           ],
           "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R02/DS20261126-04-P06_审核.json",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P06_v011_attempt11_原生回执.json"
+        },
+        {
+          "batch_id": "DS20261126-04-P06-PRESENTATION-20261130A",
+          "round": 3,
+          "image_id": "DS20261126-04-P06",
+          "input_version": "v011",
+          "input_sha256": "de7a601bac12f0ccefe3e0ba80ce212faf7ba298f0ee0d0412afbdd43efcabac",
+          "output_version": "v012",
+          "output_sha256": "b2e902de55788bdd86b4deedc45da79582c55b2baf80fc617cc077d2acbb2f78",
+          "target": "image",
+          "action": "repaired",
+          "started_at": "2026-11-30T03:48:34.349+00:00",
+          "completed_at": "2026-11-30T03:49:35.064+00:00",
+          "tool": "OpenAI Images API",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P06_v012_attempt12_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P06_v012_attempt12_实发.txt",
+          "budget_id": "DS20261126-04-P06",
+          "addressed_issue_ids": [
+            "DS20261126-04-P06-v011-20261130-R03-01"
+          ],
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R03/DS20261126-04-P06_审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P06_v012_attempt12_原生回执.json"
         }
       ],
-      "next_action": "本轮整批实读完成后按问题位置统一返修。",
+      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
       "budget_id": "DS20261126-04-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json",
       "budget_scope": "image",
@@ -74075,23 +74097,22 @@
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P06_视觉描述.json",
         "description_source_blob": "b7eea2559bbeb7b36f797e86952f36b8ca9ae40d9cc6cc1ad31ee6919d03fe19",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P06_视觉描述.json",
-        "image_version": "v011",
-        "image_sha256": "de7a601bac12f0ccefe3e0ba80ce212faf7ba298f0ee0d0412afbdd43efcabac",
+        "image_version": "v012",
+        "image_sha256": "b2e902de55788bdd86b4deedc45da79582c55b2baf80fc617cc077d2acbb2f78",
         "start_image_version": "v009",
         "start_image_sha256": "6931c1c5e24db5f6fe74633bbe01b000a33f43f3fe22c042a5799c1bc2dad9ee",
-        "current_version": "v011",
-        "current_sha256": "de7a601bac12f0ccefe3e0ba80ce212faf7ba298f0ee0d0412afbdd43efcabac"
+        "current_version": "v012",
+        "current_sha256": "b2e902de55788bdd86b4deedc45da79582c55b2baf80fc617cc077d2acbb2f78"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R03/DS20261126-04-P06_审核.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P06_v012_attempt12_原生回执.json",
         "image_id": "DS20261126-04-P06",
-        "image_version": "v011",
-        "image_sha256": "de7a601bac12f0ccefe3e0ba80ce212faf7ba298f0ee0d0412afbdd43efcabac",
-        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-P06/v011/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_full_review_waiting_batch_repair",
+        "image_version": "v012",
+        "image_sha256": "b2e902de55788bdd86b4deedc45da79582c55b2baf80fc617cc077d2acbb2f78",
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-P06/v012/模型原图/openai-4k-01.png",
+        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
         "scope": "unpublished next-day candidate",
-        "review_round": 3,
-        "review_outcome": "fail"
+        "repair_round": 3
       },
       "review_batch_history": [
         {
@@ -74257,6 +74278,17 @@
           "candidate_state": "next_day_repair_output_waiting_batch_rereview",
           "scope": "unpublished next-day candidate",
           "repair_round": 2
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R03/DS20261126-04-P06_审核.json",
+          "image_id": "DS20261126-04-P06",
+          "image_version": "v011",
+          "image_sha256": "de7a601bac12f0ccefe3e0ba80ce212faf7ba298f0ee0d0412afbdd43efcabac",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-P06/v011/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_full_review_waiting_batch_repair",
+          "scope": "unpublished next-day candidate",
+          "review_round": 3,
+          "review_outcome": "fail"
         }
       ]
     },
