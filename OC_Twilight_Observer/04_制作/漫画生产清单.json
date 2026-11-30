@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T10:16:24+08:00",
+  "updated_at": "2026-11-30T10:18:30+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -13109,7 +13109,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "next_day_full_review_waiting_batch_repair",
+      "state": "next_day_repair_output_waiting_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -14083,9 +14083,33 @@
             "DS20261126-01-P04-TAKEOVER-v008-R06-02",
             "DS20261126-01-P04-TAKEOVER-v008-R06-03"
           ]
+        },
+        {
+          "batch_id": "DS20261126-01-P04-PRESENTATION-20261130A",
+          "round": 1,
+          "image_id": "DS20261126-01-P04",
+          "input_version": "v009",
+          "input_sha256": "dbb88d2502b3141d2b55d42c0561f20ce0eb2bf5c4b7bf1ec100b3b36a40b455",
+          "output_version": "v010",
+          "output_sha256": "9373007c96abc392c2c7376d98c8370b1e4fd9edb623932ad09d98ff13dfe5cc",
+          "target": "image",
+          "action": "repaired",
+          "started_at": "2026-11-30T02:14:52.441+00:00",
+          "completed_at": "2026-11-30T02:15:48.050+00:00",
+          "tool": "OpenAI Images API",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P04_v010_attempt10_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P04_v010_attempt10_实发.txt",
+          "budget_id": "DS20261126-01-P04",
+          "addressed_issue_ids": [
+            "DS20261126-01-P04-v009-20261130-R01-01",
+            "DS20261126-01-P04-v009-20261130-R01-02",
+            "DS20261126-01-P04-v009-20261130-R01-03"
+          ],
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P04_审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P04_v010_attempt10_原生回执.json"
         }
       ],
-      "next_action": "本轮整批实读完成后按问题位置统一返修。",
+      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
       "budget_id": "DS20261126-01-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -14113,23 +14137,22 @@
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P04_视觉描述.json",
         "description_source_blob": "b1a7fcd0f70f4d4de610ed6a7c5887d9376fdcee52ca250b668d7cab1844484d",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P04_视觉描述.json",
-        "current_version": "v009",
-        "current_sha256": "dbb88d2502b3141d2b55d42c0561f20ce0eb2bf5c4b7bf1ec100b3b36a40b455",
-        "image_version": "v009",
-        "image_sha256": "dbb88d2502b3141d2b55d42c0561f20ce0eb2bf5c4b7bf1ec100b3b36a40b455",
+        "current_version": "v010",
+        "current_sha256": "9373007c96abc392c2c7376d98c8370b1e4fd9edb623932ad09d98ff13dfe5cc",
+        "image_version": "v010",
+        "image_sha256": "9373007c96abc392c2c7376d98c8370b1e4fd9edb623932ad09d98ff13dfe5cc",
         "start_image_version": "v009",
         "start_image_sha256": "dbb88d2502b3141d2b55d42c0561f20ce0eb2bf5c4b7bf1ec100b3b36a40b455"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P04_审核.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P04_v010_attempt10_原生回执.json",
         "image_id": "DS20261126-01-P04",
-        "image_version": "v009",
-        "image_sha256": "dbb88d2502b3141d2b55d42c0561f20ce0eb2bf5c4b7bf1ec100b3b36a40b455",
-        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P04/v009/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_full_review_waiting_batch_repair",
+        "image_version": "v010",
+        "image_sha256": "9373007c96abc392c2c7376d98c8370b1e4fd9edb623932ad09d98ff13dfe5cc",
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P04/v010/模型原图/openai-4k-01.png",
+        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
         "scope": "unpublished next-day candidate",
-        "review_round": 1,
-        "review_outcome": "fail"
+        "repair_round": 1
       },
       "review_batch_history": [
         {
@@ -14198,6 +14221,17 @@
           "image_sha256": "0be10a3f2f060a40a16e9c175242db02d6dd58d79aa745ee0f11f761c9ed63d4",
           "candidate_state": "presentation_abandoned_waiting_main_description",
           "scope": "takeover candidate; not the older committed/frozen W01 entry"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P04_审核.json",
+          "image_id": "DS20261126-01-P04",
+          "image_version": "v009",
+          "image_sha256": "dbb88d2502b3141d2b55d42c0561f20ce0eb2bf5c4b7bf1ec100b3b36a40b455",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P04/v009/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_full_review_waiting_batch_repair",
+          "scope": "unpublished next-day candidate",
+          "review_round": 1,
+          "review_outcome": "fail"
         }
       ]
     },
@@ -14209,7 +14243,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "next_day_full_review_waiting_batch_repair",
+      "state": "next_day_repair_output_waiting_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -15277,9 +15311,35 @@
             "DS20261126-01-P05-TAKEOVER-v008-R06-07",
             "DS20261126-01-P05-TAKEOVER-v008-R06-08"
           ]
+        },
+        {
+          "batch_id": "DS20261126-01-P05-PRESENTATION-20261130A",
+          "round": 1,
+          "image_id": "DS20261126-01-P05",
+          "input_version": "v009",
+          "input_sha256": "6f871734acca9d0f758ea3f549421814c74b7f5c79b84233b1cc63b302478cfb",
+          "output_version": "v010",
+          "output_sha256": "61a04eeedc311b5b133e583ede90d874dcc5c5bba296a15906256c7be9b712c1",
+          "target": "image",
+          "action": "repaired",
+          "started_at": "2026-11-30T02:15:04.757+00:00",
+          "completed_at": "2026-11-30T02:16:04.363+00:00",
+          "tool": "OpenAI Images API",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P05_v010_attempt10_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P05_v010_attempt10_实发.txt",
+          "budget_id": "DS20261126-01-P05",
+          "addressed_issue_ids": [
+            "DS20261126-01-P05-v009-20261130-R01-01",
+            "DS20261126-01-P05-v009-20261130-R01-02",
+            "DS20261126-01-P05-v009-20261130-R01-03",
+            "DS20261126-01-P05-v009-20261130-R01-04",
+            "DS20261126-01-P05-v009-20261130-R01-05"
+          ],
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P05_审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P05_v010_attempt10_原生回执.json"
         }
       ],
-      "next_action": "本轮整批实读完成后按问题位置统一返修。",
+      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
       "budget_id": "DS20261126-01-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -15307,23 +15367,22 @@
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P05_视觉描述.json",
         "description_source_blob": "ad184cd0a59c460345f97b996d87201f8f6a0ee1491764027bbfa86b58f67a75",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P05_视觉描述.json",
-        "current_version": "v009",
-        "current_sha256": "6f871734acca9d0f758ea3f549421814c74b7f5c79b84233b1cc63b302478cfb",
-        "image_version": "v009",
-        "image_sha256": "6f871734acca9d0f758ea3f549421814c74b7f5c79b84233b1cc63b302478cfb",
+        "current_version": "v010",
+        "current_sha256": "61a04eeedc311b5b133e583ede90d874dcc5c5bba296a15906256c7be9b712c1",
+        "image_version": "v010",
+        "image_sha256": "61a04eeedc311b5b133e583ede90d874dcc5c5bba296a15906256c7be9b712c1",
         "start_image_version": "v009",
         "start_image_sha256": "6f871734acca9d0f758ea3f549421814c74b7f5c79b84233b1cc63b302478cfb"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P05_审核.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P05_v010_attempt10_原生回执.json",
         "image_id": "DS20261126-01-P05",
-        "image_version": "v009",
-        "image_sha256": "6f871734acca9d0f758ea3f549421814c74b7f5c79b84233b1cc63b302478cfb",
-        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P05/v009/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_full_review_waiting_batch_repair",
+        "image_version": "v010",
+        "image_sha256": "61a04eeedc311b5b133e583ede90d874dcc5c5bba296a15906256c7be9b712c1",
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P05/v010/模型原图/openai-4k-01.png",
+        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
         "scope": "unpublished next-day candidate",
-        "review_round": 1,
-        "review_outcome": "fail"
+        "repair_round": 1
       },
       "review_batch_history": [
         {
@@ -15432,6 +15491,17 @@
           "image_sha256": "c3856a93fb71773c3cd8e7e741ff89667225ec7bfe9fb28fa6d209095a17e0bc",
           "candidate_state": "presentation_abandoned_waiting_main_description",
           "scope": "takeover candidate; not the older committed/frozen W01 entry"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P05_审核.json",
+          "image_id": "DS20261126-01-P05",
+          "image_version": "v009",
+          "image_sha256": "6f871734acca9d0f758ea3f549421814c74b7f5c79b84233b1cc63b302478cfb",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P05/v009/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_full_review_waiting_batch_repair",
+          "scope": "unpublished next-day candidate",
+          "review_round": 1,
+          "review_outcome": "fail"
         }
       ]
     },
@@ -15443,7 +15513,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "next_day_full_review_waiting_batch_repair",
+      "state": "next_day_repair_output_waiting_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -16412,9 +16482,35 @@
             "DS20261126-01-P06-TAKEOVER-v008-R06-05",
             "DS20261126-01-P06-TAKEOVER-v008-R06-06"
           ]
+        },
+        {
+          "batch_id": "DS20261126-01-P06-PRESENTATION-20261130A",
+          "round": 1,
+          "image_id": "DS20261126-01-P06",
+          "input_version": "v009",
+          "input_sha256": "05db9aedd98b0ab4bd9127d63dd07911cdbcb2e6d683c13e5da3f237b54ee232",
+          "output_version": "v010",
+          "output_sha256": "e4dacbc598485df4679754d690161a011b9aef0b8ee25034404821b7325eef32",
+          "target": "image",
+          "action": "repaired",
+          "started_at": "2026-11-30T02:15:19.692+00:00",
+          "completed_at": "2026-11-30T02:16:10.205+00:00",
+          "tool": "OpenAI Images API",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P06_v010_attempt10_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P06_v010_attempt10_实发.txt",
+          "budget_id": "DS20261126-01-P06",
+          "addressed_issue_ids": [
+            "DS20261126-01-P06-v009-20261130-R01-01",
+            "DS20261126-01-P06-v009-20261130-R01-02",
+            "DS20261126-01-P06-v009-20261130-R01-03",
+            "DS20261126-01-P06-v009-20261130-R01-04",
+            "DS20261126-01-P06-v009-20261130-R01-05"
+          ],
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P06_审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P06_v010_attempt10_原生回执.json"
         }
       ],
-      "next_action": "本轮整批实读完成后按问题位置统一返修。",
+      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
       "budget_id": "DS20261126-01-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -16442,23 +16538,22 @@
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P06_视觉描述.json",
         "description_source_blob": "d7157a83aefcc2716b87fe724ebd7d7d1c1204bf9884463e9ca23d786fd51da6",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P06_视觉描述.json",
-        "current_version": "v009",
-        "current_sha256": "05db9aedd98b0ab4bd9127d63dd07911cdbcb2e6d683c13e5da3f237b54ee232",
-        "image_version": "v009",
-        "image_sha256": "05db9aedd98b0ab4bd9127d63dd07911cdbcb2e6d683c13e5da3f237b54ee232",
+        "current_version": "v010",
+        "current_sha256": "e4dacbc598485df4679754d690161a011b9aef0b8ee25034404821b7325eef32",
+        "image_version": "v010",
+        "image_sha256": "e4dacbc598485df4679754d690161a011b9aef0b8ee25034404821b7325eef32",
         "start_image_version": "v009",
         "start_image_sha256": "05db9aedd98b0ab4bd9127d63dd07911cdbcb2e6d683c13e5da3f237b54ee232"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P06_审核.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P06_v010_attempt10_原生回执.json",
         "image_id": "DS20261126-01-P06",
-        "image_version": "v009",
-        "image_sha256": "05db9aedd98b0ab4bd9127d63dd07911cdbcb2e6d683c13e5da3f237b54ee232",
-        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P06/v009/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_full_review_waiting_batch_repair",
+        "image_version": "v010",
+        "image_sha256": "e4dacbc598485df4679754d690161a011b9aef0b8ee25034404821b7325eef32",
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P06/v010/模型原图/openai-4k-01.png",
+        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
         "scope": "unpublished next-day candidate",
-        "review_round": 1,
-        "review_outcome": "fail"
+        "repair_round": 1
       },
       "review_batch_history": [
         {
@@ -16551,6 +16646,17 @@
           "image_sha256": "520a6393fd58a593e7b563fad613bef47677f69ae42057e6cf3723fedfa21623",
           "candidate_state": "presentation_abandoned_waiting_main_description",
           "scope": "takeover candidate; not the older committed/frozen W01 entry"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P06_审核.json",
+          "image_id": "DS20261126-01-P06",
+          "image_version": "v009",
+          "image_sha256": "05db9aedd98b0ab4bd9127d63dd07911cdbcb2e6d683c13e5da3f237b54ee232",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P06/v009/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_full_review_waiting_batch_repair",
+          "scope": "unpublished next-day candidate",
+          "review_round": 1,
+          "review_outcome": "fail"
         }
       ]
     },
@@ -16562,7 +16668,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "next_day_full_review_waiting_batch_repair",
+      "state": "next_day_repair_output_waiting_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -17563,9 +17669,34 @@
             "DS20261126-01-P07-TAKEOVER-v008-R06-06",
             "DS20261126-01-P07-TAKEOVER-v008-R06-07"
           ]
+        },
+        {
+          "batch_id": "DS20261126-01-P07-PRESENTATION-20261130A",
+          "round": 1,
+          "image_id": "DS20261126-01-P07",
+          "input_version": "v009",
+          "input_sha256": "075f0afb1fc4e392499c00a10bf15efe76ba3b2429229d8525d5ed7b4c255925",
+          "output_version": "v010",
+          "output_sha256": "eae2c580a7b5c28bcb85f956d84edcd8eb4ad3c60b920dace742a7d5cb0470ec",
+          "target": "image",
+          "action": "repaired",
+          "started_at": "2026-11-30T02:15:58.635+00:00",
+          "completed_at": "2026-11-30T02:16:54.870+00:00",
+          "tool": "OpenAI Images API",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P07_v010_attempt10_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P07_v010_attempt10_实发.txt",
+          "budget_id": "DS20261126-01-P07",
+          "addressed_issue_ids": [
+            "DS20261126-01-P07-v009-20261130-R01-01",
+            "DS20261126-01-P07-v009-20261130-R01-02",
+            "DS20261126-01-P07-v009-20261130-R01-03",
+            "DS20261126-01-P07-v009-20261130-R01-04"
+          ],
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P07_审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P07_v010_attempt10_原生回执.json"
         }
       ],
-      "next_action": "本轮整批实读完成后按问题位置统一返修。",
+      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
       "budget_id": "DS20261126-01-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -17593,23 +17724,22 @@
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P07_视觉描述.json",
         "description_source_blob": "2ff0dd891b9871096e27d761cefbcbe23937953882aa6ca3432b2c4e5ec0048f",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P07_视觉描述.json",
-        "current_version": "v009",
-        "current_sha256": "075f0afb1fc4e392499c00a10bf15efe76ba3b2429229d8525d5ed7b4c255925",
-        "image_version": "v009",
-        "image_sha256": "075f0afb1fc4e392499c00a10bf15efe76ba3b2429229d8525d5ed7b4c255925",
+        "current_version": "v010",
+        "current_sha256": "eae2c580a7b5c28bcb85f956d84edcd8eb4ad3c60b920dace742a7d5cb0470ec",
+        "image_version": "v010",
+        "image_sha256": "eae2c580a7b5c28bcb85f956d84edcd8eb4ad3c60b920dace742a7d5cb0470ec",
         "start_image_version": "v009",
         "start_image_sha256": "075f0afb1fc4e392499c00a10bf15efe76ba3b2429229d8525d5ed7b4c255925"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P07_审核.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P07_v010_attempt10_原生回执.json",
         "image_id": "DS20261126-01-P07",
-        "image_version": "v009",
-        "image_sha256": "075f0afb1fc4e392499c00a10bf15efe76ba3b2429229d8525d5ed7b4c255925",
-        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P07/v009/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_full_review_waiting_batch_repair",
+        "image_version": "v010",
+        "image_sha256": "eae2c580a7b5c28bcb85f956d84edcd8eb4ad3c60b920dace742a7d5cb0470ec",
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P07/v010/模型原图/openai-4k-01.png",
+        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
         "scope": "unpublished next-day candidate",
-        "review_round": 1,
-        "review_outcome": "fail"
+        "repair_round": 1
       },
       "review_batch_history": [
         {
@@ -17710,6 +17840,17 @@
           "image_sha256": "0a1212dbc5396ce799edfd16afb8a7ed6ac45a02246181c250a61e1f22917adb",
           "candidate_state": "presentation_abandoned_waiting_main_description",
           "scope": "takeover candidate; not the older committed/frozen W01 entry"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P07_审核.json",
+          "image_id": "DS20261126-01-P07",
+          "image_version": "v009",
+          "image_sha256": "075f0afb1fc4e392499c00a10bf15efe76ba3b2429229d8525d5ed7b4c255925",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P07/v009/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_full_review_waiting_batch_repair",
+          "scope": "unpublished next-day candidate",
+          "review_round": 1,
+          "review_outcome": "fail"
         }
       ]
     },
@@ -17721,7 +17862,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "next_day_full_review_waiting_batch_repair",
+      "state": "next_day_repair_output_waiting_batch_rereview",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -18623,9 +18764,34 @@
             "DS20261126-01-P08-TAKEOVER-v009-R06-02",
             "DS20261126-01-P08-TAKEOVER-v009-R06-03"
           ]
+        },
+        {
+          "batch_id": "DS20261126-01-P08-PRESENTATION-20261130A",
+          "round": 1,
+          "image_id": "DS20261126-01-P08",
+          "input_version": "v010",
+          "input_sha256": "680196f2f18504a6fc1575798efff302a1f7ee03db6b0b9311d804e1aab590ff",
+          "output_version": "v011",
+          "output_sha256": "7a56e96b23626bd55acf7bcd380ec32edb8de4f80366c34a6a060028f1c72546",
+          "target": "image",
+          "action": "repaired",
+          "started_at": "2026-11-30T02:16:47.891+00:00",
+          "completed_at": "2026-11-30T02:17:43.378+00:00",
+          "tool": "OpenAI Images API",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P08_v011_attempt11_原生回执.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P08_v011_attempt11_实发.txt",
+          "budget_id": "DS20261126-01-P08",
+          "addressed_issue_ids": [
+            "DS20261126-01-P08-v010-20261130-R01-01",
+            "DS20261126-01-P08-v010-20261130-R01-02",
+            "DS20261126-01-P08-v010-20261130-R01-03",
+            "DS20261126-01-P08-v010-20261130-R01-04"
+          ],
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P08_审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P08_v011_attempt11_原生回执.json"
         }
       ],
-      "next_action": "本轮整批实读完成后按问题位置统一返修。",
+      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
       "budget_id": "DS20261126-01-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -18653,23 +18819,22 @@
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P08_视觉描述.json",
         "description_source_blob": "4021f2e83e6623bdd17ea778260dacd5e3aa7c7db692f4bc94a5fdd19b786439",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P08_视觉描述.json",
-        "current_version": "v010",
-        "current_sha256": "680196f2f18504a6fc1575798efff302a1f7ee03db6b0b9311d804e1aab590ff",
-        "image_version": "v010",
-        "image_sha256": "680196f2f18504a6fc1575798efff302a1f7ee03db6b0b9311d804e1aab590ff",
+        "current_version": "v011",
+        "current_sha256": "7a56e96b23626bd55acf7bcd380ec32edb8de4f80366c34a6a060028f1c72546",
+        "image_version": "v011",
+        "image_sha256": "7a56e96b23626bd55acf7bcd380ec32edb8de4f80366c34a6a060028f1c72546",
         "start_image_version": "v010",
         "start_image_sha256": "680196f2f18504a6fc1575798efff302a1f7ee03db6b0b9311d804e1aab590ff"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P08_审核.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P08_v011_attempt11_原生回执.json",
         "image_id": "DS20261126-01-P08",
-        "image_version": "v010",
-        "image_sha256": "680196f2f18504a6fc1575798efff302a1f7ee03db6b0b9311d804e1aab590ff",
-        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P08/v010/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_full_review_waiting_batch_repair",
+        "image_version": "v011",
+        "image_sha256": "7a56e96b23626bd55acf7bcd380ec32edb8de4f80366c34a6a060028f1c72546",
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P08/v011/模型原图/openai-4k-01.png",
+        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
         "scope": "unpublished next-day candidate",
-        "review_round": 1,
-        "review_outcome": "fail"
+        "repair_round": 1
       },
       "review_batch_history": [
         {
@@ -18738,6 +18903,17 @@
           "image_sha256": "31423dc065d38fb86d7c5aa3fee4d7ef8d44424d95c26cb7ea14ce391846daf8",
           "candidate_state": "presentation_abandoned_waiting_main_description",
           "scope": "takeover candidate; not the older committed/frozen W01 entry"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R01/DS20261126-01-P08_审核.json",
+          "image_id": "DS20261126-01-P08",
+          "image_version": "v010",
+          "image_sha256": "680196f2f18504a6fc1575798efff302a1f7ee03db6b0b9311d804e1aab590ff",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P08/v010/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_full_review_waiting_batch_repair",
+          "scope": "unpublished next-day candidate",
+          "review_round": 1,
+          "review_outcome": "fail"
         }
       ]
     },
@@ -42325,7 +42501,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_repair_output_pending_batch_rereview",
+      "state": "description_ready",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -43103,7 +43279,7 @@
           ]
         }
       ],
-      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
+      "next_action": "用新镜头描述生成候选原图，按新展示方案实际完整审核。",
       "budget_id": "DS20261126-02-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -43120,20 +43296,16 @@
         "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/P02_统一初审_R01_原始报告.json"
       },
       "review_batch": {
-        "batch_id": "DS20261126-02-P02-B01",
-        "execution_mode": "continuous_review_repair",
-        "status": "in_progress",
-        "presentation_status": "active",
-        "presentation_id": "DS20261126-02-P02-PRESENTATION-01",
-        "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
-        "starting_version": "v001",
-        "starting_sha256": "e1f0795e71425a2a87423bdb16913f527d7a5f6d60b9db8f5edee8a08b92812a",
-        "current_version": "v001",
-        "current_sha256": "e1f0795e71425a2a87423bdb16913f527d7a5f6d60b9db8f5edee8a08b92812a",
+        "batch_id": "DS20261126-02-P02-PRESENTATION-20261130A",
+        "presentation_id": "DS20261126-02-P02-PRESENTATION-20261130A",
+        "image_id": "DS20261126-02-P02",
         "budget_id": "DS20261126-02-P02",
-        "current_round": 1,
-        "image_version": "v002",
-        "image_sha256": "0cb636c1c07162dd3c4ddf2a331d7335008f7a85361cdd51306135103310d3ec"
+        "execution_mode": "batch_review_repair",
+        "status": "description_ready",
+        "presentation_status": "active",
+        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P02_视觉描述.json",
+        "description_source_blob": "baeb4ddbd8869b27f82b987c61c183a75918945ad757bd75d5d7edbc25759de8",
+        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P02_视觉描述.json"
       },
       "legacy_review_evidence_history": [
         {
@@ -43277,6 +43449,105 @@
         "image_sha256": "51e0265123c61d6e2ce9211bbd3a57739579e79e77a0d8bf7e47a4e4801f7fef",
         "candidate_state": "presentation_abandoned_waiting_main_description",
         "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      },
+      "review_batch_history": [
+        {
+          "batch_id": "DS20261126-02-P02-B01",
+          "execution_mode": "continuous_review_repair",
+          "status": "in_progress",
+          "presentation_status": "active",
+          "presentation_id": "DS20261126-02-P02-PRESENTATION-01",
+          "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
+          "starting_version": "v001",
+          "starting_sha256": "e1f0795e71425a2a87423bdb16913f527d7a5f6d60b9db8f5edee8a08b92812a",
+          "current_version": "v001",
+          "current_sha256": "e1f0795e71425a2a87423bdb16913f527d7a5f6d60b9db8f5edee8a08b92812a",
+          "budget_id": "DS20261126-02-P02",
+          "current_round": 1,
+          "image_version": "v002",
+          "image_sha256": "0cb636c1c07162dd3c4ddf2a331d7335008f7a85361cdd51306135103310d3ec"
+        }
+      ],
+      "presentation_iteration": {
+        "status": "description_ready",
+        "abandoned_batch_id": "DS20261126-takeover-review:DS20261126-02-P02",
+        "abandoned_at": "2026-11-29T20:49:06+08:00",
+        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P02_v008_attempt08_实发.txt#sha256:8f7fb7270a1980ec4a4be81ca4859da20c72c75e2e9f8ed776504e7b06a63af6",
+        "issue_ids": [
+          "DS20261126-02-P02-TAKEOVER-v008-R06-01",
+          "DS20261126-02-P02-TAKEOVER-v008-R06-02",
+          "DS20261126-02-P02-TAKEOVER-v008-R06-03",
+          "DS20261126-02-P02-TAKEOVER-v008-R06-04",
+          "DS20261126-02-P02-TAKEOVER-v008-R06-05",
+          "DS20261126-02-P02-TAKEOVER-v008-R06-06",
+          "DS20261126-02-P02-TAKEOVER-v008-R06-07",
+          "DS20261126-02-P02-TAKEOVER-v008-R06-08"
+        ],
+        "issue_evidence": [
+          {
+            "issue_id": "DS20261126-02-P02-TAKEOVER-v008-R06-01",
+            "location": "第2格四泡",
+            "observation": "「没倒，伞歪了。」整体高于「你右胳膊全淋着。」。",
+            "expected": "按从上到下读完朋友两句，随后才到未央两句。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P02-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P02-TAKEOVER-v008-R06-02",
+            "location": "第2格两人上身 x690–900,y390–575",
+            "observation": "未央手提包带、右侧露雨，肩与伞沿之间留空，未见用肩推伞。",
+            "expected": "未央向左挪肩，把伞沿推偏。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P02-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P02-TAKEOVER-v008-R06-03",
+            "location": "第2格 x547–1008,y18–210",
+            "observation": "气泡按高度排成朋友1→未央1→朋友2→未央2，未维持朋友两句先连读。",
+            "expected": "朋友连续两句后才读未央两句，逐条由上至下。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P02-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P02-TAKEOVER-v008-R06-04",
+            "location": "第1、2、4格未央领口，对比 P01 第4格",
+            "observation": "两页短发者均背深色包；未央上一页为白衬衫领，此页增醒目红蝴蝶结。",
+            "expected": "走出同一校门时维持连续衣领配件及同一只朋友背包。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P02-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P02-TAKEOVER-v008-R06-05",
+            "location": "第1、2、4格未央领口，对比 P01 第4格",
+            "observation": "藏蓝衣白领仍在，胸口新增上一页没有的红蝴蝶结。",
+            "expected": "延续 P01 的原深蓝校服与白领，可见配饰保持连续。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P02-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P02-TAKEOVER-v008-R06-06",
+            "location": "第2格 x518–900,y250–607",
+            "observation": "朋友仍握伞，未央提包带且露雨；肩并未触到伞沿或画出推挤。",
+            "expected": "透明伞仍由短发朋友握住，伞沿有被未央肩推动的力学关系。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P02-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P02-TAKEOVER-v008-R06-07",
+            "location": "第1格 x169–228,y273–417；第2格 x674–756,y457–584",
+            "observation": "初出校门的朋友左肩未显先洇深；近景同侧袖肩见亮水点，仍无显著深洇痕。",
+            "expected": "指定先淋深短发朋友左肩。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P02-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P02-TAKEOVER-v008-R06-08",
+            "location": "第1、2、4格未央领口，对比 P01 第4格",
+            "observation": "上一页未央白领无红蝴蝶结，本页正面有。",
+            "expected": "同一次放学雨路的校服配件连续。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P02-v008"
+          }
+        ],
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P02_视觉描述.json",
+        "read_only_image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-02-P02/模型原图/openai-4k-01.png",
+        "generation_receipt": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P02_v008_attempt08_原生回执.json",
+        "next_action": "下一工作日由主Agent按问题坐标和现行分镜拟定新展示描述，绑定真实前后修订及原预算，再决定是否生成。",
+        "iterated_at": "2026-11-30T10:18:28+08:00",
+        "iterated_by": "main",
+        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P02_视觉描述.json"
       }
     },
     {
@@ -43287,7 +43558,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_repair_output_pending_batch_rereview",
+      "state": "description_ready",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -44226,7 +44497,7 @@
           ]
         }
       ],
-      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
+      "next_action": "用新镜头描述生成候选原图，按新展示方案实际完整审核。",
       "budget_id": "DS20261126-02-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -44243,20 +44514,16 @@
         "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/P03_统一初审_R01_原始报告.json"
       },
       "review_batch": {
-        "batch_id": "DS20261126-02-P03-B01",
-        "execution_mode": "continuous_review_repair",
-        "status": "in_progress",
-        "presentation_status": "active",
-        "presentation_id": "DS20261126-02-P03-PRESENTATION-01",
-        "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
-        "starting_version": "v001",
-        "starting_sha256": "5896161cd48da5c1106bd87122ac67c1fc05f808fb52e8d3fdb946e84f552037",
-        "current_version": "v001",
-        "current_sha256": "5896161cd48da5c1106bd87122ac67c1fc05f808fb52e8d3fdb946e84f552037",
+        "batch_id": "DS20261126-02-P03-PRESENTATION-20261130A",
+        "presentation_id": "DS20261126-02-P03-PRESENTATION-20261130A",
+        "image_id": "DS20261126-02-P03",
         "budget_id": "DS20261126-02-P03",
-        "current_round": 1,
-        "image_version": "v002",
-        "image_sha256": "71f1cf60c7caf5cadc1f216b76c2b1986f4acfc65a9b4eb5e720b714e88e21f5"
+        "execution_mode": "batch_review_repair",
+        "status": "description_ready",
+        "presentation_status": "active",
+        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P03_视觉描述.json",
+        "description_source_blob": "cd9f2b81280c25e268a20299abbf26a09271c076762a2ef352e6ef7d375e21e9",
+        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P03_视觉描述.json"
       },
       "legacy_review_evidence_history": [
         {
@@ -44455,6 +44722,137 @@
         "image_sha256": "e9c88cd190d20d4c01e802882ea300de7ed1465ac9b281bc4e19ada5a7817074",
         "candidate_state": "presentation_abandoned_waiting_main_description",
         "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      },
+      "review_batch_history": [
+        {
+          "batch_id": "DS20261126-02-P03-B01",
+          "execution_mode": "continuous_review_repair",
+          "status": "in_progress",
+          "presentation_status": "active",
+          "presentation_id": "DS20261126-02-P03-PRESENTATION-01",
+          "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
+          "starting_version": "v001",
+          "starting_sha256": "5896161cd48da5c1106bd87122ac67c1fc05f808fb52e8d3fdb946e84f552037",
+          "current_version": "v001",
+          "current_sha256": "5896161cd48da5c1106bd87122ac67c1fc05f808fb52e8d3fdb946e84f552037",
+          "budget_id": "DS20261126-02-P03",
+          "current_round": 1,
+          "image_version": "v002",
+          "image_sha256": "71f1cf60c7caf5cadc1f216b76c2b1986f4acfc65a9b4eb5e720b714e88e21f5"
+        }
+      ],
+      "presentation_iteration": {
+        "status": "description_ready",
+        "abandoned_batch_id": "DS20261126-takeover-review:DS20261126-02-P03",
+        "abandoned_at": "2026-11-29T20:49:28+08:00",
+        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P03_v008_attempt08_实发.txt#sha256:53e3f71ddf878a1b978979ed2b572f3b9edd3d1080d2937749be0195fbd15500",
+        "issue_ids": [
+          "DS20261126-02-P03-TAKEOVER-v008-R06-01",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-02",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-03",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-04",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-05",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-06",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-07",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-08",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-09",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-10",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-11",
+          "DS20261126-02-P03-TAKEOVER-v008-R06-12"
+        ],
+        "issue_evidence": [
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-01",
+            "location": "第3格露跟与鞋近景",
+            "observation": "贴片在落出白袜的裸后跟，右侧短发者蹲姿与近处两腿难对应。",
+            "expected": "短发朋友左后跟卷边创可贴保持原位，原两只白袜仍穿着。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-02",
+            "location": "第4格第二个「你打。」",
+            "observation": "尾尖只到朋友一侧，且与前后说话泡串联。",
+            "expected": "第二句专属画左未央，说话尾要指向其头部附近。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-03",
+            "location": "第4格短发者下半身与手",
+            "observation": "人物裁到大腿，朋友只见握肩带，双脚和装湿鞋的收纳袋都没出现。",
+            "expected": "看到朋友换上备用灰白平底鞋，并把系好的湿帆布鞋袋收进自己的包。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-04",
+            "location": "第1–2格伞轴与第4格 x339–390,y1265–1376",
+            "observation": "第1格仅露伞轴，未看到短发者确切哪只手握；第2格两人手同碰伞柄；第4格未央左手已握稳。",
+            "expected": "由朋友右手持到明确交给未央左手，再由她持伞。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-05",
+            "location": "第3格 x626–751,y799–979",
+            "observation": "贴片在裸露后跟，白袜停在贴片上方，贴片卷边与左脚归属也难判。",
+            "expected": "旧贴片留在受伤左后跟并略卷，两只袜仍在脚上。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-06",
+            "location": "第4格下边与两人走位",
+            "observation": "未央已在左持伞，朋友在右；下框截断脚与鞋袋，缺换上新鞋的连续结果。",
+            "expected": "换鞋站起后换边，未央在下一段走画左，鞋由新鞋接续。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-07",
+            "location": "第4格 x639–947,y1043–1425",
+            "observation": "第二个「你打。」尾尖依然只到画右朋友一侧，三个连泡无法明确分给两个说话人。",
+            "expected": "两句‘你打’依次友、未，‘未央’和后句均友，尾靠各说者。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-08",
+            "location": "第4格两个「你打。」泡 x639–836,y1043–1216",
+            "observation": "首、次泡相接，尾尖都落向画右朋友一侧，未央接话识别失败。",
+            "expected": "先友人说‘你打’，再由未央说另一句‘你打’。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-09",
+            "location": "第2格裤脚；第3格贴片和提鞋；第4格下边",
+            "observation": "裤腿有翻卷，且米白包内提起平底鞋；贴片所在脚与蹲姿难对应，最终没有穿好鞋的画面。",
+            "expected": "先卷左裤腿并看到原位的左后跟创可贴，再从原包取备用鞋并更换。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-10",
+            "location": "第4格下边与朋友手部",
+            "observation": "鞋脚均被裁掉，短发者握背包肩带，湿旧鞋收纳袋缺画。",
+            "expected": "同一格呈现已穿好的灰白平底鞋，并把湿帆布鞋袋系好收进自己的包。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-11",
+            "location": "第3格 x626–751,y799–979",
+            "observation": "一只白袜收在贴片上方，露裸后跟，跟部轮廓无法与画右蹲姿干净衔接。",
+            "expected": "同一双白袜接续，贴片明确留在左后跟，湿痕在脚踝，足部没有额外损坏或错接。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P03-TAKEOVER-v008-R06-12",
+            "location": "第3格 x626–751,y799–979",
+            "observation": "白袜与裸后跟在贴片上方断开，双腿和画右蹲身短发者的归属不明。",
+            "expected": "同一双白袜接续，贴片明确留在左后跟，湿痕在脚踝，足部没有额外损坏或错接。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P03-v008"
+          }
+        ],
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P03_视觉描述.json",
+        "read_only_image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-02-P03/模型原图/openai-4k-01.png",
+        "generation_receipt": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P03_v008_attempt08_原生回执.json",
+        "next_action": "下一工作日由主Agent按问题坐标和现行分镜拟定新展示描述，绑定真实前后修订及原预算，再决定是否生成。",
+        "iterated_at": "2026-11-30T10:18:28+08:00",
+        "iterated_by": "main",
+        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P03_视觉描述.json"
       }
     },
     {
@@ -44465,7 +44863,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_repair_output_pending_batch_rereview",
+      "state": "description_ready",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -45275,7 +45673,7 @@
           ]
         }
       ],
-      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
+      "next_action": "用新镜头描述生成候选原图，按新展示方案实际完整审核。",
       "budget_id": "DS20261126-02-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -45292,20 +45690,16 @@
         "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/P04_统一初审_R01_原始报告.json"
       },
       "review_batch": {
-        "batch_id": "DS20261126-02-P04-B01",
-        "execution_mode": "continuous_review_repair",
-        "status": "in_progress",
-        "presentation_status": "active",
-        "presentation_id": "DS20261126-02-P04-PRESENTATION-01",
-        "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
-        "starting_version": "v001",
-        "starting_sha256": "80d93a90188d89daf67d28dcea3d5b12fceb60befcc1cefd066c17fdb0d909f6",
-        "current_version": "v001",
-        "current_sha256": "80d93a90188d89daf67d28dcea3d5b12fceb60befcc1cefd066c17fdb0d909f6",
+        "batch_id": "DS20261126-02-P04-PRESENTATION-20261130A",
+        "presentation_id": "DS20261126-02-P04-PRESENTATION-20261130A",
+        "image_id": "DS20261126-02-P04",
         "budget_id": "DS20261126-02-P04",
-        "current_round": 1,
-        "image_version": "v002",
-        "image_sha256": "fbfa9359323d5cbd6815e272cb7ca1e5cb59e23b2250fa85a83f62ca88c0f2ba"
+        "execution_mode": "batch_review_repair",
+        "status": "description_ready",
+        "presentation_status": "active",
+        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P04_视觉描述.json",
+        "description_source_blob": "ba52b2461b2ccfb5d08cdb5b7cb2b3a4089045dabcd31590349a10ede3e18dcb",
+        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P04_视觉描述.json"
       },
       "legacy_review_evidence_history": [
         {
@@ -45439,6 +45833,81 @@
         "image_sha256": "2a8fbb3f504a59267d12ca5ebaa7e048bc11f6e74a30876b316e895951fc3bdb",
         "candidate_state": "presentation_abandoned_waiting_main_description",
         "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      },
+      "review_batch_history": [
+        {
+          "batch_id": "DS20261126-02-P04-B01",
+          "execution_mode": "continuous_review_repair",
+          "status": "in_progress",
+          "presentation_status": "active",
+          "presentation_id": "DS20261126-02-P04-PRESENTATION-01",
+          "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
+          "starting_version": "v001",
+          "starting_sha256": "80d93a90188d89daf67d28dcea3d5b12fceb60befcc1cefd066c17fdb0d909f6",
+          "current_version": "v001",
+          "current_sha256": "80d93a90188d89daf67d28dcea3d5b12fceb60befcc1cefd066c17fdb0d909f6",
+          "budget_id": "DS20261126-02-P04",
+          "current_round": 1,
+          "image_version": "v002",
+          "image_sha256": "fbfa9359323d5cbd6815e272cb7ca1e5cb59e23b2250fa85a83f62ca88c0f2ba"
+        }
+      ],
+      "presentation_iteration": {
+        "status": "description_ready",
+        "abandoned_batch_id": "DS20261126-takeover-review:DS20261126-02-P04",
+        "abandoned_at": "2026-11-29T20:49:28+08:00",
+        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P04_v008_attempt08_实发.txt#sha256:2e2883833c0ef3c9e3f379aec3888a46dca46bcaaa25ed54a1c9b00ecfe99fb6",
+        "issue_ids": [
+          "DS20261126-02-P04-TAKEOVER-v008-R06-01",
+          "DS20261126-02-P04-TAKEOVER-v008-R06-02",
+          "DS20261126-02-P04-TAKEOVER-v008-R06-03",
+          "DS20261126-02-P04-TAKEOVER-v008-R06-04",
+          "DS20261126-02-P04-TAKEOVER-v008-R06-05"
+        ],
+        "issue_evidence": [
+          {
+            "issue_id": "DS20261126-02-P04-TAKEOVER-v008-R06-01",
+            "location": "第4格未央防晒衣",
+            "observation": "画左及身前两只空筒袖口之外，握伞手还穿出第三处蓝袖口。",
+            "expected": "两只手缩在各自袖内甩袖，所穿浅蓝衣只有两袖。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P04-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P04-TAKEOVER-v008-R06-02",
+            "location": "第1格朋友抱在胸前的包及第2格背包",
+            "observation": "灰色面料、深色带子，从上一页米白包突变。",
+            "expected": "朋友从自己的同一只背包取出浅蓝防晒衣。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P04-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P04-TAKEOVER-v008-R06-03",
+            "location": "第1格灰包 x336–503,y476–692；第2格",
+            "observation": "第1格朋友扶自己的灰包；下一格衣已举过未央头顶，画面没有从灰包取出的动作，灰包也异于上页米白包。",
+            "expected": "画从朋友自己的同一包取出防晒衣，再抖开，不使其从画外突然出现。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P04-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P04-TAKEOVER-v008-R06-04",
+            "location": "第2格 x541–1009,y55–226",
+            "observation": "朋友的应答泡上沿更高、两泡近同行，不能由上到下稳定读出未央先说。",
+            "expected": "未央先说樟脑丸味，朋友后答，由上到下摆泡。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P04-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P04-TAKEOVER-v008-R06-05",
+            "location": "第2格 x528–581,y445–620；第3、4格",
+            "observation": "第2格未央握伞，第3格伞和持握均出画，第4格突然回到手边，且握柄的袖之外另有两个袖口。",
+            "expected": "从上一格接续透明伞的具体握持关系，甩袖时仍能追溯同一把伞。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P04-v008"
+          }
+        ],
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P04_视觉描述.json",
+        "read_only_image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-02-P04/模型原图/openai-4k-01.png",
+        "generation_receipt": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P04_v008_attempt08_原生回执.json",
+        "next_action": "下一工作日由主Agent按问题坐标和现行分镜拟定新展示描述，绑定真实前后修订及原预算，再决定是否生成。",
+        "iterated_at": "2026-11-30T10:18:29+08:00",
+        "iterated_by": "main",
+        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P04_视觉描述.json"
       }
     },
     {
@@ -45449,7 +45918,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_repair_output_pending_batch_rereview",
+      "state": "description_ready",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -46367,7 +46836,7 @@
           ]
         }
       ],
-      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
+      "next_action": "用新镜头描述生成候选原图，按新展示方案实际完整审核。",
       "budget_id": "DS20261126-02-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -46384,20 +46853,16 @@
         "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/P05_统一初审_R01_原始报告.json"
       },
       "review_batch": {
-        "batch_id": "DS20261126-02-P05-B01",
-        "execution_mode": "continuous_review_repair",
-        "status": "in_progress",
-        "presentation_status": "active",
-        "presentation_id": "DS20261126-02-P05-PRESENTATION-01",
-        "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
-        "starting_version": "v001",
-        "starting_sha256": "3dd836c9d3a836ad7cccbf3588648fcb67a619c65b28e679b2a4cddc13b0b5a2",
-        "current_version": "v001",
-        "current_sha256": "3dd836c9d3a836ad7cccbf3588648fcb67a619c65b28e679b2a4cddc13b0b5a2",
+        "batch_id": "DS20261126-02-P05-PRESENTATION-20261130A",
+        "presentation_id": "DS20261126-02-P05-PRESENTATION-20261130A",
+        "image_id": "DS20261126-02-P05",
         "budget_id": "DS20261126-02-P05",
-        "current_round": 1,
-        "image_version": "v002",
-        "image_sha256": "914c6dcedae40052bacf948159739577afb9a387e64e579e31f270af12ca3545"
+        "execution_mode": "batch_review_repair",
+        "status": "description_ready",
+        "presentation_status": "active",
+        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P05_视觉描述.json",
+        "description_source_blob": "2a5c0950eb53aac3ffe14cff72c14ec9104f37e3d43869161930667602bfb72f",
+        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P05_视觉描述.json"
       },
       "latest_candidate_handoff": {
         "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
@@ -46406,6 +46871,113 @@
         "image_sha256": "6ebb82a607a317c8f6ca5216effa52e65659cfc35f779e3753a051e3416d47c7",
         "candidate_state": "presentation_abandoned_waiting_main_description",
         "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      },
+      "review_batch_history": [
+        {
+          "batch_id": "DS20261126-02-P05-B01",
+          "execution_mode": "continuous_review_repair",
+          "status": "in_progress",
+          "presentation_status": "active",
+          "presentation_id": "DS20261126-02-P05-PRESENTATION-01",
+          "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
+          "starting_version": "v001",
+          "starting_sha256": "3dd836c9d3a836ad7cccbf3588648fcb67a619c65b28e679b2a4cddc13b0b5a2",
+          "current_version": "v001",
+          "current_sha256": "3dd836c9d3a836ad7cccbf3588648fcb67a619c65b28e679b2a4cddc13b0b5a2",
+          "budget_id": "DS20261126-02-P05",
+          "current_round": 1,
+          "image_version": "v002",
+          "image_sha256": "914c6dcedae40052bacf948159739577afb9a387e64e579e31f270af12ca3545"
+        }
+      ],
+      "presentation_iteration": {
+        "status": "description_ready",
+        "abandoned_batch_id": "DS20261126-takeover-review:DS20261126-02-P05",
+        "abandoned_at": "2026-11-29T20:49:54+08:00",
+        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P05_v008_attempt08_实发.txt#sha256:6eb2f5aa8d7e351c75a9f3b2b6098810a0dce9f65d80d243117353f5291b02e9",
+        "issue_ids": [
+          "DS20261126-02-P05-TAKEOVER-v008-R06-01",
+          "DS20261126-02-P05-TAKEOVER-v008-R06-02",
+          "DS20261126-02-P05-TAKEOVER-v008-R06-03",
+          "DS20261126-02-P05-TAKEOVER-v008-R06-04",
+          "DS20261126-02-P05-TAKEOVER-v008-R06-05",
+          "DS20261126-02-P05-TAKEOVER-v008-R06-06",
+          "DS20261126-02-P05-TAKEOVER-v008-R06-07",
+          "DS20261126-02-P05-TAKEOVER-v008-R06-08",
+          "DS20261126-02-P05-TAKEOVER-v008-R06-09"
+        ],
+        "issue_evidence": [
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-01",
+            "location": "第1格朋友双脚",
+            "observation": "新画面显示白系带帆布鞋。",
+            "expected": "已在第3页换成灰白平底鞋，继续穿到楼下。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-02",
+            "location": "第2格背包袋口",
+            "observation": "可见的塞衣与放糖两只手均从画右未央一侧进入，朋友未伸手打开袋口。",
+            "expected": "朋友亲手打开自己的侧兜，未央归还衣物并放入话梅糖。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-03",
+            "location": "第4格短发者肩袖",
+            "observation": "明显深湿斑在朝镜头的右肩，另一侧左肩无相应湿斑。",
+            "expected": "左肩原有湿痕重新露出。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-04",
+            "location": "第2格 x625–889,y366–728",
+            "observation": "折衣与糖同入短发者米白包的外口，但开口处未见短发者手，操作的两只手都从未央侧伸来。",
+            "expected": "打开朋友自己的侧兜，折衣和糖放同一侧兜。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-05",
+            "location": "第2格 x625–889,y366–728；第4格米白包",
+            "observation": "两物落入同一包口；看不到朋友亲手打开，也看不见末格该侧兜的衣角。",
+            "expected": "两样物品在短发朋友打开的同一侧兜，后面继续露该衣角。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-06",
+            "location": "第3格 x13–97,y1170–1374；第4格短发者两肩",
+            "observation": "明显水痕沿面向镜头、画左的右肩，左肩未见可对应的湿痕。",
+            "expected": "朋友的左肩湿痕重新露出，维持双方各湿外侧的伏笔。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-07",
+            "location": "第2格 x520–867,y390–730，对照 P04 第1、2格",
+            "observation": "归还时外兜属米白包；借出页短发者包为灰面深带，未延续原包。",
+            "expected": "折回同一个包的侧兜，让借出与归还可追踪。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-08",
+            "location": "第1、2格手部；第3格 x200–279,y1220–1360",
+            "observation": "前两格未央双手在脱衣和放物，伞不在手；第3格只有短发者已握伞，转手动作缺画。",
+            "expected": "未央维持持伞至第3格，并在第3格明确把伞把交回短发朋友。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P05-TAKEOVER-v008-R06-09",
+            "location": "第2格米白包口；P06 第2格 x678–769,y538–676",
+            "observation": "衣糖确进同口，下一页能见蓝衣角，但朋友的米白包变黑，未保持为同一只。",
+            "expected": "同一只短发朋友背包，衣服随糖放入同一只外侧兜，供下页看到衣角。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P05-v008"
+          }
+        ],
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P05_视觉描述.json",
+        "read_only_image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-02-P05/模型原图/openai-4k-01.png",
+        "generation_receipt": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P05_v008_attempt08_原生回执.json",
+        "next_action": "下一工作日由主Agent按问题坐标和现行分镜拟定新展示描述，绑定真实前后修订及原预算，再决定是否生成。",
+        "iterated_at": "2026-11-30T10:18:29+08:00",
+        "iterated_by": "main",
+        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P05_视觉描述.json"
       }
     },
     {
@@ -46416,7 +46988,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "dot_repair_output_pending_batch_rereview",
+      "state": "description_ready",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -47238,7 +47810,7 @@
           ]
         }
       ],
-      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
+      "next_action": "用新镜头描述生成候选原图，按新展示方案实际完整审核。",
       "budget_id": "DS20261126-02-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -47255,20 +47827,16 @@
         "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/P06_统一初审_R01_原始报告.json"
       },
       "review_batch": {
-        "batch_id": "DS20261126-02-P06-B01",
-        "execution_mode": "continuous_review_repair",
-        "status": "in_progress",
-        "presentation_status": "active",
-        "presentation_id": "DS20261126-02-P06-PRESENTATION-01",
-        "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
-        "starting_version": "v001",
-        "starting_sha256": "d108f5bac62777a5ea0e165117026844c1a7a9f12e6bf6db98841d2f8762c251",
-        "current_version": "v001",
-        "current_sha256": "d108f5bac62777a5ea0e165117026844c1a7a9f12e6bf6db98841d2f8762c251",
+        "batch_id": "DS20261126-02-P06-PRESENTATION-20261130A",
+        "presentation_id": "DS20261126-02-P06-PRESENTATION-20261130A",
+        "image_id": "DS20261126-02-P06",
         "budget_id": "DS20261126-02-P06",
-        "current_round": 1,
-        "image_version": "v002",
-        "image_sha256": "04866d25ae1f99dd3f08a667e903471e6247445aed512a6be33c96a29e644ebe"
+        "execution_mode": "batch_review_repair",
+        "status": "description_ready",
+        "presentation_status": "active",
+        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P06_视觉描述.json",
+        "description_source_blob": "3a2a52536140c28b31f2381fc21568f22c0d60c45b648701d4dd99fab5ad9436",
+        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P06_视觉描述.json"
       },
       "legacy_review_evidence_history": [
         {
@@ -47472,6 +48040,121 @@
         "image_sha256": "f32d5efcdc45afb6c95a5a4efa43cfdf6a9c21bf455d473fbad858604d455adb",
         "candidate_state": "presentation_abandoned_waiting_main_description",
         "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      },
+      "review_batch_history": [
+        {
+          "batch_id": "DS20261126-02-P06-B01",
+          "execution_mode": "continuous_review_repair",
+          "status": "in_progress",
+          "presentation_status": "active",
+          "presentation_id": "DS20261126-02-P06-PRESENTATION-01",
+          "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
+          "starting_version": "v001",
+          "starting_sha256": "d108f5bac62777a5ea0e165117026844c1a7a9f12e6bf6db98841d2f8762c251",
+          "current_version": "v001",
+          "current_sha256": "d108f5bac62777a5ea0e165117026844c1a7a9f12e6bf6db98841d2f8762c251",
+          "budget_id": "DS20261126-02-P06",
+          "current_round": 1,
+          "image_version": "v002",
+          "image_sha256": "04866d25ae1f99dd3f08a667e903471e6247445aed512a6be33c96a29e644ebe"
+        }
+      ],
+      "presentation_iteration": {
+        "status": "description_ready",
+        "abandoned_batch_id": "DS20261126-takeover-review:DS20261126-02-P06",
+        "abandoned_at": "2026-11-29T20:49:54+08:00",
+        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P06_v008_attempt08_实发.txt#sha256:e714c5fcafe1795f55d43794607c4d411d6fef9c157903a24050d18e440ee277",
+        "issue_ids": [
+          "DS20261126-02-P06-TAKEOVER-v008-R06-01",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-02",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-03",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-04",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-05",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-06",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-07",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-08",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-09",
+          "DS20261126-02-P06-TAKEOVER-v008-R06-10"
+        ],
+        "issue_evidence": [
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-01",
+            "location": "第1格第2、3泡",
+            "observation": "第三句「你左边肩膀也湿了。」高于「嗯？」。",
+            "expected": "从上至下依次读「喂。」「嗯？」「你左边肩膀也湿了。」。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-02",
+            "location": "第3格横举透明伞",
+            "observation": "未央面前是带挂绳的手柄，伞尖靠近朋友的握点。",
+            "expected": "短发朋友用收好的伞虚指，伞尖朝未央并留空。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-03",
+            "location": "第1、4格场景连续",
+            "observation": "上页收伞时为暖灯下的雨中傍晚；本页外墙与树叶被明亮日光照亮，朋友的米白包也换成黑色。",
+            "expected": "同一段即时告别沿用上页的时段与背包。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-04",
+            "location": "第1、4格朋友鞋",
+            "observation": "离开与巷中背影均见白色旧款鞋，第1格右脚鞋舌处可见鞋带。",
+            "expected": "换过的灰白平底备用鞋持续到离开。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-05",
+            "location": "第1至4格朋友包；P05 第2、4格",
+            "observation": "蓝衣角在深黑包外兜，上一页收衣的是浅米色包。",
+            "expected": "同一个朋友背包，从 P05 装回蓝衣到 P06 走远连续保持。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-06",
+            "location": "第3格 x178–332,y1061–1171",
+            "observation": "朝未央端为黑柄和挂绳，伞尖留在朋友拇指旁。",
+            "expected": "收好的湿伞以伞尖向未央虚指、保持安全空隙。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-07",
+            "location": "第1格 x100–454,y43–247",
+            "observation": "「左边肩膀也湿了」泡的上沿及文字先于右侧「嗯？」。",
+            "expected": "未央喂、朋友嗯、未央说左肩湿，按上下稳定读。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-08",
+            "location": "第1格 x100–454,y43–247；第2格顶泡",
+            "observation": "第1格提醒泡高于应声泡，问答插错；第2格左朋友、右未央近同行。",
+            "expected": "按问、应、提醒和朋友先话、未央再答两套顺序。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-09",
+            "location": "第3格 x178–332,y1061–1171",
+            "observation": "有挂绳的手柄向未央伸出，伞尖朝朋友握点，朝向反了。",
+            "expected": "甩干的伞由朋友虚指，伞尖隔空朝未央。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          },
+          {
+            "issue_id": "DS20261126-02-P06-TAKEOVER-v008-R06-10",
+            "location": "第1、4格；第2格朋友侧兜；P05 第4格",
+            "observation": "雨夜暖灯后突变到明亮日照；虽见衣角，包色也已从浅米变黑，台阶由左入画改右入画。",
+            "expected": "紧接同一地点与时段，衣角从朋友同一包外侧露。",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_02_实读.jsonl#DS20261126-02-P06-v008"
+          }
+        ],
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P06_视觉描述.json",
+        "read_only_image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-02-P06/模型原图/openai-4k-01.png",
+        "generation_receipt": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-02-P06_v008_attempt08_原生回执.json",
+        "next_action": "下一工作日由主Agent按问题坐标和现行分镜拟定新展示描述，绑定真实前后修订及原预算，再决定是否生成。",
+        "iterated_at": "2026-11-30T10:18:30+08:00",
+        "iterated_by": "main",
+        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P06_视觉描述.json"
       }
     },
     {
@@ -161485,15 +162168,15 @@
         "DS20261126-01-P05",
         "DS20261126-01-P06",
         "DS20261126-01-P07",
-        "DS20261126-01-P08"
-      ],
-      "pending_description_compilation_ids": [
-        "DS20261126-01-P09",
+        "DS20261126-01-P08",
         "DS20261126-02-P02",
         "DS20261126-02-P03",
         "DS20261126-02-P04",
         "DS20261126-02-P05",
-        "DS20261126-02-P06",
+        "DS20261126-02-P06"
+      ],
+      "pending_description_compilation_ids": [
+        "DS20261126-01-P09",
         "DS20261126-03-P01",
         "DS20261126-03-P02",
         "DS20261126-03-P03",
