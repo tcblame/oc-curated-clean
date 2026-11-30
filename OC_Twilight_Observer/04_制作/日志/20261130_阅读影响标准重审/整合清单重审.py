@@ -8,6 +8,8 @@ decisions格式（不得把dry-run的候选匹配当作已核实结论）：
 declaration采用现行门禁的policy_version/severity/verified_version/verified_sha256/
 evidence/reader_impact/source_check_indices/followup_check_indices/object_anchor/
 object_match_reason。每项须人工核实同对象，不能只引整体pass。原始报告不改写。
+旧登记项另可逐条引用registered_main_group：须核对唯一membership、原约束、实际中性输入、
+不可变完整主复核的具体组观察和逐条阅读影响，不给未登记的新失败使用。
 主复核可用--main-review-dir提供独立实读文件；不从Dot报告生成主复核。
 """
 from __future__ import annotations
@@ -362,7 +364,7 @@ def validate_issue_decision(declaration, issue, image, reports, gate):
     indices = declaration.get("followup_check_indices")
     checks = matches[0].get("challenge_checks", [])
     reason = declaration.get("object_match_reason")
-    if (not isinstance(anchor, str) or len(anchor.strip()) < 2 or anchor.strip() in {"人物", "未央", "画面", "阅读", "问题", "细节", "通过", "全部", "完整", "一致"}
+    if (not gate.specific_object_anchor(anchor)
             or anchor not in text_of(issue) or not isinstance(reason, str) or not reason.strip()
             or not isinstance(indices, list) or not indices
             or any(type(n) is not int or n < 0 or n >= len(checks) for n in indices)):

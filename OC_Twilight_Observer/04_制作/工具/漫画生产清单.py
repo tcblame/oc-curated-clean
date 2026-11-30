@@ -290,6 +290,13 @@ def presentation_iteration_errors(image: dict) -> list[str]:
     return []
 
 
+def specific_object_anchor(anchor) -> bool:
+    # 书、伞等中文实物名天然只有一字，不能用字符串长度替代同物核证。
+    return (isinstance(anchor, str) and bool(anchor.strip())
+            and (len(anchor.strip()) >= 2 or anchor.strip() in {"书", "伞", "碗", "筷", "针", "箱", "车"})
+            and anchor.strip() not in {"人物", "未央", "画面", "阅读", "问题", "细节", "通过", "全部", "完整", "一致"})
+
+
 def nonblocking_reassessment_errors(image: dict, review: dict, ordered: list[dict]) -> list[str]:
     """只让有逐项后续实读反证的原像素失败退出返修要求，原失败不计通过。"""
     if (not requests_pixel_reassessment(image) or pixel_reassessment_errors(image)
@@ -358,8 +365,7 @@ def nonblocking_reassessment_errors(image: dict, review: dict, ordered: list[dic
             issue = next(i for i in blocked if i["issue_id"] == issue_id)
             source_text = " ".join(str(issue.get(k, "")) for k in ("location", "observation", "detail", "expected", "reader_impact"))
             check_text = lambda c: " ".join(str(c.get(k, "")) for k in ("question", "location", "observation"))
-            if (not isinstance(anchor, str) or len(anchor.strip()) < 2
-                    or anchor.strip() in {"人物", "未央", "画面", "阅读", "问题", "细节", "通过", "全部", "完整", "一致"}
+            if (not specific_object_anchor(anchor)
                     or not isinstance(reason, str) or not reason.strip()
                     or anchor not in source_text or any(anchor not in check_text(actual_checks[n]) for n in cited)
                     or (isinstance(indices, list) and any(type(n) is int and n in blocked_checks

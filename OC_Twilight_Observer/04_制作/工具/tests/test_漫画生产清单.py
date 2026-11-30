@@ -411,6 +411,31 @@ class GateTests(unittest.TestCase):
                                      if r["batch_id"] != failed["batch_id"] or r["round"] != 4]
         self.assertTrue(any("连续三次" in e for e in gate.image_gate(self.data, self.image, self.root)))
 
+    def test_specific_single_character_chinese_object_can_bind_actual_checks(self):
+        failed, follows, declaration = self.reclassified_pixel_failure()
+
+        def replace_object(value):
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if isinstance(item, str):
+                        value[key] = item.replace("袖口", "书")
+                    else:
+                        replace_object(item)
+            elif isinstance(value, list):
+                for item in value:
+                    replace_object(item)
+
+        replace_object(self.image)
+        replace_object(self.data)
+        self.assertEqual(declaration["object_anchor"], "书")
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        self.assertEqual(failed["outcome"], "fail")
+
+    def test_generic_single_character_is_not_a_specific_object_anchor(self):
+        for anchor in ("人", "图", "手", "物", "字", "", None):
+            with self.subTest(anchor=anchor):
+                self.assertFalse(gate.specific_object_anchor(anchor))
+
     def test_reclassification_rejects_missing_or_unrelated_issue_and_check_mapping(self):
         failed, follows, declaration = self.reclassified_pixel_failure()
         original = copy.deepcopy(self.image)
