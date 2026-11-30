@@ -776,6 +776,34 @@ class GateTests(unittest.TestCase):
     def check_batch(self, step, image=None):
         return gate.batch_gate(self.data, step, image, root=self.root)
 
+    def published_fixture(self):
+        manifest = self.root / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(json.dumps(self.data))
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "--", self.image["path"], manifest.relative_to(self.root)], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                        "commit", "-qm", "published fixture"], cwd=self.root, check=True)
+
+    def test_external_pending_candidates_do_not_break_published_lookup(self):
+        self.published_fixture()
+        external = copy.deepcopy(self.image)
+        external.update(image_id="pending", path=str(self.root.parent / "external.webp"))
+        pixels, batches = gate.published_versions({"page": self.image, "pending": external}, self.root)
+        self.assertEqual(pixels, {"page"})
+        self.assertEqual(batches, {"page"})
+        for path in (str(self.root.parent / "external.webp"), "../external.webp"):
+            with self.subTest(path=path):
+                self.image["path"] = path
+                self.assertEqual(gate.published_versions({"page": self.image}, self.root), (set(), set()))
+
+    def test_absolute_path_inside_repository_keeps_committed_identity(self):
+        self.published_fixture()
+        self.image["path"] = str(self.root / self.image["path"])
+        self.assertEqual(gate.published_versions({"page": self.image}, self.root), ({"page"}, {"page"}))
+        self.image["version"] = "unpublished-new-version"
+        self.assertEqual(gate.published_versions({"page": self.image}, self.root), (set(), set()))
+
     def test_two_failed_pages_must_be_reviewed_then_repaired_then_reread_together(self):
         _, _, second = self.batch_pair()
         r1, r2 = second["dot_reviews"]

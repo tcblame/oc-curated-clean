@@ -596,7 +596,16 @@ def round_read_errors(review, member, earliest, allowed_round_ids, *, policy_ver
 
 def published_versions(images, root):
     """用已提交清单与同一 Git 树确认哪些字节和审修批次真正入库。"""
-    paths = {i["path"] for i in images.values() if i.get("path")}
+    def repository_path(value):
+        if not value:
+            return None
+        try:
+            return (root / value).resolve().relative_to(root.resolve()).as_posix()
+        except (ValueError, TypeError):
+            # 外部在制候选尚未入库，不能当成 Git pathspec，也不能算已发表。
+            return None
+
+    paths = {path for image in images.values() if (path := repository_path(image.get("path")))}
     if not paths:
         return set(), set()
     head = subprocess.run(["git", "rev-parse", "--verify", "HEAD"], cwd=root, capture_output=True, text=True)
@@ -613,7 +622,8 @@ def published_versions(images, root):
     for old in json.loads(show.stdout).get("images", []):
         iid = old["image_id"]
         current = images.get(iid)
-        if (not current or old.get("path") not in files or old["path"] != current.get("path")
+        if (not current or repository_path(old.get("path")) not in files
+                or repository_path(old.get("path")) != repository_path(current.get("path"))
                 or old.get("version") != current.get("version") or not (old.get("identity") or {}).get("sha256")
                 or old["identity"]["sha256"] != (current.get("identity") or {}).get("sha256")):
             continue
