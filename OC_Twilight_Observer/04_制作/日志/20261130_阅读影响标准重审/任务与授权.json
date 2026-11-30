@@ -1,0 +1,32 @@
+{
+  "task_id": "WEIYANG-20261126-READER-IMPACT-20261130",
+  "confirmed_at": "2026-11-30",
+  "user_request": "那就按这个调整审核标准，五轮上限和三次确认保留，把这74张重新审一遍，不影响阅读的小问题别再当硬伤，真正有问题的再改。",
+  "scope": "original WEIYANG-20261126 10 stories, 74 page positions; readability policy and rereview; actual hard failures only repaired within existing budgets/caps",
+  "policy_version": "reader-impact-v1",
+  "max_repair_rounds": 5,
+  "minimum_final_consecutive_full_passes": 3,
+  "implementation_status": "in_progress",
+  "review_status": "pilot_in_progress; no page reclassified as pass",
+  "deployment_status": "not yet published",
+  "SUBAGENT_DECISION": "code/doc workers with non-overlapping ownership; visual fresh CLI context per page per round",
+  "SUBAGENT_TRIGGER": "parallel non-overlapping work; independent original-image verification; three confirmations and visual context budget",
+  "IMAGE_READ_REGISTER": "external frozen 74-page roster; append exact session identity and original input attachment per run",
+  "PARENT_VIEW_IMAGE_CALLS": 0,
+  "roles": {
+    "gate_worker": [
+      "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+      "OC_Twilight_Observer/04_制作/工具/tests/test_漫画生产清单.py"
+    ],
+    "docs_worker": [
+      "AGENTS.md",
+      "OC_Twilight_Observer/AGENTS.md",
+      "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
+      "OC_Twilight_Observer/04_制作/模板/独立审图轮次.md"
+    ],
+    "parent": [
+      "policy specification, 74-page review inputs, review orchestration and integration, manifest, Git"
+    ]
+  },
+  "kb_hints": "none; current user confirmation and current verified sources are sufficient; KB requirement maintenance evaluated at closeout"
+}
