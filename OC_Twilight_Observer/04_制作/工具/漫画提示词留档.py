@@ -476,11 +476,50 @@ def following_review(image, fix):
     return min(following, key=lambda r: r["round"], default=None)
 
 
+def first_presentation_review(image, start, end):
+    """新描述首图用本方案第1轮实读核证，后续才有本方案内的实际返修。"""
+    if start.get("execution") != "next_day_presentation_redraw" or start.get("review_round") is not None:
+        return None
+    bid, description = start.get("review_batch_id"), start.get("source_description")
+    started_at, completed_at = timestamp(start.get("started_at")), timestamp(end.get("completed_at"))
+    if not bid or not description or not started_at or not completed_at or completed_at < started_at:
+        return None
+    versions = [image.get("review_batch") or {}, *image.get("review_batch_history", [])]
+    batch = next((b for b in versions if b.get("batch_id") == bid), {})
+    identity = (start.get("image_version"), end.get("sha256"))
+    if ((batch.get("start_image_version"), batch.get("start_image_sha256")) != identity
+            or batch.get("description_source_revision") != description):
+        return None
+    iterations = [image.get("presentation_iteration") or {}, *image.get("presentation_iteration_history", [])]
+    edits = {e["issue_id"] for e in start["prompt_change"]["edits"]}
+    if not any(
+            it.get("source_revision_after") == description and it.get("iterated_by") == "main"
+            and it.get("abandoned_batch_id") and it["abandoned_batch_id"] != bid
+            and it.get("source_revision_before") and timestamp(it.get("abandoned_at"))
+            and timestamp(it.get("iterated_at")) and timestamp(it["abandoned_at"]) < timestamp(it["iterated_at"]) <= started_at
+            and edits.issubset(it.get("issue_ids") or []) for it in iterations):
+        return None
+    reviews = [r for r in image.get("dot_reviews", []) if r.get("batch_id") == bid and r.get("round") == 1]
+    if len(reviews) != 1:
+        return None
+    review = reviews[0]
+    opened_at, reviewed_at = timestamp(review.get("opened_at")), timestamp(review.get("reviewed_at"))
+    if ((review.get("image_version"), review.get("image_sha256")) == identity
+            and review.get("reviewer_role") == "independent_reviewer" and review.get("opened_image") is True
+            and review.get("review_scope") == "full_image" and review.get("evidence") and review.get("observations")
+            and {"identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"}
+                .issubset(review.get("checked_categories") or [])
+            and opened_at and reviewed_at and completed_at <= opened_at <= reviewed_at
+            and review.get("outcome") in {"pass", "fail", "uncertain"}):
+        return review
+    return None
+
+
 def repair_summary(image, issues, start, end):
     change = start["prompt_change"]
     fix = next((f for f in image.get("dot_repairs", []) if f.get("started_at") == start["started_at"]
                 and f.get("action") == "repaired" and f.get("target") == "image"), None)
-    review = following_review(image, fix) if fix else None
+    review = following_review(image, fix) if fix else first_presentation_review(image, start, end)
     if (not review or review.get("opened_image") is not True or review.get("image_sha256") != end.get("sha256")
             or review.get("image_version") != start["image_version"]):
         review = {}
@@ -544,6 +583,8 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues):
                 errors.append(f"{iid} {time} {key} 缺少与整批复审结论一致的问题位置、观察或结果")
     if require_review:
         for (target, time), (row, _) in attempts.items():
-            if target == iid and row.get("prompt_use") == "repair" and "completed" in states[(target, time)] and time not in fixes:
-                errors.append(f"{iid} {time} 已生成的返修图缺少逐图返修回执")
+            result = states[(target, time)].get("completed")
+            if target == iid and row.get("prompt_use") == "repair" and result and time not in fixes:
+                if not first_presentation_review(image, row, result):
+                    errors.append(f"{iid} {time} 已生成的返修图缺少逐图返修回执或已核证的新方案首审")
     return errors

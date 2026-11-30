@@ -138,6 +138,38 @@ class PromptArchiveTests(unittest.TestCase):
         self.assertTrue(self.audit(view="work", image_id="P", candidate=proposal)[0])
         self.assertEqual(self.facts.read_bytes(), original)
 
+    def test_new_presentation_redraw_requires_real_first_review_without_in_batch_fix(self):
+        old, new = "画出被手挡住的接口。", "把手移到接口下部，留开视线。"
+        previous = self.start(1, old)
+        self.write_rows(previous, self.end(previous))
+        self.review(1, "issue-1")
+        redraw = self.repair(2, previous, "issue-1", old, new)
+        redraw.update(execution="next_day_presentation_redraw", source_description="new-description",
+                      review_batch_id="new-batch")
+        outcome = self.end(redraw)
+        self.write_rows(redraw, outcome)
+        self.image["review_batch"] = {"batch_id": "new-batch", "description_source_revision": "new-description",
+                                      "start_image_version": "v2", "start_image_sha256": digest("v2")}
+        self.image["presentation_iteration"] = {"source_revision_before": "old-description",
+                                                 "source_revision_after": "new-description", "iterated_by": "main",
+                                                 "abandoned_batch_id": "B", "abandoned_at": self.time(6),
+                                                 "iterated_at": self.time(7), "issue_ids": ["issue-1"]}
+        self.assertTrue(self.audit(view="work", image_id="P", require_review=True)[0])
+        review = self.review(2, None)
+        review.update(batch_id="new-batch", round=1, review_scope="full_image",
+                      reviewer_role="independent_reviewer", observations=["whole-page observations"],
+                      checked_categories=["identity_outfit", "anatomy_position", "exact_text", "balloons_reading",
+                                          "continuity_regression"], opened_at=self.time(9))
+        self.save()
+        self.assertEqual(self.audit(view="work", image_id="P", require_review=True)[0], [])
+        review["image_sha256"] = digest("stale bytes")
+        self.save()
+        self.assertTrue(self.audit(view="work", image_id="P", require_review=True)[0])
+        review["image_sha256"] = digest("v2")
+        review["opened_at"] = self.time(8)
+        self.save()
+        self.assertTrue(self.audit(view="work", image_id="P", require_review=True)[0])
+
     def test_local_unpublished_then_remote_inflight_failed_and_4k(self):
         row = self.start(kind="reference")
         self.write_rows(row)
