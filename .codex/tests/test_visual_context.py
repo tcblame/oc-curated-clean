@@ -53,6 +53,17 @@ class VisualContextTest(unittest.TestCase):
         self.assertIsNone(record.clean_anchor)
         self.assertTrue(guard.rotation_needed(record))
 
+    def test_continued_thread_can_reuse_verified_anchor_before_its_first_local_completion(self):
+        self.write(image_record(), forked_from_id="parent")
+        common = Path(self.temp.name)
+        parent = guard.Context("parent", str(guard.PROJECT), clean_anchor="verified-prefix")
+        self.assertTrue(guard.claim_handoff(common, parent))
+        guard.save_handoff(common, parent.thread_id, "continued", "thread")
+        with patch.object(guard, "git_common_dir", return_value=str(common)):
+            context = guard.project_context(self.file)
+        self.assertFalse(context.unresolved_prefix)
+        self.assertEqual(context.clean_anchor, "verified-prefix")
+
     def test_synthetic_prompt_and_next_image_budget(self):
         self.write(completed("before"), image_record(size=guard.IMAGE_BUDGET - 8))
         next_file = Path(self.temp.name, "second.png")

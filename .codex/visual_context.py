@@ -71,15 +71,15 @@ class Context:
     parent_id: str | None = None
 
 
-def read_context(path, verified_prefix=False):
+def read_context(path, inherited_anchor=None):
     with Path(path).open(encoding="utf-8") as lines:
         first = json.loads(next(lines))
         if first.get("type") != "session_meta":
             raise ValueError("缺少会话元数据")
         meta = first["payload"]
         parent = meta.get("forked_from_id")
-        result = Context(meta["id"], meta["cwd"], unresolved_prefix=bool(parent and not verified_prefix),
-                         parent_id=parent)
+        result = Context(meta["id"], meta["cwd"], clean_anchor=inherited_anchor,
+                         unresolved_prefix=bool(parent and not inherited_anchor), parent_id=parent)
         for line in lines:
             record = json.loads(line)
             payload = record["payload"]
@@ -107,8 +107,10 @@ def project_context(path):
     common = Path(git_common_dir(context.cwd)).resolve()
     if common != Path(git_common_dir(PROJECT)).resolve():
         raise ValueError("来源会话不属于新 OC")
-    if context.parent_id and verified_fork(common, context.parent_id, context.thread_id):
-        return read_context(path, verified_prefix=True)
+    if context.parent_id:
+        saved = saved_handoff(common, context.parent_id)
+        if saved and saved["destination"] == context.thread_id and saved["verified"]:
+            return read_context(path, inherited_anchor=saved["anchor"])
     return context
 
 
@@ -129,11 +131,6 @@ def saved_handoff(common, source):
         return None
     with handoffs(common) as db:
         return db.execute("SELECT * FROM handoffs WHERE source=?", (source,)).fetchone()
-
-
-def verified_fork(common, source, destination):
-    saved = saved_handoff(common, source)
-    return bool(saved and saved["destination"] == destination and saved["verified"])
 
 
 def claim_handoff(common, context):
