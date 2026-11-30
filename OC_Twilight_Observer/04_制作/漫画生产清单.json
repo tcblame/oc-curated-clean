@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T07:04:52.266818+00:00",
+  "updated_at": "2026-11-30T07:25:50.490511+00:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -48626,10 +48626,10 @@
       "story_id": "DS20261126-09",
       "page": 6,
       "kind": "comic",
-      "version": "v001",
-      "path": null,
+      "version": "v007",
+      "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-09-P06/模型原图/openai-4k-01.png",
       "main_review": null,
-      "state": "dot_initial_review_failed_waiting_batch_repair",
+      "state": "reader_impact_blocking_confirmed",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -49241,6 +49241,142 @@
             "balloons_reading",
             "continuity_regression"
           ]
+        },
+        {
+          "image_id": "DS20261126-09-P06",
+          "image_version": "v007",
+          "policy_version": "reader-impact-v1",
+          "outcome": "fail",
+          "reading_summary": "两名女生倒完垃圾后分享饼干，边走边谈白板通知。四格整体顺读；第2格程栗的回答有可见漏字，使句意变得不通。",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            {
+              "panel": 1,
+              "visible": "秋日校园垃圾桶旁，黑色长马尾、星形发夹的女生伸手接饼干；紫灰短发女生拿着开口的饼干袋递向她。前景有垃圾桶和金属桶。两人的主要衣装分别是米白开衫、藏蓝裙与深灰蓝外套、灰色百褶裙。",
+              "text_and_speakers": "紫灰短发女生（程栗）：「还有半包，吃不吃。」黑发女生（未央）：「你不是刚才吃完了吗。」程栗：「我买了不止一包。」气泡次序与问答关系可辨。"
+            },
+            {
+              "panel": 2,
+              "visible": "两人继续走路吃饼干；未央手持一片饼干，程栗一手拿饼干袋、一手拿饼干。人物身份与第1格衣装相符。",
+              "text_and_speakers": "未央：「你为什么会在值日的时候带两包饼干。」程栗气泡可见文字为「我为我聪明。」以及「而且我知道你一到放学就饿。」第二句归属程栗清楚。第一句与原文「因为我聪明。」不符。"
+            },
+            {
+              "panel": 3,
+              "visible": "紫灰短发女生在左侧看着未央；未央拿着饼干，开衫口袋露出手机。背景有一块白板及贴着的小纸张。",
+              "text_and_speakers": "程栗：「你想什么呢？」未央：「想明天早读之前要不要提醒课代表一声，别重新写一遍了，白板上有。」气泡与人物对应清楚。"
+            },
+            {
+              "panel": 4,
+              "visible": "紫灰短发女生提着金属桶并抬手示意；未央在旁抬眼看向上方。场景仍在教学楼门外，桶与前格垃圾处理情境连贯。",
+              "text_and_speakers": "程栗：「你直接把那张纸放讲台上不完了。」未央：「那万一被风吹了呢。」说话人及阅读顺序清楚。"
+            }
+          ],
+          "issues": [
+            {
+              "severity": "blocking",
+              "category": "exact_text",
+              "location": "第2格右上方，程栗「我为我聪明。」气泡",
+              "observation": "画面可见文字为「我为我聪明。」；所给原文是「因为我聪明。」画面少了「因」字。",
+              "reader_impact": "这句变成不通顺的表达，读者无法按原意理解程栗在解释带两包饼干的原因。",
+              "expected": "「因为我聪明。」",
+              "issue_id": "READERIMPACT-DS20261126-09-P06-R01-01"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "severity": "blocking",
+              "question": "第2格回答的文字是否完整保留原句含义？",
+              "location": "第2格右上方气泡",
+              "observation": "可见「我为我聪明。」；原句为「因为我聪明。」",
+              "result": "fail",
+              "reader_impact": "漏字导致句意不通，影响对回答的理解。"
+            },
+            {
+              "severity": "blocking",
+              "question": "两位女生的身份与主要衣装能否跨四格辨认并保持一致？",
+              "location": "第1至第4格",
+              "observation": "黑发高马尾、星形发夹、米白开衫和藏蓝裙的未央，与紫灰短发、深灰蓝外套和灰裙的程栗均可辨认且衣装连续。",
+              "result": "pass",
+              "reader_impact": "人物身份和衣装没有造成误认。"
+            },
+            {
+              "severity": "blocking",
+              "question": "第1格递饼干及三句对白的说话人和气泡顺序是否可辨？",
+              "location": "第1格",
+              "observation": "程栗拿袋递向未央；三句问答依次为程栗、未央、程栗，气泡指向与对话关系相符。",
+              "result": "pass",
+              "reader_impact": "读者能顺利理解分享饼干及两人回应。"
+            },
+            {
+              "severity": "blocking",
+              "question": "两格中吃饼干、拿袋及提桶的身体动作是否成立？",
+              "location": "第1、2、4格",
+              "observation": "第1格程栗持袋递出、未央伸手；第2格两人各拿饼干；第4格程栗提着金属桶并用另一手示意，未见明显肢体错接。",
+              "result": "pass",
+              "reader_impact": "关键动作清楚，不妨碍理解事件。"
+            },
+            {
+              "severity": "blocking",
+              "question": "第3格手机、白板和对白是否支持连续阅读？",
+              "location": "第3格",
+              "observation": "手机露在未央开衫口袋，背景白板上有纸张；未央提及白板上的内容，程栗在旁提问。",
+              "result": "pass",
+              "reader_impact": "可理解未央在想白板通知及手机仍随身携带。"
+            },
+            {
+              "severity": "blocking",
+              "question": "第4格场景、提桶状态和对白是否与前格形成明显连续性矛盾？",
+              "location": "第3至第4格",
+              "observation": "两格均处于教学楼附近；第4格程栗提着金属桶继续与未央交谈，画面没有出现相冲突的地点或物件状态。",
+              "result": "pass",
+              "reader_impact": "场景与动作连续，没有造成关键时序或空间误读。"
+            },
+            {
+              "severity": "blocking",
+              "question": "第3、4格其余对白是否保留给定内容且说话人清楚？",
+              "location": "第3、4格全部气泡",
+              "observation": "所见文字分别为「你想什么呢？」「想明天早读之前要不要提醒课代表一声，别重新写一遍了，白板上有。」「你直接把那张纸放讲台上不完了。」「那万一被风吹了呢。」说话人均可辨。",
+              "result": "pass",
+              "reader_impact": "这些对白可按上下文正常阅读。"
+            }
+          ],
+          "visible_state": "四格结束时两名女生仍穿着各自主要校服并在教学楼外交谈；程栗提着金属桶，未央手中有饼干，手机露在开衫口袋。",
+          "scope_limits": "本次仅依据提供的单页图像及随附故事资料独立审核；旧评分与旧Prompt未提供，也未作为证据。",
+          "batch_id": "READERIMPACT-20261130:DS20261126-09-P06",
+          "batch_round_id": "WEIYANG-20261126-READER-IMPACT-R01",
+          "round": 1,
+          "image_sha256": "85efe1c00e5e44d127b64fd7a6bc385c972bdccce32e7ac551b737220d402d1f",
+          "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-09-P06/模型原图/openai-4k-01.png",
+          "reviewer": "Luna Max",
+          "actual_reader": "01a22b47-b7a2-76f0-a0d7-cef8172c9a2d",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_session",
+          "context_id": "01a22b47-b7a2-76f0-a0d7-cef8172c9a2d",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/读图凭据/第01轮/DS20261126-09-P06.json",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-30T07:07:29.391444+00:00",
+          "reviewed_at": "2026-11-30T07:09:36.898766+00:00",
+          "review_scope": "full_image",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "identity_outfit",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-09-P06.json",
+          "input_read_method": "initial_original_image_attachment",
+          "original_report": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/第01轮/DS20261126-09-P06/完整审核.json",
+          "source_manifest_commit": "b5238d5",
+          "issue_ids": [
+            "READERIMPACT-DS20261126-09-P06-R01-01"
+          ]
         }
       ],
       "dot_repairs": [
@@ -49382,7 +49518,7 @@
           ]
         }
       ],
-      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
+      "next_action": "仅按当版真实硬伤进行次日描述迭代后的定向编辑，保留20次累计与旧五轮",
       "budget_id": "DS20261126-09-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "budget_scope": "image",
@@ -49390,9 +49526,8 @@
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "b701d4c4fa1ffff9e38f812e99b0e16b632c12b5176f40dce65417323d0eb08b",
-        "bytes": 2656899,
-        "origin_tool_file": "exec-481381ad-e027-4824-8923-ff9d75650a95.png"
+        "sha256": "85efe1c00e5e44d127b64fd7a6bc385c972bdccce32e7ac551b737220d402d1f",
+        "bytes": 2637863
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -49419,7 +49554,22 @@
         "image_sha256": "85efe1c00e5e44d127b64fd7a6bc385c972bdccce32e7ac551b737220d402d1f",
         "candidate_state": "presentation_abandoned_waiting_main_description",
         "scope": "takeover candidate; not the older committed/frozen W01 entry"
-      }
+      },
+      "prior_manifest_identity_history": [
+        {
+          "version": "v001",
+          "path": null,
+          "identity": {
+            "sha256": "b701d4c4fa1ffff9e38f812e99b0e16b632c12b5176f40dce65417323d0eb08b",
+            "bytes": 2656899,
+            "origin_tool_file": "exec-481381ad-e027-4824-8923-ff9d75650a95.png"
+          },
+          "width": 1024,
+          "height": 1536,
+          "state": "dot_initial_review_failed_waiting_batch_repair",
+          "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。"
+        }
+      ]
     },
     {
       "image_id": "DS20261126-09-P07",
@@ -87258,10 +87408,10 @@
       "story_id": "DS20261126-05",
       "page": 6,
       "kind": "comic",
-      "version": "v002",
-      "path": null,
+      "version": "v008",
+      "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-05-P06/模型原图/openai-4k-01.png",
       "main_review": null,
-      "state": "description_ready",
+      "state": "reader_impact_blocking_confirmed",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -87905,6 +88055,134 @@
             "balloons_reading",
             "continuity_regression"
           ]
+        },
+        {
+          "image_id": "DS20261126-05-P06",
+          "image_version": "v008",
+          "policy_version": "reader-impact-v1",
+          "outcome": "fail",
+          "reading_summary": "按左上、右上、左下、右下阅读：未央让短发朋友快去快回，并开玩笑说要吃光她的橘子；朋友把最甜的一颗留给未央后离开；周韵夸朋友，未央回应；最后未央独自拿着橘子看洗衣机。人物互动和事件顺序清楚，但洗衣机显示的剩余时间与故事正文中新一轮27分钟洗涤相矛盾。",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            {
+              "panel": 1,
+              "visible": "洗衣房内，短发朋友穿灰绿色连帽衫、背橙色包，伸手指向正在运转的洗衣机；穿米白开衫的马尾女孩坐在蓝灰洗衣篮旁，抬手回应。洗衣机屏幕显示48:13。",
+              "text_and_speakers": "短发朋友说：看洗衣机啊。万一有人想动你的桶呢。未央说：快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。"
+            },
+            {
+              "panel": 2,
+              "visible": "短发朋友提着浅色洗衣篮，俯身把一颗橘子递给坐着的未央；未央接住橘子。",
+              "text_and_speakers": "短发朋友说：留着这个。这个最甜。"
+            },
+            {
+              "panel": 3,
+              "visible": "短发朋友提篮从左侧门口离开。周韵穿浅藕色外套坐在前景，正把橘子送到嘴边；未央坐在她旁边，手里拿着一颗橘子。",
+              "text_and_speakers": "周韵说：你朋友真好。未央说：还行吧。"
+            },
+            {
+              "panel": 4,
+              "visible": "未央独自坐在洗衣房的椅子上，双手拿着橘子看向正在运转的洗衣机；屏幕显示48:07。",
+              "text_and_speakers": "无对白。"
+            }
+          ],
+          "issues": [
+            {
+              "severity": "blocking",
+              "category": "continuity_regression",
+              "location": "P1与P4，洗衣机显示屏",
+              "observation": "P1显示48:13，P4显示48:07，画面呈现约48分钟的倒计时。故事正文说明未央启动新一轮快洗后屏幕显示27分钟，结尾也写27分钟正在往下走。",
+              "reader_impact": "读者会把当前洗涤误读为还剩约48分钟，与正文明确的27分钟洗涤时长及页末状态冲突。",
+              "expected": "P1与P4的显示应与新一轮27分钟倒计时一致，并保持前后连贯。",
+              "issue_id": "READERIMPACT-DS20261126-05-P06-R01-01"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "severity": "advisory",
+              "question": "短发朋友、未央和周韵的身份及主要衣装能否辨认并保持连贯？",
+              "location": "P1–P4",
+              "observation": "短发朋友保持灰紫短发、灰绿色连帽衫和橙色包；未央保持黄色发饰、米白开衫和藏蓝裤；P3周韵穿浅藕色外套，长发低束。",
+              "result": "pass",
+              "reader_impact": "人物身份和本页主要衣装线索清楚，没有可见的身份混淆。"
+            },
+            {
+              "severity": "advisory",
+              "question": "递橘子、离开和坐着回应的肢体位置是否成立？",
+              "location": "P1–P4",
+              "observation": "P1短发朋友指向洗衣机，未央坐在洗衣篮旁；P2朋友递橘子、未央接住；P3朋友带篮离开，周韵和未央坐着交谈；P4未央持橘子看向洗衣机。",
+              "result": "pass",
+              "reader_impact": "关键动作能读懂，未见明显肢体或位置错误妨碍理解。"
+            },
+            {
+              "severity": "advisory",
+              "question": "气泡中的对白是否与提供的原句一致？",
+              "location": "P1–P3",
+              "observation": "可见对白与所给剧情文字一致：P1三句、P2一句、P3两句均未见错字或漏句。",
+              "result": "pass",
+              "reader_impact": "对白含义和内容没有因画内文字变化而受损。"
+            },
+            {
+              "severity": "advisory",
+              "question": "气泡顺序及说话人归属是否清楚？",
+              "location": "P1–P3",
+              "observation": "P1从上至下读出短发朋友两句，再读未央的回应；P2气泡归短发朋友；P3左侧气泡归周韵，右侧气泡归未央。",
+              "result": "pass",
+              "reader_impact": "读者可以辨认对话顺序和说话人。"
+            },
+            {
+              "severity": "blocking",
+              "question": "洗衣机倒计时是否与本页所处的27分钟新洗涤周期一致？",
+              "location": "P1与P4，洗衣机显示屏",
+              "observation": "可见读数从48:13变为48:07；提供的故事正文明确写新一轮洗涤开始时显示27分钟，并在结尾写27分钟正往下走。",
+              "result": "fail",
+              "reader_impact": "显示数值会让读者误判剩余时长，并破坏本页与故事正文的时间连续性。"
+            },
+            {
+              "severity": "advisory",
+              "question": "橘子及离场状态在相邻格之间是否连贯？",
+              "location": "P1–P4",
+              "observation": "短发朋友在P2把橘子交给未央，P3与P4未央继续拿着橘子；朋友在P3带篮离开。",
+              "result": "pass",
+              "reader_impact": "核心道具持有者和离场状态清楚，符合本页事件。"
+            }
+          ],
+          "visible_state": "短发朋友在P3带着洗衣篮离开；未央留在洗衣房持有那颗橘子。P4洗衣机仍在运转，但显示屏读数为48:07。",
+          "scope_limits": "仅依据本次提供的原图及功能卡中的剧情正文、人物外观和连续性说明审核；旧评分和旧Prompt未提供，也未推测。",
+          "batch_id": "READERIMPACT-20261130:DS20261126-05-P06",
+          "batch_round_id": "WEIYANG-20261126-READER-IMPACT-R01",
+          "round": 1,
+          "image_sha256": "eea34033ecb1e1fb2f2db358482f542f77762dcc891a1f698c4b59b1ab3b13f7",
+          "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-05-P06/模型原图/openai-4k-01.png",
+          "reviewer": "Luna Max",
+          "actual_reader": "01a22b42-6852-7ca3-b72c-79968a5ba5f2",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_session",
+          "context_id": "01a22b42-6852-7ca3-b72c-79968a5ba5f2",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/读图凭据/第01轮/DS20261126-05-P06.json",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-30T07:01:30.866186+00:00",
+          "reviewed_at": "2026-11-30T07:03:50.819739+00:00",
+          "review_scope": "full_image",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "identity_outfit",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-05-P06.json",
+          "input_read_method": "initial_original_image_attachment",
+          "original_report": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/第01轮/DS20261126-05-P06/完整审核.json",
+          "source_manifest_commit": "b5238d5",
+          "issue_ids": [
+            "READERIMPACT-DS20261126-05-P06-R01-01"
+          ]
         }
       ],
       "dot_repairs": [
@@ -88087,7 +88365,7 @@
           ]
         }
       ],
-      "next_action": "用新镜头描述生成候选原图，按新展示方案实际完整审核。",
+      "next_action": "仅按当版真实硬伤进行次日描述迭代后的定向编辑，保留20次累计与旧五轮",
       "budget_id": "DS20261126-05-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "budget_scope": "image",
@@ -88095,9 +88373,8 @@
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "b9fcd451a754571017a8ce992ef82565bbda480081a1daaf1885dbd8cbacb57b",
-        "bytes": 2202391,
-        "origin_tool_file": "exec-6fb7c97c-7f14-431f-861f-e3bbfa6f0ec0.png"
+        "sha256": "eea34033ecb1e1fb2f2db358482f542f77762dcc891a1f698c4b59b1ab3b13f7",
+        "bytes": 2575539
       },
       "initial_draft_evidence": {
         "scope": "cloud_workspace_only_not_in_git",
@@ -88390,7 +88667,22 @@
         "iterated_at": "2026-11-30T13:31:44+08:00",
         "iterated_by": "main",
         "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-05-P06_视觉描述.json"
-      }
+      },
+      "prior_manifest_identity_history": [
+        {
+          "version": "v002",
+          "path": null,
+          "identity": {
+            "sha256": "b9fcd451a754571017a8ce992ef82565bbda480081a1daaf1885dbd8cbacb57b",
+            "bytes": 2202391,
+            "origin_tool_file": "exec-6fb7c97c-7f14-431f-861f-e3bbfa6f0ec0.png"
+          },
+          "width": 1024,
+          "height": 1536,
+          "state": "description_ready",
+          "next_action": "用新镜头描述生成候选原图，按新展示方案实际完整审核。"
+        }
+      ]
     },
     {
       "image_id": "DS20261126-07-P01",
@@ -190707,6 +190999,46 @@
       "prompt_problem_key": "anatomy_position:未央双手托碗的动作可辨。",
       "shared_prompt_key": null,
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W05-20261130/DS20261126-03-P04_审核.json"
+    },
+    {
+      "severity": "blocking",
+      "category": "continuity_regression",
+      "location": "P1与P4，洗衣机显示屏",
+      "observation": "P1显示48:13，P4显示48:07，画面呈现约48分钟的倒计时。故事正文说明未央启动新一轮快洗后屏幕显示27分钟，结尾也写27分钟正在往下走。",
+      "reader_impact": "读者会把当前洗涤误读为还剩约48分钟，与正文明确的27分钟洗涤时长及页末状态冲突。",
+      "expected": "P1与P4的显示应与新一轮27分钟倒计时一致，并保持前后连贯。",
+      "issue_id": "READERIMPACT-DS20261126-05-P06-R01-01",
+      "story_id": "DS20261126-05",
+      "image_ids": [
+        "DS20261126-05-P06"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "detail": "P1显示48:13，P4显示48:07，画面呈现约48分钟的倒计时。故事正文说明未央启动新一轮快洗后屏幕显示27分钟，结尾也写27分钟正在往下走。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-05-P06.json",
+      "prompt_problem_key": "same_cycle_timer_jump",
+      "source_image_version": "v008",
+      "source_image_sha256": "eea34033ecb1e1fb2f2db358482f542f77762dcc891a1f698c4b59b1ab3b13f7"
+    },
+    {
+      "severity": "blocking",
+      "category": "exact_text",
+      "location": "第2格右上方，程栗「我为我聪明。」气泡",
+      "observation": "画面可见文字为「我为我聪明。」；所给原文是「因为我聪明。」画面少了「因」字。",
+      "reader_impact": "这句变成不通顺的表达，读者无法按原意理解程栗在解释带两包饼干的原因。",
+      "expected": "「因为我聪明。」",
+      "issue_id": "READERIMPACT-DS20261126-09-P06-R01-01",
+      "story_id": "DS20261126-09",
+      "image_ids": [
+        "DS20261126-09-P06"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "detail": "画面可见文字为「我为我聪明。」；所给原文是「因为我聪明。」画面少了「因」字。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-09-P06.json",
+      "prompt_problem_key": "causal_reply_wrong_character",
+      "source_image_version": "v007",
+      "source_image_sha256": "85efe1c00e5e44d127b64fd7a6bc385c972bdccce32e7ac551b737220d402d1f"
     }
   ],
   "handoffs": [
@@ -191853,7 +192185,7 @@
     "batch_gate": "batch:plan,review,repair,rereview,submit",
     "reader_impact_rereview": {
       "policy_version": "reader-impact-v1",
-      "status": "reviewing",
+      "status": "repairing",
       "page_ids": [
         "DS20261126-01-P01",
         "DS20261126-01-P02",
@@ -191932,23 +192264,40 @@
       ],
       "owner_thread_id": "01a22ae8-ca12-7771-949e-750ddb72c01b",
       "authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/任务与授权.json",
-      "confirmed_blocking": {},
+      "confirmed_blocking": {
+        "DS20261126-05-P06": {
+          "image_version": "v008",
+          "image_sha256": "eea34033ecb1e1fb2f2db358482f542f77762dcc891a1f698c4b59b1ab3b13f7",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-05-P06.json",
+          "issue_ids": [
+            "READERIMPACT-DS20261126-05-P06-R01-01"
+          ],
+          "decision": "confirmed actual reading-impact defect",
+          "confirmed_at": "2026-11-30T07:25:50.490511+00:00"
+        },
+        "DS20261126-09-P06": {
+          "image_version": "v007",
+          "image_sha256": "85efe1c00e5e44d127b64fd7a6bc385c972bdccce32e7ac551b737220d402d1f",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-09-P06.json",
+          "issue_ids": [
+            "READERIMPACT-DS20261126-09-P06-R01-01"
+          ],
+          "decision": "confirmed actual reading-impact defect",
+          "confirmed_at": "2026-11-30T07:25:50.490511+00:00"
+        }
+      },
       "scope_note": "用户已要求先重审原74页，不影响阅读的小问题不当硬伤；旧会话不得继续按旧尺度派发这些图位。已发请求保留终态归档。",
       "coordinating_decision": "不新增独立对白排版路线；只有本轮真实blocking且有对应实读凭据的图位才继续既有内置完整页修复。",
       "frozen_source_commit": "b5238d53014f39d3db480da19f796846a0a8ef23",
       "verified_review_progress": {
-        "round1": {
-          "reviewed_pages": 33,
-          "raw_outcomes": {
-            "pass": 32,
-            "fail": 1
-          },
-          "severity_disputes": 1,
-          "confirmed_blocking_for_generation": 0,
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮核验.json"
-        },
-        "triple_confirmed_pages": 0,
-        "production_release_pages": 0
+        "complete_original_reads": 74,
+        "raw_pass": 69,
+        "raw_fail": 5,
+        "confirmed_blocking_count": 2,
+        "severity_disputes_without_generation": 3,
+        "three_confirmations_complete": false,
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/首轮主审处置.json",
+        "updated_at": "2026-11-30T07:25:50.490511+00:00"
       }
     }
   },
