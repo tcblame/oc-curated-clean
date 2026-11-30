@@ -484,6 +484,44 @@ class GateTests(unittest.TestCase):
         self.image["dot_reviews"][1]["batch_round_id"] = "unrelated-wave"
         self.assertTrue(self.check_batch("repair")[0])
 
+    def test_recovery_preserves_open_round_and_carries_only_committed_full_reviews(self):
+        workflow, old_wave, _ = self.batch_pair(5)
+        old_wave["members"]["page"]["batch_id"] = "superseded"
+        original = copy.deepcopy(old_wave)
+        manifest = self.root / gate.MANIFEST.relative_to(gate.ROOT)
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(json.dumps(self.data))
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "--", manifest.relative_to(self.root)], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                        "commit", "-qm", "frozen"], cwd=self.root, check=True)
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+        proof = self.root / "recovery.json"
+        proof.write_text(json.dumps({"source_revision": revision, "source_round_id": "wave",
+                                     "continuation_round_id": "recovered", "frozen_input_ids": ["page", "second"]}))
+        members = {}
+        for image in self.data["images"]:
+            review = image["dot_reviews"][-1]
+            members[image["image_id"]] = {k: review[k]
+                                         for k in ("round", "batch_id", "image_version", "image_sha256")}
+            members[image["image_id"]]["carry_review_evidence"] = review["evidence"]
+        successor = {"round_id": "recovered", "opened_at": "2026-11-28T09:20:00+08:00", "members": members,
+                     "recovery": {"source_revision": revision, "source_round_id": "wave", "evidence": proof.name}}
+        workflow["rounds"].append(successor)
+        self.assertEqual(workflow["rounds"][0], original)
+        self.assertEqual(self.check_batch("review")[0], [])
+        self.assertEqual(self.check_batch("repair")[0], [])
+        self.assertEqual(self.check_batch("submit")[1]["submit_image_ids"], ["page", "second"])
+        manifest.write_text(json.dumps(self.data))
+        subprocess.run(["git", "add", "--", manifest.relative_to(self.root), proof.name], cwd=self.root, check=True)
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+        self.image["dot_reviews"][-1]["evidence"] = "uncommitted-read"
+        members["page"]["carry_review_evidence"] = "uncommitted-read"
+        self.assertTrue(self.check_batch("review")[0])
+        self.assertFalse(self.check_batch("submit")[1]["submit_image_ids"])
+        old_wave["members"]["page"]["round"] = 1
+        self.assertTrue(self.check_batch("plan")[0])
+
     def test_existing_session_does_not_replace_main_review_fresh_context(self):
         self.batch_pair(5)
         self.assertFalse(gate.image_gate(self.data, self.image, self.root))

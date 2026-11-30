@@ -445,6 +445,49 @@ def proposed_member(image, previous_members, first_wave):
     return member
 
 
+def recovery_source(workflow, previous, wave, root):
+    """核实未完旧轮的冻结快照；后继轮继续使用常规审核与提交门禁。"""
+    recovery = wave.get("recovery")
+    if (not isinstance(recovery, dict) or not previous or previous.get("closed_at")
+            or not isinstance(previous.get("members"), dict)):
+        return {}, ["续接必须绑定尚未收尾的上一整轮"]
+    revision = recovery.get("source_revision")
+    evidence = recovery.get("evidence")
+    if (not isinstance(revision, str) or len(revision) not in (40, 64)
+            or any(c not in "0123456789abcdef" for c in revision)
+            or recovery.get("source_round_id") != previous.get("round_id")
+            or not isinstance(evidence, str) or not evidence):
+        return {}, ["整轮续接缺少旧轮轮次、提交号或处置清单"]
+    ancestor = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root, capture_output=True,
+    )
+    frozen = subprocess.run(
+        ["git", "show", f"{revision}:{MANIFEST.relative_to(ROOT)}"], cwd=root, capture_output=True,
+    ) if ancestor.returncode == 0 else None
+    if not frozen or frozen.returncode:
+        return {}, ["整轮续接所指的旧轮清单必须来自本分支已提交的历史"]
+    evidence_path = Path(evidence)
+    if evidence_path.is_absolute() or ".." in evidence_path.parts:
+        return {}, ["整轮续接处置清单须在仓库内"]
+    try:
+        old = json.loads(frozen.stdout)
+        audit = json.loads((root / evidence_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, ["整轮续接缺少可读的旧轮快照或处置清单"]
+    old_workflow = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+    old_rounds = old_workflow.get("rounds") or []
+    opened, previous_opened = review_time(wave.get("opened_at")), review_time(previous.get("opened_at"))
+    if (not opened or not previous_opened or previous_opened >= opened
+            or not isinstance(audit, dict) or old_workflow.get("cycle_id") != workflow.get("cycle_id") or not old_rounds
+            or old_rounds[-1] != previous or audit.get("source_revision") != revision
+            or audit.get("source_round_id") != previous["round_id"]
+            or audit.get("continuation_round_id") != wave.get("round_id")
+            or not isinstance(audit.get("frozen_input_ids"), list)
+            or set(audit["frozen_input_ids"]) != set(previous["members"])):
+        return {}, ["整轮续接必须保留旧轮冻结范围并绑定后继轮"]
+    return {image["image_id"]: image for image in old["images"]}, []
+
+
 def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     images = {i["image_id"]: i for i in data["images"]}
@@ -452,6 +495,11 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
     errors, planned, due = batch_scope(data, workflow, images, published_batches)
     rounds = workflow.get("rounds") or []
     result = {"due_image_ids": sorted(due), "repair_image_ids": [], "recheck_image_ids": [], "submit_image_ids": []}
+    prior = rounds[-2] if len(rounds) > 1 else {}
+    recovered_images = {}
+    if rounds and isinstance(rounds[-1], dict) and "recovery" in rounds[-1]:
+        recovered_images, recovery_errors = recovery_source(workflow, prior, rounds[-1], root)
+        errors.extend(recovery_errors)
     if step == "plan":
         if rounds and not rounds[-1].get("closed_at"):
             result["resume_round_id"] = rounds[-1].get("round_id")
@@ -469,9 +517,13 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
     if (not isinstance(rid, str) or not rid or not opened or not isinstance(members, dict)
             or len({str(r.get("round_id")) for r in rounds}) != len(rounds)):
         return errors + ["整批轮次ID、起始时间或冻结范围无效"], result
-    prior = rounds[-2] if len(rounds) > 1 else {}
-    if prior and (not review_time(prior.get("closed_at")) or review_time(prior["closed_at"]) > opened):
+    if prior and not recovered_images and (
+            not review_time(prior.get("closed_at")) or review_time(prior["closed_at"]) > opened):
         errors.append("上一整轮尚未收尾")
+    if recovered_images and not any(
+            (images[i].get("review_batch") or {}).get("batch_id") != member.get("batch_id")
+            for i, member in prior["members"].items() if i in images):
+        errors.append("旧轮输入仍适用，须继续原整轮")
     blocked = wave.get("blocked", {})
     if not isinstance(blocked, dict):
         return errors + ["本轮阻塞须逐图登记"], result
@@ -517,20 +569,34 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
                 errors.append(f"{i}: 未衔接上一单图轮次的真实输出")
         r = reviews.get(n)
         inputs[i] = (n, r, repairs.get(n), reviews.get(n + 1))
-        if step == "review":
-            if requested_image == i and r:
-                errors.append(f"{i}: 本轮已有读图回执，请接续其他图")
-            continue
         earliest, allowed_ids = opened, {rid}
         previous_member = (prior.get("members") or {}).get(i, {})
-        if (r and prior and previous_member.get("batch_id") == bid and previous_member.get("round") == n - 1
-                and r.get("batch_round_id") == prior["round_id"]):
+        carried = recovered_images and "carry_review_evidence" in m
+        if carried:
+            old_reviews = recovered_images.get(i, {}).get("dot_reviews") or []
+            read_at = review_time(r.get("opened_at")) if r else None
+            reviewed_at = review_time(r.get("reviewed_at")) if r else None
+            if (not r or not r.get("evidence") or m["carry_review_evidence"] != r["evidence"]
+                    or r not in old_reviews or not read_at or not reviewed_at or reviewed_at > opened
+                    or ((repairs.get(n) or {}).get("action") == "repaired"
+                        and (review_time(repairs[n].get("started_at")) or opened) < opened)):
+                errors.append(f"{i}: 续接审核必须是旧轮快照中真实、同版且未提前返修的完整回执")
+            else:
+                earliest, allowed_ids = None, set()
+        elif (r and prior and not recovered_images and previous_member.get("batch_id") == bid
+                and previous_member.get("round") == n - 1 and r.get("batch_round_id") == prior["round_id"]):
             earliest, allowed_ids = review_time(prior["opened_at"]), {prior["round_id"]}
         elif (not prior and r and m.get("carry_review_evidence") == r.get("evidence")
               and r.get("evidence") and not r.get("batch_round_id")
               and (n not in repairs or (review_time(repairs[n].get("completed_at")) or opened) >= opened)):
             # 切换前已实审并等候处理的同版记录只衔接这一次。
             earliest, allowed_ids = None, set()
+        if step == "review":
+            if requested_image == i and r:
+                errors.append(f"{i}: 本轮已有读图回执，请接续其他图")
+            if carried:
+                errors += [f"{i}: {reason}" for reason in round_read_errors(r, identity, earliest, allowed_ids)]
+            continue
         errs = round_read_errors(r, identity, earliest, allowed_ids)
         errors += [f"{i}: {s}" for s in errs]
         if errs:
@@ -673,14 +739,28 @@ def staged_gate(data: dict, root: Path) -> list[str]:
                     errors.append("整批轮次或历史记录被移除")
                 for before, after in zip(previous_rounds, rounds):
                     if (before.get("closed_at") and before != after) or any(before.get(k) != after.get(k)
-                            for k in ("round_id", "opened_at", "members")):
+                            for k in ("round_id", "opened_at", "members", "recovery")):
                         errors.append("已冻结的轮次范围、输入或历史被改写")
     wf = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     rounds = wf.get("rounds", [])
     if "rounds" in wf and rounds and not image_paths and manifest_path in paths:
-        if len(rounds) > len(previous_rounds) + 1 or (len(rounds) > len(previous_rounds) and previous_rounds
-                and not previous_rounds[-1].get("closed_at")):
-            errors.append("请先核验并收尾上一整轮，再登记下一轮")
+        if len(rounds) > len(previous_rounds) + 1:
+            errors.append("每次只能登记一个后继整轮")
+        elif len(rounds) > len(previous_rounds):
+            previous_wave = previous_rounds[-1] if previous_rounds else {}
+            if "recovery" in rounds[-1]:
+                _, recovery_errors = recovery_source(wf, previous_wave, rounds[-1], root)
+                if recovery_errors:
+                    errors.extend(recovery_errors)
+                else:
+                    proof = rounds[-1]["recovery"]["evidence"]
+                    staged_proof = subprocess.run(["git", "show", f":{proof}"], cwd=root, capture_output=True)
+                    if staged_proof.returncode or staged_proof.stdout != (root / proof).read_bytes():
+                        errors.append("整轮续接处置清单须与本次暂存证据一致")
+                    review_errors, _ = batch_gate(data, "review", root=root)
+                    errors.extend(review_errors)
+            elif previous_wave and not previous_wave.get("closed_at"):
+                errors.append("请先核验并收尾上一整轮，再登记下一轮")
         if rounds[-1].get("closed_at") and (not previous_rounds or rounds[-1] != previous_rounds[-1]):
             finish_errors, report = batch_gate(data, "submit", root=root)
             errors += finish_errors
