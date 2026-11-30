@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:21:26+08:00",
+  "updated_at": "2026-11-30T14:22:31+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -60929,7 +60929,7 @@
       "version": "v006",
       "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/基础页/P01_v006.png",
       "main_review": null,
-      "state": "next_day_repair_output_waiting_batch_rereview",
+      "state": "next_day_full_review_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -63265,6 +63265,265 @@
             "diagnostic_images": 3,
             "diagnostic_encoded_bytes": 324740
           }
+        },
+        {
+          "image_id": "DS20261126-03-P01",
+          "version": "v016",
+          "image_version": "v016",
+          "batch_id": "DS20261126-03-P01-PRESENTATION-20261130A",
+          "batch_round_id": "WEIYANG-20261126-W04-20261130",
+          "round": 4,
+          "image_sha256": "e45f9722d5e6140b305350f5d267e4b42ffa62656f0bbd459a48e3bc729bd33b",
+          "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-03-P01/v016/模型原图/内置imagegen原图.png",
+          "input_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/最后一份不打包_W04整批复审/DS20261126-03-P01_验收.json",
+          "reviewer": "/root/soup_native_p01_v016_r04",
+          "context_mode": "fresh_subagent",
+          "memory_attached": true,
+          "memory_use": "运行环境挂载了通用记忆说明。本页仅据登记、验收、TaskSpec、视觉描述与当前原图审阅，未检索 KB 或读取旧图和旧评。",
+          "actual_image_opened": true,
+          "opened_image": true,
+          "tool_call_id": "call_286644a7dfb24bf58df4abff570201cc",
+          "reviewed_at": "2026-11-30T06:18:34.584Z",
+          "verdict": "fail",
+          "findings": [
+            {
+              "category": "balloons_reading",
+              "location": "P2 #3/#4/#5，(43,582)–(1015,778)",
+              "observation": "#3 在左上，#4 左侧约 y661–778。#5 右侧约 y600–778，顶端明显高于 #4，且几乎覆盖 #4 的整个高度。读者可在读到 #4 前就进入右侧 #5。",
+              "expected": "三只独立气泡垂直锁定 #3、#4、#5；#5 上边缘低于 #4 下边缘。",
+              "severity": "hard",
+              "evidence": "#5 顶缘约 (891,601)，#4 底缘约 (139,777)，两泡垂直区间实质相交。"
+            },
+            {
+              "category": "balloons_reading",
+              "location": "P1 #1 泡尾约 (592,121)，未央脸约 (650,97)–(725,145)",
+              "observation": "#1 的尖端紧贴举门帘的手腕，隔着一段空隙才到未央的头脸。由人物在同侧仍可推断台词是谁说的，但泡尾终点没有落在人头旁。#2 尖端在张姐左侧近头颈，方向和归属可读。",
+              "expected": "两条气泡尾巴分别落在未央和张姐的可见头部旁。",
+              "severity": "hard",
+              "evidence": "#1 末端近 (591,120) 与袖口相接，未央脸最近边仍在 x650 左右；#2 尾尖约 (461,299)，面向张姐。"
+            },
+            {
+              "category": "continuity_regression",
+              "location": "P1 未央左肩包约 (743,145)–(831,314)，朋友包约 (888,155)–(972,327)；P2 手与包约 (354,878)–(502,1048)",
+              "observation": "桌边垂落的手、包顶抓握、动线和脚边落点都清楚，磨损的浅肩带也连接在包身上。P1 朋友背的是灰褐色包，P2 未央移动的是深藏蓝色、浅线滚边的包，包身视觉上更接近 P1 未央的深蓝包。包装身份在连续两格中无法稳定认作朋友的同一只包。",
+              "expected": "从 P1 到 P2 保留朋友那只包的可辨外观，并让未央将它从桌边拨到自己脚边。",
+              "severity": "hard",
+              "evidence": "并列核对 P1 x752–827 的深蓝包身、x913–972 的灰褐包身，与 P2 x373–501 的深蓝包身。同为浅色肩带的细节不足以消除包身换色和相似归属。"
+            }
+          ],
+          "hard_fail_count": 3,
+          "uncertainty_count": 0,
+          "review_dimensions": {
+            "identity_outfit": {
+              "result": "pass",
+              "observation": "P1 未央的近中轴高马尾、金色星饰、琥珀眼、米白开衫、深蓝裙、白中筒袜和黑鞋可辨，左肩有包带；朋友呈灰紫短发、藏蓝开襟衫、灰裙、浅灰短袜和白鞋；张姐盘髻、暗红上衣、旧米白围裙、黑裤、灰袜与黑鞋可辨。P2/P3/P4 对应人物服装和外观接续。"
+            },
+            "anatomy_position": {
+              "result": "pass",
+              "observation": "P1 未央右手掀门帘，朋友在右后，张姐蹲擦灶沿并抬脸。P2 两人在左右红凳互动，拨包的手与落点同框。P3 张姐在左俯身两手端盒，未央手持筷子抬眼。P4 仍可辨两手分别托住盒侧底，脸和敞口四边同时可见。"
+            },
+            "exact_text": {
+              "result": "pass",
+              "observation": "核对 #1–#9 九条完整对白。P1 长答含「闺女，她发微信」，P2 #5 连续完整，P3「坏了。」「怎么？」及 P4 两条如稿。店牌是场景文字，与对白分离。"
+            },
+            "balloons_reading": {
+              "result": "fail",
+              "observation": "P1 #1 虽在 #2 上层且说话者可推断，尾尖落在未央举起的手腕旁。P2 #5 位置与 #4 同带并抬到 #4 上方，阅读序失稳。P2 #3/#4 指向左侧未央头发轮廓，#5 指右侧朋友。P3 两泡分别属于张姐、未央。P4 #8/#9 各有独立尾巴，均归张姐。"
+            },
+            "continuity_regression": {
+              "result": "fail",
+              "observation": "两排通栏接末排左右两格，店门进屋到同一张桌的时空接续成立。P3 到 P4 保持张姐端一只没有盖的透明方盒，P4 看得到馄饨、虾皮、紫菜和切碎的浅色配料。P1/P2 朋友包的包身颜色和归属断裂。"
+            }
+          },
+          "challenge_checks": [
+            {
+              "check": 1,
+              "question": "#3、#4、#5 是否从上到下分三层且 #5 顶缘低于 #4 底缘？",
+              "location": "P2 #3、#4、#5 泡，x45–1016、y581–777",
+              "observation": "#5 顶缘约 y601，#4 底缘约 y777，#5 完全未进入独立的下层。",
+              "result": "fail"
+            },
+            {
+              "check": 2,
+              "question": "#1 和 #2 的泡尾是否各落在未央和张姐头部旁？",
+              "location": "P1 #1 泡尾约 (585,118)、#2 泡尾约 (439,306)",
+              "observation": "#1 尖端约 (592,121) 落在未央右腕袖口旁，距离头脸较远。#2 约 (461,299) 指向张姐左侧头颈。",
+              "result": "fail"
+            },
+            {
+              "check": 3,
+              "question": "#8 和 #9 是否用两根独立尾巴归给同一张可见的张姐脸？",
+              "location": "P4 #8 尾约 (769,1168)、#9 尾约 (794,1229)",
+              "observation": "#8 尾尖近 (780,1170) 指到张姐左侧脸缘，#9 尾尖近 (802,1230) 指到她左颊下缘附近，两只泡分开，同一张脸可见。",
+              "result": "pass"
+            },
+            {
+              "check": 4,
+              "question": "#2 是否原样写「闺女，她发微信」？",
+              "location": "P1 #2 长答，x67–391、y228–294",
+              "observation": "#2 在上一行「给」后换行，下一行从「闺女，她发微信说在学校食堂」开始，目标字样和逗号完整。",
+              "result": "pass"
+            },
+            {
+              "check": 5,
+              "question": "是否可读出未央把朋友的书包从桌边拨到自己脚边？",
+              "location": "P2 x298–507、y763–1054",
+              "observation": "手拨和脚边落点明确，左侧浅色破损带仍连包。P1 朋友的包身灰褐，P2 变为与 P1 未央包近似的深藏蓝，朋友的包身份失去连续性。",
+              "result": "fail"
+            }
+          ],
+          "independent_check_results": [
+            {
+              "check": 1,
+              "matched_finding": 0,
+              "result": "still_present",
+              "location": "P2 #3、#4、#5 泡，x45–1016、y581–777",
+              "evidence": "#5 顶缘约 y601，#4 底缘约 y777，#5 完全未进入独立的下层。",
+              "observation": "#5 顶缘约 y601，#4 底缘约 y777，#5 完全未进入独立的下层。"
+            },
+            {
+              "check": 2,
+              "matched_finding": 1,
+              "result": "still_present",
+              "location": "P1 #1 泡尾约 (585,118)、#2 泡尾约 (439,306)",
+              "evidence": "#1 尖端约 (592,121) 落在未央右腕袖口旁，距离头脸较远。#2 约 (461,299) 指向张姐左侧头颈。",
+              "observation": "#1 尖端约 (592,121) 落在未央右腕袖口旁，距离头脸较远。#2 约 (461,299) 指向张姐左侧头颈。"
+            },
+            {
+              "check": 3,
+              "result": "resolved",
+              "location": "P4 #8 尾约 (769,1168)、#9 尾约 (794,1229)",
+              "evidence": "#8 尾尖近 (780,1170) 指到张姐左侧脸缘，#9 尾尖近 (802,1230) 指到她左颊下缘附近，两只泡分开，同一张脸可见。",
+              "observation": "#8 尾尖近 (780,1170) 指到张姐左侧脸缘，#9 尾尖近 (802,1230) 指到她左颊下缘附近，两只泡分开，同一张脸可见。",
+              "reviewer_reported_match_index": 2
+            },
+            {
+              "check": 4,
+              "result": "resolved",
+              "location": "P1 #2 长答，x67–391、y228–294",
+              "evidence": "#2 在上一行「给」后换行，下一行从「闺女，她发微信说在学校食堂」开始，目标字样和逗号完整。",
+              "observation": "#2 在上一行「给」后换行，下一行从「闺女，她发微信说在学校食堂」开始，目标字样和逗号完整。",
+              "reviewer_reported_match_index": 3
+            },
+            {
+              "check": 5,
+              "result": "still_present",
+              "location": "P2 x298–507、y763–1054",
+              "evidence": "手拨和脚边落点明确，左侧浅色破损带仍连包。P1 朋友的包身灰褐，P2 变为与 P1 未央包近似的深藏蓝，朋友的包身份失去连续性。",
+              "observation": "手拨和脚边落点明确，左侧浅色破损带仍连包。P1 朋友的包身灰褐，P2 变为与 P1 未央包近似的深藏蓝，朋友的包身份失去连续性。",
+              "reviewer_reported_match_index": 4,
+              "matched_finding": 2
+            }
+          ],
+          "image_read_count": 1,
+          "diagnostic_crops": [],
+          "context_id": "01a22b1a-4ce6-79d1-ad85-19ffeaf56a79",
+          "outcome": "fail",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "issues": [
+            {
+              "category": "balloons_reading",
+              "location": "P2 #3、#4、#5 泡，x45–1016、y581–777",
+              "observation": "#5 顶缘约 y601，#4 底缘约 y777，#5 完全未进入独立的下层。",
+              "expected": "从上到下是 #3、#4、#5 三条；#5 上边缘低于 #4 下边缘。",
+              "severity": "hard",
+              "evidence": "#5 顶缘约 (891,601)，#4 底缘约 (139,777)，两泡垂直区间实质相交。",
+              "issue_family": "balloons_reading",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P01-v015-20261130-R03-01"
+            },
+            {
+              "category": "balloons_reading",
+              "location": "P1 #1 泡尾约 (585,118)、#2 泡尾约 (439,306)",
+              "observation": "#1 尖端约 (592,121) 落在未央右腕袖口旁，距离头脸较远。#2 约 (461,299) 指向张姐左侧头颈。",
+              "expected": "两条泡尾分别落在可见的未央和张姐头部旁。",
+              "severity": "hard",
+              "evidence": "#1 末端近 (591,120) 与袖口相接，未央脸最近边仍在 x650 左右；#2 尾尖约 (461,299)，面向张姐。",
+              "issue_family": "balloons_reading",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P01-v015-20261130-R03-02"
+            },
+            {
+              "category": "continuity_regression",
+              "location": "P2 x298–507、y763–1054",
+              "observation": "手拨和脚边落点明确，左侧浅色破损带仍连包。P1 朋友的包身灰褐，P2 变为与 P1 未央包近似的深藏蓝，朋友的包身份失去连续性。",
+              "expected": "同一画面中可读出未央一手将朋友的书包从桌边拨到自己脚边。",
+              "severity": "hard",
+              "evidence": "并列核对 P1 x752–827 的深蓝包身、x913–972 的灰褐包身，与 P2 x373–501 的深蓝包身。同为浅色肩带的细节不足以消除包身换色和相似归属。",
+              "issue_family": "anatomy_position",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P01-v015-20261130-R03-05"
+            }
+          ],
+          "prompt_issue_results": {
+            "DS20261126-03-P01-v015-20261130-R03-01": {
+              "location": "P2 #3、#4、#5 泡，x45–1016、y581–777",
+              "observation": "#5 顶缘约 y601，#4 底缘约 y777，#5 完全未进入独立的下层。",
+              "result": "still_present",
+              "verified_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json"
+            },
+            "DS20261126-03-P01-v015-20261130-R03-02": {
+              "location": "P1 #1 泡尾约 (585,118)、#2 泡尾约 (439,306)",
+              "observation": "#1 尖端约 (592,121) 落在未央右腕袖口旁，距离头脸较远。#2 约 (461,299) 指向张姐左侧头颈。",
+              "result": "still_present",
+              "verified_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json"
+            },
+            "DS20261126-03-P01-v015-20261130-R03-03": {
+              "location": "P4 #8 尾约 (769,1168)、#9 尾约 (794,1229)",
+              "observation": "#8 尾尖近 (780,1170) 指到张姐左侧脸缘，#9 尾尖近 (802,1230) 指到她左颊下缘附近，两只泡分开，同一张脸可见。",
+              "result": "resolved",
+              "verified_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json"
+            },
+            "DS20261126-03-P01-v015-20261130-R03-04": {
+              "location": "P1 #2 长答，x67–391、y228–294",
+              "observation": "#2 在上一行「给」后换行，下一行从「闺女，她发微信说在学校食堂」开始，目标字样和逗号完整。",
+              "result": "resolved",
+              "verified_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json"
+            },
+            "DS20261126-03-P01-v015-20261130-R03-05": {
+              "location": "P2 x298–507、y763–1054",
+              "observation": "手拨和脚边落点明确，左侧浅色破损带仍连包。P1 朋友的包身灰褐，P2 变为与 P1 未央包近似的深藏蓝，朋友的包身份失去连续性。",
+              "result": "still_present",
+              "verified_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json"
+            }
+          },
+          "reviewer_role": "independent_reviewer",
+          "read_started_at": "2026-11-30T06:18:33.864Z",
+          "read_completed_at": "2026-11-30T06:18:34.584Z",
+          "opened_at": "2026-11-30T06:18:33.864Z",
+          "history_inherited": false,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "balloons_reading",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json",
+          "issue_ids": [
+            "DS20261126-03-P01-v016-20261130-R04-01",
+            "DS20261126-03-P01-v016-20261130-R04-02",
+            "DS20261126-03-P01-v016-20261130-R04-03"
+          ],
+          "context_evidence": "/mnt/c/Users/15875/.codex/sessions/2026/11/30/rollout-2026-11-30T14-17-53-01a22b1a-4ce6-79d1-ad85-19ffeaf56a79.jsonl#L1",
+          "read_tool_evidence": {
+            "call_id": "call_286644a7dfb24bf58df4abff570201cc",
+            "tool_call_line": 28,
+            "image_output_line": 31,
+            "images": 1,
+            "encoded_bytes": 3482504,
+            "diagnostic_images": 0,
+            "diagnostic_encoded_bytes": 0
+          }
         }
       ],
       "dot_repairs": [
@@ -63617,7 +63876,7 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P01_v016_attempt16_原生回执.json"
         }
       ],
-      "next_action": "W04 两页原图已回，进入同轮独立整页复审。",
+      "next_action": "本轮整批实读完成后按问题位置统一返修。",
       "budget_id": "DS20261126-03-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "identity": {
@@ -63728,14 +63987,15 @@
       },
       "budget_scope": "image",
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P01_v016_attempt16_原生回执.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json",
         "image_id": "DS20261126-03-P01",
         "image_version": "v016",
         "image_sha256": "e45f9722d5e6140b305350f5d267e4b42ffa62656f0bbd459a48e3bc729bd33b",
         "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-03-P01/v016/模型原图/内置imagegen原图.png",
-        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+        "candidate_state": "next_day_full_review_waiting_batch_repair",
         "scope": "unpublished next-day candidate",
-        "repair_round": 3
+        "review_round": 4,
+        "review_outcome": "fail"
       },
       "presentation_iteration_history": [
         {
@@ -63880,6 +64140,16 @@
           "scope": "unpublished next-day candidate",
           "review_round": 3,
           "review_outcome": "fail"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P01_v016_attempt16_原生回执.json",
+          "image_id": "DS20261126-03-P01",
+          "image_version": "v016",
+          "image_sha256": "e45f9722d5e6140b305350f5d267e4b42ffa62656f0bbd459a48e3bc729bd33b",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-03-P01/v016/模型原图/内置imagegen原图.png",
+          "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+          "scope": "unpublished next-day candidate",
+          "repair_round": 3
         }
       ]
     },
@@ -63891,7 +64161,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "next_day_repair_output_waiting_batch_rereview",
+      "state": "next_day_full_review_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -65272,6 +65542,791 @@
             "diagnostic_images": 1,
             "diagnostic_encoded_bytes": 310664
           }
+        },
+        {
+          "image_id": "DS20261126-03-P02",
+          "version": "v011",
+          "image_version": "v011",
+          "batch_id": "DS20261126-03-P02-PRESENTATION-20261130A",
+          "round": 3,
+          "batch_round_id": "WEIYANG-20261126-W04-20261130",
+          "image_sha256": "99126929df8c029254706de78f178b2d44a9c49c2bc16bb1e1e1ef73ccde73b0",
+          "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-03-P02/v011/模型原图/内置imagegen原图.png",
+          "input_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/最后一份不打包_W04整批复审/DS20261126-03-P02_验收.json",
+          "reviewer": "/root/soup_native_p02_v011_r03",
+          "context_mode": "fresh_subagent",
+          "memory_attached": true,
+          "memory_scope": "会话环境有通用记忆摘要；未查询 Personal KB，未采用旧图或旧审核。",
+          "actual_image_opened": true,
+          "opened_image": true,
+          "tool_call_id": "call_7c54e9b3334a4d5891f6bdfb39362b73",
+          "source_dimensions": [
+            1024,
+            1536
+          ],
+          "full_image_reads": 1,
+          "diagnostic_crops": [],
+          "image_tool_returned_at": "2026-11-30T14:18:50.202+08:00",
+          "verdict": "fail",
+          "findings": [
+            {
+              "category": "anatomy_position",
+              "location": "P1 张姐眼睛与柜面手机",
+              "observation": "两眼画成下弧闭合线，无可见瞳孔指向。张姐低头朝自己手边桌面，手机摆在她画面右后方的柜面。",
+              "expected": "张姐把视线落在柜台手机上。",
+              "evidence": {
+                "bbox": [
+                  59,
+                  282,
+                  274,
+                  486
+                ],
+                "image_observation": "闭合眼线约 x86–143/y329–353，黑色手机约 x211–271/y470–482。"
+              },
+              "severity": "hard_fail"
+            },
+            {
+              "category": "anatomy_position",
+              "location": "P1 未央双手、筷子、盒沿",
+              "observation": "未央两只手近握拳搁桌，一双筷子平行横放在盒后，两根筷子均无清楚握持关系，未表现右手控制筷尖轻点近侧盒沿。",
+              "expected": "右手握筷，筷尖轻点朝她的盒沿。",
+              "evidence": {
+                "bbox": [
+                  142,
+                  595,
+                  375,
+                  740
+                ],
+                "image_observation": "两手在 x266–365/y626–680，筷身大致沿 x152–326/y666–679 水平走向。"
+              },
+              "severity": "hard_fail"
+            },
+            {
+              "category": "exact_text",
+              "location": "P1 头顶全部对白区",
+              "observation": "只有两条张姐对白。未央首句「那就店里吃呗。」整泡缺失，未央张嘴而无所属气泡。",
+              "expected": "未央首句完整，按未央、张姐、张姐的三层顺序落泡，各尾贴近本人头侧。",
+              "evidence": {
+                "bbox": [
+                  33,
+                  69,
+                  507,
+                  425
+                ],
+                "image_observation": "可见气泡仅两只，文字区分别在 x62–238/y100–150 与 x146–287/y214–289，两尾皆朝张姐。"
+              },
+              "severity": "hard_fail"
+            },
+            {
+              "category": "anatomy_position",
+              "location": "P2 短发朋友双臂与外露耳朵",
+              "observation": "朋友转向画面左侧，背包在画面右后方。抬到耳旁的前臂从面向镜头的近侧左肩上来，指尖接近外露左耳，另一只手从对侧伸到画面中间持筷。",
+              "expected": "朋友用自己的右手掖右耳，左手持筷，右肩至耳侧的链路画清。",
+              "evidence": {
+                "bbox": [
+                  796,
+                  375,
+                  1017,
+                  715
+                ],
+                "image_observation": "掖发指尖约 x922–957/y388–438，抬臂连到近侧蓝衣肩；持筷手约 x802–856/y594–648。"
+              },
+              "severity": "hard_fail"
+            },
+            {
+              "category": "balloons_reading",
+              "location": "P2 朋友首泡及第三泡上缘",
+              "observation": "首泡的尾尖向下进第三泡上缘，没有走到朋友头侧。文字起点上中下可辨，第二泡尾到未央头顶侧，第三泡尾到朋友发际。",
+              "expected": "朋友首泡也需独立短尾归到朋友头侧，与第三泡保持可辨边界。",
+              "evidence": {
+                "bbox": [
+                  755,
+                  16,
+                  1020,
+                  323
+                ],
+                "image_observation": "首泡尾约 x916/y120，第三泡外轮廓从该处经过，朋友头顶从约 y275 才出现。"
+              },
+              "severity": "hard_fail"
+            },
+            {
+              "category": "balloons_reading",
+              "location": "P3 两泡的顶部和首行",
+              "observation": "两泡并排在同一高度带，右泡首行与左泡首行大致齐平。左右可读出先后，两泡的尾巴也各归本人，但右泡缺少独立的下层。",
+              "expected": "张姐左上先问，朋友在右侧独立下层回应。",
+              "evidence": {
+                "bbox": [
+                  11,
+                  804,
+                  472,
+                  1063
+                ],
+                "image_observation": "左泡上缘约 y806，右泡上缘约 y812，文字首行都在约 y847–872。"
+              },
+              "severity": "hard_fail"
+            },
+            {
+              "category": "continuity_regression",
+              "location": "P1、P2 开盒、P3 抽出的盖、P4 盖合",
+              "observation": "P1、P2 是有圆角四边的敞口塑料盒，P4 仍是圆角四边的盒与相应外轮廓的盖。P3 朋友拿起的透明盖是完整圆形，外缘无法与其余三格的圆角四边盒口对上。",
+              "expected": "P1、P2 同一只敞口圆盒；P3 只出现一只匹配的透明圆盖；P4 圆盖扣严同一圆盒。",
+              "evidence": {
+                "boxes": {
+                  "P1": [
+                    141,
+                    665,
+                    330,
+                    756
+                  ],
+                  "P2": [
+                    643,
+                    646,
+                    816,
+                    755
+                  ],
+                  "P3": [
+                    309,
+                    1064,
+                    392,
+                    1165
+                  ],
+                  "P4": [
+                    678,
+                    1342,
+                    911,
+                    1496
+                  ]
+                },
+                "image_observation": "前三处盒口/盖口在外缘可比较，P3 盖外圈没有四边与折转。"
+              },
+              "severity": "hard_fail"
+            },
+            {
+              "category": "anatomy_position",
+              "location": "P4 额头、围裙前、盒盖右后边",
+              "observation": "额头上仍贴着一只连袖的手，画面左下桌沿另有一只连袖手，盖右后另有一只无手臂连至肩的游离手。游离手旁虽能看到盖缘分隔，无法成立为张姐左手真实收离的动作。",
+              "expected": "张姐总共两手。右手拍额后已落回，左手从已扣严后缘撤开，有可见空气缝。",
+              "evidence": {
+                "boxes": {
+                  "forehead": [
+                    712,
+                    954,
+                    780,
+                    1025
+                  ],
+                  "table": [
+                    595,
+                    1380,
+                    685,
+                    1479
+                  ],
+                  "floating": [
+                    824,
+                    1277,
+                    941,
+                    1364
+                  ],
+                  "lid": [
+                    682,
+                    1347,
+                    909,
+                    1429
+                  ]
+                },
+                "image_observation": "三处同时现手，额头手指直接压在额头。"
+              },
+              "severity": "hard_fail"
+            },
+            {
+              "category": "anatomy_position",
+              "location": "P3 张姐头脸与纸箱",
+              "observation": "张姐确实蹲着把手伸入纸箱，但仰脸朝朋友笑，眼睛朝画面右上。朋友右手捏圆盖、左手提袋边的来源识别清楚。",
+              "expected": "张姐低头翻纸箱，朋友从袋边抽出并斜托圆盖。",
+              "evidence": {
+                "boxes": {
+                  "face": [
+                    85,
+                    1027,
+                    230,
+                    1182
+                  ],
+                  "box": [
+                    145,
+                    1344,
+                    439,
+                    1532
+                  ],
+                  "friend_hands": [
+                    288,
+                    1057,
+                    448,
+                    1200
+                  ]
+                },
+                "image_observation": "眼线朝右上朋友一侧，与伸入下方纸箱的动作方向分离。"
+              },
+              "severity": "hard_fail"
+            }
+          ],
+          "hard_fail_count": 9,
+          "uncertainty_count": 0,
+          "review_dimensions": {
+            "identity_outfit": {
+              "result": "pass",
+              "observation": "P1、P2 未央的金色星夹、墨黑高马尾、琥珀眼与米白绞花开衫连续；P2、P3 朋友灰紫短发、藏蓝开襟外衣和背包连续，P3 可见灰百褶裙；P1、P3、P4 张姐盘髻、暗砖红上衣与旧米白围裙一致，P3 可见黑长裤和黑鞋。鞋袜等出框区域只按可见范围核验。",
+              "status": "pass"
+            },
+            "anatomy_position": {
+              "result": "fail",
+              "observation": "P1 看手机、持筷点盒缘均未成立。P2 掖发双手反置但双筷悬离馄饨成立。P3 张姐边翻箱边仰视。P4 张姐有第三只游离手且额头仍有手。",
+              "finding_indices": [
+                0,
+                1,
+                3,
+                7,
+                8
+              ],
+              "status": "fail"
+            },
+            "exact_text": {
+              "result": "fail",
+              "observation": "10 句应有对白实际出现 9 句，缺 P1 未央整句。其余实读文字与规定相符。",
+              "finding_indices": [
+                2
+              ],
+              "status": "fail"
+            },
+            "balloons_reading": {
+              "result": "fail",
+              "observation": "P1 只剩张姐两泡，P2 首泡尾落到第三泡顶缘，P3 回应未降独立下层。P4 两泡顺序及归属可辨。",
+              "finding_indices": [
+                2,
+                4,
+                5
+              ],
+              "status": "fail"
+            },
+            "continuity_regression": {
+              "result": "fail",
+              "observation": "同店场景与人物连续。P1、P2 敞口和 P4 合盖的时间节点有画出，但 P3 是圆形盖，前两格盒口及末格盒盖都是圆角四边。",
+              "finding_indices": [
+                6
+              ],
+              "status": "fail"
+            }
+          },
+          "challenge_checks": [
+            {
+              "check": 1,
+              "question": "张姐是否望向搁在柜台的手机？",
+              "location": "P1 张姐脸与手机 x59–274/y282–486",
+              "observation": "两眼画成下弧闭合线，无可见瞳孔指向。张姐低头朝自己手边桌面，手机摆在她画面右后方的柜面。",
+              "result": "fail",
+              "finding_index": 0
+            },
+            {
+              "check": 2,
+              "question": "未央是否由右手控制筷尖轻点靠她的盒沿？",
+              "location": "P1 未央双手、平放筷子和盒沿 x142–375/y595–740",
+              "observation": "未央两只手近握拳搁桌，一双筷子平行横放在盒后，两根筷子均无清楚握持关系，未表现右手控制筷尖轻点近侧盒沿。",
+              "result": "fail",
+              "finding_index": 1
+            },
+            {
+              "check": 3,
+              "question": "P1 是否有未央、张姐、张姐三层且各尾归其人？",
+              "location": "P1 整个气泡区 x33–507/y69–425",
+              "observation": "只有两条张姐对白。未央首句「那就店里吃呗。」整泡缺失，未央张嘴而无所属气泡。",
+              "result": "fail",
+              "finding_index": 2
+            },
+            {
+              "check": 4,
+              "question": "短发朋友是否用自己的右手掖右耳，左手持筷？",
+              "location": "P2 朋友掖发手、可见耳朵及持筷手 x796–1017/y375–715",
+              "observation": "朋友转向画面左侧，背包在画面右后方。抬到耳旁的前臂从面向镜头的近侧左肩上来，指尖接近外露左耳，另一只手从对侧伸到画面中间持筷。",
+              "result": "fail",
+              "finding_index": 3
+            },
+            {
+              "check": 5,
+              "question": "两人是否各一双筷子悬空，筷尖与馄饨留缝？",
+              "location": "P2 两双筷尖及盒 x560–858/y543–752",
+              "observation": "未央与朋友各手持两根筷子。未央的尖端在左后盒缘附近，朋友的尖端在盒右侧；两处尖端均避开盒中可见馄饨，未夹压食物。",
+              "result": "pass",
+              "finding_index": null
+            },
+            {
+              "check": 6,
+              "question": "朋友首泡尾是否落在本人头侧，三泡顺序可辨？",
+              "location": "P2 首泡尾、第三泡上缘和朋友发际 x755–1020/y16–323",
+              "observation": "首泡的尾尖向下进第三泡上缘，没有走到朋友头侧。文字起点上中下可辨，第二泡尾到未央头顶侧，第三泡尾到朋友发际。",
+              "result": "fail",
+              "finding_index": 4
+            },
+            {
+              "check": 7,
+              "question": "先找盖与后回应是否分别落在左上与右下的独立层？",
+              "location": "P3 两气泡 x11–472/y804–1063",
+              "observation": "两泡并排在同一高度带，右泡首行与左泡首行大致齐平。左右可读出先后，两泡的尾巴也各归本人，但右泡缺少独立的下层。",
+              "result": "fail",
+              "finding_index": 5
+            },
+            {
+              "check": 8,
+              "question": "P1–P4 是否表现同一圆盒与唯一配套透明圆盖的找回和扣严？",
+              "location": "P1 x141–330/y665–756、P2 x643–816/y646–755、P3 x309–392/y1064–1165、P4 x678–911/y1342–1496",
+              "observation": "P1、P2 是有圆角四边的敞口塑料盒，P4 仍是圆角四边的盒与相应外轮廓的盖。P3 朋友拿起的透明盖是完整圆形，外缘无法与其余三格的圆角四边盒口对上。",
+              "result": "fail",
+              "finding_index": 6
+            },
+            {
+              "check": 9,
+              "question": "张姐是否用两只可追溯到肩的手完成动作，左指尖刚离开盖缘且留气隙？",
+              "location": "P4 额头、桌沿及盒盖右后侧 x595–941/y954–1479",
+              "observation": "额头上仍贴着一只连袖的手，画面左下桌沿另有一只连袖手，盖右后另有一只无手臂连至肩的游离手。游离手旁虽能看到盖缘分隔，无法成立为张姐左手真实收离的动作。",
+              "result": "fail",
+              "finding_index": 7
+            }
+          ],
+          "independent_check_results": [
+            {
+              "matched_finding": 0,
+              "check": 1,
+              "location": "P1 张姐脸与手机 x59–274/y282–486",
+              "observation": "两眼画成下弧闭合线，无可见瞳孔指向。张姐低头朝自己手边桌面，手机摆在她画面右后方的柜面。",
+              "result": "still_present",
+              "finding_index": 0
+            },
+            {
+              "matched_finding": 1,
+              "check": 2,
+              "location": "P1 未央双手、平放筷子和盒沿 x142–375/y595–740",
+              "observation": "未央两只手近握拳搁桌，一双筷子平行横放在盒后，两根筷子均无清楚握持关系，未表现右手控制筷尖轻点近侧盒沿。",
+              "result": "still_present",
+              "finding_index": 1
+            },
+            {
+              "matched_finding": 2,
+              "check": 3,
+              "location": "P1 整个气泡区 x33–507/y69–425",
+              "observation": "只有两条张姐对白。未央首句「那就店里吃呗。」整泡缺失，未央张嘴而无所属气泡。",
+              "result": "still_present",
+              "finding_index": 2
+            },
+            {
+              "matched_finding": 3,
+              "check": 4,
+              "location": "P2 朋友掖发手、可见耳朵及持筷手 x796–1017/y375–715",
+              "observation": "朋友转向画面左侧，背包在画面右后方。抬到耳旁的前臂从面向镜头的近侧左肩上来，指尖接近外露左耳，另一只手从对侧伸到画面中间持筷。",
+              "result": "still_present",
+              "finding_index": 3
+            },
+            {
+              "check": 5,
+              "location": "P2 两双筷尖及盒 x560–858/y543–752",
+              "observation": "未央与朋友各手持两根筷子。未央的尖端在左后盒缘附近，朋友的尖端在盒右侧；两处尖端均避开盒中可见馄饨，未夹压食物。",
+              "result": "resolved",
+              "finding_index": null,
+              "reviewer_reported_match_index": 4
+            },
+            {
+              "check": 6,
+              "location": "P2 首泡尾、第三泡上缘和朋友发际 x755–1020/y16–323",
+              "observation": "首泡的尾尖向下进第三泡上缘，没有走到朋友头侧。文字起点上中下可辨，第二泡尾到未央头顶侧，第三泡尾到朋友发际。",
+              "result": "still_present",
+              "finding_index": 4,
+              "reviewer_reported_match_index": 5,
+              "matched_finding": 4
+            },
+            {
+              "check": 7,
+              "location": "P3 两气泡 x11–472/y804–1063",
+              "observation": "两泡并排在同一高度带，右泡首行与左泡首行大致齐平。左右可读出先后，两泡的尾巴也各归本人，但右泡缺少独立的下层。",
+              "result": "still_present",
+              "finding_index": 5,
+              "reviewer_reported_match_index": 6,
+              "matched_finding": 5
+            },
+            {
+              "check": 8,
+              "location": "P1 x141–330/y665–756、P2 x643–816/y646–755、P3 x309–392/y1064–1165、P4 x678–911/y1342–1496",
+              "observation": "P1、P2 是有圆角四边的敞口塑料盒，P4 仍是圆角四边的盒与相应外轮廓的盖。P3 朋友拿起的透明盖是完整圆形，外缘无法与其余三格的圆角四边盒口对上。",
+              "result": "still_present",
+              "finding_index": 6,
+              "reviewer_reported_match_index": 7,
+              "matched_finding": 6
+            },
+            {
+              "check": 9,
+              "location": "P4 额头、桌沿及盒盖右后侧 x595–941/y954–1479",
+              "observation": "额头上仍贴着一只连袖的手，画面左下桌沿另有一只连袖手，盖右后另有一只无手臂连至肩的游离手。游离手旁虽能看到盖缘分隔，无法成立为张姐左手真实收离的动作。",
+              "result": "still_present",
+              "finding_index": 7,
+              "reviewer_reported_match_index": 8,
+              "matched_finding": 7
+            }
+          ],
+          "panel_dialogue_readback": {
+            "P1": [
+              "都泡了一会儿了，皮该坨了。",
+              "本来想带回去给我闺女，她又不回来。"
+            ],
+            "P2": [
+              "坨了我吃。",
+              "你上周还嫌食堂馄饨皮厚，说像吃饺子皮。",
+              "那不一样。食堂那个是厚，这个是坨。坨有坨的味儿，入味。"
+            ],
+            "P3": [
+              "我找找盖子，刚还看见来着。",
+              "这不在这儿嘛。"
+            ],
+            "P4": [
+              "我说呢，搁这儿转头就忘。",
+              "得，能拎了。"
+            ]
+          },
+          "missing_dialogue": [
+            {
+              "panel": "P1",
+              "speaker": "未央",
+              "expected": "那就店里吃呗。",
+              "read_order": 1
+            }
+          ],
+          "reviewed_at": "2026-11-30T06:18:50.202Z",
+          "context_id": "01a22b1a-96f7-7a52-973e-e87fef9d453b",
+          "outcome": "fail",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "issues": [
+            {
+              "category": "anatomy_position",
+              "location": "P1 张姐脸与手机 x59–274/y282–486",
+              "observation": "两眼画成下弧闭合线，无可见瞳孔指向。张姐低头朝自己手边桌面，手机摆在她画面右后方的柜面。",
+              "expected": "张姐望向搁在柜台的手机。",
+              "evidence": {
+                "bbox": [
+                  59,
+                  282,
+                  274,
+                  486
+                ],
+                "image_observation": "闭合眼线约 x86–143/y329–353，黑色手机约 x211–271/y470–482。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "anatomy_position",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-01"
+            },
+            {
+              "category": "anatomy_position",
+              "location": "P1 未央双手、平放筷子和盒沿 x142–375/y595–740",
+              "observation": "未央两只手近握拳搁桌，一双筷子平行横放在盒后，两根筷子均无清楚握持关系，未表现右手控制筷尖轻点近侧盒沿。",
+              "expected": "右手筷尖轻点靠她一侧盒沿。",
+              "evidence": {
+                "bbox": [
+                  142,
+                  595,
+                  375,
+                  740
+                ],
+                "image_observation": "两手在 x266–365/y626–680，筷身大致沿 x152–326/y666–679 水平走向。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "anatomy_position",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-02"
+            },
+            {
+              "category": "exact_text",
+              "location": "P1 整个气泡区 x33–507/y69–425",
+              "observation": "只有两条张姐对白。未央首句「那就店里吃呗。」整泡缺失，未央张嘴而无所属气泡。",
+              "expected": "第 1 层未央，第 2、3 层张姐，尾巴各归其人。",
+              "evidence": {
+                "bbox": [
+                  33,
+                  69,
+                  507,
+                  425
+                ],
+                "image_observation": "可见气泡仅两只，文字区分别在 x62–238/y100–150 与 x146–287/y214–289，两尾皆朝张姐。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "balloons_reading",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-03"
+            },
+            {
+              "category": "anatomy_position",
+              "location": "P2 朋友掖发手、可见耳朵及持筷手 x796–1017/y375–715",
+              "observation": "朋友转向画面左侧，背包在画面右后方。抬到耳旁的前臂从面向镜头的近侧左肩上来，指尖接近外露左耳，另一只手从对侧伸到画面中间持筷。",
+              "expected": "朋友自己的右手掖右耳，左手持筷。",
+              "evidence": {
+                "bbox": [
+                  796,
+                  375,
+                  1017,
+                  715
+                ],
+                "image_observation": "掖发指尖约 x922–957/y388–438，抬臂连到近侧蓝衣肩；持筷手约 x802–856/y594–648。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "anatomy_position",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-04"
+            },
+            {
+              "category": "balloons_reading",
+              "location": "P2 首泡尾、第三泡上缘和朋友发际 x755–1020/y16–323",
+              "observation": "首泡的尾尖向下进第三泡上缘，没有走到朋友头侧。文字起点上中下可辨，第二泡尾到未央头顶侧，第三泡尾到朋友发际。",
+              "expected": "短尾落在本格说话人头侧，三泡顺序可独立确认。",
+              "evidence": {
+                "bbox": [
+                  755,
+                  16,
+                  1020,
+                  323
+                ],
+                "image_observation": "首泡尾约 x916/y120，第三泡外轮廓从该处经过，朋友头顶从约 y275 才出现。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "balloons_reading",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-06"
+            },
+            {
+              "category": "balloons_reading",
+              "location": "P3 两气泡 x11–472/y804–1063",
+              "observation": "两泡并排在同一高度带，右泡首行与左泡首行大致齐平。左右可读出先后，两泡的尾巴也各归本人，但右泡缺少独立的下层。",
+              "expected": "左上先找盖，右下独立层再回应。",
+              "evidence": {
+                "bbox": [
+                  11,
+                  804,
+                  472,
+                  1063
+                ],
+                "image_observation": "左泡上缘约 y806，右泡上缘约 y812，文字首行都在约 y847–872。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "balloons_reading",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-07"
+            },
+            {
+              "category": "continuity_regression",
+              "location": "P1 x141–330/y665–756、P2 x643–816/y646–755、P3 x309–392/y1064–1165、P4 x678–911/y1342–1496",
+              "observation": "P1、P2 是有圆角四边的敞口塑料盒，P4 仍是圆角四边的盒与相应外轮廓的盖。P3 朋友拿起的透明盖是完整圆形，外缘无法与其余三格的圆角四边盒口对上。",
+              "expected": "同一只敞口圆盒在前两格不带盖，第三格找出唯一对应圆盖，末格扣严同一圆盒。",
+              "evidence": {
+                "boxes": {
+                  "P1": [
+                    141,
+                    665,
+                    330,
+                    756
+                  ],
+                  "P2": [
+                    643,
+                    646,
+                    816,
+                    755
+                  ],
+                  "P3": [
+                    309,
+                    1064,
+                    392,
+                    1165
+                  ],
+                  "P4": [
+                    678,
+                    1342,
+                    911,
+                    1496
+                  ]
+                },
+                "image_observation": "前三处盒口/盖口在外缘可比较，P3 盖外圈没有四边与折转。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "continuity_regression",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-08"
+            },
+            {
+              "category": "anatomy_position",
+              "location": "P4 额头、桌沿及盒盖右后侧 x595–941/y954–1479",
+              "observation": "额头上仍贴着一只连袖的手，画面左下桌沿另有一只连袖手，盖右后另有一只无手臂连至肩的游离手。游离手旁虽能看到盖缘分隔，无法成立为张姐左手真实收离的动作。",
+              "expected": "左指尖刚离开已扣严盖缘，画出可见空气间隙。",
+              "evidence": {
+                "boxes": {
+                  "forehead": [
+                    712,
+                    954,
+                    780,
+                    1025
+                  ],
+                  "table": [
+                    595,
+                    1380,
+                    685,
+                    1479
+                  ],
+                  "floating": [
+                    824,
+                    1277,
+                    941,
+                    1364
+                  ],
+                  "lid": [
+                    682,
+                    1347,
+                    909,
+                    1429
+                  ]
+                },
+                "image_observation": "三处同时现手，额头手指直接压在额头。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "anatomy_position",
+              "judgment": "still_present",
+              "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-09"
+            },
+            {
+              "category": "anatomy_position",
+              "location": "P3 张姐头脸与纸箱",
+              "observation": "张姐确实蹲着把手伸入纸箱，但仰脸朝朋友笑，眼睛朝画面右上。朋友右手捏圆盖、左手提袋边的来源识别清楚。",
+              "expected": "张姐低头翻纸箱，朋友从袋边抽出并斜托圆盖。",
+              "evidence": {
+                "boxes": {
+                  "face": [
+                    85,
+                    1027,
+                    230,
+                    1182
+                  ],
+                  "box": [
+                    145,
+                    1344,
+                    439,
+                    1532
+                  ],
+                  "friend_hands": [
+                    288,
+                    1057,
+                    448,
+                    1200
+                  ]
+                },
+                "image_observation": "眼线朝右上朋友一侧，与伸入下方纸箱的动作方向分离。"
+              },
+              "severity": "hard_fail",
+              "issue_family": "anatomy_position",
+              "judgment": "fail"
+            }
+          ],
+          "prompt_issue_results": {
+            "DS20261126-03-P02-v010-20261130-R02-01": {
+              "location": "P1 张姐脸与手机 x59–274/y282–486",
+              "observation": "两眼画成下弧闭合线，无可见瞳孔指向。张姐低头朝自己手边桌面，手机摆在她画面右后方的柜面。",
+              "result": "still_present",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            },
+            "DS20261126-03-P02-v010-20261130-R02-02": {
+              "location": "P1 未央双手、平放筷子和盒沿 x142–375/y595–740",
+              "observation": "未央两只手近握拳搁桌，一双筷子平行横放在盒后，两根筷子均无清楚握持关系，未表现右手控制筷尖轻点近侧盒沿。",
+              "result": "still_present",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            },
+            "DS20261126-03-P02-v010-20261130-R02-03": {
+              "location": "P1 整个气泡区 x33–507/y69–425",
+              "observation": "只有两条张姐对白。未央首句「那就店里吃呗。」整泡缺失，未央张嘴而无所属气泡。",
+              "result": "still_present",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            },
+            "DS20261126-03-P02-v010-20261130-R02-04": {
+              "location": "P2 朋友掖发手、可见耳朵及持筷手 x796–1017/y375–715",
+              "observation": "朋友转向画面左侧，背包在画面右后方。抬到耳旁的前臂从面向镜头的近侧左肩上来，指尖接近外露左耳，另一只手从对侧伸到画面中间持筷。",
+              "result": "still_present",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            },
+            "DS20261126-03-P02-v010-20261130-R02-05": {
+              "location": "P2 两双筷尖及盒 x560–858/y543–752",
+              "observation": "未央与朋友各手持两根筷子。未央的尖端在左后盒缘附近，朋友的尖端在盒右侧；两处尖端均避开盒中可见馄饨，未夹压食物。",
+              "result": "resolved",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            },
+            "DS20261126-03-P02-v010-20261130-R02-06": {
+              "location": "P2 首泡尾、第三泡上缘和朋友发际 x755–1020/y16–323",
+              "observation": "首泡的尾尖向下进第三泡上缘，没有走到朋友头侧。文字起点上中下可辨，第二泡尾到未央头顶侧，第三泡尾到朋友发际。",
+              "result": "still_present",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            },
+            "DS20261126-03-P02-v010-20261130-R02-07": {
+              "location": "P3 两气泡 x11–472/y804–1063",
+              "observation": "两泡并排在同一高度带，右泡首行与左泡首行大致齐平。左右可读出先后，两泡的尾巴也各归本人，但右泡缺少独立的下层。",
+              "result": "still_present",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            },
+            "DS20261126-03-P02-v010-20261130-R02-08": {
+              "location": "P1 x141–330/y665–756、P2 x643–816/y646–755、P3 x309–392/y1064–1165、P4 x678–911/y1342–1496",
+              "observation": "P1、P2 是有圆角四边的敞口塑料盒，P4 仍是圆角四边的盒与相应外轮廓的盖。P3 朋友拿起的透明盖是完整圆形，外缘无法与其余三格的圆角四边盒口对上。",
+              "result": "still_present",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            },
+            "DS20261126-03-P02-v010-20261130-R02-09": {
+              "location": "P4 额头、桌沿及盒盖右后侧 x595–941/y954–1479",
+              "observation": "额头上仍贴着一只连袖的手，画面左下桌沿另有一只连袖手，盖右后另有一只无手臂连至肩的游离手。游离手旁虽能看到盖缘分隔，无法成立为张姐左手真实收离的动作。",
+              "result": "still_present",
+              "verified_version": "v011",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json"
+            }
+          },
+          "reviewer_role": "independent_reviewer",
+          "read_started_at": "2026-11-30T06:18:49.574Z",
+          "read_completed_at": "2026-11-30T06:18:50.202Z",
+          "opened_at": "2026-11-30T06:18:49.574Z",
+          "history_inherited": false,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "exact_text",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+          "issue_ids": [
+            "DS20261126-03-P02-v011-20261130-R03-01",
+            "DS20261126-03-P02-v011-20261130-R03-02",
+            "DS20261126-03-P02-v011-20261130-R03-03",
+            "DS20261126-03-P02-v011-20261130-R03-04",
+            "DS20261126-03-P02-v011-20261130-R03-05",
+            "DS20261126-03-P02-v011-20261130-R03-06",
+            "DS20261126-03-P02-v011-20261130-R03-07",
+            "DS20261126-03-P02-v011-20261130-R03-08",
+            "DS20261126-03-P02-v011-20261130-R03-09"
+          ],
+          "context_evidence": "/mnt/c/Users/15875/.codex/sessions/2026/11/30/rollout-2026-11-30T14-18-12-01a22b1a-96f7-7a52-973e-e87fef9d453b.jsonl#L1",
+          "read_tool_evidence": {
+            "call_id": "call_7c54e9b3334a4d5891f6bdfb39362b73",
+            "tool_call_line": 34,
+            "image_output_line": 37,
+            "images": 1,
+            "encoded_bytes": 3631600,
+            "diagnostic_images": 0,
+            "diagnostic_encoded_bytes": 0
+          }
         }
       ],
       "dot_repairs": [
@@ -65522,7 +66577,7 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P02_v011_attempt11_原生回执.json"
         }
       ],
-      "next_action": "W04 两页原图已回，进入同轮独立整页复审。",
+      "next_action": "本轮整批实读完成后按问题位置统一返修。",
       "budget_id": "DS20261126-03-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
@@ -65557,14 +66612,15 @@
         "current_sha256": "99126929df8c029254706de78f178b2d44a9c49c2bc16bb1e1e1ef73ccde73b0"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P02_v011_attempt11_原生回执.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
         "image_id": "DS20261126-03-P02",
         "image_version": "v011",
         "image_sha256": "99126929df8c029254706de78f178b2d44a9c49c2bc16bb1e1e1ef73ccde73b0",
         "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-03-P02/v011/模型原图/内置imagegen原图.png",
-        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+        "candidate_state": "next_day_full_review_waiting_batch_repair",
         "scope": "unpublished next-day candidate",
-        "repair_round": 2
+        "review_round": 3,
+        "review_outcome": "fail"
       },
       "review_batch_history": [
         {
@@ -65714,6 +66770,16 @@
           "scope": "unpublished next-day candidate",
           "review_round": 2,
           "review_outcome": "fail"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P02_v011_attempt11_原生回执.json",
+          "image_id": "DS20261126-03-P02",
+          "image_version": "v011",
+          "image_sha256": "99126929df8c029254706de78f178b2d44a9c49c2bc16bb1e1e1ef73ccde73b0",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-03-P02/v011/模型原图/内置imagegen原图.png",
+          "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+          "scope": "unpublished next-day candidate",
+          "repair_round": 2
         }
       ]
     },
@@ -187827,7 +188893,17 @@
       "version": "v015",
       "prompt_problem_key": "balloons_reading:#8 和 #9 两条独立泡尾各指到同一张可见的张姐脸旁。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W03-20261130/DS20261126-03-P01_R03_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W03-20261130/DS20261126-03-P01_R03_审核.json",
+      "resolutions": {
+        "DS20261126-03-P01": {
+          "location": "P4 #8 尾约 (769,1168)、#9 尾约 (794,1229)",
+          "observation": "#8 尾尖近 (780,1170) 指到张姐左侧脸缘，#9 尾尖近 (802,1230) 指到她左颊下缘附近，两只泡分开，同一张脸可见。",
+          "result": "resolved",
+          "verified_version": "v016",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "P1 #2 长答，x67–391、y228–294",
@@ -187843,7 +188919,17 @@
       "version": "v015",
       "prompt_problem_key": "exact_text:按 TaskSpec 原样写「闺女，她发微信」。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W03-20261130/DS20261126-03-P01_R03_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W03-20261130/DS20261126-03-P01_R03_审核.json",
+      "resolutions": {
+        "DS20261126-03-P01": {
+          "location": "P1 #2 长答，x67–391、y228–294",
+          "observation": "#2 在上一行「给」后换行，下一行从「闺女，她发微信说在学校食堂」开始，目标字样和逗号完整。",
+          "result": "resolved",
+          "verified_version": "v016",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "P2 x298–507、y763–1054",
@@ -187945,7 +189031,17 @@
       "version": "v010",
       "prompt_problem_key": "anatomy_position:两人各一双筷子悬空，筷尖与食物之间留缝。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W03-20261130/DS20261126-03-P02_R02_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W03-20261130/DS20261126-03-P02_R02_审核.json",
+      "resolutions": {
+        "DS20261126-03-P02": {
+          "location": "P2 两双筷尖及盒 x560–858/y543–752",
+          "observation": "未央与朋友各手持两根筷子。未央的尖端在左后盒缘附近，朋友的尖端在盒右侧；两处尖端均避开盒中可见馄饨，未夹压食物。",
+          "result": "resolved",
+          "verified_version": "v011",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "P2 朋友首泡及其与第三泡交界，原图约 x535–1017、y18–306",
@@ -188014,6 +189110,233 @@
       "prompt_problem_key": "anatomy_position:左指尖刚离开已扣严盖缘，画出可见空气间隙。",
       "shared_prompt_key": null,
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W03-20261130/DS20261126-03-P02_R02_审核.json"
+    },
+    {
+      "category": "balloons_reading",
+      "location": "P2 #3、#4、#5 泡，x45–1016、y581–777",
+      "observation": "#5 顶缘约 y601，#4 底缘约 y777，#5 完全未进入独立的下层。",
+      "expected": "从上到下是 #3、#4、#5 三条；#5 上边缘低于 #4 下边缘。",
+      "severity": "hard",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json",
+      "issue_family": "balloons_reading",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P01-v015-20261130-R03-01",
+      "issue_id": "DS20261126-03-P01-v016-20261130-R04-01",
+      "image_ids": [
+        "DS20261126-03-P01"
+      ],
+      "status": "open",
+      "version": "v016",
+      "prompt_problem_key": "balloons_reading:从上到下是 #3、#4、#5 三条；#5 上边缘低于 #4 下边缘。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "balloons_reading",
+      "location": "P1 #1 泡尾约 (585,118)、#2 泡尾约 (439,306)",
+      "observation": "#1 尖端约 (592,121) 落在未央右腕袖口旁，距离头脸较远。#2 约 (461,299) 指向张姐左侧头颈。",
+      "expected": "两条泡尾分别落在可见的未央和张姐头部旁。",
+      "severity": "hard",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json",
+      "issue_family": "balloons_reading",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P01-v015-20261130-R03-02",
+      "issue_id": "DS20261126-03-P01-v016-20261130-R04-02",
+      "image_ids": [
+        "DS20261126-03-P01"
+      ],
+      "status": "open",
+      "version": "v016",
+      "prompt_problem_key": "balloons_reading:两条泡尾分别落在可见的未央和张姐头部旁。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "continuity_regression",
+      "location": "P2 x298–507、y763–1054",
+      "observation": "手拨和脚边落点明确，左侧浅色破损带仍连包。P1 朋友的包身灰褐，P2 变为与 P1 未央包近似的深藏蓝，朋友的包身份失去连续性。",
+      "expected": "同一画面中可读出未央一手将朋友的书包从桌边拨到自己脚边。",
+      "severity": "hard",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P01_R04_审核.json",
+      "issue_family": "anatomy_position",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P01-v015-20261130-R03-05",
+      "issue_id": "DS20261126-03-P01-v016-20261130-R04-03",
+      "image_ids": [
+        "DS20261126-03-P01"
+      ],
+      "status": "open",
+      "version": "v016",
+      "prompt_problem_key": "anatomy_position:同一画面中可读出未央一手将朋友的书包从桌边拨到自己脚边。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "anatomy_position",
+      "location": "P1 张姐脸与手机 x59–274/y282–486",
+      "observation": "两眼画成下弧闭合线，无可见瞳孔指向。张姐低头朝自己手边桌面，手机摆在她画面右后方的柜面。",
+      "expected": "张姐望向搁在柜台的手机。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "anatomy_position",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-01",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-01",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "anatomy_position:张姐望向搁在柜台的手机。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "anatomy_position",
+      "location": "P1 未央双手、平放筷子和盒沿 x142–375/y595–740",
+      "observation": "未央两只手近握拳搁桌，一双筷子平行横放在盒后，两根筷子均无清楚握持关系，未表现右手控制筷尖轻点近侧盒沿。",
+      "expected": "右手筷尖轻点靠她一侧盒沿。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "anatomy_position",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-02",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-02",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "anatomy_position:右手筷尖轻点靠她一侧盒沿。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "exact_text",
+      "location": "P1 整个气泡区 x33–507/y69–425",
+      "observation": "只有两条张姐对白。未央首句「那就店里吃呗。」整泡缺失，未央张嘴而无所属气泡。",
+      "expected": "第 1 层未央，第 2、3 层张姐，尾巴各归其人。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "balloons_reading",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-03",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-03",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "balloons_reading:第 1 层未央，第 2、3 层张姐，尾巴各归其人。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "anatomy_position",
+      "location": "P2 朋友掖发手、可见耳朵及持筷手 x796–1017/y375–715",
+      "observation": "朋友转向画面左侧，背包在画面右后方。抬到耳旁的前臂从面向镜头的近侧左肩上来，指尖接近外露左耳，另一只手从对侧伸到画面中间持筷。",
+      "expected": "朋友自己的右手掖右耳，左手持筷。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "anatomy_position",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-04",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-04",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "anatomy_position:朋友自己的右手掖右耳，左手持筷。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "balloons_reading",
+      "location": "P2 首泡尾、第三泡上缘和朋友发际 x755–1020/y16–323",
+      "observation": "首泡的尾尖向下进第三泡上缘，没有走到朋友头侧。文字起点上中下可辨，第二泡尾到未央头顶侧，第三泡尾到朋友发际。",
+      "expected": "短尾落在本格说话人头侧，三泡顺序可独立确认。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "balloons_reading",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-06",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-05",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "balloons_reading:短尾落在本格说话人头侧，三泡顺序可独立确认。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "balloons_reading",
+      "location": "P3 两气泡 x11–472/y804–1063",
+      "observation": "两泡并排在同一高度带，右泡首行与左泡首行大致齐平。左右可读出先后，两泡的尾巴也各归本人，但右泡缺少独立的下层。",
+      "expected": "左上先找盖，右下独立层再回应。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "balloons_reading",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-07",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-06",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "balloons_reading:左上先找盖，右下独立层再回应。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "continuity_regression",
+      "location": "P1 x141–330/y665–756、P2 x643–816/y646–755、P3 x309–392/y1064–1165、P4 x678–911/y1342–1496",
+      "observation": "P1、P2 是有圆角四边的敞口塑料盒，P4 仍是圆角四边的盒与相应外轮廓的盖。P3 朋友拿起的透明盖是完整圆形，外缘无法与其余三格的圆角四边盒口对上。",
+      "expected": "同一只敞口圆盒在前两格不带盖，第三格找出唯一对应圆盖，末格扣严同一圆盒。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "continuity_regression",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-08",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-07",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "continuity_regression:同一只敞口圆盒在前两格不带盖，第三格找出唯一对应圆盖，末格扣严同一圆盒。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "anatomy_position",
+      "location": "P4 额头、桌沿及盒盖右后侧 x595–941/y954–1479",
+      "observation": "额头上仍贴着一只连袖的手，画面左下桌沿另有一只连袖手，盖右后另有一只无手臂连至肩的游离手。游离手旁虽能看到盖缘分隔，无法成立为张姐左手真实收离的动作。",
+      "expected": "左指尖刚离开已扣严盖缘，画出可见空气间隙。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "anatomy_position",
+      "judgment": "still_present",
+      "continuing_issue_id": "DS20261126-03-P02-v010-20261130-R02-09",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-08",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "anatomy_position:左指尖刚离开已扣严盖缘，画出可见空气间隙。",
+      "shared_prompt_key": null
+    },
+    {
+      "category": "anatomy_position",
+      "location": "P3 张姐头脸与纸箱",
+      "observation": "张姐确实蹲着把手伸入纸箱，但仰脸朝朋友笑，眼睛朝画面右上。朋友右手捏圆盖、左手提袋边的来源识别清楚。",
+      "expected": "张姐低头翻纸箱，朋友从袋边抽出并斜托圆盖。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W04-20261130/DS20261126-03-P02_R03_审核.json",
+      "severity": "hard_fail",
+      "issue_family": "anatomy_position",
+      "judgment": "fail",
+      "issue_id": "DS20261126-03-P02-v011-20261130-R03-09",
+      "image_ids": [
+        "DS20261126-03-P02"
+      ],
+      "status": "open",
+      "version": "v011",
+      "prompt_problem_key": "anatomy_position:张姐低头翻纸箱，朋友从袋边抽出并斜托圆盖。",
+      "shared_prompt_key": null
     }
   ],
   "handoffs": [
