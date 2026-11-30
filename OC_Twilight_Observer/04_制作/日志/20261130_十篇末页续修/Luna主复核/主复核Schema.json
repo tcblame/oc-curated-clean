@@ -1,0 +1,214 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "image_id",
+    "image_version",
+    "policy_version",
+    "outcome",
+    "reading_summary",
+    "checked_categories",
+    "observations",
+    "issues",
+    "challenge_checks",
+    "visible_state",
+    "scope_limits",
+    "legacy_issue_assessments"
+  ],
+  "properties": {
+    "image_id": {
+      "type": "string"
+    },
+    "image_version": {
+      "type": "string"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "uncertain"
+      ]
+    },
+    "reading_summary": {
+      "type": "string"
+    },
+    "checked_categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "identity_outfit",
+          "anatomy_position",
+          "exact_text",
+          "balloons_reading",
+          "continuity_regression"
+        ]
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "panel",
+          "visible",
+          "text_and_speakers"
+        ],
+        "properties": {
+          "panel": {
+            "type": "integer"
+          },
+          "visible": {
+            "type": "string"
+          },
+          "text_and_speakers": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "category",
+          "location",
+          "observation",
+          "reader_impact",
+          "expected"
+        ],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocking",
+              "advisory"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "reader_impact": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "challenge_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "question",
+          "location",
+          "observation",
+          "result",
+          "reader_impact"
+        ],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocking",
+              "advisory"
+            ]
+          },
+          "question": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "uncertain"
+            ]
+          },
+          "reader_impact": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 5
+    },
+    "visible_state": {
+      "type": "string"
+    },
+    "scope_limits": {
+      "type": "string"
+    },
+    "legacy_issue_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group_id",
+          "finding",
+          "severity",
+          "location",
+          "observation",
+          "reader_impact"
+        ],
+        "properties": {
+          "group_id": {
+            "type": "string"
+          },
+          "finding": {
+            "type": "string",
+            "enum": [
+              "not_present",
+              "present_nonblocking",
+              "present_blocking",
+              "uncertain"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocking",
+              "advisory"
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "reader_impact": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
