@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T13:01:45+00:00",
+  "updated_at": "2026-11-30T09:21:31+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -613,7 +613,7 @@
           }
         ],
         "policy_confirmed_at": "2026-11-27T14:51:38+08:00",
-        "next_action": "现有38份原图保留，18页已备词尚未调用。核定7次切换窗口的非覆盖归档和新请求真实预检/回读后继续，先不复审或提交图片。",
+        "next_action": "优先读取逐图latest_candidate_handoff和20261130主巡检。保留原W01冻结范围及历史；接手批次65项停用、11项待按真实链绑定入库、6项沿用、菜车v003终态未知。不要按旧W01页位重复派发。",
         "plan_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/十篇初稿计划.json",
         "reused_references": [
           {
@@ -10260,7 +10260,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-01-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -10354,7 +10354,15 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P01",
+        "image_version": "v012",
+        "image_sha256": "710785c7ddf90378f9ef471fc0b2634f8eca8bd770209ba5ecdfc86c09e25254",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-01-P02",
@@ -11158,7 +11166,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-01-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -11190,6 +11198,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "3475be99acd6ff5271e721b8e3a471f6324b859b0760d432e4d8a7291b343876"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P02",
+        "image_version": "v004",
+        "image_sha256": "0b339b0b3c6e8ac1fbbbe1cefec37b0c388e65ff8a9c71c3ad73aa9abc3c85f1",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -11772,7 +11788,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "budget_id": "DS20261126-01-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -11804,6 +11820,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "2b7717da1cb91ee349ccc9072fb8b53204eadca1e78231c5be2c325ea9adc4fc"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P03",
+        "image_version": "v004",
+        "image_sha256": "d6d8cbb61cadbbf3a9c6a94f165c35d5a6ad2edc6ab3e4897f5979d759bf243e",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -12664,7 +12688,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-01-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -12696,6 +12720,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "a15a70c4f5f0c2cf2bb2b0ac303ceac11e53a17bac7548c6ef931f6bb189d136"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P04",
+        "image_version": "v008",
+        "image_sha256": "0be10a3f2f060a40a16e9c175242db02d6dd58d79aa745ee0f11f761c9ed63d4",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -13636,7 +13668,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-01-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -13668,6 +13700,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "42e38db7a39f47e844f1a221263b2ef890b08506280d85a7e51a41bac1a9b0d9"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P05",
+        "image_version": "v008",
+        "image_sha256": "c3856a93fb71773c3cd8e7e741ff89667225ec7bfe9fb28fa6d209095a17e0bc",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -14497,7 +14537,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-01-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -14529,6 +14569,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "6bdb6f542551527904a219a66a6d82f972506a269cea638160e2d111dd8807fd"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P06",
+        "image_version": "v008",
+        "image_sha256": "520a6393fd58a593e7b563fad613bef47677f69ae42057e6cf3723fedfa21623",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -15415,7 +15463,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-01-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -15447,6 +15495,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "87ef7508eaa2041b4ddd723a2bbd98cb39dda2dd8abae4ff9d85ea2433025fe9"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P07",
+        "image_version": "v008",
+        "image_sha256": "0a1212dbc5396ce799edfd16afb8a7ed6ac45a02246181c250a61e1f22917adb",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -16234,7 +16290,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-01-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -16266,6 +16322,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "560f3dd72fe0d460d3cda7a2dbdd709e791976342635a0367cfede3dc97a0bee"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P08",
+        "image_version": "v009",
+        "image_sha256": "31423dc065d38fb86d7c5aa3fee4d7ef8d44424d95c26cb7ea14ce391846daf8",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -16911,7 +16975,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-01-P09",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -17067,7 +17131,15 @@
             }
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-01-P09",
+        "image_version": "v005",
+        "image_sha256": "2653d41ed44df8fda241f5387c9b90867d6b803745cb305ddbbd6a3638a4d1f1",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-06-P01",
@@ -18571,7 +18643,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "P01已为在制基页，留主Agent后续独立复核；P02保持同门及折角卡，不算整篇成品。",
+      "next_action": "沿用相同已入库版本与实际主复核。",
       "budget_id": "DS20261126-06-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "width": 1199,
@@ -18644,7 +18716,15 @@
           }
         ]
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-P01",
+        "image_version": "v006",
+        "image_sha256": "6fc1ecd18264a98ff8dac1053b560c57be3c4ed973a61374e3daccadc615757c",
+        "candidate_state": "reused_main_review",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-06-P02",
@@ -20212,7 +20292,7 @@
           ]
         }
       ],
-      "next_action": "登记当轮余量并沿稳定图位和原展示方案退回 Dot。W01 范围已冻结，交下一整轮实审、返修。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-06-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "width": 1199,
@@ -21185,7 +21265,15 @@
           "archived_reason": "completed Dot batch subsequently returned by independent Main review"
         }
       ],
-      "previous_release_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/在制/P02/P02_v004.png"
+      "previous_release_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/在制/P02/P02_v004.png",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-P02",
+        "image_version": "v011",
+        "image_sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-06-P03",
@@ -22941,7 +23029,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-06-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "width": 1199,
@@ -23096,6 +23184,14 @@
           "outcome": "original_unavailable_in_accessible_sources",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-P03",
+        "image_version": "v012",
+        "image_sha256": "190e87e07dd33e3e76d7451676616ff373d0d9f5de14ffa4cc060c1140888892",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -24171,7 +24267,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "等待本篇其余基础页完成主复核，再核 4K 门禁。",
+      "next_action": "沿用相同已入库版本与实际主复核。",
       "budget_id": "DS20261126-06-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -24205,6 +24301,14 @@
         "image_version": "v005",
         "image_sha256": "147c9abcaf776aa4cb12f73e258b6ab127005293f51774ae9c1bd6d01db1d2ef",
         "completed_at": "2026-11-28T04:56:02.456369Z"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-P04",
+        "image_version": "v005",
+        "image_sha256": "147c9abcaf776aa4cb12f73e258b6ab127005293f51774ae9c1bd6d01db1d2ef",
+        "candidate_state": "reused_main_review",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -25011,7 +25115,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-06-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -25040,6 +25144,14 @@
         "current_sha256": "469b4024ddb690b14aa22cd3ca4ef10d71a93c1395c627f812f2dd980a322eea",
         "budget_id": "DS20261126-06-P05",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-P05",
+        "image_version": "v007",
+        "image_sha256": "be77a31b56fb7d52ae6ad3e771e702783b320fac417ba3d7ba1f82ae2a3fa325",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -25899,7 +26011,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-06-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -25928,6 +26040,14 @@
         "current_sha256": "387be139811a3eff00891e173035f29f1dccbd296de47b740102c0a2bd65dc28",
         "budget_id": "DS20261126-06-P06",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-P06",
+        "image_version": "v007",
+        "image_sha256": "dbb0bae7651fe4f68b1084460790ae74588288462ca0b81063f328a1187ee448",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -26786,7 +26906,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-06-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -26815,6 +26935,14 @@
         "current_sha256": "e59112fda1d2a269736416c4bebafa108433f065c8da2ae15eb70297b34d1185",
         "budget_id": "DS20261126-06-P07",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-P07",
+        "image_version": "v007",
+        "image_sha256": "245d775fb278a5ed73c24b5ab3623e622dbefdc894664c71d72181aa9596f5f5",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -27727,7 +27855,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-06-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -27848,7 +27976,15 @@
           ],
           "normalization_notes": []
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-P08",
+        "image_version": "v008",
+        "image_sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-09-P01",
@@ -28991,7 +29127,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-09-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "width": 1199,
@@ -29173,6 +29309,14 @@
           "sha256": "354e82f580917b458ec3fb6ba761667d7784a32ab2587473d51c86e75caf42c1"
         },
         "closed_batch_id": "DOT-DS261126-09-P01"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-P01",
+        "image_version": "v010",
+        "image_sha256": "be5bffe5cf97e5bf402ac1775974dab668983db4fcc2d26393624cbe2e616c6a",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -29752,7 +29896,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "该页在制基页，待主Agent后续独立复核；同一授权预算下接续P03，不宣称整篇成品。",
+      "next_action": "沿用相同已入库版本与实际主复核。",
       "budget_id": "DS20261126-09-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "width": 1199,
@@ -29810,7 +29954,15 @@
           }
         ]
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-P02",
+        "image_version": "v003",
+        "image_sha256": "94aa3eecd4a955f0dfe14f45c402321e66593cffd91901ec458d46b35f4e3ebc",
+        "candidate_state": "reused_main_review",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-09-P03",
@@ -32262,7 +32414,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "budget_id": "DS20261126-09-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "width": 1199,
@@ -32542,6 +32694,14 @@
           "outcome": "original_unavailable_in_accessible_sources",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-P03",
+        "image_version": "v010",
+        "image_sha256": "aed5093b9adf25803b056e6deb7c70344207d044c0d90fdc8209c0974f4cf0ac",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -34040,7 +34200,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-09-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "width": 1108,
@@ -34134,7 +34294,15 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-P04",
+        "image_version": "v013",
+        "image_sha256": "586b7daa75786e1d11b78ffa15fb28836a8b1b6240f56e3b482b0498f65bb1bb",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-09-P05",
@@ -34994,7 +35162,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-09-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "budget_scope": "image",
@@ -35107,7 +35275,15 @@
           ],
           "normalization_notes": []
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-P05",
+        "image_version": "v008",
+        "image_sha256": "ebd97678b95e336331b0d11425a91fd8c8666551adbd674def8432868b005461",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-09-P06",
@@ -35870,7 +36046,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-09-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "budget_scope": "image",
@@ -35899,6 +36075,14 @@
         "current_sha256": "b701d4c4fa1ffff9e38f812e99b0e16b632c12b5176f40dce65417323d0eb08b",
         "budget_id": "DS20261126-09-P06",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-P06",
+        "image_version": "v007",
+        "image_sha256": "85efe1c00e5e44d127b64fd7a6bc385c972bdccce32e7ac551b737220d402d1f",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -36780,7 +36964,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-09-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "budget_scope": "image",
@@ -36933,7 +37117,15 @@
             "已读图路径归一为 true；原路径见原报告"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-P07",
+        "image_version": "v008",
+        "image_sha256": "de46fb2159aa1cd0955df46600aa3377d92935342c24312926bb737add8d0fce",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-09-P08",
@@ -37692,7 +37884,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-09-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "budget_scope": "image",
@@ -37721,6 +37913,14 @@
         "current_sha256": "93ccfac1c0b6ed0ba9e7ca5072b0bcc68c495839ef024c42b05f460d3decf584",
         "budget_id": "DS20261126-09-P08",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-P08",
+        "image_version": "v007",
+        "image_sha256": "cf1c592b3706c6c525a2d16af143bb20bbbed87d2c7f4d81aa1ca6b4296a845c",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -38723,7 +38923,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "budget_id": "DS20261126-02-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "width": 1199,
@@ -38815,7 +39015,15 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-02-P01",
+        "image_version": "v007",
+        "image_sha256": "e2cc58f9f483041de06771a1f89f35fc133f0625070ce2dc0233d3ce6b7ad4d2",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-02-P02",
@@ -39603,7 +39811,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-02-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -39769,7 +39977,15 @@
             "DS20261126-02-P02-INITIAL-R01-04"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-02-P02",
+        "image_version": "v008",
+        "image_sha256": "51e0265123c61d6e2ce9211bbd3a57739579e79e77a0d8bf7e47a4e4801f7fef",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-02-P03",
@@ -40718,7 +40934,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-02-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -40939,7 +41155,15 @@
             "DS20261126-02-P03-INITIAL-R01-06"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-02-P03",
+        "image_version": "v008",
+        "image_sha256": "e9c88cd190d20d4c01e802882ea300de7ed1465ac9b281bc4e19ada5a7817074",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-02-P04",
@@ -41759,7 +41983,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-02-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -41915,7 +42139,15 @@
             "DS20261126-02-P04-INITIAL-R01-05"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-02-P04",
+        "image_version": "v008",
+        "image_sha256": "2a8fbb3f504a59267d12ca5ebaa7e048bc11f6e74a30876b316e895951fc3bdb",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-02-P05",
@@ -42843,7 +43075,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-02-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -42874,6 +43106,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "914c6dcedae40052bacf948159739577afb9a387e64e579e31f270af12ca3545"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-02-P05",
+        "image_version": "v008",
+        "image_sha256": "6ebb82a607a317c8f6ca5216effa52e65659cfc35f779e3753a051e3416d47c7",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -43706,7 +43946,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-02-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -43932,7 +44172,15 @@
             "DS20261126-02-P06-INITIAL-R01-03"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-02-P06",
+        "image_version": "v008",
+        "image_sha256": "f32d5efcdc45afb6c95a5a4efa43cfdf6a9c21bf455d473fbad858604d455adb",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-02-P07",
@@ -44712,7 +44960,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "等待本篇其余基础页完成主复核，再核 4K 门禁。",
+      "next_action": "沿用相同已入库版本与实际主复核。",
       "budget_id": "DS20261126-02-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -44746,6 +44994,14 @@
         "image_version": "v002",
         "image_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
         "completed_at": "2026-11-27T21:51:43Z"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-02-P07",
+        "image_version": "v002",
+        "image_sha256": "4e535fd33578b5863a76cf18775e2524b851956bc0dbbce85c43580a4704ab3c",
+        "candidate_state": "reused_main_review",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -46587,7 +46843,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-03-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "identity": {
@@ -46674,7 +46930,15 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-03-P01",
+        "image_version": "v012",
+        "image_sha256": "2c11977210d607ba05230bf74f6aa897887570d7b9e28e716a72ea94bbf2d461",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-03-P02",
@@ -47643,7 +47907,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-03-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
@@ -47674,6 +47938,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "b645c17d16604c4e8506ac432e23421aa673b58c20e381a12370157c331a9227"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-03-P02",
+        "image_version": "v008",
+        "image_sha256": "b4d05620f1e3b7522922daf67bff120850703fe70376fe198698de9a9b7a093e",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -48581,7 +48853,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-03-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
@@ -48612,6 +48884,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "be99eaa096667f7ed52241965bc2d1ba321b11d45ea95b091f4089aea4b0fec5"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-03-P03",
+        "image_version": "v008",
+        "image_sha256": "d1b17e0834a2aaf35e77faf89a5e20f13b53c79957eab6d88cafab0d36d28a93",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -49498,7 +49778,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-03-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
@@ -49529,6 +49809,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "bffc29f92ab8ac5fc697de1211d6953fc3ef24f1a1b558601c668709c1d5d36a"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-03-P04",
+        "image_version": "v009",
+        "image_sha256": "92c4917965809f7284e5ee6719c6bbf1e046afc51f77405e9a31cca091d42976",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -50295,7 +50583,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-03-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
@@ -50623,7 +50911,15 @@
           ],
           "normalization_notes": []
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-03-P05",
+        "image_version": "v008",
+        "image_sha256": "7d0c558549d068ec75a340b965dad2bcd58358c58806b90ca21f249370e90662",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-03-P06",
@@ -51482,7 +51778,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-03-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
@@ -51513,6 +51809,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "b3781eff4a91642505251ecf3a5a27127c089e305752ce31fc808ee6455fc7f7"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-03-P06",
+        "image_version": "v008",
+        "image_sha256": "57628778faca9e2c8b08fbb5f680968e57656ccda5604800d9fa510308df9997",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -52334,7 +52638,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-03-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
@@ -52365,6 +52669,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "885fd4e287c99d212de6a7d5e25fa108d0b42e02718cb23384f6c8878c7d9b99"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-03-P07",
+        "image_version": "v008",
+        "image_sha256": "2f10413575c57a808b99e56c3c2fd584d1a8235e246b7a2803908b4c4e788caa",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -53219,7 +53531,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-03-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json",
       "budget_scope": "image",
@@ -53250,6 +53562,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "a3427cf265d8577fb01dfa708c0a365901bc934a4165b4792c985078d79d2a9c"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-03-P08",
+        "image_version": "v008",
+        "image_sha256": "a923e881e5f39ea1dc3a6555de03a375eaaaf32b2a6b6ddde9a4c1c0268c2c53",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -53926,10 +54246,18 @@
           ]
         }
       ],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-04-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-04-P01",
+        "image_version": "v006",
+        "image_sha256": "955441847a7416757c7118dac9bfd04e06b46f9c7a5fdb21f76b34dd2c00793e",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-04-P02",
@@ -54571,10 +54899,18 @@
           ]
         }
       ],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-04-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-04-P02",
+        "image_version": "v005",
+        "image_sha256": "4f3202a5855b20552f2702865580ce4791e55575c4e8ee1ec74d23af5caec7f4",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-04-P03",
@@ -55291,10 +55627,18 @@
           ]
         }
       ],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-04-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-04-P03",
+        "image_version": "v006",
+        "image_sha256": "f05868b2a3f78f8f85339a2cccbad7ca9148b6469c03d2d6322d39846eab7dba",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-04-P04",
@@ -56216,10 +56560,18 @@
           ]
         }
       ],
-      "next_action": "Dot核对本篇身份、全身衣装及场景参考后，按分镜开新连续审修批次。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-04-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json",
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-04-P04",
+        "image_version": "v006",
+        "image_sha256": "e95b133ad6b75921ad22c2b50100c4cad47716945b6be6afcdba15f041450aef",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-04-P05",
@@ -56956,7 +57308,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-04-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json",
       "budget_scope": "image",
@@ -56985,6 +57337,14 @@
         "current_sha256": "59e0a19285c211437c7c284958c742fc4755f0dfe467e7ef0654e15fd218063c",
         "budget_id": "DS20261126-04-P05",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-04-P05",
+        "image_version": "v009",
+        "image_sha256": "7e30119815fca5d0ee791983cd7713787ef3c07fc9f6c9abce0e287bf0bc18a2",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -57875,7 +58235,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-04-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json",
       "budget_scope": "image",
@@ -57904,6 +58264,14 @@
         "current_sha256": "8bacb247dac6c5c6c0552d83ed02307639b6a3c5b12650b78463f81ae59e686f",
         "budget_id": "DS20261126-04-P06",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-04-P06",
+        "image_version": "v008",
+        "image_sha256": "1594b4b4a38caa641efc366f00c5a6edaaad016adeb8d5fc4e42958231501c66",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -59554,7 +59922,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-05-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "width": 1024,
@@ -59635,7 +60003,15 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-05-P01",
+        "image_version": "v012",
+        "image_sha256": "98d79cd2df44e4a78dd64a389fd7a8aa0cf9104dfbd261bb3304e5d04fc9e630",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-05-P02",
@@ -60413,7 +60789,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后统一开图复审，逐问题记录是否解决。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-05-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "budget_scope": "image",
@@ -60445,6 +60821,14 @@
         "current_round": 1,
         "image_version": "v002",
         "image_sha256": "384b536243f699b1755ab5acafb08adb27e82ba1232c4cdb160a9b3f74770324"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-05-P02",
+        "image_version": "v007",
+        "image_sha256": "a23a1bfdd934531033a7273d7b24a08c81b43c82abf5ee4afd1cf25f8b8f771a",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -61300,7 +61684,7 @@
           ]
         }
       ],
-      "next_action": "统一初审完成后按问题清单返修，不直接跳到第2轮",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-05-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "budget_scope": "image",
@@ -61330,6 +61714,14 @@
         "current_sha256": "5409f70bb068651f870c729b4028e271dcf61910aaaf7e3b43f9a512245f2a82",
         "budget_id": "DS20261126-05-P03",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-05-P03",
+        "image_version": "v007",
+        "image_sha256": "9e67308e10a433adc51bc4d279f3f917ec63ebb9564f78f4a2238be03a9ceecb",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -62134,7 +62526,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-05-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "budget_scope": "image",
@@ -62318,7 +62710,15 @@
             "第3格按结果表达判，保留原报告并缩小复核目标。"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-05-P04",
+        "image_version": "v008",
+        "image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-05-P05",
@@ -63146,7 +63546,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-05-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "budget_scope": "image",
@@ -63348,7 +63748,15 @@
             "原始结果 revise 在清单归一为 fail，不落放行。"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-05-P05",
+        "image_version": "v008",
+        "image_sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-05-P06",
@@ -64184,7 +64592,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-05-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "budget_scope": "image",
@@ -64384,7 +64792,15 @@
             "DS20261126-05-P06-INITIAL-R01-02"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-05-P06",
+        "image_version": "v008",
+        "image_sha256": "eea34033ecb1e1fb2f2db358482f542f77762dcc891a1f698c4b59b1ab3b13f7",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-07-P01",
@@ -65744,7 +66160,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-07-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "width": 1199,
@@ -65826,7 +66242,15 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-07-P01",
+        "image_version": "v012",
+        "image_sha256": "a3232cd77dae32b2aa486c2b0cbb2afcbdeb8355b7522d170b15e47cf6854793",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-07-P02",
@@ -66656,7 +67080,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-07-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
@@ -66802,7 +67226,15 @@
             "DS20261126-07-P02-INITIAL-R01-04"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-07-P02",
+        "image_version": "v008",
+        "image_sha256": "f2a9af3763fac2b74d593c19bdf88760eecd84cdd1fc064a1de3a9d69cae3443",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-07-P03",
@@ -67578,7 +68010,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-07-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
@@ -67777,7 +68209,15 @@
             "DS20261126-07-P03-INITIAL-R01-07"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-07-P03",
+        "image_version": "v008",
+        "image_sha256": "169dc0f77464ae1c23d9dad2204248a9cbfbd62ae0e3a95935bb52534cebbdf6",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-07-P04",
@@ -68603,7 +69043,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-07-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
@@ -68763,7 +69203,15 @@
             "DS20261126-07-P04-INITIAL-R01-04"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-07-P04",
+        "image_version": "v008",
+        "image_sha256": "bb203a1aad79d817829da9a7d9d13b3607938eef7e991316a74ef36d83598e3b",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-07-P05",
@@ -69499,7 +69947,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-07-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
@@ -69648,7 +70096,15 @@
             "DS20261126-07-P05-INITIAL-R01-03"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-07-P05",
+        "image_version": "v006",
+        "image_sha256": "0c654a0c923e6a654296b99b561af372de1409ebecf322bdf93fa7aebe531783",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-07-P06",
@@ -70488,7 +70944,7 @@
           ]
         }
       ],
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-07-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用预算.json",
       "budget_scope": "image",
@@ -70683,7 +71139,15 @@
             "DS20261126-07-P06-INITIAL-R01-03"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-07-P06",
+        "image_version": "v008",
+        "image_sha256": "853165a98fdd16b94f410cfcdaf4d36d8010665ac1ca9f01481e98f95c3e25f4",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-10-P01",
@@ -72266,7 +72730,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-10-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -72320,6 +72784,14 @@
           "outcome": "original_unavailable_in_accessible_sources",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-P01",
+        "image_version": "v011",
+        "image_sha256": "dd2804f99fae6735cc875a2473a5058aaa71771278b23bd1b3d9a1f910b85a59",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -73205,7 +73677,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-10-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -73235,6 +73707,14 @@
         "current_sha256": "e4406edb85e22760b4ad53b78f778f0bffcfcf1aea073d0cfb1ca4100b166c5b",
         "budget_id": "DS20261126-10-P02",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-P02",
+        "image_version": "v007",
+        "image_sha256": "50580945bf3f1f1ff733519a0cc6b594d4bb144263b3e3579d898b484360e0bf",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -74234,7 +74714,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-10-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -74264,6 +74744,14 @@
         "current_sha256": "9a20fe1b01a60cc532b4fe205cda406eb926292a90b418408a2999947ef03145",
         "budget_id": "DS20261126-10-P03",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-P03",
+        "image_version": "v007",
+        "image_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -75312,7 +75800,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-10-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -75342,6 +75830,14 @@
         "current_sha256": "9c48d1e80033d544a277e515a2bd65002d47b126e8e937a433927c27996ab6b2",
         "budget_id": "DS20261126-10-P04",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-P04",
+        "image_version": "v007",
+        "image_sha256": "dff2c9bfec9712b7db1748a2bdb86f19ffdff84d650070944ba7b300c96dd0bc",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -76015,7 +76511,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "budget_id": "DS20261126-10-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -76045,6 +76541,14 @@
         "current_sha256": "feb8efbb290e9afe86f3e76f8d6f8af50a8a300f4503a2b690e62bdde65c5cc3",
         "budget_id": "DS20261126-10-P05",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-P05",
+        "image_version": "v004",
+        "image_sha256": "ce572ac24676b9b8cf9dccd586547e7c35515dcc73208540e4a7e5918da410b4",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -76943,7 +77447,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修，不在同一坏图直接跳第2轮",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-10-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -76973,6 +77477,14 @@
         "current_sha256": "296c1d632c1bf63cee475a97d789c7a41b5fdfbcf5ecb7ca9d347c42b997e6fc",
         "budget_id": "DS20261126-10-P06",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-P06",
+        "image_version": "v007",
+        "image_sha256": "2b463f73d3339d15d56ffdfaf8540f36e1b5bb3df55ba423698a935b6aae7d95",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -78302,7 +78814,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "等待本篇其余基础页完成主复核，再核 4K 门禁。",
+      "next_action": "沿用相同已入库版本与实际主复核。",
       "budget_id": "DS20261126-08-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "width": 1024,
@@ -78506,6 +79018,14 @@
           "sha256": "787ea414f5c533a9c0325f2d84245c9bba63b3251898e79ddaad88058e120d9c"
         },
         "closed_batch_id": "DS20261126-08-P01-B01"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P01",
+        "image_version": "v004",
+        "image_sha256": "b8dab52791e1a99fbdcc7d3c094b2011cb3b4ea3392d6ad542ff45d8841f8631",
+        "candidate_state": "reused_main_review",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -81049,7 +81569,7 @@
           ]
         }
       ],
-      "next_action": "等待本篇其余基础页完成主复核，再核 4K 门禁。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-08-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "width": 1024,
@@ -81251,6 +81771,14 @@
           "sha256": "2e971b902638a7b64f9284b266db66f6a08eb08b123a744b4bd7d8d19285e0be"
         },
         "closed_batch_id": "DS20261126-08-P02-B01"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P02",
+        "image_version": "v013",
+        "image_sha256": "754e90c9639d04861cebea275e4395136a58b5974919f7cb3a8183db023b73ac",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -82778,7 +83306,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-08-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "width": 1024,
@@ -82860,7 +83388,15 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
       },
-      "budget_scope": "image"
+      "budget_scope": "image",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P03",
+        "image_version": "v012",
+        "image_sha256": "a4df738843d065e59c4529ca0c64d2fb8d016774d72d291fc4bed702431b1f43",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-08-P04",
@@ -83804,7 +84340,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-08-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "budget_scope": "image",
@@ -83833,6 +84369,14 @@
         "current_sha256": "9395679f7d86358c4627d5be6410ab4f32bd69333669ae4e82b4c83ac1138970",
         "budget_id": "DS20261126-08-P04",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P04",
+        "image_version": "v007",
+        "image_sha256": "860c66c1e1c2c1800d8d1359bcc7a4266c604d9cef6c6dfc6b6243a6895ee1d0",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -85472,7 +86016,7 @@
           ]
         }
       ],
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-08-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "budget_scope": "image",
@@ -85523,6 +86067,14 @@
           "outcome": "original_unavailable_in_accessible_sources",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/次日描述迭代待续.json"
         }
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P05",
+        "image_version": "v009",
+        "image_sha256": "d8e54590861f9e20e2495e04f28fc2225376f93abfeb36570ab3105f65845897",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -86188,7 +86740,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-08-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "budget_scope": "image",
@@ -86217,6 +86769,14 @@
         "current_sha256": "139725554a67287edc063292ddba0eea8fb97949a6499e641cf94bb6faefd7ff",
         "budget_id": "DS20261126-08-P06",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P06",
+        "image_version": "v004",
+        "image_sha256": "b5f1659251dd32f3493ca043b43ec61fada4d405baae33309649526246e26bc3",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -87033,7 +87593,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-08-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "budget_scope": "image",
@@ -87062,6 +87622,14 @@
         "current_sha256": "2659c808278e76479edb324d3271f0f2f1ccbd5b5ce071eae83edd1e05cbb136",
         "budget_id": "DS20261126-08-P07",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P07",
+        "image_version": "v008",
+        "image_sha256": "76a932914a3e97965d0e9d1c5790564c52d9430635c53020231d878bc335188d",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -87807,7 +88375,7 @@
           ]
         }
       ],
-      "next_action": "统一初审结束后才返修",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-08-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "budget_scope": "image",
@@ -87836,6 +88404,14 @@
         "current_sha256": "11e52f53ceb56a396198f8d09e7874da9ed58ee0b8dc70172de2ba79deede9db",
         "budget_id": "DS20261126-08-P08",
         "current_round": 1
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P08",
+        "image_version": "v007",
+        "image_sha256": "5d9279b4f2753fa12d2516a224dc732596ace7fe81def48ab55c96133973f5a3",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -88965,7 +89541,7 @@
           "addressed_issue_ids": []
         }
       ],
-      "next_action": "等待本篇其余基础页完成主复核，再核 4K 门禁。",
+      "next_action": "沿用相同已入库版本与实际主复核。",
       "budget_id": "DS20261126-08-P09",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "budget_scope": "image",
@@ -88999,6 +89575,14 @@
         "image_version": "v005",
         "image_sha256": "7d24306d86e176d09d050734caa86862281f66031663871d534d5b9da57b6311",
         "completed_at": "2026-11-28T05:55:48Z"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P09",
+        "image_version": "v005",
+        "image_sha256": "7d24306d86e176d09d050734caa86862281f66031663871d534d5b9da57b6311",
+        "candidate_state": "reused_main_review",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -90233,7 +90817,7 @@
           ]
         }
       ],
-      "next_action": "等待本篇其余基础页完成主复核，再核 4K 门禁。",
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
       "budget_id": "DS20261126-08-P10",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
       "budget_scope": "image",
@@ -90267,6 +90851,14 @@
         "image_version": "v002",
         "image_sha256": "7fadcb72e18f4ecabad75ed89e55972ec1b2229b10324bc64d351d732fc0594a",
         "completed_at": "2026-11-28T00:50:48Z"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-08-P10",
+        "image_version": "v007",
+        "image_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -92567,13 +93159,21 @@
         },
         "closed_batch_id": "DS20261126-06-SCENE-20261126A"
       },
-      "next_action": "整批返修完成后独立复审 v003。旧入库版见 OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_借书卡折了角/图书室入口暖廊冷馆_v002.png",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "acceptance_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/审核/场景_图书室入口/03_图书室入口空景验收.json",
       "acceptance_revision": {
         "blob_before": "c220d596c5e00dfeeec21fe15c7c943777918b66",
         "blob_after": "fff62d543beb59b041433bb2f4ee82972ace3272",
         "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/图书室反打验收澄清.json",
         "revised_at": "2026-11-29T09:15:09+08:00"
+      },
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-06-SCENE-LIBRARY-ENTRY",
+        "image_version": "v004",
+        "image_sha256": "df5dfd8abc19b567ca6b123aa6cc93ef2c85ffe3d446b496b7f5b41c74bdb473",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
       }
     },
     {
@@ -98748,7 +99348,15 @@
         }
       },
       "budget_scope": "image",
-      "next_action": "等待可读原图交接，沿原展示方案和累计调用核验次日描述。"
+      "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-04-PARCEL-INTERIOR",
+        "image_version": "v014",
+        "image_sha256": "ddd794622a45785add1055adc2d43dfe7492ce7c3248586fb340ae1d86e361fe",
+        "candidate_state": "presentation_abandoned_waiting_main_description",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-03-FOOD-OWNER",
@@ -104026,7 +104634,15 @@
         },
         "closed_batch_id": "DS20261126-05-LAUNDRY-ROOM-B01"
       },
-      "next_action": "本轮所有可修项完成后再统一开图复审。"
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-05-LAUNDRY-ROOM",
+        "image_version": "v004",
+        "image_sha256": "349586c514bfb9e1be0dd878ed7e3bb80bc7c72b5493944d7ad76235c8144961",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-07-FRIEND-A-OUTFIT",
@@ -110742,7 +111358,15 @@
         },
         "closed_batch_id": "DS20261126-10-WEIYANG-OUTFIT-B01"
       },
-      "next_action": "本轮所有可修项完成后再统一开图复审。"
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-WEIYANG-OUTFIT",
+        "image_version": "v005",
+        "image_sha256": "9fc0b177d7de63cb5ec97d2122a6f2b2068d35eccf37ea6d12d7bae6df1201ef",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-03-OUTFIT-FRIEND-A",
@@ -113004,7 +113628,7 @@
         "budget_id": "DS20261126-10-ALLEY-NEIGHBOR",
         "current_round": 1
       },
-      "next_action": "统一初审后继续完整确认；一次不放行",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "legacy_review_evidence_history": [
         {
           "image_id": "DS20261126-10-ALLEY-NEIGHBOR",
@@ -113153,7 +113777,15 @@
           "issue_ids": [],
           "normalization_notes": []
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-ALLEY-NEIGHBOR",
+        "image_version": "v002",
+        "image_sha256": "7b18e7001353670147d054bdc8575a317014e05fa9fc946b08003956dd08b13f",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-10-RECEIVER",
@@ -113647,7 +114279,7 @@
         "budget_id": "DS20261126-10-RECEIVER",
         "current_round": 1
       },
-      "next_action": "统一初审后继续完整确认；一次不放行",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "legacy_review_evidence_history": [
         {
           "image_id": "DS20261126-10-RECEIVER",
@@ -113790,7 +114422,15 @@
           "issue_ids": [],
           "normalization_notes": []
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-RECEIVER",
+        "image_version": "v002",
+        "image_sha256": "06ed435ee05e379774d6cd2500c5b4124b7c4eaa808f881c9c433de2f45ad1f4",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-10-PROP-FOLDING-CART",
@@ -113968,7 +114608,7 @@
         "budget_id": "DS20261126-10-PROP-FOLDING-CART",
         "current_round": 1
       },
-      "next_action": "统一初审后继续完整确认；一次不放行",
+      "next_action": "v003 已有实际调用开始记录。归档进程中断后，找不到模型响应 ID、图像文件或失败终态，继续按未明终态登记。",
       "legacy_review_evidence_history": [
         {
           "image_id": "DS20261126-10-PROP-FOLDING-CART",
@@ -114084,7 +114724,15 @@
           "issue_ids": [],
           "normalization_notes": []
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-PROP-FOLDING-CART",
+        "image_version": "v002",
+        "image_sha256": "587c14e320a58e7ef6afdce1182fa08eaba2d6520b20247a8f93e47a30d6eb5e",
+        "candidate_state": "blocked",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-10-SCENE-STAIR-AXIS",
@@ -114899,7 +115547,7 @@
         "image_version": "v002",
         "image_sha256": "cd93f672993754d3f58b62e4762d63567722b8bdfe6f2ba5b1ce141accf1cb47"
       },
-      "next_action": "本轮所有可修项完成后再统一开图复审。",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "legacy_review_evidence_history": [
         {
           "image_id": "DS20261126-10-SCENE-STAIR-AXIS",
@@ -114987,7 +115635,15 @@
             "原始无KB使用清单为空且注明未主动调取，归一为 false；原报告不更改"
           ]
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-10-SCENE-STAIR-AXIS",
+        "image_version": "v007",
+        "image_sha256": "8b2b278cafb3b3d69723af86738ca366e8aa893b0daad94b0fa6f7d57bdfe07e",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-09-CASHIER",
@@ -115481,7 +116137,7 @@
         "budget_id": "DS20261126-09-CASHIER",
         "current_round": 1
       },
-      "next_action": "统一初审后继续完整确认；一次不放行",
+      "next_action": "先按最新候选交接绑定真实审修链和版本，通过原轮末/逐图门禁后入库，随后交每日Luna主复核。",
       "legacy_review_evidence_history": [
         {
           "image_id": "DS20261126-09-CASHIER",
@@ -115582,7 +116238,15 @@
           "issue_ids": [],
           "normalization_notes": []
         }
-      ]
+      ],
+      "latest_candidate_handoff": {
+        "source": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+        "image_id": "DS20261126-09-CASHIER",
+        "image_version": "v002",
+        "image_sha256": "c3f425897e3a8af6572e482fe0ca01b71839dd667510a019c4e9fc4438364340",
+        "candidate_state": "ready_for_image_commit",
+        "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      }
     },
     {
       "image_id": "DS20261126-09-SCENE-WASTE-STATION",
@@ -155920,6 +156584,272 @@
       ],
       "eligible_4k_story_ids": [],
       "writing_blocker": "waiting_all_active_batch_stories_final"
+    },
+    {
+      "date": "2026-11-30",
+      "cycle_id": "WEIYANG-20261130",
+      "timezone": "Asia/Shanghai",
+      "review_cutoff_date": "2026-11-29",
+      "review_started_at": "2026-11-30T09:16:42+08:00",
+      "review_completed_at": "2026-11-30T09:21:31+08:00",
+      "review_source_commit": "1955cddf67609b3b6a84bcd215713cb6e9610fcb",
+      "review_scope_image_ids": [],
+      "reviewed_image_ids": [],
+      "passed_image_ids": [],
+      "rework_image_ids": [],
+      "blocked_review_image_ids": [],
+      "review_preflight": {
+        "result": "empty_due_scope",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_主Agent逐图复核/Dot巡检与逐次实发核对.json",
+        "reason": "当前Git已入库图的相同版本/身份已有实际主复核；11个新达标候选尚未绑定清单并通过轮末图片入库门禁，不冒充已提交图。"
+      },
+      "active_batch_cycle_id": "WEIYANG-20261126",
+      "queued_batch_cycle_id": "WEIYANG-20261127",
+      "dot_run_audit": {
+        "from_commit": "04cc56e8980b256ea7cb6cc1f2c0dc67c4699b00",
+        "through_commit": "1955cddf67609b3b6a84bcd215713cb6e9610fcb",
+        "observed_at": "2026-11-30T09:16:42+08:00",
+        "new_visible_requests": 407,
+        "new_terminal_states": {
+          "completed": 401,
+          "started": 1,
+          "failed": 5
+        },
+        "execution_sources": {
+          "None": 1,
+          "takeover_full_redraw": 80,
+          "takeover_batch_review_repair": 326
+        },
+        "changed_hourly_receipt_files": 23,
+        "current_candidate_counts": {
+          "presentation_abandoned_waiting_main_description": 65,
+          "ready_for_image_commit": 11,
+          "reused_main_review": 6,
+          "blocked": 1
+        },
+        "repair_readback_results": {
+          "pending": 3,
+          "uncertain": 113,
+          "still_present": 758,
+          "resolved": 393,
+          "no_output": 19
+        },
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_主Agent逐图复核/Dot巡检与逐次实发核对.json"
+      },
+      "dot_prompt_followups": [
+        {
+          "change_id": "dot-batch-rounds-20261128",
+          "status": "pending",
+          "registered_at": "2026-11-28T19:32:14+08:00",
+          "baseline_commit": "047f7fba945bb2a78125ba3ed44f2b3566ada248",
+          "rules_commit": "29f75a20b86883786713218defebfde686b0b678",
+          "readback_evidence": "OC_Twilight_Observer/04_制作/日志/整批审修与每日巡检任务回读_20261128.json",
+          "cause": "原 Dot 操作卡要求修完一张立即审这一张，远端记录连续完成单页多轮后才转别页。",
+          "expected": "至少两张应审图时先全部实读，再统一返修全部可修问题图，修改结束后整批复审，轮末集中提交所有达标图。",
+          "next_check": "取读取新操作卡后的首个可比自然运行，核对批次、逐图读图/编辑时间、范围及 Git 提交。未到对应阶段或证据不可读的部分继续待验。",
+          "last_scanned_commit": "1955cddf67609b3b6a84bcd215713cb6e9610fcb",
+          "observed_at": "2026-11-30T09:21:31+08:00",
+          "observed": "新增407次请求中406次是用户授权主Agent接手执行、1次Dot请求。逐次全文/提交均可核；接手批次完成真实整批实读，758项改词问题仍在、113项待确认。不能把接手执行当作原Dot任务的可比自然运行。",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_主Agent逐图复核/Dot巡检与逐次实发核对.json",
+          "verified_parts": [
+            "complete_first_review_before_repair"
+          ]
+        },
+        {
+          "change_id": "dot-actual-image-prompt-per-call-20261128",
+          "status": "pending",
+          "registered_at": "2026-11-28T22:07:42+08:00",
+          "baseline_commit": "027438a5aeb6fcd4fe1520e7f12d49fd0f32a195",
+          "rules_commit": "2b6cb7a5a568ef5de486c73fd9855c26023f54cb",
+          "readback_evidence": "OC_Twilight_Observer/04_制作/日志/逐次实发提示词与修后回执任务核验_20261128.json",
+          "cause": "W01 在一个提交集中同步多次实发提示词；原门禁只能确认路径字段存在。",
+          "expected": "每个真实请求立即单独推送实发全文。复发时主动换实质画法，回执用问题位置、真实旧句/改句、原因、提交号和修后实读结果串起一次返修。",
+          "next_check": "逐次比对原任务实际调用、服务器写入回执、Git 首次发布的全文与请求状态。另核对第二次同类问题和对该版的整批实读；无相应自然样本的部分持续待验证。",
+          "last_scanned_commit": "1955cddf67609b3b6a84bcd215713cb6e9610fcb",
+          "post_change_prompt_attempts_observed": 1,
+          "observed_at": "2026-11-30T09:21:31+08:00",
+          "observed": "新增407次请求中406次是用户授权主Agent接手执行、1次Dot请求。逐次全文/提交均可核；接手批次完成真实整批实读，758项改词问题仍在、113项待确认。不能把接手执行当作原Dot任务的可比自然运行。",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_主Agent逐图复核/Dot巡检与逐次实发核对.json",
+          "verified_parts": [
+            "actual_dispatch",
+            "exact_prompt_bytes_and_single_remote_commit",
+            "per_issue_edit_and_reason"
+          ]
+        }
+      ],
+      "presentation_due_ids": [
+        "DS20261126-01-P01",
+        "DS20261126-01-P02",
+        "DS20261126-01-P04",
+        "DS20261126-01-P05",
+        "DS20261126-01-P06",
+        "DS20261126-01-P07",
+        "DS20261126-01-P08",
+        "DS20261126-01-P09",
+        "DS20261126-02-P02",
+        "DS20261126-02-P03",
+        "DS20261126-02-P04",
+        "DS20261126-02-P05",
+        "DS20261126-02-P06",
+        "DS20261126-03-P01",
+        "DS20261126-03-P02",
+        "DS20261126-03-P03",
+        "DS20261126-03-P04",
+        "DS20261126-03-P05",
+        "DS20261126-03-P06",
+        "DS20261126-03-P07",
+        "DS20261126-03-P08",
+        "DS20261126-04-P01",
+        "DS20261126-04-P02",
+        "DS20261126-04-P03",
+        "DS20261126-04-P04",
+        "DS20261126-04-P05",
+        "DS20261126-04-P06",
+        "DS20261126-04-PARCEL-INTERIOR",
+        "DS20261126-05-P01",
+        "DS20261126-05-P02",
+        "DS20261126-05-P03",
+        "DS20261126-05-P04",
+        "DS20261126-05-P05",
+        "DS20261126-05-P06",
+        "DS20261126-06-P02",
+        "DS20261126-06-P03",
+        "DS20261126-06-P05",
+        "DS20261126-06-P06",
+        "DS20261126-06-P07",
+        "DS20261126-06-P08",
+        "DS20261126-07-P01",
+        "DS20261126-07-P02",
+        "DS20261126-07-P03",
+        "DS20261126-07-P04",
+        "DS20261126-07-P05",
+        "DS20261126-07-P06",
+        "DS20261126-08-P02",
+        "DS20261126-08-P03",
+        "DS20261126-08-P04",
+        "DS20261126-08-P05",
+        "DS20261126-08-P06",
+        "DS20261126-08-P07",
+        "DS20261126-08-P08",
+        "DS20261126-08-P10",
+        "DS20261126-09-P01",
+        "DS20261126-09-P04",
+        "DS20261126-09-P05",
+        "DS20261126-09-P06",
+        "DS20261126-09-P07",
+        "DS20261126-09-P08",
+        "DS20261126-10-P01",
+        "DS20261126-10-P02",
+        "DS20261126-10-P03",
+        "DS20261126-10-P04",
+        "DS20261126-10-P06",
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "iterated_presentation_ids": [],
+      "pending_description_compilation_ids": [
+        "DS20261126-01-P01",
+        "DS20261126-01-P02",
+        "DS20261126-01-P04",
+        "DS20261126-01-P05",
+        "DS20261126-01-P06",
+        "DS20261126-01-P07",
+        "DS20261126-01-P08",
+        "DS20261126-01-P09",
+        "DS20261126-02-P02",
+        "DS20261126-02-P03",
+        "DS20261126-02-P04",
+        "DS20261126-02-P05",
+        "DS20261126-02-P06",
+        "DS20261126-03-P01",
+        "DS20261126-03-P02",
+        "DS20261126-03-P03",
+        "DS20261126-03-P04",
+        "DS20261126-03-P05",
+        "DS20261126-03-P06",
+        "DS20261126-03-P07",
+        "DS20261126-03-P08",
+        "DS20261126-04-P01",
+        "DS20261126-04-P02",
+        "DS20261126-04-P03",
+        "DS20261126-04-P04",
+        "DS20261126-04-P05",
+        "DS20261126-04-P06",
+        "DS20261126-04-PARCEL-INTERIOR",
+        "DS20261126-05-P01",
+        "DS20261126-05-P02",
+        "DS20261126-05-P03",
+        "DS20261126-05-P04",
+        "DS20261126-05-P05",
+        "DS20261126-05-P06",
+        "DS20261126-06-P02",
+        "DS20261126-06-P03",
+        "DS20261126-06-P05",
+        "DS20261126-06-P06",
+        "DS20261126-06-P07",
+        "DS20261126-06-P08",
+        "DS20261126-07-P01",
+        "DS20261126-07-P02",
+        "DS20261126-07-P03",
+        "DS20261126-07-P04",
+        "DS20261126-07-P05",
+        "DS20261126-07-P06",
+        "DS20261126-08-P02",
+        "DS20261126-08-P03",
+        "DS20261126-08-P04",
+        "DS20261126-08-P05",
+        "DS20261126-08-P06",
+        "DS20261126-08-P07",
+        "DS20261126-08-P08",
+        "DS20261126-08-P10",
+        "DS20261126-09-P01",
+        "DS20261126-09-P04",
+        "DS20261126-09-P05",
+        "DS20261126-09-P06",
+        "DS20261126-09-P07",
+        "DS20261126-09-P08",
+        "DS20261126-10-P01",
+        "DS20261126-10-P02",
+        "DS20261126-10-P03",
+        "DS20261126-10-P04",
+        "DS20261126-10-P06"
+      ],
+      "blocked_presentation_ids": [
+        "DS20261124-FOURLEGS-P01"
+      ],
+      "presentation_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_主Agent逐图复核/最新候选原图身份核对.json",
+      "diagnostic_session": {
+        "model": "gpt-6-luna",
+        "effort": "max",
+        "context_id": "01a229fe-c2c2-78f2-8875-36cbaab2d22a",
+        "image_ids": [
+          "DS20261126-01-P01"
+        ],
+        "formal_main_reviews": 0,
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_主Agent逐图复核/LunaMax诊断创建与读图凭据.json"
+      },
+      "story_gate_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_主Agent逐图复核/逐篇4K与最终门禁.json",
+      "active_batch_final_pass_count": 0,
+      "eligible_4k_story_ids": [],
+      "story_ids": [],
+      "story_count": 0,
+      "story_model_calls": 0,
+      "image_model_calls": 0,
+      "official_4k_images_count": 0,
+      "base_main_pass_count": 8,
+      "active_batch_unfinished_story_ids": [
+        "DS20261126-01",
+        "DS20261126-06",
+        "DS20261126-09",
+        "DS20261126-02",
+        "DS20261126-03",
+        "DS20261126-04",
+        "DS20261126-05",
+        "DS20261126-07",
+        "DS20261126-08",
+        "DS20261126-10"
+      ],
+      "writing_blocker": "活动批十篇final均未过，保留原排队批第01篇及分镜，不重跑、不新开DS批次。",
+      "stage": "audit_complete_description_compilation_in_progress"
     }
   ],
   "repair_record_fields": [
