@@ -1,6 +1,8 @@
 import copy
+from contextlib import redirect_stdout
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import socket
@@ -8,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 spec = importlib.util.spec_from_file_location("comic_manifest", Path(__file__).parents[1] / "漫画生产清单.py")
@@ -837,6 +840,106 @@ class GateTests(unittest.TestCase):
         manifest.write_text(json.dumps(self.data))
         subprocess.run(["git", "add", "--", second["path"], manifest.relative_to(self.root)], cwd=self.root, check=True)
         self.assertEqual(gate.staged_gate(self.data, self.root), [])
+
+    def rereview_hold(self, *, confirmed=False):
+        hold = {"policy_version": gate.READER_IMPACT_POLICY, "status": "reviewing", "page_ids": ["page"],
+            "owner_thread_id": "current-coordinator", "authorization_evidence": "fixture-user-rereview-request",
+            "confirmed_blocking": {}}
+        self.data["review_policy"] = {"reader_impact_rereview": hold}
+        request = {"target_id": "page", "prompt_use": "repair", "policy_version": gate.READER_IMPACT_POLICY,
+            "prompt_change": {"input_version": self.image["version"], "input_sha256": self.image["identity"]["sha256"]}}
+        report = copy.deepcopy(self.image["dot_reviews"][0])
+        report.update(image_id="page", policy_version=gate.READER_IMPACT_POLICY, outcome="fail",
+            issues=[{"severity": "blocking", "reader_impact": "气泡尾指向错误人物，读者会误认说话者"}])
+        report["challenge_checks"][0].update(severity="blocking", reader_impact="需确认说话者是否清楚")
+        if confirmed:
+            (self.root / "blocking-review.json").write_text(json.dumps(report), encoding="utf-8")
+            hold["confirmed_blocking"]["page"] = {"image_version": self.image["version"],
+                "image_sha256": self.image["identity"]["sha256"], "evidence": "blocking-review.json"}
+        return hold, request, report
+
+    def prompt_cli(self, request, *, archive_errors=(), reread=False):
+        manifest = self.root / "manifest.json"
+        manifest.write_text(json.dumps(self.data), encoding="utf-8")
+        request_path = self.root / "request.json"
+        request_path.write_text(json.dumps(request), encoding="utf-8")
+        argv = ["--manifest", str(manifest), "--gate", "prompts" if reread else "prompt-plan", "--image", "page"]
+        if not reread:
+            argv += ["--request", str(request_path)]
+        output = io.StringIO()
+        with patch.object(gate, "ROOT", self.root), patch.object(gate, "prompt_archive_gate",
+                return_value=(list(archive_errors), {"original_archive_gate": True})) as archive, redirect_stdout(output):
+            status = gate.main(argv)
+        return status, json.loads(output.getvalue()), archive
+
+    def test_rereview_hold_does_not_change_legacy_unrelated_or_completed_requests(self):
+        request = {"target_id": "page"}
+        self.assertEqual(gate.reader_impact_rereview_gate(self.root, self.data, "page", request), [])
+        hold, request, _ = self.rereview_hold()
+        self.assertEqual(gate.reader_impact_rereview_gate(self.root, self.data, "unrelated", request), [])
+        hold["status"] = "complete"
+        self.assertEqual(gate.reader_impact_rereview_gate(self.root, self.data, "page", request), [])
+
+    def test_rereview_hold_blocks_unreviewed_page_before_original_prompt_plan_gate(self):
+        _, request, _ = self.rereview_hold()
+        status, result, archive = self.prompt_cli(request)
+        self.assertEqual(status, 1)
+        self.assertTrue(any("先重审74页" in e and "不能按旧标准继续返修" in e for e in result["errors"]))
+        self.assertTrue(any("current-coordinator" in e for e in result["errors"]))
+        archive.assert_not_called()
+
+    def test_rereview_hold_requires_readable_evidence_inside_this_worktree(self):
+        hold, request, _ = self.rereview_hold(confirmed=True)
+        confirmation = hold["confirmed_blocking"]["page"]
+        for evidence in ("missing.json", "", str(self.root.parent / "outside.json")):
+            with self.subTest(evidence=evidence):
+                confirmation["evidence"] = evidence
+                self.assertTrue(gate.reader_impact_rereview_gate(self.root, self.data, "page", request))
+
+    def test_rereview_hold_rejects_old_partial_unopened_or_nonblocking_evidence(self):
+        _, request, report = self.rereview_hold(confirmed=True)
+        changes = ({"policy_version": "old-policy"}, {"image_version": "v1"}, {"image_sha256": "old-pixels"},
+                   {"opened_image": False}, {"outcome": "pass"}, {"checked_categories": ["exact_text"]},
+                   {"issues": [{"severity": "advisory", "reader_impact": "装饰差异不影响阅读"}]},
+                   {"issues": [{"reader_impact": "没有明确分级"}]}, {"image_id": "another-page"})
+        for change in changes:
+            with self.subTest(change=change):
+                (self.root / "blocking-review.json").write_text(json.dumps({**report, **change}), encoding="utf-8")
+                self.assertTrue(gate.reader_impact_rereview_gate(self.root, self.data, "page", request))
+
+    def test_rereview_hold_accepts_real_blocker_or_blocking_uncertainty_only_for_matching_request(self):
+        hold, request, report = self.rereview_hold(confirmed=True)
+        self.assertEqual(gate.reader_impact_rereview_gate(self.root, self.data, "page", request), [])
+        report.update(outcome="uncertain", issues=[])
+        report["challenge_checks"][0]["result"] = "uncertain"
+        (self.root / "blocking-review.json").write_text(json.dumps(report), encoding="utf-8")
+        self.assertEqual(gate.reader_impact_rereview_gate(self.root, self.data, "page", request), [])
+        original = copy.deepcopy(request)
+        for change in ({"policy_version": "old-policy"}, {"prompt_change": {"input_version": "v1",
+                            "input_sha256": self.image["identity"]["sha256"]}},
+                       {"prompt_change": {"input_version": "v2", "input_sha256": "other-pixels"}}):
+            with self.subTest(change=change):
+                self.assertTrue(gate.reader_impact_rereview_gate(self.root, self.data, "page", {**original, **change}))
+        hold["confirmed_blocking"]["page"]["image_version"] = "v1"
+        self.assertTrue(gate.reader_impact_rereview_gate(self.root, self.data, "page", request))
+
+    def test_rereview_hold_leaves_original_archive_and_inflight_gates_in_force(self):
+        _, request, _ = self.rereview_hold(confirmed=True)
+        status, result, archive = self.prompt_cli(request, archive_errors=["原有在途或预算条件未满足"])
+        self.assertEqual(status, 1)
+        self.assertEqual(result["errors"], ["原有在途或预算条件未满足"])
+        archive.assert_called_once()
+        self.assertEqual(archive.call_args.kwargs["candidate"], request)
+        self.assertEqual(archive.call_args.kwargs["view"], "work")
+
+    def test_rereview_hold_does_not_block_prompt_readback_or_terminal_archive_audit(self):
+        _, request, _ = self.rereview_hold()
+        status, result, archive = self.prompt_cli(request, reread=True)
+        self.assertEqual(status, 0)
+        self.assertTrue(result["original_archive_gate"])
+        archive.assert_called_once()
+        self.assertIsNone(archive.call_args.kwargs["candidate"])
+        self.assertEqual(archive.call_args.kwargs["view"], "remote")
 
 
 if __name__ == "__main__":

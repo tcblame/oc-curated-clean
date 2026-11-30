@@ -1007,6 +1007,61 @@ def staged_gate(data: dict, root: Path) -> list[str]:
     return errors
 
 
+def reader_impact_rereview_gate(root: Path, data: dict, image_id: str, request: dict) -> list[str]:
+    hold = data.get("review_policy", {}).get("reader_impact_rereview")
+    if hold is None:
+        return []
+    if not isinstance(hold, dict):
+        return ["用户已要求先重审74页，不能按旧标准继续返修；重审协调登记须为对象"]
+
+    def deny(reason):
+        owner = hold.get("owner_thread_id") or "未登记"
+        return [f"用户已要求先重审74页，不能按旧标准继续返修；协调会话 {owner}：{reason}"]
+
+    if hold.get("status") == "complete":
+        return []
+    if not isinstance(hold.get("page_ids"), list):
+        return deny("缺少明确的待重审图位范围")
+    if image_id not in hold["page_ids"]:
+        return []
+    if (hold.get("policy_version") != READER_IMPACT_POLICY
+            or hold.get("status") not in ("reviewing", "confirming", "repairing")
+            or not hold.get("authorization_evidence")):
+        return deny("缺少有效的新尺度重审协调登记")
+    image = next((i for i in data.get("images", []) if i.get("image_id") == image_id), None)
+    confirmed = hold.get("confirmed_blocking")
+    blocking = confirmed.get(image_id) if isinstance(confirmed, dict) else None
+    if not image or not isinstance(blocking, dict):
+        return deny("该图尚无新尺度当版实读确认的阻断问题，暂不允许新生图")
+    identity = image.get("version"), (image.get("identity") or {}).get("sha256")
+    if not all(identity) or (blocking.get("image_version"), blocking.get("image_sha256")) != identity:
+        return deny("阻断问题确认未绑定当前图片版本及身份")
+    evidence = blocking.get("evidence")
+    if not isinstance(evidence, str) or not evidence.strip():
+        return deny("缺少本工作树内实际新尺度完整审核证据")
+    path = (root / evidence).resolve()
+    if not path.is_relative_to(root.resolve()) or not path.is_file():
+        return deny("新尺度审核证据必须在本工作树内真实可读")
+    try:
+        review = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeError):
+        return deny("无法读取实际新尺度审核JSON证据")
+    if (not isinstance(review, dict) or review.get("image_id") != image_id
+            or review.get("policy_version") != READER_IMPACT_POLICY or review.get("opened_image") is not True
+            or (review.get("image_version"), review.get("image_sha256")) != identity
+            or review.get("outcome") not in ("fail", "uncertain") or critical_review_errors(review)):
+        return deny("证据不是当前图片的新尺度完整实际未通过审核")
+    if not (any(issue.get("severity") == "blocking" for issue in review["issues"])
+            or any(check.get("severity") == "blocking" and check.get("result") in {"fail", "uncertain"}
+                   for check in review["challenge_checks"])):
+        return deny("实际审核只有非阻断问题，不能据此继续返修")
+    change = request.get("prompt_change")
+    if (request.get("policy_version") != READER_IMPACT_POLICY or not isinstance(change, dict)
+            or (change.get("input_version"), change.get("input_sha256")) != identity):
+        return deny("拟发请求须采用新尺度，并与实读证据的输入版本及身份一致")
+    return []
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
@@ -1038,10 +1093,13 @@ def main(argv=None) -> int:
                 request = json.loads(args.request.read_text(encoding="utf-8")) if args.gate == "prompt-plan" else None
                 if args.gate == "prompt-plan" and not isinstance(request, dict):
                     raise ValueError("拟发请求须为 JSON 对象")
-                extra, detail = prompt_archive_gate(ROOT, data, view="work" if args.gate == "prompt-plan" else "remote",
-                    image_id=args.image, story_id=args.story, started_at=args.started_at,
-                    local_facts=args.local_facts, candidate=request)
-                errors.extend(extra)
+                if args.gate == "prompt-plan":
+                    errors.extend(reader_impact_rereview_gate(ROOT, data, args.image, request))
+                if not errors:
+                    extra, detail = prompt_archive_gate(ROOT, data, view="work" if args.gate == "prompt-plan" else "remote",
+                        image_id=args.image, story_id=args.story, started_at=args.started_at,
+                        local_facts=args.local_facts, candidate=request)
+                    errors.extend(extra)
             except (OSError, ValueError) as exc:
                 errors.append(f"无法读取拟发请求：{exc}")
     elif data.get("daily_production_policy", {}).get("prompt_archive") and (
