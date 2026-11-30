@@ -40,6 +40,12 @@ class VisualContextTest(unittest.TestCase):
         record = guard.project_context(self.file)
         self.assertEqual((record.clean_anchor, record.images, record.image_bytes), ("before", 1, 128))
 
+    def test_structured_tool_metadata_does_not_hide_nested_image(self):
+        metadata = {"type": {"format": "tool-metadata"}, "values": [image_record()["payload"]]}
+        self.write(completed("before"), {"type": "response_item", "payload": metadata})
+        record = guard.read_context(self.file)
+        self.assertEqual((record.clean_anchor, record.images, record.image_bytes), ("before", 1, 128))
+
     def test_first_turn_image_asks_and_does_not_start_server(self):
         self.write(image_record(), completed("first"))
         with patch.object(guard, "AppServer") as server, contextlib.redirect_stdout(io.StringIO()) as output:

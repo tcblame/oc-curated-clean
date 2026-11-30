@@ -34,7 +34,9 @@ HANDOFF_GUIDE = (
 def image_stats(value):
     if isinstance(value, dict):
         kind = value.get("type")
-        if kind in IMAGE_TYPES or kind == "image_generation_call" and value.get("result"):
+        if isinstance(kind, str) and (
+            kind in IMAGE_TYPES or kind == "image_generation_call" and value.get("result")
+        ):
             raw = value.get("image_url") or value.get("url") or value.get("data") or value.get("result")
             if isinstance(raw, dict):
                 raw = raw.get("url") or raw.get("image_url")
