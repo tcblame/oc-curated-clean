@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T10:03:23+08:00",
+  "updated_at": "2026-11-30T10:06:46+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -8783,7 +8783,7 @@
       "version": "v006",
       "path": null,
       "main_review": null,
-      "state": "next_day_repair_output_waiting_batch_rereview",
+      "state": "next_day_full_review_pass_pending_confirmation",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -10252,6 +10252,108 @@
             "images": 1,
             "encoded_bytes": 3177084
           }
+        },
+        {
+          "image_id": "DS20261126-01-P01",
+          "image_version": "v014",
+          "image_sha256": "fcbbf4b2407cd9f636075e83404ed054645cd3d8a899575b380724a628c83898",
+          "input_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P01/v014/模型原图/openai-4k-01.png",
+          "batch_id": "DS20261126-01-P01-PRESENTATION-20261130A",
+          "batch_round_id": "WB-20261130-NEXT-DAY-R02",
+          "round": 2,
+          "reviewer": "/root/new_shirt01_r02",
+          "context_id": "01a22a31-7bbc-7a51-a900-d2aa7aa0f158",
+          "context_mode": "fresh_subagent",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            "identity_outfit｜P1 未央的金色小星夹、琥珀眼和头顶束起的墨黑长马尾可辨，穿藏蓝校服与直筒裤。周荞为灰紫齐下颌短波波、藏蓝短外套和灰蓝格裙，前后各鞋袜与本人相连。P2 特写保留未央的眼色、头顶束根、小星夹和校服立领，白衫与外套分层。P3 两人发型、五官与领结校服延续。P4 两人全身，未央黑低帮鞋配两只白袜，周荞灰低帮帆布鞋配两只白袜。",
+            "anatomy_position｜P1 未央在桌侧蹲下，一手把独立白衫从左下桌洞抽出，袖口自然垂下；周荞靠门框。P2 一手从下方托衫，另一手指尖张开并悬在扣线外。P3 未央抓住白料展示斜奶茶印，周荞俯身朝印迹看，两只手搭桌缘。P4 周荞先跨出门槛，未央随后，左臂夹住折成矩形的白衫，右手提住深蓝书包肩带，两人两脚均入画。",
+            "exact_text｜P1 依次为「走不走？」「等会儿，我袖口要起义。」；P2「得借针线。」；P3 依次为「你昨天不是还拿它擦奶茶吗？」「那是袖子，这是袖口，两个部门。」「我看是同一个公司。」。P4 无文字，无新增可读招牌或旁白。",
+            "balloons_reading｜P1 的高位泡落在周荞头旁，较低的左泡尾巴落在未央头旁；P2 唯一一泡指向未央；P3 的右上、左中、右下三泡分别指向周荞、未央、周荞的可见头部附近。P4 保持静默。",
+            "continuity_regression｜四格读序明确，从桌洞抽出白衫、观察悬扣、展示奶茶印、携带白衫出门。P1–P3 的浅米扣、白袖口和藏蓝校服各归原位，P4 白衫独立于穿着和书包。两人的发型、服装配色及教室门口空间连续。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "P2 张开的手是否实际仍接触扣线？",
+              "location": "P2 x834–1007, y313–557",
+              "observation": "空手的拇指与食指之间和指尖外侧均是可见留白。手在扣线的上方，扣线只在袖口下缘和扣子上方可见。",
+              "result": "pass"
+            },
+            {
+              "question": "P3 第三泡尾巴是否误指未央，或与第二泡失去读序？",
+              "location": "P3 x107–488, y782–1351",
+              "observation": "右上泡尾指周荞头顶，左中泡尾指未央下侧发边，右下泡尾从泡上沿探向周荞下颌和发边。三泡泡体高低顺序明确。",
+              "result": "pass"
+            },
+            {
+              "question": "P4 门槛、两人各两只鞋袜与持物手能否同时辨认？",
+              "location": "P4 x578–1009, y1014–1500",
+              "observation": "周荞双足均已到走廊，未央后脚仍在门槛附近。未央两只黑鞋配白袜，周荞两只灰鞋配白袜，四只鞋皆完整见于框内。未央左臂夹持的白布包露出平整长面和折层，右手正握肩带。",
+              "result": "pass"
+            }
+          ],
+          "independent_check_results": [
+            {
+              "check": 1,
+              "location": "P2 x588–1007, y313–658",
+              "observation": "画面左下方的手掌从下往上托住独立白衫，右侧悬空手呈张开的指形。指尖与扣线上下分离，线无延续到手指，静帧能读出已松开的状态。",
+              "result": "pass"
+            },
+            {
+              "check": 2,
+              "location": "P2 x854–898, y501–559",
+              "observation": "浅米色四孔扣位于白袖口下缘内侧，两道短线从折边相邻但分开的点向下连到扣上，线的弯曲和两端均可辨。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass",
+          "issues": [],
+          "prompt_issue_results": {
+            "DS20261126-01-P01-v013-20261130-R01-01": {
+              "location": "P2 x588–1007, y313–658",
+              "observation": "画面左下方的手掌从下往上托住独立白衫，右侧悬空手呈张开的指形。指尖与扣线上下分离，线无延续到手指，静帧能读出已松开的状态。",
+              "result": "resolved",
+              "verified_version": "v014",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P01_审核.json"
+            },
+            "DS20261126-01-P01-v013-20261130-R01-02": {
+              "location": "P2 x854–898, y501–559",
+              "observation": "浅米色四孔扣位于白袖口下缘内侧，两道短线从折边相邻但分开的点向下连到扣上，线的弯曲和两端均可辨。",
+              "result": "resolved",
+              "verified_version": "v014",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P01_审核.json"
+            }
+          },
+          "reviewer_role": "independent_reviewer",
+          "opened_image": true,
+          "read_started_at": "2026-11-30T02:03:51.219Z",
+          "read_completed_at": "2026-11-30T02:03:51.775Z",
+          "opened_at": "2026-11-30T02:03:51.219Z",
+          "reviewed_at": "2026-11-30T02:03:51.775Z",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "anatomy_position",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P01_审核.json",
+          "issue_ids": [],
+          "context_evidence": "/mnt/c/Users/15875/.codex/sessions/2026/11/30/rollout-2026-11-30T10-03-35-01a22a31-7bbc-7a51-a900-d2aa7aa0f158.jsonl#L1",
+          "read_tool_evidence": {
+            "call_id": "call_613c651608894983a1b9be3444515d76",
+            "tool_call_line": 21,
+            "image_output_line": 24,
+            "images": 1,
+            "encoded_bytes": 3065500
+          }
         }
       ],
       "dot_repairs": [
@@ -10542,9 +10644,22 @@
           ],
           "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-01-P01_审核.json",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P01_v014_attempt14_原生回执.json"
+        },
+        {
+          "batch_id": "DS20261126-01-P01-PRESENTATION-20261130A",
+          "round": 2,
+          "input_version": "v014",
+          "input_sha256": "fcbbf4b2407cd9f636075e83404ed054645cd3d8a899575b380724a628c83898",
+          "output_version": "v014",
+          "output_sha256": "fcbbf4b2407cd9f636075e83404ed054645cd3d8a899575b380724a628c83898",
+          "action": "no_repair_needed",
+          "addressed_issue_ids": [],
+          "completed_at": "2026-11-30T10:06:45+08:00",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P01_审核.json",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P01_审核.json"
         }
       ],
-      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
+      "next_action": "当前版本保留，等待下一轮同版确认。",
       "budget_id": "DS20261126-01-P01",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -10624,14 +10739,15 @@
       },
       "budget_scope": "image",
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P01_v014_attempt14_原生回执.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P01_审核.json",
         "image_id": "DS20261126-01-P01",
         "image_version": "v014",
         "image_sha256": "fcbbf4b2407cd9f636075e83404ed054645cd3d8a899575b380724a628c83898",
         "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P01/v014/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+        "candidate_state": "next_day_full_review_pass_pending_confirmation",
         "scope": "unpublished next-day candidate",
-        "repair_round": 1
+        "review_round": 2,
+        "review_outcome": "pass"
       },
       "presentation_iteration_history": [
         {
@@ -10739,6 +10855,16 @@
           "scope": "unpublished next-day candidate",
           "review_round": 1,
           "review_outcome": "uncertain"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P01_v014_attempt14_原生回执.json",
+          "image_id": "DS20261126-01-P01",
+          "image_version": "v014",
+          "image_sha256": "fcbbf4b2407cd9f636075e83404ed054645cd3d8a899575b380724a628c83898",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P01/v014/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+          "scope": "unpublished next-day candidate",
+          "repair_round": 1
         }
       ]
     },
@@ -10750,7 +10876,7 @@
       "version": "v002",
       "path": null,
       "main_review": null,
-      "state": "next_day_repair_output_waiting_batch_rereview",
+      "state": "next_day_full_review_pass_pending_confirmation",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -11655,6 +11781,128 @@
             "images": 1,
             "encoded_bytes": 3361932
           }
+        },
+        {
+          "image_id": "DS20261126-01-P02",
+          "image_version": "v006",
+          "image_sha256": "af295bc60e563df4e20672c8adf48ae4bc770e29b2e1991acca0e4595b591f5e",
+          "input_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P02/v006/模型原图/openai-4k-01.png",
+          "batch_id": "DS20261126-01-P02-PRESENTATION-20261130A",
+          "batch_round_id": "WB-20261130-NEXT-DAY-R02",
+          "round": 2,
+          "reviewer": "/root/new_shirt02_r02",
+          "context_id": "01a22a31-a513-77a2-b96a-6e1ae6bb8ae0",
+          "context_mode": "fresh_subagent",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            {
+              "panel": 1,
+              "identity_outfit": "右侧未央的琥珀眼、金色星夹与黑高马尾可见，穿藏蓝制服，白衬衫独立抱在臂弯。周荞为灰紫下颌短波波，穿深蓝外套和灰蓝格裙。阿姨为独立脸型与棕色短发，灰蓝围裙与米灰圆领衫可见。柜台及画框遮挡人物鞋袜及其他下身细节。",
+              "anatomy_position": "阿姨一手在透明别针盒边，周荞以拇指和食指捏起一枚闭合金属别针；未央抱住独立白衬衫。三人的可见手臂与道具对应。",
+              "exact_text": "对白为「针没有，别针管够。」「这个会勾线，不行。」，字与标点匹配。上沿另有「学校小卖部」招牌。",
+              "balloons_reading": "左上阿姨对白先读，下一泡指向周荞短波波上方。两尾可区分，泡框无重叠。",
+              "continuity_regression": "透明别针盒、阿姨围裙、学生制服及白衬衫均可与 P2 辨认对应。"
+            },
+            {
+              "panel": 2,
+              "identity_outfit": "左侧阿姨的棕短发、米灰衫与灰蓝围裙延续；两学生回头露出周荞灰紫短发、灰蓝格裙及未央琥珀眼、星夹黑高马尾和藏蓝直筒裤。低处由裁框或台面遮挡。",
+              "anatomy_position": "阿姨一手收持透明盒，另一手食指伸向背景楼梯；两学生身体背向阿姨、头转回看，未央臂弯仍持白衬衫。",
+              "exact_text": "「你们小姑娘就是讲究。」「缝纫教室有吧？三楼最里头。」字与标点匹配。",
+              "balloons_reading": "两泡上下排列，双尾分别落在阿姨左上和额前一侧。",
+              "continuity_regression": "阿姨手中的透明长方盒与 P1 柜台盒对应；白衬衫袖口、学生衣着连续。深处楼梯与随后到教室的叙事衔接成立。"
+            },
+            {
+              "panel": 3,
+              "identity_outfit": "未央有金星夹、黑高马尾和藏蓝校服直筒裤，双白短袜与黑低帮鞋可见；周荞灰紫短波波、深蓝外套、格裙、双白袜与浅灰低帮帆布鞋可见。",
+              "anatomy_position": "未央食指停在玻璃外，指尖对着室内粉色线轴区域。周荞左右鞋都完整入画，靠右后脚的鞋尖及前掌朝地，后跟抬起，靠左前脚承重。",
+              "exact_text": "「那个能用吗？」「线轴是线轴，针呢？你拿线轴捅扣子眼？」字与标点匹配。玻璃门上部另有「缝纫教室」招牌。",
+              "balloons_reading": "第一泡较低边的尾指向左侧未央发顶，第二泡尾指向周荞发顶。不过右边长对白气泡的顶缘比左泡更高，左右位置与常规 2×2 格内从左至右顺序仍给出第一句后第二句。",
+              "continuity_regression": "白衬衫仍单独在未央臂弯。左侧有锁门、透过玻璃可见粉线轴，二者均可在 P4 同侧辨认。"
+            },
+            {
+              "panel": 4,
+              "identity_outfit": "未央以侧后姿势呈现金星夹、头顶束根及黑高马尾，穿藏蓝直筒裤、双白袜及黑低帮鞋。周荞沿用灰紫下颌短发、深蓝外套、灰蓝格裙、白袜和浅灰鞋。白衬衫仍为臂弯道具。",
+              "anatomy_position": "右开口有竖向门柱、上楣和横跨开口的门槛，周荞在先，一脚在门槛处、另一脚抬起，未央在后方迈步。",
+              "exact_text": "「你说话能不能别这么有画面。」「那走，校门口何姐裁缝铺。」字与标点匹配。",
+              "balloons_reading": "左泡尾在未央头发上方，右泡尾在周荞头部上方，两人归属清楚。右泡顶缘略高，紧靠横向开口上方，两泡主体同一高度带，左向右读的视觉路线清楚。",
+              "continuity_regression": "P3 的左侧锁与玻璃内粉线轴在 P4 的左边缘仍可辨认；两学生由停步查看转为周荞先跨、未央跟进。右袖边短松线吊着小圆扣。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "右袖扣是否实际可沿线追到织物，而非仅在袖口附近漂浮？",
+              "location": "P4 未央臂弯白衬衫袖口 [704,1157,752,1200] 及紧邻下方的小圆扣",
+              "observation": "白袖口卷边近下缘可见深色起点，短松线弯垂到小圆扣上缘，能辨认两端。",
+              "result": "pass"
+            },
+            {
+              "question": "周荞的鞋是否完整入框，且后脚前掌贴地、后跟抬起？",
+              "location": "P3 右下周荞双足约 [334,1375,468,1495]",
+              "observation": "左侧鞋近水平贴地，右侧鞋跟明显朝上，后脚前掌落在地板线上，两鞋轮廓均在框内。",
+              "result": "pass"
+            },
+            {
+              "question": "八句对白是否逐字保真，场景内招牌是否干扰对白？",
+              "location": "P1 上沿店招、P3 门上教室标牌及全页八句对白",
+              "observation": "八句对白与给定字句、标点相同。P1「学校小卖部」和 P3「缝纫教室」是与各自场景一致的背景标牌，均在泡框外，与气泡文字不重叠。验收没有指定须逐字复现的招牌。",
+              "result": "pass"
+            },
+            {
+              "question": "跨门是否确有门槛，P3 的锁门是否仍然锁住且与跨过的开口分开？",
+              "location": "P4 左锁门及右开口下方",
+              "observation": "左缘为带黄铜挂锁的玻璃门，内侧仍可见粉线轴；右侧另有木门柱和横向门槛，周荞领先，未央跟在后方。",
+              "result": "pass"
+            }
+          ],
+          "independent_check_results": [
+            {
+              "check": 1,
+              "location": "P4 未央臂弯白衬衫袖口 [704,1157,752,1200] 及紧邻下方的小圆扣",
+              "observation": "短而弯松的深色线从白袖口卷边垂到小圆扣上沿；可追认织物端与扣端。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "pass",
+          "issues": [],
+          "prompt_issue_results": {
+            "DS20261126-01-P02-v005-20261130-R01-01": {
+              "location": "P4 未央臂弯白衬衫袖口 [704,1157,752,1200] 及紧邻下方的小圆扣",
+              "observation": "短而弯松的深色线从白袖口卷边垂到小圆扣上沿；可追认织物端与扣端。",
+              "result": "resolved",
+              "verified_version": "v006",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P02_审核.json"
+            }
+          },
+          "reviewer_role": "independent_reviewer",
+          "opened_image": true,
+          "read_started_at": "2026-11-30T02:04:00.291Z",
+          "read_completed_at": "2026-11-30T02:04:00.849Z",
+          "opened_at": "2026-11-30T02:04:00.291Z",
+          "reviewed_at": "2026-11-30T02:04:00.849Z",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "anatomy_position",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P02_审核.json",
+          "issue_ids": [],
+          "context_evidence": "/mnt/c/Users/15875/.codex/sessions/2026/11/30/rollout-2026-11-30T10-03-46-01a22a31-a513-77a2-b96a-6e1ae6bb8ae0.jsonl#L1",
+          "read_tool_evidence": {
+            "call_id": "call_e432112ee0f04f6f9cad1d396726df04",
+            "tool_call_line": 21,
+            "image_output_line": 24,
+            "images": 1,
+            "encoded_bytes": 3180300
+          }
         }
       ],
       "dot_repairs": [
@@ -11829,9 +12077,22 @@
           ],
           "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-01-P02_审核.json",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P02_v006_attempt06_原生回执.json"
+        },
+        {
+          "batch_id": "DS20261126-01-P02-PRESENTATION-20261130A",
+          "round": 2,
+          "input_version": "v006",
+          "input_sha256": "af295bc60e563df4e20672c8adf48ae4bc770e29b2e1991acca0e4595b591f5e",
+          "output_version": "v006",
+          "output_sha256": "af295bc60e563df4e20672c8adf48ae4bc770e29b2e1991acca0e4595b591f5e",
+          "action": "no_repair_needed",
+          "addressed_issue_ids": [],
+          "completed_at": "2026-11-30T10:06:46+08:00",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P02_审核.json",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P02_审核.json"
         }
       ],
-      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
+      "next_action": "当前版本保留，等待下一轮同版确认。",
       "budget_id": "DS20261126-01-P02",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v002",
@@ -11867,14 +12128,15 @@
         "start_image_sha256": "e62b25ab3eb0906ac8f4d45c5589d523410bb205b28de837c4e577509dcde1d4"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P02_v006_attempt06_原生回执.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P02_审核.json",
         "image_id": "DS20261126-01-P02",
         "image_version": "v006",
         "image_sha256": "af295bc60e563df4e20672c8adf48ae4bc770e29b2e1991acca0e4595b591f5e",
         "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P02/v006/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+        "candidate_state": "next_day_full_review_pass_pending_confirmation",
         "scope": "unpublished next-day candidate",
-        "repair_round": 1
+        "review_round": 2,
+        "review_outcome": "pass"
       },
       "review_batch_history": [
         {
@@ -11954,6 +12216,16 @@
           "scope": "unpublished next-day candidate",
           "review_round": 1,
           "review_outcome": "fail"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-01-P02_v006_attempt06_原生回执.json",
+          "image_id": "DS20261126-01-P02",
+          "image_version": "v006",
+          "image_sha256": "af295bc60e563df4e20672c8adf48ae4bc770e29b2e1991acca0e4595b591f5e",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-01-P02/v006/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+          "scope": "unpublished next-day candidate",
+          "repair_round": 1
         }
       ]
     },
@@ -33832,7 +34104,7 @@
       "version": "v006",
       "path": null,
       "main_review": null,
-      "state": "next_day_repair_output_waiting_batch_rereview",
+      "state": "next_day_full_review_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -35268,6 +35540,265 @@
             "images": 1,
             "encoded_bytes": 3080092
           }
+        },
+        {
+          "image_id": "DS20261126-09-P04",
+          "image_version": "v015",
+          "image_sha256": "78c8bfd403ac2bfd19e772f1a73782eba50ffb2a410d0a3ea8cdab2d007adc9f",
+          "input_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-09-P04/v015/模型原图/openai-4k-01.png",
+          "batch_id": "DS20261126-09-P04-PRESENTATION-20261130A",
+          "batch_round_id": "WB-20261130-NEXT-DAY-R02",
+          "round": 2,
+          "reviewer": "/root/new_board04_r02",
+          "context_id": "01a22a31-f134-7781-85ef-e09b142810c2",
+          "context_mode": "fresh_subagent",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            {
+              "category": "identity_outfit",
+              "P1": "未央的琥珀眼、头顶高马尾、金星发夹、米白针织开衫、白衬衫领和藏蓝褶裙可见。程栗为齐颌灰紫波波头、斜刘海和深灰蓝外套。镜头裁切下肢。",
+              "P2": "画面只见两人的手及袖口。左侧深灰蓝校服与程栗一致，右侧米白针织袖与未央一致。",
+              "P3": "未央露出琥珀双眼、高马尾、金星发夹、米白开衫和白领配酒红领结。程栗露出灰紫齐颌波波头、斜刘海和深灰蓝校服。镜头裁切下肢。",
+              "P4": "未央高马尾、金星发夹、米白开衫和藏蓝裙与前格一致。程栗保持灰紫波波头、深灰蓝外套、深灰褶裙和正常头身比例。两人的袜鞋均在画幅外。"
+            },
+            {
+              "category": "anatomy_position",
+              "P1": "未央的右手隔布按在黑板右下角，右竖框与下槽在手旁相交。程栗一手扶摊开的线圈本，一手提起有孔的纸页。",
+              "P2": "纸的两条侧边分别由两人的手捏住，左缘孔列及右下折角清晰。",
+              "P3": "未央握住纸的左缘，程栗食指伸向纸面中下部。读者所见一面没有字，无法从画面确认指尖对应附记哪一行。",
+              "P4": "未央双手，一个按纸、一个按红磁铁。程栗在门边回头，右侧手握垃圾桶提把，桶与人紧邻。磁铁接触纸顶边附近，位于白板面内部。"
+            },
+            {
+              "category": "exact_text",
+              "P1": "无新增标识及对白。",
+              "P2": "从上往下清晰读到『英语练习册P32-P35，明天早读前放讲台。没交的记名字。』和『课代表原话，帮忙抄的，黑板已经被擦了。』。",
+              "P3": "四句字词完整。第1泡的『帮忙抄的』与第4泡的『黑板已经被擦了』外围均为弯双引号  “ ” ；验收要求两处为弯单引号  ‘ ’。",
+              "P4": "四泡分别为『行了。』『行什么行，』『垃圾桶还没倒呢。』『哦对。』，字面和标点与清单一致。"
+            },
+            {
+              "category": "balloons_reading",
+              "P1": "无对白泡。",
+              "P2": "两段都是纸面文字，标题段在上，附记在下。",
+              "P3": "四泡读序从左上、右上、中间至底部。前三泡尾尖先后靠近未央、程栗、未央。末泡尾尖伸向左上方的通知纸，远离右侧的程栗头部。",
+              "P4": "首泡在未央头部上方，第三泡尖角落在程栗头旁。第二泡以两条边构成的短颈连到第三泡，文字各自可辨，第二泡缺独立的指向程栗的尖角。第四泡尖端落到未央针织衣袖后侧，距头部有明显距离。"
+            },
+            {
+              "category": "continuity_regression",
+              "P1": "墨绿黑板、金属下槽、右侧夕阳窗及木质桌面建立教室方位。",
+              "P2": "通知的左孔列和右下折角形成可追踪特征。",
+              "P3": "同样的左孔纸由未央持着，程栗面向纸指点，右侧暖光窗延续。",
+              "P4": "左孔及右下折角在白板通知上再现，左侧绿板下槽和右侧门窗仍可见。抹布留在讲台台面；讲台前面呈连续实木面，没有抽拉构件或打开的抽屉。红磁铁与白板框隔着可见的板面。"
+            }
+          ],
+          "independent_check_results": [
+            {
+              "check": 1,
+              "location": "P3 第1泡与第4泡，约(121,822)及(229,1404)",
+              "observation": "两组实际字符为弯双引号 “ ”。清单在两处均使用弯单引号 ‘ ’。",
+              "result": "fail"
+            },
+            {
+              "check": 2,
+              "location": "P3 第3泡，尾尖约(228,1078)",
+              "observation": "『是你擦的吗？』位于第二泡之下、第四泡之上，尾尖落在未央右侧发梢旁。",
+              "result": "pass"
+            },
+            {
+              "check": 3,
+              "location": "P3 第4泡，尾尖约(223,1330)",
+              "observation": "尾尖伸向左上，覆盖通知纸区域；程栗的头在画面右侧约(400,1115)。",
+              "result": "fail"
+            },
+            {
+              "check": 4,
+              "location": "P4 红磁铁约(720,940)，近侧白板竖框约x=685",
+              "observation": "磁铁压在通知上边附近，磁铁与白板左竖框及上框之间均有可见板面。",
+              "result": "fail"
+            },
+            {
+              "check": 5,
+              "location": "P4 讲台约(520,1320)至(768,1527)",
+              "observation": "紫灰抹布在台面，讲台正面为实木板，画面内看不到拉出的抽屉。",
+              "result": "fail"
+            },
+            {
+              "check": 6,
+              "location": "P4 第二泡与第三泡之间约(913,920)",
+              "observation": "两段文字各自可读，第二泡下沿的短颈直接连到第三泡，没有独立尾尖落程栗头旁。",
+              "result": "fail"
+            },
+            {
+              "check": 7,
+              "location": "P4 第四泡尾尖约(614,1115)",
+              "observation": "尾尖落到未央背后靠肩的米白衣袖区域，头部在更上方。",
+              "result": "fail"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "P2 两段文字是否保持准确身份、标点和读序？",
+              "location": "P2 通知上半与中部",
+              "observation": "页码和标点在上段清楚，附记独立置在分隔线下，文字与验收原文一致。",
+              "result": "pass"
+            },
+            {
+              "question": "P3 第四泡的尖角能否明确把末句交给程栗？",
+              "location": "P3 (223,1330) 至右侧程栗的脸",
+              "observation": "泡尖短且朝纸面左上，程栗的脸位于右上，读者须靠对话内容推断发言人。",
+              "result": "fail"
+            },
+            {
+              "question": "P4 红磁铁是否同时与通知纸上边和白板框相接？",
+              "location": "P4 (720,940)及左侧、上侧框",
+              "observation": "红磁铁与纸上边接触，板框与磁铁之间仍显示出白板面。",
+              "result": "fail"
+            },
+            {
+              "question": "P4 第三泡是否仍可独立归给程栗？",
+              "location": "P4 第三泡下沿约(946,1061)",
+              "observation": "第三泡的独立尾尖贴近程栗头部上方。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "issues": [
+            {
+              "location": "P3 第1泡与第4泡，约(121,822)及(229,1404)",
+              "observation": "两组实际字符为弯双引号 “ ”。清单在两处均使用弯单引号 ‘ ’。",
+              "expected": "两处用与清单逐字一致的弯单引号。",
+              "issue_family": "exact_text",
+              "judgment": "fail",
+              "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-01"
+            },
+            {
+              "location": "P3 第4泡，尾尖约(223,1330)",
+              "observation": "尾尖伸向左上，覆盖通知纸区域；程栗的头在画面右侧约(400,1115)。",
+              "expected": "尾尖落程栗头旁。",
+              "issue_family": "balloons_reading",
+              "judgment": "fail",
+              "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-03"
+            },
+            {
+              "location": "P4 红磁铁约(720,940)，近侧白板竖框约x=685",
+              "observation": "磁铁压在通知上边附近，磁铁与白板左竖框及上框之间均有可见板面。",
+              "expected": "同一磁铁压住纸上缘，同时接触白板框。",
+              "issue_family": "anatomy_position",
+              "judgment": "fail",
+              "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-04"
+            },
+            {
+              "location": "P4 讲台约(520,1320)至(768,1527)",
+              "observation": "紫灰抹布在台面，讲台正面为实木板，画面内看不到拉出的抽屉。",
+              "expected": "台面保留抹布，明确呈现敞开的抽屉。",
+              "issue_family": "anatomy_position",
+              "judgment": "fail",
+              "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-05"
+            },
+            {
+              "location": "P4 第二泡与第三泡之间约(913,920)",
+              "observation": "两段文字各自可读，第二泡下沿的短颈直接连到第三泡，没有独立尾尖落程栗头旁。",
+              "expected": "第2泡有尾尖落程栗头旁，保留两条各自可读。",
+              "issue_family": "balloons_reading",
+              "judgment": "fail",
+              "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-06"
+            },
+            {
+              "location": "P4 第四泡尾尖约(614,1115)",
+              "observation": "尾尖落到未央背后靠肩的米白衣袖区域，头部在更上方。",
+              "expected": "尾尖到未央头部旁。",
+              "issue_family": "balloons_reading",
+              "judgment": "fail",
+              "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-07"
+            }
+          ],
+          "prompt_issue_results": {
+            "DS20261126-09-P04-v014-20261130-R01-01": {
+              "location": "P3 第1泡与第4泡，约(121,822)及(229,1404)",
+              "observation": "两组实际字符为弯双引号 “ ”。清单在两处均使用弯单引号 ‘ ’。",
+              "result": "still_present",
+              "verified_version": "v015",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+            },
+            "DS20261126-09-P04-v014-20261130-R01-02": {
+              "location": "P3 第3泡，尾尖约(228,1078)",
+              "observation": "『是你擦的吗？』位于第二泡之下、第四泡之上，尾尖落在未央右侧发梢旁。",
+              "result": "resolved",
+              "verified_version": "v015",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+            },
+            "DS20261126-09-P04-v014-20261130-R01-03": {
+              "location": "P3 第4泡，尾尖约(223,1330)",
+              "observation": "尾尖伸向左上，覆盖通知纸区域；程栗的头在画面右侧约(400,1115)。",
+              "result": "still_present",
+              "verified_version": "v015",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+            },
+            "DS20261126-09-P04-v014-20261130-R01-04": {
+              "location": "P4 红磁铁约(720,940)，近侧白板竖框约x=685",
+              "observation": "磁铁压在通知上边附近，磁铁与白板左竖框及上框之间均有可见板面。",
+              "result": "still_present",
+              "verified_version": "v015",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+            },
+            "DS20261126-09-P04-v014-20261130-R01-05": {
+              "location": "P4 讲台约(520,1320)至(768,1527)",
+              "observation": "紫灰抹布在台面，讲台正面为实木板，画面内看不到拉出的抽屉。",
+              "result": "still_present",
+              "verified_version": "v015",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+            },
+            "DS20261126-09-P04-v014-20261130-R01-06": {
+              "location": "P4 第二泡与第三泡之间约(913,920)",
+              "observation": "两段文字各自可读，第二泡下沿的短颈直接连到第三泡，没有独立尾尖落程栗头旁。",
+              "result": "still_present",
+              "verified_version": "v015",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+            },
+            "DS20261126-09-P04-v014-20261130-R01-07": {
+              "location": "P4 第四泡尾尖约(614,1115)",
+              "observation": "尾尖落到未央背后靠肩的米白衣袖区域，头部在更上方。",
+              "result": "still_present",
+              "verified_version": "v015",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+            }
+          },
+          "reviewer_role": "independent_reviewer",
+          "opened_image": true,
+          "read_started_at": "2026-11-30T02:04:23.135Z",
+          "read_completed_at": "2026-11-30T02:04:23.532Z",
+          "opened_at": "2026-11-30T02:04:23.135Z",
+          "reviewed_at": "2026-11-30T02:04:23.532Z",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "anatomy_position",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json",
+          "issue_ids": [
+            "DS20261126-09-P04-v015-20261130-R02-01",
+            "DS20261126-09-P04-v015-20261130-R02-02",
+            "DS20261126-09-P04-v015-20261130-R02-03",
+            "DS20261126-09-P04-v015-20261130-R02-04",
+            "DS20261126-09-P04-v015-20261130-R02-05",
+            "DS20261126-09-P04-v015-20261130-R02-06"
+          ],
+          "context_evidence": "/mnt/c/Users/15875/.codex/sessions/2026/11/30/rollout-2026-11-30T10-04-05-01a22a31-f134-7781-85ef-e09b142810c2.jsonl#L1",
+          "read_tool_evidence": {
+            "call_id": "call_1b536835f0fa435d89df26a1d67bde78",
+            "tool_call_line": 23,
+            "image_output_line": 26,
+            "images": 1,
+            "encoded_bytes": 3066252
+          }
         }
       ],
       "dot_repairs": [
@@ -35574,7 +36105,7 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-09-P04_v015_attempt15_原生回执.json"
         }
       ],
-      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
+      "next_action": "本轮整批实读完成后按问题位置统一返修。",
       "budget_id": "DS20261126-09-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
       "width": 1108,
@@ -35637,14 +36168,15 @@
       },
       "budget_scope": "image",
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-09-P04_v015_attempt15_原生回执.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json",
         "image_id": "DS20261126-09-P04",
         "image_version": "v015",
         "image_sha256": "78c8bfd403ac2bfd19e772f1a73782eba50ffb2a410d0a3ea8cdab2d007adc9f",
         "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-09-P04/v015/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+        "candidate_state": "next_day_full_review_waiting_batch_repair",
         "scope": "unpublished next-day candidate",
-        "repair_round": 1
+        "review_round": 2,
+        "review_outcome": "fail"
       },
       "presentation_iteration_history": [
         {
@@ -35753,6 +36285,16 @@
           "scope": "unpublished next-day candidate",
           "review_round": 1,
           "review_outcome": "fail"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-09-P04_v015_attempt15_原生回执.json",
+          "image_id": "DS20261126-09-P04",
+          "image_version": "v015",
+          "image_sha256": "78c8bfd403ac2bfd19e772f1a73782eba50ffb2a410d0a3ea8cdab2d007adc9f",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-09-P04/v015/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+          "scope": "unpublished next-day candidate",
+          "repair_round": 1
         }
       ]
     },
@@ -99238,7 +99780,7 @@
         "bytes": 1717041,
         "sha256": "120ff62603d6a70a33ea29ca8c683afa6613d6be6cd3072e14b8b9c383de3e89"
       },
-      "state": "next_day_repair_output_waiting_batch_rereview",
+      "state": "next_day_full_review_waiting_batch_repair",
       "release_eligible": false,
       "main_review": null,
       "budget_id": "DS20261126-04-PARCEL-INTERIOR",
@@ -100547,6 +101089,139 @@
             "images": 1,
             "encoded_bytes": 2311576
           }
+        },
+        {
+          "image_id": "DS20261126-04-PARCEL-INTERIOR",
+          "image_version": "v016",
+          "image_sha256": "0db3911155b4eac97b85844e731f0fb1c0fb55986387e537cb2170eeb482d41b",
+          "input_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-PARCEL-INTERIOR/v016/模型原图/openai-4k-01.png",
+          "batch_id": "DS20261126-04-PARCEL-INTERIOR-PRESENTATION-20261130A",
+          "batch_round_id": "WB-20261130-NEXT-DAY-R02",
+          "round": 2,
+          "reviewer": "/root/new_parcel_r02",
+          "context_id": "01a22a31-cb44-71a0-9032-766c4d3129e4",
+          "context_mode": "fresh_subagent",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": {
+            "identity_outfit": "从室内入口、工作区和顾客走道到玻璃门窗外可见区域，均未见人物或衣物。",
+            "anatomy_position": "空景没有人体、肢体或人物占位。由门口进入的前景地面连续开敞，通至柜前。",
+            "exact_text": "全图无字。玻璃、柜体、金属架、后架纸盒与电脑屏幕上均无可辨文字。",
+            "balloons_reading": "单幅连续画面，无分格、对话气泡、旁白框或需排序的元素。",
+            "continuity_regression": "玻璃门和固定窗由实体墙垛分隔，窗下木台为空。画左后两层矮架独立空置，独立电脑台位于同侧更深处，屏幕斜朝右侧工作区。后墙高处小监控及远端高架的四个纸箱可见。柜面为空且无分隔。前柜画左端板完整可见，前沿从左下向右上，近远关系与指定方向相反。电脑台与前柜是否近似垂直也无法确认。"
+          },
+          "challenge_checks": [
+            {
+              "question": "从画右近处向画左深处，前柜两端的实际近远关系是否符合指定方向？",
+              "location": "前柜两端及前沿，约 x638–1295、y373–745",
+              "observation": "左端板露出完整外侧，左近角底边降至约 y745。前脸上沿自左端约 y461 升至右端约 y399，右端收向深处，只见前脸与台面。",
+              "result": "fail"
+            },
+            {
+              "question": "窗下台、矮架及深处电脑台是否能凭边界和立脚分辨为独立物件？",
+              "location": "画左固定窗和工作区，约 x307–656、y235–522",
+              "observation": "窗下木台沿墙收尾；矮架有两层白色置物面与独立支脚；后方木台的台面、底柜及显示器各自可辨。",
+              "result": "pass"
+            },
+            {
+              "question": "顾客能否由入口直接到达敞开的柜前？",
+              "location": "前景从左侧门槛至柜体前侧，约 x210–1150、y530–864",
+              "observation": "入口内侧地面贯通至柜前，路径上无家具或堆放物。腰高台面无遮挡、无隔板。",
+              "result": "pass"
+            }
+          ],
+          "independent_check_results": [
+            {
+              "check": 1,
+              "location": "画右为空墙与地面。画左后靠窗约 x442–586、y358–522 为矮架。",
+              "observation": "可辨上下两层和独立支脚。矮架在店员朝向顾客时的右手侧。",
+              "result": "pass"
+            },
+            {
+              "check": 2,
+              "location": "电脑台实际在画左深处，约 x530–657、y235–455；前柜约 x633–1295、y372–745。",
+              "observation": "电脑台独立，位于矮架同侧的更深处，屏幕面斜朝画右柜后区域。电脑台的较长可见边与前柜长沿在画面中均大致沿横向延伸，无法从桌体判断两台近似垂直。",
+              "result": "uncertain"
+            },
+            {
+              "check": 3,
+              "location": "画左矮架约 x442–586、y358–522；远端后墙高架约 x733–1080、y121–399。",
+              "observation": "独立两层矮架为空。后墙高架上共四个纸盒，未见字样；窗台、前柜和入口通路无盒。",
+              "result": "pass"
+            }
+          ],
+          "outcome": "fail",
+          "issues": [
+            {
+              "location": "前柜全段，约 x633–1295、y372–745",
+              "observation": "画左端板为近侧可见端，画右端沿长边收向深处。柜沿的透视方向与验收相反。",
+              "expected": "前柜画右端应是近端，沿柜体向画左深处收远。",
+              "issue_family": "continuity_regression"
+            },
+            {
+              "location": "电脑台实际在画左深处，约 x530–657、y235–455；前柜约 x633–1295、y372–745。",
+              "observation": "电脑台独立，位于矮架同侧的更深处，屏幕面斜朝画右柜后区域。电脑台的较长可见边与前柜长沿在画面中均大致沿横向延伸，无法从桌体判断两台近似垂直。",
+              "expected": "电脑台设在画左后同侧深处，近似垂直于前柜，屏幕朝柜后工作区。",
+              "issue_family": "fixture_position",
+              "judgment": "uncertain",
+              "continuing_issue_id": "DS20261126-04-PARCEL-INTERIOR-v015-20261130-R01-02"
+            }
+          ],
+          "prompt_issue_results": {
+            "DS20261126-04-PARCEL-INTERIOR-v015-20261130-R01-01": {
+              "location": "画右为空墙与地面。画左后靠窗约 x442–586、y358–522 为矮架。",
+              "observation": "可辨上下两层和独立支脚。矮架在店员朝向顾客时的右手侧。",
+              "result": "resolved",
+              "verified_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json"
+            },
+            "DS20261126-04-PARCEL-INTERIOR-v015-20261130-R01-02": {
+              "location": "电脑台实际在画左深处，约 x530–657、y235–455；前柜约 x633–1295、y372–745。",
+              "observation": "电脑台独立，位于矮架同侧的更深处，屏幕面斜朝画右柜后区域。电脑台的较长可见边与前柜长沿在画面中均大致沿横向延伸，无法从桌体判断两台近似垂直。",
+              "result": "uncertain",
+              "verified_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json"
+            },
+            "DS20261126-04-PARCEL-INTERIOR-v015-20261130-R01-03": {
+              "location": "画左矮架约 x442–586、y358–522；远端后墙高架约 x733–1080、y121–399。",
+              "observation": "独立两层矮架为空。后墙高架上共四个纸盒，未见字样；窗台、前柜和入口通路无盒。",
+              "result": "resolved",
+              "verified_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json"
+            }
+          },
+          "reviewer_role": "independent_reviewer",
+          "opened_image": true,
+          "read_started_at": "2026-11-30T02:04:12.942Z",
+          "read_completed_at": "2026-11-30T02:04:13.526Z",
+          "opened_at": "2026-11-30T02:04:12.942Z",
+          "reviewed_at": "2026-11-30T02:04:13.526Z",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "anatomy_position",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json",
+          "issue_ids": [
+            "DS20261126-04-PARCEL-INTERIOR-v016-20261130-R02-01",
+            "DS20261126-04-PARCEL-INTERIOR-v016-20261130-R02-02"
+          ],
+          "context_evidence": "/mnt/c/Users/15875/.codex/sessions/2026/11/30/rollout-2026-11-30T10-03-56-01a22a31-cb44-71a0-9032-766c4d3129e4.jsonl#L1",
+          "read_tool_evidence": {
+            "call_id": "call_6b0d7e3ecf634dc4bfb3a3da3d6653c5",
+            "tool_call_line": 21,
+            "image_output_line": 24,
+            "images": 1,
+            "encoded_bytes": 2484348
+          }
         }
       ],
       "dot_repairs": [
@@ -100958,16 +101633,17 @@
         "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-PARCEL-INTERIOR_视觉描述.json"
       },
       "budget_scope": "image",
-      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
+      "next_action": "本轮整批实读完成后按问题位置统一返修。",
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-PARCEL-INTERIOR_v016_attempt16_原生回执.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json",
         "image_id": "DS20261126-04-PARCEL-INTERIOR",
         "image_version": "v016",
         "image_sha256": "0db3911155b4eac97b85844e731f0fb1c0fb55986387e537cb2170eeb482d41b",
         "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-PARCEL-INTERIOR/v016/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+        "candidate_state": "next_day_full_review_waiting_batch_repair",
         "scope": "unpublished next-day candidate",
-        "repair_round": 1
+        "review_round": 2,
+        "review_outcome": "fail"
       },
       "presentation_iteration_history": [
         {
@@ -101076,6 +101752,16 @@
           "scope": "unpublished next-day candidate",
           "review_round": 1,
           "review_outcome": "fail"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-PARCEL-INTERIOR_v016_attempt16_原生回执.json",
+          "image_id": "DS20261126-04-PARCEL-INTERIOR",
+          "image_version": "v016",
+          "image_sha256": "0db3911155b4eac97b85844e731f0fb1c0fb55986387e537cb2170eeb482d41b",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-PARCEL-INTERIOR/v016/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+          "scope": "unpublished next-day candidate",
+          "repair_round": 1
         }
       ]
     },
@@ -155416,7 +156102,17 @@
       "version": "v013",
       "prompt_problem_key": "anatomy_position:一手托白衫，另一手已松开线，静态画面可区分松开阶段。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-01-P01_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-01-P01_审核.json",
+      "resolutions": {
+        "DS20261126-01-P01": {
+          "location": "P2 x588–1007, y313–658",
+          "observation": "画面左下方的手掌从下往上托住独立白衫，右侧悬空手呈张开的指形。指尖与扣线上下分离，线无延续到手指，静帧能读出已松开的状态。",
+          "result": "resolved",
+          "verified_version": "v014",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P01_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "P2 x804–853 y429–475",
@@ -155432,7 +156128,17 @@
       "version": "v013",
       "prompt_problem_key": "continuity_regression:两截短松线将浅米扣连接到独立白衫的袖口。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-01-P01_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-01-P01_审核.json",
+      "resolutions": {
+        "DS20261126-01-P01": {
+          "location": "P2 x854–898, y501–559",
+          "observation": "浅米色四孔扣位于白袖口下缘内侧，两道短线从折边相邻但分开的点向下连到扣上，线的弯曲和两端均可辨。",
+          "result": "resolved",
+          "verified_version": "v014",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P01_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "P4 未央臂弯白衬衫朝向镜头的袖口 [704,1157,752,1200]，零基像素坐标",
@@ -155447,7 +156153,17 @@
       "version": "v005",
       "prompt_problem_key": "continuity_regression:右袖扣以清晰、短而松的线与袖口连接，画面能沿线辨认扣端和织物端。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-01-P02_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-01-P02_审核.json",
+      "resolutions": {
+        "DS20261126-01-P02": {
+          "location": "P4 未央臂弯白衬衫袖口 [704,1157,752,1200] 及紧邻下方的小圆扣",
+          "observation": "短而弯松的深色线从白袖口卷边垂到小圆扣上沿；可追认织物端与扣端。",
+          "result": "resolved",
+          "verified_version": "v006",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-01-P02_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "画面最右 x≈1148–1519、y≈310–550",
@@ -155462,7 +156178,17 @@
       "version": "v015",
       "prompt_problem_key": "fixture_position:独立两层矮架应在画左后方，即店员面向顾客时的右手侧。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-04-PARCEL-INTERIOR_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-04-PARCEL-INTERIOR_审核.json",
+      "resolutions": {
+        "DS20261126-04-PARCEL-INTERIOR": {
+          "location": "画右为空墙与地面。画左后靠窗约 x442–586、y358–522 为矮架。",
+          "observation": "可辨上下两层和独立支脚。矮架在店员朝向顾客时的右手侧。",
+          "result": "resolved",
+          "verified_version": "v016",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "画面中右 x≈862–1152、y≈280–482",
@@ -155492,7 +156218,17 @@
       "version": "v015",
       "prompt_problem_key": "prop_placement:仅在远端背景架保留少量无字盒。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-04-PARCEL-INTERIOR_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-04-PARCEL-INTERIOR_审核.json",
+      "resolutions": {
+        "DS20261126-04-PARCEL-INTERIOR": {
+          "location": "画左矮架约 x442–586、y358–522；远端后墙高架约 x733–1080、y121–399。",
+          "observation": "独立两层矮架为空。后墙高架上共四个纸盒，未见字样；窗台、前柜和入口通路无盒。",
+          "result": "resolved",
+          "verified_version": "v016",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "P3 第1泡和第4泡",
@@ -155522,7 +156258,17 @@
       "version": "v014",
       "prompt_problem_key": "exact_text:补在第2与第4条之间，尾尖落未央头旁。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-09-P04_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-09-P04_审核.json",
+      "resolutions": {
+        "DS20261126-09-P04": {
+          "location": "P3 第3泡，尾尖约(228,1078)",
+          "observation": "『是你擦的吗？』位于第二泡之下、第四泡之上，尾尖落在未央右侧发梢旁。",
+          "result": "resolved",
+          "verified_version": "v015",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "P3 第4泡尾尖约(224,1334)",
@@ -155598,6 +156344,140 @@
       "prompt_problem_key": "balloons_reading:尾尖到未央头部旁。",
       "shared_prompt_key": null,
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R01/DS20261126-09-P04_审核.json"
+    },
+    {
+      "location": "前柜全段，约 x633–1295、y372–745",
+      "observation": "画左端板为近侧可见端，画右端沿长边收向深处。柜沿的透视方向与验收相反。",
+      "expected": "前柜画右端应是近端，沿柜体向画左深处收远。",
+      "issue_family": "continuity_regression",
+      "issue_id": "DS20261126-04-PARCEL-INTERIOR-v016-20261130-R02-01",
+      "image_ids": [
+        "DS20261126-04-PARCEL-INTERIOR"
+      ],
+      "status": "open",
+      "version": "v016",
+      "prompt_problem_key": "continuity_regression:前柜画右端应是近端，沿柜体向画左深处收远。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json"
+    },
+    {
+      "location": "电脑台实际在画左深处，约 x530–657、y235–455；前柜约 x633–1295、y372–745。",
+      "observation": "电脑台独立，位于矮架同侧的更深处，屏幕面斜朝画右柜后区域。电脑台的较长可见边与前柜长沿在画面中均大致沿横向延伸，无法从桌体判断两台近似垂直。",
+      "expected": "电脑台设在画左后同侧深处，近似垂直于前柜，屏幕朝柜后工作区。",
+      "issue_family": "fixture_position",
+      "judgment": "uncertain",
+      "continuing_issue_id": "DS20261126-04-PARCEL-INTERIOR-v015-20261130-R01-02",
+      "issue_id": "DS20261126-04-PARCEL-INTERIOR-v016-20261130-R02-02",
+      "image_ids": [
+        "DS20261126-04-PARCEL-INTERIOR"
+      ],
+      "status": "open",
+      "version": "v016",
+      "prompt_problem_key": "fixture_position:电脑台设在画左后同侧深处，近似垂直于前柜，屏幕朝柜后工作区。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-04-PARCEL-INTERIOR_审核.json"
+    },
+    {
+      "location": "P3 第1泡与第4泡，约(121,822)及(229,1404)",
+      "observation": "两组实际字符为弯双引号 “ ”。清单在两处均使用弯单引号 ‘ ’。",
+      "expected": "两处用与清单逐字一致的弯单引号。",
+      "issue_family": "exact_text",
+      "judgment": "fail",
+      "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-01",
+      "issue_id": "DS20261126-09-P04-v015-20261130-R02-01",
+      "image_ids": [
+        "DS20261126-09-P04"
+      ],
+      "status": "open",
+      "version": "v015",
+      "prompt_problem_key": "exact_text:两处用与清单逐字一致的弯单引号。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+    },
+    {
+      "location": "P3 第4泡，尾尖约(223,1330)",
+      "observation": "尾尖伸向左上，覆盖通知纸区域；程栗的头在画面右侧约(400,1115)。",
+      "expected": "尾尖落程栗头旁。",
+      "issue_family": "balloons_reading",
+      "judgment": "fail",
+      "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-03",
+      "issue_id": "DS20261126-09-P04-v015-20261130-R02-02",
+      "image_ids": [
+        "DS20261126-09-P04"
+      ],
+      "status": "open",
+      "version": "v015",
+      "prompt_problem_key": "balloons_reading:尾尖落程栗头旁。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+    },
+    {
+      "location": "P4 红磁铁约(720,940)，近侧白板竖框约x=685",
+      "observation": "磁铁压在通知上边附近，磁铁与白板左竖框及上框之间均有可见板面。",
+      "expected": "同一磁铁压住纸上缘，同时接触白板框。",
+      "issue_family": "anatomy_position",
+      "judgment": "fail",
+      "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-04",
+      "issue_id": "DS20261126-09-P04-v015-20261130-R02-03",
+      "image_ids": [
+        "DS20261126-09-P04"
+      ],
+      "status": "open",
+      "version": "v015",
+      "prompt_problem_key": "anatomy_position:同一磁铁压住纸上缘，同时接触白板框。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+    },
+    {
+      "location": "P4 讲台约(520,1320)至(768,1527)",
+      "observation": "紫灰抹布在台面，讲台正面为实木板，画面内看不到拉出的抽屉。",
+      "expected": "台面保留抹布，明确呈现敞开的抽屉。",
+      "issue_family": "anatomy_position",
+      "judgment": "fail",
+      "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-05",
+      "issue_id": "DS20261126-09-P04-v015-20261130-R02-04",
+      "image_ids": [
+        "DS20261126-09-P04"
+      ],
+      "status": "open",
+      "version": "v015",
+      "prompt_problem_key": "anatomy_position:台面保留抹布，明确呈现敞开的抽屉。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+    },
+    {
+      "location": "P4 第二泡与第三泡之间约(913,920)",
+      "observation": "两段文字各自可读，第二泡下沿的短颈直接连到第三泡，没有独立尾尖落程栗头旁。",
+      "expected": "第2泡有尾尖落程栗头旁，保留两条各自可读。",
+      "issue_family": "balloons_reading",
+      "judgment": "fail",
+      "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-06",
+      "issue_id": "DS20261126-09-P04-v015-20261130-R02-05",
+      "image_ids": [
+        "DS20261126-09-P04"
+      ],
+      "status": "open",
+      "version": "v015",
+      "prompt_problem_key": "balloons_reading:第2泡有尾尖落程栗头旁，保留两条各自可读。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
+    },
+    {
+      "location": "P4 第四泡尾尖约(614,1115)",
+      "observation": "尾尖落到未央背后靠肩的米白衣袖区域，头部在更上方。",
+      "expected": "尾尖到未央头部旁。",
+      "issue_family": "balloons_reading",
+      "judgment": "fail",
+      "continuing_issue_id": "DS20261126-09-P04-v014-20261130-R01-07",
+      "issue_id": "DS20261126-09-P04-v015-20261130-R02-06",
+      "image_ids": [
+        "DS20261126-09-P04"
+      ],
+      "status": "open",
+      "version": "v015",
+      "prompt_problem_key": "balloons_reading:尾尖到未央头部旁。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R02/DS20261126-09-P04_审核.json"
     }
   ],
   "handoffs": [
