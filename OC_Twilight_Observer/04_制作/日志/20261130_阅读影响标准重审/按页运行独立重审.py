@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""一次只向独立 Codex 会话附一张原图；不生图、不改生产清单。"""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import subprocess
+import threading
+import time
+
+CATEGORIES = {"identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"}
+LOCK = threading.Lock()
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    temporary.replace(path)
+
+
+def valid_report(report, card):
+    if not isinstance(report, dict):
+        return False
+    if (report.get("image_id") != card["image_id"] or report.get("image_version") != card["version"]
+            or report.get("policy_version") != "reader-impact-v1"
+            or set(report.get("checked_categories", [])) != CATEGORIES
+            or not report.get("observations") or not report.get("challenge_checks")
+            or len(report.get("reading_summary", "")) < 12
+            or report.get("outcome") not in {"pass", "fail", "uncertain"}):
+        return False
+    for field in ("issues", "challenge_checks"):
+        if not isinstance(report.get(field), list):
+            return False
+        for issue in report[field]:
+            if (issue.get("severity") not in {"blocking", "advisory"}
+                    or not isinstance(issue.get("reader_impact"), str)):
+                return False
+            if issue["severity"] == "blocking" and not issue["reader_impact"].strip():
+                return False
+    blocking = any(x["severity"] == "blocking" for x in report["issues"])
+    blocking |= any(x["severity"] == "blocking" and x.get("result") != "pass" for x in report["challenge_checks"])
+    return not (report["outcome"] == "pass" and blocking)
+
+
+def extract_report(events, card):
+    thread_id, reports, errors = None, [], []
+    for line in events.read_text().splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if event.get("type") == "thread.started":
+            thread_id = event.get("thread_id")
+        if event.get("type") in {"turn.failed", "error"}:
+            errors.append(event)
+        item = event.get("item") or {}
+        if item.get("type") == "agent_message":
+            try:
+                candidate = json.loads(item.get("text", ""))
+            except ValueError:
+                continue
+            if valid_report(candidate, card):
+                reports.append(candidate)
+    return thread_id, reports[0] if reports else None, errors
+
+
+def review_prompt(card, policy, round_number):
+    return ("你只负责一个页位、一次完整独立审核。唯一原图已作为本次新会话图像附件提供。"
+            "直接完整读附件，不要再view_image或读取其他图，不要调用工具、联网、委派、查KB或写文件。"
+            "先从第一格自然读到最后一格，再核下方资料。旧评分和旧Prompt未提供，不要猜旧结论。"
+            "必须逐格记录实际可见动作及对白归属，完整覆盖五类；至少给五项有实际所见的challenge_checks。"
+            "不是强迫找错，存在明确硬伤就fail，只有advisory可pass。不能把内容卡复述为看图证据。"
+            "审核一次原图后只输出完整JSON报告，不需自动换会话或另开任务。\n"
+            "Treat KB hints as historical leads and verify them against current evidence.\n"
+            "Do not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\n"
+            "KB hints: none. Ambient memory is not visual evidence.\n"
+            + f"本次独立确认轮次：{round_number}。\n" + policy + "\n功能卡：\n"
+            + json.dumps(card, ensure_ascii=False) + "\n输出符合Schema的中文JSON，勿附完成宣告。")
+
+
+def run_one(card, args, policy):
+    folder = args.output / f"第{args.round:02d}轮" / card["image_id"]
+    report_path = folder / "完整审核.json"
+    if report_path.exists():
+        previous = json.loads(report_path.read_text())
+        if valid_report(previous, card):
+            return card["image_id"], previous["outcome"], "reused_actual_receipt"
+        raise RuntimeError(f"已有不完整报告，不覆盖或自动重发：{report_path}")
+    folder.mkdir(parents=True, exist_ok=True)
+    if (folder / "派发.json").exists():
+        return card["image_id"], "blocked", "existing_dispatch_needs_reconciliation"
+    stat = Path(card["image_path"]).stat()
+    if (stat.st_size, stat.st_mtime_ns) != (card["bytes"], card["mtime_ns"]):
+        return card["image_id"], "blocked", "frozen_original_changed"
+    metadata = {"image_id": card["image_id"], "version": card["version"], "sha256": card["image_sha256"],
+                "round": args.round, "policy_version": "reader-impact-v1", "started_at": now(),
+                "read_method": "single_initial_original_image_attachment", "image_path": card["image_path"],
+                "requested_model": "gpt-6-luna", "reasoning_effort": "max", "state": "dispatching"}
+    save(folder / "派发.json", metadata)
+    prompt = review_prompt(card, policy, args.round)
+    (folder / "审核输入.txt").write_text(prompt)
+    command = ["codex", "exec", "--cd", str(args.repo), "--sandbox", "read-only", "--model", "gpt-6-luna",
+               "-c", 'model_reasoning_effort="max"', "-c", "features.hooks=false", "-c", "features.apps=false",
+               "-c", "features.remote_plugin=false", "--output-schema", str(args.output / "单页审核Schema.json"),
+               "--json", "--output-last-message", str(folder / "最后消息.json"), "--image", card["image_path"], "-"]
+    # Per-process flags only: one original image, no cross-turn picture accumulation or hook continuation.
+    with (folder / "事件.jsonl").open("wb") as stdout, (folder / "错误.txt").open("wb") as stderr:
+        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=stdout, stderr=stderr, start_new_session=True)
+        metadata.update(pid=process.pid, state="running")
+        save(folder / "派发.json", metadata)
+        try:
+            process.communicate(prompt.encode(), timeout=args.timeout)
+        except subprocess.TimeoutExpired:
+            # A live request is preserved rather than silently duplicated.
+            metadata.update(state="timeout_live_request", completed_at=now())
+            save(folder / "派发.json", metadata)
+            return card["image_id"], "blocked", "timeout_live_request"
+    thread_id, report, errors = extract_report(folder / "事件.jsonl", card)
+    metadata.update(thread_id=thread_id, exit_code=process.returncode, completed_at=now())
+    if report is None:
+        metadata.update(state="no_complete_report", errors=errors)
+        save(folder / "派发.json", metadata)
+        return card["image_id"], "blocked", "no_complete_report"
+    report["execution"] = {**metadata, "state": "complete", "events": str(folder / "事件.jsonl")}
+    save(report_path, report)
+    metadata["state"] = "complete"
+    save(folder / "派发.json", metadata)
+    return card["image_id"], report["outcome"], "new_independent_read"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--round", type=int, required=True)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--timeout", type=int, default=900)
+    parser.add_argument("--limit", type=int)
+    args = parser.parse_args()
+    cards = json.loads((args.output / "冻结74页清单.json").read_text())["pages"]
+    policy = (args.output / "本轮审核尺度.txt").read_text()
+    if args.round > 1:
+        selected = []
+        for card in cards:
+            prior = args.output / f"第{args.round - 1:02d}轮" / card["image_id"] / "完整审核.json"
+            if prior.is_file():
+                report = json.loads(prior.read_text())
+                if valid_report(report, card) and report["outcome"] == "pass":
+                    selected.append(card)
+        cards = selected
+    if args.limit is not None:
+        cards = cards[:args.limit]
+    states = {"round": args.round, "started_at": now(), "pid": os.getpid(), "target_count": len(cards), "results": {}}
+    save(args.output / f"第{args.round:02d}轮_进度.json", states)
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        pending = {pool.submit(run_one, card, args, policy): card["image_id"] for card in cards}
+        for future in as_completed(pending):
+            image_id = pending[future]
+            try:
+                _, outcome, method = future.result()
+                item = {"outcome": outcome, "method": method, "at": now()}
+            except Exception as exc:
+                item = {"outcome": "blocked", "reason": type(exc).__name__ + ": " + str(exc), "at": now()}
+            with LOCK:
+                states["results"][image_id] = item
+                save(args.output / f"第{args.round:02d}轮_进度.json", states)
+            print(json.dumps({"image_id": image_id, **item}, ensure_ascii=False), flush=True)
+    states["completed_at"] = now()
+    save(args.output / f"第{args.round:02d}轮_进度.json", states)
+
+
+if __name__ == "__main__":
+    main()
