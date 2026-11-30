@@ -290,6 +290,86 @@ def presentation_iteration_errors(image: dict) -> list[str]:
     return []
 
 
+def nonblocking_reassessment_errors(image: dict, review: dict, ordered: list[dict]) -> list[str]:
+    """只让有逐项后续实读反证的原像素失败退出返修要求，原失败不计通过。"""
+    if (not requests_pixel_reassessment(image) or pixel_reassessment_errors(image)
+            or review.get("policy_version") != READER_IMPACT_POLICY
+            or review.get("outcome") not in {"fail", "uncertain"}):
+        return ["只读新尺度重审之外不能用重新分级代替返修"]
+    identity = image.get("version"), (image.get("identity") or {}).get("sha256")
+    if (review.get("image_version"), review.get("image_sha256")) != identity:
+        return ["失败轮次重新分级必须针对同一当前版本及像素"]
+    blocked = [i for i in review.get("issues", []) if i.get("severity") == "blocking"]
+    declarations = review.get("blocking_reassessments")
+    if (not blocked or not isinstance(declarations, dict)
+            or any(not isinstance(i.get("issue_id"), str) or not i["issue_id"]
+                   or i["issue_id"] not in review.get("issue_ids", []) for i in blocked)):
+        return ["失败轮次须逐项绑定原blocking问题及重新分级凭据"]
+    blocked_ids = {i["issue_id"] for i in blocked}
+    if set(declarations) != blocked_ids:
+        return ["原blocking问题未全部逐项重新分级，或混入未关联问题"]
+    checks = review.get("challenge_checks", [])
+    blocked_checks = {n for n, check in enumerate(checks)
+                      if check.get("severity") == "blocking" and check.get("result") in {"fail", "uncertain"}}
+    if not blocked_checks:
+        return ["失败轮次缺少对应的原blocking失败检查，不能凭整体通过重新分级"]
+    covered = set()
+    errors = []
+    for issue_id, declaration in declarations.items():
+        if not isinstance(declaration, dict):
+            errors.append(f"{issue_id}: 重新分级须为对象")
+            continue
+        errors += [f"{issue_id}: {e}" for e in reassessment_declaration_errors(declaration)]
+        if (declaration.get("verified_version"), declaration.get("verified_sha256")) != identity:
+            errors.append(f"{issue_id}: 重新分级缺少当前版本及SHA绑定")
+        indices = declaration.get("source_check_indices")
+        if (not isinstance(indices, list) or any(type(n) is not int or n not in blocked_checks for n in indices)):
+            errors.append(f"{issue_id}: 原阻断检查序号无效")
+        else:
+            covered.update(indices)
+        followups = [r for r in ordered if r.get("evidence") == declaration.get("evidence")]
+        if len(followups) != 1:
+            errors.append(f"{issue_id}: 重新分级未绑定唯一实际后续审核证据")
+            continue
+        followup = followups[0]
+        before, after = review_time(review.get("reviewed_at")), review_time(followup.get("reviewed_at"))
+        if (followup.get("batch_id") != review.get("batch_id")
+                or followup.get("policy_version") != READER_IMPACT_POLICY
+                or (followup.get("image_version"), followup.get("image_sha256")) != identity
+                or type(followup.get("round")) is not int or followup["round"] <= review.get("round", 0)
+                or before is None or after is None or after <= before
+                or followup.get("context_id") == review.get("context_id")
+                or followup.get("context_evidence") == review.get("context_evidence")
+                or followup.get("outcome") != "pass" or followup.get("opened_image") is not True
+                or followup.get("reviewer_role") != "independent_reviewer" or not followup.get("observations")
+                or critical_review_errors(followup) or context_errors(followup, batch_read=True)):
+            errors.append(f"{issue_id}: 重新分级须依据本批同版独立后续完整通过审核")
+        actual_checks = followup.get("challenge_checks", [])
+        cited = declaration.get("followup_check_indices")
+        if (not isinstance(cited, list) or not cited
+                or any(type(n) is not int or n < 0 or n >= len(actual_checks) for n in cited)):
+            errors.append(f"{issue_id}: 须引用后续实读中核对同对象的具体检查")
+        elif any(actual_checks[n].get("result") != "pass" and actual_checks[n].get("severity") != "advisory"
+                 for n in cited):
+            errors.append(f"{issue_id}: 引用的后续检查仍有blocking疑点")
+        else:
+            anchor = declaration.get("object_anchor")
+            reason = declaration.get("object_match_reason")
+            issue = next(i for i in blocked if i["issue_id"] == issue_id)
+            source_text = " ".join(str(issue.get(k, "")) for k in ("location", "observation", "detail", "expected", "reader_impact"))
+            check_text = lambda c: " ".join(str(c.get(k, "")) for k in ("question", "location", "observation"))
+            if (not isinstance(anchor, str) or len(anchor.strip()) < 2
+                    or anchor.strip() in {"人物", "未央", "画面", "阅读", "问题", "细节", "通过", "全部", "完整", "一致"}
+                    or not isinstance(reason, str) or not reason.strip()
+                    or anchor not in source_text or any(anchor not in check_text(actual_checks[n]) for n in cited)
+                    or (isinstance(indices, list) and any(type(n) is int and n in blocked_checks
+                                                       and anchor not in check_text(checks[n]) for n in indices))):
+                errors.append(f"{issue_id}: 须说明并引用原问题与前后实读检查的同一具体对象")
+    if covered != blocked_checks:
+        errors.append("原轮次仍有未逐项重新分级的blocking失败检查")
+    return errors
+
+
 def review_errors(image: dict) -> list[str]:
     batch = image.get("review_batch") or {}
     batch_id = batch.get("batch_id")
@@ -379,8 +459,15 @@ def review_errors(image: dict) -> list[str]:
             if review.get("outcome") != "pass" or output != (version, sha):
                 errors.append(f"第{n}轮有问题或改了图，不能记无需修复")
         else:
-            errors.append(f"第{n}轮修复尚未完成，不能跳过修复进入下一轮")
-        if n > MAX_REPAIR_ROUND and review.get("outcome") != "pass":
+            reclassified = (action == "blocked" and "blocking_reassessments" in review
+                            and output == (version, sha))
+            reassessment_errors = nonblocking_reassessment_errors(image, review, ordered) if reclassified else []
+            if not reclassified or reassessment_errors:
+                errors.append(f"第{n}轮修复尚未完成，不能跳过修复进入下一轮")
+                errors += [f"第{n}轮: {e}" for e in reassessment_errors]
+        if (n > MAX_REPAIR_ROUND and review.get("outcome") != "pass"
+                and not (action == "blocked" and "blocking_reassessments" in review
+                         and output == (version, sha) and not nonblocking_reassessment_errors(image, review, ordered))):
             errors.append(f"第{n}次确认审核仍有问题，当前展示方案必须废弃，不能继续追加返修")
         if (review.get("outcome") == "pass" and action == "no_repair_needed"
                 and review.get("policy_version") == batch.get("policy_version")

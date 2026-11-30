@@ -364,6 +364,116 @@ class GateTests(unittest.TestCase):
         repair.update(action="no_repair_needed", output_version="v4", output_sha256="new-pixels")
         self.assertTrue(gate.image_gate(self.data, self.image, self.root))
 
+    def reclassified_pixel_failure(self):
+        self.existing_pixel_reassessment()
+        batch_id = self.image["review_batch"]["batch_id"]
+        follows = [r for r in self.image["dot_reviews"] if r["batch_id"] == batch_id]
+        failed = copy.deepcopy(follows[0])
+        failed.update(round=1, evidence="reassessed-original-fail", outcome="fail",
+                      reviewed_at="2026-11-30T10:00:00+08:00", **self.fresh_context("reader-fail"))
+        failed["issues"] = [{"issue_id": "reader-issue", "severity": "blocking", "location": "P2袖口",
+                             "observation": "袖口动作阶段不完全符合分镜", "reader_impact": "袖口动作是否已完成尚待判断"}]
+        failed["issue_ids"] = ["reader-issue"]
+        failed["challenge_checks"][0].update(question="袖口动作是否完成？", observation="袖口静态只显示一个阶段",
+                                              result="uncertain", reader_impact="袖口动作阶段需后续完整实读核对")
+        for n, follow in enumerate(follows, 2):
+            follow.update(round=n, reviewed_at=f"2026-11-30T10:0{n}:00+08:00")
+            follow["challenge_checks"][0].update(question="袖口动作是否能自然读懂？",
+                                                  observation="袖口处的手与白衫明确，静态动作阶段不影响理解")
+        declaration = {"policy_version": gate.READER_IMPACT_POLICY, "severity": "advisory",
+                       "verified_version": self.image["version"], "verified_sha256": self.image["identity"]["sha256"],
+                       "evidence": follows[0]["evidence"], "reader_impact": "袖口只显示一个动作阶段，读者仍能理解借针线的动机",
+                       "source_check_indices": [0], "followup_check_indices": [0], "object_anchor": "袖口",
+                       "object_match_reason": "前后检查均实际核对P2袖口及手的静态动作，并非依赖整体通过"}
+        failed["blocking_reassessments"] = {"reader-issue": declaration}
+        self.image["dot_reviews"].append(failed)
+        self.image["dot_repairs"] = [r for r in self.image["dot_repairs"] if r["batch_id"] != batch_id]
+        self.image["dot_repairs"] += [self.no_repair(r) for r in follows]
+        blocked = self.no_repair(failed)
+        blocked["action"] = "blocked"
+        self.image["dot_repairs"].append(blocked)
+        self.data["issues"] = [{"issue_id": "reader-issue", "image_ids": ["page"],
+                                "reassessments": {"page": copy.deepcopy(declaration)}, "resolutions": {}}]
+        return failed, follows, declaration
+
+    def test_original_pixel_failure_can_be_reclassified_by_specific_later_actual_read(self):
+        failed, follows, declaration = self.reclassified_pixel_failure()
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        self.assertEqual(failed["outcome"], "fail")
+        self.assertEqual(failed["issues"][0]["severity"], "blocking")
+        self.assertEqual(failed["challenge_checks"][0]["result"], "uncertain")
+        self.assertEqual(self.image["dot_repairs"][-1]["action"], "blocked")
+
+    def test_reclassified_failure_never_counts_towards_three_actual_passes(self):
+        failed, follows, declaration = self.reclassified_pixel_failure()
+        self.image["dot_reviews"].remove(follows[-1])
+        self.image["dot_repairs"] = [r for r in self.image["dot_repairs"]
+                                     if r["batch_id"] != failed["batch_id"] or r["round"] != 4]
+        self.assertTrue(any("连续三次" in e for e in gate.image_gate(self.data, self.image, self.root)))
+
+    def test_reclassification_rejects_missing_or_unrelated_issue_and_check_mapping(self):
+        failed, follows, declaration = self.reclassified_pixel_failure()
+        original = copy.deepcopy(self.image)
+        mutations = (
+            lambda r, d: r.pop("blocking_reassessments"),
+            lambda r, d: r["issues"][0].pop("issue_id"),
+            lambda r, d: r.update(issue_ids=[]),
+            lambda r, d: r["blocking_reassessments"].update(other=copy.deepcopy(d)),
+            lambda r, d: r["issues"].append({**copy.deepcopy(r["issues"][0]), "issue_id": "unreclassified"}),
+            lambda r, d: d.update(source_check_indices=[]),
+            lambda r, d: d.update(source_check_indices=[99]),
+            lambda r, d: d.update(followup_check_indices=[]),
+            lambda r, d: d.update(followup_check_indices=[99]),
+            lambda r, d: d.update(object_anchor="气泡"),
+            lambda r, d: d.update(object_anchor="人物"),
+            lambda r, d: d.update(object_match_reason=""),
+            lambda r, d: r["challenge_checks"][0].update(result="pass"),
+        )
+        for index, mutate in enumerate(mutations):
+            with self.subTest(mutation=index):
+                self.image.clear()
+                self.image.update(copy.deepcopy(original))
+                r = self.image["dot_reviews"][-1]
+                mutate(r, r["blocking_reassessments"]["reader-issue"])
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_reclassification_rejects_fake_cross_version_partial_or_nonlater_evidence(self):
+        failed, follows, declaration = self.reclassified_pixel_failure()
+        original = copy.deepcopy(self.image)
+        mutations = (
+            lambda r, d, f: d.update(evidence="unbound-fake-pass"),
+            lambda r, d, f: d.update(verified_sha256="other-pixels"),
+            lambda r, d, f: d.update(verified_version="v1"),
+            lambda r, d, f: d.update(reader_impact=""),
+            lambda r, d, f: d.update(severity="blocking"),
+            lambda r, d, f: f.update(image_sha256="other-pixels"),
+            lambda r, d, f: f.update(reviewed_at=r["reviewed_at"]),
+            lambda r, d, f: f.update(context_id=r["context_id"]),
+            lambda r, d, f: f.update(context_evidence=r["context_evidence"]),
+            lambda r, d, f: f.update(review_scope="partial"),
+            lambda r, d, f: f.update(checked_categories=["identity_outfit"]),
+            lambda r, d, f: f.update(opened_image=False),
+            lambda r, d, f: f.update(observations=[]),
+            lambda r, d, f: f["challenge_checks"][0].update(observation="另一个气泡的尾巴清楚", question="气泡归属是否清楚？"),
+            lambda r, d, f: f["challenge_checks"][0].update(result="uncertain"),
+        )
+        for index, mutate in enumerate(mutations):
+            with self.subTest(mutation=index):
+                self.image.clear()
+                self.image.update(copy.deepcopy(original))
+                r = self.image["dot_reviews"][-1]
+                d = r["blocking_reassessments"]["reader-issue"]
+                follow = next(f for f in self.image["dot_reviews"] if f.get("evidence") == d["evidence"])
+                mutate(r, d, follow)
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_reclassification_cannot_bypass_unrelated_legacy_or_mutated_pixel_batches(self):
+        failed, follows, declaration = self.reclassified_pixel_failure()
+        self.image.pop("policy_reassessment")
+        self.image["review_batch"].pop("policy_reassessment_source_batch_id")
+        self.assertTrue(gate.nonblocking_reassessment_errors(self.image, failed, follows))
+        self.assertTrue(any("修复尚未完成" in e for e in gate.review_errors(self.image)))
+
     def original_pixel_batch_wave(self):
         self.existing_pixel_reassessment()
         batch_id = self.image["review_batch"]["batch_id"]
