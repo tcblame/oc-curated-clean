@@ -477,8 +477,13 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.check_batch("plan")[1]["resume_round_id"], "wave")
         self.assertEqual(self.check_batch("submit")[0], [])
         wave["closed_at"] = "2026-11-28T09:30:00+08:00"
+        old_version, old_identity = self.image["version"], self.image["identity"]
+        self.image.update(version="v001", identity={**old_identity, "sha256": "old-registered-file"})
         members = self.check_batch("plan")[1]["suggested_members"]
         self.assertEqual({m["round"] for m in members.values()}, {2})
+        self.assertEqual(members["page"]["image_version"], self.image["dot_repairs"][0]["output_version"])
+        self.assertEqual(members["page"]["image_sha256"], self.image["dot_repairs"][0]["output_sha256"])
+        self.image.update(version=old_version, identity=old_identity)
         workflow["rounds"].append({"round_id": "next", "members": members, "opened_at": wave["closed_at"]})
         self.assertEqual(self.check_batch("repair")[0], [])
         self.image["dot_reviews"][1]["batch_round_id"] = "unrelated-wave"

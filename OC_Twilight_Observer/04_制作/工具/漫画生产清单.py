@@ -438,8 +438,10 @@ def proposed_member(image, previous_members, first_wave):
         number = previous["round"] + 1
     else:
         number = last if last and last not in repairs else last + 1
-    member = {"batch_id": bid, "round": number, "image_version": image.get("version"),
-              "image_sha256": (image.get("identity") or {}).get("sha256")}
+    previous_fix = repairs.get(number - 1, {})
+    version = previous_fix.get("output_version") or batch.get("image_version") or image.get("version")
+    digest = previous_fix.get("output_sha256") or batch.get("image_sha256") or (image.get("identity") or {}).get("sha256")
+    member = {"batch_id": bid, "round": number, "image_version": version, "image_sha256": digest}
     if first_wave and number in reviews and number not in repairs:
         member["carry_review_evidence"] = reviews[number].get("evidence")
     return member
