@@ -1,0 +1,89 @@
+{
+  "image_id": "DS20261126-04-PARCEL-INTERIOR",
+  "image_version": "v017",
+  "image_sha256": "9901714f5c85efa071231e9e2e8f28bfbb317570104f11a2e9e25d8f5a34f836",
+  "input_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-PARCEL-INTERIOR/v017/模型原图/openai-4k-01.png",
+  "batch_id": "DS20261126-04-PARCEL-INTERIOR-PRESENTATION-20261130A",
+  "batch_round_id": "WB-20261130-NEXT-DAY-R05",
+  "round": 5,
+  "reviewer": "/root/parcel_r05",
+  "context_id": "01a22a4e-257c-7730-8c08-62327e4f2728",
+  "context_mode": "fresh_subagent",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "室内与门窗可见的室外均无人物、穿戴或人物剪影。",
+    "anatomy_position": "画面没有人体或肢体。左墙玻璃门和固定窗之间有实体墙垛，窗下木台与金属两层矮架分开。入口内侧至柜台顾客侧保留连续空走道。前柜柜面开放、无隔挡，画右前端近，画左后端远。",
+    "exact_text": "全图未见可读文字、数字或店招，电脑屏幕无字，远处四个纸盒无可见标签文字，符合空文本要求。",
+    "balloons_reading": "无对白框、气泡、尾巴、旁白框或跨格阅读顺序。画面为单幅连续室内。",
+    "continuity_regression": "画左后墙附近可见独立电脑台、显示器和键盘。电脑台短边沿室内纵深，长边大致沿后墙横向，与前柜的纵深长轴近似垂直。显示器亮面朝向画面中右方，键盘位于同侧，朝向柜后工作区域。两层矮架独立于窗台与电脑台，后墙上方有小监控。窗台、前柜及走道为空，少量纸盒集中在后架。"
+  },
+  "challenge_checks": [
+    {
+      "question": "前柜是否可能画反了近端和远端？",
+      "location": "柜台右前端 x1025–1365、y480–853，左后端 x714–808、y332–465。",
+      "observation": "右前端有明显放大的端板，底脚靠近画面下缘；柜上两条长边向左后侧收敛，远端紧邻后部家具。",
+      "result": "pass"
+    },
+    {
+      "question": "电脑台是否位置偏右、顺着前柜放置，或把屏幕朝向入口？",
+      "location": "电脑台 x520–737、y246–452，对照前柜长轴和后墙。",
+      "observation": "电脑台位于前柜远端左侧和后墙前，桌脚独立。台面横向延伸，柜面沿纵深延伸。屏幕显示面和键盘均朝右侧，指向柜后工作区。",
+      "result": "pass"
+    },
+    {
+      "question": "门窗、窗台、两层架是否粘连，或家具占据入口通路？",
+      "location": "左侧门窗 x0–514，两层架 x408–543，顾客地面通道自左下延伸至画面中后部。",
+      "observation": "实体墙垛分隔门窗，木窗台止于窗洞边，架子有独立的两层板和支腿。入口内侧的地面连续可见，经过前柜顾客侧。",
+      "result": "pass"
+    }
+  ],
+  "independent_check_results": [
+    {
+      "check": 1,
+      "location": "柜台右前端 x1025–1365、y480–853，左后端 x714–808、y332–465。",
+      "observation": "右前端有明显放大的端板，底脚靠近画面下缘；柜上两条长边向左后侧收敛，远端紧邻后部家具。",
+      "result": "pass"
+    },
+    {
+      "check": 2,
+      "location": "电脑台 x520–737、y246–452，对照前柜长轴和后墙。",
+      "observation": "电脑台位于前柜远端左侧和后墙前，桌脚独立。台面横向延伸，柜面沿纵深延伸。屏幕显示面和键盘均朝右侧，指向柜后工作区。",
+      "result": "pass"
+    }
+  ],
+  "outcome": "pass",
+  "issues": [],
+  "prompt_issue_results": {},
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "read_started_at": "2026-11-30T02:35:11.618Z",
+  "read_completed_at": "2026-11-30T02:35:12.163Z",
+  "opened_at": "2026-11-30T02:35:11.618Z",
+  "reviewed_at": "2026-11-30T02:35:12.163Z",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R05/DS20261126-04-PARCEL-INTERIOR_审核.json",
+  "issue_ids": [],
+  "context_evidence": "/mnt/c/Users/15875/.codex/sessions/2026/11/30/rollout-2026-11-30T10-34-54-01a22a4e-257c-7730-8c08-62327e4f2728.jsonl#L1",
+  "read_tool_evidence": {
+    "call_id": "call_664cfa30e0ba42a59db5c8724fdda31a",
+    "tool_call_line": 21,
+    "image_output_line": 25,
+    "images": 1,
+    "encoded_bytes": 2317208,
+    "diagnostic_images": 0,
+    "diagnostic_encoded_bytes": 0
+  }
+}
