@@ -77220,7 +77220,7 @@
       "version": "v012",
       "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-02-P03/v012/模型原图/openai-4k-01.png",
       "main_review": null,
-      "state": "reader_impact_blocked_by_unknown_prior_request",
+      "state": "reader_impact_repair_authorized_unknown_preserved",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -79203,7 +79203,7 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P03_v012_attempt12_原生回执.json"
         }
       ],
-      "next_action": "保留attempt13未知终态及已用次数；不能新发、不能提交坏图，其他图继续确认",
+      "next_action": "内置第14次独立整页定向编辑；第13次unknown和累计预算原样保留；修后立即完整复审",
       "budget_id": "DS20261126-02-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -79663,7 +79663,8 @@
           "state": "next_day_request_result_unknown",
           "next_action": "先核对原请求真实终态或取得原图，对应同图位保留次数。"
         }
-      ]
+      ],
+      "independent_continuation_authorization": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json"
     },
     {
       "image_id": "DS20261126-02-P04",
@@ -353683,7 +353684,7 @@
     "batch_gate": "batch:plan,review,repair,rereview,submit",
     "reader_impact_rereview": {
       "policy_version": "reader-impact-v1",
-      "status": "completed_except_blocked_request",
+      "status": "repairing",
       "page_ids": [
         "DS20261126-01-P01",
         "DS20261126-01-P02",
@@ -353760,7 +353761,7 @@
         "DS20261126-10-P05",
         "DS20261126-10-P06"
       ],
-      "owner_thread_id": "01a22ae8-ca12-7771-949e-750ddb72c01b",
+      "owner_thread_id": "01a22c5c-6a57-7a10-8d91-0dfc3646a52a",
       "authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/任务与授权.json",
       "scope_note": "用户已要求先重审原74页，不影响阅读的小问题不当硬伤；旧会话不得继续按旧尺度派发这些图位。已发请求保留终态归档。",
       "coordinating_decision": "不新增独立对白排版路线；只有本轮真实blocking且有对应实读凭据的图位才继续既有内置完整页修复。",
@@ -353768,7 +353769,8 @@
       "blocked_requests": {
         "DS20261126-02-P03": {
           "reason": "prior attempt13 result unknown; no duplicate request",
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/雨伞P03旧请求终态核对与待续.json"
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/雨伞P03旧请求终态核对与待续.json",
+          "independent_continuation_authorization": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json"
         }
       },
       "completed_image_ids": [
@@ -353856,7 +353858,17 @@
       "new_generation_requests_pending": 0,
       "route_choice_pending": false,
       "main_decision": "沿用原生完整页定向修复及reader-impact-v1；旧路线选择已处理，无需用户输入。73页已真实过审并入库，02-P03旧unknown请求隔离保留。4K和下一批十篇未启动。",
-      "confirmed_blocking": {},
+      "confirmed_blocking": {
+        "DS20261126-02-P03": {
+          "image_version": "v012",
+          "image_sha256": "34542f0ac8500eac9711335954cd12340099db20e0eba2f871f3687d9c55435e",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-02-P03.json",
+          "issue_ids": [
+            "READERIMPACT-DS20261126-02-P03-R02-01"
+          ],
+          "decision": "same current-version complete reading evidence; continuation authorized; old unknown remains counted"
+        }
+      },
       "resolved_confirmed_blocking_history": [
         {
           "image_id": "DS20261126-05-P06",
@@ -354024,7 +354036,17 @@
           "request_status": "prior_attempt13_unknown",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/雨伞P03旧请求终态核对与待续.json"
         }
-      }
+      },
+      "continuation_history": [
+        {
+          "at": "2026-11-30T12:22:27.598454+00:00",
+          "previous_owner": "01a22ae8-ca12-7771-949e-750ddb72c01b",
+          "previous_status": "completed_except_blocked_request",
+          "authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json",
+          "scope": "唯一未过页DS20261126-02-P03；其余73页沿用已完成实证，不新审新画"
+        }
+      ],
+      "continuation_authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json"
     }
   },
   "daily_production_policy": {
