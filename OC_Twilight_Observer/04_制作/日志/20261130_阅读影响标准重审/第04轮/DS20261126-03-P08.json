@@ -1,0 +1,135 @@
+{
+  "image_id": "DS20261126-03-P08",
+  "image_version": "v008",
+  "policy_version": "reader-impact-v1",
+  "outcome": "fail",
+  "reading_summary": "先读左上格：穿米白开衫的长马尾女孩说“走了走了，再磨蹭张姐该收摊了。”短发女孩答“人家早收摊了。”长马尾女孩说“那明天见。”短发女孩答“明天见。”右上格转到空无人物的馄饨店门面；下格两人背对读者沿街走远，店招一字亮起。气泡顺序和归属清楚；店招末字疑似写成“沌”，与明确文字“饨”不符，属于关键食物名错字。",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "visible": "夜间斑马线上，行人信号为绿灯。长马尾女孩在左，穿米白开衫、深色裙、白中筒袜和黑鞋，背深色单肩包；短发女孩在右，穿深蓝外衣、灰裙、浅色短袜和白鞋，背浅灰书包。两人步行姿势自然，外观和主要衣着相符。",
+      "text_and_speakers": "按从上到下、由左至右读：长马尾女孩：“走了走了，再磨蹭张姐该收摊了。”短发女孩：“人家早收摊了。”长马尾女孩：“那明天见。”短发女孩：“明天见。”"
+    },
+    {
+      "panel": 2,
+      "visible": "馄饨店外景，没有人物。店内有灯光，门面招牌可见。",
+      "text_and_speakers": "没有对白。招牌可读为“张姐馄沌”；末字字形像“沌”，而非预期的“饨”。"
+    },
+    {
+      "panel": 3,
+      "visible": "两名女孩从背后沿人行道走远，书包和衣着仍可辨认；右侧店招的“馄”字发亮，其余字较暗。",
+      "text_and_speakers": "没有对白。店招仍可见“张姐馄沌”，末字同样像“沌”。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "blocking",
+      "category": "exact_text",
+      "location": "第2格右侧门面招牌末字；第3格右侧招牌末字",
+      "observation": "两格招牌末字的左侧笔形看起来像三点水，整体读作“沌”，招牌因此呈现为“张姐馄沌”。",
+      "reader_impact": "招牌上的核心食物名与正文明确的“馄饨”不一致；虽然店名其余部分仍可辨认，读者看到的关键字仍是错字。",
+      "expected": "招牌为“张姐馄饨”，末字应为“饨”。",
+      "issue_id": "READERIMPACT-DS20261126-03-P08-R04-01"
+    },
+    {
+      "severity": "advisory",
+      "category": "continuity_regression",
+      "location": "第3格右侧店招亮字",
+      "observation": "画面将“馄”字整体呈现为发亮；批准正文写的是“馄”字的偏旁闪了两下。",
+      "reader_impact": "仍能读出招牌局部亮起，收尾的闪光意图清楚；亮起范围的差别不妨碍阅读。",
+      "expected": "如需贴合正文细节，可只突出“馄”字的偏旁。",
+      "issue_id": "READERIMPACT-DS20261126-03-P08-R04-02"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "severity": "blocking",
+      "question": "两名女孩的身份和主要衣着是否可辨并保持连续？",
+      "location": "第1格与第3格",
+      "observation": "第1格可见长马尾女孩的米白开衫、深色裙和黑鞋，以及短发女孩的深蓝外衣、灰裙和白鞋；第3格背影仍能凭发型、衣着和书包区分两人。",
+      "result": "pass",
+      "reader_impact": "没有造成认错人物或衣着连续性误读。"
+    },
+    {
+      "severity": "blocking",
+      "question": "行走姿势、肢体和人物位置是否成立？",
+      "location": "第1格与第3格",
+      "observation": "两格中的步行姿势和肢体数量均自然可辨；第1格两人处于斑马线上，第3格两人沿街走远。",
+      "result": "pass",
+      "reader_impact": "动作与空间关系清楚，没有明显肢体拼接或关键动作不成立。"
+    },
+    {
+      "severity": "blocking",
+      "question": "招牌和对白中的必要文字是否准确？",
+      "location": "第1至第3格",
+      "observation": "四句对白均与所给文字一致；第2、3格店招末字看起来是“沌”，不是“饨”。",
+      "result": "fail",
+      "reader_impact": "店招上的关键食物名出现错字，影响本页店铺标识的准确阅读。"
+    },
+    {
+      "severity": "blocking",
+      "question": "气泡的阅读顺序和说话人归属是否清楚？",
+      "location": "第1格四个对白气泡",
+      "observation": "气泡从上到下、由左至右排列；尾巴分别指向左侧长马尾女孩、右侧短发女孩、左侧长马尾女孩、右侧短发女孩。",
+      "result": "pass",
+      "reader_impact": "对话顺序自然，人物没有被认错。"
+    },
+    {
+      "severity": "blocking",
+      "question": "三格之间的离店与街景连续性是否成立？",
+      "location": "第1至第3格",
+      "observation": "第1格两人在绿灯亮起时道别并步行，第2格展示已空出的店门，第3格回到两人沿街走远及店招局部亮起。",
+      "result": "pass",
+      "reader_impact": "地点和离店时序连贯，没有明显空间或因果矛盾。"
+    },
+    {
+      "severity": "advisory",
+      "question": "末格是否能读出店招的最后闪光？",
+      "location": "第3格右侧招牌",
+      "observation": "“馄”字亮起，招牌其余部分较暗；画面清楚传达店招局部闪亮。",
+      "result": "pass",
+      "reader_impact": "收尾事件可辨；亮起范围的小差异不阻断阅读。"
+    }
+  ],
+  "visible_state": "第4轮独立完整审核，当前附件版本为v008。页面对白与人物归属清楚；招牌文字存在阻断项。",
+  "scope_limits": "仅依据本次提供的完整页图、功能卡和批准正文审核。未提供旧评分或旧Prompt，未作历史结论推断；未检查其他页或其他图片。",
+  "batch_id": "READERIMPACT-20261130:DS20261126-03-P08",
+  "batch_round_id": "WEIYANG-20261126-READER-IMPACT-R04",
+  "round": 4,
+  "image_sha256": "a923e881e5f39ea1dc3a6555de03a375eaaaf32b2a6b6ddde9a4c1c0268c2c53",
+  "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-03-P08/模型原图/openai-4k-01.png",
+  "reviewer": "Luna Max",
+  "actual_reader": "01a22bc2-666f-7cb3-94e1-9b09a7addf36",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_session",
+  "context_id": "01a22bc2-666f-7cb3-94e1-9b09a7addf36",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/读图凭据/第04轮/DS20261126-03-P08.json",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-30T09:21:29.128788+00:00",
+  "reviewed_at": "2026-11-30T09:24:37.480254+00:00",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "focus": "identity_outfit",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第04轮/DS20261126-03-P08.json",
+  "input_read_method": "single_initial_original_image_attachment",
+  "original_report": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/第04轮/DS20261126-03-P08/完整审核.json",
+  "source_manifest_commit": "b5238d5",
+  "review_phase": "confirmation",
+  "source_global_review_round": 4,
+  "issue_ids": [
+    "READERIMPACT-DS20261126-03-P08-R04-01",
+    "READERIMPACT-DS20261126-03-P08-R04-02"
+  ]
+}

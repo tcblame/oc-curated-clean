@@ -14,6 +14,15 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
+def update_main_index(path, record):
+    if path.exists():
+        current = json.loads(path.read_text())
+        stamp = lambda r: datetime.fromisoformat(r['reviewed_at'].replace('Z', '+00:00'))
+        if stamp(current) > stamp(record):
+            return
+    write(path, record)
+
+
 def locate_session(thread_id):
     roots = [Path('/mnt/c/Users/15875/.codex/sessions/2026/11/30'), Path('/home/tcblame/.codex/sessions/2026/11/30')]
     found = [p for root in roots if root.exists() for p in root.glob(f'*{thread_id}.jsonl')]
@@ -64,7 +73,7 @@ def main():
     cards = {c['image_id']: c for c in cards if not args.story or c['story_id'] == args.story}
     imported = []
     label = '独立主复核' if args.phase == 'main' else f'第{args.round:02d}轮'
-    pattern = '*/*/完整审核.json' if args.phase == 'main' else '*/完整审核.json'
+    pattern = '**/完整审核.json' if args.phase == 'main' else '*/完整审核.json'
     for source in sorted((args.output / label).glob(pattern)):
         raw = json.loads(source.read_text())
         iid = raw['image_id']
@@ -73,7 +82,9 @@ def main():
         card = cards[iid]
         if args.phase == 'main' and raw.get('image_version') != card['version']:
             continue
-        name = f'{iid}_{card["version"]}.json' if args.phase == 'main' else f'{iid}.json'
+        epoch = raw.get('execution', {}).get('main_review_epoch', 0)
+        suffix = f'_复核{epoch:02d}' if epoch else ''
+        name = f'{iid}_{card["version"]}{suffix}.json' if args.phase == 'main' else f'{iid}.json'
         destination = base / label / name
         if destination.exists():
             previous = json.loads(destination.read_text())
@@ -81,16 +92,22 @@ def main():
                 raise ValueError('不覆盖不同版本已归档实读：' + iid)
             imported.append(previous)
             if args.phase == 'main':
-                write(base / label / f'{iid}.json', previous)
+                update_main_index(base / label / f'{iid}.json', previous)
             continue
         execution = raw['execution']
-        trace = actual_read_trace(execution['thread_id'])
+        trace = actual_read_trace(execution['thread_id'], expected_image_inputs=execution.get('image_input_count', 1))
         stat = Path(card['image_path']).stat()
         if (stat.st_size, stat.st_mtime_ns) != (card['bytes'], card['mtime_ns']):
             raise ValueError('原图已变：' + iid)
         evidence = destination.relative_to(args.repo).as_posix()
-        creation = base / '读图凭据' / label / f'{iid}.json'
-        write(creation, {**trace, 'image_id': iid, 'image_version': card['version'], 'image_sha256': card['image_sha256'], 'actual_image_path': card['image_path'], 'read_method': 'single_initial_original_image_attachment', 'note': '原图作为唯一输入附件；未声称view_image调用。无图片数据进入本文件。'})
+        creation = base / '读图凭据' / label / name
+        method = ('one_full_original_plus_approved_identity_reference' if execution.get('approved_reference_inputs') else
+                  'one_full_original_plus_registered_diagnostic_crop' if execution.get('diagnostic_inputs') else
+                  'single_initial_original_image_attachment')
+        write(creation, {**trace, 'image_id': iid, 'image_version': card['version'], 'image_sha256': card['image_sha256'], 'actual_image_path': card['image_path'], 'read_method': method,
+                         'registered_diagnostic_inputs': execution.get('diagnostic_inputs', []),
+                         'registered_approved_reference_inputs': execution.get('approved_reference_inputs', []),
+                         'note': '完整原图为第一附件；如有第二附件，按登记用途区分同源诊断裁切与批准身份参考。未声称view_image调用，无图片数据进入本文件。'})
         started = execution.get('started_at') or trace['session_meta']['timestamp']
         ended = execution.get('completed_at') or datetime.fromtimestamp(Path(execution['events']).stat().st_mtime, timezone.utc).isoformat()
         record = {k: v for k, v in raw.items() if k != 'execution'}
@@ -103,10 +120,11 @@ def main():
                       opened_image=True, opened_at=started, reviewed_at=ended, review_scope='full_image',
                       decision_basis='current_image_and_acceptance', prior_verdict_used_as_evidence=False,
                       focus=['identity_outfit', 'balloons_reading', 'continuity_regression'][(args.round - 1) % 3], evidence=evidence,
-                      input_read_method='initial_original_image_attachment', original_report=str(source), source_manifest_commit=card['source_commit'],
+                      input_read_method=method, original_report=str(source), source_manifest_commit=card['source_commit'],
                       review_phase=args.phase, source_global_review_round=args.round)
         if args.phase == 'main':
             record['reviewed_through_round'] = card['reviewed_through_round']
+            record['main_review_epoch'] = epoch
         record['issue_ids'] = []
         for n, issue in enumerate(record['issues'], 1):
             issue_id = (f'READERIMPACT-MAIN-{iid}-{card["version"]}-{execution["thread_id"]}-{n:02d}'
@@ -119,7 +137,7 @@ def main():
         write(destination, record)
         if args.phase == 'main':
             # 固定版本报告是不可变证据；无版本名文件只是当前版本索引，供整合器读取。
-            write(base / label / f'{iid}.json', record)
+            update_main_index(base / label / f'{iid}.json', record)
         imported.append(record)
     counts = Counter(r['outcome'] for r in imported)
     summary = {'policy_version': 'reader-impact-v1', 'round': args.round, 'phase': args.phase, 'scope_story': args.story, 'verified_original_reads': len(imported), 'outcomes': dict(counts),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""一次只向独立 Codex 会话附一张原图；不生图、不改生产清单。"""
+"""独立完整读一张原图，可附一张登记的诊断图或批准参考；不生图。"""
 from __future__ import annotations
 
 import argparse
@@ -99,7 +99,14 @@ def review_prompt(card, policy, round_number):
              "只有具体影响阅读或用户明确不可错项才present_blocking。普通疑点可uncertain+advisory。"
              "这些是中性检查对象，没有旧评分；不可只复述卡片作观察。邻页状态是当版像素实读的事实摘要，不含通过与否。\n"
              if card.get("specific_checks") else "")
-    return ("你只负责一个页位、一次完整独立审核。唯一原图已作为本次新会话图像附件提供。"
+    diagnostic = card.get("diagnostic_inputs", [])
+    references = card.get("approved_reference_inputs", [])
+    image_brief = ("图1是当前完整原图，图2是用户批准的未央normal v002完整内容参考缩略图，只用于身份比对；不要求画风、姿势、服装及像素相同。先完整自然读图1，再核身份参考；参考不能代替整页五类覆盖。"
+                   if references else "图1是当前完整原图，图2是同一未改变文件的只读诊断裁切。先完整自然读图1，再用图2核实具体疑点；裁切不能代替整页及五类覆盖。"
+                   if diagnostic else "唯一原图已作为本次新会话图像附件提供。")
+    diagnostic_brief = ("\n诊断附图用途：" + json.dumps([{k: d[k] for k in ["check_id", "source_xyxy", "purpose"]}
+                                                      for d in diagnostic], ensure_ascii=False) + "\n") if diagnostic else ""
+    return ("你只负责一个页位、一次完整独立审核。" + image_brief +
             "直接完整读附件，不要再view_image或读取其他图，不要调用工具、联网、委派、查KB或写文件。"
             "先从第一格自然读到最后一格，再核下方资料。旧评分和旧Prompt未提供，不要猜旧结论。"
             "必须逐格记录实际可见动作及对白归属，完整覆盖五类；至少给五项有实际所见的challenge_checks。"
@@ -108,7 +115,7 @@ def review_prompt(card, policy, round_number):
             "Treat KB hints as historical leads and verify them against current evidence.\n"
             "Do not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\n"
             "KB hints: none. Ambient memory is not visual evidence.\n"
-            + f"本次独立确认轮次：{round_number}。\n" + policy + "\n" + extra + "功能卡：\n"
+            + f"本次独立确认轮次：{round_number}。\n" + policy + "\n" + extra + diagnostic_brief + "功能卡：\n"
             + json.dumps(visible, ensure_ascii=False) + "\n输出符合Schema的中文JSON，勿附完成宣告。")
 
 
@@ -132,6 +139,8 @@ def run_one(card, args, policy):
     folder = args.output / label / card["image_id"]
     if args.phase == "main":
         folder /= card["version"]
+        if card.get("main_review_epoch"):
+            folder /= f"复核{card['main_review_epoch']:02d}"
     report_path = folder / "完整审核.json"
     if report_path.exists():
         previous = json.loads(report_path.read_text())
@@ -160,17 +169,42 @@ def run_one(card, args, policy):
     stat = Path(card["image_path"]).stat()
     if (stat.st_size, stat.st_mtime_ns) != (card["bytes"], card["mtime_ns"]):
         return card["image_id"], "blocked", "frozen_original_changed"
+    diagnostic = card.get("diagnostic_inputs", [])
+    references = card.get("approved_reference_inputs", [])
+    if len(diagnostic) + len(references) > 1:
+        raise ValueError("本轮每页最多附一张已登记的必要诊断图或批准身份参考")
+    for detail in diagnostic:
+        ds = Path(detail["path"]).stat()
+        if (detail["source_sha256"] != card["image_sha256"]
+                or (ds.st_size, ds.st_mtime_ns) != (detail["bytes"], detail["mtime_ns"])):
+            raise ValueError("诊断裁切身份或同源绑定已变：" + card["image_id"])
+    for detail in references:
+        rs = Path(detail["path"]).stat()
+        source = Path(detail["approved_original_path"]).stat()
+        if (detail.get("role") != "approved_identity_reference_complete_content_preview"
+                or (rs.st_size, rs.st_mtime_ns) != (detail["bytes"], detail["mtime_ns"])
+                or (source.st_size, source.st_mtime_ns) != (detail["approved_original_bytes"], detail["approved_original_mtime_ns"])):
+            raise ValueError("批准参考或完整内容缩略图登记已变：" + card["image_id"])
+    supplementary = diagnostic + references
+    if (stat.st_size + sum(d["bytes"] for d in supplementary)) * 4 / 3 >= 6 * 1024 * 1024:
+        raise ValueError("本上下文图像输入将超过6MiB预算")
     metadata = {"image_id": card["image_id"], "version": card["version"], "sha256": card["image_sha256"],
-                "round": args.round, "phase": args.phase, "policy_version": "reader-impact-v1", "started_at": now(),
+                "round": args.round, "phase": args.phase, "main_review_epoch": card.get("main_review_epoch", 0),
+                "policy_version": "reader-impact-v1", "started_at": now(),
                 "read_method": "single_initial_original_image_attachment", "image_path": card["image_path"],
                 "requested_model": "gpt-6-luna", "reasoning_effort": "max", "state": "dispatching"}
+    metadata.update(image_input_count=1 + len(supplementary), diagnostic_inputs=diagnostic,
+                    approved_reference_inputs=references)
     save(folder / "派发.json", metadata)
     prompt = review_prompt(card, policy, args.round)
     (folder / "审核输入.txt").write_text(prompt)
     command = ["codex", "exec", "--cd", str(args.repo), "--sandbox", "read-only", "--model", "gpt-6-luna",
                "-c", 'model_reasoning_effort="max"', "-c", "features.hooks=false", "-c", "features.apps=false",
                "-c", "features.remote_plugin=false", "--output-schema", str(args.output / ("主复核Schema.json" if args.phase == "main" else "单页审核Schema.json")),
-               "--json", "--output-last-message", str(folder / "最后消息.json"), "--image", card["image_path"], "-"]
+               "--json", "--output-last-message", str(folder / "最后消息.json"), "--image", card["image_path"]]
+    for detail in supplementary:
+        command += ["--image", detail["path"]]
+    command += ["-"]
     # Per-process flags only: one original image, no cross-turn picture accumulation or hook continuation.
     with (folder / "事件.jsonl").open("wb") as stdout, (folder / "错误.txt").open("wb") as stderr:
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=stdout, stderr=stderr, start_new_session=True)
@@ -207,6 +241,7 @@ def main():
     parser.add_argument("--roster", type=Path, help="显式当前版本清单；旧冻结清单不覆盖")
     parser.add_argument("--phase", choices=["confirmation", "main"], default="confirmation")
     parser.add_argument("--include-image", action="append", default=[], help="显式限定本次图位，仍要求真实逐图阅读")
+    parser.add_argument("--progress-label", help="独立调度批的进度文件名，不改变图位/版本/审核证据路径")
     args = parser.parse_args()
     cards = json.loads((args.roster or args.output / "冻结74页清单.json").read_text())["pages"]
     policy = (args.output / "本轮审核尺度.txt").read_text()
@@ -236,8 +271,9 @@ def main():
     if args.limit is not None:
         cards = cards[:args.limit]
     label = "独立主复核" if args.phase == "main" else f"第{args.round:02d}轮"
+    progress_label = args.progress_label or label
     states = {"round": args.round, "phase": args.phase, "roster": str(args.roster or args.output / "冻结74页清单.json"), "started_at": now(), "pid": os.getpid(), "target_count": len(cards), "results": {}}
-    save(args.output / f"{label}_进度.json", states)
+    save(args.output / f"{progress_label}_进度.json", states)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         pending = {pool.submit(run_one, card, args, policy): card["image_id"] for card in cards}
         for future in as_completed(pending):
@@ -249,10 +285,10 @@ def main():
                 item = {"outcome": "blocked", "reason": type(exc).__name__ + ": " + str(exc), "at": now()}
             with LOCK:
                 states["results"][image_id] = item
-                save(args.output / f"{label}_进度.json", states)
+                save(args.output / f"{progress_label}_进度.json", states)
             print(json.dumps({"image_id": image_id, **item}, ensure_ascii=False), flush=True)
     states["completed_at"] = now()
-    save(args.output / f"{label}_进度.json", states)
+    save(args.output / f"{progress_label}_进度.json", states)
 
 
 if __name__ == "__main__":
