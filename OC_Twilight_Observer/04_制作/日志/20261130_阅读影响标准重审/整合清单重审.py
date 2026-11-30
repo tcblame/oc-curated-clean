@@ -110,6 +110,8 @@ def trace_input_errors(root, trace, card):
     if (not inputs or any(type(x.get("encoded_chars")) is not int for x in inputs)
             or sum(x.get("encoded_chars", 0) for x in inputs) >= 6 * 1024 * 1024):
         errors.append("缺少实际附件长度或超过6MiB图像输入预算")
+    if not trace.get("models") or any(m != {"model": "gpt-6-luna", "effort": "max"} for m in trace["models"]):
+        errors.append("实际审核模型或推理档位凭据不匹配")
     for detail in supplementary:
         p = Path(detail.get("path", ""))
         if not p.is_file() or (p.stat().st_size, p.stat().st_mtime_ns) != (detail.get("bytes"), detail.get("mtime_ns")):
@@ -360,6 +362,8 @@ def validate_issue_decision(declaration, issue, image, reports, gate):
         return errors + ["旧问题重分级缺少当前批次实际完整通过证据"]
     if declaration.get("evidence_kind") == "registered_main_group":
         return errors + registered_main_group_errors(ROOT, declaration, issue, image, matches[0], gate)
+    if declaration.get("evidence_kind") == "registered_source_semantic_check":
+        return errors + registered_source_semantic_errors(ROOT, declaration, issue, image, matches[0], gate)
     anchor = declaration.get("object_anchor")
     indices = declaration.get("followup_check_indices")
     checks = matches[0].get("challenge_checks", [])
@@ -372,6 +376,126 @@ def validate_issue_decision(declaration, issue, image, reports, gate):
     if any(anchor not in " ".join(str(checks[n].get(k, "")) for k in ("question", "location", "observation"))
            or (checks[n].get("result") != "pass" and checks[n].get("severity") != "advisory") for n in indices):
         errors.append("旧问题引用的检查不对应原对象或仍有blocking")
+    return errors
+
+
+def semantic_support_records(root, case):
+    """兼容本轮两份文本裁决的实录格式；不新增任何视觉观察。"""
+    if case.get("supporting_reports"):
+        return case["supporting_reports"]
+    records = {}
+
+    def target(path):
+        return records.setdefault(path, {"evidence": path, "check_indices": [], "observation_indices": [], "quotes": []})
+
+    # 明确补证优先于原错组的主复核片段。
+    for entry in case.get("supporting_report_evidence", []):
+        if not isinstance(entry, dict) or entry.get("source") != "challenge_checks":
+            continue
+        item = target(entry["report"])
+        item["check_indices"].append(entry["index"])
+        item["quotes"].append({"field": "challenge_checks.observation", "index": entry["index"], "quote": entry["text"]})
+    parent = case.get("evidence", {})
+    path = parent.get("main_report")
+    if path:
+        raw = read(root / path)
+        item = target(path)
+        for entry in parent.get("selected_current_page_records", []):
+            if entry.get("source") == "challenge_checks":
+                item["check_indices"].append(entry["index"])
+                item["quotes"].append({"field": "challenge_checks.observation", "index": entry["index"], "quote": entry["text"]})
+            elif entry.get("source") == "observations":
+                indices = [n for n, observation in enumerate(raw.get("observations", []))
+                           if observation.get("panel") == entry.get("panel")]
+                if len(indices) != 1:
+                    raise ValueError("语义观察的逐格位置不唯一")
+                item["observation_indices"].append(indices[0])
+                item["quotes"].append({"field": "observations.combined", "index": indices[0], "quote": entry["text"]})
+    return list(records.values())
+
+
+def registered_source_semantic_errors(root, declaration, issue, image, report, gate):
+    """纠正旧对象词表错组时，绑定原条目及已实际完成的同版具体检查。"""
+    registry_path = root / relative(ROOT, BASE) / "主复核问题分组.json"
+    if declaration.get("source_group_registry") != relative(root, registry_path):
+        return ["语义核对必须绑定本轮固定旧问题登记"]
+    if declaration.get("source_issue_id") != issue["issue_id"]:
+        return ["语义核对未绑定原issue"]
+    registry = read(registry_path)
+    pages = [p for p in registry.get("pages", []) if p.get("image_id") == image["image_id"]]
+    if len(pages) != 1:
+        return ["语义核对缺少唯一源图登记"]
+    groups = [g for g in pages[0].get("audit_groups_do_not_send_to_reviewer", [])
+              if issue["issue_id"] in g.get("source_issue_ids", [])]
+    if len(groups) != 1 or groups[0]["group_id"] != declaration.get("source_group_id"):
+        return ["语义核对不能给未登记的新失败使用，或原映射不唯一"]
+    sources = [s for s in groups[0]["source_records"] if s.get("issue_id") == issue["issue_id"]]
+    if len(sources) != 1 or declaration.get("per_issue_constraint") != source_expectation(sources[0]):
+        return ["语义核对须完整保留原约束，不改旧映射或旧断言"]
+    semantic_path = root / str(declaration.get("semantic_evidence", ""))
+    allowed = {root / relative(ROOT, BASE) / name for name in
+               ("旧问题对象语义裁决.json", "旧问题关键约束语义裁决.json")}
+    if semantic_path not in allowed or not semantic_path.is_file():
+        return ["语义核对缺少本任务实际逐case裁决文件"]
+    semantic = read(semantic_path)
+    cases = [c for c in semantic.get("cases", semantic.get("results", []))
+             if c.get("case_id") == declaration.get("semantic_case_id")]
+    if len(cases) != 1:
+        return ["语义核对case_id缺失或重复"]
+    case = cases[0]
+    if (case.get("disposition") not in {"advisory", "covered_by_existing_resolution"}
+            or issue["issue_id"] not in case.get("issue_ids", [])
+            or case.get("image_id") != image["image_id"]
+            or case.get("source_group_id", case.get("group_id")) != groups[0]["group_id"]
+            or case.get("source_constraint") != declaration["per_issue_constraint"]
+            or case.get("same_object_reason") != declaration.get("object_match_reason")
+            or case.get("reader_impact") != declaration.get("reader_impact")
+            or len(str(case.get("same_object_reason", ""))) < 20):
+        return ["语义裁决未逐条覆盖原约束、实际对象和阅读影响，或仍有待证关键项"]
+    errors = []
+    if (report.get("policy_version") != POLICY or report.get("opened_image") is not True
+            or report.get("review_scope") != "full_image" or not report.get("actual_reader")
+            or (report.get("image_version"), report.get("image_sha256")) !=
+               (image["version"], image["identity"]["sha256"])
+            or gate.critical_review_errors(report) or gate.context_errors(report, batch_read=True)):
+        errors.append("语义裁决必须引用当前同版实际独立完整通过")
+    evidence = (root / report.get("evidence", "")).resolve()
+    proof = (root / report.get("context_evidence", "")).resolve()
+    if (not evidence.is_relative_to(root) or not proof.is_relative_to(root)
+            or not evidence.is_file() or not proof.is_file() or read(evidence) != report):
+        return errors + ["语义裁决引用的不可变完整报告/实读凭据不匹配"]
+    trace = read(proof)
+    card = {"image_id": image["image_id"], "version": image["version"],
+            "image_sha256": image["identity"]["sha256"], "image_path": report.get("image_path")}
+    if trace.get("session_meta", {}).get("id") != report.get("context_id") or trace_input_errors(root, trace, card):
+        errors.append("语义核对引用的实际图像输入与当前版本或上下文不符")
+    support = declaration.get("specific_support")
+    if not isinstance(support, dict) or support not in semantic_support_records(root, case):
+        return errors + ["语义裁决缺少逐字核证过的具体支持记录"]
+    if support.get("evidence") != report.get("evidence"):
+        errors.append("具体支持记录与实际完整报告不是同一份")
+    quotes = support.get("quotes", [])
+    if not quotes:
+        errors.append("具体支持不能只引整体通过，须引用实际检查或逐格观察")
+    for quote in quotes:
+        field = quote.get("field", "").split(".")
+        index = quote.get("index")
+        valid = (len(field) == 2 and field[0] in {"challenge_checks", "observations", "legacy_issue_assessments"}
+                 and type(index) is int and 0 <= index < len(report.get(field[0], [])) and quote.get("quote"))
+        observed = None
+        if valid:
+            entry = report[field[0]][index]
+            observed = (str(entry.get("visible", "")) + " " + str(entry.get("text_and_speakers", ""))
+                        if field == ["observations", "combined"] else entry.get(field[1]))
+        if (not valid
+                or observed != quote["quote"]):
+            errors.append("具体支持引文/数组序号与不可变原报告不符")
+    checks = support.get("check_indices", [])
+    for index in checks:
+        actual = report.get("challenge_checks", [])
+        if (type(index) is not int or index < 0 or index >= len(actual)
+                or actual[index].get("result") != "pass" and actual[index].get("severity") != "advisory"):
+            errors.append("具体支持仍有关键阻塞，不能重新分级")
     return errors
 
 
