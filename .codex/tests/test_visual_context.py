@@ -80,6 +80,67 @@ class VisualContextTest(unittest.TestCase):
         with self.assertRaises((ValueError, guard.subprocess.SubprocessError)):
             guard.project_context(self.file)
 
+    def test_main_stop_detects_attachment_and_does_not_repeat_continuation(self):
+        self.write(completed("before"), image_record())
+        event = {"hook_event_name": "Stop", "transcript_path": str(self.file), "session_id": "thread"}
+        with patch.object(guard, "git_common_dir", return_value=self.temp.name):
+            result = guard.hook(event)
+            self.assertEqual(result["decision"], "block")
+            self.assertIn("handoff", result["reason"])
+            self.assertEqual(guard.hook({**event, "stop_hook_active": True}), {})
+            self.assertEqual(guard.hook({**event, "agent_id": "child"}), {})
+            self.assertEqual(guard.hook({**event, "session_id": "other"}), {})
+
+    def test_verified_handoff_is_reused_and_sends_text_only(self):
+        self.write(completed("before"), image_record())
+        context = guard.read_context(self.file)
+        progress = Path(self.temp.name) / "progress.md"
+        progress.write_text("继续核对现有调用记录", encoding="utf-8")
+        server_result = {"thread": {"id": "branch", "forkedFromId": "thread", "turns": [{"id": "before"}]}}
+        with (patch.object(guard, "AppServer") as app,
+              patch.object(guard, "git_common_dir", return_value=self.temp.name),
+              contextlib.redirect_stdout(io.StringIO()) as output):
+            server = app.return_value
+            server.call.side_effect = [{}, server_result, {"turn": {"id": "new-turn"}}]
+            server.wait_turn.return_value = "completed"
+            guard.handoff(context, progress)
+            guard.handoff(context, progress)
+            app.assert_called_once()
+            self.assertEqual([call.args[0] for call in server.call.call_args_list],
+                             ["initialize", "thread/fork", "turn/start"])
+            self.assertEqual(server.call.call_args_list[1].args[1]["lastTurnId"], "before")
+            turn_input = server.call.call_args_list[2].args[1]["input"]
+            self.assertEqual([item["type"] for item in turn_input], ["text"])
+            self.assertEqual(guard.image_stats(turn_input), (0, 0))
+            self.assertEqual(json.loads(output.getvalue().splitlines()[-1])["action"], "already_continued")
+            prompt = guard.hook({"hook_event_name": "UserPromptSubmit", "transcript_path": str(self.file)})
+            self.assertIn("already_continued", prompt["hookSpecificOutput"]["additionalContext"])
+
+    def test_unverified_fork_receives_no_turn_and_is_not_retried(self):
+        self.write(completed("before"), image_record())
+        context = guard.read_context(self.file)
+        progress = Path(self.temp.name) / "progress.md"
+        progress.write_text("继续核对现有调用记录", encoding="utf-8")
+        server_result = {"thread": {"id": "branch", "forkedFromId": "thread",
+                                    "turns": [{"id": "before", "items": [{"type": "input_image"}]}]}}
+        with (patch.object(guard, "AppServer") as app,
+              patch.object(guard, "git_common_dir", return_value=self.temp.name),
+              contextlib.redirect_stdout(io.StringIO()) as output):
+            app.return_value.call.side_effect = [{}, server_result]
+            guard.handoff(context, progress)
+            guard.handoff(context, progress)
+            app.assert_called_once()
+            self.assertEqual([call.args[0] for call in app.return_value.call.call_args_list],
+                             ["initialize", "thread/fork"])
+            self.assertEqual([json.loads(line)["action"] for line in output.getvalue().splitlines()],
+                             ["handoff_pending", "handoff_pending"])
+
+    def test_only_one_claim_succeeds(self):
+        common = Path(self.temp.name)
+        context = guard.Context("thread", str(guard.PROJECT), clean_anchor="before")
+        self.assertTrue(guard.claim_handoff(common, context))
+        self.assertFalse(guard.claim_handoff(common, context))
+
 
 if __name__ == "__main__":
     unittest.main()

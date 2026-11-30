@@ -20,3 +20,18 @@ type = "command"
 command = "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/visual_context.py\" hook"
 timeout = 10
 status_message = "检查子 Agent 读图体积"
+
+[[hooks.UserPromptSubmit]]
+
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "/usr/bin/python3 \"$(git rev-parse --path-format=absolute --git-common-dir)/../.codex/visual_context.py\" hook"
+timeout = 10
+
+[[hooks.Stop]]
+
+[[hooks.Stop.hooks]]
+type = "command"
+command = "/usr/bin/python3 \"$(git rev-parse --path-format=absolute --git-common-dir)/../.codex/visual_context.py\" hook"
+timeout = 10
+status_message = "检查主会话是否需要无图续接"

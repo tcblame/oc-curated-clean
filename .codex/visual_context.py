@@ -20,6 +20,15 @@ ASK_SWITCH = "当前会话已经包含图片，继续长跑可能反复上传旧
 IMAGE_TYPES = {"input_image", "output_image", "image_url", "image", "localImage", "local_image"}
 INLINE_IMAGE = re.compile(r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]{32,}", re.I)
 MARKDOWN_IMAGE = re.compile(r"!\[[^\]\n]*\]\(")
+HANDOFF_INTRO = "按以下文字进度继续原任务，沿用原授权范围。"
+HANDOFF_GUIDE = (
+    "仅当本轮涉及尚未完成且已获授权的长任务时自动续接；单次图片问答正常结束。"
+    "先停在安全交接点，把目标、授权、当前工作树、已完成项、待办和在途调用写入独立文字文件，图片只写路径。"
+    "用后台命令执行 python3 .codex/visual_context.py handoff <本会话日志> <交接文件>。"
+    "如果返回 continued 或 already_continued，就把新会话链接交给用户并结束本轮。"
+    "如果只收到待核对状态，保留现有会话并核对回执。没有安全锚点时先询问是否切换。"
+    "接续前后都从账本核对在途与完成项，避免重复派发。"
+)
 
 
 def image_stats(value):
@@ -59,15 +68,18 @@ class Context:
     image_bytes: int = 0
     clean_anchor: str | None = None
     unresolved_prefix: bool = False
+    parent_id: str | None = None
 
 
-def read_context(path):
+def read_context(path, verified_prefix=False):
     with Path(path).open(encoding="utf-8") as lines:
         first = json.loads(next(lines))
         if first.get("type") != "session_meta":
             raise ValueError("缺少会话元数据")
         meta = first["payload"]
-        result = Context(meta["id"], meta["cwd"], unresolved_prefix=bool(meta.get("forked_from_id")))
+        parent = meta.get("forked_from_id")
+        result = Context(meta["id"], meta["cwd"], unresolved_prefix=bool(parent and not verified_prefix),
+                         parent_id=parent)
         for line in lines:
             record = json.loads(line)
             payload = record["payload"]
@@ -92,9 +104,82 @@ def git_common_dir(cwd):
 
 def project_context(path):
     context = read_context(path)
-    if Path(git_common_dir(context.cwd)).resolve() != Path(git_common_dir(PROJECT)).resolve():
+    common = Path(git_common_dir(context.cwd)).resolve()
+    if common != Path(git_common_dir(PROJECT)).resolve():
         raise ValueError("来源会话不属于新 OC")
+    if context.parent_id and verified_fork(common, context.parent_id, context.thread_id):
+        return read_context(path, verified_prefix=True)
     return context
+
+
+def handoffs(common):
+    db = sqlite3.connect(common / "oc-visual-handoffs.sqlite3", timeout=3)
+    db.row_factory = sqlite3.Row
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS handoffs (
+            source TEXT PRIMARY KEY, anchor TEXT NOT NULL,
+            destination TEXT UNIQUE, state TEXT NOT NULL, verified INTEGER NOT NULL DEFAULT 0
+        )
+    """)
+    return contextlib.closing(db)
+
+
+def saved_handoff(common, source):
+    if not (common / "oc-visual-handoffs.sqlite3").is_file():
+        return None
+    with handoffs(common) as db:
+        return db.execute("SELECT * FROM handoffs WHERE source=?", (source,)).fetchone()
+
+
+def verified_fork(common, source, destination):
+    saved = saved_handoff(common, source)
+    return bool(saved and saved["destination"] == destination and saved["verified"])
+
+
+def claim_handoff(common, context):
+    with handoffs(common) as db, db:
+        return db.execute(
+            "INSERT OR IGNORE INTO handoffs(source, anchor, state) VALUES (?, ?, 'fork_pending')",
+            (context.thread_id, context.clean_anchor),
+        ).rowcount == 1
+
+
+def save_handoff(common, source, state, destination):
+    with handoffs(common) as db, db:
+        db.execute(
+            "UPDATE handoffs SET state=?, destination=?, verified=1 WHERE source=?",
+            (state, destination, source),
+        )
+
+
+def handoff_status(saved):
+    destination = saved["destination"]
+    action = "already_continued" if saved["state"] in {"continued", "completed"} else "handoff_pending"
+    return {"action": action, "thread_id": destination, "state": saved["state"], "anchor": saved["anchor"]}
+
+
+def main_handoff_hook(event, context):
+    if not context.images:
+        return {}
+    kind = event["hook_event_name"]
+    saved = saved_handoff(Path(git_common_dir(context.cwd)).resolve(), context.thread_id)
+    if saved:
+        if kind == "Stop":
+            return {}
+        notice = (
+            f"本会话已有交接记录 {json.dumps(handoff_status(saved), ensure_ascii=False)}。"
+            "如用户要求继续原任务，先核对该分支和在途工作，避免从本会话再次派发。"
+        )
+    elif context.clean_anchor:
+        notice = f"{HANDOFF_GUIDE}\n本会话日志：{event['transcript_path']}"
+    else:
+        notice = (
+            "仅当本轮涉及未完成的长任务时告知用户没有可验证的无图锚点。"
+            f"{ASK_SWITCH} 先等确认。若本轮只是图片问答，正常结束。"
+        )
+    if kind == "Stop":
+        return {} if event.get("stop_hook_active") else {"decision": "block", "reason": notice}
+    return {"hookSpecificOutput": {"hookEventName": kind, "additionalContext": notice}}
 
 
 def http_fallback(thread_id, database=None):
@@ -120,12 +205,19 @@ def rotation_needed(context, next_bytes=0):
 
 
 def hook(event):
-    if event.get("hook_event_name") != "PreToolUse" or not event.get("agent_id"):
+    kind = event.get("hook_event_name")
+    if kind not in {"PreToolUse", "UserPromptSubmit", "Stop"}:
+        return {}
+    if bool(event.get("agent_id")) != (kind == "PreToolUse"):
         return {}
     transcript = event.get("transcript_path")
     if not transcript or not Path(transcript).is_file():
         return {}
     context = project_context(transcript)
+    if event.get("session_id") and event["session_id"] != context.thread_id:
+        return {}
+    if kind != "PreToolUse":
+        return main_handoff_hook(event, context)
     target = event.get("tool_input", {}).get("path")
     next_bytes = 0
     if isinstance(target, str):
@@ -208,6 +300,17 @@ def emit(data):
     print(json.dumps(data, ensure_ascii=False), flush=True)
 
 
+def verified_turns(fork, context):
+    turns = fork.get("turns", [])
+    return (
+        fork.get("forkedFromId") == context.thread_id
+        and fork.get("id") != context.thread_id
+        and bool(turns)
+        and turns[-1].get("id") == context.clean_anchor
+        and not image_stats(turns)[0]
+    )
+
+
 def handoff(context, progress):
     if not context.images and not context.unresolved_prefix:
         emit({"action": "keep"})
@@ -218,32 +321,79 @@ def handoff(context, progress):
     text = Path(progress).read_text(encoding="utf-8").strip()
     if not text or image_stats(text)[0] or MARKDOWN_IMAGE.search(text):
         raise ValueError("交接文件必须是非空文字，图片只列路径")
+    common = Path(git_common_dir(context.cwd)).resolve()
+    saved = saved_handoff(common, context.thread_id)
+    if saved:
+        emit(handoff_status(saved))
+        return
     server = AppServer(context.cwd)
     fork_id = None
     try:
         server.call("initialize", {"clientInfo": {"name": "oc_visual_context", "version": "1"}})
         server.send({"method": "initialized"})
+        if not claim_handoff(common, context):
+            emit(handoff_status(saved_handoff(common, context.thread_id)))
+            return
         fork = server.call("thread/fork", {
             "threadId": context.thread_id, "lastTurnId": context.clean_anchor, "excludeTurns": False,
         })["thread"]
         fork_id = fork["id"]
-        if fork.get("forkedFromId") != context.thread_id or fork_id == context.thread_id:
-            raise ValueError("分支来源无法确认")
-        turns = fork.get("turns", [])
-        if not turns or turns[-1].get("id") != context.clean_anchor or image_stats(turns)[0]:
+        if not verified_turns(fork, context):
             raise ValueError("分支轮次无法确认无图")
+        save_handoff(common, context.thread_id, "turn_pending", fork_id)
         turn = server.call("turn/start", {
             "threadId": fork_id,
             "input": [
-                {"type": "text", "text": "按以下文字进度继续原任务，沿用原授权范围。\n\n" + text,
+                {"type": "text", "text": HANDOFF_INTRO + "\n\n" + text,
                  "text_elements": []},
             ],
         })["turn"]
+        save_handoff(common, context.thread_id, "continued", fork_id)
         emit({"action": "continued", "thread_id": fork_id, "anchor": context.clean_anchor})
         status = server.wait_turn(turn["id"])
+        save_handoff(common, context.thread_id, status, fork_id)
         emit({"action": "continuation_result", "thread_id": fork_id, "status": status})
     except (RuntimeError, queue.Empty, OSError, ValueError):
-        emit({"action": "ask_switch", "message": ASK_SWITCH, "fork_id": fork_id})
+        saved = saved_handoff(common, context.thread_id)
+        if saved:
+            emit({"action": "handoff_pending", "state": saved["state"], "thread_id": fork_id})
+        else:
+            emit({"action": "ask_switch", "message": ASK_SWITCH, "fork_id": fork_id})
+    finally:
+        server.close()
+
+
+def adopt(context, destination):
+    """Register a verified handoff started before the deduplication ledger existed."""
+    if not context.clean_anchor or destination.parent_id != context.thread_id:
+        raise ValueError("来源会话或续接点不匹配")
+    common = Path(git_common_dir(context.cwd)).resolve()
+    saved = saved_handoff(common, context.thread_id)
+    if saved:
+        if saved["destination"] != destination.thread_id:
+            raise ValueError("已有其他续接记录")
+        emit(handoff_status(saved))
+        return
+    server = AppServer(context.cwd)
+    try:
+        server.call("initialize", {"clientInfo": {"name": "oc_visual_context", "version": "1"}})
+        server.send({"method": "initialized"})
+        fork = server.call("thread/read", {"threadId": destination.thread_id, "includeTurns": True})["thread"]
+        turns = fork.get("turns", [])
+        anchor_index = next(i for i, turn in enumerate(turns) if turn.get("id") == context.clean_anchor)
+        following = turns[anchor_index + 1]
+        if (not verified_turns({**fork, "turns": turns[:anchor_index + 1]}, context)
+                or image_stats(following)[0]
+                or not any(c.get("type") == "text" and c.get("text", "").startswith(HANDOFF_INTRO)
+                           for item in following.get("items", []) if item.get("type") == "userMessage"
+                           for c in item.get("content", []))):
+            raise ValueError("无法验证原有交接")
+        with handoffs(common) as db, db:
+            db.execute(
+                "INSERT INTO handoffs(source, anchor, destination, state, verified) VALUES(?, ?, ?, 'continued', 1)",
+                (context.thread_id, context.clean_anchor, destination.thread_id),
+            )
+        emit(handoff_status(saved_handoff(common, context.thread_id)))
     finally:
         server.close()
 
@@ -256,6 +406,9 @@ def main():
     start = sub.add_parser("handoff")
     start.add_argument("rollout")
     start.add_argument("progress")
+    existing = sub.add_parser("adopt")
+    existing.add_argument("rollout")
+    existing.add_argument("destination")
     sub.add_parser("hook")
     args = parser.parse_args()
     try:
@@ -265,12 +418,15 @@ def main():
             context = project_context(args.rollout)
             if args.command == "handoff":
                 handoff(context, args.progress)
+            elif args.command == "adopt":
+                adopt(context, project_context(args.destination))
             else:
                 action = "fork_clean" if context.images and context.clean_anchor else "keep"
                 if context.unresolved_prefix or context.images and not context.clean_anchor:
                     action = "ask_switch"
                 emit({**asdict(context), "action": action, "rotate_visual_agent": rotation_needed(context)})
-    except (KeyError, ValueError, OSError, StopIteration, subprocess.SubprocessError):
+    except (KeyError, IndexError, ValueError, OSError, StopIteration, RuntimeError,
+            queue.Empty, sqlite3.Error, subprocess.SubprocessError):
         if args.command == "hook":
             emit({})
         else:
