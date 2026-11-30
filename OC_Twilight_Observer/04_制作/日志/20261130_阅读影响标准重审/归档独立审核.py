@@ -52,22 +52,25 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--round', type=int, required=True)
     parser.add_argument('--story')
+    parser.add_argument('--roster', type=Path)
+    parser.add_argument('--phase', choices=['confirmation', 'main'], default='confirmation')
     args = parser.parse_args()
     base = args.repo / 'OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审'
     sys.path.insert(0, str(args.repo / 'OC_Twilight_Observer/04_制作/工具'))
     spec = importlib.util.spec_from_file_location('reader_gate_archive', args.repo / 'OC_Twilight_Observer/04_制作/工具/漫画生产清单.py')
     gate = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gate)
-    cards = json.loads((args.output / '冻结74页清单.json').read_text())['pages']
+    cards = json.loads((args.roster or args.output / '冻结74页清单.json').read_text())['pages']
     cards = {c['image_id']: c for c in cards if not args.story or c['story_id'] == args.story}
     imported = []
-    for source in sorted((args.output / f'第{args.round:02d}轮').glob('*/完整审核.json')):
+    label = '独立主复核' if args.phase == 'main' else f'第{args.round:02d}轮'
+    for source in sorted((args.output / label).glob('*/完整审核.json')):
         raw = json.loads(source.read_text())
         iid = raw['image_id']
         if iid not in cards:
             continue
         card = cards[iid]
-        destination = base / f'第{args.round:02d}轮' / f'{iid}.json'
+        destination = base / label / f'{iid}.json'
         if destination.exists():
             previous = json.loads(destination.read_text())
             if (previous['image_version'], previous['image_sha256']) != (card['version'], card['image_sha256']):
@@ -80,12 +83,13 @@ def main():
         if (stat.st_size, stat.st_mtime_ns) != (card['bytes'], card['mtime_ns']):
             raise ValueError('原图已变：' + iid)
         evidence = destination.relative_to(args.repo).as_posix()
-        creation = base / '读图凭据' / f'第{args.round:02d}轮' / f'{iid}.json'
+        creation = base / '读图凭据' / label / f'{iid}.json'
         write(creation, {**trace, 'image_id': iid, 'image_version': card['version'], 'image_sha256': card['image_sha256'], 'actual_image_path': card['image_path'], 'read_method': 'single_initial_original_image_attachment', 'note': '原图作为唯一输入附件；未声称view_image调用。无图片数据进入本文件。'})
         started = execution.get('started_at') or trace['session_meta']['timestamp']
         ended = execution.get('completed_at') or datetime.fromtimestamp(Path(execution['events']).stat().st_mtime, timezone.utc).isoformat()
         record = {k: v for k, v in raw.items() if k != 'execution'}
-        record.update(image_id=iid, batch_id=f'READERIMPACT-20261130:{iid}', batch_round_id=f'WEIYANG-20261126-READER-IMPACT-R{args.round:02d}', round=args.round,
+        local_round = args.round - card.get('confirmation_starts_at_round', 1) + 1 if args.phase == 'confirmation' else args.round
+        record.update(image_id=iid, batch_id=card.get('review_batch_id', f'READERIMPACT-20261130:{iid}'), batch_round_id=f'WEIYANG-20261126-READER-IMPACT-R{args.round:02d}', round=local_round,
                       image_version=card['version'], image_sha256=card['image_sha256'], image_path=card['image_path'],
                       reviewer='Luna Max', actual_reader=execution['thread_id'], reviewer_role='independent_reviewer',
                       context_mode='fresh_session', context_id=execution['thread_id'], context_evidence=creation.relative_to(args.repo).as_posix(),
@@ -93,7 +97,8 @@ def main():
                       opened_image=True, opened_at=started, reviewed_at=ended, review_scope='full_image',
                       decision_basis='current_image_and_acceptance', prior_verdict_used_as_evidence=False,
                       focus=['identity_outfit', 'balloons_reading', 'continuity_regression'][(args.round - 1) % 3], evidence=evidence,
-                      input_read_method='initial_original_image_attachment', original_report=str(source), source_manifest_commit=card['source_commit'])
+                      input_read_method='initial_original_image_attachment', original_report=str(source), source_manifest_commit=card['source_commit'],
+                      review_phase=args.phase, source_global_review_round=args.round)
         record['issue_ids'] = []
         for n, issue in enumerate(record['issues'], 1):
             issue_id = f'READERIMPACT-{iid}-R{args.round:02d}-{n:02d}'
@@ -105,11 +110,11 @@ def main():
         write(destination, record)
         imported.append(record)
     counts = Counter(r['outcome'] for r in imported)
-    summary = {'policy_version': 'reader-impact-v1', 'round': args.round, 'scope_story': args.story, 'verified_original_reads': len(imported), 'outcomes': dict(counts),
+    summary = {'policy_version': 'reader-impact-v1', 'round': args.round, 'phase': args.phase, 'scope_story': args.story, 'verified_original_reads': len(imported), 'outcomes': dict(counts),
                'all_five_categories_checked': all(set(r['checked_categories']) == gate.FOCUSES for r in imported),
                'same_context_reused_for_same_page': False, 'source_identity_rechecked_by': 'unchanged original path, size and mtime; prior registered SHA reused',
                'note': '本轮实读结论，不等于三次确认或生产主复核放行。'}
-    name = f'{args.story}_第{args.round:02d}轮核验.json' if args.story else f'第{args.round:02d}轮核验.json'
+    name = f'{args.story}_{label}核验.json' if args.story else f'{label}核验.json'
     write(base / name, summary)
     print(json.dumps(summary, ensure_ascii=False))
 

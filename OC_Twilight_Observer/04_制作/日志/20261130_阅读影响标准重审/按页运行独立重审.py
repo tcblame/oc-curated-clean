@@ -74,6 +74,11 @@ def extract_report(events, card):
 
 
 def review_prompt(card, policy, round_number):
+    # Lineage and edit receipts belong in the ledger, not in a blind reader's input.
+    visible = {k: v for k, v in card.items() if k in {
+        "image_id", "story_id", "title", "page", "version", "image_path", "image_sha256",
+        "beat", "appearance", "panels", "previous_beat", "next_beat", "approved_story_prose",
+        "continuity_guidance", "policy_version"}}
     return ("你只负责一个页位、一次完整独立审核。唯一原图已作为本次新会话图像附件提供。"
             "直接完整读附件，不要再view_image或读取其他图，不要调用工具、联网、委派、查KB或写文件。"
             "先从第一格自然读到最后一格，再核下方资料。旧评分和旧Prompt未提供，不要猜旧结论。"
@@ -84,11 +89,26 @@ def review_prompt(card, policy, round_number):
             "Do not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\n"
             "KB hints: none. Ambient memory is not visual evidence.\n"
             + f"本次独立确认轮次：{round_number}。\n" + policy + "\n功能卡：\n"
-            + json.dumps(card, ensure_ascii=False) + "\n输出符合Schema的中文JSON，勿附完成宣告。")
+            + json.dumps(visible, ensure_ascii=False) + "\n输出符合Schema的中文JSON，勿附完成宣告。")
+
+
+def passed_streak(output, card, before_round):
+    streak = 0
+    for number in range(1, before_round):
+        path = output / f"第{number:02d}轮" / card["image_id"] / "完整审核.json"
+        if not path.exists():
+            continue
+        report = json.loads(path.read_text())
+        if not valid_report(report, card):
+            streak = 0
+            continue
+        streak = streak + 1 if report["outcome"] == "pass" else 0
+    return streak
 
 
 def run_one(card, args, policy):
-    folder = args.output / f"第{args.round:02d}轮" / card["image_id"]
+    label = "独立主复核" if args.phase == "main" else f"第{args.round:02d}轮"
+    folder = args.output / label / card["image_id"]
     report_path = folder / "完整审核.json"
     if report_path.exists():
         previous = json.loads(report_path.read_text())
@@ -118,7 +138,7 @@ def run_one(card, args, policy):
     if (stat.st_size, stat.st_mtime_ns) != (card["bytes"], card["mtime_ns"]):
         return card["image_id"], "blocked", "frozen_original_changed"
     metadata = {"image_id": card["image_id"], "version": card["version"], "sha256": card["image_sha256"],
-                "round": args.round, "policy_version": "reader-impact-v1", "started_at": now(),
+                "round": args.round, "phase": args.phase, "policy_version": "reader-impact-v1", "started_at": now(),
                 "read_method": "single_initial_original_image_attachment", "image_path": card["image_path"],
                 "requested_model": "gpt-6-luna", "reasoning_effort": "max", "state": "dispatching"}
     save(folder / "派发.json", metadata)
@@ -161,25 +181,38 @@ def main():
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--roster", type=Path, help="显式当前版本清单；旧冻结清单不覆盖")
+    parser.add_argument("--phase", choices=["confirmation", "main"], default="confirmation")
+    parser.add_argument("--include-image", action="append", default=[], help="显式限定本次图位，仍要求真实逐图阅读")
     args = parser.parse_args()
-    cards = json.loads((args.output / "冻结74页清单.json").read_text())["pages"]
+    cards = json.loads((args.roster or args.output / "冻结74页清单.json").read_text())["pages"]
     policy = (args.output / "本轮审核尺度.txt").read_text()
-    if args.round > 1:
+    if args.phase == "main":
+        cards = [c for c in cards if passed_streak(args.output, c, args.round) >= 3]
+    elif args.round > 1:
         selected = []
         for card in cards:
             prior = args.output / f"第{args.round - 1:02d}轮" / card["image_id"] / "完整审核.json"
-            if prior.is_file():
+            plan_path = args.output / "重审轮次安排.json"
+            plan = json.loads(plan_path.read_text()) if plan_path.exists() else {}
+            disputed = args.round == 2 and card["image_id"] in plan.get("recheck_without_generation", [])
+            repaired = args.round == 2 and card["image_id"] in plan.get("confirmed_new_pixels", [])
+            if repaired:
+                if not card.get("actual_repair_receipt") or not Path(card["actual_repair_receipt"]).is_file():
+                    raise ValueError("新图缺少真实工具回执：" + card["image_id"])
+                selected.append(card)
+            elif prior.is_file():
                 report = json.loads(prior.read_text())
-                plan_path = args.output / "重审轮次安排.json"
-                plan = json.loads(plan_path.read_text()) if plan_path.exists() else {}
-                disputed = args.round == 2 and card["image_id"] in plan.get("recheck_without_generation", [])
                 if valid_report(report, card) and (report["outcome"] == "pass" or disputed):
                     selected.append(card)
-        cards = selected
+        cards = [c for c in selected if passed_streak(args.output, c, args.round) < 3]
+    if args.include_image:
+        cards = [c for c in cards if c["image_id"] in set(args.include_image)]
     if args.limit is not None:
         cards = cards[:args.limit]
-    states = {"round": args.round, "started_at": now(), "pid": os.getpid(), "target_count": len(cards), "results": {}}
-    save(args.output / f"第{args.round:02d}轮_进度.json", states)
+    label = "独立主复核" if args.phase == "main" else f"第{args.round:02d}轮"
+    states = {"round": args.round, "phase": args.phase, "roster": str(args.roster or args.output / "冻结74页清单.json"), "started_at": now(), "pid": os.getpid(), "target_count": len(cards), "results": {}}
+    save(args.output / f"{label}_进度.json", states)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         pending = {pool.submit(run_one, card, args, policy): card["image_id"] for card in cards}
         for future in as_completed(pending):
@@ -191,10 +224,10 @@ def main():
                 item = {"outcome": "blocked", "reason": type(exc).__name__ + ": " + str(exc), "at": now()}
             with LOCK:
                 states["results"][image_id] = item
-                save(args.output / f"第{args.round:02d}轮_进度.json", states)
+                save(args.output / f"{label}_进度.json", states)
             print(json.dumps({"image_id": image_id, **item}, ensure_ascii=False), flush=True)
     states["completed_at"] = now()
-    save(args.output / f"第{args.round:02d}轮_进度.json", states)
+    save(args.output / f"{label}_进度.json", states)
 
 
 if __name__ == "__main__":
