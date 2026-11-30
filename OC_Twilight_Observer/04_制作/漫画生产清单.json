@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T13:18:28+08:00",
+  "updated_at": "2026-11-30T13:18:51+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -613,7 +613,7 @@
           }
         ],
         "policy_confirmed_at": "2026-11-27T14:51:38+08:00",
-        "next_action": "优先读取逐图latest_candidate_handoff和20261130主巡检。保留原W01冻结范围及历史；接手批次65项停用、11项待按真实链绑定入库、6项沿用、菜车v003终态未知。不要按旧W01页位重复派发。",
+        "next_action": "按 W02 冻结范围完成整轮实审，接续已核证的同版回执，待修成员统一返修和复审；阻塞图随证据恢复。",
         "plan_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/十篇初稿计划.json",
         "reused_references": [
           {
@@ -1148,6 +1148,395 @@
                 "resolved_at": "2026-11-29T09:15:09+08:00",
                 "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_主Agent逐图复核/图书室反打验收澄清.json"
               }
+            }
+          },
+          {
+            "round_id": "WEIYANG-20261126-W02-20261130",
+            "opened_at": "2026-11-30T13:18:51+08:00",
+            "members": {
+              "DS20261126-01-P01": {
+                "batch_id": "DS20261126-01-P01-PRESENTATION-20261130A",
+                "round": 6,
+                "image_version": "v015",
+                "image_sha256": "ef9b26f832ae8263a5b3002434c5a56ca5e271c69643172b98be7327a41a46f2",
+                "carry_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R06/DS20261126-01-P01_审核.json"
+              },
+              "DS20261126-01-P08": {
+                "batch_id": "DS20261126-01-P08-PRESENTATION-20261130A",
+                "round": 7,
+                "image_version": "v014",
+                "image_sha256": "f28eaa5a68b56555d13ccb3d96794686a5a77bd902ac7e7d2190cb8c2782fbd1",
+                "carry_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R07/DS20261126-01-P08_审核.json"
+              },
+              "DS20261126-03-P01": {
+                "batch_id": "DS20261126-03-P01-PRESENTATION-20261130A",
+                "round": 1,
+                "image_version": "v013",
+                "image_sha256": "cb0b7ef19acce5548e8b7225eaee9dbda80d00329c808cdc7f8740fe8d984b7c",
+                "carry_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SOUP-P01-NATIVE-R01/DS20261126-03-P01_审核.json"
+              },
+              "DS20261126-04-PARCEL-INTERIOR": {
+                "batch_id": "DS20261126-04-PARCEL-INTERIOR-PRESENTATION-20261130A",
+                "round": 5,
+                "image_version": "v017",
+                "image_sha256": "9901714f5c85efa071231e9e2e8f28bfbb317570104f11a2e9e25d8f5a34f836",
+                "carry_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R05/DS20261126-04-PARCEL-INTERIOR_审核.json"
+              }
+            },
+            "blocked": {
+              "DS20261126-01-P03": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-01-P09": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-01-PROP-TIN-SEWING-BOX": {
+                "reason": "有历史回执，但当前 WSL 缺少身份一致且可读取的原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-01-PROP-TIN-SEWING-BOX_R01_重新实读.json",
+                "resume_when": "从原产物路径恢复同一文件并核对身份，沿用原请求与预算。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-02-P02": {
+                "reason": "该稳定图位有已派发但未取到终态的请求。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-UMBRELLA-R03/DS20261126-02-P02_审核.json",
+                "resume_when": "取得原请求结果或明确终止证据后按原图位续接。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-02-P03": {
+                "reason": "该稳定图位有已派发但未取到终态的请求。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-UMBRELLA-R04/DS20261126-02-P03_审核.json",
+                "resume_when": "取得原请求结果或明确终止证据后按原图位续接。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-02-P04": {
+                "reason": "该稳定图位有已派发但未取到终态的请求。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-UMBRELLA-R04/DS20261126-02-P04_审核.json",
+                "resume_when": "取得原请求结果或明确终止证据后按原图位续接。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-02-P05": {
+                "reason": "该稳定图位有已派发但未取到终态的请求。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "取得原请求结果或明确终止证据后按原图位续接。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-02-P06": {
+                "reason": "该稳定图位有已派发但未取到终态的请求。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "取得原请求结果或明确终止证据后按原图位续接。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-02-SCENE-HOME-EAVES": {
+                "reason": "有历史回执，但当前 WSL 缺少身份一致且可读取的原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-02-SCENE-HOME-EAVES_R01_重新实读.json",
+                "resume_when": "从原产物路径恢复同一文件并核对身份，沿用原请求与预算。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-02-SCENE-RAIN-ALLEY": {
+                "reason": "有历史回执，但当前 WSL 缺少身份一致且可读取的原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-02-SCENE-RAIN-ALLEY_R01_重新实读.json",
+                "resume_when": "从原产物路径恢复同一文件并核对身份，沿用原请求与预算。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-OUTFIT-FRIEND-A": {
+                "reason": "有历史回执，但当前 WSL 缺少身份一致且可读取的原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-OUTFIT-FRIEND-A_原生回执.json",
+                "resume_when": "从原产物路径恢复同一文件并核对身份，沿用原请求与预算。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-P02": {
+                "reason": "新描述已登记，尚未回首版候选原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P02_视觉描述.json",
+                "resume_when": "取得同图位真实原生完成回执后进入后继审核。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-P03": {
+                "reason": "新描述已登记，尚未回首版候选原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P03_视觉描述.json",
+                "resume_when": "取得同图位真实原生完成回执后进入后继审核。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-P04": {
+                "reason": "新描述已登记，尚未回首版候选原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P04_视觉描述.json",
+                "resume_when": "取得同图位真实原生完成回执后进入后继审核。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-P05": {
+                "reason": "新描述已登记，尚未回首版候选原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P05_视觉描述.json",
+                "resume_when": "取得同图位真实原生完成回执后进入后继审核。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-P06": {
+                "reason": "新描述已登记，尚未回首版候选原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P06_视觉描述.json",
+                "resume_when": "取得同图位真实原生完成回执后进入后继审核。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-P07": {
+                "reason": "新描述已登记，尚未回首版候选原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P07_视觉描述.json",
+                "resume_when": "取得同图位真实原生完成回执后进入后继审核。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-P08": {
+                "reason": "新描述已登记，尚未回首版候选原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-03-P08_视觉描述.json",
+                "resume_when": "取得同图位真实原生完成回执后进入后继审核。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-SCENE-WONTON-KITCHEN": {
+                "reason": "有历史回执，但当前 WSL 缺少身份一致且可读取的原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-SCENE-WONTON-KITCHEN_原生回执.json",
+                "resume_when": "从原产物路径恢复同一文件并核对身份，沿用原请求与预算。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-03-WONTON-SHOP": {
+                "reason": "有历史回执，但当前 WSL 缺少身份一致且可读取的原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/统一返修/DS20261126-03-WONTON-SHOP_原生回执.json",
+                "resume_when": "从原产物路径恢复同一文件并核对身份，沿用原请求与预算。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-05-LAUNDRY-ROOM": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-05-P02": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-05-P03": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-05-P04": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-05-P05": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-05-P06": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-06-P02": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-06-P05": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-06-P06": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-06-P07": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-06-P08": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-06-SCENE-LIBRARY-ENTRY": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-07-P02": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-07-P03": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-07-P04": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-07-P05": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-07-P06": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-08-P04": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-08-P06": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-08-P07": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-08-P08": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-08-SCENE-SCHOOL-STAIRS": {
+                "reason": "有历史回执，但当前 WSL 缺少身份一致且可读取的原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-08-SCENE-SCHOOL-STAIRS_R01_重新实读.json",
+                "resume_when": "从原产物路径恢复同一文件并核对身份，沿用原请求与预算。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-09-CASHIER": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-09-P01": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-09-P05": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-09-P06": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-09-P07": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-09-P08": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-09-SCENE-WASTE-STATION": {
+                "reason": "有历史回执，但当前 WSL 缺少身份一致且可读取的原图。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-09-SCENE-WASTE-STATION_R01_重新实读.json",
+                "resume_when": "从原产物路径恢复同一文件并核对身份，沿用原请求与预算。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-ALLEY-NEIGHBOR": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-P03": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-P04": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-P05": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-P06": {
+                "reason": "最新展示方案已停用，等待合法的次日描述。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "在有真实原图问题证据的次日登记新描述及新起始候选。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-PROP-FOLDING-CART": {
+                "reason": "该稳定图位有已派发但未取到终态的请求。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "取得原请求结果或明确终止证据后按原图位续接。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-RECEIVER": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-SCENE-STAIR-AXIS": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              },
+              "DS20261126-10-WEIYANG-OUTFIT": {
+                "reason": "较新候选与当前登记的单图批次或版本不一致。",
+                "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/接手审修结论与逐图交接.json",
+                "resume_when": "核实接手原图、实际审修及单图批次关系，然后接入原图位。",
+                "blocked_at": "2026-11-30T13:18:51+08:00"
+              }
+            },
+            "recovery": {
+              "source_round_id": "WEIYANG-20261126-W01-20261128",
+              "source_revision": "9e66fbe86b52df062d428c6ca70d0ad826aa13a7",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WEIYANG-20261126-W02_原整轮续接与复测.json"
             }
           }
         ]
