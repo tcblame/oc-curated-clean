@@ -180,15 +180,16 @@ def recover_cutover(entry, start, end, ledger, image, source, blob, prompt):
 
 
 def prompt_archive_gate(root, expected, *, view="remote", image_id=None, story_id=None,
-                        started_at=None, local_facts=(), require_review=False, candidate=None):
+                        started_at=None, local_facts=(), require_review=False, candidate=None, historical_repairs=None):
     """remote 从服务器固定提交取证，staged 检查索引，work 用于本轮在制门禁。"""
     try:
-        return _audit(Path(root), expected, view, image_id, story_id, started_at, local_facts, require_review, candidate)
+        return _audit(Path(root), expected, view, image_id, story_id, started_at, local_facts, require_review,
+                      candidate, historical_repairs or {})
     except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
         return [f"提示词核验待续：{exc}"], {}
 
 
-def _audit(root, expected, view, image_id, story_id, started_at, local_facts, require_review, candidate):
+def _audit(root, expected, view, image_id, story_id, started_at, local_facts, require_review, candidate, historical_repairs):
     policy = expected.get("daily_production_policy", {}).get("prompt_archive")
     if not policy:
         return ["清单未启用逐次提示词核验"], {}
@@ -408,7 +409,7 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
             if not reuse or not ((reuse, pixels) in previous_pixels or all_outputs.get((reuse, pixels))):
                 errors.append(f"{iid} 新登记图像没有对应的真实调用输出或同像素复用来源")
         must_read = require_review is True or (isinstance(require_review, set) and iid in require_review)
-        errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues))
+        errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs))
     if started_at:
         archived = [a for a in archived if a["image_id"] == image_id and a["started_at"] == started_at]
     detail = {"archive_view": view, "prompt_attempt_count": len(archived), "prompt_attempts": archived}
@@ -541,7 +542,7 @@ def repair_summary(image, issues, start, end):
     return receipt
 
 
-def check_receipts(image, attempts, states, cutoff, require_review, issues):
+def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs):
     errors = []
     iid = image["image_id"]
     fixes = {f.get("started_at"): f for f in image.get("dot_repairs", []) if f.get("action") == "repaired"
@@ -562,7 +563,7 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues):
             errors.append(f"{iid} {time} 返修版本、问题或提示词与实际调用不符")
         first = following_review(image, fix)
         if not first:
-            if require_review:
+            if require_review and historical_repairs.get(key) != fix:
                 errors.append(f"{iid} {time} 修后问题等待整批实际复审")
             continue
         results = first.get("prompt_issue_results") or {}

@@ -170,6 +170,24 @@ class PromptArchiveTests(unittest.TestCase):
         self.save()
         self.assertTrue(self.audit(view="work", image_id="P", require_review=True)[0])
 
+    def test_recovered_historical_fix_remains_logged_without_current_round_reread(self):
+        old, new = "画出开关和手。", "改为手指停在开关上。"
+        first = self.start(1, old)
+        self.write_rows(first, self.end(first))
+        self.review(1, "issue-1")
+        fix_call = self.repair(2, first, "issue-1", old, new)
+        self.write_rows(fix_call, self.end(fix_call))
+        self.record_fix(fix_call)
+        fix = self.image["dot_repairs"][0]
+        known = {("P", fix_call["started_at"]): dict(fix)}
+        self.assertTrue(self.audit(view="work", require_review=True)[0])
+        errors, result = self.audit(view="work", require_review=True, historical_repairs=known)
+        self.assertEqual(errors, [])
+        self.assertEqual(result["prompt_attempts"][-1]["repair"]["edits"][0]["rereview"]["result"], "pending")
+        fix["evidence"] = "changed from historical snapshot"
+        self.save()
+        self.assertTrue(self.audit(view="work", require_review=True, historical_repairs=known)[0])
+
     def test_local_unpublished_then_remote_inflight_failed_and_4k(self):
         row = self.start(kind="reference")
         self.write_rows(row)

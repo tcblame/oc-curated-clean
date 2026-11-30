@@ -490,6 +490,35 @@ def recovery_source(workflow, previous, wave, root):
     return {image["image_id"]: image for image in old["images"]}, []
 
 
+def recovered_historical_repairs(data, root):
+    """保留旧整轮的实际返修证据，已替换的展示方案不再进入后继轮。"""
+    workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+    rounds = workflow.get("rounds") or []
+    images = {image["image_id"]: image for image in data["images"]}
+    historical = {}
+    for old, successor in zip(rounds, rounds[1:]):
+        if not isinstance(old, dict) or not isinstance(successor, dict) or "recovery" not in successor:
+            continue
+        frozen, errors = recovery_source(workflow, old, successor, root)
+        if errors:
+            continue
+        for iid, member in old["members"].items():
+            image = images.get(iid, {})
+            old_batch = member.get("batch_id")
+            if ((image.get("review_batch") or {}).get("batch_id") in (None, old_batch)
+                    or not any(b.get("batch_id") == old_batch for b in image.get("review_batch_history", []))):
+                continue
+            identity = member.get("image_version"), member.get("image_sha256")
+            matches = [f for f in frozen.get(iid, {}).get("dot_repairs", [])
+                       if f.get("batch_id") == old_batch and f.get("batch_round_id") == old["round_id"]
+                       and f.get("round") == member.get("round")
+                       and (f.get("input_version"), f.get("input_sha256")) == identity
+                       and f.get("action") == "repaired" and f.get("target") == "image"]
+            if len(matches) == 1 and matches[0].get("started_at"):
+                historical[(iid, matches[0]["started_at"])] = matches[0]
+    return historical
+
+
 def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     images = {i["image_id"]: i for i in data["images"]}
@@ -854,7 +883,8 @@ def main(argv=None) -> int:
         if args.gate == "batch" and args.step == "submit":
             require_review = set(detail.get("recheck_image_ids", []))
         extra, _ = prompt_archive_gate(ROOT, data, view="staged" if args.gate == "staged" else "work",
-            image_id=args.image, story_id=args.story, require_review=require_review)
+            image_id=args.image, story_id=args.story, require_review=require_review,
+            historical_repairs=recovered_historical_repairs(data, ROOT) if require_review else None)
         errors.extend(extra)
     print(json.dumps({"ok": not errors, "gate": args.gate or "structure",
                       "stories": len(data.get("stories", [])), "images": len(data.get("images", [])),
