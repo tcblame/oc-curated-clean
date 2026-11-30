@@ -97,7 +97,23 @@ def run_one(card, args, policy):
         raise RuntimeError(f"已有不完整报告，不覆盖或自动重发：{report_path}")
     folder.mkdir(parents=True, exist_ok=True)
     if (folder / "派发.json").exists():
+        prior_dispatch = json.loads((folder / "派发.json").read_text())
+        prior_events = folder / "事件.jsonl"
+        if prior_events.exists():
+            thread_id, recovered, errors = extract_report(prior_events, card)
+            terminal = any(json.loads(line).get("type") == "turn.completed" for line in prior_events.read_text().splitlines() if line.strip())
+            if recovered is not None and terminal:
+                prior_dispatch.update(thread_id=thread_id, state="complete", completed_at=datetime.fromtimestamp(prior_events.stat().st_mtime, timezone.utc).isoformat(), recovered_after_controller_exit=True)
+                recovered["execution"] = {**prior_dispatch, "events": str(prior_events)}
+                save(report_path, recovered)
+                save(folder / "派发.json", prior_dispatch)
+                return card["image_id"], recovered["outcome"], "recovered_original_terminal_receipt"
         return card["image_id"], "blocked", "existing_dispatch_needs_reconciliation"
+    try:
+        claim = os.open(folder / "派发.claim", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        os.close(claim)
+    except FileExistsError:
+        return card["image_id"], "blocked", "another_dispatch_owner"
     stat = Path(card["image_path"]).stat()
     if (stat.st_size, stat.st_mtime_ns) != (card["bytes"], card["mtime_ns"]):
         return card["image_id"], "blocked", "frozen_original_changed"
@@ -154,7 +170,10 @@ def main():
             prior = args.output / f"第{args.round - 1:02d}轮" / card["image_id"] / "完整审核.json"
             if prior.is_file():
                 report = json.loads(prior.read_text())
-                if valid_report(report, card) and report["outcome"] == "pass":
+                plan_path = args.output / "重审轮次安排.json"
+                plan = json.loads(plan_path.read_text()) if plan_path.exists() else {}
+                disputed = args.round == 2 and card["image_id"] in plan.get("recheck_without_generation", [])
+                if valid_report(report, card) and (report["outcome"] == "pass" or disputed):
                     selected.append(card)
         cards = selected
     if args.limit is not None:

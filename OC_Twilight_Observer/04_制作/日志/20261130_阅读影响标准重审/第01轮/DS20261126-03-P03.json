@@ -1,0 +1,120 @@
+{
+  "image_id": "DS20261126-03-P03",
+  "image_version": "v008",
+  "policy_version": "reader-impact-v1",
+  "outcome": "fail",
+  "reading_summary": "未央提出留在店里吃，张姐拿着食物盒并说会加些青菜；朋友提到盒盖留到明天。之后未央尝了馄饨并夸它好吃，王姨在门帘处短暂探头，张姐邀请两人明天来吃现包馄饨，两人答应。P1气泡的左右读序把张姐的回应排在朋友提议之前，详见问题。",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "visible": "柜台前，长黑发黄发饰、米白开衫红领结的未央在左；暗红上衣、米白围裙的张姐居中拿着食物盒；紫色短发、深蓝外衣的朋友在右侧递着透明盒盖。",
+      "text_and_speakers": "按画面从左至右读：未央：“还是店里吃吧。都盛出来了，别折腾。”；张姐：“行，本来也是要给自己留的。热热得了，我再给你们扔几片青菜。”；短发朋友：“盖子留着明天用。”"
+    },
+    {
+      "panel": 2,
+      "visible": "张姐在左侧俯身看着桌边的两位女孩；未央在中间闭眼用勺子尝碗里的食物；短发朋友在右侧托腮看着未央。桌上有两碗食物。",
+      "text_and_speakers": "张姐：“你就哄我吧。”；未央：“张姐，其实坨了也挺好吃。”；未央：“真的，比刚才在盒里看着顺眼。”"
+    },
+    {
+      "panel": 3,
+      "visible": "张姐坐在桌边用筷子夹食物；未央和短发朋友从画面前景两侧入镜；灰发、穿灰蓝外套的王姨从门帘后探头。",
+      "text_and_speakers": "无对白、无旁白。"
+    },
+    {
+      "panel": 4,
+      "visible": "张姐在左侧拿筷子指向桌上的碗；短发朋友坐在中间侧头发问；未央在右侧微笑回应。三人的主要衣装和发型与前格一致。",
+      "text_and_speakers": "张姐：“明天你俩也来，我现包现下，皮不坨。”；短发朋友：“明天真来啊？”；未央：“来啊，张姐说了现包现下。”"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "blocking",
+      "category": "balloons_reading",
+      "location": "P1 上方三枚对白气泡，从左至右",
+      "observation": "按正常左至右读序，画面顺序是未央说“还是店里吃吧。都盛出来了，别折腾。”，接着张姐说“行，本来也是要给自己留的。热热得了，我再给你们扔几片青菜。”，最后才是短发朋友说“盖子留着明天用。”",
+      "reader_impact": "张姐的“行”出现在朋友提出留盒盖之前，读者会先把它理解为只回应未央的店里吃建议；朋友关于留盖的提议变成事后补充，原本连在一起的提议与回应被错开。",
+      "expected": "对白气泡顺序应让未央先提出留店吃，短发朋友再说盖子留到明天，张姐最后回应并说明加菜。",
+      "issue_id": "READERIMPACT-DS20261126-03-P03-R01-01"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "severity": "advisory",
+      "question": "主要人物身份和主要衣装能否在各格中清楚辨认？",
+      "location": "P1–P4",
+      "observation": "未央保持长黑发与黄色发饰、米白开衫和红领结；短发朋友保持紫色短发与深蓝外衣；张姐保持发髻、暗红上衣和浅色围裙。P3 门帘处另有灰发、灰蓝外套人物，未与三人混淆。",
+      "result": "pass",
+      "reader_impact": "人物身份清楚，没有导致对话归属或剧情理解混乱的外观变化。"
+    },
+    {
+      "severity": "advisory",
+      "question": "关键肢体动作、人物位置和道具交接是否成立？",
+      "location": "P1–P4",
+      "observation": "P1 张姐拿食物盒、短发朋友递盒盖；P2 未央用勺尝食物；P3 张姐用筷子夹食物，王姨从门帘处探头；P4 张姐持筷指向碗。未见明显多肢、断肢或动作无法成立。",
+      "result": "pass",
+      "reader_impact": "动作和道具状态可理解，不影响人物关系或事件判断。"
+    },
+    {
+      "severity": "advisory",
+      "question": "气泡中的必要台词是否完整，文字是否与给定内容相符？",
+      "location": "P1、P2、P4",
+      "observation": "可见台词与功能卡给出的文字一致；P3 无对白。未见改变含义的错字、漏句或额外对白。",
+      "result": "pass",
+      "reader_impact": "台词内容本身未造成理解偏差；P1 的问题是气泡顺序。"
+    },
+    {
+      "severity": "blocking",
+      "question": "相邻对白气泡的阅读顺序是否保留提议与回应的关系？",
+      "location": "P1 上方气泡",
+      "observation": "视觉左右顺序为未央→张姐→短发朋友，而给定对白关系顺序为未央→短发朋友→张姐。",
+      "result": "fail",
+      "reader_impact": "张姐的“行”先于朋友的留盖提议，削弱并错置了回应关系。"
+    },
+    {
+      "severity": "advisory",
+      "question": "本页内的食物、人物和事件连续性是否自洽？",
+      "location": "P1–P4",
+      "observation": "P1 出现食物盒和盒盖，P2–P4 转为桌上碗食；王姨只在P3门帘处短暂出现。邀请明天吃现包馄饨与本页结束时人物同桌用餐相连，未见本页内关键道具或时序矛盾。",
+      "result": "pass",
+      "reader_impact": "页内事件可连贯理解；跨页连续性无法由本次提供的单页核验。"
+    }
+  ],
+  "visible_state": "本页为四格：店内讨论留下吃饭与盒盖；两位女孩尝食物；王姨从门帘处探头；张姐邀请两人明天再来。主要人物身份和衣装连续，P1对白左右读序与提议回应关系不符。",
+  "scope_limits": "仅审核本次提供的单页原图；未收到前后页图，跨页连续性未核验。",
+  "batch_id": "READERIMPACT-20261130:DS20261126-03-P03",
+  "batch_round_id": "WEIYANG-20261126-READER-IMPACT-R01",
+  "round": 1,
+  "image_sha256": "d1b17e0834a2aaf35e77faf89a5e20f13b53c79957eab6d88cafab0d36d28a93",
+  "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-03-P03/模型原图/openai-4k-01.png",
+  "reviewer": "Luna Max",
+  "actual_reader": "01a22b27-4053-72f1-b45e-5fe9d93d904d",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_session",
+  "context_id": "01a22b27-4053-72f1-b45e-5fe9d93d904d",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/读图凭据/第01轮/DS20261126-03-P03.json",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-30T06:32:01.255017+00:00",
+  "reviewed_at": "2026-11-30T06:34:27.190329+00:00",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "focus": "identity_outfit",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-03-P03.json",
+  "input_read_method": "initial_original_image_attachment",
+  "original_report": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/第01轮/DS20261126-03-P03/完整审核.json",
+  "source_manifest_commit": "b5238d5",
+  "issue_ids": [
+    "READERIMPACT-DS20261126-03-P03-R01-01"
+  ]
+}
