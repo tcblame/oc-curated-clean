@@ -88228,6 +88228,144 @@
           "issue_ids": [
             "READERIMPACT-DS20261126-05-P06-R01-01"
           ]
+        },
+        {
+          "image_id": "DS20261126-05-P06",
+          "image_version": "v009",
+          "policy_version": "reader-impact-v1",
+          "outcome": "fail",
+          "reading_summary": "自然阅读为：短发朋友请未央看着洗衣机，未央打趣说若她没及时回来就吃掉她的橘子；朋友留下最甜的一颗后离开，周韵称赞她，未央继续坐着看洗衣机倒计时。P1未央的台词把“橘子”写成“桶子”，破坏了笑话的意思，也与后续留下橘子的情节不符。",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            {
+              "panel": 1,
+              "visible": "短发朋友穿灰绿色连帽卫衣、背橙色包，站在洗衣机旁朝机器伸手；未央穿米白开衫、藏蓝裤，坐在蓝灰洗衣篮旁举手回应。机器显示26:42。",
+              "text_and_speakers": "短发朋友：“看洗衣机啊。”“万一有人想动你的桶呢。”未央：“快去快回。我衣服洗完你要是还没回来，我就把你的桶子全吃了。”三条气泡的尾部与人物位置相符。"
+            },
+            {
+              "panel": 2,
+              "visible": "短发朋友一手提着奶白洗衣篮，俯身把橘子递给坐着的未央；未央用手接住橘子。",
+              "text_and_speakers": "短发朋友：“留着这个。这个最甜。”"
+            },
+            {
+              "panel": 3,
+              "visible": "短发朋友提篮走向左侧门口；前景中周韵穿浅藕色外套、坐着吃橘子，未央穿米白开衫坐在她旁边，手里拿着橘子。",
+              "text_and_speakers": "周韵：“你朋友真好。”未央：“还行吧。”气泡尾部分别指向周韵和未央。"
+            },
+            {
+              "panel": 4,
+              "visible": "未央侧坐在椅子上，手握橘子看向洗衣机；机器显示26:18。",
+              "text_and_speakers": "无对白。"
+            }
+          ],
+          "issues": [
+            {
+              "severity": "blocking",
+              "category": "exact_text",
+              "location": "P1中右侧大型对白气泡，未央的最后一句",
+              "observation": "气泡实际写作“我就把你的桶子全吃了”。",
+              "reader_impact": "“桶子全吃了”会让读者理解为要吃洗衣桶，与随后朋友留下橘子的情节及这句玩笑的意思冲突，影响本页笑点和物件连续性。",
+              "expected": "“我就把你的橘子全吃了。”",
+              "issue_id": "READERIMPACT-DS20261126-05-P06-R02-01"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "severity": "blocking",
+              "question": "P1未央的最后一句是否准确保留原文关键名词和玩笑含义？",
+              "location": "P1中右侧大型对白气泡",
+              "observation": "图中文字为“我就把你的桶子全吃了”；原文为“我就把你的橘子全吃了”。",
+              "result": "fail",
+              "reader_impact": "“桶子”使吃橘子的玩笑变成吃洗衣桶，且与P2留下橘子不连贯。"
+            },
+            {
+              "severity": "blocking",
+              "question": "P1各气泡的说话人能否按尾巴和画面位置明确辨认？",
+              "location": "P1全部对白气泡",
+              "observation": "前两句气泡指向左侧短发朋友，最后一句气泡指向右侧坐着的未央。",
+              "result": "pass",
+              "reader_impact": "对白归属清晰，没有认错人物。"
+            },
+            {
+              "severity": "advisory",
+              "question": "P2递橘子的动作是否成立，橘子的去向是否清楚？",
+              "location": "P2未央膝前及两人的手部",
+              "observation": "短发朋友递出橘子，未央用手接住并拿在膝上；篮子由朋友另一手提着。",
+              "result": "pass",
+              "reader_impact": "动作关系清楚，能理解橘子留给未央。"
+            },
+            {
+              "severity": "blocking",
+              "question": "四格中的主要人物身份和服装是否保持可辨认的一致性？",
+              "location": "P1至P4",
+              "observation": "短发朋友保持灰紫短发、灰绿色卫衣和橙色包；未央保持黑色高马尾黄发饰、米白开衫和藏蓝裤；周韵在P3为黑发低马尾、浅藕色外套。",
+              "result": "pass",
+              "reader_impact": "人物可以稳定辨认，没有身份或主要衣装错置。"
+            },
+            {
+              "severity": "blocking",
+              "question": "P3离场、周韵与未央的坐姿和人物位置是否造成肢体或空间误读？",
+              "location": "P3门口及前景座位",
+              "observation": "短发朋友提篮走向门外；周韵和未央坐在前景，分别吃橘子和握着橘子。",
+              "result": "pass",
+              "reader_impact": "动作和空间关系连贯，没有明显肢体拼接或位置矛盾。"
+            },
+            {
+              "severity": "blocking",
+              "question": "洗衣机倒计时是否出现明显的时间倒退或状态矛盾？",
+              "location": "P1与P4洗衣机显示屏",
+              "observation": "P1显示26:42，P4显示26:18，时间向下减少。",
+              "result": "pass",
+              "reader_impact": "倒计时与新一轮洗衣过程一致，没有可见的关键状态矛盾。"
+            },
+            {
+              "severity": "blocking",
+              "question": "P3两句对白的说话人能否从气泡尾巴和人物位置读清？",
+              "location": "P3上方两个对白气泡",
+              "observation": "“你朋友真好。”指向左侧穿浅藕色外套的周韵；“还行吧。”指向右侧穿米白开衫的未央。",
+              "result": "pass",
+              "reader_impact": "回应关系清楚，没有说话人混淆。"
+            }
+          ],
+          "visible_state": "本页四格均为洗衣房场景。未央坐着握橘子，洗衣机倒计时从26:42递减到26:18；短发朋友提着奶白篮离开，周韵在P3与未央并坐。",
+          "scope_limits": "依据本次提供的v009原图完成一次完整阅读；未读取其他图片、旧评分或旧Prompt。",
+          "batch_id": "DS20261126-05-P06-PRESENTATION-20261130A",
+          "batch_round_id": "WEIYANG-20261126-READER-IMPACT-R02",
+          "round": 1,
+          "image_sha256": "98dcf12a67b404a47e678f5d7fb64daa1b7168bd657f44667a49aea1888d4f8c",
+          "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/两处硬伤定向编辑/DS20261126-05-P06/v009/模型原图/DS20261126-05-P06_v009_模型原图.png",
+          "reviewer": "Luna Max",
+          "actual_reader": "01a22b6b-5abe-7a53-be8b-8d9479b4cb1d",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_session",
+          "context_id": "01a22b6b-5abe-7a53-be8b-8d9479b4cb1d",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/读图凭据/第02轮/DS20261126-05-P06.json",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-30T07:46:24.668457+00:00",
+          "reviewed_at": "2026-11-30T07:48:24.791148+00:00",
+          "review_scope": "full_image",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "balloons_reading",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-05-P06.json",
+          "input_read_method": "initial_original_image_attachment",
+          "original_report": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/第02轮/DS20261126-05-P06/完整审核.json",
+          "source_manifest_commit": "14e7aa885837805b32a7f65ca6cb47d0b35000a5",
+          "review_phase": "confirmation",
+          "source_global_review_round": 2,
+          "issue_ids": [
+            "READERIMPACT-DS20261126-05-P06-R02-01"
+          ]
         }
       ],
       "dot_repairs": [
@@ -107301,8 +107439,8 @@
       "story_id": "DS20261126-08",
       "page": 2,
       "kind": "comic",
-      "version": "v008",
-      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/在制/P02/P02_v008.png",
+      "version": "v013",
+      "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-08-P02/模型原图/openai-4k-01.png",
       "main_review": {
         "reviewer": "main",
         "actual_reader": "gpt-6-luna (max) 01a224d4-078c-7193-a5a6-31cc5b33160e",
@@ -107427,7 +107565,7 @@
         "outcome": "pass",
         "issue_ids": []
       },
-      "state": "main_review_passed",
+      "state": "reader_impact_blocking_confirmed",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -109467,6 +109605,136 @@
             "balloons_reading",
             "continuity_regression"
           ]
+        },
+        {
+          "image_id": "DS20261126-08-P02",
+          "image_version": "v013",
+          "policy_version": "reader-impact-v1",
+          "outcome": "fail",
+          "reading_summary": "从左上到右下读到：未央戴着耳机听音频，短发朋友的播音开场突然中断；朋友解释念错稿并即兴补救，未央问她准备怎么办；朋友伸手要删掉重录，未央把手机挪开并要求听完再决定。首格手机明确显示“录音中”和录音计时，呈现为正在录制；这与本页正在听一份已传到手机的录音不一致，也与第二格的播放界面形成状态跳变。",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            {
+              "panel": 1,
+              "visible": "未央在左侧戴耳机、托腮坐在桌前；短发朋友穿深色外套站在右侧。桌上有手机和U盘。手机旁说明框写“录音中”，手机显示麦克风图标和计时，另有波形画面。",
+              "text_and_speakers": "气泡“……然后呢，让我们把目光投向——”归于右侧短发朋友。手机界面文字为“录音中”。"
+            },
+            {
+              "panel": 2,
+              "visible": "左侧近景是未央的头部和手；她拿着手机，拇指按在播放控制上。屏幕显示音频波形和07:26 / 10:29；短发朋友在右侧。画面中另有杯子碰响和咳嗽的图示。",
+              "text_and_speakers": "右侧短发朋友先说“校稿念错行，把下一段标题念进去了。”，接着说“卡壳之后我又假装这是节目效果，即兴说了一段‘生活就像随机播放’，越说越乱。最后三分钟全是车祸。”"
+            },
+            {
+              "panel": 3,
+              "visible": "两人坐在桌前，未央在左，短发朋友在右；朋友伸手朝桌上的手机探去，U盘放在手机右侧。两人的主要衣装与前两格一致。",
+              "text_and_speakers": "左侧未央问“那你打算怎么办？”，右侧短发朋友回答“删了重录，省得明早传错版本。”"
+            },
+            {
+              "panel": 4,
+              "visible": "未央在左侧双手拿着手机，桌面箭头表示手机移开；短发朋友在右侧抱臂、神情不悦。U盘仍在桌面右侧。",
+              "text_and_speakers": "左侧未央先说“哎——你先别按删除。”，再说“你让我听完再决定。”"
+            }
+          ],
+          "issues": [
+            {
+              "severity": "blocking",
+              "category": "continuity_regression",
+              "location": "第1格，手机屏幕及其旁边的“录音中”说明框",
+              "observation": "手机显示麦克风、录音计时和“录音中”，明确呈现为正在录制；第2格则显示已有音频的播放界面，时间为07:26 / 10:29。",
+              "reader_impact": "读者会把开场误读为两人正在现场录制，而非未央播放已经传到手机的音频；第2格又突然切换成播放状态，造成关键音频状态矛盾。",
+              "expected": "首格应显示播放中的音频界面，或使用不表示正在录制的中性波形表现正在听旧录音。",
+              "issue_id": "READERIMPACT-DS20261126-08-P02-R02-01"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "severity": "blocking",
+              "question": "首格手机状态是否支持“未央在听已传入手机的录音”这一阅读？",
+              "location": "第1格手机屏幕和录音说明框，与第2格播放器画面",
+              "observation": "首格可见“录音中”、麦克风图标及录音计时；第二格可见播放波形与07:26 / 10:29。",
+              "result": "fail",
+              "reader_impact": "首格读作现场录制，第2格才变为播放已有音频，关键动作状态不连贯。"
+            },
+            {
+              "severity": "blocking",
+              "question": "四格中人物身份和主要衣装是否稳定、可辨？",
+              "location": "第1至第4格",
+              "observation": "未央始终是长深色马尾、橙色发饰、米色开衫和酒红领结；短发朋友始终是灰紫短发、深色外套和浅色衬衫。",
+              "result": "pass",
+              "reader_impact": "身份和主要衣装连续，人物关系可辨。"
+            },
+            {
+              "severity": "blocking",
+              "question": "四格所需的持物、伸手和抱臂动作是否成立，有无明显肢体错误影响阅读？",
+              "location": "第1格托腮与耳机、第2格拿手机按控制、第3格伸手靠近手机、第4格双手持机及对方抱臂",
+              "observation": "各格手臂与手机、桌面的关系可辨；未见明显多肢、断肢或拼接错误。",
+              "result": "pass",
+              "reader_impact": "动作关系支持人物正在听、试图删录以及阻止操作的阅读。"
+            },
+            {
+              "severity": "blocking",
+              "question": "对白文字及说话人归属是否准确、气泡顺序是否读通？",
+              "location": "第1至第4格全部对白气泡",
+              "observation": "四格对白均清晰可读；第1格开场和第2格解释归于短发朋友，第3格问答依次归于未央和短发朋友，第4格两句归于未央。阅读顺序从左上至右下明确。",
+              "result": "pass",
+              "reader_impact": "对白含义和说话人清楚，没有因气泡顺序或归属造成误读。"
+            },
+            {
+              "severity": "blocking",
+              "question": "第2至第4格的音频、手机与U盘状态是否形成可理解的连续动作？",
+              "location": "第2至第4格桌面和手机",
+              "observation": "第2格显示音频播放；第3格手机在桌上、U盘在右侧，朋友伸手靠近手机；第4格未央拿起并移开手机，U盘仍在右侧。",
+              "result": "pass",
+              "reader_impact": "阻止删除并保护手机的动作连贯；此项不消除首格录音状态与既有音频播放之间的矛盾。"
+            },
+            {
+              "severity": "blocking",
+              "question": "关键对白是否有明显错字、漏句或改变剧情含义的文字问题？",
+              "location": "第1至第4格对白",
+              "observation": "各格主要对白与随附文本含义相符；可辨文字未见改变情节的错漏。",
+              "result": "pass",
+              "reader_impact": "对白文字本身不妨碍理解本页对话。"
+            }
+          ],
+          "visible_state": "第4格中未央拿着手机要求先听完再决定；短发朋友抱臂站在桌旁，U盘仍在桌面右侧。",
+          "scope_limits": "本次仅依据所附单页原图及随附功能卡、原文进行独立确认；未提供旧评分和旧Prompt，因此未推测旧结论。未入镜的鞋袜等细节不作缺失判断。",
+          "batch_id": "READERIMPACT-20261130:DS20261126-08-P02",
+          "batch_round_id": "WEIYANG-20261126-READER-IMPACT-R02",
+          "round": 2,
+          "image_sha256": "754e90c9639d04861cebea275e4395136a58b5974919f7cb3a8183db023b73ac",
+          "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-08-P02/模型原图/openai-4k-01.png",
+          "reviewer": "Luna Max",
+          "actual_reader": "01a22b70-4316-7cb0-9570-80350fe5d9c0",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_session",
+          "context_id": "01a22b70-4316-7cb0-9570-80350fe5d9c0",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/读图凭据/第02轮/DS20261126-08-P02.json",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-11-30T07:51:46.490843+00:00",
+          "reviewed_at": "2026-11-30T07:55:46.634195+00:00",
+          "review_scope": "full_image",
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "balloons_reading",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-08-P02.json",
+          "input_read_method": "initial_original_image_attachment",
+          "original_report": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/第02轮/DS20261126-08-P02/完整审核.json",
+          "source_manifest_commit": "b5238d5",
+          "review_phase": "confirmation",
+          "source_global_review_round": 2,
+          "issue_ids": [
+            "READERIMPACT-DS20261126-08-P02-R02-01"
+          ]
         }
       ],
       "dot_repairs": [
@@ -109843,30 +110111,22 @@
       "width": 1024,
       "height": 1536,
       "identity": {
-        "sha256": "a513ed5737baee32d1d60950520f16074e9c60f804e4941d88d4a5ccb4e080b3",
-        "bytes": 2220522,
-        "origin_tool_file": "exec-17a0a86c-dc4d-4add-9487-2f92160f5ab0.png"
+        "sha256": "754e90c9639d04861cebea275e4395136a58b5974919f7cb3a8183db023b73ac",
+        "bytes": 2322448
       },
-      "release_eligible": true,
+      "release_eligible": false,
       "review_batch": {
-        "batch_id": "DS20261126-08-P02-MAIN-RETURN-20261128A",
-        "presentation_id": "DS20261126-08-P02-MAIN-RETURN-20261128A",
-        "description_source_revision": "bcf31f8a765948e27ae107181f27e0d7f22be0d9",
-        "main_return_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_主Agent逐图复核/DS20261126-08-P02.json",
-        "execution_mode": "continuous_review_repair",
-        "status": "completed",
-        "presentation_status": "active",
+        "batch_id": "DS20261126-08-P02-PRESENTATION-20261130A",
+        "presentation_id": "DS20261126-08-P02-PRESENTATION-20261130A",
+        "image_id": "DS20261126-08-P02",
         "budget_id": "DS20261126-08-P02",
-        "start_image_version": "v006",
-        "start_image_sha256": "2e971b902638a7b64f9284b266db66f6a08eb08b123a744b4bd7d8d19285e0be",
-        "image_version": "v008",
-        "image_sha256": "a513ed5737baee32d1d60950520f16074e9c60f804e4941d88d4a5ccb4e080b3",
-        "current_round": 6,
-        "completed_at": "2026-11-28T09:48:48Z",
-        "actual_new_reviews": 6,
-        "actual_image_repairs": 2,
-        "final_same_version_full_passes": 3,
-        "actual_repair_stages": 6
+        "execution_mode": "batch_review_repair",
+        "status": "description_ready",
+        "presentation_status": "active",
+        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第三处硬伤定向编辑/DS20261126-08-P02/次日播放状态定向描述.json",
+        "description_source_blob": "9b1330111ac20d8cb80f6a7511708cccc75b56eacccbd5983568debe6e4d28d2",
+        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第三处硬伤定向编辑/DS20261126-08-P02/次日播放状态定向描述.json",
+        "policy_version": "reader-impact-v1"
       },
       "budget_scope": "image",
       "review_batch_history": [
@@ -109932,6 +110192,26 @@
               "evidence": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/审核/P02/P02_R08_原始报告.json"
             }
           ]
+        },
+        {
+          "batch_id": "DS20261126-08-P02-MAIN-RETURN-20261128A",
+          "presentation_id": "DS20261126-08-P02-MAIN-RETURN-20261128A",
+          "description_source_revision": "bcf31f8a765948e27ae107181f27e0d7f22be0d9",
+          "main_return_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_主Agent逐图复核/DS20261126-08-P02.json",
+          "execution_mode": "continuous_review_repair",
+          "status": "completed",
+          "presentation_status": "active",
+          "budget_id": "DS20261126-08-P02",
+          "start_image_version": "v006",
+          "start_image_sha256": "2e971b902638a7b64f9284b266db66f6a08eb08b123a744b4bd7d8d19285e0be",
+          "image_version": "v008",
+          "image_sha256": "a513ed5737baee32d1d60950520f16074e9c60f804e4941d88d4a5ccb4e080b3",
+          "current_round": 6,
+          "completed_at": "2026-11-28T09:48:48Z",
+          "actual_new_reviews": 6,
+          "actual_image_repairs": 2,
+          "final_same_version_full_passes": 3,
+          "actual_repair_stages": 6
         }
       ],
       "main_review_history": [
@@ -110047,6 +110327,34 @@
         "image_sha256": "754e90c9639d04861cebea275e4395136a58b5974919f7cb3a8183db023b73ac",
         "candidate_state": "presentation_abandoned_waiting_main_description",
         "scope": "takeover candidate; not the older committed/frozen W01 entry"
+      },
+      "prior_manifest_identity_history": [
+        {
+          "version": "v008",
+          "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/在制/P02/P02_v008.png",
+          "identity": {
+            "sha256": "a513ed5737baee32d1d60950520f16074e9c60f804e4941d88d4a5ccb4e080b3",
+            "bytes": 2220522,
+            "origin_tool_file": "exec-17a0a86c-dc4d-4add-9487-2f92160f5ab0.png"
+          },
+          "width": 1024,
+          "height": 1536,
+          "state": "main_review_passed",
+          "next_action": "本轮按最新停用候选的未变原图和真实完整实读报告编译次日描述；新描述未登记前不重跑旧方案。"
+        }
+      ],
+      "presentation_iteration": {
+        "iterated_at": "2026-11-30T08:08:42.432553+00:00",
+        "iterated_by": "main",
+        "abandoned_batch_id": "DS20261126-takeover-review:DS20261126-08-P02",
+        "abandoned_at": "2026-11-29T12:49:07+00:00",
+        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-08-P02_v013_attempt13_实发.txt#sha256:6e7d9060f90279eeda7a9e281ce69a11e9e53ca6fb0c1bf16872af6666d3d4ed",
+        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第三处硬伤定向编辑/DS20261126-08-P02/次日播放状态定向描述.json",
+        "issue_ids": [
+          "READERIMPACT-DS20261126-08-P02-R02-01"
+        ],
+        "status": "description_ready",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第三处硬伤定向编辑/DS20261126-08-P02/次日播放状态定向描述.json"
       }
     },
     {
@@ -191117,6 +191425,46 @@
       "prompt_problem_key": "causal_reply_wrong_character",
       "source_image_version": "v007",
       "source_image_sha256": "85efe1c00e5e44d127b64fd7a6bc385c972bdccce32e7ac551b737220d402d1f"
+    },
+    {
+      "severity": "blocking",
+      "category": "exact_text",
+      "location": "P1中右侧大型对白气泡，未央的最后一句",
+      "observation": "气泡实际写作“我就把你的桶子全吃了”。",
+      "reader_impact": "“桶子全吃了”会让读者理解为要吃洗衣桶，与随后朋友留下橘子的情节及这句玩笑的意思冲突，影响本页笑点和物件连续性。",
+      "expected": "“我就把你的橘子全吃了。”",
+      "issue_id": "READERIMPACT-DS20261126-05-P06-R02-01",
+      "image_ids": [
+        "DS20261126-05-P06"
+      ],
+      "story_id": "DS20261126-05",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "detail": "气泡实际写作“我就把你的桶子全吃了”。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-05-P06.json",
+      "prompt_problem_key": "orange_noun_character",
+      "source_image_version": "v009",
+      "source_image_sha256": "98dcf12a67b404a47e678f5d7fb64daa1b7168bd657f44667a49aea1888d4f8c"
+    },
+    {
+      "severity": "blocking",
+      "category": "continuity_regression",
+      "location": "第1格，手机屏幕及其旁边的“录音中”说明框",
+      "observation": "手机显示麦克风、录音计时和“录音中”，明确呈现为正在录制；第2格则显示已有音频的播放界面，时间为07:26 / 10:29。",
+      "reader_impact": "读者会把开场误读为两人正在现场录制，而非未央播放已经传到手机的音频；第2格又突然切换成播放状态，造成关键音频状态矛盾。",
+      "expected": "首格应显示播放中的音频界面，或使用不表示正在录制的中性波形表现正在听旧录音。",
+      "issue_id": "READERIMPACT-DS20261126-08-P02-R02-01",
+      "story_id": "DS20261126-08",
+      "image_ids": [
+        "DS20261126-08-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "detail": "手机显示麦克风、录音计时和“录音中”，明确呈现为正在录制；第2格则显示已有音频的播放界面，时间为07:26 / 10:29。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-08-P02.json",
+      "prompt_problem_key": "playback_instead_of_recording",
+      "source_image_version": "v013",
+      "source_image_sha256": "754e90c9639d04861cebea275e4395136a58b5974919f7cb3a8183db023b73ac"
     }
   ],
   "handoffs": [
@@ -192263,7 +192611,7 @@
     "batch_gate": "batch:plan,review,repair,rereview,submit",
     "reader_impact_rereview": {
       "policy_version": "reader-impact-v1",
-      "status": "confirming",
+      "status": "repairing",
       "page_ids": [
         "DS20261126-01-P01",
         "DS20261126-01-P02",
@@ -192344,14 +192692,14 @@
       "authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/任务与授权.json",
       "confirmed_blocking": {
         "DS20261126-05-P06": {
-          "image_version": "v008",
-          "image_sha256": "eea34033ecb1e1fb2f2db358482f542f77762dcc891a1f698c4b59b1ab3b13f7",
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-05-P06.json",
+          "image_version": "v009",
+          "image_sha256": "98dcf12a67b404a47e678f5d7fb64daa1b7168bd657f44667a49aea1888d4f8c",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-05-P06.json",
           "issue_ids": [
-            "READERIMPACT-DS20261126-05-P06-R01-01"
+            "READERIMPACT-DS20261126-05-P06-R02-01"
           ],
-          "decision": "confirmed actual reading-impact defect",
-          "confirmed_at": "2026-11-30T07:25:50.490511+00:00"
+          "decision": "two literal readings including diagnostic crop confirm wrong noun glyph",
+          "confirmed_at": "2026-11-30T08:05:14.881064+00:00"
         },
         "DS20261126-09-P06": {
           "image_version": "v007",
@@ -192362,6 +192710,16 @@
           ],
           "decision": "confirmed actual reading-impact defect",
           "confirmed_at": "2026-11-30T07:25:50.490511+00:00"
+        },
+        "DS20261126-08-P02": {
+          "image_version": "v013",
+          "image_sha256": "754e90c9639d04861cebea275e4395136a58b5974919f7cb3a8183db023b73ac",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-08-P02.json",
+          "issue_ids": [
+            "READERIMPACT-DS20261126-08-P02-R02-01"
+          ],
+          "confirmed_at": "2026-11-30T08:08:42.432553+00:00",
+          "decision": "independent full-image conflict check also confirms critical recording/playback contradiction"
         }
       },
       "scope_note": "用户已要求先重审原74页，不影响阅读的小问题不当硬伤；旧会话不得继续按旧尺度派发这些图位。已发请求保留终态归档。",

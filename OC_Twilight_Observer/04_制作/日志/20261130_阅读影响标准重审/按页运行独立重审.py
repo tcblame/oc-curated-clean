@@ -48,6 +48,21 @@ def valid_report(report, card):
                 return False
     blocking = any(x["severity"] == "blocking" for x in report["issues"])
     blocking |= any(x["severity"] == "blocking" and x.get("result") != "pass" for x in report["challenge_checks"])
+    if card.get("specific_checks"):
+        details = report.get("legacy_issue_assessments")
+        expected = {x["group_id"] for x in card["specific_checks"]}
+        if (not isinstance(details, list) or len(details) != len(expected)
+                or {x.get("group_id") for x in details} != expected):
+            return False
+        for item in details:
+            if (item.get("finding") not in {"not_present", "present_nonblocking", "present_blocking", "uncertain"}
+                    or item.get("severity") not in {"blocking", "advisory"}
+                    or any(not isinstance(item.get(k), str) or not item[k].strip()
+                           for k in ["location", "observation", "reader_impact"])):
+                return False
+            if item["finding"] == "present_blocking" and item["severity"] != "blocking":
+                return False
+            blocking |= item["severity"] == "blocking" and item["finding"] in {"present_blocking", "uncertain"}
     return not (report["outcome"] == "pass" and blocking)
 
 
@@ -78,7 +93,12 @@ def review_prompt(card, policy, round_number):
     visible = {k: v for k, v in card.items() if k in {
         "image_id", "story_id", "title", "page", "version", "image_path", "image_sha256",
         "beat", "appearance", "panels", "previous_beat", "next_beat", "approved_story_prose",
-        "continuity_guidance", "policy_version"}}
+        "continuity_guidance", "policy_version", "specific_checks", "neighbor_visual_state"}}
+    extra = ("附加检查卡中每个group_id须在legacy_issue_assessments逐项记录当前图实际所见。"
+             "not_present是这版未见所指疑点，present_nonblocking是有细节差异但未妨碍阅读；"
+             "只有具体影响阅读或用户明确不可错项才present_blocking。普通疑点可uncertain+advisory。"
+             "这些是中性检查对象，没有旧评分；不可只复述卡片作观察。邻页状态是当版像素实读的事实摘要，不含通过与否。\n"
+             if card.get("specific_checks") else "")
     return ("你只负责一个页位、一次完整独立审核。唯一原图已作为本次新会话图像附件提供。"
             "直接完整读附件，不要再view_image或读取其他图，不要调用工具、联网、委派、查KB或写文件。"
             "先从第一格自然读到最后一格，再核下方资料。旧评分和旧Prompt未提供，不要猜旧结论。"
@@ -88,7 +108,7 @@ def review_prompt(card, policy, round_number):
             "Treat KB hints as historical leads and verify them against current evidence.\n"
             "Do not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout.\n"
             "KB hints: none. Ambient memory is not visual evidence.\n"
-            + f"本次独立确认轮次：{round_number}。\n" + policy + "\n功能卡：\n"
+            + f"本次独立确认轮次：{round_number}。\n" + policy + "\n" + extra + "功能卡：\n"
             + json.dumps(visible, ensure_ascii=False) + "\n输出符合Schema的中文JSON，勿附完成宣告。")
 
 
@@ -146,7 +166,7 @@ def run_one(card, args, policy):
     (folder / "审核输入.txt").write_text(prompt)
     command = ["codex", "exec", "--cd", str(args.repo), "--sandbox", "read-only", "--model", "gpt-6-luna",
                "-c", 'model_reasoning_effort="max"', "-c", "features.hooks=false", "-c", "features.apps=false",
-               "-c", "features.remote_plugin=false", "--output-schema", str(args.output / "单页审核Schema.json"),
+               "-c", "features.remote_plugin=false", "--output-schema", str(args.output / ("主复核Schema.json" if args.phase == "main" else "单页审核Schema.json")),
                "--json", "--output-last-message", str(folder / "最后消息.json"), "--image", card["image_path"], "-"]
     # Per-process flags only: one original image, no cross-turn picture accumulation or hook continuation.
     with (folder / "事件.jsonl").open("wb") as stdout, (folder / "错误.txt").open("wb") as stderr:
@@ -195,8 +215,10 @@ def main():
             prior = args.output / f"第{args.round - 1:02d}轮" / card["image_id"] / "完整审核.json"
             plan_path = args.output / "重审轮次安排.json"
             plan = json.loads(plan_path.read_text()) if plan_path.exists() else {}
-            disputed = args.round == 2 and card["image_id"] in plan.get("recheck_without_generation", [])
-            repaired = args.round == 2 and card["image_id"] in plan.get("confirmed_new_pixels", [])
+            disputed = ((args.round == 2 and card["image_id"] in plan.get("recheck_without_generation", []))
+                        or card["image_id"] in plan.get("recheck_rounds", {}).get(str(args.round), []))
+            repaired = (plan.get("new_pixels_start_rounds", {}).get(card["image_id"]) == args.round
+                        or args.round == 2 and card["image_id"] in plan.get("confirmed_new_pixels", []))
             if repaired:
                 if not card.get("actual_repair_receipt") or not Path(card["actual_repair_receipt"]).is_file():
                     raise ValueError("新图缺少真实工具回执：" + card["image_id"])
