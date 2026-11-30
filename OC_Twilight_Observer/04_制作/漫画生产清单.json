@@ -3465,7 +3465,9 @@
             "scope_note": "原十篇74页中的73页已提交且复核事实沿用；本波绑定末页后两次真实完整确认，第一次确认在单图链中保留。全批planned_image_ids不变。",
             "opened_at_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/第06轮独立审核预检.json",
             "late_registration_note": "波次ID在汇总时登记；opened_at对应已提交的第二确认预检，审核/处理时间均来自实际回执，不补造生图或通过。",
-            "source_prior_closed_round": "WEIYANG-20261126-W06-READERIMPACT-20261130"
+            "source_prior_closed_round": "WEIYANG-20261126-W06-READERIMPACT-20261130",
+            "closed_at": "2026-11-30T13:04:47.763208+00:00",
+            "close_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/归档与整批提交实际核验.json"
           }
         ]
       }
@@ -77340,7 +77342,7 @@
       "page": 3,
       "kind": "comic",
       "version": "v014",
-      "path": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/在审/v014/模型原图.png",
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/AI同意/P03_v014_阅读审核.png",
       "main_review": {
         "image_id": "DS20261126-02-P03",
         "image_version": "v014",
@@ -77552,7 +77554,7 @@
           }
         ],
         "image_sha256": "9a030dab62767fa4753b65ad8821c09c64c3f85674a35ffb3bdb95f7a1874af1",
-        "image_path": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/在审/v014/模型原图.png",
+        "image_path": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/AI同意/P03_v014_阅读审核.png",
         "batch_id": "DS20261126-02-P03-PRESENTATION-20261130A:v014-CONFIRM",
         "batch_round_id": "WEIYANG-20261126-W07",
         "round": 3,
@@ -77578,9 +77580,10 @@
         "original_report": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/Luna主复核/独立主复核/DS20261126-02-P03/v014/完整审核.json",
         "source_global_review_round": 8,
         "reviewed_through_round": 3,
-        "issue_ids": []
+        "issue_ids": [],
+        "actually_reviewed_path": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/在审/v014/模型原图.png"
       },
-      "state": "main_review_passed_waiting_archive",
+      "state": "main_review_passed_archived",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -81716,7 +81719,7 @@
           "source_global_review_round": 7
         }
       ],
-      "next_action": "当版三确认与Luna Max独立主复核已过；核对历史问题和整批门禁后原字节入库",
+      "next_action": "基础页AI审核原图可查看，用户裁决待提供；原第13次unknown按账本保留。",
       "budget_id": "DS20261126-02-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
       "budget_scope": "image",
@@ -81726,7 +81729,7 @@
       "identity": {
         "sha256": "9a030dab62767fa4753b65ad8821c09c64c3f85674a35ffb3bdb95f7a1874af1",
         "bytes": 2606532,
-        "mtime_ns": 1796041669857141100,
+        "mtime_ns": 1796041669000000000,
         "origin_tool_file": "exec-6a48e2b5-ea86-4407-89f8-96bc5fd7135d.png",
         "host": "tcblame"
       },
@@ -82198,7 +82201,10 @@
         "started_at": "2026-11-30T03:29:16.767+00:00",
         "receipt": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-02-P03_v013_attempt13_原生回执.json",
         "reason": "OpenAI 官方 API 通信中断（RemoteProtocolError）。请核对远端结果和本地原图后再决定是否重发。",
-        "resume_when": "先核对原请求真实终态或取得原图，对应同图位保留次数。"
+        "resume_when": "先核对原请求真实终态或取得原图，对应同图位保留次数。",
+        "blocks_current_candidate": false,
+        "independent_current_version": "v014",
+        "independent_continuation_authorization": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json"
       },
       "prior_manifest_identity_history": [
         {
@@ -357933,7 +357939,7 @@
     "batch_gate": "batch:plan,review,repair,rereview,submit",
     "reader_impact_rereview": {
       "policy_version": "reader-impact-v1",
-      "status": "repairing",
+      "status": "complete",
       "page_ids": [
         "DS20261126-01-P01",
         "DS20261126-01-P02",
@@ -358019,7 +358025,10 @@
         "DS20261126-02-P03": {
           "reason": "prior attempt13 result unknown; no duplicate request",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/雨伞P03旧请求终态核对与待续.json",
-          "independent_continuation_authorization": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json"
+          "independent_continuation_authorization": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json",
+          "blocks_current_candidate": false,
+          "current_independent_version": "v014",
+          "current_candidate_main_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/独立主复核_v014.json"
         }
       },
       "completed_image_ids": [
@@ -358034,6 +358043,7 @@
         "DS20261126-01-P09",
         "DS20261126-02-P01",
         "DS20261126-02-P02",
+        "DS20261126-02-P03",
         "DS20261126-02-P04",
         "DS20261126-02-P05",
         "DS20261126-02-P06",
@@ -358097,27 +358107,15 @@
         "DS20261126-10-P05",
         "DS20261126-10-P06"
       ],
-      "blocked_image_ids": [
-        "DS20261126-02-P03"
-      ],
-      "actual_three_confirmations": 73,
-      "actual_main_passes": 73,
+      "blocked_image_ids": [],
+      "actual_three_confirmations": 74,
+      "actual_main_passes": 74,
       "old_issue_dispositions_current": true,
       "report": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/当前逐页审核汇总.json",
       "new_generation_requests_pending": 0,
       "route_choice_pending": false,
-      "main_decision": "沿用原生完整页定向修复及reader-impact-v1；旧路线选择已处理，无需用户输入。73页已真实过审并入库，02-P03旧unknown请求隔离保留。4K和下一批十篇未启动。",
-      "confirmed_blocking": {
-        "DS20261126-02-P03": {
-          "image_version": "v012",
-          "image_sha256": "34542f0ac8500eac9711335954cd12340099db20e0eba2f871f3687d9c55435e",
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-02-P03.json",
-          "issue_ids": [
-            "READERIMPACT-DS20261126-02-P03-R02-01"
-          ],
-          "decision": "same current-version complete reading evidence; continuation authorized; old unknown remains counted"
-        }
-      },
+      "main_decision": "原十篇74页基础稿全部AI过审，最后一页v014已通过三次完整确认和Luna Max主复核。原13 unknown仍计入14/20，4K尚未制作。",
+      "confirmed_blocking": {},
       "resolved_confirmed_blocking_history": [
         {
           "image_id": "DS20261126-05-P06",
@@ -358174,6 +358172,23 @@
           "main_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-08-P02_v014.json",
           "image_git_commit": "60a45e5dcf4db1fd599b79e97997c8da06a4a8c6",
           "recorded_at": "2026-11-30T12:02:10.649923+00:00"
+        },
+        {
+          "image_id": "DS20261126-02-P03",
+          "original_confirmation": {
+            "image_version": "v012",
+            "image_sha256": "34542f0ac8500eac9711335954cd12340099db20e0eba2f871f3687d9c55435e",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-02-P03.json",
+            "issue_ids": [
+              "READERIMPACT-DS20261126-02-P03-R02-01"
+            ],
+            "decision": "same current-version complete reading evidence; continuation authorized; old unknown remains counted"
+          },
+          "resolved_on_version": "v014",
+          "resolved_on_sha256": "9a030dab62767fa4753b65ad8821c09c64c3f85674a35ffb3bdb95f7a1874af1",
+          "actual_resolution_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/独立主复核_v014.json",
+          "authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json",
+          "recorded_at": "2026-11-30T13:04:47.763208+00:00"
         }
       ],
       "verified_review_progress_history": [
@@ -358190,16 +358205,16 @@
       ],
       "verified_review_progress": {
         "complete_original_reads": 74,
-        "passed_current_pages": 73,
-        "blocked_current_pages": 1,
-        "three_confirmations_complete_pages": 73,
-        "independent_main_passes": 73,
-        "all_current_issues_and_actual_file_gates_passed_pages": 73,
+        "passed_current_pages": 74,
+        "blocked_current_pages": 0,
+        "three_confirmations_complete_pages": 74,
+        "independent_main_passes": 74,
+        "all_current_issues_and_actual_file_gates_passed_pages": 74,
         "image_git_commit": "60a45e5dcf4db1fd599b79e97997c8da06a4a8c6",
         "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/当前逐页审核汇总.json",
-        "updated_at": "2026-11-30T12:02:10.649923+00:00"
+        "updated_at": "2026-11-30T13:04:47.763208+00:00"
       },
-      "blocking_unknown_prior_request_count": 1,
+      "blocking_unknown_prior_request_count": 0,
       "legacy_unknown_requests_not_reclassified": true,
       "legacy_unknown_request_scope_note": "1指当前74页唯一阻断图位02-P03；旧调用账本中的其他unknown保持历史状态，本轮未追认或清算。",
       "committed_image_ids": [
@@ -358278,14 +358293,7 @@
         "DS20261126-10-P06"
       ],
       "eligible_subset_git_commit": "60a45e5dcf4db1fd599b79e97997c8da06a4a8c6",
-      "confirmed_unresolved_reading_defects": {
-        "DS20261126-02-P03": {
-          "image_version": "v012",
-          "description": "干嘛？的泡尾指向短发友人，真实说话人应为未央。",
-          "request_status": "prior_attempt13_unknown",
-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/雨伞P03旧请求终态核对与待续.json"
-        }
-      },
+      "confirmed_unresolved_reading_defects": {},
       "continuation_history": [
         {
           "at": "2026-11-30T12:22:27.598454+00:00",
@@ -358295,7 +358303,10 @@
           "scope": "唯一未过页DS20261126-02-P03；其余73页沿用已完成实证，不新审新画"
         }
       ],
-      "continuation_authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json"
+      "continuation_authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json",
+      "completed_at": "2026-11-30T13:04:47.763208+00:00",
+      "base_review_scope_complete": true,
+      "scope_completed": "原十篇74页基础稿AI审核；用户裁决未提供，4K尚未制作"
     }
   },
   "daily_production_policy": {
