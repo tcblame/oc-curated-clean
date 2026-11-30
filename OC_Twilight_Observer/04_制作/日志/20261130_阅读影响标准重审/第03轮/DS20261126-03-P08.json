@@ -1,0 +1,117 @@
+{
+  "image_id": "DS20261126-03-P08",
+  "image_version": "v008",
+  "policy_version": "reader-impact-v1",
+  "outcome": "fail",
+  "reading_summary": "先读到两位女孩在绿灯下边走边道别，随后看到张姐馄饨店的招牌，最后从背后看她们沿着亮起的路灯走远，招牌上有字形闪亮。",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "visible": "两位女孩在绿灯亮起的人行横道上行走。左侧长马尾女孩穿米色开衫和深色裙，背深色包；右侧短发女孩穿深蓝外衣和灰裙，背浅灰包。两人步态与位置清楚。",
+      "text_and_speakers": "左上马尾女孩：“走了走了，再磨蹭张姐该收摊了。”右上短发女孩：“人家早收摊了。”左侧马尾女孩：“那明天见。”右侧短发女孩：“明天见。”气泡顺序和尾巴指向可辨。"
+    },
+    {
+      "panel": 2,
+      "visible": "夜色中的馄饨店外景，店内亮着灯，门口有桌凳；招牌上可见四字店名。",
+      "text_and_speakers": "无对白。招牌文字可见为“张姐馄纯”，末字看起来是“纯”。"
+    },
+    {
+      "panel": 3,
+      "visible": "两位女孩背着包沿街走远，店铺和招牌仍在右侧；招牌上有一个明亮字形及短光线。",
+      "text_and_speakers": "无对白。招牌仍可见“张姐馄纯”字样，发亮字形位于店名中部。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "blocking",
+      "category": "exact_text",
+      "location": "第2格招牌末字；第3格同一招牌末字",
+      "observation": "招牌末字看起来是“纯”，店名读作“张姐馄纯”。",
+      "reader_impact": "店名与故事中反复出现的“张姐馄饨”不一致，读者会读到错误或不通顺的店名。",
+      "expected": "招牌应为“张姐馄饨”。",
+      "issue_id": "READERIMPACT-DS20261126-03-P08-R03-01"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "severity": "advisory",
+      "question": "两位女孩的身份和主要衣装在正面与背面镜头中是否保持可辨一致？",
+      "location": "第1格与第3格",
+      "observation": "马尾女孩的米色上衣、深裙和深色包，以及短发女孩的深蓝上衣、灰裙和浅色包均可对应。",
+      "result": "pass",
+      "reader_impact": "人物身份连续，未造成混淆。"
+    },
+    {
+      "severity": "advisory",
+      "question": "行走姿势和人物位置是否支持过街、继续同行的动作？",
+      "location": "第1格与第3格",
+      "observation": "第1格两人处于绿灯下的人行横道并呈行走姿态；第3格两人背向画面沿人行道走远。",
+      "result": "pass",
+      "reader_impact": "动作与空间关系清楚。"
+    },
+    {
+      "severity": "blocking",
+      "question": "招牌文字是否准确呈现店名？",
+      "location": "第2格、第3格招牌末字",
+      "observation": "两格招牌末字看起来是“纯”，不是“饨”。",
+      "result": "fail",
+      "reader_impact": "店名被读成“张姐馄纯”，与馄饨店的关键标识不符。"
+    },
+    {
+      "severity": "advisory",
+      "question": "对白读序与说话人归属是否清楚？",
+      "location": "第1格四个对白气泡",
+      "observation": "按从上到下、从左到右阅读，前两句分别由马尾女孩和短发女孩说出，后两句分别由马尾女孩和短发女孩说出；气泡尾巴支持这一归属。",
+      "result": "pass",
+      "reader_impact": "告别对话读起来连贯，没有认错说话人。"
+    },
+    {
+      "severity": "advisory",
+      "question": "店铺外景、女孩离店和夜间灯光是否保持连续？",
+      "location": "第1至第3格",
+      "observation": "第1格为路口过街，第2格呈现同一类夜间店铺外景，第3格将两位女孩放到更远的街道视角，路灯与店铺灯光相符。",
+      "result": "pass",
+      "reader_impact": "结尾空间与时间转换自然，不影响理解。"
+    }
+  ],
+  "visible_state": "两位女孩已离开店铺并沿路走远；店铺招牌仍可见，招牌文字存在末字误读风险。",
+  "scope_limits": "仅依据本次提供的原图附件和功能卡审核；未参考旧评分或旧Prompt。",
+  "batch_id": "READERIMPACT-20261130:DS20261126-03-P08",
+  "batch_round_id": "WEIYANG-20261126-READER-IMPACT-R03",
+  "round": 3,
+  "image_sha256": "a923e881e5f39ea1dc3a6555de03a375eaaaf32b2a6b6ddde9a4c1c0268c2c53",
+  "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-03-P08/模型原图/openai-4k-01.png",
+  "reviewer": "Luna Max",
+  "actual_reader": "01a22b90-7813-7dd0-af92-b7e4cbc14976",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_session",
+  "context_id": "01a22b90-7813-7dd0-af92-b7e4cbc14976",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/读图凭据/第03轮/DS20261126-03-P08.json",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-30T08:26:56.638922+00:00",
+  "reviewed_at": "2026-11-30T08:29:09.709161+00:00",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第03轮/DS20261126-03-P08.json",
+  "input_read_method": "initial_original_image_attachment",
+  "original_report": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/第03轮/DS20261126-03-P08/完整审核.json",
+  "source_manifest_commit": "b5238d5",
+  "review_phase": "confirmation",
+  "source_global_review_round": 3,
+  "issue_ids": [
+    "READERIMPACT-DS20261126-03-P08-R03-01"
+  ]
+}

@@ -22,7 +22,7 @@ def locate_session(thread_id):
     return found[0]
 
 
-def actual_read_trace(thread_id):
+def actual_read_trace(thread_id, expected_image_inputs=1):
     path = locate_session(thread_id)
     result = {'session_jsonl': str(path), 'image_inputs': [], 'models': []}
     for number, line in enumerate(path.open(), 1):
@@ -39,8 +39,8 @@ def actual_read_trace(thread_id):
                     if isinstance(url, dict):
                         url = url.get('url', '')
                     result['image_inputs'].append({'jsonl_line': number, 'timestamp': event.get('timestamp'), 'encoded_chars': len(url) if isinstance(url, str) else None})
-    if result.get('session_meta', {}).get('id') != thread_id or len(result['image_inputs']) != 1:
-        raise ValueError(f'本轮不是唯一原图的新会话：{thread_id}')
+    if result.get('session_meta', {}).get('id') != thread_id or len(result['image_inputs']) != expected_image_inputs:
+        raise ValueError(f'本轮实际图像输入数与预登记不符：{thread_id}')
     if not result['models'] or any(x != {'model': 'gpt-6-luna', 'effort': 'max'} for x in result['models']):
         raise ValueError(f'未核实Luna Max：{thread_id}')
     return result
@@ -64,18 +64,24 @@ def main():
     cards = {c['image_id']: c for c in cards if not args.story or c['story_id'] == args.story}
     imported = []
     label = '独立主复核' if args.phase == 'main' else f'第{args.round:02d}轮'
-    for source in sorted((args.output / label).glob('*/完整审核.json')):
+    pattern = '*/*/完整审核.json' if args.phase == 'main' else '*/完整审核.json'
+    for source in sorted((args.output / label).glob(pattern)):
         raw = json.loads(source.read_text())
         iid = raw['image_id']
         if iid not in cards:
             continue
         card = cards[iid]
-        destination = base / label / f'{iid}.json'
+        if args.phase == 'main' and raw.get('image_version') != card['version']:
+            continue
+        name = f'{iid}_{card["version"]}.json' if args.phase == 'main' else f'{iid}.json'
+        destination = base / label / name
         if destination.exists():
             previous = json.loads(destination.read_text())
             if (previous['image_version'], previous['image_sha256']) != (card['version'], card['image_sha256']):
                 raise ValueError('不覆盖不同版本已归档实读：' + iid)
             imported.append(previous)
+            if args.phase == 'main':
+                write(base / label / f'{iid}.json', previous)
             continue
         execution = raw['execution']
         trace = actual_read_trace(execution['thread_id'])
@@ -99,15 +105,21 @@ def main():
                       focus=['identity_outfit', 'balloons_reading', 'continuity_regression'][(args.round - 1) % 3], evidence=evidence,
                       input_read_method='initial_original_image_attachment', original_report=str(source), source_manifest_commit=card['source_commit'],
                       review_phase=args.phase, source_global_review_round=args.round)
+        if args.phase == 'main':
+            record['reviewed_through_round'] = card['reviewed_through_round']
         record['issue_ids'] = []
         for n, issue in enumerate(record['issues'], 1):
-            issue_id = f'READERIMPACT-{iid}-R{args.round:02d}-{n:02d}'
+            issue_id = (f'READERIMPACT-MAIN-{iid}-{card["version"]}-{execution["thread_id"]}-{n:02d}'
+                        if args.phase == 'main' else f'READERIMPACT-{iid}-R{args.round:02d}-{n:02d}')
             issue['issue_id'] = issue_id
             record['issue_ids'].append(issue_id)
         errors = gate.critical_review_errors(record) + gate.context_errors(record, batch_read=True)
         if errors:
             raise ValueError(iid + ': ' + '; '.join(errors))
         write(destination, record)
+        if args.phase == 'main':
+            # 固定版本报告是不可变证据；无版本名文件只是当前版本索引，供整合器读取。
+            write(base / label / f'{iid}.json', record)
         imported.append(record)
     counts = Counter(r['outcome'] for r in imported)
     summary = {'policy_version': 'reader-impact-v1', 'round': args.round, 'phase': args.phase, 'scope_story': args.story, 'verified_original_reads': len(imported), 'outcomes': dict(counts),

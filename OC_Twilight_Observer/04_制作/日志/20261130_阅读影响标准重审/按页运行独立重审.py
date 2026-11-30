@@ -48,7 +48,7 @@ def valid_report(report, card):
                 return False
     blocking = any(x["severity"] == "blocking" for x in report["issues"])
     blocking |= any(x["severity"] == "blocking" and x.get("result") != "pass" for x in report["challenge_checks"])
-    if card.get("specific_checks"):
+    if "specific_checks" in card:
         details = report.get("legacy_issue_assessments")
         expected = {x["group_id"] for x in card["specific_checks"]}
         if (not isinstance(details, list) or len(details) != len(expected)
@@ -114,12 +114,13 @@ def review_prompt(card, policy, round_number):
 
 def passed_streak(output, card, before_round):
     streak = 0
+    confirmation_card = {k: v for k, v in card.items() if k != "specific_checks"}
     for number in range(1, before_round):
         path = output / f"第{number:02d}轮" / card["image_id"] / "完整审核.json"
         if not path.exists():
             continue
         report = json.loads(path.read_text())
-        if not valid_report(report, card):
+        if not valid_report(report, confirmation_card):
             streak = 0
             continue
         streak = streak + 1 if report["outcome"] == "pass" else 0
@@ -129,6 +130,8 @@ def passed_streak(output, card, before_round):
 def run_one(card, args, policy):
     label = "独立主复核" if args.phase == "main" else f"第{args.round:02d}轮"
     folder = args.output / label / card["image_id"]
+    if args.phase == "main":
+        folder /= card["version"]
     report_path = folder / "完整审核.json"
     if report_path.exists():
         previous = json.loads(report_path.read_text())
