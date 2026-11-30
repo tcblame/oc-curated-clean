@@ -676,7 +676,8 @@ def batch_scope(data, workflow, images, published):
                 and not (requests_pixel_reassessment(image) and not pixel_reassessment_errors(image))):
             continue
         if (i in published and batch.get("status") == "completed"
-                and state.startswith(("main_review_passed", "dot_review_passed"))):
+                and (state.startswith(("main_review_passed", "dot_review_passed"))
+                     or state == "reader_impact_approved_committed")):
             continue
         due.add(i)
     return errors, planned, due

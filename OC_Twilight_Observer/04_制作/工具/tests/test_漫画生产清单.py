@@ -829,6 +829,21 @@ class GateTests(unittest.TestCase):
         self.image["version"] = "unpublished-new-version"
         self.assertEqual(gate.published_versions({"page": self.image}, self.root), (set(), set()))
 
+    def test_committed_reader_impact_approval_skips_only_the_published_version(self):
+        self.reader_impact_batch()
+        self.batch_pair(round_number=3)
+        self.image["state"] = "reader_impact_approved_committed"
+        self.published_fixture()
+
+        errors, scope = self.check_batch("plan")
+        self.assertEqual(errors, [])
+        self.assertEqual(scope["due_image_ids"], ["second"])
+
+        self.image["version"] = "unpublished-new-version"
+        errors, scope = self.check_batch("plan")
+        self.assertEqual(errors, [])
+        self.assertEqual(set(scope["due_image_ids"]), {"page", "second"})
+
     def test_two_failed_pages_must_be_reviewed_then_repaired_then_reread_together(self):
         _, _, second = self.batch_pair()
         r1, r2 = second["dot_reviews"]
