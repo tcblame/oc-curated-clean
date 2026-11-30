@@ -90,6 +90,52 @@ def load_gate(root):
     return module
 
 
+def trace_input_errors(root, trace, card):
+    """核对实际附件数与事前登记，不把补充诊断图冒充第二次整页审核。"""
+    errors = []
+    diagnostics = trace.get("registered_diagnostic_inputs", [])
+    references = trace.get("registered_approved_reference_inputs", [])
+    supplementary = diagnostics + references
+    inputs = trace.get("image_inputs", [])
+    method = ("one_full_original_plus_approved_identity_reference" if references else
+              "one_full_original_plus_registered_diagnostic_crop" if diagnostics else
+              "single_initial_original_image_attachment")
+    if len(supplementary) > 1 or len(inputs) != 1 + len(supplementary) or trace.get("read_method") != method:
+        return ["实际图像附件数/登记用途不匹配"]
+    if (trace.get("image_id") != card["image_id"] or identity(trace) != (card["version"], card["image_sha256"])
+            or trace.get("actual_image_path") != card["image_path"]):
+        errors.append("第一附件未绑定冻结完整原图")
+    if (not inputs or any(type(x.get("encoded_chars")) is not int for x in inputs)
+            or sum(x.get("encoded_chars", 0) for x in inputs) >= 6 * 1024 * 1024):
+        errors.append("缺少实际附件长度或超过6MiB图像输入预算")
+    for detail in supplementary:
+        p = Path(detail.get("path", ""))
+        if not p.is_file() or (p.stat().st_size, p.stat().st_mtime_ns) != (detail.get("bytes"), detail.get("mtime_ns")):
+            errors.append("补充图路径/大小/mtime与登记不符")
+    if diagnostics:
+        registration = root / relative(ROOT, BASE) / "后续完整确认诊断裁切登记.json"
+        rows = read(registration).get("IMAGE_READ_REGISTER", []) if registration.is_file() else []
+        for detail in diagnostics:
+            if (detail.get("source_sha256") != card["image_sha256"]
+                    or detail.get("role") != "read_only_diagnostic_never_generation_reference_or_final"
+                    or not any(r.get("image_id") == card["image_id"] and r.get("image_version") == card["version"]
+                               and all(r.get(k) == v for k, v in detail.items()) for r in rows)):
+                errors.append("诊断裁切缺少同源、同版事前登记")
+    if references:
+        registration = root / relative(ROOT, BASE) / "补齐依据与新增五页主复核预检.json"
+        rows = read(registration).get("IMAGE_READ_REGISTER", []) if registration.is_file() else []
+        for detail in references:
+            source = Path(detail.get("approved_original_path", ""))
+            if (detail.get("role") != "approved_identity_reference_complete_content_preview"
+                    or not source.is_file()
+                    or (source.stat().st_size, source.stat().st_mtime_ns) !=
+                       (detail.get("approved_original_bytes"), detail.get("approved_original_mtime_ns"))
+                    or not any(r.get("image_id") == card["image_id"] and detail in
+                               r.get("approved_reference_inputs_once_for_this_owner", []) for r in rows)):
+                errors.append("批准身份参考缺少事前登记或源身份已变")
+    return errors
+
+
 def records(image, field):
     """dot字段是现行记录；legacy只在缺轮时补原证据，冲突不静默覆盖。"""
     result = [(r, field + f"/{n}") for n, r in enumerate(image.get(field, []))]
@@ -239,11 +285,9 @@ def load_reports(root, reviews_dir, card, gate):
         else:
             trace = read(trace_path)
             if (trace.get("session_meta", {}).get("id") != record.get("context_id")
-                    or trace.get("image_id") != card["image_id"] or len(trace.get("image_inputs", [])) != 1
-                    or identity(trace) != identity(record) or trace.get("actual_image_path") != card["image_path"]
-                    or trace.get("read_method") != "single_initial_original_image_attachment"
+                    or trace_input_errors(root, trace, card)
                     or not trace.get("models") or any(m != {"model": "gpt-6-luna", "effort": "max"} for m in trace["models"])):
-                errors.append(prefix + "：原始单图输入/身份/Luna Max凭据不匹配")
+                errors.append(prefix + "：原图/登记补图/身份/Luna Max凭据不匹配")
         rows.append(record)
     rows.sort(key=lambda r: r.get("round", 0))
     if [r.get("round") for r in rows] != list(range(1, len(rows) + 1)):
@@ -312,6 +356,8 @@ def validate_issue_decision(declaration, issue, image, reports, gate):
     matches = [r for r in reports if r.get("evidence") == declaration.get("evidence") and r.get("outcome") == "pass"]
     if len(matches) != 1:
         return errors + ["旧问题重分级缺少当前批次实际完整通过证据"]
+    if declaration.get("evidence_kind") == "registered_main_group":
+        return errors + registered_main_group_errors(ROOT, declaration, issue, image, matches[0], gate)
     anchor = declaration.get("object_anchor")
     indices = declaration.get("followup_check_indices")
     checks = matches[0].get("challenge_checks", [])
@@ -324,6 +370,78 @@ def validate_issue_decision(declaration, issue, image, reports, gate):
     if any(anchor not in " ".join(str(checks[n].get(k, "")) for k in ("question", "location", "observation"))
            or (checks[n].get("result") != "pass" and checks[n].get("severity") != "advisory") for n in indices):
         errors.append("旧问题引用的检查不对应原对象或仍有blocking")
+    return errors
+
+
+def registered_main_group_errors(root, declaration, issue, image, report, gate):
+    """只接受事前登记的逐旧问题映射，逐项引用独立主复核的对象观察。"""
+    registry_path = root / relative(ROOT, BASE) / "主复核问题分组.json"
+    if declaration.get("source_group_registry") != relative(root, registry_path):
+        return ["旧问题组依据必须指向本轮固定的事前登记表"]
+    registry = read(registry_path)
+    iid = image["image_id"]
+    source_id = issue["issue_id"]
+    if declaration.get("source_issue_id") != source_id:
+        return ["组依据未逐项绑定原issue_id"]
+    pages = [p for p in registry.get("pages", []) if p.get("image_id") == iid]
+    if len(pages) != 1:
+        return ["旧问题组登记缺少唯一图位"]
+    page = pages[0]
+    memberships = [g for g in page.get("audit_groups_do_not_send_to_reviewer", [])
+                   if source_id in g.get("source_issue_ids", [])]
+    if len(memberships) != 1 or memberships[0].get("group_id") != declaration.get("source_group_id"):
+        return ["原issue不在该事前登记组中，或存在重复membership"]
+    group = memberships[0]
+    sources = [r for r in group.get("source_records", []) if r.get("issue_id") == source_id]
+    checklist = [q for q in page.get("reviewer_checklist", []) if q.get("group_id") == group["group_id"]]
+    if len(sources) != 1 or len(checklist) != 1:
+        return ["登记组的原问题及中性检查对象未双向对应"]
+    constraint = source_expectation(sources[0])
+    errors = []
+    if not constraint or declaration.get("per_issue_constraint") != constraint:
+        errors.append("组依据须逐字保留本条原问题的具体约束")
+    for key in ("per_issue_same_object_reason", "per_issue_reader_impact"):
+        if not isinstance(declaration.get(key), str) or len(declaration[key].strip()) < 20:
+            errors.append("组依据缺少本条旧问题的具体覆盖/阅读影响说明：" + key)
+    if group["object"] not in str(declaration.get("per_issue_same_object_reason", "")):
+        errors.append("逐项覆盖说明未对应事前登记的具体对象")
+    if (report.get("reviewer") != "main" or report.get("review_phase") != "main"
+            or report.get("opened_image") is not True or report.get("review_scope") != "full_image"
+            or report.get("policy_version") != POLICY
+            or (report.get("image_version"), report.get("image_sha256")) !=
+               (image["version"], image["identity"]["sha256"])
+            or gate.critical_review_errors(report) or gate.context_errors(report)):
+        errors.append("组依据必须来自当前版本的独立完整主复核通过")
+    evidence = (root / report.get("evidence", "")).resolve()
+    proof = (root / report.get("context_evidence", "")).resolve()
+    if not all(p.is_relative_to(root) and p.is_file() for p in (evidence, proof)):
+        return errors + ["组依据的不可变报告及实读凭据缺失"]
+    if read(evidence) != report:
+        errors.append("组依据与不可变主复核报告不一致")
+    trace = read(proof)
+    card = {"image_id": iid, "version": image["version"], "image_sha256": image["identity"]["sha256"],
+            "image_path": report.get("image_path")}
+    if (trace.get("session_meta", {}).get("id") != report.get("context_id")
+            or trace_input_errors(root, trace, card)):
+        errors.append("组依据的实际原图/登记补图/独立上下文未核证")
+    actual = report.get("legacy_issue_assessments", [])
+    index = declaration.get("source_group_assessment_index")
+    matching = [a for a in actual if a.get("group_id") == group["group_id"]]
+    if (type(index) is not int or index < 0 or index >= len(actual)
+            or len(matching) != 1 or actual[index].get("group_id") != group["group_id"]):
+        return errors + ["逐对象主复核依据的实际数组序号或group_id不符"]
+    assessment = actual[index]
+    if (assessment.get("finding") not in {"not_present", "present_nonblocking", "uncertain"}
+            or assessment.get("severity") not in {"blocking", "advisory"}
+            or assessment.get("finding") != "not_present" and assessment.get("severity") != "advisory"):
+        errors.append("组仍有关键阻塞或疑点，不能重新分级")
+    for field in ("finding", "severity", "observation", "reader_impact"):
+        if declaration.get("group_" + field) != assessment.get(field):
+            errors.append("组依据不得改写实际主复核" + field)
+    prompt_path = Path(report.get("original_report", "")).parent / "审核输入.txt"
+    if (not prompt_path.is_file()
+            or json.dumps(checklist[0], ensure_ascii=False) not in prompt_path.read_text()):
+        errors.append("实际审核输入没有该事前登记中性检查对象")
     return errors
 
 
@@ -346,7 +464,8 @@ def merge_record(rows, record, errors):
 
 
 def source_expectation(issue):
-    excerpt = issue.get("resolved_source_excerpt", {}).get("source_issue", {})
+    recorded = issue.get("resolved_source_excerpt") or {}
+    excerpt = recorded.get("source_issue") or {}
     return str(excerpt.get("expected") or excerpt.get("evidence") or issue.get("expected") or issue.get("next_action")
                or issue.get("detail") or issue.get("observation") or issue.get("description") or issue.get("reader_impact") or "")
 
@@ -581,9 +700,7 @@ def build_page(root, current_data, frozen_image, card, commit, reviews_dir, deci
         else:
             trace = read(context_evidence)
             if (trace.get("session_meta", {}).get("id") != main.get("context_id")
-                    or trace.get("image_id") != card["image_id"] or len(trace.get("image_inputs", [])) != 1
-                    or identity(trace) != (card["version"], card["image_sha256"])
-                    or trace.get("actual_image_path") != card["image_path"]):
+                    or trace_input_errors(root, trace, card)):
                 blockers.append("主复核：独立实读凭据未绑定该冻结原图")
     result.update(legitimate_current_pass_streak=streak, proposed_batch=image["review_batch"],
                   proposed_policy_reassessment=image["policy_reassessment"], main_review_errors=gate.main_review_errors(image),

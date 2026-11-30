@@ -1,0 +1,125 @@
+{
+  "image_id": "DS20261126-03-P08",
+  "image_version": "v008",
+  "policy_version": "reader-impact-v1",
+  "outcome": "pass",
+  "reading_summary": "先看到两位女孩在绿灯下过街并道别；随后切到张姐馄饨店门面；最后两人背向画面沿街走远，店招一字发亮，形成“道别—店招—渐行渐远”的顺畅收尾。",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "visible": "夜间斑马线上，行人灯为绿色。左侧长马尾女孩穿米白开衫、深色裙，背深色单肩包，迈步时回头看右侧短波波头女孩；右侧女孩穿深蓝外衣、灰色裙，背浅灰双肩包，跟着往前走。两人的身体和步态连贯。",
+      "text_and_speakers": "按从左到右、由上到下读：长马尾女孩说“走了走了，再磨蹭张姐该收摊了。”；短发女孩说“人家早收摊了。”；长马尾女孩说“那明天见。”；短发女孩说“明天见。”。气泡尾部分别指向对应人物。"
+    },
+    {
+      "panel": 2,
+      "visible": "夜色中的店铺外景，门窗、蒸笼和桌椅清楚；上方旧式招牌有四字，整体可辨为“张姐馄饨”。",
+      "text_and_speakers": "无对白、无人物气泡；画内招牌文字为“张姐馄饨”，末字笔画略显拥挤。"
+    },
+    {
+      "panel": 3,
+      "visible": "两位女孩背对画面沿路灯走远：左侧长马尾女孩仍穿浅色开衫并背深色单肩包，右侧短发女孩仍穿深色外衣并背浅色双肩包。右侧店铺及招牌延续上一格，招牌中的一字发出橙色亮光并带有闪光线。",
+      "text_and_speakers": "无对白、无人物气泡；店招仍可辨认，亮光集中在其中一字。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "advisory",
+      "category": "exact_text",
+      "location": "第2格店招末字",
+      "observation": "末字笔画略挤、字形不够工整；结合整块招牌可辨为“张姐馄饨”。",
+      "reader_impact": "不影响识别这是一家馄饨店或认出张姐的门面，也没有造成地点误读。",
+      "expected": "店招文字为“张姐馄饨”。",
+      "issue_id": "READERIMPACT-DS20261126-03-P08-R07-01"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "severity": "blocking",
+      "question": "两位女孩的身份区分与主要衣装在近景和背影中是否保持可辨？",
+      "location": "第1格与第3格",
+      "observation": "第1格左侧长马尾女孩穿米白开衫并背深色单肩包，右侧短发女孩穿深蓝外衣并背浅灰双肩包；第3格的发型、衣装色块和包仍对应一致。",
+      "result": "pass",
+      "reader_impact": "读者可以认出是同两人继续离开。"
+    },
+    {
+      "severity": "blocking",
+      "question": "过街动作、站位和肢体是否形成可理解的连续动作？",
+      "location": "第1格",
+      "observation": "绿灯亮着，两人均在斑马线上向前迈步；长马尾女孩回头与右后方朋友说话，四肢比例和步态没有明显断接或多肢。",
+      "result": "pass",
+      "reader_impact": "过街与同行关系清楚，不会误读为停留或肢体异常。"
+    },
+    {
+      "severity": "blocking",
+      "question": "四句对白的实际文字与说话人是否清楚？",
+      "location": "第1格四个对白气泡",
+      "observation": "画面可读到“走了走了，再磨蹭张姐该收摊了。”“人家早收摊了。”“那明天见。”“明天见。”；尾巴分别指向长马尾女孩、短发女孩、长马尾女孩、短发女孩。",
+      "result": "pass",
+      "reader_impact": "对白内容和互相道别的关系均能直接读出。"
+    },
+    {
+      "severity": "blocking",
+      "question": "气泡的阅读顺序是否自然，有没有导致对白或人物关系误读？",
+      "location": "第1格",
+      "observation": "四个气泡按上排左右、下排左右排列，尾巴指向对应说话者；顺读可得到两人先交流收摊情况，再互道明天见。",
+      "result": "pass",
+      "reader_impact": "对白顺序和来回回应明确。"
+    },
+    {
+      "severity": "advisory",
+      "question": "第2格店招是否足以确认地点，字形疑点是否影响关键阅读？",
+      "location": "第2格店招，末字",
+      "observation": "招牌整体可辨为“张姐馄饨”，末字部分笔画较拥挤。",
+      "result": "uncertain",
+      "reader_impact": "余疑仅涉及末字字形规范性，不涉及关键阅读；招牌和店面仍能识别为张姐的馄饨店。"
+    },
+    {
+      "severity": "blocking",
+      "question": "从店面到离开的背影，人物、地点和店招状态是否产生关键连续性矛盾？",
+      "location": "第2格至第3格",
+      "observation": "第2格是同一店面招牌近景，第3格切回两人沿街走远并保留该店铺；第3格招牌有一字亮起，周边字仍暗。",
+      "result": "pass",
+      "reader_impact": "店招最后闪亮的收尾动作可读，人物离店方向也连续。"
+    }
+  ],
+  "visible_state": "第1格两人在绿灯下过街并完成道别；第2格呈现张姐馄饨店招；第3格两人背影沿街走远，招牌一字发亮。",
+  "scope_limits": "判断基于本次提供的完整页图及同一原图的第2格只读诊断裁切。招牌末字存在非关键字形余疑；未对照旧评分、旧Prompt或其他版本。",
+  "batch_id": "READERIMPACT-20261130:DS20261126-03-P08",
+  "batch_round_id": "WEIYANG-20261126-READER-IMPACT-R07",
+  "round": 7,
+  "image_sha256": "a923e881e5f39ea1dc3a6555de03a375eaaaf32b2a6b6ddde9a4c1c0268c2c53",
+  "image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-03-P08/模型原图/openai-4k-01.png",
+  "reviewer": "Luna Max",
+  "actual_reader": "01a22be2-bbed-71f2-85f3-61ac8c2859c8",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_session",
+  "context_id": "01a22be2-bbed-71f2-85f3-61ac8c2859c8",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/读图凭据/第07轮/DS20261126-03-P08.json",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-11-30T09:56:48.685009+00:00",
+  "reviewed_at": "2026-11-30T09:59:26.001349+00:00",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "focus": "identity_outfit",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第07轮/DS20261126-03-P08.json",
+  "input_read_method": "one_full_original_plus_registered_diagnostic_crop",
+  "original_report": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/第07轮/DS20261126-03-P08/完整审核.json",
+  "source_manifest_commit": "b5238d5",
+  "review_phase": "confirmation",
+  "source_global_review_round": 7,
+  "issue_ids": [
+    "READERIMPACT-DS20261126-03-P08-R07-01"
+  ]
+}

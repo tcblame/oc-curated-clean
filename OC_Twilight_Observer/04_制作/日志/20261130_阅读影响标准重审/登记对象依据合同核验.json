@@ -1,0 +1,53 @@
+{
+  "at": "2026-11-30T10:17:20.943732+00:00",
+  "actual_source_issue": "DOT-DS20261126-01-P01-CHIN",
+  "actual_immutable_main": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-01-P01_v015.json",
+  "checks": [
+    {
+      "case": "real registered source issue and exact main group observation",
+      "accepted": true
+    },
+    {
+      "case": "wrong source issue",
+      "rejected": true
+    },
+    {
+      "case": "wrong group",
+      "rejected": true
+    },
+    {
+      "case": "changed group observation",
+      "rejected": true
+    },
+    {
+      "case": "wrong group index",
+      "rejected": true
+    },
+    {
+      "case": "changed constraint",
+      "rejected": true
+    },
+    {
+      "case": "wrong current SHA",
+      "rejected": true
+    },
+    {
+      "case": "blank per issue impact",
+      "rejected": true
+    },
+    {
+      "case": "changed actual group severity",
+      "rejected": true
+    },
+    {
+      "case": "new unregistered raw failure cannot use historical grouping",
+      "rejected": true
+    }
+  ],
+  "tests": 10,
+  "production_gate_changed": false,
+  "raw_grades_or_streaks_changed": false,
+  "new_visual_reads": 0,
+  "generation_calls": 0,
+  "contract": "Only individually registered historical source issues; exact immutable independent main group input/output, same original identity, actual trace, per-issue original constraint and impact required"
+}

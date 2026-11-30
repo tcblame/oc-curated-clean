@@ -114,7 +114,8 @@ def main():
         local_round = args.round - card.get('confirmation_starts_at_round', 1) + 1 if args.phase == 'confirmation' else args.round
         record.update(image_id=iid, batch_id=card.get('review_batch_id', f'READERIMPACT-20261130:{iid}'), batch_round_id=f'WEIYANG-20261126-READER-IMPACT-R{args.round:02d}', round=local_round,
                       image_version=card['version'], image_sha256=card['image_sha256'], image_path=card['image_path'],
-                      reviewer='Luna Max', actual_reader=execution['thread_id'], reviewer_role='independent_reviewer',
+                      reviewer='main' if args.phase == 'main' else 'Luna Max',
+                      reviewer_model='Luna Max', actual_reader=execution['thread_id'], reviewer_role='independent_reviewer',
                       context_mode='fresh_session', context_id=execution['thread_id'], context_evidence=creation.relative_to(args.repo).as_posix(),
                       history_inherited=False, memory_attached=None, previous_reviews_visible=None, kb_used=False,
                       opened_image=True, opened_at=started, reviewed_at=ended, review_scope='full_image',
