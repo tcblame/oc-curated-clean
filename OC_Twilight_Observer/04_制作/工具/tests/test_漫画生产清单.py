@@ -67,6 +67,48 @@ class GateTests(unittest.TestCase):
                 "review_evidence": review["evidence"], "completed_at": review["reviewed_at"],
                 "evidence": f"fixture-no-repair-{review['round']}"}
 
+    def reader_impact_batch(self, count=3):
+        self.image["review_batch"]["policy_version"] = gate.READER_IMPACT_POLICY
+        self.image["dot_reviews"] = self.image["dot_reviews"][:count]
+        self.image["dot_repairs"] = self.image["dot_repairs"][:count]
+        for review in self.image["dot_reviews"] + [self.image["main_review"]]:
+            if review is None:
+                continue
+            review.update(policy_version=gate.READER_IMPACT_POLICY, issues=[])
+            for check in review["challenge_checks"]:
+                check.update(severity="blocking", reader_impact="fixture: 未发现导致人物、动作或对白误读的风险")
+        if self.image["main_review"]:
+            self.image["main_review"]["reviewed_through_round"] = len(self.image["dot_reviews"])
+
+    def existing_pixel_reassessment(self):
+        self.image_repair_in_round(1)
+        source = copy.deepcopy(self.image["review_batch"])
+        source["presentation_status"] = "abandoned"
+        self.image["review_batch_history"] = [source]
+        self.image["presentation_iteration"] = {"status": "pending"}
+        batch = self.image["review_batch"] = copy.deepcopy(source)
+        batch.update(batch_id="reader-reassessment", policy_version=gate.READER_IMPACT_POLICY,
+            policy_reassessment_source_batch_id=source["batch_id"], start_image_version=self.image["version"],
+            start_image_sha256=self.image["identity"]["sha256"])
+        original_reviews = list(self.image["dot_reviews"])
+        original_repairs = list(self.image["dot_repairs"])
+        self.image["dot_reviews"] = copy.deepcopy(original_reviews[-3:])
+        self.image["dot_repairs"] = []
+        self.reader_impact_batch()
+        for number, review in enumerate(self.image["dot_reviews"], 1):
+            review.update(round=number, batch_id=batch["batch_id"], evidence=f"reassessed-read-{number}",
+                reviewed_at="2026-11-30T10:00:00+08:00", **self.fresh_context(f"reassessed-{number}"))
+            self.image["dot_repairs"].append(self.no_repair(review))
+        self.image["dot_reviews"] = original_reviews + self.image["dot_reviews"]
+        self.image["dot_repairs"] = original_repairs + self.image["dot_repairs"]
+        self.image["main_review"] = None
+        self.image["policy_reassessment"] = {"policy_version": gate.READER_IMPACT_POLICY,
+            "mode": "existing_pixels_only", "source_batch_id": source["batch_id"],
+            "image_version": self.image["version"], "image_sha256": self.image["identity"]["sha256"],
+            "preserved_budget_id": source["budget_id"], "repairs_used_before": 1,
+            "authorized_at": "2026-11-30T09:00:00+08:00", "authorization_evidence": "fixture-user-confirmation"}
+        return self.image["policy_reassessment"]
+
     def image_repair_in_round(self, number=1):
         old_digest = self.image["identity"]["sha256"]
         file = self.root / self.image["path"]
@@ -167,6 +209,195 @@ class GateTests(unittest.TestCase):
                 self.image["dot_reviews"][0]["challenge_checks"][0]["result"] = result
                 self.assertTrue(gate.image_gate(self.data, self.image, self.root))
 
+    def test_reader_impact_three_complete_passes_do_not_require_five_focus_rounds(self):
+        self.reader_impact_batch()
+        for review in self.image["dot_reviews"]:
+            review["focus"] = "balloons_reading"
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        self.assertEqual(gate.story_gate(self.data, "story", self.root), [])
+
+    def test_reader_impact_advisory_checks_and_issues_do_not_block_pass(self):
+        self.reader_impact_batch()
+        review = self.image["dot_reviews"][0]
+        for result in ("fail", "uncertain"):
+            with self.subTest(result=result):
+                review["challenge_checks"][0].update(result=result, severity="advisory",
+                    reader_impact="发丝小偏差不影响身份、动作或阅读")
+                review["issues"] = [{"severity": "advisory", "reader_impact": "发丝差异不影响阅读"}]
+                self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+
+    def test_reader_impact_blocking_checks_or_issues_cannot_coexist_with_pass(self):
+        self.reader_impact_batch()
+        review = self.image["dot_reviews"][0]
+        for result in ("fail", "uncertain"):
+            with self.subTest(result=result):
+                review["challenge_checks"][0]["result"] = result
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        review["challenge_checks"][0]["result"] = "pass"
+        review["issues"] = [{"severity": "blocking", "reader_impact": "气泡尾指向别人，读者会误认说话者"}]
+        self.assertTrue(any("issues仍有" in e for e in gate.image_gate(self.data, self.image, self.root)))
+        self.image["main_review"]["issues"] = review["issues"]
+        self.assertTrue(gate.main_review_errors(self.image))
+
+    def test_reader_impact_requires_known_classification_and_actual_impact(self):
+        self.reader_impact_batch()
+        review = self.image["dot_reviews"][0]
+        original = copy.deepcopy(review["challenge_checks"][0])
+        for changes in ({"severity": None}, {"severity": "minor"}, {"reader_impact": ""},
+                        {"reader_impact": "不符合分镜。"}):
+            with self.subTest(changes=changes):
+                review["challenge_checks"][0] = {**original, **changes}
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        review["challenge_checks"][0] = copy.deepcopy(original)
+        review["challenge_checks"][0].pop("severity")
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        review["challenge_checks"][0] = copy.deepcopy(original)
+        for issue in ({"reader_impact": "发丝不影响阅读"}, {"severity": "advisory"},
+                      {"severity": "minor", "reader_impact": "发丝不影响阅读"}):
+            with self.subTest(issue=issue):
+                review["issues"] = [issue]
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_reader_impact_requires_explicit_full_scope_categories_and_issue_list(self):
+        self.reader_impact_batch()
+        review = self.image["dot_reviews"][0]
+        for field in ("review_scope", "checked_categories", "issues"):
+            with self.subTest(field=field):
+                old = review.pop(field)
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+                review[field] = old
+        review["checked_categories"] = ["balloons_reading"]
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_new_policy_two_passes_or_mixed_old_policy_cannot_complete(self):
+        self.reader_impact_batch(count=2)
+        self.assertTrue(any("连续三次" in e for e in gate.image_gate(self.data, self.image, self.root)))
+        self.setUp()
+        self.reader_impact_batch()
+        self.image["dot_reviews"][0].pop("policy_version")
+        self.assertTrue(any("尺度" in e for e in gate.image_gate(self.data, self.image, self.root)))
+        self.setUp()
+        self.image["dot_reviews"] = self.image["dot_reviews"][:3]
+        self.image["dot_repairs"] = self.image["dot_repairs"][:3]
+        self.assertTrue(any("不足五轮" in e for e in gate.image_gate(self.data, self.image, self.root)))
+
+    def test_reader_impact_three_passes_still_need_distinct_actual_contexts(self):
+        self.reader_impact_batch()
+        for review in self.image["dot_reviews"]:
+            review.update(context_mode="existing_session", batch_round_id="wave", context_id="one-actual-session")
+        self.assertTrue(any("重复使用" in e for e in gate.image_gate(self.data, self.image, self.root)))
+
+    def test_unknown_policy_is_rejected_instead_of_falling_back_to_legacy(self):
+        self.reader_impact_batch()
+        self.image["review_batch"]["policy_version"] = "reader-impact-v2"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        self.image["review_batch"]["policy_version"] = gate.READER_IMPACT_POLICY
+        self.image["dot_reviews"][0]["policy_version"] = "reader-impact-v2"
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_historical_issue_needs_current_read_reassessment_not_global_advisory(self):
+        self.reader_impact_batch()
+        issue = {"issue_id": "old-hair", "image_ids": ["page"], "policy_version": gate.READER_IMPACT_POLICY,
+                 "severity": "advisory", "reader_impact": "发丝差异不影响阅读", "resolutions": {}}
+        self.data["issues"] = [issue]
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+        reassessment = {"policy_version": gate.READER_IMPACT_POLICY, "severity": "advisory",
+            "verified_version": self.image["version"], "evidence": self.image["dot_reviews"][0]["evidence"],
+            "reader_impact": "当前发丝轮廓虽不同，但身份、动作和故事因果均清楚，不阻断阅读"}
+        issue["reassessments"] = {"page": reassessment}
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        self.assertEqual(gate.check_manifest(self.data), [])
+        self.assertFalse(issue["resolutions"])
+        for field, value in (("verified_version", "v1"), ("evidence", "unbound-report"),
+                             ("reader_impact", ""), ("severity", "minor"), ("policy_version", "unknown")):
+            with self.subTest(field=field):
+                old = reassessment[field]
+                reassessment[field] = value
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+                reassessment[field] = old
+        issue.pop("severity")
+        self.assertTrue(gate.check_manifest(self.data))
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_legacy_batch_cannot_use_advisory_reclassification_to_bypass_open_issue(self):
+        self.data["issues"] = [{"issue_id": "old", "image_ids": ["page"], "reassessments": {"page": {
+            "policy_version": gate.READER_IMPACT_POLICY, "severity": "advisory", "verified_version": "v2",
+            "evidence": "fixture-read-1", "reader_impact": "不影响阅读"}}}]
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_original_pixel_reassessment_can_recheck_abandoned_history_without_resetting_usage(self):
+        record = self.existing_pixel_reassessment()
+        self.assertEqual(record["repairs_used_before"], 1)
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        self.assertEqual(len(self.image["dot_reviews"]), 8)
+        self.assertEqual(sum(r["action"] == "repaired" for r in self.image["dot_repairs"]), 1)
+
+    def test_original_pixel_reassessment_requires_source_identity_budget_and_actual_usage(self):
+        self.existing_pixel_reassessment()
+        original = copy.deepcopy(self.image)
+        mutations = (
+            lambda: self.image.update(review_batch_history=[]),
+            lambda: self.image["policy_reassessment"].update(preserved_budget_id="new-budget"),
+            lambda: self.image["review_batch_history"][0].update(image_sha256="other-pixels"),
+            lambda: self.image["policy_reassessment"].update(image_version="v1"),
+            lambda: self.image["policy_reassessment"].update(repairs_used_before=0),
+            lambda: self.image["policy_reassessment"].update(authorization_evidence=""),
+            lambda: self.image["policy_reassessment"].update(authorized_at="2026-12-01T09:00:00+08:00"),
+            lambda: self.image["review_batch"].update(policy_reassessment_source_batch_id="missing"),
+        )
+        for index, mutate in enumerate(mutations):
+            with self.subTest(mutation=index):
+                self.image.clear()
+                self.image.update(copy.deepcopy(original))
+                mutate()
+                self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def test_original_pixel_reassessment_cannot_repair_acceptance_or_pixels(self):
+        self.existing_pixel_reassessment()
+        repair = self.image["dot_repairs"][-1]
+        repair.update(action="repaired", target="acceptance", source_revision_before="old",
+            source_revision_after="new", addressed_issue_ids=["real-problem"])
+        self.assertTrue(any("不得返修" in e for e in gate.image_gate(self.data, self.image, self.root)))
+        repair.update(action="no_repair_needed", output_version="v4", output_sha256="new-pixels")
+        self.assertTrue(gate.image_gate(self.data, self.image, self.root))
+
+    def original_pixel_batch_wave(self):
+        self.existing_pixel_reassessment()
+        batch_id = self.image["review_batch"]["batch_id"]
+        reviews = [r for r in self.image["dot_reviews"] if r["batch_id"] == batch_id]
+        for review in reviews:
+            stamp = f'2026-11-30T10:0{review["round"]}:00+08:00'
+            review.update(opened_at=stamp, reviewed_at=stamp,
+                          batch_round_id="reassessment-wave" if review["round"] == 3 else "prior")
+        for repair in self.image["dot_repairs"]:
+            if repair["batch_id"] == batch_id:
+                repair["completed_at"] = reviews[repair["round"] - 1]["reviewed_at"]
+        self.data["stories"][0]["cycle_id"] = "ten"
+        wave = {"round_id": "reassessment-wave", "opened_at": "2026-11-30T10:02:30+08:00",
+                "members": {"page": {k: reviews[-1][k]
+                            for k in ("round", "batch_id", "image_version", "image_sha256")}}}
+        self.data.update(daily_production_policy={"active_cycle_id": "ten"}, schedule={"dot": {
+            "batch_workflow": {"cycle_id": "ten", "planned_image_ids": ["page"],
+                               "initial_generated_image_ids": ["page"], "rounds": [wave]}}})
+
+    def test_batch_gate_includes_abandoned_original_pixels_after_explicit_reassessment(self):
+        self.original_pixel_batch_wave()
+        errors, scope = self.check_batch("submit")
+        self.assertEqual(errors, [])
+        self.assertEqual(scope["due_image_ids"], ["page"])
+        self.assertEqual(scope["submit_image_ids"], ["page"])
+        self.assertFalse(scope["recheck_image_ids"])
+
+    def test_batch_gate_never_authorizes_repairs_during_original_pixel_reassessment(self):
+        self.original_pixel_batch_wave()
+        review = self.image["dot_reviews"][-1]
+        review["outcome"] = "fail"
+        review["challenge_checks"][0]["result"] = "fail"
+        self.image["dot_repairs"].pop()
+        errors, scope = self.check_batch("repair")
+        self.assertTrue(any("原像素重审" in e and "禁止返修" in e for e in errors))
+        self.assertFalse(scope["repair_image_ids"])
+
     def test_claiming_fresh_context_without_creation_evidence_is_rejected(self):
         self.image["dot_reviews"][0]["context_evidence"] = ""
         self.assertTrue(gate.image_gate(self.data, self.image, self.root))
@@ -235,6 +466,10 @@ class GateTests(unittest.TestCase):
         review.update(round=number, image_version=self.image["version"], image_sha256=self.image["identity"]["sha256"],
                       outcome="pass", evidence=f"fixture-read-{number}",
                       **self.fresh_context(number), **self.critical_check())
+        if review.get("policy_version") == gate.READER_IMPACT_POLICY:
+            review["issues"] = []
+            for check in review["challenge_checks"]:
+                check.update(severity="blocking", reader_impact="fixture: 本轮未发现影响身份、动作或对白理解的问题")
         review.pop("issue_ids", None)
         self.image["dot_reviews"].append(review)
         self.image["dot_repairs"].append(self.no_repair(review))
@@ -269,6 +504,18 @@ class GateTests(unittest.TestCase):
         self.assertTrue(any("连续三次" in e for e in gate.review_errors(self.image)))
 
     def test_sixth_repair_is_forbidden_even_when_followed_by_three_passes(self):
+        self.append_current_pass()
+        self.image_repair_in_round(6)
+        for _ in range(3):
+            self.append_current_pass()
+        self.assertTrue(any("五轮返修上限" in e for e in gate.image_gate(self.data, self.image, self.root)))
+
+    def test_reader_impact_does_not_allow_sixth_repair_or_count_old_version_passes(self):
+        self.reader_impact_batch(count=5)
+        self.image_repair_in_round(3)
+        self.assertTrue(any("连续三次" in e for e in gate.image_gate(self.data, self.image, self.root)))
+        self.setUp()
+        self.reader_impact_batch(count=5)
         self.append_current_pass()
         self.image_repair_in_round(6)
         for _ in range(3):
@@ -457,6 +704,44 @@ class GateTests(unittest.TestCase):
         second["dot_reviews"][1]["evidence"] = self.image["dot_reviews"][1]["evidence"]
         self.assertTrue(self.check_batch("submit")[0])
         self.image["dot_repairs"].append(dict(self.image["dot_repairs"][0], round=2))
+        self.assertTrue(self.check_batch("repair")[0])
+
+    def reader_impact_batch_pair(self, number=3):
+        self.reader_impact_batch(count=number)
+        workflow, wave, second = self.batch_pair(number)
+        for image in self.data["images"]:
+            for review in image["dot_reviews"]:
+                review.update(self.fresh_context(f'{image["image_id"]}-{review["round"]}'))
+        return workflow, wave, second
+
+    def test_batch_gate_new_policy_can_finish_at_three_complete_current_passes(self):
+        self.reader_impact_batch_pair()
+        errors, scope = self.check_batch("submit")
+        self.assertEqual(errors, [])
+        self.assertEqual(scope["recheck_image_ids"], [])
+        self.assertEqual(scope["submit_image_ids"], ["page", "second"])
+
+    def test_batch_gate_two_new_passes_or_three_legacy_passes_still_need_rechecks(self):
+        self.reader_impact_batch_pair(2)
+        errors, scope = self.check_batch("rereview")
+        self.assertEqual(errors, [])
+        self.assertEqual(set(scope["recheck_image_ids"]), {"page", "second"})
+        self.assertFalse(scope["submit_image_ids"])
+        self.setUp()
+        self.image["dot_reviews"] = self.image["dot_reviews"][:3]
+        self.image["dot_repairs"] = self.image["dot_repairs"][:3]
+        self.batch_pair(3)
+        errors, scope = self.check_batch("rereview")
+        self.assertEqual(errors, [])
+        self.assertEqual(set(scope["recheck_image_ids"]), {"page", "second"})
+
+    def test_batch_gate_rejects_reused_context_and_ungraded_new_record(self):
+        self.reader_impact_batch_pair()
+        old = self.image["dot_reviews"][1]["context_id"]
+        self.image["dot_reviews"][1]["context_id"] = self.image["dot_reviews"][0]["context_id"]
+        self.assertTrue(self.check_batch("submit")[0])
+        self.image["dot_reviews"][1]["context_id"] = old
+        self.image["dot_reviews"][-1]["challenge_checks"][0].pop("severity")
         self.assertTrue(self.check_batch("repair")[0])
 
     def test_staged_release_requires_all_eligible_pages_in_the_same_commit(self):

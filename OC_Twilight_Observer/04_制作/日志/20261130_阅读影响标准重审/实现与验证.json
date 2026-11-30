@@ -1,0 +1,39 @@
+{
+  "policy_version": "reader-impact-v1",
+  "checked_at": "2026-11-30T06:36:33.286827+00:00",
+  "validation": {
+    "command": "python3 -m unittest discover -s OC_Twilight_Observer/04_制作/工具/tests -p test_漫画生产清单.py",
+    "tests": 72,
+    "result": "passed",
+    "live_report_probe": {
+      "current_first_complete_report": "accepted",
+      "advisory_uncertain_with_no_reading_effect": "accepted",
+      "blocking_uncertain": "rejected",
+      "missing_severity": "rejected"
+    }
+  },
+  "boundaries": {
+    "editable_rounds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "after_round_five": "confirmation_only",
+    "minimum_same_version_full_passes": 3,
+    "original_pixels_only_reassessment": "no repaired action, no budget/repair count reset",
+    "legacy_reports": "unchanged"
+  },
+  "rereview_execution": {
+    "status": "round1_running",
+    "fresh_context_per_image_per_round": true,
+    "one_original_image_per_context": true,
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max",
+    "old_report_scores_supplied": false,
+    "source_image_ledger": "external frozen74 roster",
+    "parent_view_image_calls": 0
+  },
+  "scope_limit": "Unit tests validate the record/gate policy, not visual quality. Actual74 reports and request reconciliation remain in progress."
+}

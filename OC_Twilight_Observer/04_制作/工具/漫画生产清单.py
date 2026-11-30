@@ -20,7 +20,42 @@ MANIFEST = ROOT / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
 FOCUSES = {"identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"}
 MAX_REPAIR_ROUND = 5
 MIN_FINAL_PASSES = 3
+READER_IMPACT_POLICY = "reader-impact-v1"
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".tif", ".tiff", ".avif"}
+
+
+def policy_version_errors(record: dict) -> list[str]:
+    if "policy_version" in record and record["policy_version"] != READER_IMPACT_POLICY:
+        return ["不支持的审核尺度版本"]
+    return []
+
+
+def reader_impact_errors(record: dict, *, reason_required: bool = False) -> list[str]:
+    errors = []
+    severity = record.get("severity")
+    if not isinstance(severity, str) or severity not in {"blocking", "advisory"}:
+        errors.append("阅读影响须明确分级为blocking或advisory")
+    impact = record.get("reader_impact")
+    if not isinstance(impact, str):
+        errors.append("须声明具体reader_impact")
+    elif severity == "blocking" or reason_required:
+        normalized = "".join(c for c in impact if c.isalnum()).lower()
+        if not normalized or normalized in {
+                "不符合分镜", "不符合分镜要求", "与分镜不符", "与分镜不一致", "偏离分镜", "分镜不符", "分镜不一致",
+                "doesnotmatchstoryboard", "storyboardmismatch"}:
+            errors.append("须写明具体读者影响或不阻断理由，不能只写不符合分镜")
+    return errors
+
+
+def reassessment_declaration_errors(record) -> list[str]:
+    if not isinstance(record, dict):
+        return ["当版重新分级凭据须为对象"]
+    errors = reader_impact_errors(record, reason_required=True)
+    if record.get("policy_version") != READER_IMPACT_POLICY or record.get("severity") != "advisory":
+        errors.append("当版重新分级须声明reader-impact-v1及advisory")
+    if any(not isinstance(record.get(k), str) or not record[k].strip() for k in ("verified_version", "evidence")):
+        errors.append("当版重新分级须绑定图片版本及实际读图凭据")
+    return errors
 
 
 def check_manifest(data: dict) -> list[str]:
@@ -59,6 +94,19 @@ def check_manifest(data: dict) -> list[str]:
     for issue in data["issues"]:
         if any(i not in images for i in issue.get("image_ids", [])):
             errors.append(f'{issue["issue_id"]}: 关联图片不存在')
+        issue_errors = policy_version_errors(issue)
+        if issue.get("policy_version") == READER_IMPACT_POLICY:
+            issue_errors += reader_impact_errors(issue)
+        if "reassessments" in issue:
+            reassessments = issue["reassessments"]
+            if not isinstance(reassessments, dict):
+                issue_errors.append("逐图重新分级凭据须为对象")
+            else:
+                for iid, reassessment in reassessments.items():
+                    if iid not in issue.get("image_ids", []):
+                        issue_errors.append(f"{iid}: 重新分级没有关联本问题")
+                    issue_errors += reassessment_declaration_errors(reassessment)
+        errors += [f'{issue["issue_id"]}: {e}' for e in issue_errors]
     return errors
 
 
@@ -106,12 +154,13 @@ def context_errors(review: dict, *, batch_read: bool = False) -> list[str]:
 
 
 def critical_review_errors(review: dict) -> list[str]:
-    errors = []
+    errors = policy_version_errors(review)
+    reader_policy = review.get("policy_version") == READER_IMPACT_POLICY
     # 旧轮次由完整审图调用卡和原报告证明范围，不补造字段；新调用卡显式登记。
-    if review.get("review_scope", "full_image") != "full_image":
+    if review.get("review_scope", None if reader_policy else "full_image") != "full_image":
         errors.append("局部或单项检查不能算一次完整审核")
-    if "checked_categories" in review:
-        categories = review["checked_categories"]
+    if reader_policy or "checked_categories" in review:
+        categories = review.get("checked_categories")
         if (not isinstance(categories, list) or any(not isinstance(x, str) for x in categories)
                 or not FOCUSES.issubset(set(categories))):
             errors.append("完整审核须覆盖五类验收项，不能只审核本轮侧重点")
@@ -119,6 +168,15 @@ def critical_review_errors(review: dict) -> list[str]:
             or review.get("prior_verdict_used_as_evidence") is not False):
         errors.append("必须依据当前画面与验收资料判断，不能沿用前轮通过结论")
     checks = review.get("challenge_checks")
+    if reader_policy:
+        issues = review.get("issues")
+        if not isinstance(issues, list) or any(not isinstance(issue, dict) for issue in issues):
+            errors.append("新尺度审核须显式登记issues对象列表，无问题填空列表")
+        else:
+            for issue in issues:
+                errors += reader_impact_errors(issue)
+                if review.get("outcome") == "pass" and issue.get("severity") == "blocking":
+                    errors.append("本轮issues仍有阻断阅读的问题，不能判为通过")
     if not isinstance(checks, list) or not checks:
         return errors + ["缺少主动质疑及反证检查记录"]
     for check in checks:
@@ -128,7 +186,10 @@ def critical_review_errors(review: dict) -> list[str]:
             continue
         if not isinstance(check.get("result"), str) or check["result"] not in {"pass", "fail", "uncertain"}:
             errors.append("反证检查结果须为pass、fail或uncertain")
-        if review.get("outcome") == "pass" and check.get("result") != "pass":
+        if reader_policy:
+            errors += reader_impact_errors(check)
+        if (review.get("outcome") == "pass" and check.get("result") != "pass"
+                and (not reader_policy or check.get("severity") != "advisory")):
             errors.append("本轮仍有失败或疑点，不能判为通过")
     return errors
 
@@ -143,7 +204,64 @@ def review_time(value):
         return None
 
 
+def requests_pixel_reassessment(image: dict) -> bool:
+    return ("policy_reassessment" in image
+            or "policy_reassessment_source_batch_id" in (image.get("review_batch") or {}))
+
+
+def pixel_reassessment_errors(image: dict) -> list[str]:
+    if not requests_pixel_reassessment(image):
+        return []
+    reassessment = image.get("policy_reassessment")
+    batch = image.get("review_batch") or {}
+    if (not isinstance(reassessment, dict) or reassessment.get("policy_version") != READER_IMPACT_POLICY
+            or batch.get("policy_version") != READER_IMPACT_POLICY
+            or reassessment.get("mode") != "existing_pixels_only"):
+        return ["原像素标准重审须显式声明reader-impact-v1及existing_pixels_only"]
+    errors = []
+    source_id = reassessment.get("source_batch_id")
+    history = image.get("review_batch_history") or []
+    sources = [b for b in history if isinstance(b, dict) and b.get("batch_id") == source_id] if isinstance(history, list) else []
+    if (not isinstance(source_id, str) or not source_id or source_id == batch.get("batch_id")
+            or batch.get("policy_reassessment_source_batch_id") != source_id or len(sources) != 1):
+        errors.append("原像素重审须绑定不同的新旧批次并保留唯一源批次历史")
+    source = sources[0] if len(sources) == 1 else {}
+    identity = image.get("version"), (image.get("identity") or {}).get("sha256")
+    if (not all(identity) or (reassessment.get("image_version"), reassessment.get("image_sha256")) != identity
+            or (source.get("image_version"), source.get("image_sha256")) != identity
+            or (batch.get("start_image_version"), batch.get("start_image_sha256")) != identity):
+        errors.append("原像素重审不得改变源批次图片、起始版本或当前身份")
+    budget = reassessment.get("preserved_budget_id")
+    if not budget or budget != batch.get("budget_id") or budget != source.get("budget_id"):
+        errors.append("原像素重审必须沿用源批次的稳定模型预算ID")
+    used = sum(r.get("action") == "repaired" for r in image.get("dot_repairs", []) if r.get("batch_id") == source_id)
+    if type(reassessment.get("repairs_used_before")) is not int or reassessment["repairs_used_before"] != used:
+        errors.append("原像素重审须保留源批次实际已用返修次数，不能重置")
+    authorized_at = review_time(reassessment.get("authorized_at"))
+    evidence = reassessment.get("authorization_evidence")
+    if not authorized_at or not isinstance(evidence, str) or not evidence.strip():
+        errors.append("原像素重审缺少明确授权时间和依据")
+    for review in image.get("dot_reviews", []):
+        if review.get("batch_id") != batch.get("batch_id"):
+            continue
+        if (review.get("image_version"), review.get("image_sha256")) != identity:
+            errors.append("原像素重审的所有新审核必须读取同一源像素")
+        reviewed_at = review_time(review.get("reviewed_at"))
+        if authorized_at and (not reviewed_at or reviewed_at < authorized_at):
+            errors.append("原像素重审必须在本次授权后实际重新读图")
+    for repair in image.get("dot_repairs", []):
+        if repair.get("batch_id") != batch.get("batch_id"):
+            continue
+        if (repair.get("action") == "repaired"
+                or (repair.get("input_version"), repair.get("input_sha256")) != identity
+                or (repair.get("output_version"), repair.get("output_sha256")) != identity):
+            errors.append("原像素标准重审不得返修或改变版本；真实硬伤须退出只读重审另走合法方案")
+    return errors
+
+
 def presentation_iteration_errors(image: dict) -> list[str]:
+    if requests_pixel_reassessment(image):
+        return pixel_reassessment_errors(image)
     iteration = image.get("presentation_iteration")
     if iteration is None:
         return []
@@ -186,12 +304,14 @@ def review_errors(image: dict) -> list[str]:
     if any(type(n) is not int or n < 1 for n in numbers) or len(set(numbers)) != len(numbers):
         return ["审核轮次缺失或重复"]
     ordered.sort(key=lambda r: r["round"])
-    errors = presentation_iteration_errors(image)
-    if batch.get("presentation_status") == "abandoned":
+    reader_policy = batch.get("policy_version") == READER_IMPACT_POLICY
+    errors = policy_version_errors(batch) + presentation_iteration_errors(image)
+    if batch.get("presentation_status") == "abandoned" and not (
+            requests_pixel_reassessment(image) and not pixel_reassessment_errors(image)):
         errors.append("当前展示方案已废弃，坏图不得提交；等待次日描述迭代")
     if [r["round"] for r in ordered] != list(range(1, len(ordered) + 1)):
         errors.append("当前审修批次轮次不连续")
-    if len(ordered) < 5:
+    if not reader_policy and len(ordered) < 5:
         errors.append("当前批次不足五轮审修，改图不重置轮次但不能借旧批次补齐")
     if batch.get("status") != "completed" or not batch.get("completed_at"):
         errors.append("当前审修批次未完成")
@@ -210,7 +330,9 @@ def review_errors(image: dict) -> list[str]:
     for review in ordered:
         n = review["round"]
         errors += [f"第{n}轮: {e}" for e in context_errors(review, batch_read=True) + critical_review_errors(review)]
-        if review.get("context_mode") != "existing_session":
+        if review.get("policy_version") != batch.get("policy_version"):
+            errors.append(f"第{n}轮审核尺度与本批次不一致，旧尺度审核不能充当新确认")
+        if reader_policy or review.get("context_mode") != "existing_session":
             contexts.append(str(review.get("context_id")))
             creations.append(str(review.get("context_evidence")))
         reads.append(str(review.get("evidence")))
@@ -261,6 +383,7 @@ def review_errors(image: dict) -> list[str]:
         if n > MAX_REPAIR_ROUND and review.get("outcome") != "pass":
             errors.append(f"第{n}次确认审核仍有问题，当前展示方案必须废弃，不能继续追加返修")
         if (review.get("outcome") == "pass" and action == "no_repair_needed"
+                and review.get("policy_version") == batch.get("policy_version")
                 and (review.get("image_version"), review.get("image_sha256")) == (image.get("version"), digest)):
             final_pass_streak += 1
         else:
@@ -269,7 +392,7 @@ def review_errors(image: dict) -> list[str]:
         previous_fix_time = fixed_at
     if any(len(values) != len(set(values)) for values in (contexts, creations, reads)):
         errors.append("重复使用了声称新建的上下文、创建凭据或图像读取证据")
-    if not FOCUSES.issubset({r.get("focus") for r in ordered if isinstance(r.get("focus"), str)}):
+    if not reader_policy and not FOCUSES.issubset({r.get("focus") for r in ordered if isinstance(r.get("focus"), str)}):
         errors.append("本批次五类审核范围未覆盖")
     if (version, sha) != (image.get("version"), digest):
         errors.append("审修链最终输出不是当前图片")
@@ -294,6 +417,8 @@ def main_review_errors(image: dict) -> list[str]:
             and review.get("batch_id") == (image.get("review_batch") or {}).get("batch_id")):
         return ["缺少主Agent对当前版本的实际复核"]
     errors = context_errors(review) + critical_review_errors(review)
+    if review.get("policy_version") != (image.get("review_batch") or {}).get("policy_version"):
+        errors.append("主Agent复核尺度与本批次不一致")
     if not review.get("actual_reader"):
         errors.append("缺少主Agent后续复核的实际读图负责人")
     batch = image.get("review_batch") or {}
@@ -309,12 +434,37 @@ def main_review_errors(image: dict) -> list[str]:
 
 def image_record_errors(data: dict, image: dict) -> list[str]:
     errors = review_errors(image)
+    batch = image.get("review_batch") or {}
+    reader_policy = batch.get("policy_version") == READER_IMPACT_POLICY
     for issue in data.get("issues", []):
         if image["image_id"] not in issue.get("image_ids", []):
             continue
+        errors += [f'{issue["issue_id"]}: {e}' for e in policy_version_errors(issue)]
+        if issue.get("policy_version") == READER_IMPACT_POLICY:
+            errors += [f'{issue["issue_id"]}: {e}' for e in reader_impact_errors(issue)]
         resolved = issue.get("resolutions", {}).get(image["image_id"], {})
         if not (resolved.get("status") == "resolved" and resolved.get("verified_version") == image.get("version")
                 and resolved.get("evidence")):
+            reassessments = issue.get("reassessments")
+            reassessment = reassessments.get(image["image_id"]) if isinstance(reassessments, dict) else None
+            if reader_policy and reassessment is not None:
+                reassessment_errors = reassessment_declaration_errors(reassessment)
+                if isinstance(reassessment, dict):
+                    if reassessment.get("verified_version") != image.get("version"):
+                        reassessment_errors.append("重新分级不是当前版本")
+                    reads = image.get("dot_reviews", [])
+                    if not main_review_errors(image):
+                        reads = reads + [image["main_review"]]
+                    if not any(r.get("batch_id") == batch.get("batch_id")
+                            and r.get("policy_version") == READER_IMPACT_POLICY and r.get("opened_image") is True
+                            and r.get("image_version") == image.get("version")
+                            and r.get("image_sha256") == (image.get("identity") or {}).get("sha256")
+                            and r.get("evidence") == reassessment.get("evidence")
+                            and not critical_review_errors(r) and not context_errors(r, batch_read=True) for r in reads):
+                        reassessment_errors.append("重新分级未绑定当前批次的当版实际读图凭据")
+                if not reassessment_errors:
+                    continue
+                errors += [f'{issue["issue_id"]}: {e}' for e in reassessment_errors]
             errors.append(f'{issue["issue_id"]}: 问题或疑点尚未在当前版本验证解决')
     batch_id = (image.get("review_batch") or {}).get("batch_id")
     issues = {i["issue_id"] for i in data.get("issues", [])}
@@ -333,10 +483,12 @@ def image_gate(data: dict, image: dict, root: Path, *, require_main: bool = Fals
     return errors
 
 
-def round_read_errors(review, member, earliest, allowed_round_ids):
+def round_read_errors(review, member, earliest, allowed_round_ids, *, policy_version=None):
     if not review:
         return ["缺少本图本轮完整审图回执"]
     errors = context_errors(review, batch_read=True) + critical_review_errors(review)
+    if review.get("policy_version") != policy_version:
+        errors.append("读图审核尺度与当前批次不一致")
     if ((review.get("image_version"), review.get("image_sha256")) != member
             or review.get("opened_image") is not True or not isinstance(review.get("evidence"), str) or not review["evidence"]
             or not review.get("observations") or not review.get("reviewer")
@@ -413,10 +565,12 @@ def batch_scope(data, workflow, images, published):
             errors.append(f"{i}: 初稿没有逐图登记")
             continue
         state, batch = image.get("state", ""), image.get("review_batch") or {}
+        errors += [f"{i}: {e}" for e in policy_version_errors(batch) + pixel_reassessment_errors(image)]
         if not image.get("version") or not (image.get("identity") or {}).get("sha256"):
             errors.append(f"{i}: 初稿没有可追溯的版本或文件身份")
         if (batch.get("presentation_status") == "abandoned"
-                and (image.get("presentation_iteration") or {}).get("status") == "pending"):
+                and (image.get("presentation_iteration") or {}).get("status") == "pending"
+                and not (requests_pixel_reassessment(image) and not pixel_reassessment_errors(image))):
             continue
         if (i in published and batch.get("status") == "completed"
                 and state.startswith(("main_review_passed", "dot_review_passed"))):
@@ -589,6 +743,11 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
                 errors.append(f"{i}: {field} 的轮次重复或无效")
             return indexed
         reviews, repairs = by_round("dot_reviews"), by_round("dot_repairs")
+        if (image.get("review_batch") or {}).get("policy_version") == READER_IMPACT_POLICY:
+            current_reads = [r for number, r in reviews.items() if number <= n + 1]
+            if any(len(values := [str(r.get(key)) for r in current_reads]) != len(set(values))
+                   for key in ("context_id", "context_evidence", "evidence")):
+                errors.append(f"{i}: 新尺度完整确认不能复用同一上下文、创建凭据或读图证据")
         if any(number > n+1 for number in reviews) or any(number > n+1 for number in repairs):
             errors.append(f"{i}: 整批轮末之前已越过本轮复审继续下一轮")
         if repairs.get(n+1, {}).get("action") == "repaired":
@@ -626,9 +785,11 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
             if requested_image == i and r:
                 errors.append(f"{i}: 本轮已有读图回执，请接续其他图")
             if carried:
-                errors += [f"{i}: {reason}" for reason in round_read_errors(r, identity, earliest, allowed_ids)]
+                errors += [f"{i}: {reason}" for reason in round_read_errors(
+                    r, identity, earliest, allowed_ids, policy_version=(image.get("review_batch") or {}).get("policy_version"))]
             continue
-        errs = round_read_errors(r, identity, earliest, allowed_ids)
+        errs = round_read_errors(r, identity, earliest, allowed_ids,
+                                 policy_version=(image.get("review_batch") or {}).get("policy_version"))
         errors += [f"{i}: {s}" for s in errs]
         if errs:
             continue
@@ -636,8 +797,11 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
             errors.append(f"{i}: 不同图复用了同一读图回执")
         evidence.add(r["evidence"])
         review_end = max(review_end, review_time(r["reviewed_at"]))
-        if r["outcome"] != "pass" and n <= MAX_REPAIR_ROUND:
-            result["repair_image_ids"].append(i)
+        if r["outcome"] != "pass":
+            if requests_pixel_reassessment(image):
+                errors.append(f"{i}: 原像素重审发现阻断问题，禁止返修；须保留失败并退出只读重审")
+            elif n <= MAX_REPAIR_ROUND:
+                result["repair_image_ids"].append(i)
     if requested_image and (requested_image not in inputs or (step == "repair" and
             (requested_image not in result["repair_image_ids"] or inputs[requested_image][2]))):
         errors.append("该图不属于本阶段尚可执行的范围")
@@ -676,8 +840,11 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
             preceding = [x for x in images[i]["dot_reviews"] if x.get("batch_id") == r["batch_id"] and type(x.get("round")) is int and n-2 <= x["round"] <= n]
             modified = any(x.get("action") == "repaired" and x.get("batch_id") == r["batch_id"]
                            and type(x.get("round")) is int and n-2 <= x["round"] <= n for x in images[i]["dot_repairs"])
-            if n < 5 or modified or len(preceding) != MIN_FINAL_PASSES or any(x.get("outcome") != "pass" or
-                    (x.get("image_version"), x.get("image_sha256")) != source for x in preceding):
+            reader_policy = images[i]["review_batch"].get("policy_version") == READER_IMPACT_POLICY
+            minimum_rounds = MIN_FINAL_PASSES if reader_policy else 5
+            if n < minimum_rounds or modified or len(preceding) != MIN_FINAL_PASSES or any(x.get("outcome") != "pass" or
+                    (x.get("image_version"), x.get("image_sha256")) != source or (reader_policy and (
+                        x.get("policy_version") != READER_IMPACT_POLICY or critical_review_errors(x))) for x in preceding):
                 result["recheck_image_ids"].append(i)
         elif (action == "blocked" and r["outcome"] != "pass" and n > MAX_REPAIR_ROUND
               and (images[i].get("review_batch") or {}).get("presentation_status") == "abandoned"
@@ -693,7 +860,8 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT):
     for i in result["recheck_image_ids"]:
         _, _, fix, reread = inputs[i]
         binding = (fix.get("output_version"), fix.get("output_sha256"))
-        errs = round_read_errors(reread, binding, repair_end, {rid})
+        errs = round_read_errors(reread, binding, repair_end, {rid},
+                                 policy_version=(images[i].get("review_batch") or {}).get("policy_version"))
         errors += [f"{i}: {s}" for s in errs]
         if not errs:
             if reread["evidence"] in evidence:
