@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:03:01+08:00",
+  "updated_at": "2026-11-30T12:05:30+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -71319,7 +71319,7 @@
       "version": "v001",
       "path": null,
       "main_review": null,
-      "state": "next_day_repair_output_waiting_batch_rereview",
+      "state": "next_day_full_review_waiting_batch_repair",
       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/分镜TaskSpec.json",
       "dot_reviews": [
         {
@@ -72359,6 +72359,121 @@
             "diagnostic_images": 0,
             "diagnostic_encoded_bytes": 0
           }
+        },
+        {
+          "image_id": "DS20261126-04-P05",
+          "reviewer": "/root/parcel_p05_r05_live",
+          "context_id": "01a22a9e-d4f7-7fe2-adec-a1bd6f65c265",
+          "context_mode": "fresh_subagent",
+          "round": 5,
+          "batch_id": "DS20261126-04-P05-PRESENTATION-20261130A",
+          "image_version": "v013",
+          "image_sha256": "a73ea68117d3b81110b102780ee2efd0a7d0b94aaa1053f96e37fef83af37615",
+          "input_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-P05/v013/模型原图/openai-4k-01.png",
+          "opened_at": "2026-11-30T04:03:25.793Z",
+          "reviewed_at": "2026-11-30T04:03:26.534Z",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            "P1 左上格为驿站檐下手机近景，左侧为未央的黑马尾、金星发饰、奶油针织衫与红领结，门玻璃有取件图标。屏内从上到下为左侧朋友“人呢？说好放学陪我去文具店。”、右侧未央“驿站呢，遇到个好玩的事。”、左侧朋友“啥事？”。",
+            "P2 右上格可见未央在路边空处停步看手机，人物服装与发饰连续，右前方可见亮窗店面。前景手机内从上到下为右“多了一个取件码，收件人不是我。店员走了核验流程才让人取走。”、左“你没顺手把人家锅拎走吧？”、右“没有！我是那种人吗？”、左“你是。”。屏内没有陈丽或纸箱照片。",
+            "P3 左下格为手机特写。屏内带圆角的近方形照片内，掌心托单个扎口透明袋，可分辨多颗独立包装的奶糖。照片下的两条消息按右“人家阿姨给的。”、左“分我一半。”排列。",
+            "P4 右下格未央朝右方亮窗微笑，手持的手机下端已过衣袋边缘。屏内右侧第一条“你先说句好听的。”，左侧第二条的“滚。”可辨，其前在同一白卡内另有清楚的黑色独立竖划。"
+          ],
+          "challenge_checks": [
+            {
+              "category": "identity_outfit",
+              "question": "未央与朋友的视觉标识是否稳定，人物入镜处的衣着发饰是否延续？",
+              "location": "P1 左缘和屏内头像，P2 左半和屏内头像，P3 屏内头像，P4 人物",
+              "observation": "未央的黑马尾、金星发饰和奶油针织衫贯穿可见取景，P1/P2 红领结一致。短发朋友在 P1—P3 为稳定的左侧短发头像，P4 屏幕裁切后仍可追踪左右卡位。",
+              "result": "pass"
+            },
+            {
+              "category": "anatomy_position",
+              "question": "人物站位、持机与收机动作是否清楚，是否存在可确认的人体异常？",
+              "location": "P1/P3 手机持握边缘，P2 路旁人物和前景手机特写，P4 衣袋 (690,1190)–(885,1478)",
+              "observation": "可见手指相对手机和掌心托物关系清楚。P2 未央停在路侧，P4 指尖搭住手机上沿，手机底部被针织衣袋边盖住，画面显示入袋。",
+              "result": "pass"
+            },
+            {
+              "category": "exact_text",
+              "question": "11 条消息在对应卡位是否精确呈现原文？",
+              "location": "P1—P4 手机屏，额外笔划位于 P4 最后左侧白卡 (715,1384)–(726,1408)",
+              "observation": "按格核到 3、4、2、2 条消息，11 条原文均可辨。P4 最后一条“滚。”左侧同卡内另印一根独立的黑竖划，与手机边框分离，也没有在本格其他消息卡里重复。",
+              "result": "fail"
+            },
+            {
+              "category": "balloons_reading",
+              "question": "四格及手机消息是否按指定次序排列，消息卡和左右归属是否可读？",
+              "location": "全页及 P1—P4 屏内消息",
+              "observation": "四格分上、下两排，每排由左到右。屏内均用无尾的圆角矩形卡片，左浅色为朋友、右绿为未央。顺序依次为左/右/左、右/左/右/左、右/左、右/左。",
+              "result": "pass"
+            },
+            {
+              "category": "continuity_regression",
+              "question": "驿站到店窗、拍奶糖和收手机这组动作是否连续？",
+              "location": "P1 驿站门，P2 路旁与右方店窗，P3 屏内照片，P4 针织衣袋与右方店窗",
+              "observation": "驿站檐、路边砖道及右前方亮窗建立动线。P3 手机聊天内的照片呈现一袋奶糖，P4 手机已插进衣袋，未央抬头笑看右方亮窗。",
+              "result": "pass"
+            }
+          ],
+          "independent_check_results": [
+            {
+              "check": 1,
+              "location": "P3 左下格的手机聊天内，照片约 (168,972)–(389,1191)",
+              "observation": "近方形缩略图内是一只扎口透明袋，内有多颗可分辨的独立包装奶糖，单个掌心从后方托住袋子。照片取景紧贴糖袋和掌心，未拍入人物面部、身形或纸箱。",
+              "result": "pass"
+            }
+          ],
+          "issues": [
+            {
+              "location": "P4 右下格，手机最后一条白色消息卡内，“滚。”左侧约 (715,1384)–(726,1408)",
+              "observation": "卡片内除“滚。”外，另有一条与句子相隔、与屏框不相连的醒目黑竖划。",
+              "expected": "该消息位按原文显示“滚。”，卡内文字行无额外笔划。",
+              "issue_family": "exact_text",
+              "judgment": "fail"
+            }
+          ],
+          "outcome": "fail",
+          "prompt_issue_results": {
+            "DS20261126-04-P05-v012-20261130-R04-01": {
+              "location": "P3 左下格的手机聊天内，照片约 (168,972)–(389,1191)",
+              "observation": "近方形缩略图内是一只扎口透明袋，内有多颗可分辨的独立包装奶糖，单个掌心从后方托住袋子。照片取景紧贴糖袋和掌心，未拍入人物面部、身形或纸箱。",
+              "result": "resolved",
+              "verified_version": "v013",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R05/DS20261126-04-P05_审核.json"
+            }
+          },
+          "reviewer_role": "independent_reviewer",
+          "opened_image": true,
+          "read_started_at": "2026-11-30T04:03:25.793Z",
+          "read_completed_at": "2026-11-30T04:03:26.534Z",
+          "history_inherited": false,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "continuity_regression",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R05/DS20261126-04-P05_审核.json",
+          "issue_ids": [
+            "DS20261126-04-P05-v013-20261130-R05-01"
+          ],
+          "context_evidence": "/mnt/c/Users/15875/.codex/sessions/2026/11/30/rollout-2026-11-30T12-03-02-01a22a9e-d4f7-7fe2-adec-a1bd6f65c265.jsonl#L1",
+          "read_tool_evidence": {
+            "call_id": "call_24e0c45c909e4f0eb7836a70b7fa29ea",
+            "tool_call_line": 28,
+            "image_output_line": 31,
+            "images": 1,
+            "encoded_bytes": 3282064,
+            "diagnostic_images": 0,
+            "diagnostic_encoded_bytes": 0
+          }
         }
       ],
       "dot_repairs": [
@@ -72579,7 +72694,7 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P05_v013_attempt13_原生回执.json"
         }
       ],
-      "next_action": "返修原图已回，按本轮冻结范围逐张独立复审。",
+      "next_action": "本轮整批实读完成后按问题位置统一返修。",
       "budget_id": "DS20261126-04-P05",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用预算.json",
       "budget_scope": "image",
@@ -72614,14 +72729,15 @@
         "current_sha256": "a73ea68117d3b81110b102780ee2efd0a7d0b94aaa1053f96e37fef83af37615"
       },
       "latest_candidate_handoff": {
-        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P05_v013_attempt13_原生回执.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R05/DS20261126-04-P05_审核.json",
         "image_id": "DS20261126-04-P05",
         "image_version": "v013",
         "image_sha256": "a73ea68117d3b81110b102780ee2efd0a7d0b94aaa1053f96e37fef83af37615",
         "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-P05/v013/模型原图/openai-4k-01.png",
-        "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+        "candidate_state": "next_day_full_review_waiting_batch_repair",
         "scope": "unpublished next-day candidate",
-        "repair_round": 4
+        "review_round": 5,
+        "review_outcome": "fail"
       },
       "review_batch_history": [
         {
@@ -72761,6 +72877,16 @@
           "scope": "unpublished next-day candidate",
           "review_round": 4,
           "review_outcome": "fail"
+        },
+        {
+          "source": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-04-P05_v013_attempt13_原生回执.json",
+          "image_id": "DS20261126-04-P05",
+          "image_version": "v013",
+          "image_sha256": "a73ea68117d3b81110b102780ee2efd0a7d0b94aaa1053f96e37fef83af37615",
+          "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a227d2-e38f-7851-a817-95ca3c529581/20261130_次日描述与生成/DS20261126-04-P05/v013/模型原图/openai-4k-01.png",
+          "candidate_state": "next_day_repair_output_waiting_batch_rereview",
+          "scope": "unpublished next-day candidate",
+          "repair_round": 4
         }
       ]
     },
@@ -179500,7 +179626,17 @@
       "version": "v012",
       "prompt_problem_key": "continuity_regression:掌上同一透明袋与多颗奶糖放在聊天里的小方形缩略图内，照片只呈糖果主体。",
       "shared_prompt_key": null,
-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R04/DS20261126-04-P05_审核.json"
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R04/DS20261126-04-P05_审核.json",
+      "resolutions": {
+        "DS20261126-04-P05": {
+          "location": "P3 左下格的手机聊天内，照片约 (168,972)–(389,1191)",
+          "observation": "近方形缩略图内是一只扎口透明袋，内有多颗可分辨的独立包装奶糖，单个掌心从后方托住袋子。照片取景紧贴糖袋和掌心，未拍入人物面部、身形或纸箱。",
+          "result": "resolved",
+          "verified_version": "v013",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R05/DS20261126-04-P05_审核.json",
+          "status": "resolved"
+        }
+      }
     },
     {
       "location": "P1 左上格，短发友人右手及嘴前 (285,342) 至 (311,385)",
@@ -179684,6 +179820,22 @@
       "prompt_problem_key": "P4_alley_level_continuity:绿雨棚位于远处同轴低巷尽头，通过上层砖缝在远端收口和不同高度的远处物体证明落差；台阶行动留下一页。",
       "shared_prompt_key": null,
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-STAIR-R06/DS20261126-10-P01_审核.json"
+    },
+    {
+      "location": "P4 右下格，手机最后一条白色消息卡内，“滚。”左侧约 (715,1384)–(726,1408)",
+      "observation": "卡片内除“滚。”外，另有一条与句子相隔、与屏框不相连的醒目黑竖划。",
+      "expected": "该消息位按原文显示“滚。”，卡内文字行无额外笔划。",
+      "issue_family": "exact_text",
+      "judgment": "fail",
+      "issue_id": "DS20261126-04-P05-v013-20261130-R05-01",
+      "image_ids": [
+        "DS20261126-04-P05"
+      ],
+      "status": "open",
+      "version": "v013",
+      "prompt_problem_key": "exact_text:该消息位按原文显示“滚。”，卡内文字行无额外笔划。",
+      "shared_prompt_key": null,
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-PARCEL-PAGES-R05/DS20261126-04-P05_审核.json"
     }
   ],
   "handoffs": [
