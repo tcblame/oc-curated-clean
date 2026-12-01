@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""在只支持 UTF-8、小文件的 GitHub 连接器中无损读取原件；不生图。"""
+from __future__ import annotations
+import argparse
+import base64
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import sys
+import tempfile
+
+BEGIN = 'OC_GIT_TEXT_BRIDGE_V1_BEGIN\n'
+END = '\nOC_GIT_TEXT_BRIDGE_V1_END'
+INDEX = '读取索引.txt'
+CHUNK_CHARS = 96 * 1024
+MAX_BYTES = 128 * 1024 * 1024
+ID_PATTERN = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}\Z')
+
+
+def contained(root: Path, relative: str) -> Path:
+    p = PurePosixPath(relative)
+    if p.is_absolute() or '..' in p.parts or '\\' in relative or not p.parts:
+        raise ValueError('拒绝仓库外路径')
+    result = (root / Path(*p.parts)).resolve()
+    if not result.is_relative_to(root.resolve()):
+        raise ValueError('拒绝越界或符号链接路径')
+    return result
+
+
+def envelope(value: dict) -> str:
+    return BEGIN + json.dumps(value, ensure_ascii=True, separators=(',', ':')) + END + '\n'
+
+
+def document(text: str) -> dict:
+    if not text.startswith(BEGIN) or not text.endswith(END + '\n'):
+        raise ValueError('兼容文本不完整或格式不符')
+    result = json.loads(text[len(BEGIN):-len(END + '\n')])
+    if not isinstance(result, dict) or result.get('schema') != 1:
+        raise ValueError('不支持的读取协议')
+    return result
+
+
+def atomic(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+        tmp = Path(f.name)
+    try:
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def git_blob(raw: bytes) -> str:
+    return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+
+
+def export(root: Path, bridge: Path, assets: dict[str, str], known: dict[str, str]) -> dict:
+    old = document((bridge / INDEX).read_text()) if (bridge / INDEX).exists() else {'entries': {}}
+    if not assets:
+        assets = {key: value['source_path'] for key, value in old['entries'].items()}
+    if not assets:
+        raise ValueError('没有待发布的原件')
+    entries = {}
+    for key, source in assets.items():
+        if not ID_PATTERN.fullmatch(key):
+            raise ValueError('原件 ID 不合法')
+        raw = contained(root, source).read_bytes()
+        if not 0 < len(raw) <= MAX_BYTES:
+            raise ValueError('原件大小超出约定')
+        blob = git_blob(raw)
+        previous = old['entries'].get(key, {})
+        if previous.get('source_git_blob') == blob and all(contained(bridge, p['path']).is_file() for p in previous['parts']):
+            entries[key] = previous
+            continue
+        digest = known.get(key) or (previous.get('sha256') if previous.get('source_git_blob') == blob else None)
+        if digest is not None and not re.fullmatch('[0-9a-f]{64}', digest):
+            raise ValueError('已登记原件摘要格式不符')
+        digest = digest or hashlib.sha256(raw).hexdigest()
+        encoded = base64.b64encode(gzip.compress(raw, mtime=0)).decode('ascii')
+        parts = []
+        for number, offset in enumerate(range(0, len(encoded), CHUNK_CHARS)):
+            data = encoded[offset:offset + CHUNK_CHARS]
+            path = f'{key}/{blob[:12]}/part-{number:04d}.txt'
+            part = {'schema': 1, 'kind': 'part', 'entry': key, 'number': number, 'data': data}
+            atomic(contained(bridge, path), envelope(part).encode('ascii'))
+            parts.append({'path': path, 'chars': len(data)})
+        entries[key] = {'source_path': source, 'source_git_blob': blob, 'bytes': len(raw), 'sha256': digest,
+                        'encoding': 'gzip+base64', 'parts': parts}
+    result = {'schema': 1, 'kind': 'index', 'source_ref': 'same_git_commit_as_this_index',
+              'entries': entries, 'restore_program': Path(__file__).read_text(encoding='utf-8')}
+    atomic(bridge / INDEX, envelope(result).encode('ascii'))
+    # 只移除旧索引明确登记且当前不再引用的生成文本；历史提交中的原件不动。
+    keep = {p['path'] for entry in entries.values() for p in entry['parts']}
+    for entry in old['entries'].values():
+        for part in entry['parts']:
+            if part['path'] not in keep:
+                contained(bridge, part['path']).unlink(missing_ok=True)
+    return result
+
+
+def restore(root: Path, bridge: Path, key: str, expected_blob: str | None = None) -> dict:
+    index = document((bridge / INDEX).read_text(encoding='ascii'))
+    entry = index['entries'][key]
+    if expected_blob is not None and entry['source_git_blob'] != expected_blob:
+        raise ValueError('文本镜像与当前提交原件不一致，必须先刷新')
+    size = entry['bytes']
+    if type(size) is not int or not 0 < size <= MAX_BYTES or entry['encoding'] != 'gzip+base64':
+        raise ValueError('原件大小或编码不符')
+    target = contained(root, entry['source_path'])
+    cache_name = hashlib.sha256(str(target).encode()).hexdigest() + '.json'
+    cache = Path(tempfile.gettempdir()) / 'oc-git-material-verified' / cache_name
+    if cache.exists() and target.is_file():
+        registered = json.loads(cache.read_text())
+        stat = target.stat()
+        if registered == {'blob': entry['source_git_blob'], 'sha256': entry['sha256'], 'size': stat.st_size, 'mtime_ns': stat.st_mtime_ns}:
+            return {'path': str(target), 'bytes': stat.st_size, 'sha256': entry['sha256'], 'reused_verified_file': True}
+    chunks = []
+    for number, part in enumerate(entry['parts']):
+        item = document(contained(bridge, part['path']).read_text(encoding='ascii'))
+        if item.get('kind') != 'part' or item.get('entry') != key or item.get('number') != number:
+            raise ValueError('分片编号或原件归属不符')
+        data = item['data']
+        if len(data) != part['chars'] or len(data) > CHUNK_CHARS:
+            raise ValueError('分片缺失、截断或过大')
+        chunks.append(data)
+    compressed = base64.b64decode(''.join(chunks), validate=True)
+    with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as f:
+        raw = f.read(size + 1)
+    if len(raw) != size or hashlib.sha256(raw).hexdigest() != entry['sha256'] or git_blob(raw) != entry['source_git_blob']:
+        raise ValueError('还原原件与登记字节不一致')
+    if target.exists() and target.read_bytes() != raw:
+        raise ValueError('目标已有不同文件，拒绝覆盖')
+    if not target.exists():
+        atomic(target, raw)
+    stat = target.stat()
+    atomic(cache, json.dumps({'blob': entry['source_git_blob'], 'sha256': entry['sha256'], 'size': stat.st_size, 'mtime_ns': stat.st_mtime_ns}).encode())
+    return {'path': str(target), 'bytes': size, 'sha256': entry['sha256'], 'reused_verified_file': False}
+
+
+def pairs(values: list[str]) -> dict[str, str]:
+    result = {}
+    for value in values:
+        key, sep, val = value.partition('=')
+        if not sep or not val or key in result:
+            raise ValueError('参数须为唯一 ID=值')
+        result[key] = val
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['export', 'restore'])
+    parser.add_argument('--repo-root', type=Path, required=True)
+    parser.add_argument('--bridge-dir', type=Path, required=True)
+    parser.add_argument('--asset', action='append', default=[])
+    parser.add_argument('--known-sha', action='append', default=[])
+    parser.add_argument('--id')
+    parser.add_argument('--expected-git-blob')
+    args = parser.parse_args()
+    if args.action == 'export':
+        result = export(args.repo_root.resolve(), args.bridge_dir.resolve(), pairs(args.asset), pairs(args.known_sha))
+        print(json.dumps({'entries': len(result['entries']), 'parts': sum(len(e['parts']) for e in result['entries'].values())}))
+    else:
+        if not args.id:
+            parser.error('restore需要--id')
+        result = restore(args.repo_root.resolve(), args.bridge_dir.resolve(), args.id, args.expected_git_blob)
+        print(json.dumps(result, ensure_ascii=False))
+        print(result['path'])
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (ValueError, KeyError, OSError) as exc:
+        print(f'读取失败：{exc}', file=sys.stderr)
+        sys.exit(1)
