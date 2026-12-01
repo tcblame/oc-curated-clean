@@ -1044,6 +1044,138 @@ class GateTests(unittest.TestCase):
         subprocess.run(["git", "add", "--", second["path"], manifest.relative_to(self.root)], cwd=self.root, check=True)
         self.assertEqual(gate.staged_gate(self.data, self.root), [])
 
+    def incremental_pair(self):
+        workflow, _, _ = self.reader_impact_batch_pair()
+        order = {"work_order_id": "reader", "cycle_id": "ten", "parent_round_id": "old-wave",
+                 "source_record": "order.json", "image_ids": ["page", "second"], "rounds": []}
+        parent = {"round_id": "old-wave", "opened_at": "2026-11-27T09:00:00+08:00", "members": {}}
+        workflow.update(incremental_work_orders=[order], rounds=[parent])
+        (self.root / "order.json").write_text(json.dumps({"work_order_id": "reader",
+            "jobs": [{"image_id": i} for i in order["image_ids"]]}))
+        records = {}
+        for image in self.data["images"]:
+            iid = image["image_id"]
+            image["review_batch"].update(work_order_id="reader", budget_id=iid, presentation_id=iid,
+                status="in_progress", prior_actual_generation_rounds_in_same_presentation=0,
+                maximum_total_actual_generation_rounds=5)
+            reviews, repairs = image["dot_reviews"], image["dot_repairs"]
+            for n, (read, fix) in enumerate(zip(reviews, repairs), 1):
+                stamp = f"2026-11-28T09:{10 * n:02}:00+08:00"
+                read.update(batch_round_id=f"reader-{max(n - 1, 1)}", opened_at=stamp, reviewed_at=stamp)
+                fix["completed_at"] = stamp
+            records[iid] = reviews, repairs
+            image.update(dot_reviews=[], dot_repairs=[])
+        return workflow, order, records
+
+    def order_gate(self, step, image=None):
+        return gate.batch_gate(self.data, step, image, root=self.root, work_order="reader")
+
+    def test_incremental_plan_keeps_frozen_main_round_and_rejects_scope_collision(self):
+        wf, order, _ = self.incremental_pair()
+        self.assertEqual(self.check_batch("plan")[1]["resume_round_id"], "old-wave")
+        self.assertEqual(self.check_batch("plan")[1]["due_image_ids"], [])
+        errors, plan = self.order_gate("plan")
+        self.assertFalse(errors)
+        self.assertEqual(set(plan["suggested_members"]), {"page", "second"})
+        self.assertEqual({m["round"] for m in plan["suggested_members"].values()}, {1})
+        self.assertTrue(self.order_gate("review")[0])
+        self.assertTrue(gate.batch_gate(self.data, "plan", root=self.root, work_order="unknown")[0])
+        for field in ("members", "blocked"):
+            with self.subTest(field=field):
+                wf["rounds"][0][field] = {"page": {}}
+                self.assertTrue(self.order_gate("plan")[0])
+                wf["rounds"][0][field] = {}
+        wf["rounds"].insert(0, {"round_id": "superseded", "members": {"page": {}}})
+        self.assertFalse(self.order_gate("plan")[0])
+        wf["incremental_work_orders"].append(dict(order, work_order_id="duplicate"))
+        self.assertTrue(self.order_gate("plan")[0])
+        wf["incremental_work_orders"].pop()
+        order["image_ids"].pop()
+        self.assertTrue(self.order_gate("plan")[0])
+
+    def test_incremental_review_and_prompt_require_all_pages_and_remaining_repair_allowance(self):
+        _, order, records = self.incremental_pair()
+        members = self.order_gate("plan")[1]["suggested_members"]
+        stamp = "2026-11-28T09:05:00+08:00"
+        order["rounds"].append({"round_id": "reader-1", "opened_at": stamp, "members": members})
+        self.assertFalse(self.order_gate("review", "page")[0])
+        self.assertTrue(self.order_gate("repair", "page")[0])
+        for image in self.data["images"]:
+            read = records[image["image_id"]][0][0]
+            read["outcome"] = "fail"
+            read["challenge_checks"][0].update(result="fail", reader_impact="画面说话人不明确")
+            read["issues"] = [{"location": "panel 1", "observation": "发言对象会被误认", "severity": "blocking",
+                               "reader_impact": "读者会误认说话人"}]
+            image["dot_reviews"].append(read)
+        self.assertFalse(self.order_gate("repair", "page")[0])
+        self.image["review_batch"]["prior_actual_generation_rounds_in_same_presentation"] = 5
+        self.assertTrue(self.order_gate("repair", "page")[0])
+        self.assertEqual(self.order_gate("repair")[1]["repair_image_ids"], ["second"])
+        request = {"target_id": "page", "prompt_use": "repair", "prompt_change": {
+            "input_version": self.image["version"], "input_sha256": self.image["identity"]["sha256"]}}
+        self.assertTrue(self.prompt_cli(request)[0])
+        self.image["review_batch"]["prior_actual_generation_rounds_in_same_presentation"] = 4
+        self.assertEqual(self.prompt_cli(request)[0], 0)
+        self.assertTrue(self.prompt_cli({**request, "prompt_change": {"input_version": "old"}})[0])
+        self.image["dot_reviews"][0]["issues"] = []
+        self.image["dot_reviews"][0]["challenge_checks"][0]["severity"] = "advisory"
+        self.assertTrue(self.order_gate("repair", "page")[0])
+        self.image["dot_reviews"][0]["challenge_checks"][0]["severity"] = "blocking"
+        self.image["dot_reviews"][0]["batch_round_id"] = "old-wave"
+        self.assertTrue(self.order_gate("repair", "page")[0])
+
+    def test_incremental_closure_and_staging_use_the_actual_image_owner(self):
+        _, order, records = self.incremental_pair()
+        manifest = self.root / gate.MANIFEST.relative_to(gate.ROOT)
+        manifest.parent.mkdir(parents=True)
+        def stage():
+            manifest.write_text(json.dumps(self.data))
+            subprocess.run(["git", "add", "--", str(manifest.relative_to(self.root)), "order.json"], cwd=self.root, check=True)
+        def commit():
+            subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                            "commit", "-qm", "checkpoint"], cwd=self.root, check=True)
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        stage()
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+        commit()
+        wave = {"round_id": "reader-1", "opened_at": "2026-11-28T09:05:00+08:00",
+                "members": self.order_gate("plan")[1]["suggested_members"]}
+        order["rounds"].append(wave)
+        for image in self.data["images"]:
+            reviews, fixes = records[image["image_id"]]
+            image.update(dot_reviews=reviews[:1], dot_repairs=fixes[:1])
+        self.assertEqual(self.order_gate("rereview", "page")[0], [])
+        self.assertTrue(self.order_gate("submit")[0])
+        for image in self.data["images"]:
+            reviews, _ = records[image["image_id"]]
+            image["dot_reviews"].append(reviews[1])
+        wave["closed_at"] = "2026-11-28T09:21:00+08:00"
+        self.assertEqual(self.order_gate("submit")[0], [])
+        stage()
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+        commit()
+        second = {"round_id": "reader-2", "opened_at": wave["closed_at"],
+                  "members": self.order_gate("plan")[1]["suggested_members"]}
+        order["rounds"].append(second)
+        for image in self.data["images"]:
+            reviews, fixes = records[image["image_id"]]
+            image.update(dot_reviews=reviews, dot_repairs=fixes)
+            image["review_batch"]["status"] = "completed"
+        self.assertEqual(self.order_gate("submit")[1]["submit_image_ids"], ["page", "second"])
+        stage()
+        self.assertTrue(gate.staged_gate(self.data, self.root))
+        second["closed_at"] = "2026-11-28T09:31:00+08:00"
+        stage()
+        subprocess.run(["git", "add", "--", "page.webp"], cwd=self.root, check=True)
+        self.assertTrue(gate.staged_gate(self.data, self.root))
+        subprocess.run(["git", "add", "--", "second.webp"], cwd=self.root, check=True)
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+        self.assertEqual(gate.staged_gate(self.data, self.root, work_order="reader"), [])
+        self.assertTrue(gate.staged_gate(self.data, self.root, work_order="wrong"))
+        self.data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"] = []
+        stage()
+        self.assertTrue(gate.staged_gate(self.data, self.root))
+
     def rereview_hold(self, *, confirmed=False):
         hold = {"policy_version": gate.READER_IMPACT_POLICY, "status": "reviewing", "page_ids": ["page"],
             "owner_thread_id": "current-coordinator", "authorization_evidence": "fixture-user-rereview-request",
