@@ -1,0 +1,135 @@
+{
+  "id": "resp_07da0f9332dfa864006b0e2cd7e39487d2ad0723ecd05a42e3",
+  "object": "response",
+  "created_at": 1796091098,
+  "status": "completed",
+  "access_programs": {
+    "cyber": "standard"
+  },
+  "background": false,
+  "completed_at": 1796091125,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 8192,
+  "max_tool_calls": 1,
+  "model": "gpt-6.2-sol",
+  "moderation": null,
+  "output": [
+    {
+      "id": "ig_07da0f9332dfa864006b0e2cdca35087d2a2692196e7a52d69",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "high",
+      "result": {
+        "omitted_image_base64": true,
+        "characters": 3278980
+      },
+      "revised_prompt": "最小局部编辑第二张输入图，输出完整原比例1024×1536竖版2×2漫画；第一图仅身份参考，绝不带入其服装背景构图。唯一重画区域为右下格未央伸向朋友的空手（整页 x636–779 y1321–1399）：保持袖口及手臂位置，修整手掌、虎口、指根及极短腕部，掌心向上略朝红薯，正确一侧自然长出拇指，余四指放松微屈，同一连续掌面，腕轴顺前臂无反拧。保留接物空手及她原来持红薯的另一只手；好友手和红薯不变。其他一律原样保留，尤其所有气泡、尾部、原位逐字对白及标点、黑格线、四格内容、边缘、画风与光线。不要重画整页，不加文字或标记。仅输出一张完整编辑图。",
+      "size": "1024x1536"
+    },
+    {
+      "id": "msg_07da0f9332dfa864006b0e2cf5a10487d2837bc97ba52d296c",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": ""
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": false,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": "oc-shared-hand-repair-20261201",
+  "prompt_cache_options": {
+    "mode": "explicit",
+    "ttl": "30m"
+  },
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "low",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": {
+    "type": "image_generation"
+  },
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 3304,
+      "input_tokens_details": {
+        "image_tokens": 3044,
+        "text_tokens": 260
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4676
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [
+    {
+      "type": "image_generation",
+      "background": "opaque",
+      "model": "gpt-image-2.6-sunburst",
+      "moderation": "auto",
+      "n": 1,
+      "output_compression": 100,
+      "output_format": "png",
+      "quality": "high",
+      "size": "1024x1536"
+    }
+  ],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 7952,
+    "input_tokens_details": {
+      "cache_write_tokens": 3587,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 3587
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 253,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8205
+  },
+  "user": null,
+  "metadata": {}
+}
