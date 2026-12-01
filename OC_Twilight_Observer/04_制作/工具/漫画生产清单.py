@@ -1156,6 +1156,50 @@ def story_gate(data: dict, story_id: str, root: Path, *, final: bool = False) ->
     return errors
 
 
+def staged_work_order_errors(old, data, order, paths):
+    """仅当本次审核、像素和轮次改动均属于指定工单时，才可缩小提示词核验范围。"""
+    if not old:
+        return ["首份清单没有已提交的工单范围基线，请使用全库暂存门禁"]
+    scope = set(order["image_ids"])
+    oid = order["work_order_id"]
+    errors = []
+    stories = {i.get("story_id") for i in data["images"] if i["image_id"] in scope}
+    for group, key in (("images", "image_id"), ("issues", "issue_id"), ("stories", "story_id")):
+        before = {row[key]: row for row in old[group]}
+        after = {row[key]: row for row in data[group]}
+        for rid in before.keys() | after.keys():
+            a, b = before.get(rid, {}), after.get(rid, {})
+            if a == b:
+                continue
+            fields = {k for k in a.keys() | b.keys() if a.get(k) != b.get(k)}
+            if group == "images":
+                # 当前工单也可向旧轮转述已有断点，此两项不改变图位状态、预算或审核凭据。
+                allowed = rid in scope or (a and b and fields <= {"next_action", "scheduled_resume"})
+            elif group == "issues":
+                targets = set(a.get("image_ids", [])) | set(b.get("image_ids", []))
+                allowed = targets and targets <= scope
+            else:
+                allowed = rid in stories and not fields.intersection({"source_story", "native_budget_source", "cycle_id",
+                                                                      "base_image_ids", "final_4k_image_ids"})
+            if not allowed:
+                errors.append(f"{rid}: 暂存涉及工单以外的记录或既有范围，请使用全库门禁")
+    before = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+    after = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+    if any(before.get(k) != after.get(k) for k in (before.keys() | after.keys()) - {"incremental_work_orders", "next_action"}):
+        errors.append("暂存改动了主批计划或轮次，请使用全库门禁")
+    def other_orders(wf):
+        return {o["work_order_id"]: o for o in wf.get("incremental_work_orders", []) if o["work_order_id"] != oid}
+    others = other_orders(after)
+    if other_orders(before) != others or any(o["source_record"] in paths for o in others.values()):
+        errors.append("暂存改动了其他增量工单或其来源，请使用全库门禁")
+    if any(old.get(k) != data.get(k) for k in ("review_policy", "daily_production_policy", "runtime_limits")):
+        errors.append("暂存改变了审核、预算或逐次归档策略，请使用全库门禁")
+    owned_paths = {i.get("path") for i in data["images"] if i["image_id"] in scope}
+    if any(Path(p).suffix.lower() in IMAGE_SUFFIXES and p not in owned_paths for p in paths):
+        errors.append("本次图片改动超出指定工单，请使用全库门禁")
+    return errors
+
+
 def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
     result = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
                             cwd=root, capture_output=True, check=True)
@@ -1172,7 +1216,7 @@ def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
         return registry_errors
     if work_order is not None and work_order not in orders:
         errors.append("找不到指定增量工单")
-    if manifest_path in paths or image_paths:
+    if manifest_path in paths or image_paths or work_order is not None:
         previous = subprocess.run(["git", "show", f"HEAD:{manifest_path}"], cwd=root, capture_output=True)
         if previous.returncode == 0:
             old = json.loads(previous.stdout)
@@ -1185,13 +1229,17 @@ def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
                 cutover_fields = ("cutover_evidence_commit", "cutover_evidence_path")
                 if any(old_archive.get(k) and archive.get(k) != old_archive[k] for k in cutover_fields):
                     errors.append("暂存清单丢失或更换了已固定的逐次归档切换凭据")
+    if work_order in orders:
+        changes = subprocess.check_output(["git", "diff", "--cached", "--no-renames", "--name-only", "-z"], cwd=root)
+        changed = {p.decode() for p in changes.split(b"\0") if p}
+        errors.extend(staged_work_order_errors(old, data, orders[work_order], changed))
     old_workflow = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     if old_workflow.get("cycle_id") != workflow.get("cycle_id"):
         old_workflow = {}
     old_orders = {order["work_order_id"]: order for order in old_workflow.get("incremental_work_orders", [])}
     if old_orders.keys() - orders.keys():
         errors.append("已登记的增量工单不可移除")
-    if image_paths or (manifest_path in paths and "rounds" in workflow):
+    if work_order is not None or image_paths or (manifest_path in paths and "rounds" in workflow):
         staged = subprocess.run(["git", "show", ":" + manifest_path], cwd=root, capture_output=True)
         try:
             same_records = staged.returncode == 0 and json.loads(staged.stdout) == data
@@ -1397,10 +1445,18 @@ def main(argv=None) -> int:
         require_review = args.gate in {"dot-review", "final", "4k"}
         if args.gate == "batch" and args.step == "submit":
             require_review = set(detail.get("recheck_image_ids", []))
-        extra, _ = prompt_archive_gate(ROOT, data, view="staged" if args.gate == "staged" else "work",
-            image_id=args.image, story_id=args.story, require_review=require_review,
-            historical_repairs=recovered_historical_repairs(data, ROOT) if require_review else None)
-        errors.extend(extra)
+        if not errors or args.work_order is None:
+            scope = None
+            if args.work_order:
+                orders = data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"]
+                scope = set(next(o["image_ids"] for o in orders if o["work_order_id"] == args.work_order))
+                detail["work_order_id"] = args.work_order
+                detail["archive_image_ids"] = sorted(scope)
+            whole_scope = scope is not None or args.gate == "staged"
+            extra, _ = prompt_archive_gate(ROOT, data, view="staged" if args.gate == "staged" else "work",
+                image_ids=scope, image_id=None if whole_scope else args.image, story_id=None if whole_scope else args.story,
+                require_review=require_review, historical_repairs=recovered_historical_repairs(data, ROOT) if require_review else None)
+            errors.extend(extra)
     print(json.dumps({"ok": not errors, "gate": args.gate or "structure",
                       "stories": len(data.get("stories", [])), "images": len(data.get("images", [])),
                       **detail, "errors": errors, "visual_quality_verified_by_this_tool": False}, ensure_ascii=False, indent=2))

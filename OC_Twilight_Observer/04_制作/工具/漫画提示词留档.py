@@ -179,17 +179,17 @@ def recover_cutover(entry, start, end, ledger, image, source, blob, prompt):
     return fix
 
 
-def prompt_archive_gate(root, expected, *, view="remote", image_id=None, story_id=None,
+def prompt_archive_gate(root, expected, *, view="remote", image_id=None, image_ids=None, story_id=None,
                         started_at=None, local_facts=(), require_review=False, candidate=None, historical_repairs=None):
     """remote 从服务器固定提交取证，staged 检查索引，work 用于本轮在制门禁。"""
     try:
-        return _audit(Path(root), expected, view, image_id, story_id, started_at, local_facts, require_review,
+        return _audit(Path(root), expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review,
                       candidate, historical_repairs or {})
     except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
         return [f"提示词核验待续：{exc}"], {}
 
 
-def _audit(root, expected, view, image_id, story_id, started_at, local_facts, require_review, candidate, historical_repairs):
+def _audit(root, expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review, candidate, historical_repairs):
     policy = expected.get("daily_production_policy", {}).get("prompt_archive")
     if not policy:
         return ["清单未启用逐次提示词核验"], {}
@@ -225,7 +225,11 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
         raise ValueError(f"{image_id} 没有逐图登记")
     if started_at and not image_id:
         raise ValueError("按调用核对需要 --image 和 --started-at")
+    if image_ids is not None and (not image_ids or set(image_ids) - images.keys() or image_id or story_id or started_at):
+        raise ValueError("工单提示词须核验全部登记图位，不能再按单图、故事或单次调用缩小范围")
     def selected(iid):
+        if image_ids is not None:
+            return iid in image_ids
         return (not image_id or iid == image_id) and (not story_id or images.get(iid, {}).get("story_id") == story_id)
 
     # 已发布、暂存、未暂存、稀疏检出以及 Dot 显式交来的在途账本都纳入核对。
@@ -256,12 +260,24 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
         blame = git(root, "blame", "--line-porcelain", tip, "--", path).stdout
         return {int(m[2]): m[1].decode() for m in re.finditer(rb"^([0-9a-f]{40}) \d+ (\d+)(?: \d+)?$", blame, re.M)}
 
+    changed_paths = set()
+    if view == "staged" and image_ids is not None:
+        raw_changes = git(root, "diff", "--cached", "--no-renames", "--name-only", "-z").stdout
+        changed_paths = {p.decode() for p in raw_changes.split(b"\0") if p}
+        paths.update(p for p in changed_paths if PurePosixPath(p).name == FACT_NAME)
+        for (iid, _), (entry, _, _) in cutover.items():
+            if iid not in image_ids and changed_paths.intersection((entry["exact_prompt_sidecar"], entry["receipt"][0])):
+                errors.append(f"{iid}: 暂存改写了工单以外的原始调用或补档凭据")
     for path in sorted(paths):
         raw = blob(source, path)
         old_bytes = blob(baseline, path) or b""
         prior = (blob("HEAD", path) or b"") if view == "staged" else old_bytes
         if prior and not (raw or b"").startswith(prior.rstrip(b"\r\n") + b"\n") and raw != prior:
             errors.append(f"{path} 已登记的调用事实被删除或改写")
+        elif path in changed_paths and raw != prior:
+            appended = (raw or b"")[len(prior.rstrip(b"\r\n")):]
+            if any(row.get("target_id") not in image_ids for _, row in rows_from(appended, path)):
+                errors.append(f"{path} 暂存了指定工单以外图位的调用事实，请分开提交或使用全库门禁")
         old_rows = rows_from(old_bytes, path)
         old = {signature(row) for _, row in old_rows}
         for row in legacy_predecessors(old_rows, cutoff):
@@ -274,6 +290,13 @@ def _audit(root, expected, view, image_id, story_id, started_at, local_facts, re
             sig = signature(row)
             ledger_signatures.add(sig)
             iid, time = occurrence_key(row)
+            if changed_paths and iid not in image_ids:
+                change = row.get("prompt_change") or {}
+                proofs = [row.get("prompt_path"), row.get("tool_receipt")]
+                if isinstance(change, dict):
+                    proofs.extend(change.get(k) for k in ("previous_prompt_path", "previous_prompt_source"))
+                if any(isinstance(p, str) and p in changed_paths for p in proofs):
+                    errors.append(f"{iid}: 暂存改写了工单以外的实发提示词或调用凭据")
             state = row.get("state")
             if state == "completed" and iid and row.get("sha256"):
                 all_outputs[(iid, row["sha256"])].append(row)

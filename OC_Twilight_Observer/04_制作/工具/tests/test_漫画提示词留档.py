@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from 漫画生产清单 import main, staged_gate
@@ -388,6 +389,69 @@ class PromptArchiveTests(unittest.TestCase):
         self.save()
         self.git("add", str(self.manifest))
         self.assertTrue(any("提示词基线" in error for error in staged_gate(self.data, self.root)))
+
+    def stage_work_order(self):
+        self.data["images"].extend({"image_id": i, "story_id": "story", "dot_reviews": [], "dot_repairs": []}
+                                   for i in ("Q", "outside"))
+        wf = {"cycle_id": "ten", "planned_image_ids": ["P", "Q", "outside"],
+              "rounds": [{"round_id": "open-parent", "members": {}}]}
+        self.data["schedule"] = {"dot": {"batch_workflow": wf}}
+        self.data["daily_production_policy"]["active_cycle_id"] = "ten"
+        self.write_rows({"target_id": "outside", "budget_id": "outside", "attempt": 1,
+                         "state": "started", "started_at": self.time(1), "tool": "fixture"})
+        self.save()
+        self.commit()
+        order = {"work_order_id": "reader", "cycle_id": "ten", "source_record": "order.json",
+                 "parent_round_id": "open-parent", "image_ids": ["P", "Q"], "rounds": []}
+        (self.root / "order.json").write_text(json.dumps({"work_order_id": "reader", "jobs": [{"image_id": i} for i in ("P", "Q")]}))
+        wf["incremental_work_orders"] = [order]
+        for image in self.data["images"][:2]:
+            iid = image["image_id"]
+            image["review_batch"] = {"work_order_id": "reader", "batch_id": "reader/" + iid, "budget_id": iid,
+                "presentation_id": iid, "policy_version": "reader-impact-v1", "prior_actual_generation_rounds_in_same_presentation": 0,
+                "maximum_total_actual_generation_rounds": 5}
+        self.save()
+        self.git("add", "order.json", str(self.manifest))
+        return wf
+
+    def staged_cli(self, *extra):
+        with patch("漫画生产清单.ROOT", self.root), redirect_stdout(StringIO()) as output:
+            code = main(["--manifest", str(self.manifest), "--gate", "staged", *extra])
+        return code, json.loads(output.getvalue())
+
+    def test_staged_cli_checks_whole_work_order_and_preserves_unscoped_history_errors(self):
+        self.stage_work_order()
+        self.assertTrue(self.staged_cli()[0])
+        code, result = self.staged_cli("--work-order", "reader")
+        self.assertEqual(code, 0, result)
+        self.assertEqual(result["archive_image_ids"], ["P", "Q"])
+        self.write_rows({"target_id": "Q", "budget_id": "Q", "attempt": 1, "state": "started",
+                         "started_at": self.time(2), "tool": "fixture"})
+        self.git("add", str(self.facts))
+        code, result = self.staged_cli("--work-order", "reader", "--image", "P", "--story", "elsewhere")
+        self.assertEqual(code, 1)
+        self.assertTrue(any(e.startswith("Q ") for e in result["errors"]))
+        self.assertFalse(any(e.startswith("outside ") for e in result["errors"]))
+
+    def test_staged_cli_scoped_archive_refuses_external_ledger_and_parent_changes(self):
+        wf = self.stage_work_order()
+        self.write_rows({"target_id": "outside", "budget_id": "outside", "attempt": 2, "state": "failed"})
+        self.git("add", str(self.facts))
+        code, result = self.staged_cli("--work-order", "reader")
+        self.assertEqual(code, 1)
+        self.assertTrue(any("工单以外图位的调用事实" in e for e in result["errors"]))
+        self.git("restore", "--source=HEAD", "--staged", "--worktree", "--", str(self.facts))
+        wf["rounds"][0]["state"] = "other wave advanced"
+        self.save()
+        self.git("add", str(self.manifest))
+        code, result = self.staged_cli("--work-order", "reader")
+        self.assertEqual(code, 1)
+        self.assertTrue(any("主批计划或轮次" in e for e in result["errors"]))
+        wf["rounds"][0].pop("state")
+        self.data["images"][2]["version"] = "unrelated-version"
+        self.save()
+        self.git("add", str(self.manifest))
+        self.assertTrue(any(e.startswith("outside:") for e in self.staged_cli("--work-order", "reader")[1]["errors"]))
 
     def test_null_plan_cannot_pass_as_empty_remote_archive(self):
         candidate = self.root / "request.json"
