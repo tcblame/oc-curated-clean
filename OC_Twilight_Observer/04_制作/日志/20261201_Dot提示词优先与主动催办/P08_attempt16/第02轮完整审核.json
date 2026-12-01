@@ -1,0 +1,97 @@
+{
+  "image_id": "DS20261126-01-P08",
+  "image_version": "v016",
+  "image_sha256": "8e50da1ee6acf7bb911670f6d0c47d02eca90266bbef03c2202bbc992ac102fd",
+  "batch_id": "DS20261126-01-P08-PRESENTATION-20261201A",
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id_type": "canonical_agent_path",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass",
+  "round": 2,
+  "focus": "exact_text",
+  "reviewer": "/root/w08_p08_v016_r2",
+  "context_id": "/root/w08_p08_v016_r2",
+  "context_evidence": {
+    "actual_creation_return": {
+      "task_name": "/root/w08_p08_v016_r2"
+    },
+    "fork_turns": "none"
+  },
+  "read_receipt": {
+    "tool": "view_image",
+    "full_image_view_calls": 1,
+    "observed_between": [
+      "2026-12-01T04:21:55Z",
+      "2026-12-01T04:21:59Z"
+    ],
+    "separate_tool_id": null,
+    "sha256_checked": true,
+    "bytes": 2500816,
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "observations": [
+    "格1 未央左、周荞右，纸袋(93,601)和衬衫(164,570)能区分，未央托物手(140,631)和另一只下垂手(21,742)独立；周荞两空手接外套袖。",
+    "格2 手(639,579)将白衬衫塞进包，手(747,620)扶包口，手机(708,703)静置外袋。",
+    "格3 周荞挥手(170,1161)，另一手(81,1281)垂下；未央右侧背包，空手(348,1301)接袖，远侧遮住。",
+    "格4 手(661,1302)捏白衬衫袖口，独立白扣(756,1320)可辨；另一只手(948,1355)扶包，手机(886,1478)不接触手；无字。",
+    "逐字、标点、十句归属全部相符，格3四个气泡尖尾和读序都可辨。"
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-DS20261126-01-P08-v016-PAPERBAG",
+      "location": "格1→格2",
+      "severity": "advisory"
+    },
+    {
+      "issue_id": "DOT-DS20261126-01-P08-v016-COLLAR",
+      "location": "格1、2、4未央领口",
+      "severity": "advisory",
+      "reader_impact": "参考未露白领，成图多白领，但不影响辨人"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否把台词漏掉或分给另一人",
+      "location": "格1–3",
+      "observation": "逐字十句，顺序和说话人都可读",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "无错读"
+    },
+    {
+      "question": "两只手是否误接，或把手机当成第三手",
+      "location": "格2、4",
+      "observation": "两手各有独立袖口和动作，外袋手机无人手持",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "动作与持物可辨"
+    },
+    {
+      "question": "白扣是否属于衣袖、结尾有无文字",
+      "location": "格4(756,1320)",
+      "observation": "被捏的是有白扣的衬衫袖口，与藏蓝外套金扣分开，无字",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "静默收束成立"
+    }
+  ]
+}

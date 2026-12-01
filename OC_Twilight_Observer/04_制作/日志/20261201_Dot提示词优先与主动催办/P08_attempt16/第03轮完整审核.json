@@ -1,0 +1,88 @@
+{
+  "image_id": "DS20261126-01-P08",
+  "image_version": "v016",
+  "image_sha256": "8e50da1ee6acf7bb911670f6d0c47d02eca90266bbef03c2202bbc992ac102fd",
+  "batch_id": "DS20261126-01-P08-PRESENTATION-20261201A",
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id_type": "canonical_agent_path",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass",
+  "round": 3,
+  "focus": "continuity_regression",
+  "reviewer": "/root/w08_p08_v016_r3",
+  "context_id": "/root/w08_p08_v016_r3",
+  "context_evidence": {
+    "actual_creation_return": {
+      "task_name": "/root/w08_p08_v016_r3"
+    },
+    "fork_turns": "none"
+  },
+  "read_receipt": {
+    "tool": "view_image",
+    "full_image_view_calls": 1,
+    "observed_between": [
+      "2026-12-01T04:22:36Z",
+      "2026-12-01T04:22:42Z"
+    ],
+    "script_wall_seconds": 1.2,
+    "separate_tool_id": null,
+    "references_opened": []
+  },
+  "observations": [
+    "格1人物衣装相符，未央一手托纸袋、同臂夹衬衫，另一只手在外侧接袖；周荞双手在下方局部入镜。",
+    "格2恰两手，左边推衬衫、右边扶包；外袋手机独立。",
+    "格3周荞左去抬手挥别，另一手局部可见；未央背包在右侧回头，身后遮挡远侧手。裤/裙及鞋袜均可辨。",
+    "格4独自检查白袖扣，一手捏袖一手扶包，手机在外袋，无文字。",
+    "前三格十句逐字、标点、气泡尾及读序均吻合。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "对白是否漏字错人",
+      "location": "格1–4",
+      "observation": "前三格十句吻合，末格无字",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "无误读"
+    },
+    {
+      "question": "是否多手或手机成了手持物",
+      "location": "格2和4",
+      "observation": "两手分别独立连接袖口，手机静置外袋",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "收衣和检查袖口因果清晰"
+    },
+    {
+      "question": "岔路方向是否可读",
+      "location": "格3",
+      "observation": "周荞明确向左，未央在右路回身未迈步",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "道别与分路可读，未央步向由环境暗示"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-DS20261126-01-P08-v016-BRANCH_STEP",
+      "location": "格3",
+      "severity": "advisory",
+      "reader_impact": "未央未明确向右迈步；岔路构图足以读懂告别"
+    }
+  ]
+}
