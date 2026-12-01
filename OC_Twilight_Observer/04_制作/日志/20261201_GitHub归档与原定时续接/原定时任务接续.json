@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-01T12:39:24.985877+08:00",
+  "source_of_truth": "OC_Twilight_Observer/04_制作/漫画生产清单.json",
+  "source_anchor": "47a2fd27ace85522507d0a9d503ac3bff2551b4c",
+  "refresh_requirement": "每次先取codex/curated最新提交和两页最新事实；本文件是定向接续索引，非第二套生产清单",
+  "production_entry": "原有每小时持续创作未央漫画任务，勿用私聊或ZIP另派一轮",
+  "model_policy": "主Agent不生图。Dot先接续P07既有v018同版审核及P08既有v016归档，不因取不到现有原图而重生成；只有真实blocking且现行授权、五轮与20次预算允许时才用内置imagegen修复，不用官方付费API。",
+  "p07": {
+    "image_id": "DS20261126-01-P07",
+    "version": "v018",
+    "attempts_used": 18,
+    "maximum_attempts": 20,
+    "actual_generations_this_presentation": 2,
+    "maximum_presentation_generations": 5,
+    "repo_original": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/制作素材/20261201_两页修正/工作原图_待续审/DS20261126-01-P07_v018_模型原图.png",
+    "identity": {
+      "bytes": 2585240,
+      "sha256": "01229bd4ad6f7f0f2ec81a435e1b73bb250848378b6e80470617fd920c5e500f",
+      "mtime_ns": 1796092913327692500,
+      "host": "tcblame"
+    },
+    "known_full_pass_count": 1,
+    "full_pass_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_两页修正分镜重绘/DS20261126-01-P07/独立完整检查.json",
+    "full_prompt_and_references": "OC_Twilight_Observer/04_制作/日志/20261201_GitHub归档与原定时续接/DS20261126-01-P07_v018/完整可见实发输入与使用文件.json",
+    "approved_card": "OC_Twilight_Observer/04_制作/日志/20261201_两页修正分镜重绘/批准功能卡_DS20261126-01-P07.json",
+    "next_action": "从Git取现有P07 v018原始PNG并接续同版审核，累计18/20；已有一次独立完整pass，不重生成，不因云端不能访问主机路径停工。"
+  },
+  "p08": {
+    "image_id": "DS20261126-01-P08",
+    "version": "v016",
+    "attempts_used": 16,
+    "maximum_attempts": 20,
+    "actual_generations_this_presentation": 2,
+    "maximum_presentation_generations": 5,
+    "cloud_original": "comic_queue_sync/ds20261126_01/W08_P08_attempt16/P08_v016_模型原图.png",
+    "identity": {
+      "sha256": "8e50da1ee6acf7bb911670f6d0c47d02eca90266bbef03c2202bbc992ac102fd",
+      "bytes": 2500816,
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    "known_full_pass_count": 3,
+    "evidence_directory": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/P08_attempt16",
+    "next_action": "P08第16次v016已生成并同版三次完整pass；禁止重复生成。原Dot任务归档已有云端PNG，按真实工具日志补started_at/稳定调用关联等缺字段，再核正式门禁；旧第15次API缺陷用补证映射单列。",
+    "original_started_fields_missing": [
+      "started_at",
+      "prompt_sha256",
+      "prompt_use"
+    ],
+    "evidence_rule": "只能从真实工具日志补证，标明补证时间与原始出处；不得编造启动时刻，不覆盖原started/completed事件"
+  },
+  "historical_api_mapping": "OC_Twilight_Observer/04_制作/日志/20261201_GitHub归档与原定时续接/历史API实发路径补证映射.json",
+  "large_manifest_fallback": "连接器无法返回24MB清单正文时，从Git工作树/原始blob取得；先用此定向快照完成可执行审核与云原图归档，正式门禁仍对完整唯一清单运行。",
+  "other_scope": "不重审其余72页，不开4K、不写下一批DS，独立20:00写作保持暂停；17非页参考沿既有状态，无新增生成授权。"
+}
