@@ -1156,7 +1156,77 @@ def story_gate(data: dict, story_id: str, root: Path, *, final: bool = False) ->
     return errors
 
 
-def staged_work_order_errors(old, data, order, paths):
+def staged_working_originals(data, root, paths, orders):
+    """只认所属故事待审目录下、由暂存候选和真实完成回执共同指认的工作 PNG。"""
+    if not paths:
+        return {}, []
+
+    def staged_bytes(name):
+        if not isinstance(name, str) or not name or Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError("归档凭据路径无效")
+        return subprocess.check_output(["git", "show", ":" + name], cwd=root, stderr=subprocess.DEVNULL)
+
+    stories = {s["story_id"]: s for s in data["stories"]}
+    owners, errors = {}, []
+    for image in data["images"]:
+        candidate = image.get("work_order_candidate")
+        if not isinstance(candidate, dict) or candidate.get("release_eligible") is not False:
+            continue
+        iid, version = image["image_id"], candidate.get("version")
+        batch = image.get("review_batch") or {}
+        order = orders.get(batch.get("work_order_id"), {})
+        story = stories.get(image.get("story_id"), {})
+        source = Path(story.get("source_story") or "")
+        story_root = Path("OC_Twilight_Observer/02_故事")
+        if (iid not in order.get("image_ids", []) or not source.is_relative_to(story_root)
+                or ".." in source.parts or not version):
+            continue
+        materials = source.parent / "制作素材"
+        for path in paths:
+            target = Path(path)
+            if (not target.is_relative_to(materials) or not target.parent.name.startswith("工作原图_待")
+                    or target.name != f"{iid}_{version}_模型原图.png"):
+                continue
+            evidence = candidate.get("evidence")
+            try:
+                receipt = json.loads(staged_bytes(evidence))
+                event, repair = receipt["tool_return"], receipt["repair_record"]
+                if not isinstance(event, dict) or not isinstance(repair, dict):
+                    raise ValueError("工具终态或返修记录无效")
+                if (repair not in image.get("dot_repairs", []) or repair.get("image_id") != iid
+                        or (repair.get("action"), repair.get("target")) != ("repaired", "image")
+                        or repair.get("batch_id") != batch.get("batch_id") or repair.get("tool_receipt") != evidence
+                        or (repair.get("output_version"), repair.get("output_sha256")) != (version, candidate.get("sha256"))):
+                    raise ValueError("返修凭据未绑定本图位的真实处理记录")
+                identity = ("bytes", "sha256", "git_blob")
+                started = review_time(event.get("started_at"))
+                completed = review_time(event.get("completed_at"))
+                if (not started or not completed or completed < started or not event.get("tool")
+                        or type(event.get("attempt")) is not int or event["attempt"] < 1
+                        or event.get("state") != "completed" or event.get("has_image") is not True
+                        or event.get("target_id") != iid or event.get("budget_id") != iid
+                        or event.get("image_version") != version or event.get("review_batch_id") != batch.get("batch_id")
+                        or any(event.get(k) != candidate.get(k) for k in identity)):
+                    raise ValueError("工具完成回执与候选身份不一致")
+                ledger = staged_bytes(story["native_request_fact_source"])
+                rows = (json.loads(line) for line in ledger.splitlines() if line.strip())
+                binding = (*identity, "target_id", "budget_id", "attempt", "image_version",
+                           "review_batch_id", "started_at", "completed_at", "tool")
+                if not any(r.get("state") == "completed" and r.get("tool_receipt") == evidence
+                           and all(r.get(k) == event[k] for k in binding) for r in rows):
+                    raise ValueError("未找到对应真实工具终态的暂存调用账本")
+                raw = staged_bytes(path)
+                blob = subprocess.check_output(["git", "rev-parse", ":" + path], cwd=root, text=True).strip()
+                if (not raw.startswith(b"\x89PNG\r\n\x1a\n") or blob != candidate.get("git_blob")
+                        or len(raw) != candidate.get("bytes") or hashlib.sha256(raw).hexdigest() != candidate.get("sha256")):
+                    raise ValueError("暂存 PNG 与候选原图的 Git blob、字节数或 SHA-256 不符")
+                owners[path] = iid
+            except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                errors.append(f"{path}: 工作原图归档失败：{exc}")
+    return owners, errors
+
+
+def staged_work_order_errors(old, data, order, paths, working_originals):
     """仅当本次审核、像素和轮次改动均属于指定工单时，才可缩小提示词核验范围。"""
     if not old:
         return ["首份清单没有已提交的工单范围基线，请使用全库暂存门禁"]
@@ -1195,6 +1265,7 @@ def staged_work_order_errors(old, data, order, paths):
     if any(old.get(k) != data.get(k) for k in ("review_policy", "daily_production_policy", "runtime_limits")):
         errors.append("暂存改变了审核、预算或逐次归档策略，请使用全库门禁")
     owned_paths = {i.get("path") for i in data["images"] if i["image_id"] in scope}
+    owned_paths.update(p for p, iid in working_originals.items() if iid in scope)
     if any(Path(p).suffix.lower() in IMAGE_SUFFIXES and p not in owned_paths for p in paths):
         errors.append("本次图片改动超出指定工单，请使用全库门禁")
     return errors
@@ -1214,6 +1285,9 @@ def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
     orders, registry_errors = work_order_registry(workflow, images, root, staged=True)
     if registry_errors:
         return registry_errors
+    # 指向正式图位的路径始终进入完整提交门禁，不能由工作归档代替。
+    originals, archive_errors = staged_working_originals(data, root, set(image_paths) - registered.keys(), orders)
+    errors.extend(archive_errors)
     if work_order is not None and work_order not in orders:
         errors.append("找不到指定增量工单")
     if manifest_path in paths or image_paths or work_order is not None:
@@ -1232,7 +1306,7 @@ def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
     if work_order in orders:
         changes = subprocess.check_output(["git", "diff", "--cached", "--no-renames", "--name-only", "-z"], cwd=root)
         changed = {p.decode() for p in changes.split(b"\0") if p}
-        errors.extend(staged_work_order_errors(old, data, orders[work_order], changed))
+        errors.extend(staged_work_order_errors(old, data, orders[work_order], changed, originals))
     old_workflow = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     if old_workflow.get("cycle_id") != workflow.get("cycle_id"):
         old_workflow = {}
@@ -1319,6 +1393,8 @@ def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
                 errors.append("本次图片暂存范围必须等于整轮达标图集合")
     for path in paths:
         if Path(path).suffix.lower() not in IMAGE_SUFFIXES:
+            continue
+        if path in originals:
             continue
         image = registered.get(path)
         if not image:

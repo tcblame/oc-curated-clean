@@ -1124,6 +1124,80 @@ class GateTests(unittest.TestCase):
         self.image["dot_reviews"][0]["batch_round_id"] = "old-wave"
         self.assertTrue(self.order_gate("repair", "page")[0])
 
+    def test_staged_working_original_requires_owned_path_index_and_completed_call(self):
+        self.incremental_pair()
+        story = self.data["stories"][0]
+        materials = Path("OC_Twilight_Observer/02_故事/fixture/制作素材")
+        story.update(source_story=str(materials.parent / "故事正文.md"), native_request_fact_source="ledger.jsonl")
+        target = materials / "本轮/工作原图_待续审/page_v003_模型原图.png"
+        manifest = gate.MANIFEST.relative_to(gate.ROOT)
+
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=self.root, stderr=subprocess.DEVNULL)
+
+        def stage_json(path, record):
+            path = Path(path)
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / path).write_text(json.dumps(record))
+            git("add", "--", path)
+
+        git("init", "-q")
+        stage_json(manifest, self.data)
+        git("add", "--", "order.json")
+        git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "baseline")
+        raw = b"\x89PNG\r\n\x1a\nfixture payload"
+        (self.root / target).parent.mkdir(parents=True)
+        (self.root / target).write_bytes(raw)
+        git("add", "--", target)
+        blob = git("rev-parse", f":{target}").decode().strip()
+        digest = hashlib.sha256(raw).hexdigest()
+        batch_id = self.image["review_batch"]["batch_id"]
+        candidate = {"version": "v003", "bytes": len(raw), "sha256": digest, "git_blob": blob,
+                     "release_eligible": False, "evidence": "receipt.json"}
+        self.image["work_order_candidate"] = candidate
+        fix = {"image_id": "page", "batch_id": batch_id, "action": "repaired", "target": "image",
+               "tool_receipt": "receipt.json", "output_version": "v003", "output_sha256": digest}
+        self.image["dot_repairs"].append(fix)
+        event = {"target_id": "page", "budget_id": "page", "review_batch_id": batch_id, "image_version": "v003",
+                 "tool": "image_gen.imagegen", "attempt": 3, "has_image": True, "state": "completed",
+                 "started_at": "2026-12-01T13:20:54Z", "completed_at": "2026-12-01T13:22:45Z",
+                 "bytes": len(raw), "sha256": digest, "git_blob": blob}
+        receipt = {"tool_return": event, "repair_record": fix}
+        ledger = {**event, "tool_receipt": "receipt.json"}
+        stage_json(manifest, self.data)
+        stage_json("receipt.json", receipt)
+        stage_json("ledger.jsonl", ledger)
+
+        def errors():
+            return gate.staged_gate(self.data, self.root, work_order="reader")
+
+        self.assertEqual(errors(), [])
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+        self.assertTrue(gate.image_record_errors(self.data, self.image))
+        for field, value in (("state", "started"), ("target_id", "second"), ("image_version", "v004"),
+                             ("sha256", "wrong"), ("git_blob", "wrong"), ("bytes", len(raw) + 1)):
+            with self.subTest(receipt_field=field):
+                stage_json("receipt.json", dict(receipt, tool_return={**event, field: value}))
+                self.assertTrue(errors())
+        stage_json("receipt.json", receipt)
+        stage_json("ledger.jsonl", {**ledger, "state": "started"})
+        self.assertTrue(errors())
+        stage_json("ledger.jsonl", ledger)
+        (self.root / target).write_bytes(raw + b"wrong staged bytes")
+        git("add", "--", target)
+        (self.root / target).write_bytes(raw)
+        self.assertTrue(errors())
+        git("add", "--", target)
+        for wrong in (materials.parent / "AI同意" / target.name,
+                      Path("OC_Twilight_Observer/02_故事/other/制作素材/本轮/工作原图_待续审") / target.name):
+            (self.root / wrong).parent.mkdir(parents=True)
+            (self.root / wrong).write_bytes(raw)
+            git("add", "--", wrong)
+            self.assertTrue(errors())
+            git("rm", "--cached", "--", wrong)
+        git("add", "--", self.image["path"])
+        self.assertTrue(errors())
+
     def test_incremental_closure_and_staging_use_the_actual_image_owner(self):
         _, order, records = self.incremental_pair()
         manifest = self.root / gate.MANIFEST.relative_to(gate.ROOT)
