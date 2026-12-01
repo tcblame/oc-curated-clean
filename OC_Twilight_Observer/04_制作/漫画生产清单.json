@@ -13,22 +13,23 @@
     "stories": {
       "time": null,
       "count": 10,
-      "status": "independent_20:00_paused_and_chained_after_review_config_readback_verified",
+      "status": "PAUSED",
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-stories/automation.toml",
       "first_run_verified": false,
       "previous_independent_time": "20:00",
-      "trigger": "all_active_batch_stories_pass_final",
+      "trigger": null,
       "orchestrator_config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
       "previous_observed_task_row": "未央每日十篇故事与分镜今天 20时每天 20:00",
       "previous_runtime_registration_verified": true,
       "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot五轮后提交与复核后写作配置核验_20261125.json",
       "runtime_registration_verified": false,
-      "configuration_readback_verified": true
+      "configuration_readback_verified": true,
+      "previous_trigger": "all_active_batch_stories_pass_final"
     },
     "main_review": {
       "time": "09:00",
       "coverage": "prompt_archive_actual_progress_and_targeted_dot_followup",
-      "status": "ACTIVE_prompt_first_saved_and_scheduler_readback_verified",
+      "status": "PAUSED",
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
       "first_run_verified": false,
       "approval_policy": "read_current_evidence_and_send_once_if_idle",
@@ -41,11 +42,11 @@
       ],
       "previous_observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
       "previous_runtime_registration_verified": true,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/主巡检配置与调度回读.json",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot任务文档化/主巡检暂停回读.json",
       "runtime_registration_verified": true,
       "configuration_readback_verified": true,
       "name": "未央漫画巡检与Dot催办",
-      "latest_scope": "巡检提示词与实际使用文件归档、核实真实进展并主动催动现有Dot；不默认生图/4K/下一批DS。",
+      "latest_scope": "用户限定原Dot任务只生图、审核迭代和提交；额外主巡检暂停。",
       "latest_update_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/本轮预检.json",
       "policy_before_20261201_prompt_first": {
         "name": "未央复核后十篇故事与4K",
@@ -64,14 +65,14 @@
         "status": "review_then_stories_09:00_config_readback_verified",
         "receipt_path": "OC_Twilight_Observer/04_制作/日志/五轮返修上限与终版三次通过配置核验_20261125.json"
       },
-      "next_run_local": "2026-12-02T09:00:00+08:00"
+      "next_run_local": null
     },
     "dot": {
       "name": "持续创作未央漫画",
       "frequency": "hourly",
-      "status": "hourly_enabled_prompt_first_saved_reopened_verified",
+      "status": "hourly_enabled_reads_task_document_saved_reopened_verified",
       "chat_messages_sent": 1,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/Dot原任务保存回读.json",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot任务文档化/Dot原任务保存回读.json",
       "observed_task_row": "持续创作未央漫画Your dot今天 12:43每小时",
       "mode": "batch_review_repair",
       "rereview_policy": {
@@ -3623,14 +3624,13 @@
         ]
       },
       "current_user_handoff": {
-        "handoff_id": "WEIYANG-20261126-DOT-RESUME-20261201",
-        "state": "actual_dot_p08_generated_pending_final_review_and_p07_file_delivery",
-        "path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot恢复交接.json",
-        "continue_with": "DS20261126-01-P08",
-        "do_not_duplicate": "DS20261126-01-P07-v018"
+        "state": "task_document_published_original_hourly_task_ready",
+        "path": "OC_Twilight_Observer/04_制作/Dot生图任务清单.md",
+        "source_of_tasks": "markdown_read_at_each_scheduled_run",
+        "no_private_dispatch": true
       },
       "previous_config_receipt_path": "OC_Twilight_Observer/04_制作/日志/五轮返修上限与终版三次通过配置核验_20261125.json",
-      "latest_config_verified_at": "2026-12-01T12:12:43.4643193+08:00",
+      "latest_config_verified_at": "2026-12-01T12:56:20.0310414+08:00",
       "latest_followup": {
         "marker": "OC-20261201-PROMPT-FIRST",
         "sent_at": "2026-12-01T12:17:51.9500106+08:00",
@@ -3649,7 +3649,13 @@
       },
       "task_document": "OC_Twilight_Observer/04_制作/Dot生图任务清单.md",
       "task_scope": "generate_review_iterate_commit_only",
-      "next_config_update": "generic_instruction_reads_latest_task_document"
+      "previous_user_handoff": {
+        "handoff_id": "WEIYANG-20261126-DOT-RESUME-20261201",
+        "state": "actual_dot_p08_generated_pending_final_review_and_p07_file_delivery",
+        "path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot恢复交接.json",
+        "continue_with": "DS20261126-01-P08",
+        "do_not_duplicate": "DS20261126-01-P07-v018"
+      }
     }
   },
   "quality_priority": true,
@@ -358893,7 +358899,8 @@
       "only_existing_dot_conversation": true,
       "do_not_duplicate_inflight": true,
       "runtime_state": "task_updates_and_message_pending_readback",
-      "latest_user_override": "2026-12-01：具体任务写Markdown；原定时任务只生图、审核迭代与提交；额外主巡检暂停；本轮配置结束停止桌面操作。"
+      "latest_user_override": "2026-12-01：具体任务写Markdown；原定时任务只生图、审核迭代与提交；额外主巡检暂停；本轮配置结束停止桌面操作。",
+      "scheduled_main_followup": "PAUSED_by_latest_user_scope"
     }
   },
   "daily_cycles": [
