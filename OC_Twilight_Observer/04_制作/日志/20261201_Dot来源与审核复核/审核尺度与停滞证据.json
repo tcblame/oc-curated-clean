@@ -1,0 +1,641 @@
+{
+  "schema": "dot.review-scale-and-stall-audit/v1",
+  "created_at": "2026-12-01T11:06:05.096027+08:00",
+  "reader": "/root/review_strictness",
+  "scope": {
+    "route": "非图片任务",
+    "image_reads": 0,
+    "model_calls": 0,
+    "sha256_recomputed": 0,
+    "session_jsonl_scanned": false,
+    "review_jsonl_used": "仅主复核问题分组中登记的旧审核报告",
+    "kb_used": false,
+    "production_or_configuration_files_modified": false,
+    "commit_by_child": false,
+    "only_added_file": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/审核尺度与停滞证据.json"
+  },
+  "source_snapshot": {
+    "commit": "267d1249",
+    "manifest": "OC_Twilight_Observer/04_制作/漫画生产清单.json",
+    "review_snapshot": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/当前逐页审核汇总.json",
+    "frozen_roster": "/mnt/c/Users/15875/.codex/visualizations/2026/11/30/01a22ae8-ca12-7771-949e-750ddb72c01b/74页重审_20261130/冻结74页清单.json",
+    "boundary": "74页通过是11/30基础稿重审快照；12/1用户重新打开P07/P08后，不再把旧74/74当当前两页已交付。父Agent随后修改队列与最低轮数字段，不属于本只读worker的生产修改。"
+  },
+  "judgment": {
+    "strictness": "旧审核确有把制作细节当硬门槛的情况，且足以影响放行。不能把全部停滞归为审核过严。",
+    "quality_comparison": "本地接手和Dot的版本、输入、运行环境与审核覆盖不同；70不改图说明评判门槛与执行一致性问题，不能推出任何一方生成质量更好。",
+    "current_policy": "reader-impact-v1的书面要求已对准阅读影响；70页不改即可通过说明它产生了实际放行效果，但同版尺度分歧和之后用户指出的手部问题说明执行仍需校准。",
+    "latest_stall": "最近无新图有明确的跨阶段交接/门禁原因；连续小时回执反驳这一时窗完全未唤醒的说法。交接已发布仍不等于Dot实际读取或生图。"
+  },
+  "verified_counts": {
+    "pages_unique": 74,
+    "delivered_review_passes_in_snapshot": 74,
+    "same_version_and_sha_as_frozen": 70,
+    "changed_page_positions": 4,
+    "changed_image_ids": [
+      "DS20261126-02-P03",
+      "DS20261126-05-P06",
+      "DS20261126-08-P02",
+      "DS20261126-09-P06"
+    ],
+    "actual_new_builtin_calls_during_rereview": 6,
+    "same_final_version_three_distinct_context_full_pass_metadata": 74,
+    "same_current_version_main_full_pass_metadata": 74,
+    "same_pixel_pages_with_exact_old_fail_or_uncertain_lower_bound": 58,
+    "lower_bound_page_ids": [
+      "DS20261126-01-P02",
+      "DS20261126-01-P04",
+      "DS20261126-01-P05",
+      "DS20261126-01-P06",
+      "DS20261126-01-P07",
+      "DS20261126-01-P09",
+      "DS20261126-02-P02",
+      "DS20261126-02-P04",
+      "DS20261126-02-P05",
+      "DS20261126-02-P06",
+      "DS20261126-03-P01",
+      "DS20261126-03-P02",
+      "DS20261126-03-P03",
+      "DS20261126-03-P04",
+      "DS20261126-03-P05",
+      "DS20261126-03-P06",
+      "DS20261126-03-P07",
+      "DS20261126-03-P08",
+      "DS20261126-04-P01",
+      "DS20261126-04-P02",
+      "DS20261126-04-P03",
+      "DS20261126-04-P04",
+      "DS20261126-04-P05",
+      "DS20261126-04-P06",
+      "DS20261126-05-P01",
+      "DS20261126-05-P02",
+      "DS20261126-05-P03",
+      "DS20261126-05-P04",
+      "DS20261126-05-P05",
+      "DS20261126-06-P02",
+      "DS20261126-06-P03",
+      "DS20261126-06-P05",
+      "DS20261126-06-P06",
+      "DS20261126-06-P07",
+      "DS20261126-06-P08",
+      "DS20261126-07-P01",
+      "DS20261126-07-P02",
+      "DS20261126-07-P03",
+      "DS20261126-07-P04",
+      "DS20261126-07-P05",
+      "DS20261126-07-P06",
+      "DS20261126-08-P03",
+      "DS20261126-08-P04",
+      "DS20261126-08-P05",
+      "DS20261126-08-P06",
+      "DS20261126-08-P07",
+      "DS20261126-08-P08",
+      "DS20261126-08-P10",
+      "DS20261126-09-P01",
+      "DS20261126-09-P04",
+      "DS20261126-09-P05",
+      "DS20261126-09-P07",
+      "DS20261126-09-P08",
+      "DS20261126-10-P01",
+      "DS20261126-10-P02",
+      "DS20261126-10-P03",
+      "DS20261126-10-P04",
+      "DS20261126-10-P06"
+    ],
+    "lower_bound_raw_review_files_read": 24,
+    "count_limits": [
+      "70为图位/版本身份数，不是独立缺陷数，也不是Dot产图数。",
+      "58只统计已登记同版来源中version+SHA完全相等的旧fail/uncertain，是可核下界；没有假定其余12页都曾被错误阻断。",
+      "4为换图位数；6为真实内置调用数，洗衣P06用了3次。12/1的API试修与P07新图不计入此6次。",
+      "原2249条待核旧问题覆盖多版本且含重复历史，不是2249个现存错误。",
+      "本审计重核记录和身份引用，不重新看图或重新判像素。"
+    ]
+  },
+  "before_after_same_pixels_examples": [
+    {
+      "image_id": "DS20261126-01-P02",
+      "topic": "精确踮脚姿势被当硬门槛",
+      "issue_id": "DS20261126-01-P02-v009-20261130-R06-01",
+      "version": "v009",
+      "sha256": "93b5c7f51a7de63e5f8b1db202461178840f3ae44c3bc49b012704bb41e0b224",
+      "same_version_and_sha_verified": true,
+      "old": {
+        "outcome": "fail",
+        "severity_field": "旧报告未使用severity枚举；issues被计入fail，属于当时实际阻断，不伪称旧字段显式blocking",
+        "location": "P3 周荞双脚 [323,1319,479,1515]",
+        "observation": "左侧灰帆布鞋的鞋底近水平，整底贴地；右侧灰帆布鞋虽抬跟，但鞋尖和自身投影之间仍有一条可见地砖空隙，整只脚离地。",
+        "expected": "双脚完整入镜，并明确画出一只脚前掌触地、后跟抬起。",
+        "evidence": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R06/DS20261126-01-P02_审核.json",
+          "json_pointer": "/issues",
+          "line": 104
+        }
+      },
+      "new": {
+        "outcome": "pass",
+        "reassessment_severity": "advisory",
+        "reader_impact": "脚跟是否抬起不承担关键因果，不影响识别人、物及查看行为。",
+        "evidence": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-01-P02_v009_复核01.json",
+          "json_pointer": "/legacy_issue_assessments",
+          "line": 99
+        },
+        "active_mapping": {
+          "source": "267d1249:OC_Twilight_Observer/04_制作/漫画生产清单.json",
+          "issue_id": "DS20261126-01-P02-v009-20261130-R06-01",
+          "field": "issues[].reassessments.DS20261126-01-P02"
+        }
+      },
+      "interpretation": "判断门槛发生变化；不能把此项解释成改图修复，也不能据此评价生图执行方优劣。",
+      "evidence_limit": "原MAIN-CHECK-10组描述曾错落到衣物状态；此处采用后续语义case 0004及同次P3实际观察，不用错组结论证明鞋掌落点。新结论是此细节非关键，不是声称踮脚像素正确。"
+    },
+    {
+      "image_id": "DS20261126-01-P06",
+      "topic": "说话人可辨仍要求气泡尾贴脸",
+      "issue_id": "DS20261126-01-P06-v014-20261130-R06-01",
+      "version": "v014",
+      "sha256": "6f04ccf9028ffc0ce4f3d83ac4cc884b46f4348c487eaafb2ea8ae5fb3b1c276",
+      "same_version_and_sha_verified": true,
+      "old": {
+        "outcome": "fail",
+        "severity_field": "旧报告未使用severity枚举；issues被计入fail，属于当时实际阻断，不伪称旧字段显式blocking",
+        "location": "P4 末泡上沿约 (956, 1269)；周荞脸约 (843, 1171)",
+        "observation": "尾尖停在周荞前臂外缘，未在可见面部一侧。即使可从对白推断说话人，尾尖仍未满足规定落点。",
+        "expected": "末句气泡短尾落在周荞脸侧，清楚指向其面部。",
+        "evidence": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-SHIRT-R06/DS20261126-01-P06_审核.json",
+          "json_pointer": "/issues",
+          "line": 109
+        }
+      },
+      "new": {
+        "outcome": "pass",
+        "reassessment_severity": "advisory",
+        "reader_impact": "原项具体约束：末句气泡短尾落在周荞脸侧，清楚指向其面部。；本次同版实际完整主复核在该对象组未见原疑点，实际所见：第3格两句提醒归属何姐、末句归属黑发女孩；第4格首句归属后方的何姐，后续气泡依次归属周荞、黑发女孩、周荞。；阅读影响：说话人可辨，没有尾尖指向引起的实质混淆。。此为当版依据的重新分级，不声称原像素已被返修。",
+        "evidence": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-01-P06_v014.json",
+          "json_pointer": "/legacy_issue_assessments",
+          "line": 105
+        },
+        "active_mapping": {
+          "source": "267d1249:OC_Twilight_Observer/04_制作/漫画生产清单.json",
+          "issue_id": "DS20261126-01-P06-v014-20261130-R06-01",
+          "field": "issues[].reassessments.DS20261126-01-P06"
+        }
+      },
+      "interpretation": "判断门槛发生变化；不能把此项解释成改图修复，也不能据此评价生图执行方优劣。"
+    },
+    {
+      "image_id": "DS20261126-09-P04",
+      "topic": "等价单双引号曾触发失败",
+      "issue_id": "DS20261126-09-P04-v019-20261130-R06-02",
+      "version": "v019",
+      "sha256": "932a25064ac35b62709488b29006ab2ebb4646cdf457f36262fe7940731d169e",
+      "same_version_and_sha_verified": true,
+      "old": {
+        "outcome": "fail",
+        "severity_field": "旧报告未使用severity枚举；issues被计入fail，属于当时实际阻断，不伪称旧字段显式blocking",
+        "location": "P3第4泡第2、3行的「我写」后与「擦了」后",
+        "observation": "「我写」后是弯双引号“，「擦了」后是弯双引号”，随后是逗号。",
+        "expected": "逐字保留「我写‘黑板已经被擦了’，」中的弯单引号。",
+        "evidence": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/WB-20261130-NEXT-DAY-R06/DS20261126-09-P04_审核.json",
+          "json_pointer": "/issues",
+          "line": 60
+        }
+      },
+      "new": {
+        "outcome": "pass",
+        "reassessment_severity": "advisory",
+        "reader_impact": "本条原约束为「逐字保留「我写‘黑板已经被擦了’，」中的弯单引号。」。当前同版实际组观察为「按气泡位置可读出第3格的附记问答和第4格的垃圾桶提醒，顺序与说话人清楚。」；实际阅读影响为「不改变对话含义。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+        "evidence": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-09-P04_v019.json",
+          "json_pointer": "/legacy_issue_assessments",
+          "line": 107
+        },
+        "active_mapping": {
+          "source": "267d1249:OC_Twilight_Observer/04_制作/漫画生产清单.json",
+          "issue_id": "DS20261126-09-P04-v019-20261130-R06-02",
+          "field": "issues[].reassessments.DS20261126-09-P04"
+        }
+      },
+      "interpretation": "判断门槛发生变化；不能把此项解释成改图修复，也不能据此评价生图执行方优劣。",
+      "evidence_limit": "原报告的expected要求单引号，但所核证据未提供用户专门点名该引号形态不可错的原话；现行政策允许等价引号。新报告的文字转写可能规范化标点，不据此宣称实际像素已经改变。"
+    }
+  ],
+  "reader_impact_policy_internal_disputes": [
+    {
+      "image_id": "DS20261126-03-P03",
+      "issue_id": "READERIMPACT-DS20261126-03-P03-R01-01",
+      "version": "v008",
+      "sha256": "d1b17e0834a2aaf35e77faf89a5e20f13b53c79957eab6d88cafab0d36d28a93",
+      "old_explicit_severity": "blocking",
+      "old_observation": "按正常左至右读序，画面顺序是未央说“还是店里吃吧。都盛出来了，别折腾。”，接着张姐说“行，本来也是要给自己留的。热热得了，我再给你们扔几片青菜。”，最后才是短发朋友说“盖子留着明天用。”",
+      "old_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-03-P03.json",
+        "json_pointer": "/issues/0",
+        "line": 36
+      },
+      "new_severity": "advisory",
+      "new_outcome": "pass",
+      "reader_impact": "原失败具体疑点：对白气泡顺序应让未央先提出留店吃，短发朋友再说盖子留到明天，张姐最后回应并说明加菜。；后续同版实际完整检查记录：未央先提议店里吃，张姐说“行”并说明加菜，短发朋友随后说“盖子留着明天用”；尾巴分别指向对应人物，朋友的后一句可读作补充建议。；阅读影响：没有认错说话人或造成回应因果倒置。。保留原fail，不计作通过，不声称改过像素。",
+      "new_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第05轮/DS20261126-03-P03.json",
+        "json_pointer": "/challenge_checks",
+        "line": 47
+      },
+      "disposition_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/逐项重分级决定.json",
+        "json_pointer": "/blocking_reassessments/DS20261126-03-P03/1/READERIMPACT-DS20261126-03-P03-R01-01"
+      }
+    },
+    {
+      "image_id": "DS20261126-05-P02",
+      "issue_id": "READERIMPACT-DS20261126-05-P02-R03-01",
+      "version": "v007",
+      "sha256": "a23a1bfdd934531033a7273d7b24a08c81b43c82abf5ee4afd1cf25f8b8f771a",
+      "old_explicit_severity": "blocking",
+      "old_observation": "第3格台词按功能卡属于周韵，但实际说话者呈现为灰紫短波波头、粉紫外套和灰蓝裤；给定的周韵形象是乌黑靠后低马尾、浅藕色外套和灰蓝长裤。第3格坐着的人又与第4格进门的灰紫短发朋友外观相近，但衣装不同。",
+      "old_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第03轮/DS20261126-05-P02.json",
+        "json_pointer": "/issues/0",
+        "line": 36
+      },
+      "new_severity": "advisory",
+      "new_outcome": "pass",
+      "reader_impact": "主要衣装、位置及气泡已能区分周韵和进门朋友；不以局部被遮住的发尾推成重复入场",
+      "new_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第07轮/DS20261126-05-P02.json",
+        "json_pointer": "/challenge_checks",
+        "line": 37
+      },
+      "disposition_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/逐项重分级决定.json",
+        "json_pointer": "/blocking_reassessments/DS20261126-05-P02/3/READERIMPACT-DS20261126-05-P02-R03-01"
+      }
+    },
+    {
+      "image_id": "DS20261126-03-P08",
+      "issue_id": "READERIMPACT-DS20261126-03-P08-R03-01",
+      "version": "v008",
+      "sha256": "a923e881e5f39ea1dc3a6555de03a375eaaaf32b2a6b6ddde9a4c1c0268c2c53",
+      "old_explicit_severity": "blocking",
+      "old_observation": "招牌末字看起来是“纯”，店名读作“张姐馄纯”。",
+      "old_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第03轮/DS20261126-03-P08.json",
+        "json_pointer": "/issues/0",
+        "line": 31
+      },
+      "new_severity": "advisory",
+      "new_outcome": "pass",
+      "reader_impact": "小招牌末字笔画疑点不改变张姐馄饨店的地点及告别情节，不把非剧情关键小字当整体硬伤",
+      "new_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第07轮/DS20261126-03-P08.json",
+        "json_pointer": "/challenge_checks",
+        "line": 42
+      },
+      "disposition_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/逐项重分级决定.json",
+        "json_pointer": "/blocking_reassessments/DS20261126-03-P08/3/READERIMPACT-DS20261126-03-P08-R03-01"
+      }
+    }
+  ],
+  "real_hard_errors_requiring_new_images": [
+    {
+      "image_id": "DS20261126-05-P06",
+      "old_version": "v008",
+      "old_issue": "P1显示48:13，P4显示48:07，画面呈现约48分钟的倒计时。故事正文说明未央启动新一轮快洗后屏幕显示27分钟，结尾也写27分钟正在往下走。",
+      "reader_impact": "读者会把当前洗涤误读为还剩约48分钟，与正文明确的27分钟洗涤时长及页末状态冲突。",
+      "old_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-05-P06.json",
+        "json_pointer": "/issues/0",
+        "line": 36
+      },
+      "delivered_version": "v011",
+      "fix_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/本轮真实硬伤修复核证.json"
+      }
+    },
+    {
+      "image_id": "DS20261126-09-P06",
+      "old_version": "v007",
+      "old_issue": "画面可见文字为「我为我聪明。」；所给原文是「因为我聪明。」画面少了「因」字。",
+      "reader_impact": "这句变成不通顺的表达，读者无法按原意理解程栗在解释带两包饼干的原因。",
+      "old_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第01轮/DS20261126-09-P06.json",
+        "json_pointer": "/issues/0",
+        "line": 36
+      },
+      "delivered_version": "v008",
+      "fix_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/本轮真实硬伤修复核证.json"
+      }
+    },
+    {
+      "image_id": "DS20261126-08-P02",
+      "old_version": "v013",
+      "old_issue": "手机显示麦克风、录音计时和“录音中”，明确呈现为正在录制；第2格则显示已有音频的播放界面，时间为07:26 / 10:29。",
+      "reader_impact": "读者会把开场误读为两人正在现场录制，而非未央播放已经传到手机的音频；第2格又突然切换成播放状态，造成关键音频状态矛盾。",
+      "old_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-08-P02.json",
+        "json_pointer": "/issues/0",
+        "line": 36
+      },
+      "delivered_version": "v014",
+      "fix_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/本轮真实硬伤修复核证.json"
+      }
+    },
+    {
+      "image_id": "DS20261126-02-P03",
+      "old_version": "v012",
+      "old_issue": "气泡尾端落向短发女孩一侧；给出的正文中，这句由差点撞上停步朋友的未央说，画面右侧长马尾女孩对应未央。",
+      "reader_impact": "读者会把“干嘛？”误认为短发女孩说的，因而误认停步后发问的人，和本段动作因果不符。",
+      "old_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第02轮/DS20261126-02-P03.json",
+        "json_pointer": "/issues/0",
+        "line": 36
+      },
+      "delivered_version": "v014",
+      "fix_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/独立主复核_v014.json"
+      }
+    }
+  ],
+  "six_actual_generation_facts": [
+    {
+      "image_id": "DS20261126-05-P06",
+      "attempt": 9,
+      "started_at": "2026-11-30T07:28:44.532005+00:00",
+      "terminal_state": "completed",
+      "tool": "OpenAI built-in imagegen",
+      "started": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/实发started.json",
+      "terminal": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/实发终态.json"
+    },
+    {
+      "image_id": "DS20261126-09-P06",
+      "attempt": 8,
+      "started_at": "2026-11-30T07:29:53.213661+00:00",
+      "terminal_state": "completed",
+      "tool": "OpenAI built-in imagegen",
+      "started": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-09-P06/实发started.json",
+      "terminal": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-09-P06/实发终态.json"
+    },
+    {
+      "image_id": "DS20261126-05-P06",
+      "attempt": 10,
+      "started_at": "2026-11-30T08:12:24.217010+00:00",
+      "terminal_state": "completed",
+      "tool": "OpenAI built-in imagegen",
+      "started": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/第1轮字形修复/实发started.json",
+      "terminal": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/第1轮字形修复/实发终态.json"
+    },
+    {
+      "image_id": "DS20261126-05-P06",
+      "attempt": 11,
+      "started_at": "2026-11-30T09:07:47.670480+00:00",
+      "terminal_state": "completed",
+      "tool": "OpenAI built-in imagegen",
+      "started": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/第2轮整泡重排/实发started.json",
+      "terminal": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/第2轮整泡重排/实发终态.json"
+    },
+    {
+      "image_id": "DS20261126-08-P02",
+      "attempt": 14,
+      "started_at": "2026-11-30T08:13:30.528248+00:00",
+      "terminal_state": "completed",
+      "tool": "OpenAI built-in imagegen",
+      "started": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第三处硬伤定向编辑/DS20261126-08-P02/实发started.json",
+      "terminal": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第三处硬伤定向编辑/DS20261126-08-P02/实发终态.json"
+    },
+    {
+      "image_id": "DS20261126-02-P03",
+      "attempt": 14,
+      "version": "v014",
+      "started_at": "2026-11-30T12:25:00.479Z",
+      "terminal_state": "succeeded_output_file_available",
+      "tool": "image_gen.imagegen",
+      "started": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/实发开始_v014.json",
+      "terminal": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/实发终态_v014.json"
+    }
+  ],
+  "missed_errors_and_user_authority": {
+    "feedback": {
+      "path": "OC_Twilight_Observer/04_制作/日志/20261130_前三篇用户反馈.json",
+      "json_pointer": "/用户原话",
+      "line": 6
+    },
+    "user_report": "用户在原74页AI通过后指出第一篇P07右下手不对、P08也有问题，第二篇P02左右及前三篇衣装背包问题。11/30明确“记录了就好”“先不做改动了”。",
+    "followup": {
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/用户纠正与缓存复核.md",
+      "line": 5
+    },
+    "what_is_supported": "存在漏检及局修归属判断不足：后续用户明确纠正多余手，不能把此类问题按非关键手性豁免。当前worker没有看图，不自行补充哪根手臂断连或逐图失败诊断。",
+    "pause_scope": "11/30暂停仅当时反馈后的改图；12/1两页试修与修正描述重绘经新授权恢复。其他页衣装/背包/方位仍只记录。停止此后本地付费API不等于全局暂停Dot。",
+    "latest_handoff": {
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot恢复交接.json"
+    },
+    "latest_checked_state": "P07 v018已有一次独立完整pass（非三确认、非主复核、不能放行），累计18/20；P08下一次16，当前15/20，尚未派发。恢复既有Dot内置队列，先P08，P07复用已有候选；拿不到P07原图就记素材不可读，不重画。交接回读待验证。"
+  },
+  "stall_time_windows_beijing": [
+    {
+      "window": "11/28 20:49至11/29 15:43",
+      "observation": "首轮66张整批审核到首返修间隔3分51秒；23:43与次日08:43均38张返修，后有39/40张进展。回执/预检迁移及Git历史缺失造成停顿，无法拆各自时长。",
+      "classification": [
+        "旧回执与预检环境",
+        "非未唤醒的充分证据"
+      ],
+      "evidence": {
+        "path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/续跑核验与Dot耗时分析.md",
+        "line": 25
+      }
+    },
+    {
+      "window": "11/29 23:43至11/30 08:43",
+      "observation": "65方案停用等次日正式描述（64页+1参考），11候选（4页+7参考）缺云端可读同版原PNG，折叠菜车v003请求无终态；各小时有实际检查回执。",
+      "classification": [
+        "五轮后停用规则",
+        "原图不可读/跨环境交接",
+        "unknown在途"
+      ],
+      "evidence": [
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/20261129_2343_小时回执.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/20261130_0043_小时回执.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/20261130_0843_小时回执.json"
+        }
+      ]
+    },
+    {
+      "window": "11/30 09:43至14:43",
+      "observation": "主Agent源机核83候选、正式次日描述与重绘继续；回执仍有布局行数、筷尖点盒沿等具体分镜要求触发fail。该时窗既有真实新图/审核，也有尺度偏严，不能叫完全不工作。",
+      "classification": [
+        "主Agent接手生产/审修",
+        "审核尺度仍待校准"
+      ],
+      "evidence": [
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/20261130_0943_小时回执.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/20261130_1443_小时回执.json"
+        }
+      ]
+    },
+    {
+      "window": "11/30 15:43至19:43",
+      "observation": "reader-impact首轮69/5、第二轮68/6；真实修四个图位。雨伞P03保留旧attempt13 unknown并隔离，其他73页继续确认和入库，不重发未知请求。",
+      "classification": [
+        "实际重审和真实硬伤修复",
+        "unknown请求限制单图"
+      ],
+      "evidence": [
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/20261130_1543_小时回执.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/20261130_1943_小时回执.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/雨伞P03旧请求终态核对与待续.json"
+        }
+      ]
+    },
+    {
+      "window": "11/30 20:21左右至21:43",
+      "observation": "用户明确允许保留旧unknown并独立发attempt14，气泡错说话人修复；21:43确认74页基础稿完成，但尚非用户验收或4K。",
+      "classification": [
+        "定点例外授权后恢复",
+        "无全局自动重置"
+      ],
+      "evidence": [
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/旧请求例外授权.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/20261130_2143_小时回执.json"
+        }
+      ]
+    },
+    {
+      "window": "11/30 22:43至12/1 09:43",
+      "observation": "连续12份小时回执均无新基础页，等待主任务按当版逐篇4K门禁/实际官方调用；未发现下一批开工。23:43清单取空、00:43 GitHub Fetch返回400大文件不可读，09:43可见Dot任务查询未找到主4K任务不能证明另管Codex任务不存在。",
+      "classification": [
+        "当前基础稿无待生成项",
+        "主任务4K阶段交接未完成",
+        "大清单读取失败"
+      ],
+      "evidence": [
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/20261130_2343_小时回执.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/20261201_0043_小时回执.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261130_十篇末页续修/20261201_0943_小时回执.json"
+        }
+      ]
+    },
+    {
+      "window": "12/1 10:43回执与其后的恢复交接",
+      "observation": "10:43回执核到P07/P08重新打开、旧局修候选不收录、修正分镜已提交，当时未见重绘started。随后本地P07完成v018一次检查；新用户要求停止本地后续付费图像调用并继续Dot内置。Git交接已发布，原Dot读取/执行仍待真实回执。",
+      "classification": [
+        "用户重开两页",
+        "局部停止付费路线",
+        "恢复Dot待回读"
+      ],
+      "evidence": [
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261201_两页修正分镜重绘/20261201_1043_小时回执.json"
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot恢复交接.json"
+        }
+      ]
+    }
+  ],
+  "wake_and_cap_limits": {
+    "hourly_receipts_in_reviewed_3_latest_folders": 35,
+    "notification_delivery": "所核35份11/29–12/1小时回执均send_status=accepted、delivery_status=unknown；其中33份有trigger_event_id。它们证明至少记录了持续唤醒/核对，不能证明消息正文已送达用户，也不能证明每小时生图。",
+    "twenty_cap": "没有证据表明最近整段停滞由所有图位20次耗尽导致；当前P07 18/20、P08 15/20都未耗尽。历史单图unknown保留计数，不外推全批额度。",
+    "five_cap": "65方案停用为当时明确限制；不代表现行五轮为最低，也不代表新标准已取消上限。"
+  },
+  "remaining_process_issues": [
+    {
+      "issue": "当前最低五轮字段与书面规则矛盾",
+      "audit_snapshot_values": {
+        "minimum_dot_review_repair_rounds_per_batch": 5,
+        "review_policy.minimum_review_repair_rounds": 5,
+        "schedule.dot.rereview_policy.minimum_review_repair_rounds": 5
+      },
+      "source": "267d1249:OC_Twilight_Observer/04_制作/漫画生产清单.json",
+      "actual_code": "reader-impact在review_errors不要求至少5轮；batch_gate以MIN_FINAL_PASSES=3判断完整确认。",
+      "code_evidence": [
+        {
+          "path": "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "line": 400
+        },
+        {
+          "path": "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "line": 948
+        }
+      ],
+      "subsequent_parent_action": "本审计后段已观察父Agent将三处同步0，max5和同版确认3保留；不改旧runtime验证快照。本worker未改。"
+    },
+    {
+      "issue": "旧schedule/runtime验证只能作历史，不是现行执行",
+      "evidence": {
+        "path": "OC_Twilight_Observer/04_制作/漫画生产清单.json",
+        "json_pointer": "/schedule/dot/status"
+      },
+      "observation": "schedule.dot status/runtime_validation仍指11/25单页试跑，minimum/required_rounds历史字段不能按当前循环事实使用；现行执行以小时回执和真实started/终态为准。"
+    },
+    {
+      "issue": "用户重开的两页在唯一清单仍是旧通过版",
+      "snapshot": "P07 v016与P08 v014仍state=reader_impact_approved_committed，旧policy_reassessment=existing_pixels_only，Dot恢复交接是独立文件；batch_scope会把已发布且completed的两页排除due。",
+      "why_material": "即使小时唤醒正常，仅推送交接也可能只继续回报“无新图”，因为当前队列没反映重开。",
+      "code_evidence": {
+        "path": "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+        "line": 680
+      },
+      "subsequent_parent_action": "父Agent已告知将精确重开两页并追加正常W08，保留W07和调用。该修正的实际门禁与提交由父Agent核验，不在本原始审计快照伪写已通过。"
+    },
+    {
+      "issue": "旧issue状态与重分级元数据易混读",
+      "observation": "旧问题status=open继续原样保留，同时active reassessments为advisory；部分已采纳条目仍带candidate_only/conditional_on旧候选标记。应读取按当前版本生效的完整分级而非看到open就返修，也不能只看candidate词就断言未采纳。",
+      "limits": "当前代码用绑定当版读图的advisory分级放行；这是记录可读性问题，本审计不把它升级为已证明的运行阻断。"
+    }
+  ],
+  "p08_batch_recovery_code_review": {
+    "minimum_zero_semantics": "0表示不要求最低返修轮数，符合已确认尺度；仍须同版三次完整通过，max5不变。",
+    "old_w07": "在原始快照W07 closed_at=2026-11-30T13:04:47.763208+00:00，唯一成员02-P03 v014已完成；17 blocked均非页参考。旧attempt13 unknown保留，但不是当前P08全局阻断。",
+    "hold": "review_policy.reader_impact_rereview.status=complete；reader_impact_rereview_gate直接放行该政策hold。",
+    "action": [
+      "先把本次用户重开的P07/P08当前候选、展示描述与当版状态正式同步唯一清单；旧只读重审批次及policy_reassessment存历史，不能拿existing_pixels_only分支返修。",
+      "沿用原cycle_id、budget_id、调用累计和原展示方案轮次；既有W07已闭，使用正常下一整轮W08，不用只适配旧W05的追加整批续接轮.py。",
+      "members纳入具备条件的两页，其他已入库72页保持通过；17参考逐项保留有据blocked，不能丢掉也无需为续两页强制重新生成参考。",
+      "P07原图不可读则明确阻塞并先做P08；缺少当前原图不产生审核通过。新输入需在当版实读后处置旧问题，不跨版照搬旧通过。",
+      "依次核batch plan/review/repair/rereview/submit及逐次prompt-plan；没有实际started/终态不报告Dot已经生成。"
+    ],
+    "limits": "这是源码与现有数据的静态分析；未运行会重验原图摘要的生产门禁，未写清单、未制造新轮次或回执。"
+  },
+  "recommendations": [
+    "保留reader-impact-v1、同版三确认、五轮上限与20次累计；不新增一次全面放宽。",
+    "小问题直接advisory，阻断必须指出实际误读或用户不可错项；有争议先以同版具体证据复核，不直接改图。",
+    "必要肢体检查逐角色从肩—肘—腕—掌核归属和持物，再看自然叙事；合理遮挡不当断肢，明确多余肢体也不当非关键手性。",
+    "将可执行恢复包控制为当前两页、明确动作/参考/剩余额度/下一检查；保证Dot可读取源图或按不可读规则接续。",
+    "用原Dot新一次真实自然运行核验新提示词和队列效果；把唤醒、接收交接、实际生图、审核放行、用户接受分开记录。"
+  ],
+  "limitations": [
+    "没有读取任何图片；本报告是文字证据审计，不是新的盲审或用户验收。",
+    "没有扫描全部会话JSONL、查询运行中的远程Dot环境或重发消息。",
+    "没有同条件A/B实验，无法从产量或通过数裁定Dot与本地哪方生成效果更好。",
+    "74/70/4/6统计界定在11/30已归档基础稿；两页后续重新打开后的候选不混入该分母。",
+    "未把accepted、Git推送、旧schedule.status或交接文件存在当作模型执行或消息已送达。"
+  ]
+}
