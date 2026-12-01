@@ -2,7 +2,7 @@
 
 这份文档可以单独转发给需要使用本项目 BOFT 生图工具的人。它包含接口用法、项目工具、代理配置、参考图规则，以及本次实际调用中验证过的限制和解决办法。
 
-文档不包含 API Key。Key 只能放在本机被 Git 忽略的 `生图.env` 中。
+文档不包含 API Key。Key 只能放在本机被 Git 忽略的 `.env.private/.env.local` 中。
 
 ## 先记住三条
 
@@ -33,7 +33,7 @@ BOFT 工具不是项目默认供应商。项目默认的 AI-PAI 路线仍由其�
 - 默认值：[../视觉生产策略.py](../视觉生产策略.py)
 - 单元测试：[测试/test_BOFT直连生图.py](./测试/test_BOFT直连生图.py)
 
-实际凭据文件是同目录的 `生图.env`，已经被 `.gitignore` 忽略，不应分享或提交。
+实际凭据文件是仓库根目录的 `.env.private/.env.local`，已经被 `.gitignore` 忽略，不应分享或提交。
 
 Linux/WSL 固定使用项目解释器：
 
@@ -43,7 +43,7 @@ Linux/WSL 固定使用项目解释器：
 
 ## 配置
 
-把 `生图.env.example` 复制为同目录的 `生图.env`，填写自己的 Key：
+将 `生图.env.example` 的格式用于仓库根目录 `.env.private/.env.local`，只在这一份文件填写自己的 Key：
 
 ```dotenv
 BOFT_API_KEY=在本机填写
@@ -70,7 +70,7 @@ PROXY_URL=http://host.docker.internal:7897
   --size 3840x2160 \
   --quality high \
   --output '临时文件/boft/三视图.png' \
-  --env '/home/tcbl/oc/OC_Twilight_Observer/04_制作/工具/自助生图/生图.env'
+  --env '/home/tcbl/oc/.env.private/.env.local'
 ```
 
 ### 带参考图的编辑/生成
@@ -88,7 +88,7 @@ PROXY_URL=http://host.docker.internal:7897
   --resolution 4K \
   --channel boft-4k \
   --output '临时文件/boft/角色三视图.png' \
-  --env '/home/tcbl/oc/OC_Twilight_Observer/04_制作/工具/自助生图/生图.env'
+  --env '/home/tcbl/oc/.env.private/.env.local'
 ```
 
 `--resolution 4K` 在这里主要用于渠道标记和参数校验；当 `--size` 是显式像素格式时，工具会按文档移除 `resolution` 字段，真正控制尺寸的是 `size=3840x2160`。
@@ -253,7 +253,7 @@ image           = 辅助参考图
 - 每次生成都要保存提示词、模型原图和脱敏回执。
 - 回执记录模型、地址、代理、参数、参考图职责、实际尺寸和 SHA-256，但不记录 Key。
 - 参考图原图、模型原图、诊断裁切和最终交付图要分别标明用途。
-- 不要把 `生图.env`、API Key、临时 URL 或带鉴权的请求复制给朋友。
+- 不要把 `.env.private/.env.local`、API Key、临时 URL 或带鉴权的请求复制给朋友。
 - 分享给朋友时，分享本文件、`BOFT图片API.md`、`BOFT直连生图.py` 和 `生图.env.example` 即可。
 
 ## 官方资料入口

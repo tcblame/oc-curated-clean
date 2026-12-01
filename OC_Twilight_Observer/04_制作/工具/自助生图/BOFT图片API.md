@@ -4,7 +4,7 @@
 
 ## 认证与地址
 
-凭据只放在同目录、已被 Git 忽略的 `生图.env`：
+凭据只放在仓库根目录、已被 Git 忽略的 `.env.private/.env.local`：
 
 ```dotenv
 BOFT_API_KEY=在本机填写当前有效 Key
@@ -16,7 +16,7 @@ PROXY_URL=http://host.docker.internal:7897
 
 Key 可直接轮换，不需要改脚本。脚本不会把 Key 写入输出、请求摘要、日志或 Prompt；示例文件只保留空值。
 
-脚本默认通过 `http://host.docker.internal:7897` 使用 Windows 主机代理，并把它同时用于 HTTP 和 HTTPS 请求；只有同目录的 `生图.env` 明确提供其他 `PROXY_URL` 时才替换默认值。脚本关闭系统环境代理的自动继承，避免请求路线漂移。
+脚本默认通过 `http://host.docker.internal:7897` 使用 Windows 主机代理，并把它同时用于 HTTP 和 HTTPS 请求；只有仓库根目录的 `.env.private/.env.local` 明确提供其他 `PROXY_URL` 时才替换默认值。脚本关闭系统环境代理的自动继承，避免请求路线漂移。
 
 ## 2K/4K 渠道
 

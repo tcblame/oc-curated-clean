@@ -38,6 +38,9 @@ from jsonschema import Draft202012Validator, FormatChecker
 from PIL import Image, UnidentifiedImageError
 
 
+from 生图配置 import DEFAULT_ENV_PATH
+
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL_ROOT = PROJECT_ROOT / "04_制作" / "协议" / "视觉生产"
 TASK_SPEC_SCHEMA_PATH = PROTOCOL_ROOT / "TaskSpec.schema.json"
@@ -1085,7 +1088,7 @@ def runtime_check() -> dict[str, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", required=True, type=Path)
-    parser.add_argument("--env", required=True, type=Path)
+    parser.add_argument("--env", type=Path, default=DEFAULT_ENV_PATH)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--execute", action="store_true")

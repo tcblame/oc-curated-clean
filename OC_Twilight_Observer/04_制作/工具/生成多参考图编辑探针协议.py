@@ -11,6 +11,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from 生图配置 import api_key_fingerprint
+from 视觉生产策略 import DEFAULT_API_HOST
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROBE_ROOT = PROJECT_ROOT / "04_制作" / "能力探针" / "多参考图上限"
@@ -20,7 +23,6 @@ INPUT_ROOT = PROBE_ROOT / "输入"
 RECEIPT = PROJECT_ROOT / "04_制作" / "协议" / "视觉生产" / "KB检索回执_edits多参考图_20260816.json"
 AUTHORIZATION = REVIEW_ROOT / "授权与目标_edits_20260816.md"
 RETRIEVAL_ID = "1d5f957abd464853bd1dfbac64a691e3"
-API_KEY_SHA256 = "39d258dfec0092ccd0917211684a2d1fa357239c81ff498db81a8f6405e6fdd0"
 
 REFERENCES = [
     ("Q版三视图_256.png", "Q版未央", "identity-reference", ["identity", "appearance"]),
@@ -393,8 +395,8 @@ AGENT_TASK_REGISTER: none
         "current_scope_anchors": anchors,
         "base_url_env": "AI_PAI_BASE_URL",
         "api_key_env": "AI_PAI_API_KEY",
-        "api_host": "aipais.de",
-        "api_key_sha256": API_KEY_SHA256,
+        "api_host": DEFAULT_API_HOST,
+        "api_key_sha256": api_key_fingerprint(),
         "download_host": "free-api.yccc.me",
         "model": "gpt-image-2",
         "size": "1024x1024",

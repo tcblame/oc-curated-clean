@@ -21,6 +21,8 @@ PROJECT_ROOT = TOOL_DIR.parents[1]
 if str(TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(TOOL_DIR))
 
+from 生图配置 import DEFAULT_ENV_PATH
+
 import 视觉执行状态 as state_machine
 import 视觉请求预算 as request_budget
 import 视觉工作流 as workflow
@@ -250,7 +252,7 @@ def run(spec_path: Path, env_path: Path, *, max_attempts: int, delay_seconds: in
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
-    parser.add_argument("--env", type=Path, default=TOOL_DIR / "自助生图" / "生图.env")
+    parser.add_argument("--env", type=Path, default=DEFAULT_ENV_PATH)
     parser.add_argument(
         "--max-attempts",
         type=int,

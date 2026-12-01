@@ -63,6 +63,8 @@ VISUAL_TOOL_DIR = PROJECT_ROOT / "04_制作" / "工具"
 if str(VISUAL_TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(VISUAL_TOOL_DIR))
 
+from 生图配置 import DEFAULT_ENV_PATH, load_image_env  # noqa: E402
+
 from 视觉执行状态 import (  # noqa: E402
     ExecutionStateConflict,
     ExecutionStateError,
@@ -245,27 +247,9 @@ def load_json(path: Path) -> dict[str, Any]:
 
 def load_dotenv(path: Path) -> dict[str, str]:
     try:
-        lines = path.read_text(encoding="utf-8-sig").splitlines()
-    except OSError as exc:
-        raise ConfigError(f"无法读取本地配置文件：{path}：{exc}") from exc
-    values: dict[str, str] = {}
-    for line_number, raw in enumerate(lines, 1):
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        if line.startswith("export "):
-            line = line[7:].strip()
-        if "=" not in line:
-            raise ConfigError(f"{path.name} 第 {line_number} 行缺少等号。")
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip()
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key):
-            raise ConfigError(f"{path.name} 第 {line_number} 行键名无效：{key!r}")
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
-            value = value[1:-1]
-        values[key] = value
-    return values
+        return load_image_env(path)
+    except ValueError as exc:
+        raise ConfigError(str(exc)) from None
 
 
 def resolve_project_path(
@@ -422,20 +406,27 @@ def build_child_environment(
     for name in (*PROXY_ENV_NAMES, "OPENAI_API_KEY", "OPENAI_BASE_URL"):
         child.pop(name, None)
 
-    base_url = dotenv.get("OPENAI_BASE_URL", "").strip().rstrip("/")
+    # 统一 env 的 OPENAI_* 属于官网；旧 SDK 包装器优先选择完整的 AI-PAI 配置对。
+    # 显式传入的旧 env 仍支持 OPENAI_*，但不能把两个服务的 Key 和地址拼在一起。
+    use_ai_pai = "AI_PAI_BASE_URL" in dotenv or "AI_PAI_API_KEY" in dotenv
+    base_name, key_name = (
+        ("AI_PAI_BASE_URL", "AI_PAI_API_KEY") if use_ai_pai
+        else ("OPENAI_BASE_URL", "OPENAI_API_KEY")
+    )
+    base_url = dotenv.get(base_name, "").strip().rstrip("/")
     if not base_url:
-        raise ConfigError("生图.env 中缺少 OPENAI_BASE_URL。")
+        raise ConfigError(f"生图配置中缺少 {base_name}。")
     parsed = urlparse(base_url)
     if parsed.scheme != "https" or not parsed.netloc:
-        raise ConfigError("OPENAI_BASE_URL 必须是完整的 https:// 地址。")
+        raise ConfigError(f"{base_name} 必须是完整的 https:// 地址。")
     if parsed.username or parsed.password or parsed.query or parsed.fragment:
         raise ConfigError(
-            "OPENAI_BASE_URL 不得包含用户名、密码、查询参数或片段；密钥只能填写在 OPENAI_API_KEY。"
+            f"{base_name} 不得包含用户名、密码、查询参数或片段；密钥只能填写在 {key_name}。"
         )
 
-    api_key = dotenv.get("OPENAI_API_KEY", "").strip()
+    api_key = dotenv.get(key_name, "").strip()
     if not dry_run and (not api_key or api_key in {"请填写", "CHANGE_ME"}):
-        raise ConfigError("请先在生图.env 中填写 OPENAI_API_KEY。")
+        raise ConfigError(f"请先在生图配置中填写 {key_name}。")
     if api_key:
         child["OPENAI_API_KEY"] = api_key
     child["OPENAI_BASE_URL"] = base_url
@@ -444,7 +435,7 @@ def build_child_environment(
     proxy_url = dotenv.get("PROXY_URL", "").strip()
     if proxy_mode == "on":
         if not proxy_url:
-            raise ConfigError("proxy_mode 为 on，但生图.env 中的 PROXY_URL 为空。")
+            raise ConfigError("proxy_mode 为 on，但生图配置中的 PROXY_URL 为空。")
         proxy_parsed = urlparse(proxy_url)
         if proxy_parsed.scheme not in {"http", "https", "socks5", "socks5h"}:
             raise ConfigError("PROXY_URL 必须使用 http、https、socks5 或 socks5h。")
@@ -877,7 +868,7 @@ def append_audit_log(path: Path, event: dict[str, Any]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="寻常人间本地自助生图包装器")
     parser.add_argument("--task", required=True, type=Path, help="任务 JSON")
-    parser.add_argument("--env", required=True, type=Path, help="本地生图.env")
+    parser.add_argument("--env", type=Path, default=DEFAULT_ENV_PATH, help="统一的本地生图 env")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="离线检查，不联网")
     mode.add_argument("--execute", action="store_true", help="真实调用，可能计费")

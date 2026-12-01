@@ -8,7 +8,7 @@ BOFT channel (or the BOFT 2K/4K route).  The default resolution is 4K.
 The client follows the documented synchronous BOFT contract:
 ``POST /v1/images/generations`` for text generation and
 ``POST /v1/images/edits`` for multipart image editing.  Credentials are read
-only from the ignored ``生图.env`` file (``BOFT_API_KEY`` and
+only from the ignored workspace-root ``.env.private/.env.local`` file (``BOFT_API_KEY`` and
 ``BOFT_BASE_URL``); they are never printed or written to logs.
 """
 from __future__ import annotations
@@ -30,13 +30,14 @@ import requests
 from PIL import Image, UnidentifiedImageError
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_ENV_PATH = Path(__file__).resolve().with_name("生图.env")
 # BOFT 4K requests run from WSL through the Windows proxy used by the project.
 DEFAULT_PROXY_URL = "http://host.docker.internal:7897"
 DEFAULT_OUTPUT = PROJECT_ROOT / "临时文件" / "boft" / "boft-gpt-image-2.5-sunburst.png"
 VISUAL_TOOL_DIR = PROJECT_ROOT / "04_制作" / "工具"
 if str(VISUAL_TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(VISUAL_TOOL_DIR))
+
+from 生图配置 import DEFAULT_ENV_PATH, load_image_env  # noqa: E402
 from 视觉生产策略 import (  # noqa: E402
     BOFT_API_HOST,
     BOFT_API_HOSTS,
@@ -57,7 +58,6 @@ BOFT_RATIOS = frozenset(
     }
 )
 MAX_IMAGE_BYTES = 50 * 1024 * 1024
-_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _PIXELS_RE = re.compile(r"^(\d+)[x×]（历史路径 `\d+`；仅溯源，当前不可用）$", re.IGNORECASE)
 
 
@@ -66,32 +66,10 @@ class BOFTError(RuntimeError):
 
 
 def load_dotenv(path: Path) -> dict[str, str]:
-    """Load only simple KEY=value entries; never consult process credentials."""
-
     try:
-        lines = path.read_text(encoding="utf-8-sig").splitlines()
-    except OSError as exc:
-        raise BOFTError(f"无法读取本地配置文件：{path}") from exc
-    values: dict[str, str] = {}
-    for line in lines:
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        if stripped.startswith("export "):
-            stripped = stripped[7:].lstrip()
-        if "=" not in stripped:
-            continue
-        key, raw_value = stripped.split("=", 1)
-        key = key.strip()
-        if not _KEY_RE.fullmatch(key):
-            continue
-        value = raw_value.strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
-            value = value[1:-1]
-        elif " #" in value:
-            value = value.split(" #", 1)[0].rstrip()
-        values[key] = value
-    return values
+        return load_image_env(path)
+    except ValueError as exc:
+        raise BOFTError(str(exc)) from None
 
 
 def validate_base_url(raw: str) -> str:

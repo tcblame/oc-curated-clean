@@ -84,6 +84,8 @@ VISUAL_TOOL_DIR = PROJECT_ROOT / "04_制作" / "工具"
 if str(VISUAL_TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(VISUAL_TOOL_DIR))
 
+from 生图配置 import DEFAULT_ENV_PATH, load_image_env  # noqa: E402
+
 from 视觉生产策略 import DEFAULT_MODEL, DEFAULT_REQUEST_LIMIT
 
 MAX_GENERATION_ATTEMPTS = DEFAULT_REQUEST_LIMIT
@@ -850,27 +852,9 @@ def parse_timestamp(raw: object, label: str) -> datetime:
 
 def load_dotenv(path: Path) -> dict[str, str]:
     try:
-        lines = path.read_text(encoding="utf-8-sig").splitlines()
-    except OSError as exc:
-        raise ConfigError(f"无法读取本地配置：{path}：{exc}") from exc
-    values: dict[str, str] = {}
-    for number, raw in enumerate(lines, 1):
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        if line.startswith("export "):
-            line = line[7:].strip()
-        if "=" not in line:
-            raise ConfigError(f"{path.name} 第 {number} 行缺少等号。")
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip()
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key):
-            raise ConfigError(f"{path.name} 第 {number} 行键名无效。")
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
-            value = value[1:-1]
-        values[key] = value
-    return values
+        return load_image_env(path)
+    except ValueError as exc:
+        raise ConfigError(str(exc)) from None
 
 
 def read_prompt_text(path: Path) -> str:
@@ -5002,7 +4986,7 @@ def apply_fresh_context_review(task: dict[str, Any], review_path: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", type=Path, required=True)
-    parser.add_argument("--env", type=Path)
+    parser.add_argument("--env", type=Path, default=DEFAULT_ENV_PATH)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--execute", action="store_true")
@@ -5062,8 +5046,6 @@ def main() -> int:
             print(json.dumps({"status": "downloaded-after-resume", "image": metadata.as_dict()}, ensure_ascii=False))
             print(str(refreshed["output_path"].resolve()))
             return 0
-        if args.env is None:
-            raise ConfigError("dry-run 和 execute 必须提供 --env。")
         dotenv = load_dotenv(args.env.resolve())
         if args.dry_run:
             validate_preflight_for_execute(task)

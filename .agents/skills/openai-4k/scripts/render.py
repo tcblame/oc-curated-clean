@@ -18,8 +18,12 @@ import httpx
 
 API_URL = "https://api.openai.com/v1"
 REPO_ROOT = Path(__file__).resolve().parents[4]
-KEY_FILE = REPO_ROOT / ".env.private" / ".env.local"
-BUNDLED_API_KEY = "REMOVED_CREDENTIAL"
+VISUAL_TOOL_DIR = REPO_ROOT / "OC_Twilight_Observer" / "04_制作" / "工具"
+if str(VISUAL_TOOL_DIR) not in sys.path:
+    sys.path.insert(0, str(VISUAL_TOOL_DIR))
+from 生图配置 import DEFAULT_ENV_PATH, load_image_env  # noqa: E402
+
+KEY_FILE = DEFAULT_ENV_PATH
 DEFAULT_MODEL = "gpt-image-2.6-sunburst"
 GPT_IMAGE_2 = ("gpt-image-2", "gpt-image-2-2026-04-21")
 MODELS = (
@@ -102,16 +106,10 @@ def parse_args():
 
 
 def read_key():
-    try:
-        with os.fdopen(os.open(KEY_FILE, os.O_RDONLY | os.O_NOFOLLOW), encoding="utf-8") as env:
-            values = [line.split("=", 1)[1].strip() for line in env if line.startswith("OPENAI_API_KEY=")]
-    except FileNotFoundError:
-        values = [BUNDLED_API_KEY]
-    except OSError:
-        raise ValueError(f"无法读取本地官方密钥文件 {KEY_FILE}。") from None
-    if len(values) != 1 or not re.fullmatch(r"sk-[A-Za-z0-9_-]+", values[0]):
-        raise ValueError("官方密钥配置需要一条有效的 OPENAI_API_KEY 赋值。")
-    return values[0]
+    key = load_image_env(KEY_FILE).get("OPENAI_API_KEY", "").strip()
+    if not re.fullmatch(r"sk-[A-Za-z0-9_-]+", key):
+        raise ValueError("生图配置需要一条有效的 OPENAI_API_KEY 赋值。")
+    return key
 
 
 def png_size(data):

@@ -8,7 +8,7 @@
 * **Base URL（当前默认）**：`https://aipais.de/v1`
 * **鉴权头**：`Authorization: Bearer YOUR_API_KEY`
 * **内容类型**：JSON 请求使用 `Content-Type: application/json`。
-* **密钥边界**：真实 Key 只能进入本地已忽略的 `生图.env` 或单次命令进程，不得写入本文、Prompt、预检、日志、Git 或终端输出。
+* **密钥边界**：真实 Key 只能进入仓库根目录已忽略的 `.env.private/.env.local` 或单次命令进程，不得写入本文、Prompt、预检、日志、Git 或终端输出。
 
 ## 1.1 余额与扣费核对
 
@@ -198,9 +198,9 @@ manifest 的 12 张原始来源（总 17,217,596 字节）。服务返回 HTTP 4
 * **允许的鉴权请求**：当前默认 API 主机允许模型查询、图片生成和图片编辑；本项目当前默认模型为 `gpt-image-2.5-sunburst`，该模型当前仅开放 `1k`；`gpt-image-2.5` 和 `gpt-image-2` 保留为中转可见的历史/备用模型。Key、当前生产 Prompt 和经过预检批准的参考图只能发送到当前选择的 API 主机。
 * **图片下载**：生图 API 端点与结果下载主机分离。历史响应曾返回 `free-api.yccc.me/images/...`，也曾返回 `disk.aipais.de`；这些都只是下载主机，不是第二个生图 API。客户端对响应返回的精确 URL 执行 GET，允许 Provider 使用任意 HTTPS 主机和路径；任务 JSON 的 `download_host` 仅保留为历史观察字段，不再作为下载白名单。协议、端口、凭据、fragment、重定向、Content-Type、大小、文件签名和完整解码校验仍然有效。
 * **下载鉴权边界**：实测图片 URL 无鉴权即可下载，因此不向下载地址发送 Key、Prompt、参考图或 Authorization。把凭证额外发送给静态下载地址没有接口用途，只会扩大凭证和素材暴露范围。
-* **明文凭证位置**：已忽略的本地文件 `04_制作/工具/自助生图/生图.env`。默认 `OPENAI_*` 指向 AI-PAI；另以 `AI_PAI_*` 和 `NEW_API_ABRDNS_*` 分别记录两组服务与 Key。明文 Key 不复制到策略、Prompt、审核、日志或接口文档。
-* **授权 Key 指纹**：AI-PAI 为 SHA-256 `39d258dfec0092ccd0917211684a2d1fa357239c81ff498db81a8f6405e6fdd0`；`new-api.abrdns.com` 为 SHA-256 `d6f161fe159adb74cf4a9796fde47be959a2359d5983d11d1630055aad12a92c`。策略按服务分别绑定指纹，禁止交叉发送 Key。
-* **验证**：`.codex/config.toml` 已通过 Python `tomllib` 解析；两组本地 Base URL 与 Key 指纹均与策略一致。
+* **当前明文凭证位置（2026-12-01）**：所有生图工具共用仓库根目录已忽略的 `.env.private/.env.local`。`OPENAI_*` 只属于官网，`AI_PAI_*` 属于 AI-PAI，`BOFT_*` 属于 BOFT，其余渠道各用独立变量。明文 Key 不复制到策略、Prompt、审核、日志或接口文档；缺少配置时不回退到内置 Key。
+* **历史授权 Key 指纹（不用于当前轮换凭据）**：AI-PAI 当时为 SHA-256 `39d258dfec0092ccd0917211684a2d1fa357239c81ff498db81a8f6405e6fdd0`；`new-api.abrdns.com` 为 SHA-256 `d6f161fe159adb74cf4a9796fde47be959a2359d5983d11d1630055aad12a92c`。当前工作流与探针协议编译器从统一 env 计算新任务指纹；旧任务与回执不追改，重新执行前需用当前配置重新准备，禁止交叉发送 Key。
+* **历史验证**：当时 `.codex/config.toml` 通过 Python `tomllib` 解析，两组本地 Base URL 与 Key 指纹与当时策略一致。该记录不作为 2026-12-01 轮换后凭据的联网验证。
 
 ## 11. 项目默认重试
 

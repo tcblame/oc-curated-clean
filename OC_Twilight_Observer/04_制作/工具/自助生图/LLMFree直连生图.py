@@ -3,7 +3,7 @@
 
 The client intentionally keeps the route explicit: it does not replace the
 project's default TaskSpec provider.  Credentials are read from the ignored
-``生图.env`` file (``LLMFREE_API_KEY`` and ``LLMFREE_BASE_URL``), or from a
+workspace-root ``.env.private/.env.local`` file (``LLMFREE_API_KEY`` and ``LLMFREE_BASE_URL``), or from a
 mapping supplied by an importing caller.  The API is OpenAI Images compatible:
 text generation uses ``/v1/images/generations`` and optional reference images
 use ``/v1/images/edits``.
@@ -29,11 +29,12 @@ import requests
 from PIL import Image, UnidentifiedImageError
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_ENV_PATH = Path(__file__).resolve().with_name("生图.env")
 DEFAULT_OUTPUT = PROJECT_ROOT / "临时文件" / "llmfree" / "llmfree-gpt-image-2.5-4k.png"
 VISUAL_TOOL_DIR = PROJECT_ROOT / "04_制作" / "工具"
 if str(VISUAL_TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(VISUAL_TOOL_DIR))
+
+from 生图配置 import DEFAULT_ENV_PATH, load_image_env  # noqa: E402
 
 from 视觉生产策略 import (  # noqa: E402
     LLMFREE_API_HOST,
@@ -62,7 +63,6 @@ MAX_REFERENCE_IMAGES = 10
 MAX_BATCH_JOBS = 500
 DEFAULT_BATCH_CONCURRENCY = 1
 SUCCESS_STATUS_CODES = frozenset({200, 201})
-_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _PIXELS_RE = re.compile(r"^(\d+)[x×]（历史路径 `\d+`；仅溯源，当前不可用）$", re.IGNORECASE)
 
 
@@ -75,32 +75,10 @@ class LLMFreeRetryableError(LLMFreeError):
 
 
 def load_dotenv(path: Path) -> dict[str, str]:
-    """Load simple KEY=value entries without consulting process credentials."""
-
     try:
-        lines = path.read_text(encoding="utf-8-sig").splitlines()
-    except OSError as exc:
-        raise LLMFreeError(f"无法读取本地配置文件：{path}") from exc
-    values: dict[str, str] = {}
-    for line in lines:
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        if stripped.startswith("export "):
-            stripped = stripped[7:].lstrip()
-        if "=" not in stripped:
-            continue
-        key, raw_value = stripped.split("=", 1)
-        key = key.strip()
-        if not _KEY_RE.fullmatch(key):
-            continue
-        value = raw_value.strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
-            value = value[1:-1]
-        elif " #" in value:
-            value = value.split(" #", 1)[0].rstrip()
-        values[key] = value
-    return values
+        return load_image_env(path)
+    except ValueError as exc:
+        raise LLMFreeError(str(exc)) from None
 
 
 def validate_base_url(raw: str) -> str:

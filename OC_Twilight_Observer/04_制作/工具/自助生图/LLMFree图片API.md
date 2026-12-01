@@ -4,7 +4,7 @@
 
 ## 配置
 
-把真实密钥只写进同目录且已被 Git 忽略的 `生图.env`：
+把真实密钥只写进同目录且已被 Git 忽略的 `.env.private/.env.local`：
 
 ```dotenv
 LLMFREE_API_KEY=替换为真实密钥

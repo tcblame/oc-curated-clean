@@ -17,6 +17,8 @@ TOOL_DIR = Path(__file__).resolve().parent
 if str(TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(TOOL_DIR))
 
+from 生图配置 import DEFAULT_ENV_PATH
+
 from 视觉任务规格 import (
     API_QUALITY_VALUES, TaskSpecError, derive_binary_checks, design_diagnostics, normalize_task_spec,
     get_api_quality, get_quality_cost_threshold, location_reference_is_omitted,
@@ -1132,7 +1134,7 @@ def main() -> int:
     modes.add_argument("--review-file", type=Path)
     modes.add_argument("--user-feedback", type=Path)
     modes.add_argument("--next-version", action="store_true", help="从本规格复制出下一版草稿，带上用户裁决原话")
-    parser.add_argument("--env", type=Path, default=TOOL_DIR / "自助生图" / "生图.env")
+    parser.add_argument("--env", type=Path, default=DEFAULT_ENV_PATH)
     args = parser.parse_args()
     try:
         if args.status:

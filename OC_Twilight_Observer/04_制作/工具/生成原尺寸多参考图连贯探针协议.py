@@ -11,6 +11,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from 生图配置 import api_key_fingerprint
+from 视觉生产策略 import DEFAULT_API_HOST
+
 from 生成多参考图编辑探针协议 import (
     PROJECT_ROOT,
     PROMPT_ROOT,
@@ -36,7 +39,6 @@ MANIFEST = (
 RECEIPT = REVIEW_ROOT / "KB检索回执_原尺寸多参考图_v006.json"
 AUTHORIZATION = REVIEW_ROOT / "授权与目标_原尺寸连贯成图_20260817.md"
 RETRIEVAL_ID = "879f0af575c342bab6cb38a97601ebf3"
-API_KEY_SHA256 = "39d258dfec0092ccd0917211684a2d1fa357239c81ff498db81a8f6405e6fdd0"
 PROVIDER_PROFILE = PROJECT_ROOT / "04_制作" / "协议" / "视觉生产" / "ProviderCapabilities.ai-pai-build-42.json"
 
 SOURCE_META: dict[str, tuple[str, str, list[str]]] = {
@@ -476,8 +478,8 @@ AGENT_TASK_REGISTER: none
         "current_scope_anchors": anchors,
         "base_url_env": "AI_PAI_BASE_URL",
         "api_key_env": "AI_PAI_API_KEY",
-        "api_host": "ai.yccc.me",
-        "api_key_sha256": API_KEY_SHA256,
+        "api_host": DEFAULT_API_HOST,
+        "api_key_sha256": api_key_fingerprint(),
         "download_host": "free-api.yccc.me",
         "model": "gpt-image-2",
         "size": "1024x1024",
