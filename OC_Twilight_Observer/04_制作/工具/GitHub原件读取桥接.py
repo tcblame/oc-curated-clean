@@ -61,25 +61,45 @@ def git_blob(raw: bytes) -> str:
     return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
 
 
-def export(root: Path, bridge: Path, assets: dict[str, str], known: dict[str, str]) -> dict:
-    old = document((bridge / INDEX).read_text()) if (bridge / INDEX).exists() else {'entries': {}}
-    # 新图加入时保留已有原件和完整清单，不能把一次新增当成整个目录替换。
-    assets = {**{key: value['source_path'] for key, value in old['entries'].items()}, **assets}
+def export(root: Path, bridge: Path, assets: dict[str, str], known: dict[str, str], *,
+           only: bool = False, refresh_id: str | None = None) -> dict:
+    index_path = bridge / INDEX
+    if only and not index_path.is_file():
+        raise ValueError('增量导出需要当前提交的完整读取索引')
+    old = document(index_path.read_text()) if index_path.exists() else {'entries': {}}
+    entries = dict(old['entries'])
+    if only:
+        if refresh_id is not None:
+            if refresh_id not in entries or refresh_id in assets:
+                raise ValueError('待刷新 ID 必须已登记，且不能与新增 ID 重复')
+            assets = {refresh_id: entries[refresh_id]['source_path'], **assets}
+        if known.keys() - assets.keys():
+            raise ValueError('摘要只可指定给本次导出的 ID')
+    else:
+        if refresh_id is not None:
+            raise ValueError('指定单项刷新需要 --only')
+        assets = {**{key: value['source_path'] for key, value in entries.items()}, **assets}
     if not assets:
         raise ValueError('没有待发布的原件')
-    entries = {}
     for key, source in assets.items():
         if not ID_PATTERN.fullmatch(key):
             raise ValueError('原件 ID 不合法')
+        previous = old['entries'].get(key, {})
+        if only and previous and source != previous['source_path']:
+            raise ValueError(f'{key} 已登记其他源路径，请为新原件使用新 ID')
         raw = contained(root, source).read_bytes()
         if not 0 < len(raw) <= MAX_BYTES:
             raise ValueError('原件大小超出约定')
         blob = git_blob(raw)
-        previous = old['entries'].get(key, {})
-        if previous.get('source_git_blob') == blob and all(contained(bridge, p['path']).is_file() for p in previous['parts']):
+        same_blob = previous.get('source_git_blob') == blob
+        if only and previous and key != refresh_id and not same_blob:
+            raise ValueError(f'{key} 已登记不同原件，请为新版本使用新 ID')
+        if only and key in known and known[key] != hashlib.sha256(raw).hexdigest():
+            raise ValueError(f'{key} 的源文件与指定 SHA-256 不符')
+        if same_blob and (only or all(contained(bridge, p['path']).is_file() for p in previous['parts'])):
             entries[key] = previous
             continue
-        digest = known.get(key) or (previous.get('sha256') if previous.get('source_git_blob') == blob else None)
+        digest = known.get(key) or (previous.get('sha256') if same_blob else None)
         if digest is not None and not re.fullmatch('[0-9a-f]{64}', digest):
             raise ValueError('已登记原件摘要格式不符')
         digest = digest or hashlib.sha256(raw).hexdigest()
@@ -177,13 +197,17 @@ def main() -> None:
     parser.add_argument('--bridge-dir', type=Path, required=True)
     parser.add_argument('--asset', action='append', default=[])
     parser.add_argument('--known-sha', action='append', default=[])
-    parser.add_argument('--id')
+    parser.add_argument('--only', action='store_true', help='export 只处理本次指定的项目，沿用固定提交中的其余索引条目')
+    parser.add_argument('--id', help='还原已登记 ID；export --only 时按该 ID 的登记源路径刷新')
     parser.add_argument('--expected-git-blob')
     args = parser.parse_args()
     if args.action == 'export':
-        result = export(args.repo_root.resolve(), args.bridge_dir.resolve(), pairs(args.asset), pairs(args.known_sha))
+        result = export(args.repo_root.resolve(), args.bridge_dir.resolve(), pairs(args.asset), pairs(args.known_sha),
+                        only=args.only, refresh_id=args.id)
         print(json.dumps({'entries': len(result['entries']), 'parts': sum(len(e['parts']) for e in result['entries'].values())}))
     else:
+        if args.only:
+            parser.error('--only 仅用于 export')
         if not args.id:
             parser.error('restore需要--id')
         result = restore(args.repo_root.resolve(), args.bridge_dir.resolve(), args.id, args.expected_git_blob)

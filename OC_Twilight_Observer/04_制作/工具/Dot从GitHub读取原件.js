@@ -75,12 +75,18 @@ async function restoreGitMaterial({fetchFile, runCommand, entryId, workspace, so
 }
 
 // 标准代码编排环境的一次调用入口：工具名取自真实工具表，不经聊天中转素材正文。
-async function restoreP07WithAvailableTools({fixedRef, workspace = '/mnt/data/comic_git_materials'}) {
-  if (!/^[0-9a-f]{40}$/.test(fixedRef)) throw Error('先取得本轮真实GitHub分支头，固定40位提交');
+async function restoreMaterialWithAvailableTools({fixedRef, entryId, sourceBlob, workspace = '/mnt/data/comic_git_materials'}) {
+  if (typeof fixedRef !== 'string' || !/^[0-9a-f]{40}$/.test(fixedRef)) throw Error('先取得本轮真实GitHub分支头，固定40位提交');
+  if (typeof entryId !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(entryId)) throw Error('原件ID不符');
+  if (typeof sourceBlob !== 'string' || !/^[0-9a-f]{40}$/.test(sourceBlob)) throw Error('需要当前固定提交中原件的40位Git blob');
   const github = ALL_TOOLS.filter(t => /github.*fetch$/.test(t.name) && typeof tools[t.name] === 'function');
   const shell = ALL_TOOLS.filter(t => /(^|__)exec_command$/.test(t.name) && typeof tools[t.name] === 'function');
   if (github.length !== 1 || shell.length !== 1) throw Error('请依据当前工具签名封装fetchFile/runCommand，再调用restoreGitMaterial；不要打印编码正文');
   const fetchFile = path => tools[github[0].name]({url:'https://github.com/tcblame/oc-curated/blob/' + fixedRef + '/' + path.split('/').map(encodeURIComponent).join('/')});
   const runCommand = cmd => tools[shell[0].name]({cmd,yield_time_ms:30000,max_output_tokens:600});
-  return restoreGitMaterial({fetchFile,runCommand,entryId:'p07_v018',workspace,sourceBlob:'ad882ed926e9c9014f82691310c65251277e72f8'});
+  return restoreGitMaterial({fetchFile,runCommand,entryId,workspace,sourceBlob});
+}
+
+async function restoreP07WithAvailableTools({fixedRef, workspace}) {
+  return restoreMaterialWithAvailableTools({fixedRef,workspace,entryId:'p07_v018',sourceBlob:'ad882ed926e9c9014f82691310c65251277e72f8'});
 }

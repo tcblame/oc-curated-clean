@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -113,6 +114,60 @@ class MaterialBridgeRegression(unittest.TestCase):
         second = bridge.export(self.source, self.parts, {}, {})
         self.assertEqual(second['entries']['asset'], old_asset)
         self.assertNotEqual(first['entries']['other']['source_git_blob'], second['entries']['other']['source_git_blob'])
+
+    def test_incremental_add_needs_only_index_and_new_source(self):
+        sparse = self.base / 'sparse'
+        sparse.mkdir()
+        shutil.copyfile(self.parts / bridge.INDEX, sparse / bridge.INDEX)
+        (self.source / 'original.bin').unlink()
+        (self.source / 'next.bin').write_bytes(b'new work image')
+        updated = bridge.export(self.source, sparse, {'next': 'next.bin'}, {}, only=True)
+        self.assertEqual(updated['entries']['asset'], self.index['entries']['asset'])
+        self.assertFalse((sparse / 'asset').exists())
+        result = bridge.restore(self.destination, sparse, 'next', bridge.git_blob(b'new work image'))
+        self.assertEqual(Path(result['path']).read_bytes(), b'new work image')
+
+    def test_incremental_refresh_and_new_image_on_sparse_copy(self):
+        original = self.index['entries']['asset']
+        (self.source / 'manifest.json').write_bytes(b'{}')
+        before = bridge.export(self.source, self.parts, {'manifest': 'manifest.json'}, {})
+        (self.source / 'original.bin').unlink()
+        (self.source / 'manifest.json').write_bytes(b'{"updated":true}')
+        (self.source / 'next.bin').write_bytes(b'new image')
+        updated = bridge.export(self.source, self.parts, {'next': 'next.bin'}, {}, only=True, refresh_id='manifest')
+        self.assertEqual(updated['entries']['asset'], original)
+        self.assertTrue(all((self.parts / part['path']).is_file() for part in original['parts']))
+        new_manifest = updated['entries']['manifest']
+        self.assertEqual(new_manifest['previous_sources'][0]['source_git_blob'], before['entries']['manifest']['source_git_blob'])
+        self.assertEqual(new_manifest['source_git_blob'], bridge.git_blob(b'{"updated":true}'))
+        self.assertEqual(updated['entries']['next']['source_git_blob'], bridge.git_blob(b'new image'))
+
+    def test_incremental_rejects_conflicts_and_preserves_published_index(self):
+        index_before = (self.parts / bridge.INDEX).read_bytes()
+        (self.source / 'other.bin').write_bytes(b'different image')
+        for args in [
+            ({'asset': 'other.bin'}, {}, None),
+            ({'asset': 'original.bin'}, {}, 'asset'),
+            ({'new': 'other.bin'}, {'new': '0' * 64}, None),
+            ({'missing': 'missing.bin'}, {}, None),
+            ({'new': '../outside.bin'}, {}, None),
+            ({}, {}, 'unknown'),
+            ({}, {}, None),
+        ]:
+            with self.subTest(args=args), self.assertRaises((ValueError, FileNotFoundError)):
+                bridge.export(self.source, self.parts, args[0], args[1], only=True, refresh_id=args[2])
+            self.assertEqual((self.parts / bridge.INDEX).read_bytes(), index_before)
+        bridge.export(self.source, self.parts, {'asset': 'original.bin'}, {}, only=True)
+        self.assertEqual((self.parts / bridge.INDEX).read_bytes(), index_before)
+        (self.source / 'original.bin').write_bytes(b'different content in the same path')
+        with self.assertRaisesRegex(ValueError, '已登记不同原件'):
+            bridge.export(self.source, self.parts, {'asset': 'original.bin'}, {}, only=True)
+        self.assertEqual((self.parts / bridge.INDEX).read_bytes(), index_before)
+        self.assertEqual(Path(bridge.restore(self.destination, self.parts, 'asset')['path']).read_bytes(), self.raw)
+
+    def test_incremental_export_requires_an_existing_index(self):
+        with self.assertRaisesRegex(ValueError, '完整读取索引'):
+            bridge.export(self.source, self.base / 'empty', {'new': 'original.bin'}, {}, only=True)
 
 
 if __name__ == '__main__':
