@@ -40,17 +40,26 @@ def strip_image_data(value):
 
 
 def main():
+    global TASK
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image_id", choices=["DS20261126-01-P07", "DS20261126-01-P08"])
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--resume", action="store_true", help="只取回已有 response，不创建新请求")
+    parser.add_argument("--plan", type=Path, help="使用已确认的新生成预检，不改旧请求记录")
     args = parser.parse_args()
-    plan = json.loads((TASK / "试修预检.json").read_text())
+    plan_path = args.plan.resolve() if args.plan else TASK / "试修预检.json"
+    TASK = plan_path.parent
+    plan = json.loads(plan_path.read_text())
     item = next(x for x in plan["items"] if x["image_id"] == args.image_id)
     call_dir = TASK / args.image_id
     prompt = Path(item["prompt_path"]).read_text(encoding="utf-8")
-    common = (TASK / "共用编辑规则.txt").read_text(encoding="utf-8")
+    common_path = Path(plan.get("common_prompt_path", TASK / "共用编辑规则.txt"))
+    common = common_path.read_text(encoding="utf-8")
     references = item["references"]
+    action = plan.get("action", "edit")
+    cache_enabled = plan.get("cache_enabled", True)
+    if action == "generate" and any(ref["role"] == "edit-target" for ref in references):
+        raise ValueError("从头生成不得混入错误页或任何 edit-target。")
     for ref in references:
         st = Path(ref["path"]).stat()
         if st.st_size != ref["bytes"] or st.st_mtime_ns != ref["mtime_ns"]:
@@ -58,12 +67,13 @@ def main():
     public_request = {"endpoint": plan["endpoint"], "model": plan["main_model"],
                       "image_model": plan["image_model"], "size": plan["size"],
                       "quality": plan["quality"], "references": references,
-                      "common_prompt_path": str(TASK / "共用编辑规则.txt"),
-                      "prompt_path": item["prompt_path"], "action": "edit",
-                      "prompt_cache_options": {"mode": "explicit", "ttl": "30m"},
-                      "prompt_cache_key": "oc-shared-hand-repair-20261201",
-                      "cache_boundary": "共用规则与完整图1之后，图2之前",
+                      "common_prompt_path": str(common_path),
+                      "prompt_path": item["prompt_path"], "action": action,
                       "max_tool_calls": 1, "stream": True, "store": True}
+    if cache_enabled:
+        public_request.update(prompt_cache_options={"mode": "explicit", "ttl": "30m"},
+                              prompt_cache_key="oc-shared-hand-repair-20261201",
+                              cache_boundary="共用规则与完整图1之后，图2之前")
     if not args.execute and not args.resume:
         print(json.dumps(public_request, ensure_ascii=False))
         return
@@ -91,12 +101,13 @@ def main():
                 "route": "MODEL_FULL_PAGE", "image_version": item["version"],
                 "tool": "OpenAI Responses API image_generation", "transport": "openai-official-responses",
                 "trial_id": TASK.name, "prompt_use": "repair", "execution": "user_authorized_two_page_trial",
-                "prompt_path": item["prompt_path"], "common_prompt_path": str(TASK / "共用编辑规则.txt"),
+                "prompt_path": item["prompt_path"], "common_prompt_path": str(common_path),
                 "prompt_sha256": hashlib.sha256((common + "\n" + prompt).encode()).hexdigest(),
                 "ordered_references": references, "state": "started", "started_at": now(),
                 "model": plan["image_model"], "main_model": plan["main_model"],
-                "request_size": plan["size"], "review_round": 1,
-                "review_batch_id": args.image_id + "-PRESENTATION-20261201A",
+                "request_size": plan["size"], "review_round": item.get("presentation_round", 1),
+                "review_batch_id": item.get("presentation_id", args.image_id + "-PRESENTATION-20261201A"),
+                "action": action,
                 "baseline_version": item["baseline_version"],
                 "authorization_evidence": str(TASK / "本轮用户授权.txt")}
         write(call_dir / "实发started.json", fact)
@@ -155,10 +166,16 @@ def main():
                                        {"type": "input_text", "text": prompt}]}],
                            "tools": [{"type": "image_generation", "model": plan["image_model"],
                                       "size": plan["size"], "quality": plan["quality"],
-                                      "output_format": "png", "background": "opaque", "action": "edit"}],
+                                      "output_format": "png", "background": "opaque", "action": action}],
                            "tool_choice": {"type": "image_generation"}, "max_tool_calls": 1,
-                           "parallel_tool_calls": False, "prompt_cache_key": public_request["prompt_cache_key"],
-                           "prompt_cache_options": public_request["prompt_cache_options"]}
+                           "parallel_tool_calls": False}
+                if cache_enabled:
+                    payload.update(prompt_cache_key=public_request["prompt_cache_key"],
+                                   prompt_cache_options=public_request["prompt_cache_options"])
+                if action == "generate":
+                    payload["input"] = [{"role": "developer", "content": common},
+                                        {"role": "user", "content": [*[image_block(ref) for ref in references],
+                                          {"type": "input_text", "text": prompt}]}]
                 with client.stream("POST", plan["endpoint"], json=payload) as r:
                     progress["request_id"] = r.headers.get("x-request-id")
                     write(progress_path, progress)
