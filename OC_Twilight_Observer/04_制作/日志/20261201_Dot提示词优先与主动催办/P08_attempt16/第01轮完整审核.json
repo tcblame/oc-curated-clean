@@ -1,0 +1,82 @@
+{
+  "image_id": "DS20261126-01-P08",
+  "image_version": "v016",
+  "image_sha256": "8e50da1ee6acf7bb911670f6d0c47d02eca90266bbef03c2202bbc992ac102fd",
+  "round": 1,
+  "batch_id": "DS20261126-01-P08-PRESENTATION-20261201A",
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "/root/w08_p08_v016_r1",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/w08_p08_v016_r1",
+  "context_id_type": "canonical_agent_path",
+  "context_evidence": {
+    "actual_creation_return": {
+      "task_name": "/root/w08_p08_v016_r1"
+    },
+    "fork_turns": "none"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "opened_image": true,
+  "read_receipt": {
+    "tool": "view_image",
+    "result": "image displayed",
+    "at": "2026-12-01T04:20:53.861Z",
+    "separate_tool_id": null,
+    "additional_reference_view_at": "2026-12-01T04:20:58.963Z"
+  },
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass",
+  "observations": [
+    "格1 两人在墙边同行。未央弯臂夹衬衫并托袋，另一手在外侧；周荞两手自然下垂。三句尾未央→周荞→未央。",
+    "格2 两只手分别压白衬衫和勾包口，均能回溯袖口；手机独立在外袋；三句及归属一致。",
+    "格3 左巷与另一侧有明确转角；周荞抬手挥、未央回头，鞋袜衣装不混。四句逐字可读，泡尾交替。",
+    "格4 未央独处，一手提带扣袖口，另一手扶包，手机不接触手；无字。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否有第三只手或断腕",
+      "location": "格1、2、4",
+      "observation": "包口两只手都追得到各自袖口；手机边是独立矩形，外露白布并非手。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "没有手与持物归属误读"
+    },
+    {
+      "question": "有无错字、错人或关键读序问题",
+      "location": "格1–3",
+      "observation": "十句逐条核对，气泡方向和阅读顺序可区分。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "无须回读"
+    },
+    {
+      "question": "纸袋退场是否交代",
+      "location": "格1→格2",
+      "observation": "第2格起未再出现，未另画手持。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "不影响收衬衫和告别情节"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-DS20261126-01-P08-v016-PAPERBAG",
+      "location": "格1→格2",
+      "severity": "advisory",
+      "reader_impact": "纸袋退场无显式交代，不影响阅读"
+    }
+  ]
+}
