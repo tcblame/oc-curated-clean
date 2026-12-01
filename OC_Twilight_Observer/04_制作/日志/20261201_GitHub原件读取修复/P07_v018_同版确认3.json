@@ -1,0 +1,62 @@
+{
+  "image_id": "DS20261126-01-P07",
+  "image_version": "v018",
+  "image_sha256": "01229bd4ad6f7f0f2ec81a435e1b73bb250848378b6e80470617fd920c5e500f",
+  "batch_id": "DS20261126-01-P07-PRESENTATION-20261201A",
+  "review_scope": "full_image",
+  "policy_version": "reader-impact-v1",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "context_mode": "fresh_subagent",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "no_model_calls": true,
+  "round": 2,
+  "same_version_confirmation_index": 3,
+  "context_id": "/root/w08_p07_v018_confirmation3",
+  "reviewer": "/root/w08_p07_v018_confirmation3",
+  "view_returned_at": "2026-12-01T05:49:43.661Z",
+  "receipt": {
+    "tool": "view_image",
+    "count": 1,
+    "identity_exec_chunk": "3e552b",
+    "diagnostic_crop_exec_chunk": "bacd8b",
+    "sha256_verified": true,
+    "receipt_id": null
+  },
+  "fork_turns": "none",
+  "outcome": "fail",
+  "observations": [
+    "格1两人身份衣装与道具正确，人台不误认，三句与归属清楚。",
+    "格2四句文字和归属正确，未央持10元、周荞未抢；首次扫读却先左答后右问。",
+    "格3各持一半，未出现掰前重复动作；两句逐字正确。",
+    "格4未央右持自身半份、左掌空接，周荞右手以间隙递薯，手及衬衫归属清楚。三句逐字符合，哦与问句同属周荞。"
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-DS20261201-P07-v018-BALLOON-ORDER",
+      "location": "格2顶部，左答中心约(645,101)，右问约(911,76)",
+      "observation": "两泡顶缘仅相差约14px，纵带重叠，首遍从左泡读入。",
+      "severity": "blocking",
+      "reader_impact": "先读回答后读十元的问题，要回读才能接上问答。"
+    },
+    {
+      "issue_id": "DOT-DS20261201-P07-v018-OH-BEAT",
+      "location": "格4约(808,953)、(918,885)",
+      "observation": "小‘哦’低于后续问句起点。",
+      "severity": "advisory",
+      "reader_impact": "可能漏反应节拍；归属与意思可恢复。"
+    }
+  ]
+}

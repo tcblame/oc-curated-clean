@@ -1,0 +1,38 @@
+{
+  "fixed_ref": "54aac54271061837e66534c743a2e4e4d6ffad6a",
+  "restored": [
+    {
+      "entry": "p07_v018",
+      "parts": 35,
+      "git_blob": "ad882ed926e9c9014f82691310c65251277e72f8",
+      "bytes": 2585240,
+      "sha256": "01229bd4ad6f7f0f2ec81a435e1b73bb250848378b6e80470617fd920c5e500f"
+    },
+    {
+      "entry": "production_manifest",
+      "parts": 52,
+      "git_blob": "af0572c804babd6e0d2a8e93bc93d747040d9860",
+      "bytes": 24025548,
+      "sha256": "18d109d65ddbf29f57f2642c65f5e3398af027eec1c3bb2563b82ca403629dcc"
+    }
+  ],
+  "originals_byte_checked": true,
+  "commands": [
+    "漫画生产清单.py --gate dot-review --image DS20261126-01-P07",
+    "漫画生产清单.py --gate dot-review --image DS20261126-01-P08"
+  ],
+  "dot_review": {
+    "P07": {
+      "exit": 1
+    },
+    "P08": {
+      "exit": 1
+    },
+    "failure_at": "image_record_errors line 538",
+    "stderr": "AttributeError: 'list' object has no attribute 'get'",
+    "repro": "per-image USER-20261201-DS20261126-01-{P07,P08}-HAND issue.resolutions is list; scorer expects image_id-keyed object"
+  },
+  "staged": "not_started_no_formal_images_staged",
+  "new_generation_calls": 0,
+  "request_inflight": 0
+}
