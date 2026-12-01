@@ -1,0 +1,70 @@
+{
+  "image_id": "DS20261126-06-P08",
+  "image_version": "v008",
+  "image_sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+  "round": 1,
+  "batch_round_id": "READER-20261201-SEVEN-R01",
+  "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
+  "reviewer": "/root/reader_bookcard_r1",
+  "creation": {
+    "tool": "collaboration.spawn_agent",
+    "fork_turns": "none",
+    "returned_task_name": "/root/reader_bookcard_r1",
+    "native_context_id": null
+  },
+  "opened_at": "2026-12-01T13:19:23Z",
+  "reviewed_at": "2026-12-01T13:19:35Z",
+  "neighbor_opened_at": "2026-12-01T13:19:18Z",
+  "opened_image": true,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "read_receipt": {
+    "tool": "view_image",
+    "current": "P08_v008_阅读审核.png",
+    "context": "P07_v007_阅读审核.png",
+    "image_size": "1024×1536",
+    "companion_hash_tool_chunks": [
+      "446930",
+      "43c478"
+    ],
+    "review_time_chunk": "85de16"
+  },
+  "outcome": "fail",
+  "observations": [
+    "P07 G3 (327,1230) 为短发朋友抱书；P08 G1(175,550)、G2(697,455)、G4(665,1080) 反为未央拿蓝书；未见交接，朋友包没有收书动作。",
+    "G3 (450,1375) 三角边连续接到书页，无可辨单独硬卡；(383,946) 白泡与 (421,1106) 铅笔字重复‘好看。’且无清楚说话人。",
+    "G1/G2/G4 现有对白和泡尾符合，人物区分、姿势无硬伤；P07 黑背包到P08 浅肩包及未央包变色仅作 advisory。"
+  ],
+  "challenge_checks": [
+    {
+      "location": "P07 G3 / P08 G1 G2 G4",
+      "question": "蓝书可由朋友一路收进自己的包吗？",
+      "observation": "三处现实镜头一直由未央持有，未见交接",
+      "result": "fail"
+    },
+    {
+      "location": "G3 (450,1375)",
+      "question": "折痕是否明确局限于奶白借书硬卡？",
+      "observation": "折角连到书页外缘",
+      "result": "fail"
+    },
+    {
+      "location": "G3 (383,946)",
+      "question": "‘好看。’是否只出现为书页边注？",
+      "observation": "白泡与字迹并存",
+      "result": "fail"
+    }
+  ]
+}
