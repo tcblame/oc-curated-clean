@@ -27,37 +27,52 @@
     },
     "main_review": {
       "time": "09:00",
-      "coverage": "all_previous_day_and_older_unresolved",
-      "status": "review_then_stories_09:00_config_readback_verified",
+      "coverage": "prompt_archive_actual_progress_and_targeted_dot_followup",
+      "status": "ACTIVE_prompt_first_saved_and_scheduler_readback_verified",
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
       "first_run_verified": false,
-      "approval_policy": "independent_review_after_dot_image_git",
+      "approval_policy": "read_current_evidence_and_send_once_if_idle",
       "sequence": [
-        "audit_actual_dot_runs",
-        "verify_previous_prompt_change",
-        "improve_prompt_when_causal",
-        "main_review_committed_images",
-        "main_iterate_previous_day_abandoned_descriptions",
-        "eligible_true_4k",
-        "all_active_batch_stories_pass_final",
-        "DS_ten_stories_and_main_storyboards"
+        "audit_actual_dot_inflight_and_terminal_events",
+        "verify_exact_prompt_and_used_files_from_fixed_git",
+        "follow_up_existing_dot_if_no_inflight_or_progress",
+        "read_back_actual_response_and_actions",
+        "record_progress_and_concrete_blockers"
       ],
       "previous_observed_task_row": "未央次日逐页复核与4K明天 9时每天 9:00",
       "previous_runtime_registration_verified": true,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/五轮返修上限与终版三次通过配置核验_20261125.json",
-      "runtime_registration_verified": false,
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/主巡检配置与调度回读.json",
+      "runtime_registration_verified": true,
       "configuration_readback_verified": true,
-      "name": "未央复核后十篇故事与4K",
+      "name": "未央漫画巡检与Dot催办",
       "latest_scope": "巡检提示词与实际使用文件归档、核实真实进展并主动催动现有Dot；不默认生图/4K/下一批DS。",
-      "latest_update_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/本轮预检.json"
+      "latest_update_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/本轮预检.json",
+      "policy_before_20261201_prompt_first": {
+        "name": "未央复核后十篇故事与4K",
+        "coverage": "all_previous_day_and_older_unresolved",
+        "sequence": [
+          "audit_actual_dot_runs",
+          "verify_previous_prompt_change",
+          "improve_prompt_when_causal",
+          "main_review_committed_images",
+          "main_iterate_previous_day_abandoned_descriptions",
+          "eligible_true_4k",
+          "all_active_batch_stories_pass_final",
+          "DS_ten_stories_and_main_storyboards"
+        ],
+        "approval_policy": "independent_review_after_dot_image_git",
+        "status": "review_then_stories_09:00_config_readback_verified",
+        "receipt_path": "OC_Twilight_Observer/04_制作/日志/五轮返修上限与终版三次通过配置核验_20261125.json"
+      },
+      "next_run_local": "2026-12-02T09:00:00+08:00"
     },
     "dot": {
       "name": "持续创作未央漫画",
       "frequency": "hourly",
-      "status": "five_round_cap_three_final_passes_task_saved_reopened_verified",
+      "status": "hourly_enabled_prompt_first_saved_reopened_verified",
       "chat_messages_sent": 0,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/五轮返修上限与终版三次通过配置核验_20261125.json",
-      "observed_task_row": "持续创作未央漫画今天 17:43每小时",
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/Dot原任务保存回读.json",
+      "observed_task_row": "持续创作未央漫画Your dot今天 12:43每小时",
       "mode": "batch_review_repair",
       "rereview_policy": {
         "execution_mode": "batch_review_repair",
@@ -3613,7 +3628,9 @@
         "path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot恢复交接.json",
         "continue_with": "DS20261126-01-P08",
         "do_not_duplicate": "DS20261126-01-P07-v018"
-      }
+      },
+      "previous_config_receipt_path": "OC_Twilight_Observer/04_制作/日志/五轮返修上限与终版三次通过配置核验_20261125.json",
+      "latest_config_verified_at": "2026-12-01T12:12:43.4643193+08:00"
     }
   },
   "quality_priority": true,

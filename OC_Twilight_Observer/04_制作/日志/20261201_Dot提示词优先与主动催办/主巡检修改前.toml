@@ -1,0 +1,15 @@
+version = 1
+id = "weiyang-daily-review"
+kind = "cron"
+name = "未央复核后十篇故事与4K"
+prompt = "负责把活动批 DS 故事推进到整篇漫画最终验收。在 Ubuntu-24.04 的 /mnt/d/th/oc-curated 先预告，核对两级 AGENTS.md，每次取 tcblame/oc-curated 的 codex/curated 最新提交，读取 OC_Twilight_Observer/04_制作/模板/次日逐页复核与4K.md、独立审图轮次卡和唯一清单，接续原批。\n检查上次以来 Dot 的真实运行、在途、逐图审核与 Git。逐次核对参考、初稿、返修、4K、失败的实发全文及其远端提交。查清同类问题第二次出现是否主动换画法，回执是否写明问题位置、实际改句、原因、提交号和修后实读结果。对照十篇初稿先出齐、每轮全审后统一修、立即整批复审、轮末交达标图。确认任务提示词造成偏差就自动修正原任务和操作卡，回读发布版本，跟踪下一次可比自然运行是否生效。\n每轮由一个全新 gpt-6-luna（max）逐张完整复核届期待审图，登记真实凭据，处理到期失败描述。整篇基础页通过 4K 门禁后用官方路线重绘，每次也推送实发全文。逐篇核验十篇 final，全过才让 DS 补原排队批剩余故事，主 Agent 拆分镜。将巡检、改词验证、复核、4K、DS 和实际提交写回原清单。"
+model_prompt_sha256 = "d32b54207667283cae7edeedd460cc0299775ea5fb812f6820de232724a0c64d"
+status = "PAUSED"
+rrule = "FREQ=DAILY;BYHOUR=9;BYMINUTE=0;BYSECOND=0"
+model = "gpt-6.1-sol"
+reasoning_effort = "max"
+execution_environment = "local"
+target = { type = "projectless" }
+cwds = ["~"]
+created_at = 1795573449195
+updated_at = 1796008606801
