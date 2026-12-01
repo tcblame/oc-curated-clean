@@ -1,0 +1,135 @@
+{
+  "id": "resp_047add24babcd687006b0e2d50264887d28d0e4733ef5699cd",
+  "object": "response",
+  "created_at": 1796091216,
+  "status": "completed",
+  "access_programs": {
+    "cyber": "standard"
+  },
+  "background": false,
+  "completed_at": 1796091244,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 8192,
+  "max_tool_calls": 1,
+  "model": "gpt-6.2-sol",
+  "moderation": null,
+  "output": [
+    {
+      "id": "ig_047add24babcd687006b0e2d52754487d287e5574794b2f301",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "high",
+      "result": {
+        "omitted_image_base64": true,
+        "characters": 3337520
+      },
+      "revised_prompt": "Edit the second supplied image in place, returning one complete original 1024×1536 portrait comic page. First image is identity reference only, do not import any elements from it. Strictly local edit ONLY in bottom-right panel around full-page x649–845 y900–1046: repair the upper hand holding open the backpack and its short wrist connection to the existing right-side forearm and cuff. One anatomically natural palm, thumb and four fingers: thumb and bent index clearly pinch the existing bag rim, remaining fingers close together following the rim, natural joints and clean occlusion, hand outside the rim and white shirt inside. Preserve hair occlusion where appropriate. Preserve the separate lower phone hand and phone exactly. Keep all other pixels as close to the second input as possible, including backpack shape, shirt and button, current clothes, lighting, artwork, full edges, four-panel grid, and every original speech bubble, tail and Chinese glyph exactly in place. Bottom right remains text-free. No labels or annotations. No redraw outside tiny repair area.",
+      "size": "1024x1536"
+    },
+    {
+      "id": "msg_047add24babcd687006b0e2d6cb1ec87d2839f7528039d16d8",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": ""
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": false,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": "oc-shared-hand-repair-20261201",
+  "prompt_cache_options": {
+    "mode": "explicit",
+    "ttl": "30m"
+  },
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "low",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": {
+    "type": "image_generation"
+  },
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 3282,
+      "input_tokens_details": {
+        "image_tokens": 3044,
+        "text_tokens": 238
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4654
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [
+    {
+      "type": "image_generation",
+      "background": "opaque",
+      "model": "gpt-image-2.6-sunburst",
+      "moderation": "auto",
+      "n": 1,
+      "output_compression": 100,
+      "output_format": "png",
+      "quality": "high",
+      "size": "1024x1536"
+    }
+  ],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 7921,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 3587
+    },
+    "output_tokens": 231,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8152
+  },
+  "user": null,
+  "metadata": {}
+}
