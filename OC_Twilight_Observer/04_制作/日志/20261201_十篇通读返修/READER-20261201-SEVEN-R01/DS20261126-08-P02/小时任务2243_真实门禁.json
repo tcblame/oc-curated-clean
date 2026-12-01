@@ -1,0 +1,100 @@
+{
+  "automation_run": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-12-01T14:43:33+00:00",
+  "fixed_branch_commit": "d80a2e793974435cece4894a6af25baabc3fd943",
+  "manifest_git_blob": "8096ea39395601d1f3c7bdb53e86a3ee04ee6545",
+  "work_order": "READER-20261201-SEVEN",
+  "round": "READER-20261201-SEVEN-R01",
+  "target": "DS20261126-08-P02",
+  "current_input": "v014",
+  "planned_output": "v015",
+  "planned_attempt": 15,
+  "prompt_request": {
+    "path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P02/拟发请求.json",
+    "git_blob": "5b7feecc5bb4bf3c233f1d66d0d78d9f86e0cf1c"
+  },
+  "gates": {
+    "plan": {
+      "exit_code": 0,
+      "stdout": {
+        "ok": true,
+        "gate": "batch",
+        "stories": 13,
+        "images": 152,
+        "due_image_ids": [
+          "DS20261126-05-P03",
+          "DS20261126-05-P05",
+          "DS20261126-06-P08",
+          "DS20261126-08-P02",
+          "DS20261126-08-P10",
+          "DS20261126-10-P03",
+          "DS20261126-10-P04"
+        ],
+        "repair_image_ids": [],
+        "recheck_image_ids": [],
+        "submit_image_ids": [],
+        "work_order_id": "READER-20261201-SEVEN",
+        "resume_round_id": "READER-20261201-SEVEN-R01",
+        "errors": [],
+        "visual_quality_verified_by_this_tool": false
+      }
+    },
+    "repair": {
+      "exit_code": 0,
+      "stdout": {
+        "ok": true,
+        "gate": "batch",
+        "stories": 13,
+        "images": 152,
+        "due_image_ids": [
+          "DS20261126-05-P03",
+          "DS20261126-05-P05",
+          "DS20261126-06-P08",
+          "DS20261126-08-P02",
+          "DS20261126-08-P10",
+          "DS20261126-10-P03",
+          "DS20261126-10-P04"
+        ],
+        "repair_image_ids": [
+          "DS20261126-05-P03",
+          "DS20261126-05-P05",
+          "DS20261126-08-P02",
+          "DS20261126-08-P10",
+          "DS20261126-10-P03",
+          "DS20261126-10-P04"
+        ],
+        "recheck_image_ids": [],
+        "submit_image_ids": [],
+        "work_order_id": "READER-20261201-SEVEN",
+        "errors": [],
+        "visual_quality_verified_by_this_tool": false
+      }
+    },
+    "prompt-plan": {
+      "exit_code": 1,
+      "stdout": {
+        "ok": false,
+        "gate": "prompt-plan",
+        "stories": 13,
+        "images": 152,
+        "errors": [
+          "提示词核验待续：无法核对历史基线与当前分支的继承关系"
+        ],
+        "visual_quality_verified_by_this_tool": false
+      }
+    }
+  },
+  "connector_comparison": {
+    "status": "ahead",
+    "ahead_by": 1069,
+    "behind_by": 0,
+    "merge_base_commit": "027438a5aeb6fcd4fe1520e7f12d49fd0f32a195"
+  },
+  "local_git_read_only_transport": {
+    "exit_code": 128,
+    "output": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+  },
+  "generation_started": false,
+  "no_new_review": true,
+  "no_inflight_found_in_target_ledger": true,
+  "reason": "连接器比对已确认历史基线为远端祖先，但当前本地只有桥接验证材料，无私库 Git 历史，正式 prompt-plan 未通过；不以远端 compare 替换正式门禁。待获得可运行正式检查的真实 Git 工作树或由主 Agent 提供符合规则的授权执行接续。"
+}
