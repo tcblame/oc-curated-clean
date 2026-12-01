@@ -2,7 +2,7 @@
   "schema": "twilight.responses-image-trial-result/v1",
   "date": "2026-12-01",
   "timezone": "Asia/Shanghai",
-  "result": "two_requests_completed_two_candidates_pending_user",
+  "result": "two_requests_completed_user_rejected_method_image_cache_zero",
   "actual_generation_requests": 2,
   "actual_generated_images": 2,
   "additional_generations": 0,
@@ -18,11 +18,14 @@
     "conclusion": "第二次请求主模型缓存读取3587 tokens，回执已证实。"
   },
   "image_model_cache_evidence": {
-    "status": "user_checks_platform_billing",
-    "conclusion": "Responses usage 不含图像生成输入的缓存计数；不能用主模型命中推断2.6图像缓存。",
-    "documentation": "https://developers.openai.com/api/docs/guides/image-generation#cached-input-pricing"
+    "status": "user_reported_platform_cached_tokens_zero",
+    "conclusion": "用户后台核对本轮 gpt-image-2.6-sunburst 两次请求缓存为0；主模型3587命中不构成图像命中。",
+    "source": "OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/用户纠正与缓存复核.md",
+    "evidence_limits": "后台行无列名，未逐项映射所有数值；2次不同图像与不同revised_prompt不足认定2.6没有缓存能力。",
+    "model_card_has_cached_pricing": true,
+    "model_card_url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst"
   },
-  "release": "仅交付修复候选；未替换原入库图，未将粗看当正式三次完整确认或用户接受。",
+  "release": "用户否定本次修图方法，两张候选不放行；历史调用和粗看记录原样保留，不宣称逐张用户接受。",
   "crops_or_composites_or_upscale": false,
   "records_committed_per_call": {
     "preparation": "4497ef40",
@@ -61,7 +64,7 @@
         "image_usage_returned": null
       },
       "coarse_review": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/DS20261126-01-P07/AI粗看.json",
-      "user_acceptance": "pending",
+      "user_acceptance": "unaccepted_user_rejected_method",
       "formal_three_passes": 0
     },
     {
@@ -95,9 +98,18 @@
         "image_usage_returned": null
       },
       "coarse_review": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/DS20261126-01-P08/AI粗看.json",
-      "user_acceptance": "pending",
+      "user_acceptance": "unaccepted_user_rejected_method",
       "formal_three_passes": 0
     }
   ],
-  "kb_assessment": "本轮具体页图问题和试用结果保留项目；不将两次试用推广为稳定生产或图像缓存结论，未运行Personal KB。"
+  "kb_assessment": "本轮具体页图问题和试用结果保留项目；不将两次试用推广为稳定生产或图像缓存结论，未运行Personal KB。",
+  "latest_user_feedback_source": "OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/用户纠正与缓存复核.md",
+  "repair_method_feedback": {
+    "at": "2026-12-01T10:29:36.190516+08:00",
+    "source": "OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/用户纠正与缓存复核.md",
+    "outcome": "method_rejected_prompt_redesign_required",
+    "diagnosis_correction": "多余肢体结构问题，不能仅按掌面和腕部朝向局修并要求保留该手。",
+    "confirmed_next_method": "先修原分镜与完整画面提示词，逐手绑定人物与动作，再按正确描述重绘，不上传错误整页作edit-target。",
+    "further_generation_in_this_turn": false
+  }
 }
