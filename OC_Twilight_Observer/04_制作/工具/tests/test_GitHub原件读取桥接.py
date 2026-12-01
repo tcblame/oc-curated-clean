@@ -58,6 +58,14 @@ class MaterialBridgeRegression(unittest.TestCase):
             bridge.restore(self.destination, self.parts, 'asset')
         self.assertFalse((self.base / 'outside.bin').exists())
 
+    def test_adding_a_new_original_preserves_existing_entries(self):
+        (self.source / 'next.bin').write_bytes(b'new version, no visual judgement')
+        old_entry = self.index['entries']['asset']
+        updated = bridge.export(self.source, self.parts, {'next': 'next.bin'}, {})
+        self.assertEqual(set(updated['entries']), {'asset', 'next'})
+        self.assertEqual(updated['entries']['asset'], old_entry)
+        self.assertTrue(all((self.parts / part['path']).is_file() for part in old_entry['parts']))
+
     def test_refresh_updates_only_changed_entry(self):
         (self.source / 'other.txt').write_text('保留另一项')
         first = bridge.export(self.source, self.parts, {'asset': 'original.bin', 'other': 'other.txt'}, {})

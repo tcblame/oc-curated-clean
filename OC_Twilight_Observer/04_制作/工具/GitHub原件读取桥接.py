@@ -63,8 +63,8 @@ def git_blob(raw: bytes) -> str:
 
 def export(root: Path, bridge: Path, assets: dict[str, str], known: dict[str, str]) -> dict:
     old = document((bridge / INDEX).read_text()) if (bridge / INDEX).exists() else {'entries': {}}
-    if not assets:
-        assets = {key: value['source_path'] for key, value in old['entries'].items()}
+    # 新图加入时保留已有原件和完整清单，不能把一次新增当成整个目录替换。
+    assets = {**{key: value['source_path'] for key, value in old['entries'].items()}, **assets}
     if not assets:
         raise ValueError('没有待发布的原件')
     entries = {}

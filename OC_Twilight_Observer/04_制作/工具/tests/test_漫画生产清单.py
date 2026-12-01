@@ -149,6 +149,31 @@ class GateTests(unittest.TestCase):
         self.data["issues"] = [{"issue_id": "wrong-speaker", "image_ids": ["page"], "resolutions": {}}]
         self.assertTrue(gate.image_gate(self.data, self.image, self.root))
 
+    def test_resolution_history_list_is_rejected_at_manifest_boundary(self):
+        self.data["issues"] = [{"issue_id": "user-hand", "image_ids": ["page"],
+                                "resolutions": [{"state": "candidate_pending_user"}]}]
+        original = copy.deepcopy(self.data)
+        errors = gate.check_manifest(self.data)
+        self.assertTrue(any("resolutions必须" in error for error in errors))
+        self.assertEqual(self.data, original)
+        manifest = self.root / "manifest.json"
+        manifest.write_text(json.dumps(self.data))
+        output = io.StringIO()
+        with redirect_stdout(output):
+            result = gate.main(["--manifest", str(manifest), "--gate", "dot-review", "--image", "page"])
+        self.assertEqual(result, 1)
+        self.assertTrue(any("resolutions必须" in error for error in json.loads(output.getvalue())["errors"]))
+
+    def test_resolution_values_must_be_objects(self):
+        self.data["issues"] = [{"issue_id": "user-hand", "image_ids": ["page"], "resolutions": {"page": []}}]
+        self.assertTrue(any("resolutions必须" in error for error in gate.check_manifest(self.data)))
+
+    def test_candidate_history_does_not_resolve_an_issue(self):
+        self.data["issues"] = [{"issue_id": "user-hand", "image_ids": ["page"], "resolutions": {},
+                                "resolution_history": [{"state": "candidate_pending_user"}]}]
+        self.assertEqual(gate.check_manifest(self.data), [])
+        self.assertTrue(any("user-hand" in error for error in gate.image_gate(self.data, self.image, self.root)))
+
     def test_changed_bytes_block_old_review(self):
         (self.root / self.image["path"]).write_bytes(b"different picture")
         self.assertTrue(gate.image_gate(self.data, self.image, self.root))

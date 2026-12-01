@@ -95,6 +95,9 @@ def check_manifest(data: dict) -> list[str]:
         if any(i not in images for i in issue.get("image_ids", [])):
             errors.append(f'{issue["issue_id"]}: 关联图片不存在')
         issue_errors = policy_version_errors(issue)
+        resolutions = issue.get("resolutions", {})
+        if not isinstance(resolutions, dict) or any(not isinstance(value, dict) for value in resolutions.values()):
+            issue_errors.append("resolutions必须为以image_id为键的对象；候选与方法历史使用resolution_history")
         if issue.get("policy_version") == READER_IMPACT_POLICY:
             issue_errors += reader_impact_errors(issue)
         if "reassessments" in issue:
