@@ -1,0 +1,140 @@
+{
+  "handoff_id": "WEIYANG-20261126-DOT-RESUME-20261201",
+  "created_at": "2026-12-01T10:58:03.240903+08:00",
+  "state": "published_for_existing_dot_task_pending_actual_readback",
+  "target_task_name": "持续创作未央漫画",
+  "target_task_id": "6afd0ba7d8a88191b83d92a7b29a86d8",
+  "target_room_id": "6af2c7aba2b88199a8888b1328075f3b",
+  "authorization": [
+    "之后默认用你内置的去生图吧",
+    "继续下放到dot去生成",
+    "继续dot吧，并分析74页生成来源和审核尺度。"
+  ],
+  "scope": "恢复既有Dot内置生图与审修，先接续针线篇P08，复用P07已生成候选；不增加新的付费API生成。",
+  "executor": "Dot",
+  "generation_tool": "builtin_imagegen",
+  "paid_image_api_default": false,
+  "reference_rules": "只上传正确的身份和衣装参考，不上传错误漫画页作底图；不得承诺内置工具未暴露的2.6模型、尺寸或种子。",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "role": "identity-reference",
+      "purpose": "未央的脸型、正常比例、琥珀眼、墨黑高马尾与金色星饰。",
+      "do_not_inherit": "白底、三视图版式、立绘站姿及立绘衣装。",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "repo_path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png"
+    },
+    {
+      "index": 2,
+      "path": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+      "role": "outfit-reference",
+      "purpose": "未央本篇藏蓝校服外套、直筒裤、白袜、黑色低帮系带鞋。",
+      "do_not_inherit": "白底、站姿、手势、手持衬衫动作；白衬衫按剧情作为独立道具。",
+      "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+      "repo_path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png"
+    },
+    {
+      "index": 3,
+      "path": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+      "role": "identity-and-outfit-reference",
+      "purpose": "周荞的紫灰短发及本篇深蓝外套、米色层、红结、格裙、白袜和灰白帆布鞋。",
+      "do_not_inherit": "白底、立绘站姿及手势。",
+      "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+      "repo_path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png"
+    }
+  ],
+  "common_prompt": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot_共用生成规则.txt",
+  "items": [
+    {
+      "image_id": "DS20261126-01-P07",
+      "action": "reuse_existing_candidate_and_continue_verification_if_readable",
+      "version": "v018",
+      "actual_generation_complete": true,
+      "cumulative_attempt": 18,
+      "remaining_to_twenty": 2,
+      "presentation_id": "DS20261126-01-P07-PRESENTATION-20261201A",
+      "presentation_round": 2,
+      "local_candidate": {
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/12/01/01a22f4f-0aac-7ef1-b9bf-e0fdfe5e1a3e/两页修正分镜重绘/DS20261126-01-P07_v018_模型原图.png",
+        "size": [
+          1024,
+          1536
+        ],
+        "bytes": 2585240,
+        "mtime_ns": 1796092913327692500,
+        "sha256": "01229bd4ad6f7f0f2ec81a435e1b73bb250848378b6e80470617fd920c5e500f",
+        "image_call_id": "ig_01369cdc39868af6006b0e33bf7efc87d28b3b904168085129",
+        "model_returned": null,
+        "image_usage_returned": null
+      },
+      "single_independent_full_check": {
+        "outcome": "pass",
+        "path": "OC_Twilight_Observer/04_制作/日志/20261201_两页修正分镜重绘/DS20261126-01-P07/独立完整检查.json"
+      },
+      "final_consecutive_full_passes": 1,
+      "required_final_full_passes": 3,
+      "formal_release_eligible": false,
+      "remote_pixel_availability": "not_verified_local_output_not_committed",
+      "unreadable_policy": "原图拿不到就明确标素材不可读，先继续P08，不假称复核、不自动重复生成。",
+      "prior_actual_presentation_generations": 2,
+      "maximum_additional_image_generations": 2
+    },
+    {
+      "image_id": "DS20261126-01-P08",
+      "action": "generate_new_complete_page_from_corrected_prompt_with_builtin_imagegen",
+      "planned_version": "v016",
+      "last_cumulative_attempt": 15,
+      "next_cumulative_attempt": 16,
+      "remaining_to_twenty": 5,
+      "api_request_started": false,
+      "presentation_id": "DS20261126-01-P08-PRESENTATION-20261201A",
+      "next_presentation_round": 2,
+      "prompt": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot_P08_完整生成提示词.txt",
+      "functional_card": "OC_Twilight_Observer/04_制作/日志/20261201_两页修正分镜重绘/批准功能卡_DS20261126-01-P08.json",
+      "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+      "do_not_upload_bad_page": true,
+      "prior_actual_presentation_generations": 1,
+      "maximum_additional_image_generations": 4
+    }
+  ],
+  "review_policy": "沿用reader-impact-v1：完整自然阅读后覆盖五类。多余/断连肢体、必要文字错漏、错误说话人和关键动作误读仍阻断；不影响阅读的小细节记advisory，不因其返修或打断连续通过。保留同版三次独立完整确认、五轮上限与每图二十次累计，不换名重置。",
+  "no_inflight_calls": true,
+  "delivery_status": "git_published_not_same_as_dot_execution_verified",
+  "runtime_verification": "等待原任务真实自然触发后的回读和started/终态；不能把Git推送或accepted当已执行。",
+  "current_minimum_rounds_alignment": {
+    "before": {
+      "top": 5,
+      "review_policy": 5,
+      "schedule_dot": 5
+    },
+    "after": 0,
+    "why": "现行reader-impact-v1已确认不要求凑足五轮，消除当前配置字段矛盾；三次完整确认和返修上限5不动。"
+  },
+  "batch_round_id": "WEIYANG-20261126-W08",
+  "current_state_reopen": [
+    {
+      "image_id": "DS20261126-01-P07",
+      "previous_state": "reader_impact_approved_committed",
+      "current_state": "main_review_rework_pending_dot",
+      "current_version": "v018",
+      "current_sha256": "01229bd4ad6f7f0f2ec81a435e1b73bb250848378b6e80470617fd920c5e500f",
+      "cumulative_requests": 18,
+      "prior_actual_generation_rounds": 2,
+      "maximum_additional_generations": 2
+    },
+    {
+      "image_id": "DS20261126-01-P08",
+      "previous_state": "reader_impact_approved_committed",
+      "current_state": "main_review_rework_pending_dot",
+      "current_version": "v014",
+      "current_sha256": "f28eaa5a68b56555d13ccb3d96794686a5a77bd902ac7e7d2190cb8c2782fbd1",
+      "cumulative_requests": 15,
+      "prior_actual_generation_rounds": 1,
+      "maximum_additional_generations": 4
+    }
+  ],
+  "formal_dot_review_round_starts_at": 1,
+  "counting_note": "round从本展示方案尚无记录的正式Dot完整审核第1次开始；此前实际API生成1/2次均保留计数及真实回执，剩余生成按5-已用且不超过20-累计，不重新给5次。",
+  "native_calls_in_this_handoff_started": false
+}
