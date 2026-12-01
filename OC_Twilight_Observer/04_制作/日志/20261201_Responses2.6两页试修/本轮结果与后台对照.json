@@ -1,0 +1,103 @@
+{
+  "schema": "twilight.responses-image-trial-result/v1",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "result": "two_requests_completed_two_candidates_pending_user",
+  "actual_generation_requests": 2,
+  "actual_generated_images": 2,
+  "additional_generations": 0,
+  "transport": "https://api.openai.com/v1/responses",
+  "image_model_requested": "gpt-image-2.6-sunburst",
+  "main_model": "gpt-6.2-sol",
+  "shared_prefix": "逐字相同共用规则、完整未央身份图和图1说明；显式30分钟缓存边界在图1之后；图2与局部修正放在其后。",
+  "main_model_cache_evidence": {
+    "first_call_write_tokens": 3587,
+    "first_call_read_tokens": 0,
+    "second_call_write_tokens": 0,
+    "second_call_read_tokens": 3587,
+    "conclusion": "第二次请求主模型缓存读取3587 tokens，回执已证实。"
+  },
+  "image_model_cache_evidence": {
+    "status": "user_checks_platform_billing",
+    "conclusion": "Responses usage 不含图像生成输入的缓存计数；不能用主模型命中推断2.6图像缓存。",
+    "documentation": "https://developers.openai.com/api/docs/guides/image-generation#cached-input-pricing"
+  },
+  "release": "仅交付修复候选；未替换原入库图，未将粗看当正式三次完整确认或用户接受。",
+  "crops_or_composites_or_upscale": false,
+  "records_committed_per_call": {
+    "preparation": "4497ef40",
+    "P07": "fc6c2150",
+    "P08": "4e1de7fe"
+  },
+  "images": [
+    {
+      "image_id": "DS20261126-01-P07",
+      "baseline_version": "v016",
+      "candidate_version": "v017",
+      "cumulative_attempt": 17,
+      "started_at": "2026-12-01T10:11:28.654167+08:00",
+      "completed_at": "2026-12-01T10:12:10.543219+08:00",
+      "request_id": "req_5f8472bb22bf4bebada9f5961b8c8bff",
+      "response_id": "resp_07da0f9332dfa864006b0e2cd7e39487d2ad0723ecd05a42e3",
+      "main_model": "gpt-6.2-sol",
+      "requested_image_model": "gpt-image-2.6-sunburst",
+      "image_call_id": "ig_07da0f9332dfa864006b0e2cdca35087d2a2692196e7a52d69",
+      "input_tokens": 7952,
+      "main_model_cache_read_tokens": 0,
+      "main_model_cache_write_tokens": 3587,
+      "output_tokens": 253,
+      "reasoning_tokens": 0,
+      "output": {
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/12/01/01a22f4f-0aac-7ef1-b9bf-e0fdfe5e1a3e/Responses2.6手部试修/DS20261126-01-P07_v017_模型原图.png",
+        "size": [
+          1024,
+          1536
+        ],
+        "bytes": 2459233,
+        "mtime_ns": 1796091129723299100,
+        "sha256": "a88871c9b7be34e13f799634a6ac2feab18cc18aa9839ee8032dff04863b9647",
+        "image_call_id": "ig_07da0f9332dfa864006b0e2cdca35087d2a2692196e7a52d69",
+        "model_returned": null,
+        "image_usage_returned": null
+      },
+      "coarse_review": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/DS20261126-01-P07/AI粗看.json",
+      "user_acceptance": "pending",
+      "formal_three_passes": 0
+    },
+    {
+      "image_id": "DS20261126-01-P08",
+      "baseline_version": "v014",
+      "candidate_version": "v015",
+      "cumulative_attempt": 15,
+      "started_at": "2026-12-01T10:13:29.234344+08:00",
+      "completed_at": "2026-12-01T10:14:10.735525+08:00",
+      "request_id": "req_fd768ff4168e4cab8b5360a53eb2efbf",
+      "response_id": "resp_047add24babcd687006b0e2d50264887d28d0e4733ef5699cd",
+      "main_model": "gpt-6.2-sol",
+      "requested_image_model": "gpt-image-2.6-sunburst",
+      "image_call_id": "ig_047add24babcd687006b0e2d52754487d287e5574794b2f301",
+      "input_tokens": 7921,
+      "main_model_cache_read_tokens": 3587,
+      "main_model_cache_write_tokens": 0,
+      "output_tokens": 231,
+      "reasoning_tokens": 0,
+      "output": {
+        "path": "/mnt/c/Users/15875/.codex/visualizations/2026/12/01/01a22f4f-0aac-7ef1-b9bf-e0fdfe5e1a3e/Responses2.6手部试修/DS20261126-01-P08_v015_模型原图.png",
+        "size": [
+          1024,
+          1536
+        ],
+        "bytes": 2503140,
+        "mtime_ns": 1796091249381435300,
+        "sha256": "e3d7dfdb6b1fb71630a34e6655892ea63c59b37a2d0e1118402fb5c1d709c8b9",
+        "image_call_id": "ig_047add24babcd687006b0e2d52754487d287e5574794b2f301",
+        "model_returned": null,
+        "image_usage_returned": null
+      },
+      "coarse_review": "/mnt/c/Users/15875/.codex/worktrees/comic-readable-review/oc-curated/OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/DS20261126-01-P08/AI粗看.json",
+      "user_acceptance": "pending",
+      "formal_three_passes": 0
+    }
+  ],
+  "kb_assessment": "本轮具体页图问题和试用结果保留项目；不将两次试用推广为稳定生产或图像缓存结论，未运行Personal KB。"
+}
