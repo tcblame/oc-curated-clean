@@ -91,8 +91,11 @@ def export(root: Path, bridge: Path, assets: dict[str, str], known: dict[str, st
             part = {'schema': 1, 'kind': 'part', 'entry': key, 'number': number, 'data': data}
             atomic(contained(bridge, path), envelope(part).encode('ascii'))
             parts.append({'path': path, 'chars': len(data)})
+        predecessors = previous.get('previous_sources', [])
+        if previous.get('source_git_blob') and previous['source_git_blob'] != blob:
+            predecessors = [{k: previous[k] for k in ('source_git_blob', 'bytes', 'sha256')}] + predecessors
         entries[key] = {'source_path': source, 'source_git_blob': blob, 'bytes': len(raw), 'sha256': digest,
-                        'encoding': 'gzip+base64', 'parts': parts}
+                        'encoding': 'gzip+base64', 'parts': parts, 'previous_sources': predecessors[:8]}
     result = {'schema': 1, 'kind': 'index', 'source_ref': 'same_git_commit_as_this_index',
               'entries': entries, 'restore_program': Path(__file__).read_text(encoding='utf-8')}
     atomic(bridge / INDEX, envelope(result).encode('ascii'))
@@ -116,8 +119,12 @@ def restore(root: Path, bridge: Path, key: str, expected_blob: str | None = None
     target = contained(root, entry['source_path'])
     cache_name = hashlib.sha256(str(target).encode()).hexdigest() + '.json'
     cache = Path(tempfile.gettempdir()) / 'oc-git-material-verified' / cache_name
+    registered = None
     if cache.exists() and target.is_file():
-        registered = json.loads(cache.read_text())
+        try:
+            registered = json.loads(cache.read_text())
+        except (OSError, ValueError):
+            registered = None
         stat = target.stat()
         if registered == {'blob': entry['source_git_blob'], 'sha256': entry['sha256'], 'size': stat.st_size, 'mtime_ns': stat.st_mtime_ns}:
             return {'path': str(target), 'bytes': stat.st_size, 'sha256': entry['sha256'], 'reused_verified_file': True}
@@ -135,13 +142,22 @@ def restore(root: Path, bridge: Path, key: str, expected_blob: str | None = None
         raw = f.read(size + 1)
     if len(raw) != size or hashlib.sha256(raw).hexdigest() != entry['sha256'] or git_blob(raw) != entry['source_git_blob']:
         raise ValueError('还原原件与登记字节不一致')
+    upgraded = False
     if target.exists() and target.read_bytes() != raw:
-        raise ValueError('目标已有不同文件，拒绝覆盖')
-    if not target.exists():
+        stat = target.stat()
+        cached_unchanged = (isinstance(registered, dict) and registered.get('size') == stat.st_size
+                            and registered.get('mtime_ns') == stat.st_mtime_ns)
+        # 兼容尚未写本地登记的已发布旧镜像；不覆盖任何未知的本地内容。
+        previous_blobs = {p['source_git_blob'] for p in entry.get('previous_sources', [])}
+        known_published = registered is None and bool(previous_blobs) and git_blob(target.read_bytes()) in previous_blobs
+        if not (cached_unchanged or known_published):
+            raise ValueError('目标已有不同文件，拒绝覆盖')
+        upgraded = True
+    if not target.exists() or upgraded:
         atomic(target, raw)
     stat = target.stat()
     atomic(cache, json.dumps({'blob': entry['source_git_blob'], 'sha256': entry['sha256'], 'size': stat.st_size, 'mtime_ns': stat.st_mtime_ns}).encode())
-    return {'path': str(target), 'bytes': size, 'sha256': entry['sha256'], 'reused_verified_file': False}
+    return {'path': str(target), 'bytes': size, 'sha256': entry['sha256'], 'reused_verified_file': False, 'updated_verified_previous_version': upgraded}
 
 
 def pairs(values: list[str]) -> dict[str, str]:

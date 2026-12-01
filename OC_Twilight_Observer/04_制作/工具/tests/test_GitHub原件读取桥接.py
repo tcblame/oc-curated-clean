@@ -58,6 +58,45 @@ class MaterialBridgeRegression(unittest.TestCase):
             bridge.restore(self.destination, self.parts, 'asset')
         self.assertFalse((self.base / 'outside.bin').exists())
 
+    def test_verified_unchanged_file_can_upgrade_to_next_git_version(self):
+        bridge.restore(self.destination, self.parts, 'asset')
+        (self.source / 'original.bin').write_bytes(b'published-next-version')
+        bridge.export(self.source, self.parts, {}, {})
+        result = bridge.restore(self.destination, self.parts, 'asset')
+        self.assertTrue(result['updated_verified_previous_version'])
+        self.assertEqual((self.destination / 'original.bin').read_bytes(), b'published-next-version')
+
+    def test_uncached_known_published_previous_version_can_upgrade(self):
+        self.destination.mkdir()
+        (self.destination / 'original.bin').write_bytes(self.raw)
+        (self.source / 'original.bin').write_bytes(b'published-next-version')
+        bridge.export(self.source, self.parts, {}, {})
+        result = bridge.restore(self.destination, self.parts, 'asset')
+        self.assertTrue(result['updated_verified_previous_version'])
+
+    def test_pending_local_changes_are_preserved_during_remote_update(self):
+        bridge.restore(self.destination, self.parts, 'asset')
+        target = self.destination / 'original.bin'
+        target.write_bytes(b'user-uncommitted-work')
+        (self.source / 'original.bin').write_bytes(b'published-next-version')
+        bridge.export(self.source, self.parts, {}, {})
+        with self.assertRaisesRegex(ValueError, '拒绝覆盖'):
+            bridge.restore(self.destination, self.parts, 'asset')
+        self.assertEqual(target.read_bytes(), b'user-uncommitted-work')
+
+    def test_manual_revert_to_an_older_published_version_is_not_overwritten(self):
+        bridge.restore(self.destination, self.parts, 'asset')
+        (self.source / 'original.bin').write_bytes(b'published-second-version')
+        bridge.export(self.source, self.parts, {}, {})
+        bridge.restore(self.destination, self.parts, 'asset')
+        target = self.destination / 'original.bin'
+        target.write_bytes(self.raw)
+        (self.source / 'original.bin').write_bytes(b'published-third-version')
+        bridge.export(self.source, self.parts, {}, {})
+        with self.assertRaisesRegex(ValueError, '拒绝覆盖'):
+            bridge.restore(self.destination, self.parts, 'asset')
+        self.assertEqual(target.read_bytes(), self.raw)
+
     def test_adding_a_new_original_preserves_existing_entries(self):
         (self.source / 'next.bin').write_bytes(b'new version, no visual judgement')
         old_entry = self.index['entries']['asset']
