@@ -41,7 +41,8 @@ async function restoreGitMaterial({fetchFile, runCommand, entryId, workspace, so
   const index = await read(bridgePath + '/读取索引.txt');
   const entry = index.entries[entryId];
   if (index.kind !== 'index' || !entry || (sourceBlob && sourceBlob !== entry.source_git_blob)) throw Error('索引与当前原件不符');
-  const local = workspace + '/.git-material-bridge';
+  const local = workspace + '/' + bridgePath;
+  const runner = workspace + '/OC_Twilight_Observer/04_制作/工具/GitHub原件读取桥接.py';
   async function command(cmd) {
     const result = await runCommand(cmd);
     if (result.exit_code !== 0) throw Error('云电脑命令未完成或失败，停止并保留短回执');
@@ -55,9 +56,9 @@ async function restoreGitMaterial({fetchFile, runCommand, entryId, workspace, so
   const wrap = obj => begin + JSON.stringify(obj).replace(/[\u007f-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4,'0')) + end + '\n';
   await write(local + '/读取索引.txt', wrap(index));
   // Python源码可能含中文，使用JSON转义串由Python安全解码写入。
-  const py = 'from pathlib import Path;import json,sys;p=Path(sys.argv[1]);p.write_text(json.loads(sys.argv[2]),encoding="utf-8")';
+  const py = 'from pathlib import Path;import json,sys;p=Path(sys.argv[1]);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.loads(sys.argv[2]),encoding="utf-8")';
   const source = JSON.stringify(index.restore_program).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
-  await command('python3 -c ' + quote(py) + ' ' + quote(local + '/restore.py') + ' ' + quote(source));
+  await command('python3 -c ' + quote(py) + ' ' + quote(runner) + ' ' + quote(source));
   let cursor = 0;
   async function worker() {
     while (cursor < entry.parts.length) {
@@ -69,6 +70,17 @@ async function restoreGitMaterial({fetchFile, runCommand, entryId, workspace, so
     }
   }
   await Promise.all([worker(), worker(), worker()]);
-  const output = await command('python3 ' + quote(local + '/restore.py') + ' restore --repo-root ' + quote(workspace) + ' --bridge-dir ' + quote(local) + ' --id ' + quote(entryId) + ' --expected-git-blob ' + quote(entry.source_git_blob));
+  const output = await command('python3 ' + quote(runner) + ' restore --repo-root ' + quote(workspace) + ' --bridge-dir ' + quote(local) + ' --id ' + quote(entryId) + ' --expected-git-blob ' + quote(entry.source_git_blob));
   return {entryId,parts:entry.parts.length,sourceGitBlob:entry.source_git_blob,result:output};
+}
+
+// 标准代码编排环境的一次调用入口：工具名取自真实工具表，不经聊天中转素材正文。
+async function restoreP07WithAvailableTools({fixedRef, workspace = '/mnt/data/comic_git_materials'}) {
+  if (!/^[0-9a-f]{40}$/.test(fixedRef)) throw Error('先取得本轮真实GitHub分支头，固定40位提交');
+  const github = ALL_TOOLS.filter(t => /github.*fetch$/.test(t.name) && typeof tools[t.name] === 'function');
+  const shell = ALL_TOOLS.filter(t => /(^|__)exec_command$/.test(t.name) && typeof tools[t.name] === 'function');
+  if (github.length !== 1 || shell.length !== 1) throw Error('请依据当前工具签名封装fetchFile/runCommand，再调用restoreGitMaterial；不要打印编码正文');
+  const fetchFile = path => tools[github[0].name]({url:'https://github.com/tcblame/oc-curated/blob/' + fixedRef + '/' + path.split('/').map(encodeURIComponent).join('/')});
+  const runCommand = cmd => tools[shell[0].name]({cmd,yield_time_ms:30000,max_output_tokens:600});
+  return restoreGitMaterial({fetchFile,runCommand,entryId:'p07_v018',workspace,sourceBlob:'ad882ed926e9c9014f82691310c65251277e72f8'});
 }
