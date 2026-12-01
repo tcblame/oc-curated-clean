@@ -285,6 +285,99 @@ class PromptArchiveTests(unittest.TestCase):
         self.commit(push=True)
         self.assertTrue(self.audit()[0])
 
+    def test_authorized_late_edits_use_frozen_git_and_keep_early_review_ineligible(self):
+        old, new = "旧画法。", "明确画出接触点。"
+        prior = self.start(8, old)
+        self.write_rows(prior, self.end(prior))
+        (self.root / "input.bin").write_bytes(b"v8")
+        read = self.review(8, "issue")
+        read.update(challenge_checks=[{"location": "panel 1", "observation": "接点模糊"}])
+        (self.root / "before.json").write_text(json.dumps(read))
+        self.save()
+        prior_commit = self.commit()
+        request = self.repair(9, prior, "issue", old, new)
+        change = request.pop("prompt_change")
+        prompt_commit = self.commit()
+        ref = {"order": 1, "role": "edit-target", "source_path": "input.bin", "use": "保持构图", "do_not_inherit": "旧错误",
+               "sha256": digest("v8"), "fixed_commit": prior_commit, "source_git_blob": self.git("rev-parse", prior_commit + ":input.bin"),
+               "image_id": "P", "version": "v8"}
+        request.update(prompt_git_blob=self.git("rev-parse", prompt_commit + ":" + request["prompt_path"]),
+                       prompt_commit=prompt_commit, tool_receipt="started.json")
+        actual_start = dict(request, ordered_references=[ref])
+        (self.root / "started.json").write_text(json.dumps(actual_start))
+        start_commit = self.commit()
+        request["ordered_references"] = [{"index": 1, "path": "input.bin", "purpose": ref["use"],
+            **{k: ref[k] for k in ("role", "do_not_inherit", "sha256", "source_git_blob", "fixed_commit")}}]
+        (self.root / "output.bin").write_bytes(b"v9")
+        end = dict(self.end(request), bytes=2, git_blob=self.git("hash-object", "output.bin"), tool_receipt="terminal.json")
+        early = {"batch_id": "B", "round": 2, "image_version": "v9", "image_sha256": end["sha256"], "outcome": "pass",
+                 "opened_image": True, "evidence": "early.json", "reviewed_at": self.time(39),
+                 "prompt_issue_results": {"issue": {"location": "panel 1", "observation": "看清接点", "result": "resolved"}}}
+        (self.root / "early.json").write_text(json.dumps(early))
+        self.image["dot_reviews"].append(early)
+        fix = {"batch_id": "B", "batch_round_id": "early-wave", "round": 1, "action": "repaired", "target": "image",
+               "started_at": request["started_at"], "completed_at": end["completed_at"], "prompt_path": request["prompt_path"],
+               "input_version": "v8", "input_sha256": digest("v8"), "output_version": "v9", "output_sha256": digest("v9"),
+               "addressed_issue_ids": ["issue"]}
+        self.image["dot_repairs"].append(fix)
+        (self.root / "terminal.json").write_text(json.dumps({"tool_return": dict(end, ordered_references=[ref], has_image=True), "repair_record": fix}))
+        self.write_rows(request, end)
+        self.save()
+        ledger_commit = self.commit()
+        original_ledger = self.facts.read_bytes()
+        auth = {"image_id": "P", "attempt": 9, "started_commit": start_commit, "ledger_commit": ledger_commit,
+                "tool_receipt": "terminal.json", "previous_prompt": prior["prompt_path"], "previous_prompt_sha256": prior["prompt_sha256"],
+                "actual_prompt": request["prompt_path"], "actual_prompt_sha256": request["prompt_sha256"], "original_working_file": "output.bin",
+                "read_before": "before.json", "read_after": "early.json", "comparison": change["edits"]}
+        (self.root / "auth.json").write_text(json.dumps(auth))
+        (self.root / "output.bin").write_bytes(b"v9")
+        auth_commit = self.commit(push=True)
+        with patch.multiple("漫画提示词留档", P08_AUTHORIZATION=auth_commit, P08_AUTHORIZATION_PATH="auth.json",
+                            P08_RECOVERY_KEY=("P", request["started_at"])):
+            errors, result = self.audit(view="staged")
+            self.assertFalse(errors)
+            recovered = result["prompt_attempts"][-1]
+            self.assertEqual(recovered["publication_status"], "recovered_late")
+            self.assertEqual(recovered["repair"]["edits"][0]["rereview"], {"result": "pending"})
+            self.assertFalse(recovered["compliant_rereview_recorded"])
+            self.assertEqual(self.facts.read_bytes(), original_ledger)
+            self.assertTrue(any("重新合规" in e for e in self.audit(view="staged", require_review=True)[0]))
+            self.image["review_batch"] = {"batch_id": "B", "status": "completed"}
+            self.save()
+            self.git("add", str(self.manifest))
+            self.assertTrue(any("重新合规" in e for e in self.audit(view="staged")[0]))
+            fresh = dict(early, evidence="fresh.json", round=2, batch_round_id="later-wave", opened_at=self.time(42), reviewed_at=self.time(43),
+                context_mode="fresh_subagent", reviewer="new reader", reviewer_role="independent_reviewer", context_id="new-reader",
+                context_evidence="new reader creation", history_inherited=False, memory_attached=False, previous_reviews_visible=False,
+                kb_used=False, policy_version="reader-impact-v1", checked_categories=["identity_outfit", "anatomy_position", "exact_text",
+                "balloons_reading", "continuity_regression"], review_scope="full_image", observations="实际打开新版完整复核", issues=[],
+                decision_basis="current_image_and_acceptance", prior_verdict_used_as_evidence=False, challenge_checks=[{"question": "接点是否可见？",
+                "location": "panel 1", "observation": "可见", "result": "pass", "severity": "blocking", "reader_impact": "接点清楚。"}])
+            self.image["dot_reviews"].remove(early)  # 原即时回执仍保存在 Git 的 early.json。
+            self.image["dot_reviews"].append(fresh)
+            member = {"P": {k: fresh[k] for k in ("batch_id", "round", "image_version", "image_sha256")}}
+            self.data["schedule"] = {"dot": {"batch_workflow": {"incremental_work_orders": [{"work_order_id": "READER-20261201-SEVEN",
+                "rounds": [{"round_id": "early-wave", "closed_at": self.time(41)}, {"round_id": "later-wave", "opened_at": self.time(42),
+                            "members": member}]}]}}}
+            self.save()
+            (self.root / "fresh.json").write_text(json.dumps(fresh))
+            self.git("add", str(self.manifest), "fresh.json")
+            errors, result = self.audit(view="staged", require_review=True)
+            self.assertEqual(errors, [])
+            self.assertTrue(result["prompt_attempts"][-1]["compliant_rereview_recorded"])
+            (self.root / "output.bin").write_bytes(b"different image")
+            self.git("add", "output.bin")
+            self.assertTrue(any("原图字节" in e for e in self.audit(view="staged")[0]))
+            (self.root / "output.bin").write_bytes(b"v9")
+            self.git("add", "output.bin")
+            extra = dict(request, attempt=10, started_at=self.time(40), image_version="v10")
+            self.write_rows(extra, self.end(extra))
+            self.git("add", str(self.facts))
+            self.assertTrue(any("返修缺少 prompt_change" in e for e in self.audit(view="staged")[0]))
+            (self.root / "auth.json").write_text(json.dumps(dict(auth, attempt=10)))
+            self.git("add", "auth.json")
+            self.assertTrue(any("原始证据" in e for e in self.audit(view="staged")[0]))
+
     def test_separate_publication_for_each_started(self):
         self.write_rows(self.start(), self.start(2))
         self.git("add", "-A")

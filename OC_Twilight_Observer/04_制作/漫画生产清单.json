@@ -3637,7 +3637,64 @@
               "DS20261126-10-P03",
               "DS20261126-10-P04"
             ],
-            "rounds": []
+            "rounds": [
+              {
+                "round_id": "READER-20261201-SEVEN-R01",
+                "opened_at": "2026-12-01T13:18:32.679Z",
+                "members": {
+                  "DS20261126-05-P03": {
+                    "batch_id": "READER-20261201-SEVEN:DS20261126-05-P03",
+                    "round": 1,
+                    "image_version": "v007",
+                    "image_sha256": "9e67308e10a433adc51bc4d279f3f917ec63ebb9564f78f4a2238be03a9ceecb"
+                  },
+                  "DS20261126-05-P05": {
+                    "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
+                    "round": 1,
+                    "image_version": "v008",
+                    "image_sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0"
+                  },
+                  "DS20261126-06-P08": {
+                    "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
+                    "round": 1,
+                    "image_version": "v008",
+                    "image_sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19"
+                  },
+                  "DS20261126-08-P02": {
+                    "batch_id": "READER-20261201-SEVEN:DS20261126-08-P02",
+                    "round": 1,
+                    "image_version": "v014",
+                    "image_sha256": "462c1c503645642d9d89b2055d973ba29acf69ccff63c4196bd6e5ed07aa68b1"
+                  },
+                  "DS20261126-08-P10": {
+                    "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
+                    "round": 1,
+                    "image_version": "v007",
+                    "image_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308"
+                  },
+                  "DS20261126-10-P03": {
+                    "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
+                    "round": 1,
+                    "image_version": "v007",
+                    "image_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4"
+                  },
+                  "DS20261126-10-P04": {
+                    "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
+                    "round": 1,
+                    "image_version": "v007",
+                    "image_sha256": "dff2c9bfec9712b7db1748a2bdb86f19ffdff84d650070944ba7b300c96dd0bc"
+                  }
+                },
+                "blocked": {
+                  "DS20261126-06-P08": {
+                    "reason": "第9次启动早于七页首读结束，启动账本缺少 prompt_change。留存实发稿、工作原图和即时复审；本轮不计正式通过。",
+                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/主Agent核对_第09次实发差异与阻塞.json",
+                    "blocked_at": "2026-12-01T13:47:12.901151+00:00",
+                    "resume_when": "本轮其他成员按有效回执接续。第 9 次依据用户裁决逐字核对并标识事后补录，原始启动时序保留；第 6 篇 P08 继续在后继合规轮次对 v009 独立完整重审，保留预算。"
+                  }
+                }
+              }
+            ]
           }
         ]
       },
@@ -54617,6 +54674,225 @@
           "issue_ids": [
             "READERIMPACT-DS20261126-06-P08-R06-01"
           ]
+        },
+        {
+          "image_id": "DS20261126-06-P08",
+          "image_version": "v008",
+          "image_sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+          "round": 1,
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
+          "reviewer": "/root/reader_bookcard_r1",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "returned_task_name": "/root/reader_bookcard_r1",
+            "native_context_id": null
+          },
+          "opened_at": "2026-12-01T13:19:23Z",
+          "reviewed_at": "2026-12-01T13:19:35Z",
+          "neighbor_opened_at": "2026-12-01T13:19:18Z",
+          "opened_image": true,
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "history_inherited": null,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "read_receipt": {
+            "tool": "view_image",
+            "current": "P08_v008_阅读审核.png",
+            "context": "P07_v007_阅读审核.png",
+            "image_size": "1024×1536",
+            "companion_hash_tool_chunks": [
+              "446930",
+              "43c478"
+            ],
+            "review_time_chunk": "85de16"
+          },
+          "outcome": "fail",
+          "observations": [
+            "P07 G3 (327,1230) 为短发朋友抱书；P08 G1(175,550)、G2(697,455)、G4(665,1080) 反为未央拿蓝书；未见交接，朋友包没有收书动作。",
+            "G3 (450,1375) 三角边连续接到书页，无可辨单独硬卡；(383,946) 白泡与 (421,1106) 铅笔字重复‘好看。’且无清楚说话人。",
+            "G1/G2/G4 现有对白和泡尾符合，人物区分、姿势无硬伤；P07 黑背包到P08 浅肩包及未央包变色仅作 advisory。"
+          ],
+          "challenge_checks": [
+            {
+              "location": "P07 G3 / P08 G1 G2 G4",
+              "question": "蓝书可由朋友一路收进自己的包吗？",
+              "observation": "三处现实镜头一直由未央持有，未见交接",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "没有交接却换成未央拿书，读者看不到朋友自己收书的动作因果。",
+              "issue_id": "READER-20261201-DS20261126-06-P08"
+            },
+            {
+              "location": "G3 (450,1375)",
+              "question": "折痕是否明确局限于奶白借书硬卡？",
+              "observation": "折角连到书页外缘",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "折成书页会把本篇借书卡线索误读为损伤了图书。",
+              "issue_id": "READER-20261201-DS20261126-06-P08-2"
+            },
+            {
+              "location": "G3 (383,946)",
+              "question": "‘好看。’是否只出现为书页边注？",
+              "observation": "白泡与字迹并存",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "同一字句被误读成有人当场说出口，破坏默读铅笔边注的揭晓。",
+              "issue_id": "READER-20261201-DS20261126-06-P08-3"
+            }
+          ],
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/reader_bookcard_r1",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第01轮独立审核.json#creation",
+          "policy_version": "reader-impact-v1",
+          "focus": "continuity_regression",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第01轮独立审核.json",
+          "issues": [
+            {
+              "location": "P07 G3 / P08 G1 G2 G4",
+              "question": "蓝书可由朋友一路收进自己的包吗？",
+              "observation": "三处现实镜头一直由未央持有，未见交接",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "没有交接却换成未央拿书，读者看不到朋友自己收书的动作因果。",
+              "issue_id": "READER-20261201-DS20261126-06-P08"
+            },
+            {
+              "location": "G3 (450,1375)",
+              "question": "折痕是否明确局限于奶白借书硬卡？",
+              "observation": "折角连到书页外缘",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "折成书页会把本篇借书卡线索误读为损伤了图书。",
+              "issue_id": "READER-20261201-DS20261126-06-P08-2"
+            },
+            {
+              "location": "G3 (383,946)",
+              "question": "‘好看。’是否只出现为书页边注？",
+              "observation": "白泡与字迹并存",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "同一字句被误读成有人当场说出口，破坏默读铅笔边注的揭晓。",
+              "issue_id": "READER-20261201-DS20261126-06-P08-3"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-06-P08",
+            "READER-20261201-DS20261126-06-P08-2",
+            "READER-20261201-DS20261126-06-P08-3"
+          ]
+        },
+        {
+          "image_id": "DS20261126-06-P08",
+          "image_version": "v009",
+          "image_sha256": "3616f414f0b7acb06ff7200e54448870e1f437e1201b40f960b99a9a20708972",
+          "round": 2,
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
+          "reviewer": "/root/reader_bookcard_v009_r2",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "returned_task_name": "/root/reader_bookcard_v009_r2",
+            "native_context_id": null
+          },
+          "opened_at": "2026-12-01T13:23:49.364Z",
+          "reviewed_at": "2026-12-01T13:24:08Z",
+          "neighbor_opened_at": "2026-12-01T13:23:48.574Z",
+          "opened_image": true,
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "history_inherited": null,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "current_git_blob": "0e654a28fb349acd83ef2d9b733573a383bb8420",
+            "neighbor": "P07 v007",
+            "size": [
+              1024,
+              1536
+            ]
+          },
+          "outcome": "uncertain",
+          "observations": [
+            "六个对白读序和尾巴均成立，身份、服装、手及位置可辨，时间切换成立。四格物件观察见反证检查。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "是借书卡折角还是书页折角？",
+              "location": "G3 卡 x295–480,y1160–1424",
+              "observation": "独立奶白卡右下角有斜折，附近书页外缘平直。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "标题中的线索明确归于借书卡。"
+            },
+            {
+              "question": "「好看。」能读为纸上字而非说话吗？",
+              "location": "G3 x386–465,y1085–1135",
+              "observation": "右页仅一处铅笔字，近旁有勾与下划线，无气泡。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "读者凭静默纸面理解未央之前看见什么。"
+            },
+            {
+              "question": "持书和收书动作连续吗？",
+              "location": "P07 G3→P08 G1、G2、G4；G2 x750–908,y446–622",
+              "observation": "短发朋友先抱书，再把书插进自己的包；末格不露书，未央空手。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "呈现同一持书人、同一动作因果。"
+            },
+            {
+              "question": "两只包紧接上一页吗？",
+              "location": "P07 末格→P08 现实三格",
+              "observation": "短发朋友黑双肩包变浅灰斜挎包；未央米白托特变深蓝大肩包。不是色差，且无交代；页内稳定。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "变化显眼但不妨碍判断谁收书；独立审核建议修，不计通过。"
+            }
+          ],
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/reader_bookcard_v009_r2",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第02轮即时独立复审.json#creation",
+          "policy_version": "reader-impact-v1",
+          "focus": "continuity_regression",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第02轮即时独立复审.json",
+          "issues": [
+            {
+              "question": "两只包紧接上一页吗？",
+              "location": "P07 末格→P08 现实三格",
+              "observation": "短发朋友黑双肩包变浅灰斜挎包；未央米白托特变深蓝大肩包。不是色差，且无交代；页内稳定。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "变化显眼但不妨碍判断谁收书；独立审核建议修，不计通过。"
+            }
+          ],
+          "issue_ids": [],
+          "reviewer_literal_outcome": "剧情可读；严格按跨页连续性验收，建议返修。"
         }
       ],
       "dot_repairs": [
@@ -54895,9 +55171,34 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第06轮/DS20261126-06-P08.json#recorded_no_pixel_action",
           "reason": "本轮真实完整通过，未改图",
           "addressed_issue_ids": []
+        },
+        {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "image_id": "DS20261126-06-P08",
+          "action": "repaired",
+          "target": "image",
+          "input_version": "v008",
+          "input_sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+          "output_version": "v009",
+          "output_sha256": "3616f414f0b7acb06ff7200e54448870e1f437e1201b40f960b99a9a20708972",
+          "started_at": "2026-12-01T13:20:54.970Z",
+          "completed_at": "2026-12-01T13:22:44.594Z",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第01轮独立审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第09次_终态与返修.json",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第09次_终态与返修.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/完整实发全文.txt",
+          "budget_id": "DS20261126-06-P08",
+          "addressed_issue_ids": [
+            "READER-20261201-DS20261126-06-P08",
+            "READER-20261201-DS20261126-06-P08-2",
+            "READER-20261201-DS20261126-06-P08-3"
+          ]
         }
       ],
-      "next_action": "按READER-20261201-SEVEN从v008及所列邻页实读，核对末格揭示的线索，依修订分镜与拟发全文定向返修。图位已用8/20，本展示方案剩余最多5次。",
+      "next_action": "接续本工单真实复审并核对整轮门禁；工作原图 v009 不是正式通过版。",
       "budget_id": "DS20261126-06-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -55558,7 +55859,7 @@
         "opened_at": "2026-12-01T20:54:14+08:00",
         "prior_actual_generation_rounds_in_same_presentation": 0,
         "maximum_total_actual_generation_rounds": 5,
-        "remaining_actual_presentation_generations": 5
+        "remaining_actual_presentation_generations": 4
       },
       "layout_source_revision": "v002",
       "latest_candidate_handoff": {
@@ -55588,6 +55889,14 @@
         "default_tool": "builtin_imagegen",
         "request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用事实.jsonl",
         "blocked_until_actual_read": true
+      },
+      "work_order_candidate": {
+        "version": "v009",
+        "sha256": "3616f414f0b7acb06ff7200e54448870e1f437e1201b40f960b99a9a20708972",
+        "git_blob": "0e654a28fb349acd83ef2d9b733573a383bb8420",
+        "bytes": 2468265,
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第09次_终态与返修.json",
+        "release_eligible": false
       }
     },
     {
@@ -129682,6 +129991,107 @@
           "issue_ids": [
             "READERIMPACT-DS20261126-05-P03-R03-01"
           ]
+        },
+        {
+          "image_id": "DS20261126-05-P03",
+          "image_version": "v007",
+          "image_sha256": "9e67308e10a433adc51bc4d279f3f917ec63ebb9564f78f4a2238be03a9ceecb",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P03",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "reviewer": "/root/seven_laundry_p03_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/seven_laundry_p03_r1",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P03/第01轮独立审核.json#creation",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "returned_task_name": "/root/seven_laundry_p03_r1",
+            "native_context_id": null
+          },
+          "history_inherited": null,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_at": "2026-12-01T13:25:15.446Z",
+          "reviewed_at": "2026-12-01T13:25:54.574Z",
+          "opened_image": true,
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "policy_version": "reader-impact-v1",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "闭筒内还是友人待取的衣服；蓝灰篮在地上；奶白篮在未央膝上且第四格露出衣物。四格九句相符，身份和泡读序可辨。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "朋友的奶白篮是否空置在机器旁？",
+              "location": "G3 约(440,1200)，G4 约(910,1430)",
+              "observation": "未央抱着奶白篮，第四格篮内有衣物；蓝灰篮在地上而非侧台。",
+              "reader_impact": "读者会把朋友的篮子和未央混成一只，还以为衣服在开筒前已经取出。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-05-P03"
+            }
+          ],
+          "issues": [
+            {
+              "question": "朋友的奶白篮是否空置在机器旁？",
+              "location": "G3 约(440,1200)，G4 约(910,1430)",
+              "observation": "未央抱着奶白篮，第四格篮内有衣物；蓝灰篮在地上而非侧台。",
+              "reader_impact": "读者会把朋友的篮子和未央混成一只，还以为衣服在开筒前已经取出。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-05-P03"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-05-P03"
+          ],
+          "outcome": "fail",
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "current": {
+              "image_id": "DS20261126-05-P03",
+              "version": "v007",
+              "purpose": "返修底图",
+              "entryId": "ds20261126_05_p03_v007",
+              "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P03_v007_阅读审核.png",
+              "source_git_blob": "74494ecf1883b440ecd0b30aff9d68c8e04c5f92",
+              "sha256": "9e67308e10a433adc51bc4d279f3f917ec63ebb9564f78f4a2238be03a9ceecb"
+            },
+            "neighbors": [
+              {
+                "image_id": "DS20261126-05-P02",
+                "version": "v007",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_05_p02_v007",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P02_v007_阅读审核.png",
+                "source_git_blob": "e4bb17370e83afff93b87b955998b4eb7e44222c",
+                "sha256": "a23a1bfdd934531033a7273d7b24a08c81b43c82abf5ee4afd1cf25f8b8f771a"
+              },
+              {
+                "image_id": "DS20261126-05-P04",
+                "version": "v008",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_05_p04_v008",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P04_v008_阅读审核.png",
+                "source_git_blob": "38a910dd1bb91d0f5bd46577a75f8ed8aaf843f3",
+                "sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4"
+              }
+            ],
+            "observation": "P02、P03 首次 view_image 成功；P04 另一次调用显示。TaskSpec 固定提交仅 P03。"
+          },
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P03/第01轮独立审核.json"
         }
       ],
       "dot_repairs": [
@@ -133717,6 +134127,107 @@
           "review_phase": "confirmation",
           "source_global_review_round": 5,
           "issue_ids": []
+        },
+        {
+          "image_id": "DS20261126-05-P05",
+          "image_version": "v008",
+          "image_sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "reviewer": "/root/seven_laundry_p05_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/seven_laundry_p05_r1",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第01轮独立审核.json#creation",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "returned_task_name": "/root/seven_laundry_p05_r1",
+            "native_context_id": null
+          },
+          "history_inherited": null,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_at": "2026-12-01T13:25:29.638Z",
+          "reviewed_at": "2026-12-01T13:26:07.290Z",
+          "opened_image": true,
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "policy_version": "reader-impact-v1",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "P04 未央已投衣开洗；P05 G2 两只篮都装衣，G4 蓝灰篮变空，且无转移动作；P06『我衣服洗完』确认在洗。四格对白、归属、动作可读。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "洗衣已投进机器，蓝灰篮现在空吗？",
+              "location": "G2 蓝灰 x579–765,y579–625；G4 x584–705,y1250–1289",
+              "observation": "G2 有灰紫白叠布，G4 突然空。",
+              "reader_impact": "读者以为还有第三批衣物或漏了一次转移。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-05-P05"
+            }
+          ],
+          "issues": [
+            {
+              "question": "洗衣已投进机器，蓝灰篮现在空吗？",
+              "location": "G2 蓝灰 x579–765,y579–625；G4 x584–705,y1250–1289",
+              "observation": "G2 有灰紫白叠布，G4 突然空。",
+              "reader_impact": "读者以为还有第三批衣物或漏了一次转移。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-05-P05"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-05-P05"
+          ],
+          "outcome": "fail",
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "current": {
+              "image_id": "DS20261126-05-P05",
+              "version": "v008",
+              "purpose": "返修底图",
+              "entryId": "ds20261126_05_p05_v008",
+              "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P05_v008_阅读审核.png",
+              "source_git_blob": "2c66a7fd0590c443a739406b252c48c544071171",
+              "sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0"
+            },
+            "neighbors": [
+              {
+                "image_id": "DS20261126-05-P04",
+                "version": "v008",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_05_p04_v008",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P04_v008_阅读审核.png",
+                "source_git_blob": "38a910dd1bb91d0f5bd46577a75f8ed8aaf843f3",
+                "sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4"
+              },
+              {
+                "image_id": "DS20261126-05-P06",
+                "version": "v011",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_05_p06_v011",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P06_v011_阅读审核.png",
+                "source_git_blob": "05d28c6b6224e2911a325df4a429a1c96682c8d1",
+                "sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e"
+              }
+            ],
+            "observation": "P04/P05 已于 13:25:29.638Z 显示，P06 13:25:36.561Z，TaskSpec 13:25:54.027Z，SHA 13:26:07.290Z。盲读先弄错角色名字，验收核对后纠正；像素观察未变。"
+          },
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第01轮独立审核.json"
         }
       ],
       "dot_repairs": [
@@ -158699,6 +159210,126 @@
           "review_phase": "confirmation",
           "source_global_review_round": 3,
           "issue_ids": []
+        },
+        {
+          "image_id": "DS20261126-10-P03",
+          "image_version": "v007",
+          "image_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "reviewer": "/root/seven_steps_p03_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/seven_steps_p03_r1",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第01轮独立审核.json#creation",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "returned_task_name": "/root/seven_steps_p03_r1",
+            "native_context_id": null
+          },
+          "history_inherited": null,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_at": "2026-12-01T13:25:51Z",
+          "reviewed_at": "2026-12-01T13:26:54Z",
+          "opened_image": true,
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "policy_version": "reader-impact-v1",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "绿棚 G3 在阶顶，G4 又在阶底平巷。G1 好友空手，G2 两人返程未画，G4 台阶出框、手机朝本人。五句对白、人物、格序成立。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "绿棚在下楼后的同一端吗？",
+              "location": "G3 x354–508,y864–1008；G4 绿篷与平巷",
+              "observation": "G3 雨棚接在最高踏步，随后 G4 却在平巷，且无台阶对照。",
+              "reader_impact": "读者无法确认目的地在阶底，空间方向反转。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-10-P03"
+            },
+            {
+              "question": "第一次搬运和空手返回是否清楚？",
+              "location": "G1 x9–280,y291–672；G2 x620–1000,y215–580",
+              "observation": "好友首格空手，G2 无返程人物。",
+              "reader_impact": "读者容易跳读成第二趟并误判箱子与车的移动。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-10-P03-2"
+            }
+          ],
+          "issues": [
+            {
+              "question": "绿棚在下楼后的同一端吗？",
+              "location": "G3 x354–508,y864–1008；G4 绿篷与平巷",
+              "observation": "G3 雨棚接在最高踏步，随后 G4 却在平巷，且无台阶对照。",
+              "reader_impact": "读者无法确认目的地在阶底，空间方向反转。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-10-P03"
+            },
+            {
+              "question": "第一次搬运和空手返回是否清楚？",
+              "location": "G1 x9–280,y291–672；G2 x620–1000,y215–580",
+              "observation": "好友首格空手，G2 无返程人物。",
+              "reader_impact": "读者容易跳读成第二趟并误判箱子与车的移动。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-10-P03-2"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-10-P03",
+            "READER-20261201-DS20261126-10-P03-2"
+          ],
+          "outcome": "fail",
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "current": {
+              "image_id": "DS20261126-10-P03",
+              "version": "v007",
+              "purpose": "返修底图",
+              "entryId": "ds20261126_10_p03_v007",
+              "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P03_v007_阅读审核.png",
+              "source_git_blob": "782f687cd34a70182f606f0170e41f3d991f5e7d",
+              "sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4"
+            },
+            "neighbors": [
+              {
+                "image_id": "DS20261126-10-P02",
+                "version": "v015",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_10_p02_v015",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P02_v015_阅读审核.png",
+                "source_git_blob": "70a2bfb3dd96d60790c7be6073bab470bd5dac32",
+                "sha256": "4fe852878eb301a2cde9b30c3ecd63c87e44ec850cfb431c17dc0e283e90f53b"
+              },
+              {
+                "image_id": "DS20261126-10-P04",
+                "version": "v007",
+                "purpose": "返修底图",
+                "entryId": "ds20261126_10_p04_v007",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P04_v007_阅读审核.png",
+                "source_git_blob": "526c7f5ac784cfbe54ce6d9910bdad87fe4dfee0",
+                "sha256": "dff2c9bfec9712b7db1748a2bdb86f19ffdff84d650070944ba7b300c96dd0bc"
+              }
+            ],
+            "observation": "view_image P02 13:25:45Z、P03 13:25:51Z、P04 13:25:57Z，局部复核 13:26:54Z；TaskSpec blob e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0。"
+          },
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第01轮独立审核.json"
         }
       ],
       "dot_repairs": [
@@ -160695,6 +161326,107 @@
           "review_phase": "confirmation",
           "source_global_review_round": 3,
           "issue_ids": []
+        },
+        {
+          "image_id": "DS20261126-10-P04",
+          "image_version": "v007",
+          "image_sha256": "dff2c9bfec9712b7db1748a2bdb86f19ffdff84d650070944ba7b300c96dd0bc",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "reviewer": "/root/seven_steps_p04_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/seven_steps_p04_r1",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P04/第01轮独立审核.json#creation",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "returned_task_name": "/root/seven_steps_p04_r1",
+            "native_context_id": null
+          },
+          "history_inherited": null,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_at": "2026-12-01T13:26:02Z",
+          "reviewed_at": "2026-12-01T13:26:26Z",
+          "opened_image": true,
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "policy_version": "reader-impact-v1",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "G1 阶顶的同款绿色棚与玻璃门像是目的地，G3到平路入口却没交代台阶脚方向。两格推车可辨，十段文字、服装和读序成立。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "装上车后要再爬楼吗？",
+              "location": "G1 雨棚 x285–426,y142–255；G3 雨棚 x27–502,y783–927",
+              "observation": "G1 绿棚看起来在远端上缘，G3 平地入口没有从台阶脚走来的可见路径。",
+              "reader_impact": "读者以为要推车上另一段楼梯，与实际路线相反。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-10-P04"
+            }
+          ],
+          "issues": [
+            {
+              "question": "装上车后要再爬楼吗？",
+              "location": "G1 雨棚 x285–426,y142–255；G3 雨棚 x27–502,y783–927",
+              "observation": "G1 绿棚看起来在远端上缘，G3 平地入口没有从台阶脚走来的可见路径。",
+              "reader_impact": "读者以为要推车上另一段楼梯，与实际路线相反。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-10-P04"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-10-P04"
+          ],
+          "outcome": "fail",
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "current": {
+              "image_id": "DS20261126-10-P04",
+              "version": "v007",
+              "purpose": "返修底图",
+              "entryId": "ds20261126_10_p04_v007",
+              "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P04_v007_阅读审核.png",
+              "source_git_blob": "526c7f5ac784cfbe54ce6d9910bdad87fe4dfee0",
+              "sha256": "dff2c9bfec9712b7db1748a2bdb86f19ffdff84d650070944ba7b300c96dd0bc"
+            },
+            "neighbors": [
+              {
+                "image_id": "DS20261126-10-P03",
+                "version": "v007",
+                "purpose": "返修底图",
+                "entryId": "ds20261126_10_p03_v007",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P03_v007_阅读审核.png",
+                "source_git_blob": "782f687cd34a70182f606f0170e41f3d991f5e7d",
+                "sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4"
+              },
+              {
+                "image_id": "DS20261126-10-P05",
+                "version": "v004",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_10_p05_v004",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P05_v004_阅读审核.png",
+                "source_git_blob": "8aab9ec2f2638374264487338cba3b217384f022",
+                "sha256": "ce572ac24676b9b8cf9dccd586547e7c35515dcc73208540e4a7e5918da410b4"
+              }
+            ],
+            "observation": "view_image P03 13:25:57Z、P04 13:26:02Z、P05 13:26:07Z。P05 工单索引明确是 AI同意/P05_v004_阅读审核.png，所见 SHA ce572ac24676b9b8cf9dccd586547e7c35515dcc73208540e4a7e5918da410b4 一致；未用在制版本。TaskSpec 13:26:26Z blob e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0。"
+          },
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P04/第01轮独立审核.json"
         }
       ],
       "dot_repairs": [
@@ -169430,6 +170162,214 @@
           "issue_ids": [
             "READERIMPACT-DS20261126-08-P02-R05-01"
           ]
+        },
+        {
+          "work_order_id": "READER-20261201-SEVEN",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-08-P02",
+          "round": 1,
+          "story_id": "DS20261126-08",
+          "image_id": "DS20261126-08-P02",
+          "page": 2,
+          "image_version": "v014",
+          "image_sha256": "462c1c503645642d9d89b2055d973ba29acf69ccff63c4196bd6e5ed07aa68b1",
+          "source_git_blob": "8e3465438f07e4439b8906705acf0a279215f7b4",
+          "source_byte_count": 2337819,
+          "policy_version": "reader-impact-v1",
+          "reviewer": "/root/blackboard_friend_asset_r2",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "existing_session",
+          "context_id": "/root/blackboard_friend_asset_r2",
+          "native_context_id": null,
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P02/第01轮独立实读_同版计时补证.json#context",
+          "context": {
+            "actual_followup_tool": "collaboration.followup_task",
+            "agent_task_path": "/root/blackboard_friend_asset_r2",
+            "old_target_reader": "/root/seven_recording_p02_r1",
+            "prior_assignment_unrelated": true,
+            "prior_target_review_seen": false,
+            "parent_chat_read": false,
+            "producer_prompt_read": false
+          },
+          "history_inherited": null,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-12-01T13:45:45.924Z",
+          "reviewed_at": "2026-12-01T13:46:38Z",
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P02/第01轮独立实读_同版计时补证.json",
+          "outcome": "fail",
+          "observations": [
+            "全页四格及七句现场/录音文字已逐格核对。关键读者级问题是 G1 声源误读与 G2–G4 播放状态不对；非放行。"
+          ],
+          "challenge_checks": [
+            {
+              "location": "G1 左上 x77–392/y35–200；尾尖约(320,200)，朋友张嘴约(405,284)",
+              "question": "这句有无清楚连到耳机里的录音？",
+              "observation": "圆泡指向现场张嘴朋友。下方矩形只写‘播放中’和波形，指手机；耳机线可见，但没把这句归到耳机。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "读者把录音台词读成现场开口。",
+              "issue_id": "READER-20261201-DS20261126-08-P02"
+            },
+            {
+              "location": "G2 (740,647)；G3 (252,1459)；G4 (698,1432)",
+              "question": "之后谈话时录音确实停了吗？",
+              "observation": "三格屏均有暂停双竖线；时码不动不足以盖过仍在播放的图标。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "读者无法确认她先暂停并在 P03 继续听。",
+              "issue_id": "READER-20261201-DS20261126-08-P02-2"
+            },
+            {
+              "location": "G1 波形；G2 x650–850/y359–487",
+              "question": "录音噪音的顺序能否直接分辨？",
+              "observation": "G1 波形有变化，G2 咳嗽和杯子另以图标泡出现。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "音效层次弱，但不是决定是否放行的主因。"
+            },
+            {
+              "location": "G2 首泡、G4 首泡、G3 两个尾尖",
+              "question": "现场对白的说话人能否辨认？",
+              "observation": "若干独立尾不明显；可按同组泡和人物表情推断。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "只看第一泡归属略慢；主要声源误导另列 G1。"
+            },
+            {
+              "location": "G2 长句；全页七句",
+              "question": "七句和逐字标点是否一致？",
+              "observation": "顺序和用字对得上；右上‘生活就像随机播放’画成双引号。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "引号样式偏差不改句意。"
+            },
+            {
+              "location": "G3 手指与手机、G4 双手与移动线、U 盘",
+              "question": "动作及物件位置是否能读清？",
+              "observation": "手指与手机分开，末格未央移动手机，朋友抱臂，U 盘独立。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "不会误读成已删除。"
+            },
+            {
+              "location": "全页左未央、右短发朋友及邻页",
+              "question": "身份衣装是否持续可识别？",
+              "observation": "未央黑高马尾、金星、米色开衫和领结；朋友灰紫短发及深色制服。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "两位说话人形象可区分。"
+            }
+          ],
+          "issues": [
+            {
+              "location": "G1 左上 x77–392/y35–200；尾尖约(320,200)，朋友张嘴约(405,284)",
+              "question": "这句有无清楚连到耳机里的录音？",
+              "observation": "圆泡指向现场张嘴朋友。下方矩形只写‘播放中’和波形，指手机；耳机线可见，但没把这句归到耳机。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "读者把录音台词读成现场开口。",
+              "issue_id": "READER-20261201-DS20261126-08-P02"
+            },
+            {
+              "location": "G2 (740,647)；G3 (252,1459)；G4 (698,1432)",
+              "question": "之后谈话时录音确实停了吗？",
+              "observation": "三格屏均有暂停双竖线；时码不动不足以盖过仍在播放的图标。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "读者无法确认她先暂停并在 P03 继续听。",
+              "issue_id": "READER-20261201-DS20261126-08-P02-2"
+            },
+            {
+              "location": "G1 波形；G2 x650–850/y359–487",
+              "question": "录音噪音的顺序能否直接分辨？",
+              "observation": "G1 波形有变化，G2 咳嗽和杯子另以图标泡出现。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "音效层次弱，但不是决定是否放行的主因。"
+            },
+            {
+              "location": "G2 首泡、G4 首泡、G3 两个尾尖",
+              "question": "现场对白的说话人能否辨认？",
+              "observation": "若干独立尾不明显；可按同组泡和人物表情推断。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "只看第一泡归属略慢；主要声源误导另列 G1。"
+            },
+            {
+              "location": "G2 长句；全页七句",
+              "question": "七句和逐字标点是否一致？",
+              "observation": "顺序和用字对得上；右上‘生活就像随机播放’画成双引号。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "引号样式偏差不改句意。"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-08-P02",
+            "READER-20261201-DS20261126-08-P02-2"
+          ],
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "receipt_id": "friend-r2-p02v014-image-1",
+            "target_view_count": 1,
+            "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/AI同意/P02_v014_阅读审核.png",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "sha256": "462c1c503645642d9d89b2055d973ba29acf69ccff63c4196bd6e5ed07aa68b1",
+            "git_blob": "8e3465438f07e4439b8906705acf0a279215f7b4",
+            "before_open_clock_utc": "2026-12-01T13:45:41Z",
+            "actual_invocation_start_utc": "2026-12-01T13:45:45.924Z",
+            "actual_tool_return_utc": "2026-12-01T13:45:46.995Z",
+            "after_visual_read_clock_utc": "2026-12-01T13:45:49Z",
+            "completed_review_clock_utc": "2026-12-01T13:46:38Z",
+            "neighbors": [
+              {
+                "image_id": "DS20261126-08-P01",
+                "version": "v004",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_08_p01_v004",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/在制/P01/P01_v004.png",
+                "source_git_blob": "463d60554f4f4f97385a47278d2a4986999c207e",
+                "sha256": "b8dab52791e1a99fbdcc7d3c094b2011cb3b4ea3392d6ad542ff45d8841f8631"
+              },
+              {
+                "image_id": "DS20261126-08-P03",
+                "version": "v012",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_08_p03_v012",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/AI同意/P03_v012_阅读审核.png",
+                "source_git_blob": "781e4b2a3ab7d73153605f3b0cebd0456a145db8",
+                "sha256": "a4df738843d065e59c4529ca0c64d2fb8d016774d72d291fc4bed702431b1f43"
+              }
+            ],
+            "acceptance": {
+              "fixed_commit": "0be830707a573c03c409eff9402aff7633b8e5f3",
+              "git_blob": "21aa0f1f486ed013b4346db64ebe601b9520b9b8",
+              "page": 2
+            }
+          },
+          "supersedes": {
+            "path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P02/第01轮独立审核.json",
+            "git_blob": "2aacd1d2734e9d6de60db1466dd62f9627652a0b",
+            "old_opened_at": null,
+            "scope": "本工单本轮有效审核使用本次同版实读；不是追加一个轮次，旧文件和 null 保留，不将本次时间回填到旧读图。由主 Agent 更新唯一生产清单。"
+          }
         }
       ],
       "dot_repairs": [
@@ -185124,6 +186064,136 @@
           "review_phase": "confirmation",
           "source_global_review_round": 3,
           "issue_ids": []
+        },
+        {
+          "image_id": "DS20261126-08-P10",
+          "image_version": "v007",
+          "image_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "reviewer": "/root/seven_recording_p10_r1",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/seven_recording_p10_r1",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第01轮独立审核.json#creation",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "returned_task_name": "/root/seven_recording_p10_r1",
+            "native_context_id": null
+          },
+          "history_inherited": null,
+          "memory_attached": null,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_at": "2026-12-01T13:24:56.887Z",
+          "reviewed_at": "2026-12-01T13:25:29.612Z",
+          "opened_image": true,
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "policy_version": "reader-impact-v1",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "P1、P3 画成带尾对白；P2 错字可读但同一条连贯消息被拆，P3 朋友看起来已到室内，末格又回到室外。身份、手部和静默结尾基本可读。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "两人通过什么送达第一和末尾两句？",
+              "location": "G1 x70–501,y54–334；G3 x210–411,y798–1043",
+              "observation": "上方对白尾指人，末两句还在屏外重复。",
+              "reader_impact": "读者理解成隔门说话而非群消息。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-08-P10"
+            },
+            {
+              "question": "错字出自同一条消息吗？",
+              "location": "G2 x685–947,y277–487",
+              "observation": "消息被拆，两条同侧，移开拇指才发现错字的动作没有建立。",
+              "reader_impact": "错字揭晓失去原消息和揭晓因果。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-08-P10-2"
+            },
+            {
+              "question": "朋友一直在阳台吗？",
+              "location": "G3 x343–495,y980–1266",
+              "observation": "无门槛的内侧桌旁站位像在室内，G4又隔玻璃。",
+              "reader_impact": "跨格人物位置无故改变。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-08-P10-3"
+            }
+          ],
+          "issues": [
+            {
+              "question": "两人通过什么送达第一和末尾两句？",
+              "location": "G1 x70–501,y54–334；G3 x210–411,y798–1043",
+              "observation": "上方对白尾指人，末两句还在屏外重复。",
+              "reader_impact": "读者理解成隔门说话而非群消息。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-08-P10"
+            },
+            {
+              "question": "错字出自同一条消息吗？",
+              "location": "G2 x685–947,y277–487",
+              "observation": "消息被拆，两条同侧，移开拇指才发现错字的动作没有建立。",
+              "reader_impact": "错字揭晓失去原消息和揭晓因果。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-08-P10-2"
+            },
+            {
+              "question": "朋友一直在阳台吗？",
+              "location": "G3 x343–495,y980–1266",
+              "observation": "无门槛的内侧桌旁站位像在室内，G4又隔玻璃。",
+              "reader_impact": "跨格人物位置无故改变。",
+              "severity": "blocking",
+              "result": "fail",
+              "issue_id": "READER-20261201-DS20261126-08-P10-3"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-08-P10",
+            "READER-20261201-DS20261126-08-P10-2",
+            "READER-20261201-DS20261126-08-P10-3"
+          ],
+          "outcome": "fail",
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "current": {
+              "image_id": "DS20261126-08-P10",
+              "version": "v007",
+              "purpose": "返修底图",
+              "entryId": "ds20261126_08_p10_v007",
+              "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/AI同意/P10_v007_阅读审核.png",
+              "source_git_blob": "72a09cf9014784d844ba70488cd5bfba498e50ec",
+              "sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308"
+            },
+            "neighbors": [
+              {
+                "image_id": "DS20261126-08-P09",
+                "version": "v005",
+                "purpose": "相邻页连续性参照",
+                "entryId": "ds20261126_08_p09_v005",
+                "source_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/在制/P09/P09_v005.png",
+                "source_git_blob": "306b2632d20c32be78149caa94798136cbd2db88",
+                "sha256": "7d24306d86e176d09d050734caa86862281f66031663871d534d5b9da57b6311"
+              }
+            ],
+            "observation": "P09 后 P10 完整图，读取 13:24:55.897–56.887Z；TaskSpec 13:25:26.322Z，随后 SHA 核验 13:25:29.612Z。"
+          },
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第01轮独立审核.json"
         }
       ],
       "dot_repairs": [
@@ -358002,13 +359072,15 @@
       "verified_sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
       "policy_version": "reader-impact-v1",
       "severity": "blocking",
-      "location": "P07→P08持书人、P08第3格回想",
-      "observation": "P08 第3格读成折书页，铅笔批注画成指人气泡；P07–P08 持书人变化。",
-      "reader_impact": "读者会把借书卡的折角当成书页折角，把写在页边的字当成现场对白，也无法接上前页深蓝书的持有人。",
+      "location": "P07 G3 / P08 G1 G2 G4",
+      "observation": "三处现实镜头一直由未央持有，未见交接",
+      "reader_impact": "没有交接却换成未央拿书，读者看不到朋友自己收书的动作因果。",
       "first_read_question": "折角在哪件物品上？谁能看见“好看。”，这些字写在哪？现实和回想中是谁抱书？",
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
       "status": "open",
-      "resolutions": {}
+      "resolutions": {},
+      "prompt_problem_key": "book-handoff-cafeteria",
+      "confirmation_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第01轮独立审核.json"
     },
     {
       "issue_id": "READER-20261201-DS20261126-08-P02",
@@ -358027,7 +359099,10 @@
       "first_read_question": "谁实际在开口？声音从哪里传来？未央怎么听到这段话？",
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
       "status": "open",
-      "resolutions": {}
+      "resolutions": {},
+      "prompt_problem_key": "continuity:格1:1",
+      "continuing_issue_id": "DS20261126-08-P02-TAKEOVER-v013-R06-02",
+      "confirmation_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P02/第01轮独立实读_同版计时补证.json"
     },
     {
       "issue_id": "READER-20261201-DS20261126-08-P10",
@@ -358123,6 +359198,67 @@
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
       "status": "open",
       "resolutions": {}
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-08-P02-2",
+      "source": "reader_work_order",
+      "image_ids": [
+        "DS20261126-08-P02"
+      ],
+      "story_id": "DS20261126-08",
+      "version": "v014",
+      "verified_sha256": "462c1c503645642d9d89b2055d973ba29acf69ccff63c4196bd6e5ed07aa68b1",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "location": "G2 (740,647)；G3 (252,1459)；G4 (698,1432)",
+      "observation": "三格屏均有暂停双竖线；时码不动不足以盖过仍在播放的图标。",
+      "reader_impact": "读者无法确认她先暂停并在 P03 继续听。",
+      "first_read_question": "之后谈话时录音确实停了吗？",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P02/第01轮独立实读_同版计时补证.json",
+      "status": "open",
+      "resolutions": {},
+      "prompt_problem_key": "continuity:G2暂停动作和G3/G4同一手机屏幕:1",
+      "continuing_issue_id": "DS20261126-08-P02-TAKEOVER-v013-R06-04"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-06-P08-2",
+      "source": "reader_work_order",
+      "image_ids": [
+        "DS20261126-06-P08"
+      ],
+      "story_id": "DS20261126-06",
+      "version": "v008",
+      "verified_sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "location": "G3 (450,1375)",
+      "observation": "折角连到书页外缘",
+      "reader_impact": "折成书页会把本篇借书卡线索误读为损伤了图书。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第01轮独立审核.json",
+      "status": "open",
+      "resolutions": {},
+      "prompt_problem_key": "library-card-fold",
+      "confirmation_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第01轮独立审核.json"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-06-P08-3",
+      "source": "reader_work_order",
+      "image_ids": [
+        "DS20261126-06-P08"
+      ],
+      "story_id": "DS20261126-06",
+      "version": "v008",
+      "verified_sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "location": "G3 (383,946)",
+      "observation": "白泡与字迹并存",
+      "reader_impact": "同一字句被误读成有人当场说出口，破坏默读铅笔边注的揭晓。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第01轮独立审核.json",
+      "status": "open",
+      "resolutions": {},
+      "prompt_problem_key": "pencil-note-not-dialogue",
+      "confirmation_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-06-P08/第01轮独立审核.json"
     }
   ],
   "handoffs": [

@@ -179,6 +179,119 @@ def recover_cutover(entry, start, end, ledger, image, source, blob, prompt):
     return fix
 
 
+# 这份已提交裁决只覆盖该图的这一次请求。其他缺字段调用仍走原门禁。
+P08_RECOVERY_KEY = ("DS20261126-06-P08", "2026-12-01T13:20:54.970Z")
+P08_AUTHORIZATION = "2325590514f507792de4e454d5b93654946a008a"
+P08_AUTHORIZATION_PATH = ("OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/"
+                          "READER-20261201-SEVEN-R01/DS20261126-06-P08/主Agent核对_第09次实发差异与阻塞.json")
+
+
+def recover_authorized_p08(root, tip, source, blob, start, end, ledger, image):
+    if git(root, "merge-base", "--is-ancestor", P08_AUTHORIZATION, tip, check=False).returncode:
+        raise ValueError("目标 Git 版本没有第9次事后补录的用户裁决")
+    def pinned(ref, path):
+        fixed = blob(ref, path)
+        if not fixed or fixed != blob(source, path):
+            raise ValueError(f"事后补录的原始证据缺失或已变更：{path}")
+        return fixed
+    auth = json.loads(pinned(P08_AUTHORIZATION, P08_AUTHORIZATION_PATH))
+    start_commit = git(root, "rev-parse", "--verify", auth["started_commit"] + "^{commit}").stdout.decode().strip()
+    ledger_commit = git(root, "rev-parse", "--verify", auth["ledger_commit"] + "^{commit}").stdout.decode().strip()
+    # 裁决固定的是已存在的原始启动、账本首次登记以及同一次工具返回，不接受工作区替代。
+    if (occurrence_key(start) != P08_RECOVERY_KEY or start.get("attempt") != 9 or auth["attempt"] != 9
+            or auth["image_id"] != start["target_id"] or "prompt_change" in start
+            or not isinstance(end, dict) or not end):
+        raise ValueError("事后补录只适用于第9次已完成且原始启动缺少 prompt_change 的请求")
+    recorded = [r for _, r in rows_from(blob(ledger_commit, ledger), ledger)]
+    original = [r for r in recorded if occurrence_key(r) == P08_RECOVERY_KEY]
+    if original != [start, end]:
+        raise ValueError("事后补录的启动或终态与已提交原账本不符")
+    started = json.loads(pinned(start_commit, start["tool_receipt"]))
+    completion = json.loads(pinned(ledger_commit, auth["tool_receipt"]))
+    fix, returned = completion["repair_record"], completion["tool_return"]
+    original_refs = [{"index": r["order"], "path": r["source_path"], "purpose": r["use"],
+                      **{k: r[k] for k in ("role", "do_not_inherit", "sha256", "source_git_blob", "fixed_commit")}}
+                     for r in started["ordered_references"]]
+    if (any(start.get(k) != v for k, v in started.items() if k not in {"time_source", "ordered_references"})
+            or original_refs != start.get("ordered_references") or original_refs != end.get("ordered_references")
+            or returned.get("ordered_references") != started["ordered_references"]
+            or any(returned.get(k) != end.get(k) for k in ("target_id", "attempt", "started_at", "completed_at", "state",
+                     "image_version", "prompt_path", "prompt_commit", "prompt_git_blob", "sha256", "bytes", "git_blob"))
+            or fix not in image.get("dot_repairs", []) or returned.get("has_image") is not True):
+        raise ValueError("事后补录未绑定同一次原始调用、逐图返修和真实工具返回")
+    old_path, new_path = auth["previous_prompt"], auth["actual_prompt"]
+    old = pinned(start_commit, old_path)
+    new = pinned(start["prompt_commit"], new_path)
+    if (prompt_digest(old) != auth["previous_prompt_sha256"] or new_path != start["prompt_path"]
+            or prompt_digest(new) != auth["actual_prompt_sha256"] or start["prompt_sha256"] != auth["actual_prompt_sha256"]
+            or git(root, "rev-parse", f"{start['prompt_commit']}:{new_path}").stdout.decode().strip() != start["prompt_git_blob"]):
+        raise ValueError("事后补录的两份实发全文未绑定原始 Git 字节")
+    target, = [r for r in started["ordered_references"] if r["role"] == "edit-target"]
+    output_ref = "index" if source == "work" else source
+    output = blob(output_ref, auth["original_working_file"])
+    input_pixels = blob(target["fixed_commit"], target["source_path"])
+    prev = [r for r in recorded if r.get("target_id") == auth["image_id"] and r.get("attempt") == 8 and r.get("state") == "completed"]
+    output_spec = ("" if output_ref == "index" else output_ref) + ":" + auth["original_working_file"]
+    if (len(prev) != 1 or prev[0].get("sha256") != fix["input_sha256"] or prev[0].get("prompt_path") != old_path
+            or prev[0].get("prompt_sha256") != auth["previous_prompt_sha256"] or not input_pixels
+            or git(root, "rev-parse", f"{target['fixed_commit']}:{target['source_path']}").stdout.decode().strip() != target["source_git_blob"]
+            or prompt_digest(input_pixels) != fix["input_sha256"] or target["sha256"] != fix["input_sha256"]
+            or target["image_id"] != auth["image_id"] or target["version"] != fix["input_version"]
+            or not output or len(output) != end["bytes"] or prompt_digest(output) != end["sha256"]
+            or git(root, "rev-parse", output_spec).stdout.decode().strip() != end["git_blob"]
+            or fix["output_sha256"] != end["sha256"] or fix["output_version"] != end["image_version"]):
+        raise ValueError("事后补录无法从本次 Git 版本核实输入或工作原图字节")
+    first = json.loads(pinned(ledger_commit, auth["read_before"]))
+    early = json.loads(pinned(ledger_commit, auth["read_after"]))
+    initial_read = json.loads(blob(start_commit, auth["read_before"]) or b"{}")
+    if (first not in image.get("dot_reviews", []) or initial_read.get("outcome") != "fail"
+            or [(c["location"], c["observation"]) for c in first["challenge_checks"]] !=
+               [(c["location"], c["observation"]) for c in initial_read["challenge_checks"]]
+            or [e["issue_id"] for e in auth["comparison"]] != fix["addressed_issue_ids"]
+            or first["issue_ids"] != fix["addressed_issue_ids"] or early["image_sha256"] != end["sha256"]):
+        raise ValueError("事后补录未能与启动前实读的三个问题及原即时复审逐项对应")
+    change = {"input_version": fix["input_version"], "input_sha256": fix["input_sha256"], "previous_prompt_path": old_path,
+              "previous_prompt_sha256": auth["previous_prompt_sha256"], "edits": auth["comparison"]}
+    audit = {"publication_status": "recovered_late", "archive_classification": "事后补录",
+             "authorization_commit": P08_AUTHORIZATION, "authorization_evidence": P08_AUTHORIZATION_PATH,
+             "original_started_commit": start_commit, "original_ledger_commit": ledger_commit, "prompt_commit": start["prompt_commit"],
+             "workflow_violation": "第9次启动早于整批首读完成", "original_prompt_change_present": False,
+             "historical_immediate_review": {"evidence": auth["read_after"], "outcome": early["outcome"]},
+             "required_review": "重新合规完整审核"}
+    return dict(start, prompt_change=change), fix, audit
+
+
+def new_p08_review(data, image, fix, source, blob, immediate_evidence):
+    # 原即时审早于整批首读结束。只承认其后正式解阻轮中实际重读同一输出的回执。
+    orders = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {}).get("incremental_work_orders", [])
+    order = next((o for o in orders if o.get("work_order_id") == "READER-20261201-SEVEN"), {})
+    rounds = order.get("rounds", [])
+    source_wave = next((r for r in rounds if r.get("round_id") == fix["batch_round_id"]), {})
+    closed = timestamp(source_wave.get("closed_at"))
+    if not closed:
+        return None
+    from 漫画生产清单 import round_read_errors
+    identity = fix["output_version"], fix["output_sha256"]
+    immediate = json.loads(blob(P08_AUTHORIZATION, immediate_evidence))
+    for wave in rounds[rounds.index(source_wave) + 1:]:
+        opened = timestamp(wave.get("opened_at"))
+        member = wave.get("members", {}).get(image["image_id"], {})
+        if (not opened or opened < closed or image["image_id"] in wave.get("blocked", {}) or not member
+                or member.get("batch_id") != fix["batch_id"] or (member.get("image_version"), member.get("image_sha256")) != identity):
+            continue
+        for r in image.get("dot_reviews", []):
+            if (r.get("batch_id") != fix["batch_id"] or r.get("round") != member.get("round")
+                    or r.get("context_mode") not in {"fresh_subagent", "fresh_session"}
+                    or round_read_errors(r, identity, opened, {wave["round_id"]}, policy_version="reader-impact-v1")):
+                continue
+            previous = [other for other in image.get("dot_reviews", []) if other is not r and other.get("batch_id") == r["batch_id"]]
+            if any(r.get(k) == other.get(k) for other in [immediate, *previous] for k in ("evidence", "context_id", "context_evidence")):
+                continue
+            if repo_path(r.get("evidence")) and json.loads(blob(source, r["evidence"]) or b"null") == r:
+                return r
+    return None
+
+
 def prompt_archive_gate(root, expected, *, view="remote", image_id=None, image_ids=None, story_id=None,
                         started_at=None, local_facts=(), require_review=False, candidate=None, historical_repairs=None):
     """remote 从服务器固定提交取证，staged 检查索引，work 用于本轮在制门禁。"""
@@ -363,6 +476,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
 
     archived = []
     recovered = set()
+    authorized_reads = {}
     for (iid, time), events in states.items():
         if "started" not in events or ("failed" in events and "completed" in events):
             errors.append(f"{iid} {time} 缺少起始或存在矛盾的调用终态")
@@ -389,6 +503,12 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
                                  "repair": repair_summary(images[iid], issues, recovered_start, end)})
                 recovered.add(key)
                 continue
+            late_audit = {}
+            if key == P08_RECOVERY_KEY:
+                start, fix, late_audit = recover_authorized_p08(root, tip, source, blob, start, events.get("completed"), attempt_ledgers[key], images[iid])
+                authorized_reads[key] = new_p08_review(data, images[iid], fix, source, blob, late_audit["historical_immediate_review"]["evidence"])
+                late_audit["compliant_rereview_recorded"] = authorized_reads[key] is not None
+                attempts[key] = (start, revision)
             if not text_value(start.get("image_version")) or not re.fullmatch("[0-9a-f]{64}", str(start.get("prompt_sha256"))):
                 raise ValueError("缺少目标版本或实发提示词 SHA-256")
             path = start.get("prompt_path")
@@ -411,14 +531,18 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
                        "prompt_path": path, "prompt_sha256": start["prompt_sha256"]}
             if view == "remote":
                 receipt["prompt_commit"] = revision
+            receipt.update(late_audit)
             if kind == "repair":
                 check_change(start, change, body, revision, prompt, images[iid], issues, all_outputs, shared_failures)
-                receipt["repair"] = repair_summary(images[iid], issues, start, end)
+                receipt["repair"] = repair_summary(images[iid], issues, start, end, authorized_reads)
             elif change:
                 raise ValueError("含返修说明的调用须登记为 repair")
             archived.append(receipt)
         except (ValueError, UnicodeError) as exc:
             errors.append(f"{iid} {time} {exc}")
+    if (selected(P08_RECOVERY_KEY[0]) and P08_RECOVERY_KEY not in attempts
+            and git(root, "merge-base", "--is-ancestor", P08_AUTHORIZATION, tip, check=False).returncode == 0):
+        errors.append("第9次已授权归档的原始调用从目标账本中缺失")
     if len(new_in_index) > 1 or any(len(group) > 1 and not set(group) <= recovered for group in publications.values()):
         errors.append("多个实际请求的 started 攒在同一提交，请逐次发布实发提示词并保留原始事实")
     baseline_images = json.loads(blob(baseline, MANIFEST_PATH) or b"{}").get("images", [])
@@ -432,11 +556,11 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             if not reuse or not ((reuse, pixels) in previous_pixels or all_outputs.get((reuse, pixels))):
                 errors.append(f"{iid} 新登记图像没有对应的真实调用输出或同像素复用来源")
         must_read = require_review is True or (isinstance(require_review, set) and iid in require_review)
-        errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs))
+        errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs, authorized_reads))
     if started_at:
         archived = [a for a in archived if a["image_id"] == image_id and a["started_at"] == started_at]
     detail = {"archive_view": view, "prompt_attempt_count": len(archived), "prompt_attempts": archived}
-    if recovered:
+    if recovered or authorized_reads:
         detail["late_recovery_count"] = sum(r.get("publication_status") == "recovered_late" for r in archived)
     if view == "remote":
         detail["remote_commit"] = tip
@@ -539,11 +663,13 @@ def first_presentation_review(image, start, end):
     return None
 
 
-def repair_summary(image, issues, start, end):
+def repair_summary(image, issues, start, end, authorized_reads=None):
     change = start["prompt_change"]
     fix = next((f for f in image.get("dot_repairs", []) if f.get("started_at") == start["started_at"]
                 and f.get("action") == "repaired" and f.get("target") == "image"), None)
     review = following_review(image, fix) if fix else first_presentation_review(image, start, end)
+    if authorized_reads and occurrence_key(start) in authorized_reads:
+        review = authorized_reads[occurrence_key(start)]
     if (not review or review.get("opened_image") is not True or review.get("image_sha256") != end.get("sha256")
             or review.get("image_version") != start["image_version"]):
         review = {}
@@ -565,7 +691,7 @@ def repair_summary(image, issues, start, end):
     return receipt
 
 
-def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs):
+def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs, authorized_reads):
     errors = []
     iid = image["image_id"]
     fixes = {f.get("started_at"): f for f in image.get("dot_repairs", []) if f.get("action") == "repaired"
@@ -584,7 +710,12 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues, hist
                 or start.get("prompt_path") != fix.get("prompt_path") or change.get("input_sha256") != fix.get("input_sha256")
                 or change.get("input_version") != fix.get("input_version") or edits != set(fix.get("addressed_issue_ids") or [])):
             errors.append(f"{iid} {time} 返修版本、问题或提示词与实际调用不符")
-        first = following_review(image, fix)
+        first = authorized_reads[key] if key in authorized_reads else following_review(image, fix)
+        batch = image.get("review_batch") or {}
+        releasing = batch.get("batch_id") == fix.get("batch_id") and (batch.get("status") == "completed" or image.get("release_eligible") is True)
+        if key in authorized_reads and not first and (require_review or releasing):
+            errors.append(f"{iid} 第9次仅已事后补录，抢跑后的即时审核不计，等待重新合规完整审核")
+            continue
         if not first:
             if require_review and historical_repairs.get(key) != fix:
                 errors.append(f"{iid} {time} 修后问题等待整批实际复审")
