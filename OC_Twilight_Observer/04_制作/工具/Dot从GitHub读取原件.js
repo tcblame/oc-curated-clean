@@ -90,3 +90,44 @@ async function restoreMaterialWithAvailableTools({fixedRef, entryId, sourceBlob,
 async function restoreP07WithAvailableTools({fixedRef, workspace}) {
   return restoreMaterialWithAvailableTools({fixedRef,workspace,entryId:'p07_v018',sourceBlob:'ad882ed926e9c9014f82691310c65251277e72f8'});
 }
+
+// 材料分支与生产分支分别固定。执行包内程序前用生产分支的源码 blob 核对入口。
+async function restoreP02HistoryWithAvailableTools({
+  productionRef, materialRef, packageBlob, loaderBlob, workspace = '/mnt/data/p02_prompt_history'
+}) {
+  for (const value of [productionRef, materialRef, packageBlob, loaderBlob]) {
+    if (typeof value !== 'string' || !/^[0-9a-f]{40}$/.test(value)) throw Error('需要完整的生产与材料提交及两个 Git blob');
+  }
+  const base = workspace + '/' + productionRef;
+  await restoreMaterialWithAvailableTools({
+    fixedRef: materialRef, entryId: 'p02_prompt_history', sourceBlob: packageBlob, workspace: base
+  });
+  const shells = ALL_TOOLS.filter(t => /(^|__)exec_command$/.test(t.name) && typeof tools[t.name] === 'function');
+  const quoteArg = s => "'" + String(s).replace(/'/g, "'\\''") + "'";
+  const py = [
+    'import hashlib,json,pathlib,subprocess,sys,tempfile,zipfile',
+    'base, revision, loader = sys.argv[1:]',
+    'package = pathlib.Path(base) / "P02只读历史.pyz"',
+    'with zipfile.ZipFile(package) as z:',
+    '    entries = [i for i in z.infolist() if i.filename == "__main__.py"]',
+    '    if len(entries) != 1 or entries[0].file_size > 1024*1024: sys.exit("运行入口无效")',
+    '    source = z.read(entries[0])',
+    'oid = hashlib.sha1(b"blob " + str(len(source)).encode() + bytes(1) + source).hexdigest()',
+    'if oid != loader: sys.exit("运行入口与生产提交不符")',
+    'dest = tempfile.mkdtemp(prefix="checkout-",dir=base)',
+    'subprocess.run([sys.executable,str(package),"restore","--expected-tip",revision,"--dest",dest],check=True)',
+    'print(json.dumps({"repo_root":dest,"production_ref":revision}))'
+  ].join('\n');
+  const cmd = ['python3', '-c', py, base, productionRef, loaderBlob].map(quoteArg).join(' ');
+  let restored = await tools[shells[0].name]({cmd, yield_time_ms: 30000, max_output_tokens: 600});
+  let output = restored.output || '';
+  const poller = ALL_TOOLS.find(t => /(^|__)write_stdin$/.test(t.name) && typeof tools[t.name] === 'function');
+  while (restored.exit_code == null && restored.session_id && poller) {
+    restored = await tools[poller.name]({session_id: restored.session_id, chars: '', yield_time_ms: 30000, max_output_tokens: 600});
+    output += restored.output || '';
+  }
+  if (restored.exit_code !== 0) throw Error('P02 只读历史还原失败：' + output.slice(-800));
+  const result = JSON.parse(output.trim().split('\n').pop());
+  if (result.production_ref !== productionRef || !result.repo_root.startsWith(base + '/checkout-')) throw Error('还原结果不符');
+  return result;
+}
