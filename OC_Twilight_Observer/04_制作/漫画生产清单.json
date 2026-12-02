@@ -159743,6 +159743,197 @@
             "observation": "view_image P02 13:25:45Z、P03 13:25:51Z、P04 13:25:57Z，局部复核 13:26:54Z；TaskSpec blob e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0。"
           },
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第01轮独立审核.json"
+        },
+        {
+          "image_id": "DS20261126-10-P03",
+          "image_version": "v008",
+          "image_sha256": "f58133d55f289c57afc8c84a2443223f9fc062410ae8cad59b0e1466cdabc1c3",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 2,
+          "reviewer": "/root/reader_map_p03_v008_r01",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/reader_map_p03_v008_r01",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "tool_return": {
+              "task_name": "/root/reader_map_p03_v008_r01"
+            },
+            "native_context_id": null,
+            "kb_hints": "none",
+            "previous_reports_supplied": false
+          },
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": true,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-12-02T08:53:52Z",
+          "reviewed_at": "2026-12-02T08:54:10Z",
+          "opened_at_basis": "真实 view_image 已返回的时间上界，精确启动时间未取得",
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "exact_opened_at": null,
+            "opened_after": "2026-12-02T08:53:44Z",
+            "returned_by": "2026-12-02T08:53:52Z",
+            "wall_seconds": 1.1,
+            "image": {
+              "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-10-P03_v008_模型原图.png",
+              "version": "v008",
+              "bytes": 3056319,
+              "git_blob": "7288db7760730b2c40cee5708cc2bffcd71d242c",
+              "sha256": "f58133d55f289c57afc8c84a2443223f9fc062410ae8cad59b0e1466cdabc1c3",
+              "dimensions": [
+                1024,
+                1536
+              ]
+            },
+            "neighbors": [
+              {
+                "label": "P02 v015",
+                "blob": "70a2bfb3dd96d60790c7be6073bab470bd5dac32",
+                "utc_bounds": [
+                  "2026-12-02T08:53:52Z",
+                  "2026-12-02T08:53:58Z"
+                ],
+                "wall_seconds": 0.9
+              },
+              {
+                "label": "P04 v007",
+                "blob": "526c7f5ac784cfbe54ce6d9910bdad87fe4dfee0",
+                "utc_bounds": [
+                  "2026-12-02T08:53:58Z",
+                  "2026-12-02T08:54:05Z"
+                ],
+                "wall_seconds": 0.9
+              }
+            ],
+            "acceptance": {
+              "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
+              "git_blob": "e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0",
+              "page": 3
+            }
+          },
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "policy_version": "reader-impact-v1",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "盲读为各抱一箱下行、空手回取第三箱和车、到低巷装三箱；折车像拖，手机像看。",
+            "G1 两人托箱、朋友在前，尾和两句文本正确但回复较高，G2 上返及两低一高箱和车成立、无字；G3 灰紫友人车轮贴阶，未央搬最后一箱，无字；G4 三箱、低巷棚、拍低箱均可读，但未央手机不朝台阶，三句文本和尾清楚。",
+            "两人衣装与身份一致、肢体无独立硬伤。P02 G4 可接一箱留车和低巷绿棚，但 P02 G1/G3 阶线同轴仍可误读；P04 v007 明确高端棚又无过渡，另走 P04 返修。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "雨棚是否在下楼后同一端？",
+              "location": "G2 无棚的阶顶；G4 阶脚、低巷及远门",
+              "observation": "G2 上端只见来路；G4 远棚在装车平地延伸处，没有贴到阶顶。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "本页低端去向可读，邻页旧 P04 仍冲突。",
+              "issue_id": "READER-20261201-DS20261126-10-P03"
+            },
+            {
+              "question": "箱数和两趟能追，折车是真的提离台阶吗？",
+              "location": "G1→G3，重点 G3 折车近轮与踏面",
+              "observation": "G1 两人各托一箱；G2 空手上返，底端两箱上端一箱加车；G3 未央托第三箱，朋友单手执折车，但轮下缘与阶面同线有贴地暗部，无离地缝。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "趟数和箱数已理顺，但第二趟读成让轮着地拖车，搬折车动作不成立。",
+              "issue_id": "READER-20261201-DS20261126-10-P03-2"
+            },
+            {
+              "question": "未央是否把手机朝来路向上拍？",
+              "location": "G4 未央双手及后方台阶",
+              "observation": "她低持胸腹，面对朋友和巷路，空手抬起；阶在侧后，手机未转向阶顶。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "读者把结尾读成看手机或说笑，看不出拍台阶为导航差评留证。",
+              "issue_id": "READER-20261201-DS20261126-10-P03-3"
+            },
+            {
+              "question": "首句和答句是否容易倒读？",
+              "location": "G1 两人各一泡",
+              "observation": "右侧回复比左侧起句高，字句和尾归属正确，语义能纠正顺序。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "不阻断读懂。"
+            },
+            {
+              "question": "级数和瘪角能读出吗？",
+              "location": "G2 阶；G4 前底箱",
+              "observation": "阶多于七八级，朋友拍箱上沿近角，瘪角弱。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "不妨碍读路线、箱数或动作大意。"
+            }
+          ],
+          "issues": [
+            {
+              "question": "箱数和两趟能追，折车是真的提离台阶吗？",
+              "location": "G1→G3，重点 G3 折车近轮与踏面",
+              "observation": "G1 两人各托一箱；G2 空手上返，底端两箱上端一箱加车；G3 未央托第三箱，朋友单手执折车，但轮下缘与阶面同线有贴地暗部，无离地缝。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "趟数和箱数已理顺，但第二趟读成让轮着地拖车，搬折车动作不成立。",
+              "issue_id": "READER-20261201-DS20261126-10-P03-2"
+            },
+            {
+              "question": "未央是否把手机朝来路向上拍？",
+              "location": "G4 未央双手及后方台阶",
+              "observation": "她低持胸腹，面对朋友和巷路，空手抬起；阶在侧后，手机未转向阶顶。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "读者把结尾读成看手机或说笑，看不出拍台阶为导航差评留证。",
+              "issue_id": "READER-20261201-DS20261126-10-P03-3"
+            },
+            {
+              "question": "首句和答句是否容易倒读？",
+              "location": "G1 两人各一泡",
+              "observation": "右侧回复比左侧起句高，字句和尾归属正确，语义能纠正顺序。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "不阻断读懂。"
+            },
+            {
+              "question": "级数和瘪角能读出吗？",
+              "location": "G2 阶；G4 前底箱",
+              "observation": "阶多于七八级，朋友拍箱上沿近角，瘪角弱。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "不妨碍读路线、箱数或动作大意。"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-10-P03-2",
+            "READER-20261201-DS20261126-10-P03-3"
+          ],
+          "prompt_issue_results": {
+            "READER-20261201-DS20261126-10-P03": {
+              "location": "G2 无棚的阶顶；G4 阶脚、低巷及远门",
+              "observation": "G2 上端只见来路；G4 远棚在装车平地延伸处，没有贴到阶顶。",
+              "result": "resolved"
+            },
+            "READER-20261201-DS20261126-10-P03-2": {
+              "location": "G1→G3，重点 G3 折车近轮与踏面",
+              "observation": "G1 两人各托一箱；G2 空手上返，底端两箱上端一箱加车；G3 未央托第三箱，朋友单手执折车，但轮下缘与阶面同线有贴地暗部，无离地缝。",
+              "result": "still_present"
+            }
+          },
+          "outcome": "fail",
+          "release_eligible": false,
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第08次_v008即时独立复审.json",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第08次_v008即时独立复审.json#creation"
         }
       ],
       "dot_repairs": [
@@ -159955,6 +160146,30 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第03轮/DS20261126-10-P03.json#recorded_no_pixel_action",
           "reason": "本轮真实完整通过，未改图",
           "addressed_issue_ids": []
+        },
+        {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "image_id": "DS20261126-10-P03",
+          "action": "repaired",
+          "target": "image",
+          "input_version": "v007",
+          "input_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+          "output_version": "v008",
+          "output_sha256": "f58133d55f289c57afc8c84a2443223f9fc062410ae8cad59b0e1466cdabc1c3",
+          "started_at": "2026-12-02T08:51:07.630Z",
+          "completed_at": "2026-12-02T08:53:15.110Z",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第01轮独立审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第08次_实际终态与工作原图.json",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第08次_实际终态与工作原图.json",
+          "prompt_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261201_通读返修/P03_拟发全文.txt",
+          "budget_id": "DS20261126-10-P03",
+          "addressed_issue_ids": [
+            "READER-20261201-DS20261126-10-P03",
+            "READER-20261201-DS20261126-10-P03-2"
+          ]
         }
       ],
       "next_action": "按READER-20261201-SEVEN从v007及所列邻页实读，核对楼梯上下端，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。",
@@ -160495,6 +160710,26 @@
         "default_tool": "builtin_imagegen",
         "request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用事实.jsonl",
         "blocked_until_actual_read": true
+      },
+      "work_order_candidate": {
+        "version": "v008",
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-10-P03_v008_模型原图.png",
+        "bridge_id": "ds20261126_10_p03_v008",
+        "git_blob": "7288db7760730b2c40cee5708cc2bffcd71d242c",
+        "sha256": "f58133d55f289c57afc8c84a2443223f9fc062410ae8cad59b0e1466cdabc1c3",
+        "bytes": 3056319,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review_state": "即时复审未过，待整批处理",
+        "release_eligible": false,
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第08次_实际终态与工作原图.json",
+        "independent_first_rereview": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第08次_v008即时独立复审.json",
+          "outcome": "fail",
+          "formal_count_applied": false
+        }
       }
     },
     {
@@ -360036,6 +360271,26 @@
       "resolutions": {},
       "prompt_problem_key": "continuity:格1短发朋友手和左上两泡:2",
       "continuing_issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-02"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-10-P03-3",
+      "source": "reader_work_order",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "story_id": "DS20261126-10",
+      "version": "v008",
+      "verified_sha256": "f58133d55f289c57afc8c84a2443223f9fc062410ae8cad59b0e1466cdabc1c3",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "location": "G4 未央双手及后方台阶",
+      "observation": "她低持胸腹，面对朋友和巷路，空手抬起；阶在侧后，手机未转向阶顶。",
+      "reader_impact": "读者把结尾读成看手机或说笑，看不出拍台阶为导航差评留证。",
+      "first_read_question": "未央是否把手机朝来路向上拍？",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第08次_v008即时独立复审.json",
+      "status": "open",
+      "resolutions": {},
+      "prompt_problem_key": "continuity:G4手机取景方向:1"
     }
   ],
   "handoffs": [
