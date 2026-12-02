@@ -1,0 +1,26 @@
+--- a/OC_Twilight_Observer/04_制作/工具/漫画生产清单.py
++++ b/OC_Twilight_Observer/04_制作/工具/漫画生产清单.py
+@@ -827,8 +827,21 @@
+     else:
+         number = last if last and last not in repairs else last + 1
+     previous_fix = repairs.get(number - 1, {})
+-    version = previous_fix.get("output_version") or batch.get("image_version") or image.get("version")
+-    digest = previous_fix.get("output_sha256") or batch.get("image_sha256") or (image.get("identity") or {}).get("sha256")
++    candidate = image.get("work_order_candidate") or {}
++    # A held member can have no repair receipt in the previous frozen round.
++    # Reuse its exact identity only when the current working candidate agrees.
++    snapshot_version, snapshot_sha = previous.get("image_version"), previous.get("image_sha256")
++    carry_frozen_input = (
++        not first_wave and not previous_fix
++        and previous.get("batch_id") == bid and previous.get("round") == number - 1
++        and bool(snapshot_version and snapshot_sha)
++        and (snapshot_version, snapshot_sha) == (candidate.get("version"), candidate.get("sha256"))
++    )
++    if carry_frozen_input:
++        version, digest = snapshot_version, snapshot_sha
++    else:
++        version = previous_fix.get("output_version") or batch.get("image_version") or image.get("version")
++        digest = previous_fix.get("output_sha256") or batch.get("image_sha256") or (image.get("identity") or {}).get("sha256")
+     member = {"batch_id": bid, "round": number, "image_version": version, "image_sha256": digest}
+     if first_wave and number in reviews and number not in repairs:
+         member["carry_review_evidence"] = reviews[number].get("evidence")

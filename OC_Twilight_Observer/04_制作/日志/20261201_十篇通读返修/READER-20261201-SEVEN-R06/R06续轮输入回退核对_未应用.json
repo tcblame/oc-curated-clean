@@ -1,0 +1,42 @@
+{
+  "job_id": "57-SEVEN-R06-work-queue-20261203-01",
+  "receipt_commit": "9331641036b391fddd9505b79fecaeb5a4e9915a",
+  "checked_commit": "3e7c2f576e3b4b0260b61ffc57469e534a5df770",
+  "source_manifest_blob": "5307cdbde7684050f24d77b5732603ae023ebc68",
+  "remote_exit": 0,
+  "stage": "plan",
+  "pages": [],
+  "send_authorized": false,
+  "production_commit": null,
+  "findings": [
+    {
+      "image": "DS20261126-06-P08",
+      "proposed": "v008",
+      "frozen_and_candidate": "v010",
+      "candidate_git_blob": "b9951858b65c89e09a4d17dc178daa3baf285e4e",
+      "candidate_sha256": "0847428a901e59c663171e3cac7203db74e817052a654fac573845bd6df777c9",
+      "attempts": "10/20"
+    },
+    {
+      "image": "DS20261126-10-P03",
+      "proposed": "v007",
+      "frozen_and_candidate": "v010",
+      "candidate_git_blob": "6b1bc2c234df446d6f0d8adea1e90fa5a91c6590",
+      "candidate_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
+      "attempts": "10/20"
+    }
+  ],
+  "cause": "两页在已封账 R06 冻结为 v010，处于 blocked，同批第 6 轮没有修复回执。原规划器退回批次首版；其他批第 6 轮回执不可借用。",
+  "sandbox": {
+    "baseline_checker_blob": "87de08e74d97742c95b5a54eaa4fbac2ca1f5e93",
+    "draft_checker_blob": "b1c6a8b3309fef5c5b29b39489f26709aa3dd68e",
+    "patch_path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/R06续轮输入回退_未应用.patch.txt",
+    "regression_passes": 101,
+    "focused_passes": 8,
+    "scope": "只测试规划输入优先级。上一冻结轮与工作候选的版本和摘要同时相等且不存在当批修复回执时沿用冻结版；真实修复输出优先，不更改审核或发布门槛。候选缺失或冲突的分支保持旧行为，实际操作仍须停下核对。不是远端 plan 或审批。"
+  },
+  "production_checker_changed": false,
+  "next_round_frozen": false,
+  "imagegen_started": 0,
+  "image_released": 0
+}
