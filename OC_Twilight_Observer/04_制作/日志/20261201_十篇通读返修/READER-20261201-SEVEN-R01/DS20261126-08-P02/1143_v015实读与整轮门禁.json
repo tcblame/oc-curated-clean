@@ -1,0 +1,148 @@
+{
+  "trigger": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-12-02T03:43:33+00:00",
+  "head": "c31297885a495855aad71b69999c786a8a62a675",
+  "work_order": "READER-20261201-SEVEN",
+  "batch": "READER-20261201-SEVEN-R01",
+  "target": "DS20261126-08-P02",
+  "image": {
+    "version": "v015",
+    "sha256": "3578a59e4d76252be75fd54653a28a083eeb10fb5f8f906551a46e7225a4f298",
+    "git_blob": "7228862f1b7a5644b514d0170c7a9b38938dfa1b",
+    "bytes": 2327278
+  },
+  "review_inputs": {
+    "P01": {
+      "version": "v004",
+      "git_blob": "463d60554f4f4f97385a47278d2a4986999c207e"
+    },
+    "P03": {
+      "version": "v012",
+      "git_blob": "781e4b2a3ab7d73153605f3b0cebd0456a145db8"
+    },
+    "TaskSpec": {
+      "page": 2,
+      "git_blob": "21aa0f1f486ed013b4346db64ebe601b9520b9b8"
+    },
+    "kb_hints": "none",
+    "previous_reports_supplied": false
+  },
+  "actual_readers": [
+    {
+      "task_name": "/root/reader_seven_v015_confirm1",
+      "fork_turns": "none",
+      "memory_attached": true,
+      "history_inherited": false,
+      "previous_reviews_visible": false,
+      "opened_before": "2026-12-02T03:44:45Z",
+      "returned_before": "2026-12-02T03:44:51Z",
+      "reviewed_at": "2026-12-02T03:45:01Z",
+      "exact_opened_at": null,
+      "opened_image": true,
+      "pages": [
+        "P01 v004",
+        "P02 v015",
+        "P03 v012"
+      ],
+      "observations": [
+        "G1 (7,7)–(510,813)：右友人合唇，深框波形和有线耳机关联，手机双竖线，准确读出首句录音。",
+        "G2 (518,7)–(1018,813)：右友人张嘴，两条白气泡上下同回合；第一句现场对白为校稿念错行，手机三角和 07:26 / 10:29。",
+        "G3 (7,822)–(507,1528)：高位左泡未央先问，右下友人后答，手尚未触发删除，手机同一时间与三角，U 盘仍在右。",
+        "G4 (515,822)–(1018,1528)：未央把手机双手拉回并先后说两句，友人合唇抱臂；同机同线、同时间及三角，没恢复播放。",
+        "P03 G1 双竖线和录音框读为恢复；P01 红领结不显、P03 播放器由深转浅，为不影响阅读的视觉差。"
+      ],
+      "checks": [
+        [
+          "首声误读为现场？",
+          "G1/G2",
+          "G1 友人合唇、深框波形关联耳机；G2 张口和现场白泡。",
+          "pass",
+          "无录音/现场混淆。"
+        ],
+        [
+          "对白顺序归属会倒读吗？",
+          "P02 七句、G2/3/4 泡尾",
+          "上先下后；G3 先左后右，四格正文无漏字换词。",
+          "pass",
+          "谁说什么清楚。"
+        ],
+        [
+          "手机提前恢复、换机或已删除？",
+          "P01 G4→P02 四格→P03 G1",
+          "紫边与有线接口、U盘；G1双竖线、G2–G4同时间三角、P03双竖线。",
+          "pass",
+          "暂停与恢复易辨，未误读为已经删除。"
+        ],
+        [
+          "人物、服装、手和姿势会串吗？",
+          "三页",
+          "P02左右和身份稳定、无阻断性形体问题；P01白领处领结不明显、P03界面转浅。",
+          "uncertain",
+          "领结和界面色差不妨碍识别人物及同一手机。"
+        ]
+      ],
+      "outcome": "pass",
+      "actual_creation_tool": "collaboration.spawn_agent",
+      "context_evidence": {
+        "tool_return": {
+          "task_name": "/root/reader_seven_v015_confirm1"
+        }
+      },
+      "review_status": "supplemental_not_formal",
+      "counts_toward_same_version_confirmation": false
+    },
+    {
+      "task_name": "/root/reader_seven_v015_confirm2",
+      "fork_turns": "none",
+      "history_inherited": false,
+      "memory_attached": null,
+      "previous_reviews_visible": null,
+      "opened_before": "2026-12-02T03:45:55Z",
+      "returned_before": "2026-12-02T03:46:00Z",
+      "reviewed_at": "2026-12-02T03:46:12Z",
+      "exact_opened_at": null,
+      "opened_image": true,
+      "pages": [
+        "P01 v004",
+        "P02 v015",
+        "P03 v012"
+      ],
+      "actual_tool_receipts": [
+        "view_image: success (1.1s reported for each of three images)",
+        "PNG identity verification: shell exit 0, chunk ecff8c"
+      ],
+      "reader_report": "P02首声从左侧未央白耳机听到友人录音（波形框/播放中双竖线，右侧友人合唇）；第一句现场对白是 G2 右侧短发「校稿念错行，把下一段标题念进去了。」G2 已暂停、P02 G2–G4 同机均显示播放三角与 07:26 / 10:29，P03 G1 首次确认恢复（双竖线、录音框）。建议 PASS，无 blocking。需保留两项跨页 advisory：P01 的白衬衣领画面未见红蝴蝶结、P02 G3/G4 与 P03 明显；P01 G4 手机上的长标题「广播稿_最终版_真的最终版_修改版」与 P02 小字短文件名不完全同形（不精确转录 P02 极小文本）。同一设备及动作连续可读。这两项无证据表明身份更换或播放不同录音。",
+      "outcome": "pass",
+      "record_limit": "已收到实读结论及计时工具摘要；停止任务时末条逐项报告尚未送达，不视作已取得完整五类结构化回执。",
+      "actual_creation_tool": "collaboration.spawn_agent",
+      "context_evidence": {
+        "tool_return": {
+          "task_name": "/root/reader_seven_v015_confirm2"
+        }
+      },
+      "review_status": "supplemental_not_formal",
+      "counts_toward_same_version_confirmation": false
+    }
+  ],
+  "formal_rereview_gate": {
+    "command": "python3 OC_Twilight_Observer/04_制作/工具/漫画生产清单.py --gate batch --step rereview --work-order READER-20261201-SEVEN --image DS20261126-08-P02",
+    "source_manifest_git_blob": "d2ee6d36d8e3c6cc6ea88c259091af093848620f",
+    "source_checker_git_blob": "477da6661322df2edbec3382631c9094f130716c",
+    "exit_code": 1,
+    "recheck_image_ids": [
+      "DS20261126-08-P02"
+    ],
+    "submit_image_ids": [],
+    "errors": [
+      "DS20261126-05-P03: 缺少与本轮审核绑定的处理回执",
+      "DS20261126-05-P05: 缺少与本轮审核绑定的处理回执",
+      "DS20261126-08-P10: 缺少与本轮审核绑定的处理回执",
+      "DS20261126-10-P03: 缺少与本轮审核绑定的处理回执",
+      "DS20261126-10-P04: 缺少与本轮审核绑定的处理回执"
+    ]
+  },
+  "official_pass_count": 0,
+  "release_eligible": false,
+  "model_calls": 0,
+  "attempts_used": 15,
+  "rereview_limit": "此两次实读发生在整批处置门禁通过前，均只作画面补证。在正式门禁开启前不再追加同版读图，不补登记到正式链。下一修图须按最新固定提交核对对应历史包，再跑整轮 repair 和下一页 prompt-plan。"
+}
