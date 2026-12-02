@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from 漫画生产清单 import main, staged_gate
-from 漫画提示词留档 import FACT_NAME, MANIFEST_PATH, prompt_archive_gate
+from 漫画提示词留档 import DOT_WORKFLOW_POLICY, FACT_NAME, MANIFEST_PATH, prompt_archive_gate
 
 
 def digest(value):
@@ -163,6 +163,29 @@ class PromptArchiveTests(unittest.TestCase):
                                           "continuity_regression"], opened_at=self.time(9))
         self.save()
         self.assertEqual(self.audit(view="work", image_id="P", require_review=True)[0], [])
+        iteration = self.image["presentation_iteration"]
+        iteration.update(iterated_by="dot", status="description_ready", evidence="fixture-description",
+                         abandoned_at="2020-01-01T15:59:00Z", iterated_at="2020-01-01T16:01:00Z")
+        redraw["started_at"] = "2020-01-02T00:02:00+08:00"
+        outcome.update(started_at=redraw["started_at"], completed_at="2020-01-02T00:03:00+08:00")
+        review.update(opened_at="2020-01-02T00:04:00+08:00", reviewed_at="2020-01-02T00:05:00+08:00")
+        self.image["review_batch"]["description_iteration_evidence"] = iteration["evidence"]
+        rows = self.facts.read_text().splitlines()
+        self.facts.write_text("\n".join(rows[:-2]) + "\n")
+        self.write_rows(redraw, outcome)
+        self.save()
+        self.assertTrue(self.audit(view="work", image_id="P", require_review=True)[0])
+        iteration["workflow_policy"] = DOT_WORKFLOW_POLICY
+        self.save()
+        self.assertEqual(self.audit(view="work", image_id="P", require_review=True)[0], [])
+        iteration["abandoned_at"] = "2020-01-01T16:00:30Z"
+        self.save()
+        self.assertTrue(self.audit(view="work", image_id="P", require_review=True)[0])
+        iteration["abandoned_at"] = "2020-01-01T15:59:00Z"
+        self.image["review_batch"]["description_iteration_evidence"] = "other-description"
+        self.save()
+        self.assertTrue(self.audit(view="work", image_id="P", require_review=True)[0])
+        self.image["review_batch"]["description_iteration_evidence"] = iteration["evidence"]
         review["image_sha256"] = digest("stale bytes")
         self.save()
         self.assertTrue(self.audit(view="work", image_id="P", require_review=True)[0])

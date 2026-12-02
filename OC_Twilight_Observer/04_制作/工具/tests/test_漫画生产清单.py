@@ -17,6 +17,8 @@ spec = importlib.util.spec_from_file_location("comic_manifest", Path(__file__).p
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
+from 漫画提示词留档 import DOT_WORKFLOW_POLICY
+
 
 class GateTests(unittest.TestCase):
     def setUp(self):
@@ -182,6 +184,37 @@ class GateTests(unittest.TestCase):
         self.image["main_review"] = None
         self.assertTrue(gate.story_gate(self.data, "story", self.root))
         self.assertTrue(gate.story_gate(self.data, "story", self.root, final=True))
+
+    def test_dot_4k_requires_versioned_later_review_from_another_reader(self):
+        self.reader_impact_batch()
+        review = self.image["main_review"]
+        review.update(reviewer="dot", reviewer_role="independent_reviewer",
+                      opened_at="2026-11-25T09:01:00+08:00", reviewed_at="2026-11-25T09:02:00+08:00")
+        self.assertTrue(gate.story_gate(self.data, "story", self.root))
+        review["workflow_policy"] = DOT_WORKFLOW_POLICY
+        self.assertEqual(gate.story_gate(self.data, "story", self.root), [])
+        checks = {
+            "reviewer": "other",
+            "workflow_policy": "unknown",
+            "reviewer_role": "production",
+            "actual_reader": self.image["dot_reviews"][0]["reviewer"],
+            "context_id": self.image["dot_reviews"][0]["context_id"],
+            "context_evidence": self.image["dot_reviews"][0]["context_evidence"],
+            "evidence": self.image["dot_reviews"][0]["evidence"],
+            "image_version": "old-version",
+            "image_sha256": "old-image",
+            "reviewed_through_round": 2,
+            "opened_at": "2026-11-25T08:59:59+08:00",
+        }
+        for key, invalid in checks.items():
+            with self.subTest(key=key):
+                valid, review[key] = review[key], invalid
+                self.assertTrue(gate.story_gate(self.data, "story", self.root))
+                review[key] = valid
+        self.image["dot_reviews"] = self.image["dot_reviews"][:2]
+        self.image["dot_repairs"] = self.image["dot_repairs"][:2]
+        review["reviewed_through_round"] = 2
+        self.assertTrue(gate.story_gate(self.data, "story", self.root))
 
     def test_unknown_round_and_duplicate_id_are_rejected(self):
         self.image["dot_reviews"][-1]["outcome"] = "unknown"
@@ -726,6 +759,15 @@ class GateTests(unittest.TestCase):
     def test_next_day_main_description_revision_allows_new_presentation(self):
         self.next_day_iteration()
         self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+
+    def test_versioned_dot_description_revision_preserves_next_day_checks(self):
+        iteration = self.next_day_iteration()
+        iteration["iterated_by"] = "dot"
+        self.assertTrue(gate.review_errors(self.image))
+        iteration["workflow_policy"] = DOT_WORKFLOW_POLICY
+        self.assertEqual(gate.image_gate(self.data, self.image, self.root), [])
+        iteration["iterated_at"] = "2026-11-25T23:59:00+08:00"
+        self.assertTrue(gate.review_errors(self.image))
 
     def test_old_reviews_cannot_be_reused_after_next_day_description_revision(self):
         self.next_day_iteration()

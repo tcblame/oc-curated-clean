@@ -11,9 +11,8 @@ import socket
 import struct
 import subprocess
 import sys
-from zoneinfo import ZoneInfo
 
-from 漫画提示词留档 import prompt_archive_gate
+from 漫画提示词留档 import next_day_description, production_actor_allowed, prompt_archive_gate, text_value
 
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
@@ -269,22 +268,19 @@ def presentation_iteration_errors(image: dict) -> list[str]:
     if iteration is None:
         return []
     if not isinstance(iteration, dict) or iteration.get("status") != "description_ready":
-        return ["当前展示方案已停用，等待次日主Agent迭代描述；不得换批次继续原方案"]
+        return ["当前展示方案已停用，等待次日迭代描述；不得换批次继续原方案"]
     batch = image.get("review_batch") or {}
-    abandoned_at = review_time(iteration.get("abandoned_at"))
+    if not next_day_description(iteration):
+        return ["废弃方案须到次日实际迭代描述，不能当日换名重跑"]
     iterated_at = review_time(iteration.get("iterated_at"))
-    if (abandoned_at is None or iterated_at is None
-            or iterated_at.astimezone(ZoneInfo("Asia/Shanghai")).date()
-            <= abandoned_at.astimezone(ZoneInfo("Asia/Shanghai")).date()):
-        return ["废弃方案须到次日由主Agent迭代描述，不能当日换名重跑"]
-    if (iteration.get("iterated_by") != "main" or not iteration.get("evidence")
+    if (not production_actor_allowed(iteration, "iterated_by") or not text_value(iteration.get("evidence"))
             or not iteration.get("source_revision_before") or not iteration.get("source_revision_after")
             or iteration["source_revision_before"] == iteration["source_revision_after"]
             or not iteration.get("abandoned_batch_id")
             or batch.get("batch_id") == iteration["abandoned_batch_id"]
             or batch.get("description_source_revision") != iteration["source_revision_after"]
             or batch.get("description_iteration_evidence") != iteration["evidence"]):
-        return ["缺少次日主Agent实际描述修订及绑定新方案的凭据，不能只重置批次"]
+        return ["缺少次日实际描述修订、执行方规则或绑定新方案的凭据，不能只重置批次"]
     for review in image.get("dot_reviews", []):
         if review.get("batch_id") == batch.get("batch_id"):
             reviewed_at = review_time(review.get("reviewed_at"))
@@ -504,27 +500,42 @@ def review_errors(image: dict) -> list[str]:
 
 
 def main_review_errors(image: dict) -> list[str]:
+    # main_review 是历史字段名，执行方由回执中的角色和规则版本决定。
     review = image.get("main_review") or {}
-    if not (review.get("reviewer") == "main" and review.get("outcome") == "pass"
+    batch = image.get("review_batch") or {}
+    if not (production_actor_allowed(review, "reviewer") and review.get("outcome") == "pass"
             and review.get("opened_image") is True and review.get("evidence")
             and review.get("reviewed_at") and review.get("observations")
             and review.get("image_version") == image.get("version")
             and review.get("image_sha256") == (image.get("identity") or {}).get("sha256")
-            and review.get("batch_id") == (image.get("review_batch") or {}).get("batch_id")):
-        return ["缺少主Agent对当前版本的实际复核"]
+            and review.get("batch_id") == batch.get("batch_id")):
+        return ["缺少合规执行方对当前版本的实际独立复核"]
     errors = context_errors(review) + critical_review_errors(review)
-    if review.get("policy_version") != (image.get("review_batch") or {}).get("policy_version"):
-        errors.append("主Agent复核尺度与本批次不一致")
-    if not review.get("actual_reader"):
-        errors.append("缺少主Agent后续复核的实际读图负责人")
-    batch = image.get("review_batch") or {}
-    latest_round = max((r.get("round", 0) for r in image.get("dot_reviews", [])
-                        if r.get("batch_id") == batch.get("batch_id") and type(r.get("round")) is int), default=0)
+    if review.get("policy_version") != batch.get("policy_version"):
+        errors.append("后续复核尺度与本批次不一致")
+    reader = review.get("actual_reader")
+    if not text_value(reader):
+        errors.append("缺少后续复核的实际读图负责人")
+    batch_reviews = [r for r in image.get("dot_reviews", []) if r.get("batch_id") == batch.get("batch_id")]
+    latest_round = max((r["round"] for r in batch_reviews if type(r.get("round")) is int), default=0)
     if review.get("reviewed_through_round") != latest_round:
-        errors.append("主Agent复核未覆盖当前批次最新轮次")
-    contexts = {r.get("context_id") for r in image.get("dot_reviews", []) if r.get("batch_id") == batch.get("batch_id") and isinstance(r.get("context_id"), str)}
-    if review.get("context_id") in contexts:
-        errors.append("主Agent复核复用了五轮中的上下文")
+        errors.append("后续复核未覆盖当前批次最新轮次")
+    if any(review.get("context_id") == r.get("context_id") for r in batch_reviews):
+        errors.append("后续复核复用了当前批次的审核上下文")
+    if review.get("reviewer") == "dot":
+        if (review.get("reviewer_role") != "independent_reviewer" or reader in ("dot", "main")
+                or any(reader in (r.get("actual_reader"), r.get("reviewer")) for r in batch_reviews)):
+            errors.append("Dot后续复核须由未参与该图本批审修的独立读图者执行")
+        if any(review.get(key) == r.get(key) for r in batch_reviews for key in ("context_evidence", "evidence")):
+            errors.append("Dot后续复核复用了当前批次的创建或实读凭据")
+        opened_at = review_time(review.get("opened_at"))
+        reviewed_at = review_time(review.get("reviewed_at"))
+        receipt_times = [review_time(r.get("reviewed_at")) for r in batch_reviews]
+        receipt_times.extend(review_time(r.get("completed_at")) for r in image.get("dot_repairs", [])
+                             if r.get("batch_id") == batch.get("batch_id"))
+        if (opened_at is None or reviewed_at is None or opened_at > reviewed_at or not receipt_times
+                or any(when is None or when > opened_at for when in receipt_times)):
+            errors.append("Dot后续复核须在当前批次审修完成后实际打开图并记录读图时间")
     return errors
 
 

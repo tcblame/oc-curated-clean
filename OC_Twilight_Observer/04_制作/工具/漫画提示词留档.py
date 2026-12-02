@@ -9,10 +9,13 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+from zoneinfo import ZoneInfo
 
 MANIFEST_PATH = "OC_Twilight_Observer/04_制作/漫画生产清单.json"
 FACT_NAME = "原生调用事实.jsonl"
 BRANCH = "refs/heads/codex/curated"
+DOT_WORKFLOW_POLICY = "dot-independent-v1"
+SHANGHAI = ZoneInfo("Asia/Shanghai")
 
 
 def timestamp(value):
@@ -25,6 +28,21 @@ def timestamp(value):
 
 def text_value(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def production_actor_allowed(record, actor_key):
+    # 历史主 Agent 凭据没有 workflow_policy，只有明确版本的 Dot 新凭据走独立职责。
+    actor = record.get(actor_key)
+    policy = record.get("workflow_policy")
+    return ((actor == "main" and policy is None)
+            or (actor == "dot" and policy == DOT_WORKFLOW_POLICY))
+
+
+def next_day_description(iteration):
+    abandoned_at = timestamp(iteration.get("abandoned_at"))
+    iterated_at = timestamp(iteration.get("iterated_at"))
+    return (abandoned_at is not None and iterated_at is not None
+            and iterated_at.astimezone(SHANGHAI).date() > abandoned_at.astimezone(SHANGHAI).date())
 
 
 def repo_path(value):
@@ -641,7 +659,11 @@ def first_presentation_review(image, start, end):
     iterations = [image.get("presentation_iteration") or {}, *image.get("presentation_iteration_history", [])]
     edits = {e["issue_id"] for e in start["prompt_change"]["edits"]}
     if not any(
-            it.get("source_revision_after") == description and it.get("iterated_by") == "main"
+            it.get("source_revision_after") == description and production_actor_allowed(it, "iterated_by")
+            and (it.get("iterated_by") == "main" or (
+                it.get("status") == "description_ready" and next_day_description(it)
+                and text_value(it.get("evidence")) and batch.get("description_iteration_evidence") == it["evidence"]
+                and it.get("source_revision_before") != description))
             and it.get("abandoned_batch_id") and it["abandoned_batch_id"] != bid
             and it.get("source_revision_before") and timestamp(it.get("abandoned_at"))
             and timestamp(it.get("iterated_at")) and timestamp(it["abandoned_at"]) < timestamp(it["iterated_at"]) <= started_at
