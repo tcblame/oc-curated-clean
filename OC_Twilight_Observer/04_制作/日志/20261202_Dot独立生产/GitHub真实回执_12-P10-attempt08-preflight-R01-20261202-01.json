@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "job_id": "12-P10-attempt08-preflight-R01-20261202-01",
+  "status": "passed",
+  "checked_commit": "9f159b2c1d27e1619455af0f0fb1ace82d0e4585",
+  "requested_base": "36f3d3e04e9d7f6bae9e3a0703a1826c259319e3",
+  "job_blob": "462459366d1ff08abc68ee3cd3ce9e92e93f4495",
+  "request_commit": "9f159b2c1d27e1619455af0f0fb1ace82d0e4585",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+        "--gate",
+        "batch",
+        "--step",
+        "repair",
+        "--work-order",
+        "READER-20261201-SEVEN"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "gate": "batch",
+        "stories": 13,
+        "images": 152,
+        "due_image_ids": [
+          "DS20261126-05-P03",
+          "DS20261126-05-P05",
+          "DS20261126-06-P08",
+          "DS20261126-08-P02",
+          "DS20261126-08-P10",
+          "DS20261126-10-P03",
+          "DS20261126-10-P04"
+        ],
+        "repair_image_ids": [
+          "DS20261126-05-P03",
+          "DS20261126-05-P05",
+          "DS20261126-08-P02",
+          "DS20261126-08-P10",
+          "DS20261126-10-P03",
+          "DS20261126-10-P04"
+        ],
+        "recheck_image_ids": [],
+        "submit_image_ids": [],
+        "work_order_id": "READER-20261201-SEVEN",
+        "errors": [],
+        "visual_quality_verified_by_this_tool": false
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+        "--gate",
+        "prompt-plan",
+        "--image",
+        "DS20261126-08-P10",
+        "--request",
+        "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/P10第08次拟发请求_未发送.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "gate": "prompt-plan",
+        "stories": 13,
+        "images": 152,
+        "archive_view": "work",
+        "prompt_attempt_count": 5,
+        "prompt_attempts": [
+          {
+            "image_id": "DS20261126-08-P10",
+            "started_at": "2026-11-29T10:02:30.921+00:00",
+            "attempt": 3,
+            "prompt_use": "repair",
+            "image_version": "v003",
+            "state": "completed",
+            "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第一轮返修/DS20261126-08-P10_v003_attempt03_实发.txt",
+            "prompt_sha256": "6789900bd7643263f5c6a59c326f5c101555209d07d30cede722fac9e60c218b",
+            "repair": {
+              "input_version": "v002",
+              "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P10_v002_同一条消息返修_Prompt.txt",
+              "edits": [
+                {
+                  "issue_id": "DS20261126-08-P10-TAKEOVER-v002-R01-01",
+                  "before": "",
+                  "after": "格1：次日早餐连续场景，朋友仍站在与P09相同的花盆旁，两盆保留可辨的原样。 前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。",
+                  "reason": "格1阳台远景与格4左右两盆，对照P09格2 紫色球状花及高绿叶盆被两盆白雏菊形植物替换。",
+                  "changed_approach": "前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。 次日早餐连续场景，朋友仍站在与P09相同的花盆旁，两盆保留可辨的原样。",
+                  "location": "格1阳台远景与格4左右两盆，对照P09格2",
+                  "problem": "紫色球状花及高绿叶盆被两盆白雏菊形植物替换。",
+                  "rereview": {
+                    "location": "G1 x350–498 y361–543；G4 x761–1018 y1105–1459",
+                    "observation": "P10 G1与G4内部都能辨认一盆紫花、一盆黄绿叶和朋友站位；P09 G2原图不在本次实读清单，缺失跨页花种、盆型和摆位对照。",
+                    "result": "uncertain"
+                  }
+                }
+              ],
+              "rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第02轮_08_实读.jsonl#DS20261126-08-P10-v003",
+              "reviewed_at": "2026-11-29T10:13:33Z"
+            }
+          },
+          {
+            "image_id": "DS20261126-08-P10",
+            "started_at": "2026-11-29T10:22:31.942+00:00",
+            "attempt": 4,
+            "prompt_use": "repair",
+            "image_version": "v004",
+            "state": "completed",
+            "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第02轮返修/DS20261126-08-P10_v004_attempt04_实发.txt",
+            "prompt_sha256": "47987f2f195243bcabbb755a29ec14f09e6dee16802e1e2d01c9f295b5657b3b",
+            "repair": {
+              "input_version": "v003",
+              "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第一轮返修/DS20261126-08-P10_v003_attempt03_实发.txt",
+              "edits": [
+                {
+                  "issue_id": "DS20261126-08-P10-TAKEOVER-v003-R02-01",
+                  "before": "格1：次日早餐连续场景，朋友仍站在与P09相同的花盆旁，两盆保留可辨的原样。 前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。",
+                  "after": "G1：次日早餐连续场景，朋友仍站在与P09相同的花盆旁，两盆保留可辨的原样。 在阳台一侧保留一盆紫色球花和一盆高绿叶，两个轮廓错开；两格中盆的左右对应和窗边距离一致。",
+                  "reason": "G1 x350–498 y361–543；G4 x761–1018 y1105–1459 P10 G1与G4内部都能辨认一盆紫花、一盆黄绿叶和朋友站位；P09 G2原图不在本次实读清单，缺失跨页花种、盆型和摆位对照。",
+                  "changed_approach": "在阳台一侧保留一盆紫色球花和一盆高绿叶，两个轮廓错开；两格中盆的左右对应和窗边距离一致。 次日早餐连续场景，朋友仍站在与P09相同的花盆旁，两盆保留可辨的原样。",
+                  "location": "G1 x350–498 y361–543；G4 x761–1018 y1105–1459",
+                  "problem": "P10 G1与G4内部都能辨认一盆紫花、一盆黄绿叶和朋友站位；P09 G2原图不在本次实读清单，缺失跨页花种、盆型和摆位对照。",
+                  "rereview": {
+                    "location": "G1 x331–504 y359–543；G4 x760–1014 y1105–1453",
+                    "observation": "两格均可辨左边低的紫色球状花盆和右边较高绿叶盆，友人始终站在同一窗边，匹配所给 P09 植物锚点。",
+                    "result": "resolved"
+                  }
+                }
+              ],
+              "rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第03轮_08_实读.jsonl#DS20261126-08-P10-v004",
+              "reviewed_at": "2026-11-29T18:32:09+08:00"
+            }
+          },
+          {
+            "image_id": "DS20261126-08-P10",
+            "started_at": "2026-11-29T10:44:10.719+00:00",
+            "attempt": 5,
+            "prompt_use": "repair",
+            "image_version": "v005",
+            "state": "completed",
+            "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第03轮返修/DS20261126-08-P10_v005_attempt05_实发.txt",
+            "prompt_sha256": "a86d99fc93baed60bc7b743bd4f2d92425d4ca9498b667df3b64796696bac2f6",
+            "repair": {
+              "input_version": "v004",
+              "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第02轮返修/DS20261126-08-P10_v004_attempt04_实发.txt",
+              "edits": [
+                {
+                  "issue_id": "DS20261126-08-P10-TAKEOVER-v004-R03-01",
+                  "before": "",
+                  "after": "早餐道具连续，从原盘拿起未吃完的包子，桌面杯与餐盘状态接前镜。 前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。",
+                  "reason": "原图 x202–352 y1235–1490 同一个咬开露馅的包子仍在未央手中，原空出的餐盘另出现一只完整包子。",
+                  "changed_approach": "前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。 早餐道具连续，从原盘拿起未吃完的包子，桌面杯与餐盘状态接前镜。",
+                  "location": "原图 x202–352 y1235–1490",
+                  "problem": "同一个咬开露馅的包子仍在未央手中，原空出的餐盘另出现一只完整包子。",
+                  "rereview": {
+                    "location": "G1 (170,614)–(427,718)，G3 (177,1257)–(484,1501)",
+                    "observation": "首格包子露咬口，后格同种包子在未央手里仍露开口，原盘空留；纸杯与玻璃豆浆保持左右关系。",
+                    "result": "resolved"
+                  }
+                },
+                {
+                  "issue_id": "DS20261126-08-P10-TAKEOVER-v004-R03-02",
+                  "before": "",
+                  "after": "早餐换装时仍保持短发朋友的既定身份与眼色。 前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。",
+                  "reason": "原图 x862–917 y927–975 短发朋友近景虹膜转为金橙色，前面同一人的虹膜一直为紫色。",
+                  "changed_approach": "前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。 早餐换装时仍保持短发朋友的既定身份与眼色。",
+                  "location": "原图 x862–917 y927–975",
+                  "problem": "短发朋友近景虹膜转为金橙色，前面同一人的虹膜一直为紫色。",
+                  "rereview": {
+                    "location": "G4短发朋友脸(842,883)–(953,1011)，较P05 G2 (799,341)–(942,393)与P07 G3紫眼",
+                    "observation": "早餐末格的清楚虹膜在双人相视时画成金黄琥珀，和前几页同一短发朋友的灰紫眼不同。其灰紫短发和浅蓝换装正确。",
+                    "result": "still_present"
+                  }
+                }
+              ],
+              "rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第04轮_08_实读.jsonl#DS20261126-08-P10-v005",
+              "reviewed_at": "2026-11-29T18:54:20.544+08:00"
+            }
+          },
+          {
+            "image_id": "DS20261126-08-P10",
+            "started_at": "2026-11-29T11:09:42.726+00:00",
+            "attempt": 6,
+            "prompt_use": "repair",
+            "image_version": "v006",
+            "state": "completed",
+            "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第04轮返修/DS20261126-08-P10_v006_attempt06_实发.txt",
+            "prompt_sha256": "f7d5d9e73580094d33c994603596deb3e631a986c1995e56f04d5c8590766ee0",
+            "repair": {
+              "input_version": "v005",
+              "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第03轮返修/DS20261126-08-P10_v005_attempt05_实发.txt",
+              "edits": [
+                {
+                  "issue_id": "DS20261126-08-P10-TAKEOVER-v005-R04-01",
+                  "before": "早餐换装时仍保持短发朋友的既定身份与眼色。 前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。",
+                  "after": "G4：早餐换装时仍保持短发朋友的既定身份与眼色。 前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。",
+                  "reason": "G4短发朋友脸(842,883)–(953,1011)，较P05 G2 (799,341)–(942,393)与P07 G3紫眼 早餐末格的清楚虹膜在双人相视时画成金黄琥珀，和前几页同一短发朋友的灰紫眼不同。其灰紫短发和浅蓝换装正确。",
+                  "changed_approach": "前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。 早餐换装时仍保持短发朋友的既定身份与眼色。",
+                  "location": "G4短发朋友脸(842,883)–(953,1011)，较P05 G2 (799,341)–(942,393)与P07 G3紫眼",
+                  "problem": "早餐末格的清楚虹膜在双人相视时画成金黄琥珀，和前几页同一短发朋友的灰紫眼不同。其灰紫短发和浅蓝换装正确。",
+                  "rereview": {
+                    "location": "P10 第4格短发朋友近眼 x864–910,y930–974；同次 P08 第3格 x449–540,y1180–1225",
+                    "observation": "回眸近眼显示明确的金橙虹膜，与同格未央的金色接近；P08 第3格短发朋友的虹膜呈冷紫。",
+                    "result": "still_present"
+                  }
+                }
+              ],
+              "rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮_08_实读.jsonl#DS20261126-08-P10-v006",
+              "reviewed_at": "2026-11-29T20:11:04+08:00"
+            }
+          },
+          {
+            "image_id": "DS20261126-08-P10",
+            "started_at": "2026-11-29T12:42:25.776+00:00",
+            "attempt": 7,
+            "prompt_use": "repair",
+            "image_version": "v007",
+            "state": "completed",
+            "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-08-P10_v007_attempt07_实发.txt",
+            "prompt_sha256": "73544606e9e1452137f9f6e06fb9771564b76fbb2aae693710cd226f75cf2fc4",
+            "repair": {
+              "input_version": "v006",
+              "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第04轮返修/DS20261126-08-P10_v006_attempt06_实发.txt",
+              "edits": [
+                {
+                  "issue_id": "DS20261126-08-P10-TAKEOVER-v006-R05-01",
+                  "before": "",
+                  "after": "第4格：同一朋友隔天换居家衣装，仍承接前页灰紫短发与紫虹膜的身份表征。 各人先使用专属外轮廓锁定脸、发型和领口；采用斜侧自然光让本格需要展示的鞋袜、发夹和衣领可见。",
+                  "reason": "第4格朋友回眸的近眼，对照第8页第3格 朋友虹膜在本格转为金橙，与第8页的紫虹膜不同。",
+                  "changed_approach": "各人先使用专属外轮廓锁定脸、发型和领口；采用斜侧自然光让本格需要展示的鞋袜、发夹和衣领可见。 同一朋友隔天换居家衣装，仍承接前页灰紫短发与紫虹膜的身份表征。",
+                  "location": "第4格朋友回眸的近眼，对照第8页第3格",
+                  "problem": "朋友虹膜在本格转为金橙，与第8页的紫虹膜不同。",
+                  "rereview": {
+                    "location": "第4格短发朋友近眼 x852–896 y979–1021；P08第3格 x395–505 y1145–1179",
+                    "observation": "隔日衣装变浅蓝，近眼仍为紫虹膜，波波头保持原灰紫色与发型。",
+                    "result": "resolved"
+                  }
+                },
+                {
+                  "issue_id": "DS20261126-08-P10-TAKEOVER-v006-R05-02",
+                  "before": "",
+                  "after": "第1格：第2格放大回看第1格本人发出的同一条消息，保留「三扁」及后半句。 在格内先把人物脸压到格内下半幅。格上半幅留一列完整的白色气泡位置；第一个泡的底边高于第二个泡的顶边，后续同样逐个错开，不按说话人分为并排双列。尾端依次从各泡的下缘空处伸向对应人脸。",
+                  "reason": "第1格绿泡与第2格绿泡 起首和错字后半句各自呈现在完整的独立气泡，放大镜头未呈现在同一条聊天消息中。",
+                  "changed_approach": "在格内先把人物脸压到格内下半幅。格上半幅留一列完整的白色气泡位置；第一个泡的底边高于第二个泡的顶边，后续同样逐个错开，不按说话人分为并排双列。尾端依次从各泡的下缘空处伸向对应人脸。 第2格放大回看第1格本人发出的同一条消息，保留「三扁」及后半句。",
+                  "location": "第1格绿泡与第2格绿泡",
+                  "problem": "起首和错字后半句各自呈现在完整的独立气泡，放大镜头未呈现在同一条聊天消息中。",
+                  "rereview": {
+                    "location": "第1格顶部两个白泡、第2格手机屏",
+                    "observation": "第1格开头和朋友回复表现为当面说话，第2格手机画出‘三扁’与后半句两条独立消息；没有一条消息原样延续。",
+                    "result": "still_present"
+                  }
+                },
+                {
+                  "issue_id": "DS20261126-08-P10-TAKEOVER-v006-R05-03",
+                  "before": "G4：早餐换装时仍保持短发朋友的既定身份与眼色。 前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。",
+                  "after": "P10：早餐换装时仍保持短发朋友的既定身份与眼色。 前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。",
+                  "reason": "P10 第4格短发朋友近眼 x864–910,y930–974；同次 P08 第3格 x449–540,y1180–1225 回眸近眼显示明确的金橙虹膜，与同格未央的金色接近；P08 第3格短发朋友的虹膜呈冷紫。",
+                  "changed_approach": "前后格锁定同一物件的轮廓、位置和状态，优先把需要连续的固定锚点置入相关格，以接近的观察轴展现动作前后。 早餐换装时仍保持短发朋友的既定身份与眼色。",
+                  "location": "P10 第4格短发朋友近眼 x864–910,y930–974；同次 P08 第3格 x449–540,y1180–1225",
+                  "problem": "回眸近眼显示明确的金橙虹膜，与同格未央的金色接近；P08 第3格短发朋友的虹膜呈冷紫。",
+                  "rereview": {
+                    "location": "第4格短发朋友朝向未央的近眼，对照P08第3格",
+                    "observation": "两页均可见近眼虹膜有紫调，侧向宽短波波头和灰紫发色相符。",
+                    "result": "resolved"
+                  }
+                }
+              ],
+              "rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_08_实读.jsonl#DS20261126-08-P10-v007",
+              "reviewed_at": "2026-11-29T12:51:07+00:00"
+            }
+          }
+        ],
+        "errors": [],
+        "visual_quality_verified_by_this_tool": false
+      }
+    }
+  ],
+  "production_commit": null,
+  "error": null,
+  "observed_at": "2026-12-02T06:53:26.463781Z",
+  "github_run_id": "46828067872",
+  "github_run_attempt": "1",
+  "github_run_url": "https://github.com/tcblame/oc-curated/actions/runs/46828067872/attempts/1",
+  "completed_at": "2026-12-02T06:53:53.216407Z"
+}
