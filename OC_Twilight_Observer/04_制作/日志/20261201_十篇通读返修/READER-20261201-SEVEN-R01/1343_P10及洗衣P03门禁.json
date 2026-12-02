@@ -1,0 +1,41 @@
+{
+  "scheduled_for": "2026-12-02T05:43:33Z",
+  "head": "91372c82209849b4e978b3e61749bbb7b78bde78",
+  "order": "READER-20261201-SEVEN",
+  "wave": "READER-20261201-SEVEN-R01",
+  "scope": "当前新脚本实跑整轮 repair 及两页各自 prompt-plan；只读此前独立报告，不新增视觉审核。",
+  "checker_blobs": {
+    "漫画生产清单.py": "0112863dfb51c167b4b006402c7acd0c5f897346",
+    "漫画提示词留档.py": "253fbd6c4a7e7b7e7ff0c4efd4fe6950f52546e7",
+    "漫画生产清单.json": "d2ee6d36d8e3c6cc6ea88c259091af093848620f"
+  },
+  "p10": {
+    "input_version": "v007",
+    "attempts_used": 7,
+    "attempt_limit": 20,
+    "in_flight": false,
+    "ledger_git_blob": "cbf57e94c10c5ea1e78f30a683f09e55a776fbf3",
+    "existing_request_git_blob": "92cd876c878145d06a351cf23bb0334e310511bb"
+  },
+  "laundry_p03": {
+    "input_version": "v007",
+    "attempts_used": 7,
+    "attempt_limit": 20,
+    "in_flight": false,
+    "ledger_git_blob": "880af830f8995cfae5be0200b8b431dcba4afe41",
+    "prior_actual_prompt_git_blob": "ee2781c7f9e3b5cd20b40f15613d9555d3864287",
+    "proposed_request": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P03/P03第08次拟发请求_未发送.json",
+    "existing_independent_review_git_blob": "dffd89eb060770a3180ba67ee9ba3f25f6a49bbe"
+  },
+  "status": "blocked_before_dispatch",
+  "model_calls": 0,
+  "images_changed": 0,
+  "raw_gate_stdout": "{\n  \"ok\": true,\n  \"gate\": \"batch\",\n  \"stories\": 13,\n  \"images\": 152,\n  \"due_image_ids\": [\n    \"DS20261126-05-P03\",\n    \"DS20261126-05-P05\",\n    \"DS20261126-06-P08\",\n    \"DS20261126-08-P02\",\n    \"DS20261126-08-P10\",\n    \"DS20261126-10-P03\",\n    \"DS20261126-10-P04\"\n  ],\n  \"repair_image_ids\": [\n    \"DS20261126-05-P03\",\n    \"DS20261126-05-P05\",\n    \"DS20261126-08-P02\",\n    \"DS20261126-08-P10\",\n    \"DS20261126-10-P03\",\n    \"DS20261126-10-P04\"\n  ],\n  \"recheck_image_ids\": [],\n  \"submit_image_ids\": [],\n  \"work_order_id\": \"READER-20261201-SEVEN\",\n  \"errors\": [],\n  \"visual_quality_verified_by_this_tool\": false\n}\nrepair_exit=0\nDS20261126-08-P10\n{\n  \"ok\": false,\n  \"gate\": \"prompt-plan\",\n  \"stories\": 13,\n  \"images\": 152,\n  \"errors\": [\n    \"提示词核验待续：无法核对历史基线与当前分支的继承关系\"\n  ],\n  \"visual_quality_verified_by_this_tool\": false\n}\nprompt_plan_exit=1\nDS20261126-05-P03\n{\n  \"ok\": false,\n  \"gate\": \"prompt-plan\",\n  \"stories\": 13,\n  \"images\": 152,\n  \"errors\": [\n    \"提示词核验待续：无法核对历史基线与当前分支的继承关系\"\n  ],\n  \"visual_quality_verified_by_this_tool\": false\n}\nprompt_plan_exit=1\n",
+  "recovery_check": {
+    "existing_readonly_branch_head": "c1d9191b76a67cf997911177029fc9fd0522f609",
+    "production_ahead_of_existing_p02_fixed_ref": 6,
+    "workflow_directory_http_status": 404,
+    "workflow_status": "新执行器尚无可核验的部署入口；未触发",
+    "note": "两个图位的阻塞均发生在历史核验层，不是源图缺失。"
+  }
+}
