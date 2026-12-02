@@ -134441,6 +134441,163 @@
             "observation": "P04/P05 已于 13:25:29.638Z 显示，P06 13:25:36.561Z，TaskSpec 13:25:54.027Z，SHA 13:26:07.290Z。盲读先弄错角色名字，验收核对后纠正；像素观察未变。"
           },
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第01轮独立审核.json"
+        },
+        {
+          "image_id": "DS20261126-05-P05",
+          "image_version": "v009",
+          "image_sha256": "c192f1766dc5fb7c0f986838ebfc2ce4f46f17abc69a38b63e0f1afa748e4fd4",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 2,
+          "reviewer": "/root/reader_laundry_p05_v009_r01",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/reader_laundry_p05_v009_r01",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第09次_v009即时独立复审.json#creation",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "tool_return": {
+              "task_name": "/root/reader_laundry_p05_v009_r01"
+            },
+            "native_context_id": null,
+            "kb_hints": "none",
+            "previous_reports_supplied": false
+          },
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": true,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-12-02T08:08:35.895Z",
+          "reviewed_at": "2026-12-02T08:08:52Z",
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "image": {
+              "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-05-P05_v009_模型原图.png",
+              "version": "v009",
+              "bytes": 2714559,
+              "git_blob": "91bba0a28537b2d5cfc904d51c17030a1d45465c",
+              "sha256": "c192f1766dc5fb7c0f986838ebfc2ce4f46f17abc69a38b63e0f1afa748e4fd4",
+              "dimensions": [
+                1024,
+                1536
+              ],
+              "opened_at": "2026-12-02T08:08:35.895Z",
+              "returned_at": "2026-12-02T08:08:37.010Z"
+            },
+            "neighbors": [
+              {
+                "label": "P04 v008",
+                "blob": "38a910dd1bb91d0f5bd46577a75f8ed8aaf843f3",
+                "opened_at": "2026-12-02T08:08:34.391Z",
+                "returned_at": "2026-12-02T08:08:35.894Z"
+              },
+              {
+                "label": "P06 v011",
+                "blob": "05d28c6b6224e2911a325df4a429a1c96682c8d1",
+                "opened_at": "2026-12-02T08:08:43.728Z",
+                "returned_at": "2026-12-02T08:08:44.830Z",
+                "why_second_open": "组合回执 P06 工具返回但转发上限截断，另单独打开供实际视觉读取。"
+              }
+            ],
+            "acceptance": {
+              "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
+              "git_blob": "3c867b81be1e37069249fcff25369bfdd6ca2626",
+              "page": 5
+            }
+          },
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "policy_version": "reader-impact-v1",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "G1 周韵举橘瓣先说，右短发朋友托着有多色织物的奶白篮接话，未央居中；三人发型衣着连续。",
+            "G2 蓝灰空篮的内壁、孔洞和底部可辨；右奶白篮有湿衣，未央双手分别指向，三个气泡及尾按序。",
+            "G3 未央捂耳、橘皮落机顶，朋友拾起说啧；圆门关闭，筒内有衣。",
+            "G4 短发朋友看手机携奶白湿衣篮迈向门口；未央提蓝灰空篮留主机旁，P04 / 27:00；右高气泡先、左问后。四格八句无错漏。",
+            "附注：P04 末格奶白篮顶面挡住衣物；P05 G4 奶白篮提把更长；P04/P06 两只橙包不能当成同一件；G4 左泡略抢眼，但高低、尾和语义仍支持先右后左。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "蓝灰篮里是否还露出衣物？",
+              "location": "P05 G2 左前景、G4 未央手中；对照 P04 G3 和 P06 G1",
+              "observation": "蓝灰块是篮子内壁或底；没有衣物或另一个满蓝灰篮。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "无第三堆。",
+              "issue_id": "READER-20261201-DS20261126-05-P05"
+            },
+            {
+              "question": "是否可能把奶白篮和筒中衣物读成同一批？",
+              "location": "P04 G2/G3→P05 四格→P06 G1",
+              "observation": "P04 先出筒再换人快洗；奶白篮和闭门筒各有衣，地面及座椅没有额外一堆。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "衣物流向清楚。"
+            },
+            {
+              "question": "奶白篮到门口是否变空或换人？",
+              "location": "P05 G1/G2→G4，P06 G2/G3",
+              "observation": "前两格衣物显著；G4 侧边遮住大部分，衣料小边仍可见，同一短发朋友持篮离开。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "湿衣篮连贯。"
+            },
+            {
+              "question": "G2 手机是否错人，影响 G4 谁看手机？",
+              "location": "G2 左下及 G4 右侧",
+              "observation": "G2 地面粉边手机与 G4 手持不同，周韵未入画所以所有权未核，G4 仍可读出朋友看自己手里的手机。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "细节不影响衣物去向及谁在查看时间。"
+            },
+            {
+              "question": "橘皮是否停在空中或动作错格？",
+              "location": "G3 中央至机顶",
+              "observation": "掠过轨迹、橘皮落点和拾起手指同格可见。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "动作明确。"
+            },
+            {
+              "question": "主机是否打开或计时逆跳？",
+              "location": "P05 G2/G3/G4→P06 G1/G4",
+              "observation": "可见门均关；27:00→26:42→26:18。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "续洗读得通。"
+            }
+          ],
+          "issues": [
+            {
+              "question": "G2 手机是否错人，影响 G4 谁看手机？",
+              "location": "G2 左下及 G4 右侧",
+              "observation": "G2 地面粉边手机与 G4 手持不同，周韵未入画所以所有权未核，G4 仍可读出朋友看自己手里的手机。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "细节不影响衣物去向及谁在查看时间。"
+            }
+          ],
+          "issue_ids": [],
+          "prompt_issue_results": {
+            "READER-20261201-DS20261126-05-P05": {
+              "location": "P05 G2 左前景、G4 未央手中；对照 P04 G3 和 P06 G1",
+              "observation": "蓝灰块是篮子内壁或底；没有衣物或另一个满蓝灰篮。",
+              "result": "resolved"
+            }
+          },
+          "outcome": "pass",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第09次_v009即时独立复审.json",
+          "release_eligible": false
         }
       ],
       "dot_repairs": [
@@ -134694,6 +134851,29 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第05轮/DS20261126-05-P05.json#recorded_no_pixel_action",
           "reason": "本轮真实完整通过，未改图",
           "addressed_issue_ids": []
+        },
+        {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "image_id": "DS20261126-05-P05",
+          "action": "repaired",
+          "target": "image",
+          "input_version": "v008",
+          "input_sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0",
+          "output_version": "v009",
+          "output_sha256": "c192f1766dc5fb7c0f986838ebfc2ce4f46f17abc69a38b63e0f1afa748e4fd4",
+          "started_at": "2026-12-02T08:05:58.307Z",
+          "completed_at": "2026-12-02T08:07:54.872Z",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第01轮独立审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第09次_实际终态与工作原图.json",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第09次_实际终态与工作原图.json",
+          "prompt_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/P05_拟发全文.txt",
+          "budget_id": "DS20261126-05-P05",
+          "addressed_issue_ids": [
+            "READER-20261201-DS20261126-05-P05"
+          ]
         }
       ],
       "next_action": "按READER-20261201-SEVEN从v008及所列邻页实读，核对投衣后的空篮，依修订分镜与拟发全文定向返修。图位已用8/20，本展示方案剩余最多5次。",
@@ -135567,6 +135747,26 @@
         "default_tool": "builtin_imagegen",
         "request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用事实.jsonl",
         "blocked_until_actual_read": true
+      },
+      "work_order_candidate": {
+        "version": "v009",
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-05-P05_v009_模型原图.png",
+        "bridge_id": "ds20261126_05_p05_v009",
+        "git_blob": "91bba0a28537b2d5cfc904d51c17030a1d45465c",
+        "sha256": "c192f1766dc5fb7c0f986838ebfc2ce4f46f17abc69a38b63e0f1afa748e4fd4",
+        "bytes": 2714559,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review_state": "即时实读通过，待整批复审及正式确认",
+        "release_eligible": false,
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第09次_实际终态与工作原图.json",
+        "independent_first_rereview": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第09次_v009即时独立复审.json",
+          "outcome": "pass",
+          "formal_count_applied": false
+        }
       }
     },
     {
