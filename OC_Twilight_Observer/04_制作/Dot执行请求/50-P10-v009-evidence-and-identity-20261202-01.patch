@@ -1,0 +1,522 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 577cc2f2e7ab43d7cff751c6c624690dc2322fe0..4bdeb7843f4781b8e95f3a23a8cc6e81e37fdf6c 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -192526,9 +192526,9 @@
+       "story_id": "DS20261126-08",
+       "page": 10,
+       "kind": "comic",
+-      "version": "v007",
+-      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/AI同意/P10_v007_阅读审核.png",
+-      "state": "main_review_rework_pending_dot",
++      "version": "v009",
++      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-08-P10_v009_模型原图.png",
++      "state": "dot_review_passed_working_candidate",
+       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
+       "dot_reviews": [
+         {
+@@ -195109,10 +195109,8 @@
+       "width": 1024,
+       "height": 1536,
+       "identity": {
+-        "bytes": 2377570,
+-        "sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
+-        "mtime_ns": 1796037796074820900,
+-        "host": "tcblame"
++        "sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++        "bytes": 2414903
+       },
+       "initial_draft_evidence": {
+         "scope": "cloud_workspace_only_not_in_git",
+@@ -195705,18 +195703,19 @@
+         "budget_id": "DS20261126-08-P10",
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+-        "status": "pending_dot_review",
++        "status": "completed",
+         "presentation_status": "active",
+         "start_image_version": "v007",
+         "start_image_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
+-        "image_version": "v007",
+-        "image_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
++        "image_version": "v009",
++        "image_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
+         "description_source_revision": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json#git-blob:21aa0f1f486ed013b4346db64ebe601b9520b9b8;page=10",
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+         "opened_at": "2026-12-01T20:54:14+08:00",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "maximum_total_actual_generation_rounds": 5,
+-        "remaining_actual_presentation_generations": 5
++        "remaining_actual_presentation_generations": 5,
++        "completed_at": "2026-12-02T12:12:51Z"
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+@@ -195758,7 +195757,7 @@
+           1024,
+           1536
+         ],
+-        "review_state": "即时独立实读未过，待整批正式复审",
++        "review_state": "同版独立三次通过；当前版本已核对，未进正式目录",
+         "release_eligible": false,
+         "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R02/DS20261126-08-P10/第09次_实际终态与工作原图.json",
+         "independent_first_rereview": {
+@@ -195788,6 +195787,22 @@
+             "formal_count_applied": false
+           }
+         }
++      ],
++      "prior_manifest_identity_history": [
++        {
++          "version": "v007",
++          "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/AI同意/P10_v007_阅读审核.png",
++          "identity": {
++            "bytes": 2377570,
++            "sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
++            "mtime_ns": 1796037796074820900,
++            "host": "tcblame"
++          },
++          "state": "main_review_rework_pending_dot",
++          "release_eligible": false,
++          "width": 1024,
++          "height": 1536
++        }
+       ]
+     },
+     {
+@@ -237747,9 +237762,11 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/08_你先别按删除/P10_统一初审_R01_原始报告.json",
+       "resolutions": {
+         "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
+           "status": "resolved",
+-          "verified_version": "v002",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P10_R05_原始报告.json"
++          "observation": "G1/G3只见手机界面而非现场对白；G1未央头像右侧同条开首被拇指局部遮挡，G2同条展开显示「昨天那段我听了三扁，真挺好，你以后少端着点。」；G3只一次「生活感。」「滚。」。"
+         }
+       },
+       "reassessments": {
+@@ -237777,7 +237794,18 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
+-      }
++      },
++      "resolution_history": [
++        {
++          "image_id": "DS20261126-08-P10",
++          "resolutions": {
++            "status": "resolved",
++            "verified_version": "v002",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261128_逐图返修/08_你先别按删除/P10_R05_原始报告.json"
++          },
++          "why": "保留历史版本"
++        }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-09-P05-INITIAL-R01-01",
+@@ -254229,6 +254257,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-08-P10/v009逐问题核对与当前工作图登记.json",
++          "status": "resolved",
++          "observation": "P09 G2 与 P10 G1/G4 均有浅盆紫花与后侧高绿植，朋友维持在同一个阳台花盆旁；不确认各镜头每片叶和精确盆距。"
++        }
+       }
+     },
+     {
+@@ -266523,6 +266560,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-08-P10/v009逐问题核对与当前工作图登记.json",
++          "status": "resolved",
++          "observation": "P09 G2 与 P10 G1/G4 均有浅盆紫花与后侧高绿植，朋友维持在同一个阳台花盆旁；不确认各镜头每片叶和精确盆距。"
++        }
+       }
+     },
+     {
+@@ -283885,67 +283931,81 @@
+       "severity": "hard",
+       "reassessments": {
+         "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-08-P10/v009逐问题核对与当前工作图登记.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-08-P10_v007.json",
+-          "reader_impact": "本条原约束为「早餐道具连续，从原盘拿起未吃完的包子，桌面杯与餐盘状态接前镜。」。当前同版实际组观察为「早餐桌位于室内前景，未央坐在桌边；朋友在门窗外的阳台区域。P3手机放在桌面，P4仍可见桌上早餐。」；实际阅读影响为「人物、桌面及阳台空间关系清楚，动作成立。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "evidence_kind": "registered_main_group",
+-          "source_issue_id": "DS20261126-08-P10-TAKEOVER-v004-R03-01",
+-          "source_group_id": "DS20261126-08-P10-MAIN-CHECK-02",
+-          "source_group_assessment_index": 1,
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "group_finding": "not_present",
+-          "group_observation": "早餐桌位于室内前景，未央坐在桌边；朋友在门窗外的阳台区域。P3手机放在桌面，P4仍可见桌上早餐。",
+-          "group_reader_impact": "人物、桌面及阳台空间关系清楚，动作成立。",
+-          "group_severity": "advisory",
+-          "per_issue_constraint": "早餐道具连续，从原盘拿起未吃完的包子，桌面杯与餐盘状态接前镜。",
+-          "per_issue_same_object_reason": "预登记对象「桌椅及人物位置」的本条约束已按对象及具体条件核对；桌椅：原文桌面，本轮实见桌面,桌边",
+-          "per_issue_reader_impact": "本条原约束为「早餐道具连续，从原盘拿起未吃完的包子，桌面杯与餐盘状态接前镜。」。当前同版实际组观察为「早餐桌位于室内前景，未央坐在桌边；朋友在门窗外的阳台区域。P3手机放在桌面，P4仍可见桌上早餐。」；实际阅读影响为「人物、桌面及阳台空间关系清楚，动作成立。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "specific_coverage_facts": [
+-            "桌椅：原文桌面，本轮实见桌面,桌边"
+-          ],
+-          "supporting_main_observations": [
+-            {
+-              "index": 0,
+-              "record": {
+-                "panel": 1,
+-                "visible": "暖色早餐桌旁，黑发高马尾、黄色星形发饰的女孩穿米白针织衫，坐着双手拿手机；灰紫短发女孩穿浅蓝上衣、灰裤，在阳台花盆旁蹲着看手机。",
+-                "text_and_speakers": "气泡“昨天那段我听了”尾端指向黑发女孩，归于未央；“你先把嘴里的包子咽了再打字。”尾端指向灰紫短发女孩，归于朋友。"
+-              }
+-            },
+-            {
+-              "index": 1,
+-              "record": {
+-                "panel": 2,
+-                "visible": "手机近景由双手拿着，界面显示08:42和“二人群”；两条消息旁都显示黑发女孩头像。",
+-                "text_and_speakers": "未央发出“三扁”，后接“真挺好，你以后少端着点。”错字“三扁”清楚可见，夸奖内容也可读。"
+-              }
+-            },
+-            {
+-              "index": 2,
+-              "record": {
+-                "panel": 3,
+-                "visible": "未央闭眼笑着拿包子；灰紫短发女孩以背影出现在近处。桌上有包子、饮料和放下的手机。",
+-                "text_and_speakers": "“生活感。”由未央说；“滚。”由朋友说。手机上的两条消息分别配有黑发女孩和紫发女孩头像，与气泡归属相符。"
+-              }
+-            },
+-            {
+-              "index": 3,
+-              "record": {
+-                "panel": 4,
+-                "visible": "未央在室内托着脸，阳台上的朋友蹲着托腮，两人隔着门窗相视微笑；桌上仍有剩余包子和饮料。",
+-                "text_and_speakers": "无对白或可见文字。"
++          "reader_impact": "P09/P10 G1及G3均有手中咬开的包子及餐盘整只，G4可见一整只和一咬开；镜头转入相望并无在空盘前凭空多画一只。跨景餐物数量细节不能逐像素视为完全一致，不影响错字或隔门结尾。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-08-P10",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-08-P10_v007.json",
++            "reader_impact": "本条原约束为「早餐道具连续，从原盘拿起未吃完的包子，桌面杯与餐盘状态接前镜。」。当前同版实际组观察为「早餐桌位于室内前景，未央坐在桌边；朋友在门窗外的阳台区域。P3手机放在桌面，P4仍可见桌上早餐。」；实际阅读影响为「人物、桌面及阳台空间关系清楚，动作成立。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "evidence_kind": "registered_main_group",
++            "source_issue_id": "DS20261126-08-P10-TAKEOVER-v004-R03-01",
++            "source_group_id": "DS20261126-08-P10-MAIN-CHECK-02",
++            "source_group_assessment_index": 1,
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "group_finding": "not_present",
++            "group_observation": "早餐桌位于室内前景，未央坐在桌边；朋友在门窗外的阳台区域。P3手机放在桌面，P4仍可见桌上早餐。",
++            "group_reader_impact": "人物、桌面及阳台空间关系清楚，动作成立。",
++            "group_severity": "advisory",
++            "per_issue_constraint": "早餐道具连续，从原盘拿起未吃完的包子，桌面杯与餐盘状态接前镜。",
++            "per_issue_same_object_reason": "预登记对象「桌椅及人物位置」的本条约束已按对象及具体条件核对；桌椅：原文桌面，本轮实见桌面,桌边",
++            "per_issue_reader_impact": "本条原约束为「早餐道具连续，从原盘拿起未吃完的包子，桌面杯与餐盘状态接前镜。」。当前同版实际组观察为「早餐桌位于室内前景，未央坐在桌边；朋友在门窗外的阳台区域。P3手机放在桌面，P4仍可见桌上早餐。」；实际阅读影响为「人物、桌面及阳台空间关系清楚，动作成立。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "specific_coverage_facts": [
++              "桌椅：原文桌面，本轮实见桌面,桌边"
++            ],
++            "supporting_main_observations": [
++              {
++                "index": 0,
++                "record": {
++                  "panel": 1,
++                  "visible": "暖色早餐桌旁，黑发高马尾、黄色星形发饰的女孩穿米白针织衫，坐着双手拿手机；灰紫短发女孩穿浅蓝上衣、灰裤，在阳台花盆旁蹲着看手机。",
++                  "text_and_speakers": "气泡“昨天那段我听了”尾端指向黑发女孩，归于未央；“你先把嘴里的包子咽了再打字。”尾端指向灰紫短发女孩，归于朋友。"
++                }
++              },
++              {
++                "index": 1,
++                "record": {
++                  "panel": 2,
++                  "visible": "手机近景由双手拿着，界面显示08:42和“二人群”；两条消息旁都显示黑发女孩头像。",
++                  "text_and_speakers": "未央发出“三扁”，后接“真挺好，你以后少端着点。”错字“三扁”清楚可见，夸奖内容也可读。"
++                }
++              },
++              {
++                "index": 2,
++                "record": {
++                  "panel": 3,
++                  "visible": "未央闭眼笑着拿包子；灰紫短发女孩以背影出现在近处。桌上有包子、饮料和放下的手机。",
++                  "text_and_speakers": "“生活感。”由未央说；“滚。”由朋友说。手机上的两条消息分别配有黑发女孩和紫发女孩头像，与气泡归属相符。"
++                }
++              },
++              {
++                "index": 3,
++                "record": {
++                  "panel": 4,
++                  "visible": "未央在室内托着脸，阳台上的朋友蹲着托腮，两人隔着门窗相视微笑；桌上仍有剩余包子和饮料。",
++                  "text_and_speakers": "无对白或可见文字。"
++                }
+               }
+-            }
+-          ],
+-          "reader_policy_making_detail_basis": null,
+-          "source_registered_panel_scope": "full_page",
+-          "candidate_only": true,
+-          "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++            ],
++            "reader_policy_making_detail_basis": null,
++            "source_registered_panel_scope": "full_page",
++            "candidate_only": true,
++            "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-08-P10-TAKEOVER-v004-R03-02",
+@@ -284012,6 +284072,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-08-P10/v009逐问题核对与当前工作图登记.json",
++          "status": "resolved",
++          "observation": "G4朋友近眼可清楚读成冷紫，未央是金琥珀，未把两人的虹膜画成同色。"
++        }
+       }
+     },
+     {
+@@ -296123,6 +296192,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-08-P10/v009逐问题核对与当前工作图登记.json",
++          "status": "resolved",
++          "observation": "G4朋友近眼可清楚读成冷紫，未央是金琥珀，未把两人的虹膜画成同色。"
++        }
+       }
+     },
+     {
+@@ -315341,6 +315419,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-08-P10/v009逐问题核对与当前工作图登记.json",
++          "status": "resolved",
++          "observation": "G4朋友近眼可清楚读成冷紫，未央是金琥珀，未把两人的虹膜画成同色。"
++        }
+       }
+     },
+     {
+@@ -315382,6 +315469,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1/G3只见手机界面而非现场对白；G1未央头像右侧同条开首被拇指局部遮挡，G2同条展开显示「昨天那段我听了三扁，真挺好，你以后少端着点。」；G3只一次「生活感。」「滚。」。"
++        }
+       }
+     },
+     {
+@@ -315450,6 +315546,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-08-P10/v009逐问题核对与当前工作图登记.json",
++          "status": "resolved",
++          "observation": "G4朋友近眼可清楚读成冷紫，未央是金琥珀，未把两人的虹膜画成同色。"
++        }
+       }
+     },
+     {
+@@ -336397,6 +336502,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1/G3只见手机界面而非现场对白；G1未央头像右侧同条开首被拇指局部遮挡，G2同条展开显示「昨天那段我听了三扁，真挺好，你以后少端着点。」；G3只一次「生活感。」「滚。」。"
++        }
+       }
+     },
+     {
+@@ -336438,6 +336552,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1/G3只见手机界面而非现场对白；G1未央头像右侧同条开首被拇指局部遮挡，G2同条展开显示「昨天那段我听了三扁，真挺好，你以后少端着点。」；G3只一次「生活感。」「滚。」。"
++        }
+       }
+     },
+     {
+@@ -336504,6 +336627,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1、G4朋友均在阳台紫花盆旁，门框与底轨分隔；G3室内餐桌边只有未央入画，无同一朋友无转场跨门。"
++        }
+       }
+     },
+     {
+@@ -336547,6 +336679,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1/G3只见手机界面而非现场对白；G1未央头像右侧同条开首被拇指局部遮挡，G2同条展开显示「昨天那段我听了三扁，真挺好，你以后少端着点。」；G3只一次「生活感。」「滚。」。"
++        }
+       }
+     },
+     {
+@@ -368119,7 +368260,15 @@
+       "first_read_question": "这两句怎样传给对方？“三扁”在哪里被发现？人物各在什么位置？",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+       "status": "open",
+-      "resolutions": {},
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1/G3只见手机界面而非现场对白；G1未央头像右侧同条开首被拇指局部遮挡，G2同条展开显示「昨天那段我听了三扁，真挺好，你以后少端着点。」；G3只一次「生活感。」「滚。」。"
++        }
++      },
+       "prompt_problem_key": "speech_order:第1、3格:1",
+       "confirmation_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第01轮独立审核.json"
+     },
+@@ -368297,7 +368446,15 @@
+       "first_read_question": "错字出自同一条消息吗？",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第01轮独立审核.json",
+       "status": "open",
+-      "resolutions": {},
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1/G3只见手机界面而非现场对白；G1未央头像右侧同条开首被拇指局部遮挡，G2同条展开显示「昨天那段我听了三扁，真挺好，你以后少端着点。」；G3只一次「生活感。」「滚。」。"
++        }
++      },
+       "prompt_problem_key": "speech_order:第1格绿泡与第2格绿泡:2",
+       "continuing_issue_id": "DS20261126-08-P10-TAKEOVER-v007-R06-04"
+     },
+@@ -368318,7 +368475,15 @@
+       "first_read_question": "朋友一直在阳台吗？",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第01轮独立审核.json",
+       "status": "open",
+-      "resolutions": {},
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1、G4朋友均在阳台紫花盆旁，门框与底轨分隔；G3室内餐桌边只有未央入画，无同一朋友无转场跨门。"
++        }
++      },
+       "prompt_problem_key": "continuity:第3格右下短发朋友:3",
+       "continuing_issue_id": "DS20261126-08-P10-TAKEOVER-v007-R06-03"
+     },
+@@ -368339,7 +368504,15 @@
+       "first_read_question": "G4 是否看得出手机暗下？",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第08次_v008即时独立复审.json",
+       "status": "open",
+-      "resolutions": {},
++      "resolutions": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G4未央手机平放桌沿，屏幕黑而无字；隔门笑、豆浆及包子继续入画。"
++        }
++      },
+       "prompt_problem_key": "continuity:G4暗屏收束:1"
+     },
+     {
+@@ -368501,7 +368674,17 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R02/DS20261126-08-P10/第09次_v009即时独立复审.json",
+       "status": "open",
+       "resolutions": {},
+-      "prompt_problem_key": "continuity:P09及P10同一早饭衣装:1"
++      "prompt_problem_key": "continuity:P09及P10同一早饭衣装:1",
++      "reassessments": {
++        "DS20261126-08-P10": {
++          "verified_version": "v009",
++          "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P10/第05轮_v009_正式独立复审.json",
++          "policy_version": "reader-impact-v1",
++          "severity": "advisory",
++          "reader_impact": "P09未央为圆领内搭，P10 G3出现白翻领与红结，G4仍见白翻领。角色、同一早餐与隔门收束仍易读，不冒称服装已像素修复。"
++        }
++      }
+     },
+     {
+       "issue_id": "READER-20261201-DS20261126-05-P05-3",
