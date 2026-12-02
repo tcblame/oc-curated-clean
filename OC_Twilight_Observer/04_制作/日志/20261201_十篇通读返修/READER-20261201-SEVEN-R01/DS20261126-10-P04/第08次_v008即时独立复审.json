@@ -1,0 +1,165 @@
+{
+  "image_id": "DS20261126-10-P04",
+  "image_version": "v008",
+  "image_sha256": "61e3a51c56c7b6fe93c825f56ce716e69e8e84c7af02cc88631e87ea58bbab79",
+  "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
+  "batch_round_id": "READER-20261201-SEVEN-R01",
+  "round": 2,
+  "reviewer": "/root/reader_map_p04_v008_r01",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/reader_map_p04_v008_r01",
+  "creation": {
+    "tool": "collaboration.spawn_agent",
+    "fork_turns": "none",
+    "tool_return": {
+      "task_name": "/root/reader_map_p04_v008_r01"
+    },
+    "native_context_id": null,
+    "kb_hints": "none",
+    "previous_reports_supplied": false
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-12-02T09:01:45.783841160Z",
+  "reviewed_at": "2026-12-02T09:02:07.587646477Z",
+  "opened_at_basis": "真实 view_image 返回的夹时时间上界；不估填精确启动",
+  "read_receipt": {
+    "tool": "functions.exec → tools.view_image",
+    "exact_opened_at": null,
+    "opened_after": "2026-12-02T09:01:44.465751527Z",
+    "returned_by": "2026-12-02T09:01:45.783841160Z",
+    "image": {
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-10-P04_v008_模型原图.png",
+      "version": "v008",
+      "bytes": 2766630,
+      "git_blob": "7f89f9d7421d7201969a72cac24ae8408f31e5a0",
+      "sha256": "61e3a51c56c7b6fe93c825f56ce716e69e8e84c7af02cc88631e87ea58bbab79",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    "neighbors": [
+      {
+        "label": "P03 v008 工作稿",
+        "blob": "7288db7760730b2c40cee5708cc2bffcd71d242c",
+        "utc_bounds": [
+          "2026-12-02T09:01:46.127733248Z",
+          "2026-12-02T09:01:47.364134526Z"
+        ]
+      },
+      {
+        "label": "P05 v004",
+        "blob": "8aab9ec2f2638374264487338cba3b217384f022",
+        "utc_bounds": [
+          "2026-12-02T09:01:55.475814423Z",
+          "2026-12-02T09:01:56.712683496Z"
+        ],
+        "why_second_open": "首次合批工具成功但超输出限制丢图；以单张实际显示为准。"
+      }
+    ],
+    "acceptance": {
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
+      "git_blob": "e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0",
+      "page": 4
+    }
+  },
+  "review_scope": "full_image",
+  "focus": "continuity_regression",
+  "policy_version": "reader-impact-v1",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "盲读低端侧门，不再上阶，也未实际绕坡。三箱在车上直到次页才卸。",
+    "G1 阿姨在上，两生及车在下；G2 横指坡道，车位置不动；G3 连续低平巷到绿棚，姐姐从门侧出来，但朋友背手拉车；G4 同侧门姐姐伸掌，三箱还在，轮旁看不见升高段。",
+    "四角色衣装和身份清楚；未见肢体畸形，G3 推拉错误单列。10句完整，读序和尾明确；箱摆法/门面只是附注。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "上端问路处会不会和绿棚混在一起？",
+      "location": "G1 x20–500,y120–750；G2 x620–1000,y200–340",
+      "observation": "上门槛阿姨择豆角，学生和三箱车在下端；阶顶无棚，阿姨横指屏右偏离阶轴。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "未读成抬车往上。"
+    },
+    {
+      "question": "车轮可否沿最后一级外的一段平巷直达接收门？",
+      "location": "G3 x20–460,y940–1510；G4 x730–1010,y1400–1533；P05 G3",
+      "observation": "G3 左后楼梯向上，车与右侧绿棚门之间是连续平巷；G4 窄轨处没有再上阶。P05 反向视角保持同一低端。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "原方向已修正。",
+      "issue_id": "READER-20261201-DS20261126-10-P04"
+    },
+    {
+      "question": "G3 朋友是在推车，而不是背手拖车吗？",
+      "location": "G3 手 x260–350,y1190–1235；车 x230–430,y1250–1515",
+      "observation": "朋友背对画者朝门，双手背在身后握杆，车和三箱落在她身后；G4 才见手和车在身前或侧前。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者会理解成拉车而非朝侧门推车，不能用下一格手位抵消。",
+      "issue_id": "READER-20261201-DS20261126-10-P04-2"
+    },
+    {
+      "question": "箱子是否没交接就消失？",
+      "location": "P03 G4→P04 G1–G4→P05 G1",
+      "observation": "P04 全页三箱；门口姐姐接应及邀请后，P05 三箱才上桌、车空。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "数量和交接次序清楚。"
+    },
+    {
+      "question": "跨页能否确定完全同一门面和摆箱细节？",
+      "location": "P03 G4/P04 G1；P04 G3/P05 G3",
+      "observation": "前页两立一卧与本页后一前二的箱形摆法不同；P04 门面大玻璃深框，P05 近景更像青绿实板。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "不改变侧门、楼梯低端和三箱交接的阅读。"
+    }
+  ],
+  "issues": [
+    {
+      "question": "G3 朋友是在推车，而不是背手拖车吗？",
+      "location": "G3 手 x260–350,y1190–1235；车 x230–430,y1250–1515",
+      "observation": "朋友背对画者朝门，双手背在身后握杆，车和三箱落在她身后；G4 才见手和车在身前或侧前。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者会理解成拉车而非朝侧门推车，不能用下一格手位抵消。",
+      "issue_id": "READER-20261201-DS20261126-10-P04-2"
+    },
+    {
+      "question": "跨页能否确定完全同一门面和摆箱细节？",
+      "location": "P03 G4/P04 G1；P04 G3/P05 G3",
+      "observation": "前页两立一卧与本页后一前二的箱形摆法不同；P04 门面大玻璃深框，P05 近景更像青绿实板。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "不改变侧门、楼梯低端和三箱交接的阅读。"
+    }
+  ],
+  "issue_ids": [
+    "READER-20261201-DS20261126-10-P04-2"
+  ],
+  "prompt_issue_results": {
+    "READER-20261201-DS20261126-10-P04": {
+      "location": "G3 x20–460,y940–1510；G4 x730–1010,y1400–1533；P05 G3",
+      "observation": "G3 左后楼梯向上，车与右侧绿棚门之间是连续平巷；G4 窄轨处没有再上阶。P05 反向视角保持同一低端。",
+      "result": "resolved"
+    }
+  },
+  "outcome": "fail",
+  "release_eligible": false,
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P04/第08次_v008即时独立复审.json",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P04/第08次_v008即时独立复审.json#creation"
+}
