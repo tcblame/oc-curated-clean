@@ -1,0 +1,40 @@
+{
+  "scope": "使用固定清单副本调用真实 batch_gate；只在内存附加假设 R07，不改任何实际轮次、审核或修复",
+  "source_commit": "41c8b88f6e2ac02fa47e8a10b6d52816e9d46e83",
+  "manifest_blob": "5307cdbde7684050f24d77b5732603ae023ebc68",
+  "work_order_source_blob": "9f0568cfd5f47487d1d792b6a894ac92787ba42f",
+  "baseline_checker_blob": "87de08e74d97742c95b5a54eaa4fbac2ca1f5e93",
+  "unapplied_draft_blob": "b1c6a8b3309fef5c5b29b39489f26709aa3dd68e",
+  "real_remote_queue_receipt": "9331641036b391fddd9505b79fecaeb5a4e9915a",
+  "isolated_plan": {
+    "baseline_error_count": 0,
+    "draft_error_count": 0,
+    "baseline_input_versions": [
+      "v008",
+      "v007"
+    ],
+    "draft_input_versions": [
+      "v010",
+      "v010"
+    ],
+    "image_order": [
+      "DS20261126-06-P08",
+      "DS20261126-10-P03"
+    ]
+  },
+  "isolated_prospective_review": {
+    "errors": [
+      "DS20261126-06-P08: 未衔接上一单图轮次的真实输出",
+      "DS20261126-08-P02: 未衔接上一单图轮次的真实输出",
+      "DS20261126-08-P10: 未衔接上一单图轮次的真实输出",
+      "DS20261126-10-P03: 未衔接上一单图轮次的真实输出",
+      "DS20261126-10-P04: 未衔接上一单图轮次的真实输出"
+    ]
+  },
+  "disposition": "仅上线规划草案不足以恢复执行。需核对允许原样续接的场景并验证新轮真实审核入口：同批、与封账阻塞成员及现候选精确一致，无后继实际修复时不虚填上一轮凭据；当前版新独立完整实读、时序、预算与提交门槛保持。P05 的真实次日新方案另按其校验恢复条件。W08 正式暂存不在本实验范围。",
+  "production_checker_changed": false,
+  "production_manifest_changed": false,
+  "actual_R07_opened": false,
+  "imagegen_started": 0,
+  "image_released": 0
+}
