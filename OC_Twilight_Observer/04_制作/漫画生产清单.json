@@ -186257,6 +186257,184 @@
             "observation": "P09 后 P10 完整图，读取 13:24:55.897–56.887Z；TaskSpec 13:25:26.322Z，随后 SHA 核验 13:25:29.612Z。"
           },
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第01轮独立审核.json"
+        },
+        {
+          "image_id": "DS20261126-08-P10",
+          "image_version": "v008",
+          "image_sha256": "bee48004b00a7c5ce95bcbb20e936b5e3566ae52f7078500bcd6deb3d31ec04d",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 2,
+          "reviewer": "/root/reader_p10_v008_r01_immediate",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/reader_p10_v008_r01_immediate",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第08次_v008即时独立复审.json#creation",
+          "creation": {
+            "tool": "collaboration.spawn_agent",
+            "fork_turns": "none",
+            "tool_return": {
+              "task_name": "/root/reader_p10_v008_r01_immediate"
+            },
+            "native_context_id": null,
+            "kb_hints": "none",
+            "previous_reports_supplied": false
+          },
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": true,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-12-02T06:57:10.098Z",
+          "reviewed_at": "2026-12-02T06:58:39.640Z",
+          "reviewed_at_basis": "报告已实际回到父任务后的 UTC 观察上界，不估填子任务报告发出时刻",
+          "read_receipt": {
+            "tool": "functions.exec → tools.view_image",
+            "before_utc": "2026-12-02T06:57:08.243Z",
+            "before_chunk": "3cb7fd",
+            "after_utc": "2026-12-02T06:57:13.743Z",
+            "after_chunk": "f08f7b",
+            "tool_opened_at": "2026-12-02T06:57:10.098Z",
+            "tool_returned_at": "2026-12-02T06:57:11.267Z",
+            "wall_time_seconds": 1.2,
+            "image": {
+              "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-08-P10_v008_模型原图.png",
+              "version": "v008",
+              "bytes": 2445357,
+              "git_blob": "944edd07fcca518e5c0fece6c4cab8ef99fb0483",
+              "sha256": "bee48004b00a7c5ce95bcbb20e936b5e3566ae52f7078500bcd6deb3d31ec04d",
+              "dimensions": [
+                1024,
+                1536
+              ]
+            },
+            "neighbor": {
+              "version": "P09 v005",
+              "blob": "306b2632d20c32be78149caa94798136cbd2db88",
+              "tool": "view_image",
+              "wall_time_seconds": 1.1
+            },
+            "acceptance": {
+              "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
+              "git_blob": "21aa0f1f486ed013b4346db64ebe601b9520b9b8",
+              "page": 10
+            },
+            "only_actual_pixels_and_acceptance_used": true
+          },
+          "review_scope": "full_image",
+          "focus": "continuity_regression",
+          "policy_version": "reader-impact-v1",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "observations": [
+            "首眼读出隔玻璃用双人小群，G2拇指退出文字区，错字显示；G3 的朋友在同桌近侧，G4 又蹲在门外花盆边。",
+            "G1 有咬口包子，屏内右起首与左行回复可读；G2 仍为 08:42 并在同一气泡连续读原句；G3 屏内右「生活感。」左下「滚。」各一次；G4 隔门交换视线微笑、无字、早餐未吃完，手机不可见。"
+          ],
+          "challenge_checks": [
+            {
+              "question": "G1/G3 文字是否是现场对白或在屏外重复？",
+              "location": "G1 左上、G3 左下",
+              "observation": "群消息都渲染在同一手机屏内，右未央、左短发朋友，无屏外对应句。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "没有声源歧义。",
+              "issue_id": "READER-20261201-DS20261126-08-P10"
+            },
+            {
+              "question": "G2 错字是否来自另一条消息？",
+              "location": "G2 右上",
+              "observation": "拇指移开，右栏同一条消息三行读出「昨天那段我听了三扁，真挺好，你以后少端着点。」",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "错字揭晓是同一条消息。",
+              "issue_id": "READER-20261201-DS20261126-08-P10-2"
+            },
+            {
+              "question": "G3 紫发朋友是否仅透过玻璃或是反光？",
+              "location": "G3 左下右侧前景→G4 右下",
+              "observation": "同一紫短发、蓝卫衣朋友直接占餐桌近侧，窗在身后、没有玻璃隔挡；G4 又在外面蹲花盆旁。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "她无过门动作却在室内和阳台之间跳位，隔门交流的因果破坏。",
+              "issue_id": "READER-20261201-DS20261126-08-P10-3"
+            },
+            {
+              "question": "G4 是否看得出手机暗下？",
+              "location": "G4 右下终格",
+              "observation": "有早餐、手、玻璃门及花盆，无可见手机。",
+              "result": "uncertain",
+              "severity": "blocking",
+              "reader_impact": "无法从画面确认收起发消息的动作落点。",
+              "issue_id": "READER-20261201-DS20261126-08-P10-4"
+            },
+            {
+              "question": "身份、衣着与身体动作是否连续？",
+              "location": "P09 正面→P10 四格，尤其 G3 白领红结",
+              "observation": "未央星饰、黑马尾和朋友浅蓝卫衣、灰紫短发可认，未见明显手部硬伤；G3 未央多出白领红结，相邻页浅色圆领。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "细节变化不妨碍认人。"
+            }
+          ],
+          "issues": [
+            {
+              "question": "G3 紫发朋友是否仅透过玻璃或是反光？",
+              "location": "G3 左下右侧前景→G4 右下",
+              "observation": "同一紫短发、蓝卫衣朋友直接占餐桌近侧，窗在身后、没有玻璃隔挡；G4 又在外面蹲花盆旁。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "她无过门动作却在室内和阳台之间跳位，隔门交流的因果破坏。",
+              "issue_id": "READER-20261201-DS20261126-08-P10-3"
+            },
+            {
+              "question": "G4 是否看得出手机暗下？",
+              "location": "G4 右下终格",
+              "observation": "有早餐、手、玻璃门及花盆，无可见手机。",
+              "result": "uncertain",
+              "severity": "blocking",
+              "reader_impact": "无法从画面确认收起发消息的动作落点。",
+              "issue_id": "READER-20261201-DS20261126-08-P10-4"
+            },
+            {
+              "question": "身份、衣着与身体动作是否连续？",
+              "location": "P09 正面→P10 四格，尤其 G3 白领红结",
+              "observation": "未央星饰、黑马尾和朋友浅蓝卫衣、灰紫短发可认，未见明显手部硬伤；G3 未央多出白领红结，相邻页浅色圆领。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "细节变化不妨碍认人。"
+            }
+          ],
+          "issue_ids": [
+            "READER-20261201-DS20261126-08-P10-3",
+            "READER-20261201-DS20261126-08-P10-4"
+          ],
+          "prompt_issue_results": {
+            "READER-20261201-DS20261126-08-P10": {
+              "location": "G1 左上、G3 左下",
+              "observation": "群消息都渲染在同一手机屏内，右未央、左短发朋友，无屏外对应句。",
+              "result": "resolved"
+            },
+            "READER-20261201-DS20261126-08-P10-2": {
+              "location": "G2 右上",
+              "observation": "拇指移开，右栏同一条消息三行读出「昨天那段我听了三扁，真挺好，你以后少端着点。」",
+              "result": "resolved"
+            },
+            "READER-20261201-DS20261126-08-P10-3": {
+              "location": "G3 左下右侧前景→G4 右下",
+              "observation": "同一紫短发、蓝卫衣朋友直接占餐桌近侧，窗在身后、没有玻璃隔挡；G4 又在外面蹲花盆旁。",
+              "result": "still_present"
+            }
+          },
+          "outcome": "fail",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第08次_v008即时独立复审.json",
+          "release_eligible": false
         }
       ],
       "dot_repairs": [
@@ -186506,6 +186684,31 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/第03轮/DS20261126-08-P10.json#recorded_no_pixel_action",
           "reason": "本轮真实完整通过，未改图",
           "addressed_issue_ids": []
+        },
+        {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
+          "batch_round_id": "READER-20261201-SEVEN-R01",
+          "round": 1,
+          "image_id": "DS20261126-08-P10",
+          "action": "repaired",
+          "target": "image",
+          "input_version": "v007",
+          "input_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
+          "output_version": "v008",
+          "output_sha256": "bee48004b00a7c5ce95bcbb20e936b5e3566ae52f7078500bcd6deb3d31ec04d",
+          "started_at": "2026-12-02T06:54:32.021Z",
+          "completed_at": "2026-12-02T06:56:26.747Z",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第01轮独立审核.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第08次_实际终态与工作原图.json",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第08次_实际终态与工作原图.json",
+          "prompt_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/制作素材/20261201_通读返修/P10_拟发全文.txt",
+          "budget_id": "DS20261126-08-P10",
+          "addressed_issue_ids": [
+            "READER-20261201-DS20261126-08-P10",
+            "READER-20261201-DS20261126-08-P10-2",
+            "READER-20261201-DS20261126-08-P10-3"
+          ]
         }
       ],
       "next_action": "按READER-20261201-SEVEN从v007及所列邻页实读，核对群聊收尾，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。",
@@ -187153,6 +187356,26 @@
         "default_tool": "builtin_imagegen",
         "request_fact_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用事实.jsonl",
         "blocked_until_actual_read": true
+      },
+      "work_order_candidate": {
+        "version": "v008",
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-08-P10_v008_模型原图.png",
+        "bridge_id": "ds20261126_08_p10_v008",
+        "git_blob": "944edd07fcca518e5c0fece6c4cab8ef99fb0483",
+        "sha256": "bee48004b00a7c5ce95bcbb20e936b5e3566ae52f7078500bcd6deb3d31ec04d",
+        "bytes": 2445357,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review_state": "即时复审失败，待本轮整批处置",
+        "release_eligible": false,
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第08次_实际终态与工作原图.json",
+        "independent_first_rereview": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第08次_v008即时独立复审.json",
+          "outcome": "fail",
+          "formal_count_applied": false
+        }
       }
     },
     {
@@ -359366,6 +359589,26 @@
       "resolutions": {},
       "prompt_problem_key": "continuity:第3格右下短发朋友:3",
       "continuing_issue_id": "DS20261126-08-P10-TAKEOVER-v007-R06-03"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-08-P10-4",
+      "source": "reader_work_order",
+      "image_ids": [
+        "DS20261126-08-P10"
+      ],
+      "story_id": "DS20261126-08",
+      "version": "v008",
+      "verified_sha256": "bee48004b00a7c5ce95bcbb20e936b5e3566ae52f7078500bcd6deb3d31ec04d",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "location": "G4 右下终格",
+      "observation": "有早餐、手、玻璃门及花盆，无可见手机。",
+      "reader_impact": "无法从画面确认收起发消息的动作落点。",
+      "first_read_question": "G4 是否看得出手机暗下？",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/第08次_v008即时独立复审.json",
+      "status": "open",
+      "resolutions": {},
+      "prompt_problem_key": "continuity:G4暗屏收束:1"
     }
   ],
   "handoffs": [
