@@ -1,0 +1,273 @@
+{
+  "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
+  "batch_round_id": "READER-20261201-SEVEN-R01",
+  "round": 2,
+  "review_phase": "batch_rereview",
+  "image_id": "DS20261126-05-P05",
+  "image_version": "v009",
+  "image_sha256": "c192f1766dc5fb7c0f986838ebfc2ce4f46f17abc69a38b63e0f1afa748e4fd4",
+  "reviewer": "/root/formal_r01_laundry05",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/formal_r01_laundry05",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第02轮_整批正式独立复审.json#creation",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-12-02T10:47:39Z",
+  "opened_at_basis": "实图返回的UTC上界；精确开图时刻仍为null",
+  "reviewed_at": "2026-12-02T10:47:51Z",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-05-P05/第02轮_整批正式独立复审.json",
+  "policy_version": "reader-impact-v1",
+  "observations": [
+    "周韵左坐，低黑马尾、浅藕外套、灰蓝裤、浅袜黑鞋，举橘瓣；未央中坐，星饰高马尾、米白开衫、藏蓝裤、白袜深灰鞋；短发友右站，灰紫短波波、灰绿卫衣、深灰裤、白袜浅灰鞋，双手护住有衣物的奶白篮并回头。未见阻断性肢体错误。两句对白逐字匹配，尾巴与顺序清楚。",
+    "未央和朋友左右蹲，未央两指分别朝两篮，朋友皱眉抱臂；粉边手机在左下脚边，不能仅凭颜色确定归属。背景筒门闭；近处蓝灰篮无可见衣物，但无法看到被近侧篮壁挡住的完整底。右奶白篮口有灰白蓝衣。三句逐字匹配，尾巴分别指未央、短发友、未央，按纵向层次可读。",
+    "未央低肩护头，朋友右手在机顶钳起橘色弯形物，筒门闭且内有衣物。曲线提示快速动作但无法读实规定的抛掷及掠耳轨迹；弯形物白边和亮橙内部更像橘瓣，不能肯定是皮。唯一气泡归属朋友，字形无法确认逐字为‘啧’。",
+    "短发友转门口，手机在手、奶白篮挎在手臂，垃圾桶内见一点橘色；未央留在显示 27:00 的闭门机器旁，持无可见衣物的蓝灰篮。两句逐字匹配，朋友气泡位置较高且右尾归朋友，未央接话左尾归未央；初看可以先扫到左边，但上下层级和问答因果能解消。",
+    "P04 先将短发友湿衣收进奶白篮，再由未央启动快洗；P05 两篮角色未互换，近机 G3/G4 封闭并装衣；P06 的 26:42 到 26:18 延续 P05 27:00。P04 橙色斜挎包可见在未央身上，P05 不见相同的包或交接，P06 出现短发友的橙色斜挎袋，但包型看起来不尽相同，不能据颜色判定同一物件换主。"
+  ],
+  "outcome": "fail",
+  "issue_ids": [
+    "READER-20261201-DS20261126-05-P05-2"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "question": "G2 看似空篮是否真的露出完整底部？",
+      "location": "G2 蓝灰篮篮口与近侧前壁",
+      "observation": "能看到上缘、对侧内壁及孔列；正面下部凹面在篮口轮廓以下，是朝向读者的外壁区域。完整篮底没有清楚可见。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "虽未露完整空底，但盲读确认为无衣，承接已投衣。"
+    },
+    {
+      "question": "奶白篮里的衣物有没有误读成未央的，或滚筒里又混回短发友衣物？",
+      "location": "P04 G2/G3 -> P05 G1/G2/G3/G4 -> P06 G1",
+      "observation": "P04先收短发友衣物再启动未央新一轮，P05 衣物分别在短发友奶白篮和关闭的滚筒；蓝篮无可见衣物。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "两篮和滚筒没有换主、混洗。"
+    },
+    {
+      "question": "G3 能否从动作线确定右手抛出皮、掠过朋友耳边？",
+      "location": "G3 右手、两人头部之间、机顶",
+      "observation": "接触点表现拾取落物，曲线在人物间但未清晰连接发出点或短发友耳部；橘色物外观近橘瓣。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "可读躲闪，但读者无法认出抛来的是橘皮，也无法把同一片皮跟到下一格垃圾桶。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-2"
+    },
+    {
+      "question": "G3 单字是否可无歧义确认为指定‘啧’？",
+      "location": "G3 短发友小气泡",
+      "observation": "口旁清楚，右部近似‘喷’但无法可靠确认，不能给逐字通过。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "仅一字字形存疑，不据此另判阻断。"
+    },
+    {
+      "question": "G4 对白位置有没有实质倒读？",
+      "location": "G4 顶部两泡",
+      "observation": "右泡更高，提出看着，左泡追问看什么，两个尾巴分别落向正确角色。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "上下层级和问答因果足以分出读序。"
+    }
+  ],
+  "issues": [
+    {
+      "question": "G2 看似空篮是否真的露出完整底部？",
+      "location": "G2 蓝灰篮篮口与近侧前壁",
+      "observation": "能看到上缘、对侧内壁及孔列；正面下部凹面在篮口轮廓以下，是朝向读者的外壁区域。完整篮底没有清楚可见。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "虽未露完整空底，但盲读确认为无衣，承接已投衣。"
+    },
+    {
+      "question": "G3 能否从动作线确定右手抛出皮、掠过朋友耳边？",
+      "location": "G3 右手、两人头部之间、机顶",
+      "observation": "接触点表现拾取落物，曲线在人物间但未清晰连接发出点或短发友耳部；橘色物外观近橘瓣。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "可读躲闪，但读者无法认出抛来的是橘皮，也无法把同一片皮跟到下一格垃圾桶。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-2"
+    },
+    {
+      "question": "G3 单字是否可无歧义确认为指定‘啧’？",
+      "location": "G3 短发友小气泡",
+      "observation": "口旁清楚，右部近似‘喷’但无法可靠确认，不能给逐字通过。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "仅一字字形存疑，不据此另判阻断。"
+    }
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "prompt_issue_results": {
+    "READER-20261201-DS20261126-05-P05": {
+      "result": "resolved",
+      "observation": "蓝灰篮无可见衣物；与P04投衣和P06仍快洗连续。",
+      "location": "本页及已核验邻页"
+    }
+  },
+  "read_receipt": {
+    "tool": "functions.exec → tools.view_image",
+    "exact_opened_at": null,
+    "before_utc": "2026-12-02T10:47:32Z",
+    "after_utc": "2026-12-02T10:47:39Z"
+  },
+  "creation": {
+    "tool": "collaboration.spawn_agent",
+    "fork_turns": "none",
+    "tool_return": {
+      "task_name": "/root/formal_r01_laundry05"
+    },
+    "native_context_id": null,
+    "kb_hints": "none",
+    "previous_reports_supplied": false
+  },
+  "input_manifest": {
+    "images": [
+      {
+        "id": "ds20261126_05_p05_v009",
+        "blob": "91bba0a28537b2d5cfc904d51c17030a1d45465c",
+        "sha": "c192f1766dc5fb7c0f986838ebfc2ce4f46f17abc69a38b63e0f1afa748e4fd4",
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-05-P05_v009_模型原图.png",
+        "bytes": 2714559
+      },
+      {
+        "id": "ds20261126_05_p04_v008",
+        "blob": "38a910dd1bb91d0f5bd46577a75f8ed8aaf843f3",
+        "sha": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P04_v008_阅读审核.png",
+        "bytes": 2642290
+      },
+      {
+        "id": "ds20261126_05_p06_v011",
+        "blob": "05d28c6b6224e2911a325df4a429a1c96682c8d1",
+        "sha": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P06_v011_阅读审核.png",
+        "bytes": 2340600
+      }
+    ],
+    "acceptance": {
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
+      "git_blob": "3c867b81be1e37069249fcff25369bfdd6ca2626",
+      "page": 5
+    },
+    "supplied_no_kb_guard": "仅打开当前原图、必要邻页与逐字验收；不主动检索KB、记忆、父对话、旧审图、提示词、其他文件或网络；自动注入不用作证据。"
+  },
+  "worker_report": {
+    "target": "DS20261126-05-P05 v009",
+    "actual_reader": "/root/formal_r01_laundry05",
+    "context_id": null,
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": null,
+    "context_note": "独立子代理；自动注入上下文未作为证据。未主动读取旧审核、KB、记忆、提示词或外部资料。平台未提供可审计的上下文 ID。",
+    "opened_at": null,
+    "opened_at_evidence": {
+      "clock_before": "2026-12-02T10:47:32Z",
+      "clock_after": "2026-12-02T10:47:39Z",
+      "bound": "实图返回于两次实时取时之间；工具未给精确打开时点。",
+      "target_receipt": "functions.exec -> tools.view_image；返回原图，执行墙钟耗时 1.3 秒"
+    },
+    "reviewed_at": "2026-12-02T10:47:51Z",
+    "input_dir": "audit-inputs/",
+    "inputs": [
+      {
+        "file": "ds20261126_05_p04_v008.png",
+        "sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+        "actual_image_viewed": true,
+        "receipt": "tools.view_image 图像返回，1.2s"
+      },
+      {
+        "file": "ds20261126_05_p05_v009.png",
+        "sha256": "c192f1766dc5fb7c0f986838ebfc2ce4f46f17abc69a38b63e0f1afa748e4fd4",
+        "actual_image_viewed": true,
+        "receipt": "tools.view_image 图像返回，1.3s，实时 UTC 边界见上"
+      },
+      {
+        "file": "ds20261126_05_p06_v011.png",
+        "sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+        "actual_image_viewed": true,
+        "receipt": "tools.view_image 图像返回，0.7s"
+      },
+      {
+        "file": "DS20261126-05-P05_acceptance.json",
+        "sha256": "29dc3f7c3cd4b58aeacc1b7d35c3fbdad5d6d2e27007984904175be4203f3fd5",
+        "receipt": "tools.exec_command chunk 5c3eb1，exit 0，实图盲读后打开"
+      }
+    ],
+    "review_scope": "full_image",
+    "checked_categories": [
+      "identity_outfit",
+      "anatomy_position",
+      "exact_text",
+      "balloons_reading",
+      "continuity_regression"
+    ],
+    "decision_basis": "current_image_and_acceptance",
+    "prior_verdict_used_as_evidence": false,
+    "observations": {
+      "G1": "周韵左坐，低黑马尾、浅藕外套、灰蓝裤、浅袜黑鞋，举橘瓣；未央中坐，星饰高马尾、米白开衫、藏蓝裤、白袜深灰鞋；短发友右站，灰紫短波波、灰绿卫衣、深灰裤、白袜浅灰鞋，双手护住有衣物的奶白篮并回头。未见阻断性肢体错误。两句对白逐字匹配，尾巴与顺序清楚。",
+      "G2": "未央和朋友左右蹲，未央两指分别朝两篮，朋友皱眉抱臂；粉边手机在左下脚边，不能仅凭颜色确定归属。背景筒门闭；近处蓝灰篮无可见衣物，但无法看到被近侧篮壁挡住的完整底。右奶白篮口有灰白蓝衣。三句逐字匹配，尾巴分别指未央、短发友、未央，按纵向层次可读。",
+      "G3": "未央低肩护头，朋友右手在机顶钳起橘色弯形物，筒门闭且内有衣物。曲线提示快速动作但无法读实规定的抛掷及掠耳轨迹；弯形物白边和亮橙内部更像橘瓣，不能肯定是皮。唯一气泡归属朋友，字形无法确认逐字为‘啧’。",
+      "G4": "短发友转门口，手机在手、奶白篮挎在手臂，垃圾桶内见一点橘色；未央留在显示 27:00 的闭门机器旁，持无可见衣物的蓝灰篮。两句逐字匹配，朋友气泡位置较高且右尾归朋友，未央接话左尾归未央；初看可以先扫到左边，但上下层级和问答因果能解消。",
+      "cross_page": "P04 先将短发友湿衣收进奶白篮，再由未央启动快洗；P05 两篮角色未互换，近机 G3/G4 封闭并装衣；P06 的 26:42 到 26:18 延续 P05 27:00。P04 橙色斜挎包可见在未央身上，P05 不见相同的包或交接，P06 出现短发友的橙色斜挎袋，但包型看起来不尽相同，不能据颜色判定同一物件换主。"
+    },
+    "challenge_checks": [
+      {
+        "question": "G2 看似空篮是否真的露出完整底部？",
+        "location": "G2 蓝灰篮篮口与近侧前壁",
+        "observation": "能看到上缘、对侧内壁及孔列；正面下部凹面在篮口轮廓以下，是朝向读者的外壁区域。完整篮底没有清楚可见。",
+        "result": "不满足显式验收"
+      },
+      {
+        "question": "奶白篮里的衣物有没有误读成未央的，或滚筒里又混回短发友衣物？",
+        "location": "P04 G2/G3 -> P05 G1/G2/G3/G4 -> P06 G1",
+        "observation": "P04先收短发友衣物再启动未央新一轮，P05 衣物分别在短发友奶白篮和关闭的滚筒；蓝篮无可见衣物。",
+        "result": "没有支持混洗或交换篮子的视觉反证"
+      },
+      {
+        "question": "G3 能否从动作线确定右手抛出皮、掠过朋友耳边？",
+        "location": "G3 右手、两人头部之间、机顶",
+        "observation": "接触点表现拾取落物，曲线在人物间但未清晰连接发出点或短发友耳部；橘色物外观近橘瓣。",
+        "result": "可读拾取与躲闪，未证实指定完整动作"
+      },
+      {
+        "question": "G3 单字是否可无歧义确认为指定‘啧’？",
+        "location": "G3 短发友小气泡",
+        "observation": "口旁清楚，右部近似‘喷’但无法可靠确认，不能给逐字通过。",
+        "result": "uncertain"
+      },
+      {
+        "question": "G4 对白位置有没有实质倒读？",
+        "location": "G4 顶部两泡",
+        "observation": "右泡更高，提出看着，左泡追问看什么，两个尾巴分别落向正确角色。",
+        "result": "可恢复指定顺序"
+      }
+    ],
+    "outcome": "fail",
+    "blocking": [
+      "G2 未画出可明确检验的蓝灰篮完整空底，违反该格明确视觉要求；不等于画出了衣服。",
+      "G3 指定的橘皮抛掷掠耳动线未清楚成立，只读得出躲闪与拾取。"
+    ],
+    "advisory": [
+      "G3 ‘啧’字形待重新核实，当前不以单字不确定作为独立阻断。",
+      "橙色斜挎包／袋跨页没有明确承接，但未证实为同一件道具换主。",
+      "三人可凭实图与验收中的服装和发型识别；源身份参考未获准打开，未作独立像素锚比对。"
+    ]
+  },
+  "worker_spec_outcome": "fail"
+}
