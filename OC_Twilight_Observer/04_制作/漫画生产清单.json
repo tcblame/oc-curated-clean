@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T20:54:14+08:00",
+  "updated_at": "2026-12-02T13:21:18.948952+08:00",
   "policy_path": "OC_Twilight_Observer/04_制作/日更漫画制作与审核.md",
   "repository": {
     "name": "tcblame/oc-curated",
@@ -11,20 +11,22 @@
   "schedule": {
     "timezone": "Asia/Shanghai",
     "stories": {
-      "time": null,
+      "time": "20:00",
       "count": 10,
-      "status": "PAUSED",
+      "status": "ACTIVE",
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-stories/automation.toml",
       "first_run_verified": false,
       "previous_independent_time": "20:00",
-      "trigger": null,
-      "orchestrator_config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-review/automation.toml",
+      "trigger": "daily_DS_story_and_task_supply_independent_of_previous_batch_final",
+      "orchestrator_config_path": null,
       "previous_observed_task_row": "未央每日十篇故事与分镜今天 20时每天 20:00",
       "previous_runtime_registration_verified": true,
-      "receipt_path": "OC_Twilight_Observer/04_制作/日志/Dot五轮后提交与复核后写作配置核验_20261125.json",
-      "runtime_registration_verified": false,
+      "receipt_path": "OC_Twilight_Observer/04_制作/日志/20261202_Dot独立生产/每日DS任务配置回执.json",
+      "runtime_registration_verified": true,
       "configuration_readback_verified": true,
-      "previous_trigger": "all_active_batch_stories_pass_final"
+      "previous_trigger": "all_active_batch_stories_pass_final",
+      "name": "未央每日DS故事与任务",
+      "next_run_local": "2026-12-02T20:00:00+08:00"
     },
     "main_review": {
       "time": "09:00",
@@ -46,8 +48,8 @@
       "runtime_registration_verified": true,
       "configuration_readback_verified": true,
       "name": "未央漫画巡检与Dot催办",
-      "latest_scope": "用户限定原Dot任务只生图、审核迭代和提交；额外主巡检暂停。",
-      "latest_update_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/本轮预检.json",
+      "latest_scope": "2026-12-02 用户确认不再承担后续生产接力；Dot自主完成。",
+      "latest_update_evidence": "OC_Twilight_Observer/04_制作/日志/20261202_Dot独立生产/实施记录.md",
       "policy_before_20261201_prompt_first": {
         "name": "未央复核后十篇故事与4K",
         "coverage": "all_previous_day_and_older_unresolved",
@@ -3725,13 +3727,30 @@
         "verification_path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/P08实发交付主Agent核对.json"
       },
       "task_document": "OC_Twilight_Observer/04_制作/Dot生图任务清单.md",
-      "task_scope": "generate_review_iterate_commit_only",
+      "task_scope": [
+        "storyboard",
+        "references",
+        "imagegen",
+        "independent_review",
+        "repair",
+        "next_day_description_iteration",
+        "later_independent_review",
+        "publication"
+      ],
       "previous_user_handoff": {
         "handoff_id": "WEIYANG-20261126-DOT-RESUME-20261201",
         "state": "actual_dot_p08_generated_pending_final_review_and_p07_file_delivery",
         "path": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot恢复交接.json",
         "continue_with": "DS20261126-01-P08",
         "do_not_duplicate": "DS20261126-01-P07-v018"
+      },
+      "independent_workflow": {
+        "policy": "dot-independent-v1",
+        "instructions": "OC_Twilight_Observer/04_制作/Dot独立生产操作.md",
+        "gate_execution": "private_repository_GitHub_Actions",
+        "receipt_branch": "codex/dot-runtime",
+        "no_codex_relay": true,
+        "runtime_verified": false
       }
     }
   },
@@ -360901,23 +360920,22 @@
   },
   "daily_production_policy": {
     "sequence": [
-      "plan_all_batch_images",
+      "daily_DS_ten_stories_and_task_queue",
+      "Dot_plan_storyboards_and_references",
       "generate_all_available_initials",
       "review_all_due",
       "repair_all_failed_once",
       "rereview_all_due",
       "submit_all_eligible_at_round_end",
-      "daily_dot_run_audit_and_prompt_followup",
-      "later_main_review",
-      "main_iterate_abandoned_presentation_descriptions",
+      "Dot_iterate_abandoned_descriptions_next_day",
+      "Dot_schedule_independent_later_review",
       "eligible_true_4k",
       "all_active_batch_stories_pass_final",
-      "DS_ten_stories",
-      "main_storyboards_text_git"
+      "Dot_publish_gallery_and_verify_remote"
     ],
-    "main_review_schedule": "09:00 Asia/Shanghai",
+    "main_review_schedule": null,
     "story_count": 10,
-    "standalone_story_schedule_enabled": false,
+    "standalone_story_schedule_enabled": true,
     "cycle_registry": "daily_cycles",
     "idempotency_key": "Asia/Shanghai date + cycle_id",
     "review_may_finish_with_recorded_rework": true,
@@ -360938,7 +360956,7 @@
         "git_commits"
       ],
       "prompt_followup": "fix_confirmed_instruction_cause_then_verify_next_comparable_natural_run",
-      "main_review_reader": "one_fresh_gpt-6-luna_max_per_daily_review"
+      "main_review_reader": "Dot_schedules_fresh_independent_reader_for_current_version"
     },
     "prompt_archive": {
       "effective_at": "2026-11-28T21:59:57+08:00",
@@ -360972,25 +360990,29 @@
       "effective_at": "2026-12-01T10:58:03.240903+08:00",
       "executor": "Dot",
       "tool": "builtin_imagegen",
-      "main_agent_role": "修订分镜与完整提示词，Git交接并复核证据",
+      "main_agent_role": "daily_DS_story_and_task_supply_only",
       "paid_api_only_when_explicitly_requested": true,
-      "source_record": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot恢复交接.json",
+      "source_record": "OC_Twilight_Observer/04_制作/日志/20261202_Dot独立生产/实施记录.md",
       "current_user_cost_observation_usd": 0.25,
-      "cost_observation_scope": "用户后台观察，未对总账或单张费用作排他核对。"
+      "cost_observation_scope": "用户后台观察，未对总账或单张费用作排他核对。",
+      "workflow_policy": "dot-independent-v1"
     },
     "dot_active_followup": {
       "effective_at": "2026-12-01T12:06:05.644627+08:00",
       "source": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/执行与复刻交付要求.md",
       "must_execute_available_authorized_work": true,
       "not_report_only": true,
-      "main_task_must_prompt_dot_when_idle_with_due_work": true,
+      "main_task_must_prompt_dot_when_idle_with_due_work": false,
       "desktop_message_authorization_source": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/用户本轮确认.txt",
       "only_existing_dot_conversation": true,
       "do_not_duplicate_inflight": true,
-      "runtime_state": "task_updates_and_message_pending_readback",
-      "latest_user_override": "2026-12-01：具体任务写Markdown；原定时任务只生图、审核迭代与提交；额外主巡检暂停；本轮配置结束停止桌面操作。",
-      "scheduled_main_followup": "PAUSED_by_latest_user_scope"
-    }
+      "runtime_state": "git_worker_deployment_pending",
+      "latest_user_override": "2026-12-02：每日仅DS供稿，原小时Dot独立分镜、生图、审核、返修、提交和发布，不再Codex接力。",
+      "scheduled_main_followup": "PAUSED"
+    },
+    "story_supply_schedule": "20:00 Asia/Shanghai",
+    "story_supply_requires_previous_final": false,
+    "story_task_queue": "OC_Twilight_Observer/04_制作/每日故事任务"
   },
   "daily_cycles": [
     {
@@ -363025,14 +363047,15 @@
   "presentation_iteration_policy": {
     "pending_state": "pending",
     "ready_state": "description_ready",
-    "ready_after": "next_Asia_Shanghai_calendar_day_with_actual_main_description_revision",
+    "ready_after": "next_Asia_Shanghai_calendar_day_with_actual_dot_description_revision",
     "new_batch_bindings": [
       "description_source_revision",
       "description_iteration_evidence"
     ],
     "images_in_git_before_pass": false,
     "abandon_story_or_characters": false,
-    "reset_generation_budget": false
+    "reset_generation_budget": false,
+    "workflow_policy": "dot-independent-v1"
   },
   "hourly_progress_reports": [
     {
@@ -363748,5 +363771,17 @@
       "priority": "实发提示词和使用文件完整可回取，Dot实际接续。",
       "source": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/用户本轮确认.txt"
     }
-  ]
+  ],
+  "workflow_policy": {
+    "version": "dot-independent-v1",
+    "effective_date": "2026-12-02",
+    "authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261202_Dot独立生产/实施记录.md",
+    "repository_visibility": "private",
+    "daily_owner": "DS_text_tasks_only",
+    "production_owner": "Dot",
+    "codex_production_relay_required": false,
+    "git_worker_workflow": ".github/workflows/dot-git-worker.yml",
+    "publication_gate": "final",
+    "runtime_validation": "pending_original_dot_end_to_end"
+  }
 }
