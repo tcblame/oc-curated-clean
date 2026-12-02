@@ -4,7 +4,8 @@
 
 ## 分工和接续
 
-- 每天北京时间 20:00，原 `weiyang-daily-stories` 只调用 DS 产出十篇故事及制作任务，按日期只补缺口。日任务提交正文、DS 原始回执及 `每日故事任务/YYYY-MM-DD.json`；不等待前批 final，不拆视觉分镜、不审核图片。原 `weiyang-daily-review` 保持暂停。
+- 每天北京时间 09:00，原 `weiyang-daily-stories` 只调用 DS 产出十篇故事及制作任务，按日期只补缺口。日任务提交正文、DS 原始回执及 `每日故事任务/YYYY-MM-DD.json`；不等待前批 final，不拆视觉分镜、不审核图片。原 `weiyang-daily-review` 保持暂停。
+- Dot 原每小时任务自动唤醒，同次任务内连续推进审核、分析、返修和描述迭代；没有新供稿时也接续当前批，不等待每日09:00或Codex催办。仍遵守既有累计额度、返修上限和次日迭代规则。
 - Dot 先恢复当前活动批和真实在途，再读取每日故事任务。新故事依日期排队，接纳时登记原 `daily_cycles`、`stories` 和所需图片；不覆盖旧批、不重置任何已有 image_id 的额度。Dot 负责详细分镜、参考、提示词、内置 imagegen、独立读者、返修、次日描述迭代和正式发布。需要改 DS 原文时，写回同一每日任务的文字修订请求，由下次每日 DS 任务优先处理；其他可行工作继续。
 - 每个现行展示方案最多五次实际返修，同版至少三次独立完整通过；每 image_id 累计 20 次，旧请求、失败和在途均计入。`reader-impact-v1` 继续适用。当天用尽返修次数不换名重开，次日由 Dot 据真实失败修订表达。
 - Dot 新的描述迭代填写 `iterated_by: "dot"`、`workflow_policy: "dot-independent-v1"`。后续独立复核沿用历史字段名 `main_review`，填写 `reviewer: "dot"`、同一 workflow_policy、`reviewer_role: "independent_reviewer"`、真实 `actual_reader`、新 `context_id`/创建和实读凭据、`opened_at`/`reviewed_at`。读者须未参与本图本批审修，复核时间晚于该批最后审修，覆盖当前版和最新轮次。不得将 Dot 自己的粗看冒充独立复核；旧 main 记录原样保留。
