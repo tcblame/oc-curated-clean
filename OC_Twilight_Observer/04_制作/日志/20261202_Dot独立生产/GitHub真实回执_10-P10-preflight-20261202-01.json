@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "job_id": "10-P10-preflight-20261202-01",
+  "status": "failed",
+  "checked_commit": "a02f7861d64e706820e02268bb1d590249119969",
+  "requested_base": "91372c82209849b4e978b3e61749bbb7b78bde78",
+  "job_blob": "b2ea69ea4de39f0c4e1ad2569ee014492f86951d",
+  "request_commit": "dac9b1094ffb44631547c4811f9480be9fa45b07",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+        "--gate",
+        "batch",
+        "--step",
+        "repair",
+        "--image",
+        "DS20261126-08-P10",
+        "--work-order",
+        "READER-20261201-SEVEN"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "gate": "batch",
+        "stories": 13,
+        "images": 152,
+        "due_image_ids": [
+          "DS20261126-05-P03",
+          "DS20261126-05-P05",
+          "DS20261126-06-P08",
+          "DS20261126-08-P02",
+          "DS20261126-08-P10",
+          "DS20261126-10-P03",
+          "DS20261126-10-P04"
+        ],
+        "repair_image_ids": [
+          "DS20261126-05-P03",
+          "DS20261126-05-P05",
+          "DS20261126-08-P02",
+          "DS20261126-08-P10",
+          "DS20261126-10-P03",
+          "DS20261126-10-P04"
+        ],
+        "recheck_image_ids": [],
+        "submit_image_ids": [],
+        "work_order_id": "READER-20261201-SEVEN",
+        "errors": [],
+        "visual_quality_verified_by_this_tool": false
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+        "--gate",
+        "prompt-plan",
+        "--image",
+        "DS20261126-08-P10",
+        "--request",
+        "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/P10第08次拟发请求_未发送.json"
+      ],
+      "exit_code": 1,
+      "result": {
+        "ok": false,
+        "gate": "prompt-plan",
+        "stories": 13,
+        "images": 152,
+        "errors": [
+          "提示词核验待续：READER-20261201-DS20261126-08-P10 缺少前版实读问题、稳定问题键或改词原因"
+        ],
+        "visual_quality_verified_by_this_tool": false
+      }
+    }
+  ],
+  "production_commit": null,
+  "error": "prompt-plan 未通过",
+  "observed_at": "2026-12-02T05:50:05.333725Z",
+  "github_run_id": "46819691607",
+  "github_run_attempt": "1",
+  "github_run_url": "https://github.com/tcblame/oc-curated/actions/runs/46819691607/attempts/1",
+  "completed_at": "2026-12-02T05:50:18.571827Z"
+}
