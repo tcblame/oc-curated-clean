@@ -1,0 +1,149 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 4e11bc3b29f7e8f65a9fc3270da1443ffb63e1ed..2138e160f4a9b52c2572d2ce19957e63e8c8a16f 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -139564,6 +139564,29 @@
+           "status": "completed",
+           "presentation_status": "active",
+           "completed_at": "2026-11-30T09:42:46.347427+00:00"
++        },
++        {
++          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
++          "work_order_id": "READER-20261201-SEVEN",
++          "presentation_id": "DS20261126-05-P05-PRESENTATION-20261130A",
++          "image_id": "DS20261126-05-P05",
++          "budget_id": "DS20261126-05-P05",
++          "execution_mode": "batch_review_repair",
++          "policy_version": "reader-impact-v1",
++          "status": "abandoned",
++          "presentation_status": "abandoned",
++          "start_image_version": "v008",
++          "start_image_sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0",
++          "image_version": "v008",
++          "image_sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0",
++          "description_source_revision": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json#git-blob:3c867b81be1e37069249fcff25369bfdd6ca2626;page=5",
++          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
++          "opened_at": "2026-12-01T20:54:14+08:00",
++          "prior_actual_generation_rounds_in_same_presentation": 0,
++          "maximum_total_actual_generation_rounds": 5,
++          "remaining_actual_presentation_generations": 0,
++          "abandoned_at": "2026-12-02T12:25:58Z",
++          "presentation_actual_repairs_used": 5
+         }
+       ],
+       "policy_reassessment_lineage": {
+@@ -140055,6 +140078,49 @@
+           "issue_ids": [
+             "READER-20261201-DS20261126-05-P05"
+           ]
++        },
++        {
++          "status": "pending",
++          "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
++          "abandoned_at": "2026-12-02T12:25:58Z",
++          "abandoned_business_date": "2026-12-02",
++          "next_earliest_business_date": "2026-12-03",
++          "source_revision_before": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json#git-blob:3c867b81be1e37069249fcff25369bfdd6ca2626;page=5",
++          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/v013_拟发全文_未发送.txt#sha256:9a9c9166f3b4eb864c9452768582e8f13875e65ff1f463f7801046be92c8d3cb",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/第05次返修后停用_只读交接.json",
++          "issue_ids": [
++            "READER-20261201-DS20261126-05-P05-3"
++          ],
++          "unresolved_issue_ids": [
++            "READER-20261201-DS20261126-05-P05-3"
++          ],
++          "issue_evidence": [
++            {
++              "question": "G3 字是否就是验收指定的‘啧’，而非形近字？",
++              "location": "G3 主格机顶上方短发朋友的单字泡；按已显示的约1024×1536画面目测，泡身及尾约 x=227–299、y=971–1064（左上为原点，非像素级量测）",
++              "observation": "盲看先读为‘喷’，已在开验收前登记；左口旁，右部呈贲形，上方见横竖结构，不读为责。验收 source_quote_index 38 指定‘啧’。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "逐字条款要求「啧」；读者明确无法确认且可能读成「喷」，不可算逐字通过。其他剧情可读。",
++              "issue_id": "READER-20261201-DS20261126-05-P05-3"
++            }
++          ],
++          "failed_image_handoff": {
++            "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-05-P05_v013_模型原图.png",
++            "version": "v013",
++            "sha256": "583c702d848dbc04aa3e4ccf91719f1d19a601b868e869f7dbd8653de3bf3a1d",
++            "git_blob": "54a52e4789f62a9c9b400de59cb796d1112914d5",
++            "bytes": 2589391,
++            "dimensions": [
++              1024,
++              1536
++            ],
++            "archive_commit": "21d2033c18029805ca4024e50894fcdf197f7915",
++            "receipt": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/第13次_实际终态与工作原图.json",
++            "formal_review": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/第06轮_v013_正式独立复审.json",
++            "read_only": true,
++            "release_eligible": false
++          }
+         }
+       ],
+       "candidate_handoff_history": [
+@@ -140068,14 +140134,14 @@
+         }
+       ],
+       "presentation_iteration": {
+-        "status": "pending",
++        "status": "description_ready",
+         "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
+         "abandoned_at": "2026-12-02T12:25:58Z",
+         "abandoned_business_date": "2026-12-02",
+         "next_earliest_business_date": "2026-12-03",
+         "source_revision_before": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json#git-blob:3c867b81be1e37069249fcff25369bfdd6ca2626;page=5",
+         "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/v013_拟发全文_未发送.txt#sha256:9a9c9166f3b4eb864c9452768582e8f13875e65ff1f463f7801046be92c8d3cb",
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/第05次返修后停用_只读交接.json",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/P05_v003_次日视觉描述.json",
+         "issue_ids": [
+           "READER-20261201-DS20261126-05-P05-3"
+         ],
+@@ -140108,30 +140174,32 @@
+           "formal_review": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/第06轮_v013_正式独立复审.json",
+           "read_only": true,
+           "release_eligible": false
+-        }
++        },
++        "iterated_by": "dot",
++        "workflow_policy": "dot-independent-v1",
++        "iterated_at": "2026-12-02T16:45:46.743Z",
++        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/P05_v003_次日视觉描述.json#git-blob:6eef926cfc5e0dd32f94c345711c7d37a416fdc1;page=5"
+       },
+       "review_batch": {
+-        "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05",
++        "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05:20261203B",
+         "work_order_id": "READER-20261201-SEVEN",
+-        "presentation_id": "DS20261126-05-P05-PRESENTATION-20261130A",
++        "presentation_id": "DS20261126-05-P05-PRESENTATION-20261203B",
+         "image_id": "DS20261126-05-P05",
+         "budget_id": "DS20261126-05-P05",
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+-        "status": "abandoned",
+-        "presentation_status": "abandoned",
+-        "start_image_version": "v008",
+-        "start_image_sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0",
+-        "image_version": "v008",
+-        "image_sha256": "70829d829a18e7b91d606b8c5fa28e2207ead220b9c1e4f9f91530248dcdeae0",
+-        "description_source_revision": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json#git-blob:3c867b81be1e37069249fcff25369bfdd6ca2626;page=5",
+-        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+-        "opened_at": "2026-12-01T20:54:14+08:00",
++        "status": "pending_dot_review",
++        "presentation_status": "active",
++        "start_image_version": "v013",
++        "start_image_sha256": "583c702d848dbc04aa3e4ccf91719f1d19a601b868e869f7dbd8653de3bf3a1d",
++        "image_version": "v013",
++        "image_sha256": "583c702d848dbc04aa3e4ccf91719f1d19a601b868e869f7dbd8653de3bf3a1d",
++        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/P05_v003_次日视觉描述.json#git-blob:6eef926cfc5e0dd32f94c345711c7d37a416fdc1;page=5",
++        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/P05_v003_次日视觉描述.json",
++        "opened_at": "2026-12-02T16:45:46.743Z",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "maximum_total_actual_generation_rounds": 5,
+-        "remaining_actual_presentation_generations": 0,
+-        "abandoned_at": "2026-12-02T12:25:58Z",
+-        "presentation_actual_repairs_used": 5
++        "remaining_actual_presentation_generations": 5
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
