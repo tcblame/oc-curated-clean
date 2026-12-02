@@ -110,6 +110,35 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(self.process(), receipt)
         self.assertEqual(self.sha(worker.RUNTIME), previous)
 
+    def test_work_queue_reports_both_pages_through_local_worker(self):
+        from test_Dot本轮待办 import WakeQueueTests
+
+        fixture = WakeQueueTests()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        shutil.copyfile(TOOLS / "Dot本轮待办.py", self.root / worker.WORK_QUEUE)
+        for path in fixture.root.iterdir():
+            if path.is_file():
+                shutil.copyfile(path, self.root / path.name)
+        self.manifest.write_bytes(self.encode(fixture.data))
+        spec = {**self.request([]), "operation": "work_queue", "work_order": "reader", "round_id": "reader-1"}
+        self.submit(spec)
+        receipt = self.process()
+        self.assertEqual(receipt["status"], "passed", receipt)
+        result = receipt["checks"][0]["result"]
+        self.assertEqual([p["action"] for p in result["pages"]], ["full_review", "full_review"])
+        self.assertFalse(result["send_authorized"])
+        self.assertIsNone(receipt["production_commit"])
+
+    def test_new_phase_and_release_eligibility_cannot_reclassify_recorded_read(self):
+        old = self.seed_history()
+        for key, value in (("review_phase", "immediate"), ("release_eligible", False)):
+            with self.subTest(key=key):
+                new = copy.deepcopy(old)
+                new["images"][0]["dot_reviews"][0][key] = value
+                with self.assertRaisesRegex(ValueError, key):
+                    worker.protect_manifest_history(old, new)
+
     def test_published_base_page_passes_real_staged_before_4k_exists(self):
         import test_Dot候选发布 as publication
         import test_漫画生产清单 as production

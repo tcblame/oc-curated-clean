@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from 漫画生产清单 import main, staged_gate
-from 漫画提示词留档 import DOT_WORKFLOW_POLICY, FACT_NAME, MANIFEST_PATH, prompt_archive_gate
+from 漫画提示词留档 import DOT_WORKFLOW_POLICY, FACT_NAME, MANIFEST_PATH, following_review, prompt_archive_gate
 
 
 def digest(value):
@@ -20,6 +20,15 @@ def digest(value):
 
 
 class PromptArchiveTests(unittest.TestCase):
+    def test_issue_followup_uses_formal_review_when_both_reviews_share_the_round(self):
+        immediate = {"batch_id": "B", "round": 2, "outcome": "pass", "evidence": "immediate-read"}
+        formal = {"batch_id": "B", "round": 2, "outcome": "fail", "evidence": "formal-read"}
+        image = {"review_batch": {"batch_id": "B"}, "dot_reviews": [immediate, formal]}
+        fix = {"batch_id": "B", "round": 1}
+        self.assertEqual(following_review(image, fix, []), immediate)
+        self.assertIsNone(following_review(image, fix, [], require_formal=True))
+        self.assertEqual(following_review(image, fix, [formal], require_formal=True), formal)
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

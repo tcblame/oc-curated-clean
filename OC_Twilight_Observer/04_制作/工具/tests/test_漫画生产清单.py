@@ -1112,6 +1112,114 @@ class GateTests(unittest.TestCase):
     def order_gate(self, step, image=None):
         return gate.batch_gate(self.data, step, image, root=self.root, work_order="reader")
 
+    def test_immediate_history_and_formal_reread_share_a_slot_without_reusing_or_double_counting(self):
+        self.image_repair_in_round()
+        _, order, records = self.incremental_pair()
+        members = {}
+        wave = {"round_id": "reader-1", "opened_at": "2026-11-28T09:05:00+08:00", "members": members}
+        order["rounds"].append(wave)
+        for image in self.data["images"]:
+            iid = image["image_id"]
+            reads, fixes = records[iid]
+            first = reads[0]
+            members[iid] = {k: first[k] for k in ("batch_id", "round", "image_version", "image_sha256")}
+            fixes[0].update(budget_id=iid, started_at="2026-11-28T09:11:00+08:00",
+                            completed_at=f"2026-11-28T09:{12 if iid == 'page' else 18}:00+08:00")
+            when = f"2026-11-28T09:{13 if iid == 'page' else 19}:00+08:00"
+            immediate = dict(reads[1], release_eligible=False, outcome="fail", evidence=iid + "-immediate",
+                             opened_at=when, reviewed_at=when, **self.fresh_context(iid + "-immediate"))
+            image.update(dot_reviews=[first, immediate], dot_repairs=[fixes[0]])
+
+        errors, scope = self.order_gate("rereview", "page")
+        self.assertEqual(errors, [])
+        self.assertEqual(scope["pending_rereview_image_ids"], ["page"])
+        self.assertEqual(scope["recorded_rereviews"]["second"]["outcome"], "fail")
+        self.assertTrue(self.order_gate("submit")[0])
+        second = self.data["images"][1]
+        second["dot_reviews"][-1]["review_phase"] = "immediate"
+        self.assertEqual(self.order_gate("rereview")[1]["pending_rereview_image_ids"], ["page", "second"])
+        del second["dot_reviews"][-1]["review_phase"]
+        second["dot_reviews"][-1]["outcome"] = "pass"
+        self.assertEqual(self.order_gate("rereview")[1]["pending_rereview_image_ids"], ["page", "second"])
+        original = copy.deepcopy(self.image["dot_reviews"])
+        for image in self.data["images"]:
+            read = records[image["image_id"]][0][1]
+            read["review_phase"] = "batch_rereview"
+            image["dot_reviews"].append(read)
+        self.assertEqual(self.order_gate("submit")[0], [])
+        self.assertEqual(self.image["dot_reviews"][:2], original)
+        self.assertTrue(self.order_gate("rereview", "page")[0])
+        formal = self.image["dot_reviews"][-1]
+        for key in ("evidence", "context_id", "context_evidence"):
+            with self.subTest(key=key):
+                original_value = formal[key]
+                formal[key] = self.image["dot_reviews"][1][key]
+                self.assertTrue(self.order_gate("submit")[0])
+                formal[key] = original_value
+        formal["opened_at"] = "2026-11-28T09:17:00+08:00"
+        self.assertTrue(self.order_gate("submit")[0])
+        formal["opened_at"] = formal["reviewed_at"]
+        second["dot_reviews"][1]["outcome"] = "fail"
+        self.assertTrue(self.order_gate("submit")[0])  # 合规旧失败不得被同轮新通过盖掉。
+        second["dot_reviews"][1]["outcome"] = "pass"
+        wave["closed_at"] = "2026-11-28T09:21:00+08:00"
+        members = self.order_gate("plan")[1]["suggested_members"]
+        self.assertEqual({(m["round"], m["image_version"]) for m in members.values()}, {(2, "v3")})
+        order["rounds"].append({"round_id": "reader-2", "opened_at": wave["closed_at"], "members": members})
+        for image in self.data["images"]:
+            reads, fixes = records[image["image_id"]]
+            image["dot_reviews"].append(reads[2])
+            image["dot_repairs"].extend(fixes[1:])
+            image["review_batch"]["status"] = "completed"
+        errors, scope = self.order_gate("submit")
+        self.assertEqual(errors, [])
+        self.assertEqual(scope["submit_image_ids"], [])  # 返修后的正式通过只有第2、3次，另有即时通过也不放行。
+
+        second_wave = order["rounds"][-1]
+        second_wave["closed_at"] = "2026-11-28T09:31:00+08:00"
+        members = self.order_gate("plan")[1]["suggested_members"]
+        order["rounds"].append({"round_id": "reader-3", "opened_at": second_wave["closed_at"], "members": members})
+        for image in self.data["images"]:
+            iid = image["image_id"]
+            fourth = dict(records[iid][0][2], round=4, batch_round_id="reader-3", review_phase="batch_rereview",
+                          evidence=iid + "-four", opened_at="2026-11-28T09:40:00+08:00",
+                          reviewed_at="2026-11-28T09:40:00+08:00", **self.fresh_context(iid + "-four"))
+            image["dot_reviews"].append(fourth)
+            image["dot_repairs"].append(self.no_repair(fourth))
+        errors, scope = self.order_gate("submit")
+        self.assertEqual(errors, [])
+        self.assertEqual(scope["submit_image_ids"], ["page", "second"])
+
+    def test_blocked_old_reread_leaves_its_number_open_in_the_next_work_order_wave(self):
+        _, order, records = self.incremental_pair()
+        members = self.order_gate("plan")[1]["suggested_members"]
+        wave = {"round_id": "reader-1", "opened_at": "2026-11-28T09:05:00+08:00", "members": members,
+                "blocked": {"page": {"blocked_at": "2026-11-28T09:19:00+08:00", "evidence": "old-read",
+                    "reason": "当轮抢跑", "resume_when": "后继合法实读"}}}
+        order["rounds"].append(wave)
+        for image in self.data["images"]:
+            reads, fixes = records[image["image_id"]]
+            image.update(dot_reviews=reads[:2], dot_repairs=fixes[:1])
+        wave["closed_at"] = "2026-11-28T09:21:00+08:00"
+        self.assertEqual(self.order_gate("submit")[0], [])
+        members = self.order_gate("plan")[1]["suggested_members"]
+        order["rounds"].append({"round_id": "reader-2", "opened_at": wave["closed_at"], "members": members})
+        self.assertEqual(self.order_gate("review", "page")[0], [])
+        fresh = dict(records["page"][0][1], batch_round_id="reader-2", evidence="legal-reopen",
+                     opened_at=wave["closed_at"], reviewed_at=wave["closed_at"], **self.fresh_context("new-context"))
+        self.image["dot_reviews"].append(fresh)
+        self.assertTrue(self.order_gate("review", "page")[0])
+        self.assertEqual(self.order_gate("repair")[0], [])
+
+    def test_candidate_sidecar_cannot_be_recounted_as_an_independent_formal_read(self):
+        self.image["work_order_candidate"] = {"version": "v2", "sha256": self.image["identity"]["sha256"],
+            "independent_first_rereview": {"path": "immediate.json", "formal_count_applied": False}}
+        (self.root / "immediate.json").write_text(json.dumps({"reviewer": "first-reader"}))
+        formal = dict(self.image["dot_reviews"][0], reviewer="other")
+        self.assertFalse(gate.candidate_read_reuse(self.image, formal, self.root))
+        self.assertTrue(gate.candidate_read_reuse(self.image, dict(formal, reviewer="first-reader"), self.root))
+        self.assertTrue(gate.candidate_read_reuse(self.image, dict(formal, evidence="immediate.json"), self.root))
+
     def test_incremental_plan_keeps_frozen_main_round_and_rejects_scope_collision(self):
         wf, order, _ = self.incremental_pair()
         self.assertEqual(self.check_batch("plan")[1]["resume_round_id"], "old-wave")

@@ -299,6 +299,7 @@ def new_p08_review(data, image, fix, source, blob, immediate_evidence):
             continue
         for r in image.get("dot_reviews", []):
             if (r.get("batch_id") != fix["batch_id"] or r.get("round") != member.get("round")
+                    or r.get("review_phase") == "immediate" or r.get("release_eligible") is False
                     or r.get("context_mode") not in {"fresh_subagent", "fresh_session"}
                     or round_read_errors(r, identity, opened, {wave["round_id"]}, policy_version="reader-impact-v1")):
                 continue
@@ -351,6 +352,12 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
     if data.get("daily_production_policy", {}).get("prompt_archive") != policy:
         raise ValueError("核验清单与目标 Git 版本的提示词规则不一致")
     images = {i["image_id"]: i for i in data["images"]}
+    from 漫画生产清单 import formal_reviews, work_order_read_stages
+    official = {}
+    for order in data.get("schedule", {}).get("dot", {}).get("batch_workflow", {}).get("incremental_work_orders", []):
+        stages = work_order_read_stages(order, images)
+        for iid in order.get("image_ids", []):
+            official[iid] = formal_reviews(images[iid], stages)
     issues = {i["issue_id"]: i for i in data["issues"]}
     if image_id and image_id not in images:
         raise ValueError(f"{image_id} 没有逐图登记")
@@ -552,7 +559,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             receipt.update(late_audit)
             if kind == "repair":
                 check_change(start, change, body, revision, prompt, images[iid], issues, all_outputs, shared_failures)
-                receipt["repair"] = repair_summary(images[iid], issues, start, end, authorized_reads)
+                receipt["repair"] = repair_summary(images[iid], issues, start, end, authorized_reads, official.get(iid))
             elif change:
                 raise ValueError("含返修说明的调用须登记为 repair")
             archived.append(receipt)
@@ -574,7 +581,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             if not reuse or not ((reuse, pixels) in previous_pixels or all_outputs.get((reuse, pixels))):
                 errors.append(f"{iid} 新登记图像没有对应的真实调用输出或同像素复用来源")
         must_read = require_review is True or (isinstance(require_review, set) and iid in require_review)
-        errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs, authorized_reads))
+        errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs,
+                                     authorized_reads, official.get(iid)))
     if started_at:
         archived = [a for a in archived if a["image_id"] == image_id and a["started_at"] == started_at]
     detail = {"archive_view": view, "prompt_attempt_count": len(archived), "prompt_attempts": archived}
@@ -636,7 +644,11 @@ def check_change(start, change, body, revision, prompt, image, issues, outputs, 
             raise ValueError(f"{key} 同类问题已在两版图出现，须主动换具体画法并记录 changed_approach")
 
 
-def following_review(image, fix):
+def following_review(image, fix, formal=None, *, require_formal=False):
+    if formal is not None and fix.get("batch_id") == (image.get("review_batch") or {}).get("batch_id"):
+        result = next((r for r in formal if r.get("round") == fix.get("round", 0) + 1), None)
+        if require_formal or result:
+            return result
     following = (r for r in image.get("dot_reviews", []) if r.get("batch_id") == fix.get("batch_id")
                  and type(r.get("round")) is int and r["round"] > fix.get("round", 0))
     return min(following, key=lambda r: r["round"], default=None)
@@ -685,11 +697,11 @@ def first_presentation_review(image, start, end):
     return None
 
 
-def repair_summary(image, issues, start, end, authorized_reads=None):
+def repair_summary(image, issues, start, end, authorized_reads=None, formal=None):
     change = start["prompt_change"]
     fix = next((f for f in image.get("dot_repairs", []) if f.get("started_at") == start["started_at"]
                 and f.get("action") == "repaired" and f.get("target") == "image"), None)
-    review = following_review(image, fix) if fix else first_presentation_review(image, start, end)
+    review = following_review(image, fix, formal) if fix else first_presentation_review(image, start, end)
     if authorized_reads and occurrence_key(start) in authorized_reads:
         review = authorized_reads[occurrence_key(start)]
     if (not review or review.get("opened_image") is not True or review.get("image_sha256") != end.get("sha256")
@@ -713,7 +725,7 @@ def repair_summary(image, issues, start, end, authorized_reads=None):
     return receipt
 
 
-def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs, authorized_reads):
+def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs, authorized_reads, formal=None):
     errors = []
     iid = image["image_id"]
     fixes = {f.get("started_at"): f for f in image.get("dot_repairs", []) if f.get("action") == "repaired"
@@ -732,9 +744,10 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues, hist
                 or start.get("prompt_path") != fix.get("prompt_path") or change.get("input_sha256") != fix.get("input_sha256")
                 or change.get("input_version") != fix.get("input_version") or edits != set(fix.get("addressed_issue_ids") or [])):
             errors.append(f"{iid} {time} 返修版本、问题或提示词与实际调用不符")
-        first = authorized_reads[key] if key in authorized_reads else following_review(image, fix)
         batch = image.get("review_batch") or {}
         releasing = batch.get("batch_id") == fix.get("batch_id") and (batch.get("status") == "completed" or image.get("release_eligible") is True)
+        first = authorized_reads[key] if key in authorized_reads else following_review(
+            image, fix, formal, require_formal=require_review or releasing)
         if key in authorized_reads and not first and (require_review or releasing):
             errors.append(f"{iid} 第9次仅已事后补录，抢跑后的即时审核不计，等待重新合规完整审核")
             continue

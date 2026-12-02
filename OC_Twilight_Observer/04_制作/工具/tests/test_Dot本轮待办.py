@@ -1,0 +1,87 @@
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import Dot本轮待办 as planner
+import test_漫画生产清单 as fixtures
+
+
+class WakeQueueTests(unittest.TestCase):
+    def setUp(self):
+        self.gates = fixtures.GateTests()
+        self.gates.setUp()
+        self.addCleanup(self.gates.doCleanups)
+        self.root = self.gates.root
+        self.data = self.gates.data
+        _, order, self.records = self.gates.incremental_pair()
+        self.wave = {"round_id": "reader-1", "opened_at": "2026-11-28T09:05:00+08:00",
+                     "members": self.gates.order_gate("plan")[1]["suggested_members"]}
+        order["rounds"].append(self.wave)
+        self.data["github_scheduled_handoff"] = {"handoff_id": "reader"}
+        budget = {"images": {}, "request_fact_source": "calls.jsonl"}
+        for image in self.data["images"]:
+            iid = image["image_id"]
+            image["native_budget_source"] = "budget.json"
+            budget["images"][iid] = {"budget_id": iid, "historical_started_count": 0, "total_authorized_requests": 20}
+        (self.root / "budget.json").write_text(json.dumps(budget))
+        (self.root / "calls.jsonl").write_text("")
+
+    def queue(self, **kwargs):
+        return planner.queue(self.data, self.root, **kwargs)
+
+    def test_locked_round_and_work_order(self):
+        for args in ({"round_id": "reader-2"}, {"work_order": "unknown"}):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                self.queue(**args)
+
+    def test_multiple_full_reads_and_page_local_inflight(self):
+        self.assertEqual([p["action"] for p in self.queue()["pages"]], ["full_review", "full_review"])
+        call = {"budget_id": "page", "attempt": 1, "target_id": "page", "started_at": self.wave["opened_at"],
+                "state": "started", "batch_round_id": self.wave["round_id"]}
+        plan = self.queue(local_facts=[call])
+        self.assertFalse(plan["send_authorized"])
+        self.assertEqual([p["action"] for p in plan["pages"]], ["reconcile_inflight", "full_review"])
+        self.assertEqual(plan["pages"][0]["ledger"]["inflight"][0]["attempt"], 1)
+
+    def test_partial_formal_reads_reuse_and_do_not_finalize(self):
+        for image in self.data["images"]:
+            reads, fixes = self.records[image["image_id"]]
+            image.update(dot_reviews=reads[:1], dot_repairs=fixes[:1])
+        self.assertEqual([p["action"] for p in self.queue()["pages"]], ["formal_rereview", "formal_rereview"])
+        self.gates.image["dot_reviews"].append(self.records["page"][0][1])
+        plan = self.queue()
+        self.assertEqual([p["action"] for p in plan["pages"]], ["reuse_formal_rereview", "formal_rereview"])
+        self.assertNotIn("next_gate", plan)
+
+    def test_bad_second_round_receipt_does_not_hide_another_ready_page(self):
+        for image in self.data["images"]:
+            reads, fixes = self.records[image["image_id"]]
+            image.update(dot_reviews=reads[:1], dot_repairs=fixes[:1])
+        read = dict(self.records["page"][0][1], image_sha256="wrong-file", review_phase="batch_rereview")
+        self.gates.image["dot_reviews"].append(read)
+        plan = self.queue()
+        self.assertEqual([p["action"] for p in plan["pages"]], ["reconcile_formal_receipt", "formal_rereview"])
+        self.assertTrue(plan["formal_receipt_errors"])
+        self.assertNotIn("next_gate", plan)
+
+    def test_registered_disposition_and_unsynced_terminal_never_offer_resend(self):
+        for image in self.data["images"]:
+            read = self.records[image["image_id"]][0][0]
+            read["outcome"] = "fail"
+            read["challenge_checks"][0].update(result="fail", reader_impact="读者会误认说话人")
+            read["issues"] = [{"location": "格一", "observation": "气泡指错人", "severity": "blocking",
+                               "reader_impact": "读者会误认说话人"}]
+            image["dot_reviews"].append(read)
+        start = {"budget_id": "page", "attempt": 1, "target_id": "page", "started_at": self.wave["opened_at"],
+                 "state": "started", "batch_round_id": "reader-1"}
+        end = dict(start, state="completed", image_version="v3")
+        plan = self.queue(local_facts=[start, end])
+        self.assertEqual([p["action"] for p in plan["pages"]], ["reconcile_actual_call", "prepare_batch_preflight"])
+        self.assertEqual(plan["pages"][0]["attempts"], [1])
+        self.assertFalse(plan["send_authorized"])
+
+
+if __name__ == "__main__":
+    unittest.main()

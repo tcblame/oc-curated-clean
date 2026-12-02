@@ -18,6 +18,7 @@ QUEUE = AREA + "/Dot执行请求"
 MANIFEST = AREA + "/漫画生产清单.json"
 BRIDGE = AREA + "/素材读取桥接"
 GATE = AREA + "/工具/漫画生产清单.py"
+WORK_QUEUE = AREA + "/工具/Dot本轮待办.py"
 EXPORT = AREA + "/工具/GitHub原件读取桥接.py"
 ID = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 SHA1 = r"[0-9a-f]{40}"
@@ -156,6 +157,77 @@ def run_checks(work, tip, base, checks, results, local):
         require(passed, f"{spec['gate']} 未通过")
 
 
+def read_work_queue(work, order, round_id, receipt):
+    cmd = ["python3", WORK_QUEUE, "--work-order", order, "--round-id", round_id]
+    proc = subprocess.run(cmd, cwd=work, capture_output=True, timeout=1800)
+    require(len(proc.stdout) <= 262144, "本轮待办输出过大，无法返回完整结果")
+    result = json.loads(proc.stdout)
+    receipt["checks"].append({"command": cmd, "exit_code": proc.returncode, "result": result})
+    require(proc.returncode == 0 and result.get("ok") is True and result.get("send_authorized") is False
+            and (result.get("work_order"), result.get("round_id")) == (order, round_id), "本轮待办读取失败或身份不符")
+    return result
+
+
+def batch_preflight(work, tip, spec, receipt, local):
+    pages = spec["pages"]
+    require(isinstance(pages, list) and 1 <= len(pages) <= 74, "pages 须为 1 至 74 个独立图位")
+    ids = [p.get("image") if isinstance(p, dict) else None for p in pages]
+    results = receipt["pages"] = [{"image": iid, "status": "failed", "checks": []} for iid in ids]
+    order, rid = spec["work_order"], spec["round_id"]
+    report = read_work_queue(work, order, rid, receipt)
+    # 批量预检只带候选的短证据；完整逐页待办由 work_queue 原样返回。
+    receipt["checks"][-1]["result"] = {key: report[key] for key in ("ok", "send_authorized", "work_order", "round_id", "stage")}
+    plan = {row["image_id"]: row for row in report["pages"]}
+    run_checks(work, tip, tip, [{"gate": "batch", "step": "repair", "work_order": order}], receipt["checks"], local)
+    for candidate, page in zip(pages, results):
+        try:
+            check_fields(candidate, ("image", "request"))
+            iid, path = candidate["image"], candidate["request"]
+            require(matches(iid, ID) and ids.count(iid) == 1, "本页图位 ID 无效或重复")
+            page["request"] = path
+            row = plan.get(iid)
+            require(row and row["action"] == "prepare_batch_preflight",
+                    f"该图本轮待办为 {row['action'] if row else '非本轮成员'}")
+            check = {"gate": "prompt-plan", "image": iid, "request": path}
+            gate_command(work, tip, check)
+            blob = tree_entry(work, tip, path)
+            request = json.loads(bounded_blob(work, blob, 1024 * 1024))
+            ledger = row["ledger"]
+            require((request.get("target_id"), request.get("budget_id"), request.get("work_order_id"),
+                     request.get("batch_round_id"), request.get("review_batch_id"), request.get("review_round"),
+                     request.get("review_evidence")) ==
+                    (iid, iid, order, rid, row["batch_id"], row["round"], row["review_evidence"]),
+                    "拟发请求与本图、工单、轮次或实读依据不符")
+            require(request.get("dependencies_repairing") == [], "需先核清本页外部返修依赖")
+            references = request.get("ordered_references")
+            require(isinstance(references, list) and references, "拟发返修缺少有序参考原件")
+            for index, ref in enumerate(references, 1):
+                ref_path = ref.get("path")
+                require(ref.get("index") == index and isinstance(ref_path, str) and matches(ref.get("git_blob"), SHA1)
+                        and tree_entry(work, tip, ref_path) == ref["git_blob"], f"第 {index} 张拟用参考与生产提交不符")
+            attempt = request.get("attempt")
+            require(type(attempt) is int and attempt == ledger["used"] + 1 <= ledger["limit"]
+                    and not ledger["inflight"], "拟发次数、预算或在途不符")
+            page.update(request_blob=blob, attempt=attempt, image_version=request["image_version"],
+                        input_version=row["image_version"], input_sha256=row["image_sha256"],
+                        prompt_sha256=request["prompt_sha256"], ledger_path=ledger["source"],
+                        ledger_blob=tree_entry(work, tip, ledger["source"]))
+            require(matches(page["ledger_blob"], SHA1), "未取得正式调用账本")
+            run_checks(work, tip, tip, [check], page["checks"], local)
+            page["status"] = "passed"
+        except (ValueError, KeyError, TypeError, OSError, AttributeError, subprocess.TimeoutExpired) as exc:
+            page["error"] = str(exc)[:2048]
+        for check in page["checks"]:
+            result = check.get("result")
+            if isinstance(result, dict):
+                check["result"] = {"ok": result.get("ok"), "gate": "prompt-plan",
+                                   "errors": [str(e)[:256] for e in result.get("errors", [])[:4]]}
+    passed = sum(row["status"] == "passed" for row in results)
+    receipt["status"] = "passed" if passed == len(results) else "partial" if passed else "failed"
+    if passed < len(results):
+        receipt["error"] = f"{len(results) - passed} 页未通过，详见逐页结果"
+
+
 def patch_manifest(work, tip, base, source_commit, jid, patch):
     check_fields(patch, ("path", "sha256", "base_manifest_blob", "result_sha256"))
     path = f"{QUEUE}/{jid}.patch"
@@ -259,6 +331,13 @@ def protect_manifest_history(old, new, publication_targets=()):
                                 f"{rid} 正式发布须沿用已审核像素")
         for rid, before in previous.items():
             after = current[rid]
+            if group == "images":
+                for prior_read, updated_read in zip(before.get("dot_reviews", []), after.get("dot_reviews", [])):
+                    for phase_key in ("review_phase", "release_eligible"):
+                        require((phase_key in prior_read) == (phase_key in updated_read)
+                                and type(prior_read.get(phase_key)) is type(updated_read.get(phase_key))
+                                and prior_read.get(phase_key) == updated_read.get(phase_key),
+                                f"{rid}.dot_reviews.{phase_key} 的原始相位不可重分类")
             if before == after:
                 continue
             fixed_fields(before, after, ("budget_id", "budget_scope", "native_budget_source",
@@ -403,12 +482,21 @@ def job(root, tip, jid, file, local):
         receipt["request_commit"] = source
         require(tree_entry(root, source, file) == blob, "已提交的请求内容不可改写，请换用新 ID")
         spec = json.loads(bounded_blob(root, blob, 65536))
-        check_fields(spec, ("schema_version", "job_id", "operation", "checks", "base_commit"), ("patch", "files", "stories"))
+        check_fields(spec, ("schema_version", "job_id", "operation", "checks", "base_commit"), ("patch", "files", "stories", "work_order", "round_id", "pages"))
         base, op, checks = spec["base_commit"], spec["operation"], spec["checks"]
         require(type(spec["schema_version"]) is int and spec["schema_version"] == 1 and spec["job_id"] == jid
                 and matches(base, SHA1), "请求版本、ID 或基线错误")
         receipt["requested_base"] = base
-        require(op in ("gate", "apply_manifest", "publish"), "未知操作")
+        require(op in ("gate", "apply_manifest", "publish", "batch_preflight", "work_queue"), "未知操作")
+        planning = op in ("batch_preflight", "work_queue")
+        scope_fields = {"work_order", "round_id"} if planning else set()
+        if op == "batch_preflight":
+            scope_fields.add("pages")
+        require(spec.keys() & {"work_order", "round_id", "pages"} == scope_fields, "操作与工单范围字段不符")
+        if planning:
+            require(checks == [] and "patch" not in spec and not ({"files", "stories"} & spec.keys())
+                    and matches(spec["work_order"], ID) and matches(spec["round_id"], ID), "工单请求字段不合规")
+            receipt.update(operation=op, work_order=spec["work_order"], round_id=spec["round_id"])
         has_patch = "patch" in spec
         require((op != "gate" or not has_patch) and (op != "apply_manifest" or has_patch)
                 and ({"files", "stories"} & spec.keys()) == ({"files", "stories"} if op == "publish" else set()),
@@ -420,6 +508,13 @@ def job(root, tip, jid, file, local):
                     "prompts 读取已发布远端，不能用作候选检查")
         git(root, "merge-base", "--is-ancestor", base, source)
         with checkout(root, tip) as work:
+            if op == "batch_preflight":
+                batch_preflight(work, tip, spec, receipt, local)
+                return receipt
+            if op == "work_queue":
+                read_work_queue(work, spec["work_order"], spec["round_id"], receipt)
+                receipt["status"] = "passed"
+                return receipt
             required = []
             if has_patch:
                 patch_manifest(work, tip, base, source, jid, spec["patch"])
@@ -512,8 +607,14 @@ def process(root, local=False):
         if runtime and tree_entry(root, runtime, f"jobs/{jid}.json"):
             continue
         receipt = job(root, tip, jid, file, local)
-        if receipt["status"] == "passed" and not receipt["production_commit"] and tips(root, local)[0] != tip:
-            receipt.update(status="failed", error="生产分支在检查期间已变化，请以新请求核验最新提交")
+        if receipt["status"] in ("passed", "partial") and not receipt["production_commit"]:
+            head, _ = tips(root, local)
+            if head != tip:
+                if receipt.get("operation") == "batch_preflight":
+                    # 原结果只属于 tip。发图侧必须在实际最新头逐页复核，失败则合并重检。
+                    receipt.update(production_head_at_check_end=head, recheck_required=True)
+                else:
+                    receipt.update(status="failed", error="生产分支在检查期间已变化，请以新请求核验最新提交")
         try:
             save(root, local, tip, runtime, receipt)
         except ValueError:

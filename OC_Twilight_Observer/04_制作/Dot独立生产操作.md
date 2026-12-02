@@ -32,9 +32,21 @@
 
 将请求及其新输入文件提交到 `codex/curated`，就会触发 `.github/workflows/dot-git-worker.yml`。从 `codex/dot-runtime` 的 `jobs/<job_id>.json` 取得真实结果，核对 job_id、job_blob、requested_base、checked_commit、每道实际退出码和 status。尚无回执只表示待执行，不能记通过，也不能为等回执生成新图。可同次任务间隔约 30 秒读取，等待期间处理其他不依赖该门禁的工作；跨小时仍读原 job，不重复提交。
 
-发图前确认生产分支仍等于回执的 checked_commit、原账本无新增在途或终态。若生产头变化，先核对变化；不能直接拿旧回执作为新状态的发图批准。需重检时针对新头提交新 job。所有 `passed` 都是脚本通过，不是图片审核通过。
+普通单页门禁的回执绑定 `checked_commit`。发图前再核该提交、实际账本与本机在途。生产头已变时以新头重检；批量预检另有下面的逐页复核入口。正式门禁支持 `structure`、`batch`、`prompts`、`prompt-plan`、`dot-review`、`4k`、`staged` 和 `final`。`staged` 的基线取本次文件改动之前的提交。
 
-`checks` 仅支持原 `structure`、`batch`、`prompts`、`prompt-plan`、`dot-review`、`4k`、`staged` 和 `final`。`staged` 的 base_commit 须选在本次待检查文件改动之前；执行器在独立工作树构造真实差异再检查，不把空暂存区检查当本次文件已验收。
+### 同一次唤醒的工作队列与批量预检
+
+1. 有完整 Git 工作树时，执行 `python3 OC_Twilight_Observer/04_制作/工具/Dot本轮待办.py --work-order <工单> --round-id <最新冻结轮>`。本机有未上传的真实调用时，传 `--local-facts <账本.jsonl>` 合并核对。云端仅有 GitHub 连接器时，向上述请求目录一次提交以下 JSON。将占位的 job_id、base_commit 换成本次唯一 ID 与实际 40 位生产提交。
+
+   ```json
+   {"schema_version":1,"job_id":"<唯一ID>","operation":"work_queue","base_commit":"<完整生产提交>","work_order":"READER-20261201-SEVEN","round_id":"READER-20261201-SEVEN-R01","checks":[]}
+   ```
+
+2. 从 `codex/dot-runtime:jobs/<job_id>.json` 读取 `checks[0].result.pages`。对全部 `formal_rereview` 分派独立读图；`reuse_formal_rereview` 沿用原实读与裁决；`blocked` 保留其特定恢复条件。归档新读图证据并合并本轮真实增量；已有合规 fail 照实进入后续处置。对在途或有调用未记入清单的页，先找回该调用。队列只提供待办。
+3. 轮到可返修的页时，将同一轮中已就绪的多份拟发请求一起提交为 `operation: "batch_preflight"`；沿用上述公共字段，增加 `pages: [{"image":"<页ID>","request":"<本页已提交的拟发JSON路径>"}, ...]`。整轮检查只取一次共享结果，各页再核实际轮次、预算、在途、输入及正式 prompt-plan。逐页读取回执 `pages[].status`。批级 `partial` 时继续其中明确 `passed` 的页，未通过页看各自原因。拟发稿标明实际依赖；跨页依赖的后页须等前页输入就绪，再用新头预检。等待时先处理独立页。
+4. 正式预检回执从结果分支按 job ID、请求 blob 与固定提交取回。逐页实际调用前，运行 `python3 OC_Twilight_Observer/04_制作/工具/Dot复核批量预检.py --receipt <回执.json> --image <页ID> --head <当前生产头>`。核对该页返回的 `request_blob`、`prompt_sha256` 与有序参考原件。生产头在检查期间变化时，回执的 `recheck_required` 提醒复核。即使复核通过，还须核本机和远端实际在途与剩余次数；只对即将发出的那一页登记真实 started，绝不批量预写启动或重派有在途的调用。
+5. 若生产头前移，逐提交将 GitHub 的完整 `compare/父SHA...子SHA` 结果依次作为 `--compare <原始JSON>`，以 `--ledger-root <目录>` 提供按仓库原路径还原的完整新账本。只对工具确认证据完整、变化局限于同批其他页的工作记录时沿用已通过的单页预检，参考和拟发稿仍从原预检提交按 blob 取回。核不清、生产清单或依赖发生变更时，只把剩余就绪页合在新头重检一次。由同一个协调者依次登记同篇账本。若有多个写者，使用能以已读账本 blob 为条件的原子更新；连接器无法提供该条件时，先排除重复协调者。写入冲突时，恢复远端最新事实并对账。同一页的生图、即时审核及后续正式审核各自登记真实时间。
+6. 新的即时实读在原页 `dot_reviews` 追加 `review_phase: "immediate"`。全批修完后的真实独立实读追加 `review_phase: "batch_rereview"`，绑定同轮、修后版本和摘要，保留已归档的即时读图。独立实读回执和上下文各自唯一。跑整轮 `submit` 核对哪些页可交；合格图片走原发布入口，仍有硬伤的页续作。同一张终版连续三次通过的条件继续适用。
 
 ## 24 MB 清单自动回写
 
