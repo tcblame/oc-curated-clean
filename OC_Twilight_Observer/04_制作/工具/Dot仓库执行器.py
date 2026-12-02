@@ -1,0 +1,536 @@
+#!/usr/bin/env python3
+"""执行生产分支上首次提交的 Dot 请求，原子发布清单变更及只读回执。"""
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import tempfile
+
+PROD = "refs/heads/codex/curated"
+RUNTIME = "refs/heads/codex/dot-runtime"
+AREA = "OC_Twilight_Observer/04_制作"
+QUEUE = AREA + "/Dot执行请求"
+MANIFEST = AREA + "/漫画生产清单.json"
+BRIDGE = AREA + "/素材读取桥接"
+GATE = AREA + "/工具/漫画生产清单.py"
+EXPORT = AREA + "/工具/GitHub原件读取桥接.py"
+ID = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
+SHA1 = r"[0-9a-f]{40}"
+SHA256 = r"[0-9a-f]{64}"
+ZERO = "0" * 40
+GATE_FIELDS = {
+    "structure": set(), "batch": {"step", "image", "work_order"},
+    "prompts": {"story", "image", "started_at"}, "prompt-plan": {"image", "request"},
+    "dot-review": {"image"}, "4k": {"story"}, "final": {"story"}, "staged": {"work_order"},
+}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def git(root, *args, data=None, env=None):
+    result = subprocess.run(["git", "--literal-pathspecs", *args], cwd=root, input=data, capture_output=True, env=env)
+    if result.returncode:
+        # 远端错误可能包含认证地址。回执只记录操作名称和退出码。
+        raise ValueError(f"git {args[0]} 失败（{result.returncode}）")
+    return result.stdout
+
+
+def oid(root, spec):
+    return git(root, "rev-parse", "--verify", spec).decode().strip()
+
+
+def tree_entry(root, ref, path):
+    row = git(root, "ls-tree", "-z", ref, "--", path).rstrip(b"\0")
+    if not row:
+        return None
+    meta, name = row.split(b"\t", 1)
+    require(name.decode() == path, "Git 路径不符")
+    mode, typ, obj = meta.decode().split()
+    require((mode, typ) == ("100644", "blob"), f"需要普通文件：{path}")
+    return obj
+
+
+def bounded_blob(root, obj, limit):
+    require(int(git(root, "cat-file", "-s", obj)) <= limit, "请求文件过大")
+    return git(root, "cat-file", "blob", obj)
+
+
+def matches(value, pattern):
+    return isinstance(value, str) and re.fullmatch(pattern, value) is not None
+
+
+def check_fields(obj, required, optional=()):
+    require(isinstance(obj, dict) and set(required) <= obj.keys()
+            and obj.keys() <= set(required) | set(optional), "请求字段不合规")
+
+
+def gate_command(work, tip, check):
+    require(isinstance(check, dict) and isinstance(check.get("gate"), str)
+            and check["gate"] in GATE_FIELDS, "未知门禁")
+    gate = check["gate"]
+    check_fields(check, ["gate"], GATE_FIELDS[gate])
+    cmd = ["python3", GATE]
+    if gate != "structure":
+        cmd += ["--gate", gate]
+    for key in ("step", "image", "story", "work_order", "started_at", "request"):
+        if key not in check:
+            continue
+        value = check[key]
+        if key == "step":
+            require(value in ("plan", "review", "repair", "rereview", "submit"), "未知轮次动作")
+        elif key == "started_at":
+            require(matches(value, r"[0-9]{4}-[0-9Tt Zz:+.\-]{10,40}"), "调用时间格式错误")
+        elif key == "request":
+            require(isinstance(value, str) and len(value) < 1024 and
+                    value.startswith(("OC_Twilight_Observer/02_故事/", AREA + "/日志/", QUEUE + "/候选/"))
+                    and value.endswith(".json") and all(p not in {"", ".", ".."} for p in value.split("/"))
+                    and not re.search(r"[\\:\x00-\x1f]", value), "拟发请求路径超出范围")
+            require(tree_entry(work, tip, value) is not None, "拟发请求须为当前树的普通文件")
+        else:
+            require(matches(value, ID), "门禁对象 ID 不合规")
+        cmd += ["--" + key.replace("_", "-"), value]
+    needed = {"dot-review": {"image"}, "4k": {"story"}, "final": {"story"},
+              "prompt-plan": {"image", "request"}}
+    require(needed.get(gate, set()) <= check.keys(), "缺少门禁对象")
+    return cmd
+
+
+@contextmanager
+def checkout(root, tip):
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp) / "tree"
+        git(root, "worktree", "add", "--quiet", "--detach", str(work), tip)
+        try:
+            yield work
+        finally:
+            git(root, "worktree", "remove", "--force", str(work))
+
+
+def run_checks(work, tip, base, checks, results, local):
+    for spec in checks:
+        cmd = gate_command(work, tip, spec)
+        staged = spec["gate"] == "staged"
+        if staged:
+            # 只移动隔离的 detached HEAD；候选树和已准备的索引保持原样。
+            git(work, "update-ref", "--no-deref", "HEAD", base, tip)
+        try:
+            if staged:
+                deleted = git(work, "diff", "--cached", "--no-renames", "--diff-filter=D", "--name-only", "-z")
+                require(not deleted, "staged 候选包含删除，拒绝交付")
+                changes = git(work, "diff", "--cached", "--name-only", "-z")
+                require(any(p and not p.startswith((QUEUE + "/").encode())
+                            for p in changes.split(b"\0")), "staged 范围没有生产文件差异，请核对 base_commit")
+            env = {**os.environ, "GIT_ALLOW_PROTOCOL": "file"} if local else None
+            try:
+                proc = subprocess.run(cmd, cwd=work, capture_output=True, timeout=1800, env=env)
+            except (subprocess.TimeoutExpired, OSError) as exc:
+                results.append({"command": cmd, "exit_code": None, "result": str(exc)[:2048]})
+                raise
+        finally:
+            if staged:
+                git(work, "update-ref", "--no-deref", "HEAD", tip, base)
+        # 成功必须来自正式检查的 JSON 回执，且具备约定的 ok 字段。
+        try:
+            parsed = json.loads(proc.stdout)
+        except (ValueError, UnicodeError):
+            parsed = None
+        passed = proc.returncode == 0 and isinstance(parsed, dict) and parsed.get("ok") is True
+        if not isinstance(parsed, dict):
+            result = (proc.stderr or proc.stdout).decode(errors="replace")[:8192]
+        elif len(proc.stdout) > 24576:
+            # 正式输出末尾才列阻塞项；即便大批回执被截断，也保留首批具体原因。
+            result = {"ok": parsed.get("ok"), "gate": spec["gate"], "output_truncated": True,
+                      "errors": [str(error)[:512] for error in parsed.get("errors", [])[:12]],
+                      "excerpt": proc.stdout[:12288].decode(errors="replace")}
+        else:
+            result = parsed
+        results.append({"command": cmd, "exit_code": proc.returncode, "result": result})
+        require(passed, f"{spec['gate']} 未通过")
+
+
+def patch_manifest(work, tip, base, source_commit, jid, patch):
+    check_fields(patch, ("path", "sha256", "base_manifest_blob", "result_sha256"))
+    path = f"{QUEUE}/{jid}.patch"
+    old = patch["base_manifest_blob"]
+    require(patch["path"] == path and matches(old, SHA1) and matches(patch["sha256"], SHA256)
+            and matches(patch["result_sha256"], SHA256), "补丁路径或摘要格式错误")
+    require(tree_entry(work, base, MANIFEST) == old and tree_entry(work, tip, MANIFEST) == old,
+            "当前清单或基线 blob 已变更，请在最新清单重建请求")
+    blob = tree_entry(work, source_commit, path)
+    require(blob and tree_entry(work, source_commit + "^", path) is None
+            and tree_entry(work, tip, path) == blob, "补丁须与请求一起新增且保持不变")
+    raw = bounded_blob(work, blob, 16 * 1024 * 1024)
+    require(hashlib.sha256(raw).hexdigest() == patch["sha256"], "补丁 SHA-256 不符")
+    lines = raw.split(b"\n")
+    header = re.fullmatch(rb"index ([0-9a-f]{40})\.\.([0-9a-f]{40}) 100644", lines[1]) if len(lines) > 4 else None
+    require(lines[0].startswith(b"diff --git ") and header
+            and lines[2].startswith((b"--- a/", b'--- "a/'))
+            and lines[3].startswith((b"+++ b/", b'+++ "b/'))
+            and lines[4].startswith(b"@@ ") and sum(s.startswith(b"diff --git ") for s in lines) == 1,
+            "需要单个普通文件的 git diff --full-index 文本补丁")
+    numstat = git(work, "apply", "--numstat", "-z", "-", data=raw)
+    require(re.fullmatch(rb"[0-9]+\t[0-9]+\t" + re.escape(MANIFEST.encode()) + rb"\x00", numstat),
+            "补丁只能修改生产清单")
+    require(header[1].decode() == old, "补丁头基线对象不符")
+    git(work, "apply", "--cached", "--whitespace=nowarn", "-", data=raw)
+    require(git(work, "diff", "--cached", "--name-only", "-z") == MANIFEST.encode() + b"\0"
+            and oid(work, ":" + MANIFEST) == header[2].decode(), "补丁结果 Git 对象不符")
+    git(work, "checkout-index", "--force", "--", MANIFEST)
+    require(hashlib.sha256((work / MANIFEST).read_bytes()).hexdigest() == patch["result_sha256"],
+            "结果清单 SHA-256 不符")
+
+
+def preserve_facts(before, after, label):
+    """旧记录允许补字段、追加范围或事实；已登记的值和顺序必须能逐项回读。"""
+    if before == after or before is None or before == "":
+        return
+    if isinstance(before, dict) and isinstance(after, dict):
+        for key, value in before.items():
+            require(key in after, f"{label}.{key} 的既有事实被移除")
+            preserve_facts(value, after[key], f"{label}.{key}")
+        return
+    if isinstance(before, list) and isinstance(after, list):
+        require(len(after) >= len(before), f"{label} 的既有记录被移除")
+        for index, value in enumerate(before):
+            preserve_facts(value, after[index], f"{label}[{index}]")
+        return
+    raise ValueError(f"{label} 的既有事实被改写")
+
+
+def fixed_fields(old, new, fields, label):
+    for key in fields:
+        if key in old:
+            require(key in new and old[key] == new[key], f"{label}.{key} 的原值不可重置")
+
+
+def protect_counts(before, after, spent, remaining, label):
+    for key in (*spent, *remaining):
+        if type(before.get(key)) is int:
+            value = after.get(key)
+            require(type(value) is int and value >= 0 and
+                    (value >= before[key] if key in spent else value <= before[key]),
+                    f"{label}.{key} 的已用次数不可减少、剩余次数不可增加")
+
+
+def rows_by_id(rows, key):
+    require(isinstance(rows, list), f"{key} 记录须为列表")
+    mapping = {row[key]: row for row in rows}
+    require(len(mapping) == len(rows), f"{key} 重复")
+    return mapping
+
+
+def protect_manifest_history(old, new, publication_targets=()):
+    """只对原清单中的历史做增量验证，需要原业务门禁的状态迁移返回相应命令。"""
+    old_policy = old.get("daily_production_policy", {})
+    policy = new.get("daily_production_policy", {})
+    fixed_fields(old_policy, policy, ("per_image_max_requests",), "单图额度")
+    fixed_fields(old_policy.get("prompt_archive", {}), policy.get("prompt_archive", {}),
+                 ("baseline_commit", "effective_at", "cutover_evidence_commit", "cutover_evidence_path"),
+                 "逐次提示词基线")
+    preserve_facts(old.get("daily_native_budget_authorizations", []),
+                   new.get("daily_native_budget_authorizations", []), "历史额度授权")
+    stages = []
+    for group, key in (("images", "image_id"), ("issues", "issue_id"), ("stories", "story_id")):
+        previous = rows_by_id(old[group], key)
+        current = rows_by_id(new[group], key)
+        require(previous.keys() <= current.keys(), f"{group} 既有记录不可移除")
+        if group == "images":
+            for rid, image in current.items():
+                path = image.get("path") or ""
+                before = previous.get(rid, {})
+                official = "AI同意" in Path(path).parts or path.startswith("精选作品/")
+                require("用户同意" not in Path(path).parts or path == before.get("path"), "用户裁决路径不属于自动发布")
+                if official:
+                    changed = (path, image.get("version"), (image.get("identity") or {}).get("sha256")) != (
+                        before.get("path"), before.get("version"), (before.get("identity") or {}).get("sha256"))
+                    if changed:
+                        require(path in publication_targets and bool(before), "正式图片归属或身份变更须走 publish")
+                        fixed_fields(before, image, ("version", "budget_id", "dot_reviews", "dot_repairs", "main_review"),
+                                     "正式发布 " + rid)
+                        require((before.get("identity") or {}).get("sha256") == (image.get("identity") or {}).get("sha256"),
+                                f"{rid} 正式发布须沿用已审核像素")
+        for rid, before in previous.items():
+            after = current[rid]
+            if before == after:
+                continue
+            fixed_fields(before, after, ("budget_id", "budget_scope", "native_budget_source",
+                                         "native_request_fact_source"), rid)
+            for field, value in before.items():
+                if field.endswith("_history") or field in ("dot_reviews", "dot_repairs", "legacy_evidence"):
+                    preserve_facts(value, after.get(field), rid + "." + field)
+            if group == "stories":
+                old_source = before.get("source_story")
+                if old_source and old_source != after.get("source_story"):
+                    history = after.get("source_story_history", [])
+                    require(after.get("source_story") and any(entry == old_source or isinstance(entry, dict)
+                            and entry.get("source_story") == old_source for entry in history),
+                            f"{rid} 正文变更须在 source_story_history 保留旧路径")
+                if type(before.get("page_count")) is int:
+                    count = after.get("page_count")
+                    require(type(count) is int and count >= before["page_count"], f"{rid}.page_count 不可缩减")
+                for field in ("base_image_ids", "final_4k_image_ids"):
+                    preserve_facts(before.get(field, []), after.get(field, []), rid + "." + field)
+            if group == "issues":
+                for field, history_key in (("resolutions", "resolution_history"), ("reassessments", "reassessment_history")):
+                    historical = after.get(history_key, [])
+                    for iid, prior in (before.get(field) or {}).items():
+                        archived = any(isinstance(item, dict) and (
+                            item.get(iid) == prior or item.get("image_id") == iid and prior in item.values()
+                        ) for item in historical)
+                        if not archived:
+                            preserve_facts(prior, (after.get(field) or {}).get(iid), f"{rid}.{field}.{iid}")
+                mutable = {"status", "state", "next_action", "resolutions", "reassessments", "resolution_history"}
+                for field in before.keys() - mutable:
+                    preserve_facts(before[field], after.get(field), rid + "." + field)
+            if group != "images":
+                continue
+            balance = before.get("budget_reconciliation") or {}
+            new_balance = after.get("budget_reconciliation") or {}
+            fixed_fields(balance, new_balance, ("image_id", "budget_id", "per_image_max_requests"), rid)
+            protect_counts(balance, new_balance, ("actual_image_repairs_completed", "actual_merged_started_count",
+                           "committed_started_count"), ("remaining_after_local_merge",), rid)
+            blockage = before.get("budget_blockage") or {}
+            new_blockage = after.get("budget_blockage") or {}
+            if blockage and new_blockage and blockage.get("scope") == new_blockage.get("scope"):
+                fixed_fields(blockage, new_blockage, ("limit",), rid)
+                protect_counts(blockage, new_blockage, ("used",), (), rid)
+            review = before.get("main_review")
+            if review and review != after.get("main_review") and review not in after.get("main_review_history", []):
+                preserve_facts(review, after.get("main_review"), rid + ".main_review")
+            prior = before.get("review_batch") or {}
+            batch = after.get("review_batch") or {}
+            if prior.get("batch_id") and prior.get("batch_id") != batch.get("batch_id"):
+                fixed_fields(prior, batch, ("budget_id",), rid)
+                if prior.get("work_order_id"):
+                    require(batch.get("work_order_id") == prior["work_order_id"] and
+                            (after.get("presentation_iteration") or {}).get("abandoned_batch_id") == prior["batch_id"],
+                            f"{rid} 工单换批须保存原工单、真实次日迭代及原预算")
+                    stages.append({"gate": "batch", "step": "plan", "work_order": prior["work_order_id"]})
+                require(any(snapshot == prior for snapshot in after.get("review_batch_history", [])),
+                        f"{rid} 换批前须在既有历史完整保留原审修批")
+            else:
+                fixed_fields(prior, batch, ("budget_id", "batch_id", "work_order_id", "presentation_id",
+                             "prior_actual_generation_rounds_in_same_presentation", "start_image_version",
+                             "start_image_sha256", "maximum_total_actual_generation_rounds"), rid)
+                protect_counts(prior, batch, ("actual_new_reviews", "actual_image_repairs", "actual_repair_stages",
+                               "presentation_actual_repairs_used"), ("remaining_actual_presentation_generations",), rid)
+            if batch.get("status") == "completed" and prior.get("status") != "completed":
+                stages.append({"gate": "dot-review", "image": rid})
+                stages.append({"gate": "batch", "step": "submit",
+                               **({"work_order": batch["work_order_id"]} if batch.get("work_order_id") else {})})
+    before = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+    after = new.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+    if before != after:
+        prior_orders = rows_by_id(before.get("incremental_work_orders", []), "work_order_id")
+        orders = rows_by_id(after.get("incremental_work_orders", []), "work_order_id")
+        if before.get("cycle_id") != after.get("cycle_id") and before.get("rounds"):
+            # 旧批在 Git 中保留，换批时由旧批每篇正式 final 负责验收。
+            require(before.get("cycle_id") == old_policy.get("active_cycle_id") and
+                    after.get("cycle_id") == policy.get("active_cycle_id") and
+                    bool(after.get("cycle_id")), "批次切换须对应原、新活动批")
+            stories = [row["story_id"] for row in old["stories"] if row.get("cycle_id") == before["cycle_id"]]
+            require(stories, "旧批缺少已登记故事")
+            stages.extend({"gate": "final", "story": story} for story in stories)
+            prior_orders, before = {}, {}
+        require(prior_orders.keys() <= orders.keys(), "已冻结工单不可移除")
+        for oid, lane in [(None, after), *orders.items()]:
+            previous_lane = before if oid is None else prior_orders.get(oid, {})
+            if previous_lane == lane:
+                continue
+            if oid:
+                fixed_fields(previous_lane, lane, ("work_order_id", "cycle_id", "parent_round_id",
+                                                   "source_record", "image_ids"), oid)
+            rounds = lane.get("rounds", [])
+            previous_rounds = previous_lane.get("rounds", [])
+            require(len(previous_rounds) <= len(rounds) <= len(previous_rounds) + 1, "整批轮次历史被移除或跳轮")
+            for first, second in zip(previous_rounds, rounds):
+                if first.get("closed_at"):
+                    require(first == second, "已封账轮次被改写")
+                fixed_fields(first, second, ("round_id", "opened_at", "members", "recovery"), "冻结轮次")
+            scope = {"work_order": oid} if oid else {}
+            if len(rounds) > len(previous_rounds):
+                require(not previous_rounds or previous_rounds[-1].get("closed_at") or rounds[-1].get("recovery"),
+                        "上一轮未完成且未登记续接")
+                stages.append({"gate": "batch", "step": "review", **scope})
+            if rounds and rounds[-1].get("closed_at") and (not previous_rounds or rounds[-1] != previous_rounds[-1]):
+                stages.append({"gate": "batch", "step": "submit", **scope})
+    return stages
+
+
+def refresh_manifest_bridge(work):
+    cmd = ["python3", EXPORT, "export", "--repo-root", ".", "--bridge-dir", BRIDGE,
+           "--only", "--id", "production_manifest"]
+    result = subprocess.run(cmd, cwd=work, capture_output=True, timeout=300)
+    require(result.returncode == 0, "生产清单镜像导出失败")
+    git(work, "add", "-A", "--", MANIFEST, BRIDGE + "/读取索引.txt", BRIDGE + "/production_manifest")
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def run_identity():
+    active = os.environ.get("GITHUB_ACTIONS") == "true"
+    run_id = os.environ.get("GITHUB_RUN_ID") if active else None
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT") if active else None
+    server = os.environ.get("GITHUB_SERVER_URL")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    url = f"{server.rstrip('/')}/{repo}/actions/runs/{run_id}" if server and repo and run_id else None
+    if url and attempt:
+        url += f"/attempts/{attempt}"
+    return {"github_run_id": run_id, "github_run_attempt": attempt, "github_run_url": url}
+
+
+def job(root, tip, jid, file, local):
+    receipt = {"schema_version": 1, "job_id": jid, "status": "failed", "checked_commit": tip,
+               "requested_base": None, "job_blob": None, "request_commit": None, "checks": [],
+               "production_commit": None, "error": None, "observed_at": utc_now(), **run_identity()}
+    try:
+        blob = tree_entry(root, tip, file)
+        receipt["job_blob"] = blob
+        history = git(root, "log", "--first-parent", "--diff-filter=A", "--format=%H", tip, "--", file)
+        additions = history.decode().splitlines()
+        require(len(additions) == 1, "请求须为生产分支首次且唯一新增")
+        source = additions[0]
+        receipt["request_commit"] = source
+        require(tree_entry(root, source, file) == blob, "已提交的请求内容不可改写，请换用新 ID")
+        spec = json.loads(bounded_blob(root, blob, 65536))
+        check_fields(spec, ("schema_version", "job_id", "operation", "checks", "base_commit"), ("patch", "files", "stories"))
+        base, op, checks = spec["base_commit"], spec["operation"], spec["checks"]
+        require(type(spec["schema_version"]) is int and spec["schema_version"] == 1 and spec["job_id"] == jid
+                and matches(base, SHA1), "请求版本、ID 或基线错误")
+        receipt["requested_base"] = base
+        require(op in ("gate", "apply_manifest", "publish"), "未知操作")
+        has_patch = "patch" in spec
+        require((op != "gate" or not has_patch) and (op != "apply_manifest" or has_patch)
+                and ({"files", "stories"} & spec.keys()) == ({"files", "stories"} if op == "publish" else set()),
+                "操作与补丁或发布字段不符")
+        require(isinstance(checks, list) and len(checks) <= 16 and (checks or op != "gate"),
+                "checks 须为至多 16 项的检查列表")
+        if op != "gate":
+            require(all(isinstance(c, dict) and c.get("gate") != "prompts" for c in checks),
+                    "prompts 读取已发布远端，不能用作候选检查")
+        git(root, "merge-base", "--is-ancestor", base, source)
+        with checkout(root, tip) as work:
+            required = []
+            if has_patch:
+                patch_manifest(work, tip, base, source, jid, spec["patch"])
+                run_checks(work, tip, tip, [{"gate": "structure"}], receipt["checks"], local)
+                previous = json.loads(git(work, "show", tip + ":" + MANIFEST))
+                candidate = json.loads((work / MANIFEST).read_bytes())
+                targets = {item.get("target") for item in spec["files"]} if op == "publish" else set()
+                required.extend(protect_manifest_history(previous, candidate, targets))
+                receipt["manifest_history_checked_against"] = tip
+            if op == "publish":
+                from Dot候选发布 import stage_publication, target_kind
+                paths, stories = stage_publication(work, tip, jid, spec["files"], spec["stories"])
+                expected = set(paths) | ({MANIFEST} if has_patch else set())
+                actual = git(work, "diff", "--cached", "--no-renames", "--name-only", "-z").decode().split("\0")
+                require(expected == set(filter(None, actual)), "候选暂存文件与已核对来源不一致")
+                required.append({"gate": "staged"})
+                if any(target_kind(PurePosixPath(path)) != "story" for path in paths):
+                    required.extend({"gate": "final", "story": story} for story in stories)
+                receipt["publication_paths"] = paths
+            if op != "gate":
+                receipt["candidate_tree"] = git(work, "write-tree").decode().strip()
+            combined = []
+            for check in [*required, *checks]:
+                if check not in combined:
+                    combined.append(check)
+            run_checks(work, tip, base if op == "gate" else tip, combined, receipt["checks"], local)
+            if op != "gate":
+                if has_patch:
+                    refresh_manifest_bridge(work)
+                receipt["published_tree"] = git(work, "write-tree").decode().strip()
+                git(work, "commit", "--quiet", "-m", f"Dot {'发布审核通过的作品' if op == 'publish' else '合入生产清单'} {jid}")
+                receipt["production_commit"] = oid(work, "HEAD")
+        receipt["status"] = "passed"
+    except (ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.TimeoutExpired) as exc:
+        receipt.update(error=str(exc)[:2048], production_commit=None)
+    return receipt
+
+
+def receipt_commit(root, previous, receipt):
+    jid = receipt["job_id"]
+    payload = (json.dumps(receipt, indent=2, ensure_ascii=False) + "\n").encode()
+    blob = git(root, "hash-object", "-w", "--stdin", data=payload).decode().strip()
+    with tempfile.TemporaryDirectory() as tmp:
+        env = {**os.environ, "GIT_INDEX_FILE": str(Path(tmp) / "index")}
+        if previous:
+            git(root, "read-tree", previous, env=env)
+        git(root, "update-index", "--add", "--cacheinfo", "100644", blob, f"jobs/{jid}.json", env=env)
+        tree = git(root, "write-tree", env=env).decode().strip()
+    parents = ["-p", previous] if previous else []
+    return git(root, "commit-tree", tree, *parents, "-m", f"登记 Dot 请求 {jid} 的真实执行结果").decode().strip()
+
+
+def tips(root, local):
+    if local:
+        refs = git(root, "for-each-ref", "--format=%(objectname) %(refname)", PROD, RUNTIME)
+    else:
+        refs = git(root, "ls-remote", "--heads", "origin", PROD, RUNTIME)
+    found = dict((ref, sha) for sha, ref in (line.split() for line in refs.decode().splitlines()))
+    require(PROD in found, "没有生产分支")
+    if not local:
+        git(root, "fetch", "--quiet", "--no-tags", "origin", *found.values())
+    return found[PROD], found.get(RUNTIME)
+
+
+def save(root, local, tip, runtime, receipt):
+    receipt["completed_at"] = utc_now()
+    commit = receipt_commit(root, runtime, receipt)
+    refs = [(RUNTIME, commit, runtime or ZERO)]
+    if receipt["production_commit"]:
+        refs.append((PROD, receipt["production_commit"], tip))
+    if local:
+        # 测试模式在隔离仓使用相同的原子引用事务，不访问网络。
+        txn = "".join(f"update {ref} {new} {old}\n" for ref, new, old in refs)
+        git(root, "update-ref", "--stdin", data=txn.encode())
+    else:
+        git(root, "push", "--atomic", "origin", *(f"{new}:{ref}" for ref, new, _ in refs))
+
+
+def process(root, local=False):
+    tip, runtime = tips(root, local)
+    rows = git(root, "ls-tree", "-r", "--name-only", "-z", tip, "--", QUEUE)
+    existing = set(git(root, "ls-tree", "-r", "--name-only", "-z", runtime, "--", "jobs")
+                   .decode().split("\0")) if runtime else set()
+    for file in rows.decode().split("\0"):
+        match = re.fullmatch(re.escape(QUEUE) + rf"/({ID})\.json", file)
+        if not match or f"jobs/{match[1]}.json" in existing:
+            continue
+        jid = match[1]
+        tip, runtime = tips(root, local)
+        if runtime and tree_entry(root, runtime, f"jobs/{jid}.json"):
+            continue
+        receipt = job(root, tip, jid, file, local)
+        if receipt["status"] == "passed" and not receipt["production_commit"] and tips(root, local)[0] != tip:
+            receipt.update(status="failed", error="生产分支在检查期间已变化，请以新请求核验最新提交")
+        try:
+            save(root, local, tip, runtime, receipt)
+        except ValueError:
+            current, latest = tips(root, local)
+            if latest and tree_entry(root, latest, f"jobs/{jid}.json"):
+                continue
+            if not receipt["production_commit"] or current == tip:
+                raise
+            receipt.update(status="failed", production_commit=None,
+                           error="生产分支在推送前已变化，未合入清单；请基于最新提交重建请求")
+            save(root, local, current, latest, receipt)
+        print(f"{jid} {receipt['status']}", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--local-refs", action="store_true", help="仅在隔离试验仓原子写本地分支")
+    args = parser.parse_args()
+    process(args.repo.resolve(), args.local_refs)

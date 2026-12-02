@@ -1,0 +1,36 @@
+name: Dot repository worker
+on:
+  push:
+    branches: [codex/curated]
+    paths:
+      - 'OC_Twilight_Observer/04_制作/Dot执行请求/**'
+      - 'OC_Twilight_Observer/04_制作/工具/Dot仓库执行器.py'
+      - 'OC_Twilight_Observer/04_制作/工具/Dot候选发布.py'
+      - 'OC_Twilight_Observer/04_制作/工具/漫画生产清单.py'
+      - 'OC_Twilight_Observer/04_制作/工具/漫画提示词留档.py'
+      - 'OC_Twilight_Observer/04_制作/工具/GitHub原件读取桥接.py'
+      - '.github/workflows/dot-git-worker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dot-git-worker-production
+  cancel-in-progress: false
+
+jobs:
+  process:
+    if: github.ref == 'refs/heads/codex/curated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/curated
+          fetch-depth: 0
+      - name: Process pending requests
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 'OC_Twilight_Observer/04_制作/工具/Dot仓库执行器.py'
