@@ -1,0 +1,57 @@
+{
+  "trigger": "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-12-02T04:43:33+00:00",
+  "head": "381a7060ab65269cda996fc5fbb2336cea76ecbb",
+  "work_order": "READER-20261201-SEVEN",
+  "batch": "READER-20261201-SEVEN-R01",
+  "image_id": "DS20261126-08-P10",
+  "input_version": "v007",
+  "attempted_model_call": false,
+  "started_event_written": false,
+  "model_calls": 0,
+  "attempts_used": 7,
+  "attempt_limit": 20,
+  "in_flight": false,
+  "ledger_git_blob": "cbf57e94c10c5ea1e78f30a683f09e55a776fbf3",
+  "last_attempt": 7,
+  "last_terminal_at": "2026-11-29T12:43:23.847+00:00",
+  "proposed_request": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-08-P10/P10第08次拟发请求_未发送.json",
+  "prompt_source_blob": "ad1c971ffb6cb480923b95e9eaf91fa2307f6105",
+  "prior_actual_prompt_blob": "650d2944879356bc05273f05407efea4cb5a2922",
+  "source_manifest_git_blob": "d2ee6d36d8e3c6cc6ea88c259091af093848620f",
+  "source_checker_git_blob": "477da6661322df2edbec3382631c9094f130716c",
+  "source_prompt_checker_git_blob": "693496cd2697e596eb7543f52bd851a6e7c299dc",
+  "reference_blobs_matched": true,
+  "gates": [
+    {
+      "command": "python3 OC_Twilight_Observer/04_制作/工具/漫画生产清单.py --gate batch --step repair --work-order READER-20261201-SEVEN",
+      "exit_code": 0,
+      "errors": [],
+      "repair_image_ids": [
+        "DS20261126-05-P03",
+        "DS20261126-05-P05",
+        "DS20261126-08-P02",
+        "DS20261126-08-P10",
+        "DS20261126-10-P03",
+        "DS20261126-10-P04"
+      ],
+      "submit_image_ids": []
+    },
+    {
+      "command": "python3 OC_Twilight_Observer/04_制作/工具/漫画生产清单.py --gate prompt-plan --image DS20261126-08-P10 --request <本次拟发请求>",
+      "exit_code": 1,
+      "errors": [
+        "提示词核验待续：无法核对历史基线与当前分支的继承关系"
+      ]
+    }
+  ],
+  "history": {
+    "required_ancestor": "027438a5aeb6fcd4fe1520e7f12d49fd0f32a195",
+    "existing_p02_checkout_head": "b94160571412bdc45b8166455ed45f1851bd0a2d",
+    "latest_commit_in_p02_checkout": false,
+    "local_git_probe": {
+      "exit_code": 128,
+      "stderr": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+    }
+  },
+  "resume_when": "从同一私库取得覆盖本次分支头和本页账本的真实 Git 历史或经批准的只读历史材料，重新运行 prompt-plan。不是上传缺图，不重开整轮，不登记未发送的第8次为 started。"
+}
