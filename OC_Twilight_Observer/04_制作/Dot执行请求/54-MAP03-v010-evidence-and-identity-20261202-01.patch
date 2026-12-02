@@ -1,0 +1,2225 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 4e11bc3b29f7e8f65a9fc3270da1443ffb63e1ed..9539abeb8c7e6d049edfb42eac26f867f3f13b1e 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -162937,9 +162937,9 @@
+       "story_id": "DS20261126-10",
+       "page": 3,
+       "kind": "comic",
+-      "version": "v007",
+-      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P03_v007_阅读审核.png",
+-      "state": "main_review_rework_pending_dot",
++      "version": "v010",
++      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-10-P03_v010_模型原图.png",
++      "state": "dot_review_passed_working_candidate",
+       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
+       "dot_reviews": [
+         {
+@@ -165752,6 +165752,22 @@
+           "completed_at": "2026-12-02T12:12:51Z",
+           "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-10-P03/第05轮_v010_正式独立复审.json",
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第05轮_保留同版不返修.json"
++        },
++        {
++          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
++          "batch_round_id": "READER-20261201-SEVEN-R05",
++          "round": 6,
++          "image_id": "DS20261126-10-P03",
++          "budget_id": "DS20261126-10-P03",
++          "target": "image",
++          "action": "no_repair_needed",
++          "input_version": "v010",
++          "input_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "output_version": "v010",
++          "output_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "completed_at": "2026-12-02T14:48:05.034829182Z",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-10-P03/v010逐问题核对与当前工作图登记.json"
+         }
+       ],
+       "next_action": "按READER-20261201-SEVEN从v007及所列邻页实读，核对楼梯上下端，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。",
+@@ -165762,10 +165778,8 @@
+       "width": 1024,
+       "height": 1536,
+       "identity": {
+-        "bytes": 3032018,
+-        "sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-        "mtime_ns": 1796037798920413400,
+-        "host": "tcblame"
++        "sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++        "bytes": 2910209
+       },
+       "initial_draft_evidence": {
+         "scope": "cloud_workspace_only_not_in_git",
+@@ -166251,18 +166265,19 @@
+         "budget_id": "DS20261126-10-P03",
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+-        "status": "pending_dot_review",
++        "status": "completed",
+         "presentation_status": "active",
+         "start_image_version": "v007",
+         "start_image_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-        "image_version": "v007",
+-        "image_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++        "image_version": "v010",
++        "image_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
+         "description_source_revision": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json#git-blob:e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0;page=3",
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+         "opened_at": "2026-12-01T20:54:14+08:00",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "maximum_total_actual_generation_rounds": 5,
+-        "remaining_actual_presentation_generations": 5
++        "remaining_actual_presentation_generations": 5,
++        "completed_at": "2026-12-02T14:48:05.034829182Z"
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+@@ -166304,7 +166319,7 @@
+           1024,
+           1536
+         ],
+-        "review_state": "即时独立实读通过，待整批正式复审",
++        "review_state": "同版独立三次通过；当前版本已核对，未进正式目录",
+         "release_eligible": false,
+         "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R03/DS20261126-10-P03/第10次_实际终态与工作原图.json",
+         "independent_first_rereview": {
+@@ -166354,6 +166369,22 @@
+             "formal_count_applied": false
+           }
+         }
++      ],
++      "prior_manifest_identity_history": [
++        {
++          "version": "v007",
++          "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P03_v007_阅读审核.png",
++          "identity": {
++            "bytes": 3032018,
++            "sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "mtime_ns": 1796037798920413400,
++            "host": "tcblame"
++          },
++          "state": "main_review_rework_pending_dot",
++          "release_eligible": false,
++          "width": 1024,
++          "height": 1536
++        }
+       ]
+     },
+     {
+@@ -233430,8 +233461,11 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+       "resolutions": {
+         "DS20261126-10-P03": {
+-          "status": "open",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1两人各自双手托自己的单独箱子并相继下行；G2两箱留阶脚，两人空手返上。"
+         }
+       },
+       "prompt_problem_key": "unassisted-two-hands-under-box",
+@@ -233505,7 +233539,17 @@
+             ]
+           }
+         }
+-      }
++      },
++      "resolution_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "resolutions": {
++            "status": "open",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
++          },
++          "why": "保留历史版本"
++        }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-INITIAL-R01-02",
+@@ -233521,8 +233565,11 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+       "resolutions": {
+         "DS20261126-10-P03": {
+-          "status": "open",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
+         }
+       },
+       "prompt_problem_key": "question-above-answer",
+@@ -233567,7 +233614,17 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
+-      }
++      },
++      "resolution_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "resolutions": {
++            "status": "open",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
++          },
++          "why": "保留历史版本"
++        }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-INITIAL-R01-03",
+@@ -233583,8 +233640,11 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json",
+       "resolutions": {
+         "DS20261126-10-P03": {
+-          "status": "open",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G3两人沿阶往左下，前方阶脚两箱仍在；未央拿余箱，朋友拎空折车。"
+         }
+       },
+       "prompt_problem_key": "stair-descent-and-awning-axis",
+@@ -233638,7 +233698,17 @@
+             ]
+           }
+         }
+-      }
++      },
++      "resolution_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "resolutions": {
++            "status": "open",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/10_地图上没画台阶/P03_统一初审_R01_原始报告.json"
++          },
++          "why": "保留历史版本"
++        }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-INITIAL-R01-04",
+@@ -233661,46 +233731,60 @@
+       "prompt_problem_key": "visible-speaker-tail",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "本条原约束为「每个气泡的尾落在本格可见说话人头旁。」。当前同版实际组观察为「第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。」；实际阅读影响为「未见会使读者认错说话人的指向问题。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。本条具体按「非关键尾尖落点或气泡高度；以实际说话人及问答可读性判断，不要求复制原几何落点」处理；这不是声称旧制作手势/几何已被精确复画。",
+-          "evidence_kind": "registered_main_group",
+-          "source_issue_id": "DS20261126-10-P03-INITIAL-R01-04",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-04",
+-          "source_group_assessment_index": 3,
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "group_finding": "not_present",
+-          "group_observation": "第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。",
+-          "group_reader_impact": "未见会使读者认错说话人的指向问题。",
+-          "group_severity": "blocking",
+-          "per_issue_constraint": "每个气泡的尾落在本格可见说话人头旁。",
+-          "per_issue_same_object_reason": "预登记对象「对白归属与自然读序」的本条约束已按对象及具体条件核对；气泡与发言：原文气泡,说话，本轮实见气泡；本条属于非关键尾尖落点或气泡高度；以实际说话人及问答可读性判断，不要求复制原几何落点。当前实际组观察及同次逐格观察表明第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。，不把旧姿势/落点是否精确复现当作新的硬项。",
+-          "per_issue_reader_impact": "本条原约束为「每个气泡的尾落在本格可见说话人头旁。」。当前同版实际组观察为「第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。」；实际阅读影响为「未见会使读者认错说话人的指向问题。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。本条具体按「非关键尾尖落点或气泡高度；以实际说话人及问答可读性判断，不要求复制原几何落点」处理；这不是声称旧制作手势/几何已被精确复画。",
+-          "specific_coverage_facts": [
+-            "气泡与发言：原文气泡,说话，本轮实见气泡"
+-          ],
+-          "supporting_main_observations": [
+-            {
+-              "index": 3,
+-              "record": {
+-                "panel": 4,
+-                "visible": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。",
+-                "text_and_speakers": "上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++          "reader_impact": "G4首末泡均有朝右的独立尾线，左泡朝朋友；右边尾端未贴嘴，保留泡尾精度意见。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "reader_impact": "本条原约束为「每个气泡的尾落在本格可见说话人头旁。」。当前同版实际组观察为「第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。」；实际阅读影响为「未见会使读者认错说话人的指向问题。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。本条具体按「非关键尾尖落点或气泡高度；以实际说话人及问答可读性判断，不要求复制原几何落点」处理；这不是声称旧制作手势/几何已被精确复画。",
++            "evidence_kind": "registered_main_group",
++            "source_issue_id": "DS20261126-10-P03-INITIAL-R01-04",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-04",
++            "source_group_assessment_index": 3,
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "group_finding": "not_present",
++            "group_observation": "第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。",
++            "group_reader_impact": "未见会使读者认错说话人的指向问题。",
++            "group_severity": "blocking",
++            "per_issue_constraint": "每个气泡的尾落在本格可见说话人头旁。",
++            "per_issue_same_object_reason": "预登记对象「对白归属与自然读序」的本条约束已按对象及具体条件核对；气泡与发言：原文气泡,说话，本轮实见气泡；本条属于非关键尾尖落点或气泡高度；以实际说话人及问答可读性判断，不要求复制原几何落点。当前实际组观察及同次逐格观察表明第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。，不把旧姿势/落点是否精确复现当作新的硬项。",
++            "per_issue_reader_impact": "本条原约束为「每个气泡的尾落在本格可见说话人头旁。」。当前同版实际组观察为「第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。」；实际阅读影响为「未见会使读者认错说话人的指向问题。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。本条具体按「非关键尾尖落点或气泡高度；以实际说话人及问答可读性判断，不要求复制原几何落点」处理；这不是声称旧制作手势/几何已被精确复画。",
++            "specific_coverage_facts": [
++              "气泡与发言：原文气泡,说话，本轮实见气泡"
++            ],
++            "supporting_main_observations": [
++              {
++                "index": 3,
++                "record": {
++                  "panel": 4,
++                  "visible": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。",
++                  "text_and_speakers": "上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++                }
+               }
+-            }
+-          ],
+-          "reader_policy_making_detail_basis": "非关键尾尖落点或气泡高度；以实际说话人及问答可读性判断，不要求复制原几何落点",
+-          "source_registered_panel_scope": [
+-            1,
+-            4
+-          ],
+-          "candidate_only": true,
+-          "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++            ],
++            "reader_policy_making_detail_basis": "非关键尾尖落点或气泡高度；以实际说话人及问答可读性判断，不要求复制原几何落点",
++            "source_registered_panel_scope": [
++              1,
++              4
++            ],
++            "candidate_only": true,
++            "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-INITIAL-R01-05",
+@@ -233723,43 +233807,57 @@
+       "prompt_problem_key": "standing-while-taking-photo",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-10-P03/v010逐问题核对与当前工作图登记.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "差评和“没用解气”的笑点可读，静态持机即可。",
+-          "evidence_kind": "registered_source_semantic_check",
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "source_issue_id": "DS20261126-10-P03-INITIAL-R01-05",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-01",
+-          "per_issue_constraint": "未央站车侧拍摄。",
+-          "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
+-          "semantic_case_id": "0514",
+-          "object_match_reason": "旧约束为“未央站车侧拍摄。”。当版v007既有阅读记录：短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；朋友在第1格回头看向抱箱的未央；第3格拎折叠车下行；第4格蹲在小车旁按住箱角。未央在第4格看手机并抬手示意，姿势均能辨认。。语义对应：旧项要求未央站车侧拍摄；当版她站车旁看手机抬手并说给导航打差评，未证明按快门。拍摄这个普通操作阶段不是吐槽的必要前提。",
+-          "specific_support": {
++          "reader_impact": "G4未央在右侧车外近景举手机，动作明确；下半身出画，不宣称可逐像素确认站姿。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-            "check_indices": [
+-              5
+-            ],
+-            "observation_indices": [
+-              3
+-            ],
+-            "quotes": [
+-              {
+-                "field": "observations.combined",
+-                "index": 3,
+-                "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
+-              },
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 5,
+-                "quote": "朋友在第1格回头看向抱箱的未央；第3格拎折叠车下行；第4格蹲在小车旁按住箱角。未央在第4格看手机并抬手示意，姿势均能辨认。"
+-              }
+-            ]
+-          }
++            "reader_impact": "差评和“没用解气”的笑点可读，静态持机即可。",
++            "evidence_kind": "registered_source_semantic_check",
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "source_issue_id": "DS20261126-10-P03-INITIAL-R01-05",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-01",
++            "per_issue_constraint": "未央站车侧拍摄。",
++            "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
++            "semantic_case_id": "0514",
++            "object_match_reason": "旧约束为“未央站车侧拍摄。”。当版v007既有阅读记录：短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；朋友在第1格回头看向抱箱的未央；第3格拎折叠车下行；第4格蹲在小车旁按住箱角。未央在第4格看手机并抬手示意，姿势均能辨认。。语义对应：旧项要求未央站车侧拍摄；当版她站车旁看手机抬手并说给导航打差评，未证明按快门。拍摄这个普通操作阶段不是吐槽的必要前提。",
++            "specific_support": {
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++              "check_indices": [
++                5
++              ],
++              "observation_indices": [
++                3
++              ],
++              "quotes": [
++                {
++                  "field": "observations.combined",
++                  "index": 3,
++                  "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 5,
++                  "quote": "朋友在第1格回头看向抱箱的未央；第3格拎折叠车下行；第4格蹲在小车旁按住箱角。未央在第4格看手机并抬手示意，姿势均能辨认。"
++                }
++              ]
++            }
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P04-INITIAL-R01-01",
+@@ -255503,6 +255601,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1两人各自双手托自己的单独箱子并相继下行；G2两箱留阶脚，两人空手返上。"
++        }
+       }
+     },
+     {
+@@ -255569,6 +255676,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -255611,6 +255727,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
+       }
+     },
+     {
+@@ -268232,6 +268357,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -268250,61 +268384,75 @@
+       "shared_prompt_key": null,
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-10-P03/v010逐问题核对与当前工作图登记.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "三箱和折叠车都到下端的结果可读，精确台阶数及折叠瞬间不作阅读硬伤。",
+-          "evidence_kind": "registered_source_semantic_check",
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v003-R02-02",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
+-          "per_issue_constraint": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
+-          "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
+-          "semantic_case_id": "0516",
+-          "object_match_reason": "旧约束为“第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。”。当版v007既有阅读记录：空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。；未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。；短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。；第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。。语义对应：旧项要求首趟底部两箱、第三箱与车留顶，再卸箱折车，并固定七八阶；当版底两、顶一和车的分布及末格三箱重装明确。折车动作可省略，实际阶数比七八多一两级不改变楼梯阻车的原因。",
+-          "specific_support": {
++          "reader_impact": "G2保留阶下两箱、阶上一箱与展开空车的两个平台，但台阶可见超过八级；本版并未恢复旧级数，不影响两趟和方向。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-            "check_indices": [
+-              2,
+-              3
+-            ],
+-            "observation_indices": [
+-              1,
+-              2,
+-              3
+-            ],
+-            "quotes": [
+-              {
+-                "field": "observations.combined",
+-                "index": 1,
+-                "quote": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。"
+-              },
+-              {
+-                "field": "observations.combined",
+-                "index": 2,
+-                "quote": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。"
+-              },
+-              {
+-                "field": "observations.combined",
+-                "index": 3,
+-                "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
+-              },
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 2,
+-                "quote": "第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。"
+-              },
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 3,
+-                "quote": "第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。"
+-              }
+-            ]
+-          }
++            "reader_impact": "三箱和折叠车都到下端的结果可读，精确台阶数及折叠瞬间不作阅读硬伤。",
++            "evidence_kind": "registered_source_semantic_check",
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v003-R02-02",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
++            "per_issue_constraint": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
++            "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
++            "semantic_case_id": "0516",
++            "object_match_reason": "旧约束为“第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。”。当版v007既有阅读记录：空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。；未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。；短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。；第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。。语义对应：旧项要求首趟底部两箱、第三箱与车留顶，再卸箱折车，并固定七八阶；当版底两、顶一和车的分布及末格三箱重装明确。折车动作可省略，实际阶数比七八多一两级不改变楼梯阻车的原因。",
++            "specific_support": {
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++              "check_indices": [
++                2,
++                3
++              ],
++              "observation_indices": [
++                1,
++                2,
++                3
++              ],
++              "quotes": [
++                {
++                  "field": "observations.combined",
++                  "index": 1,
++                  "quote": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。"
++                },
++                {
++                  "field": "observations.combined",
++                  "index": 2,
++                  "quote": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。"
++                },
++                {
++                  "field": "observations.combined",
++                  "index": 3,
++                  "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 2,
++                  "quote": "第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 3,
++                  "quote": "第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。"
++                }
++              ]
++            }
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v003-R02-03",
+@@ -268322,47 +268470,61 @@
+       "shared_prompt_key": null,
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "evidence_kind": "registered_main_group",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v003-R02-03",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-01",
+-          "source_group_assessment_index": 0,
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "group_finding": "not_present",
+-          "group_observation": "两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。",
+-          "group_reader_impact": "相对位置和动作不会使读者误认人物正在做什么。",
+-          "group_severity": "blocking",
+-          "per_issue_constraint": "折车明确由一手承重离地，空手平衡。",
+-          "per_issue_same_object_reason": "预登记对象「人物动作、姿态与相对位置」的本条约束已按对象及具体条件核对；手部：原文手，本轮实见手",
+-          "per_issue_reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "specific_coverage_facts": [
+-            "手部：原文手，本轮实见手"
+-          ],
+-          "supporting_main_observations": [
+-            {
+-              "index": 2,
+-              "record": {
+-                "panel": 3,
+-                "visible": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。",
+-                "text_and_speakers": "无对白。"
++          "reader_impact": "G3朋友单手抓折车上把、车布斗垂合无货；轮缘近阶边，不能宣称都有明显空隙。三份同版实读自然读作拎车下阶。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "evidence_kind": "registered_main_group",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v003-R02-03",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-01",
++            "source_group_assessment_index": 0,
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "group_finding": "not_present",
++            "group_observation": "两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。",
++            "group_reader_impact": "相对位置和动作不会使读者误认人物正在做什么。",
++            "group_severity": "blocking",
++            "per_issue_constraint": "折车明确由一手承重离地，空手平衡。",
++            "per_issue_same_object_reason": "预登记对象「人物动作、姿态与相对位置」的本条约束已按对象及具体条件核对；手部：原文手，本轮实见手",
++            "per_issue_reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "specific_coverage_facts": [
++              "手部：原文手，本轮实见手"
++            ],
++            "supporting_main_observations": [
++              {
++                "index": 2,
++                "record": {
++                  "panel": 3,
++                  "visible": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。",
++                  "text_and_speakers": "无对白。"
++                }
+               }
+-            }
+-          ],
+-          "reader_policy_making_detail_basis": null,
+-          "source_registered_panel_scope": [
+-            1,
+-            3,
+-            4
+-          ],
+-          "candidate_only": true,
+-          "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++            ],
++            "reader_policy_making_detail_basis": null,
++            "source_registered_panel_scope": [
++              1,
++              3,
++              4
++            ],
++            "candidate_only": true,
++            "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v003-R02-04",
+@@ -268403,6 +268565,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
+       }
+     },
+     {
+@@ -268446,6 +268617,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -268522,6 +268702,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
+       }
+     },
+     {
+@@ -281759,6 +281948,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1两人各自双手托自己的单独箱子并相继下行；G2两箱留阶脚，两人空手返上。"
++        }
+       }
+     },
+     {
+@@ -281835,6 +282033,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -281892,6 +282099,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G4从高到低三泡为「我要给导航打差评。」「有用吗？」「没用，解气。」；左右尾线交替。"
++        }
+       }
+     },
+     {
+@@ -281952,6 +282168,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
+       }
+     },
+     {
+@@ -281995,6 +282220,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -282015,61 +282249,75 @@
+       "severity": "still_present",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-10-P03/v010逐问题核对与当前工作图登记.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "三箱和折叠车都到下端的结果可读，精确台阶数及折叠瞬间不作阅读硬伤。",
+-          "evidence_kind": "registered_source_semantic_check",
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-06",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
+-          "per_issue_constraint": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
+-          "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
+-          "semantic_case_id": "0517",
+-          "object_match_reason": "旧约束为“第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。”。当版v007既有阅读记录：空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。；未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。；短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。；第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。。语义对应：旧项要求首趟底部两箱、第三箱与车留顶，再卸箱折车，并固定七八阶；当版底两、顶一和车的分布及末格三箱重装明确。折车动作可省略，实际阶数比七八多一两级不改变楼梯阻车的原因。",
+-          "specific_support": {
++          "reader_impact": "G2保留阶下两箱、阶上一箱与展开空车的两个平台，但台阶可见超过八级；本版并未恢复旧级数，不影响两趟和方向。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-            "check_indices": [
+-              2,
+-              3
+-            ],
+-            "observation_indices": [
+-              1,
+-              2,
+-              3
+-            ],
+-            "quotes": [
+-              {
+-                "field": "observations.combined",
+-                "index": 1,
+-                "quote": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。"
+-              },
+-              {
+-                "field": "observations.combined",
+-                "index": 2,
+-                "quote": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。"
+-              },
+-              {
+-                "field": "observations.combined",
+-                "index": 3,
+-                "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
+-              },
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 2,
+-                "quote": "第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。"
+-              },
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 3,
+-                "quote": "第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。"
+-              }
+-            ]
+-          }
++            "reader_impact": "三箱和折叠车都到下端的结果可读，精确台阶数及折叠瞬间不作阅读硬伤。",
++            "evidence_kind": "registered_source_semantic_check",
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-06",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
++            "per_issue_constraint": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
++            "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
++            "semantic_case_id": "0517",
++            "object_match_reason": "旧约束为“第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。”。当版v007既有阅读记录：空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。；未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。；短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。；第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。。语义对应：旧项要求首趟底部两箱、第三箱与车留顶，再卸箱折车，并固定七八阶；当版底两、顶一和车的分布及末格三箱重装明确。折车动作可省略，实际阶数比七八多一两级不改变楼梯阻车的原因。",
++            "specific_support": {
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++              "check_indices": [
++                2,
++                3
++              ],
++              "observation_indices": [
++                1,
++                2,
++                3
++              ],
++              "quotes": [
++                {
++                  "field": "observations.combined",
++                  "index": 1,
++                  "quote": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。"
++                },
++                {
++                  "field": "observations.combined",
++                  "index": 2,
++                  "quote": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。"
++                },
++                {
++                  "field": "observations.combined",
++                  "index": 3,
++                  "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 2,
++                  "quote": "第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 3,
++                  "quote": "第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。"
++                }
++              ]
++            }
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-07",
+@@ -282089,47 +282337,61 @@
+       "severity": "uncertain",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "evidence_kind": "registered_main_group",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-07",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-01",
+-          "source_group_assessment_index": 0,
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "group_finding": "not_present",
+-          "group_observation": "两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。",
+-          "group_reader_impact": "相对位置和动作不会使读者误认人物正在做什么。",
+-          "group_severity": "blocking",
+-          "per_issue_constraint": "折车明确由一手承重离地，空手平衡。",
+-          "per_issue_same_object_reason": "预登记对象「人物动作、姿态与相对位置」的本条约束已按对象及具体条件核对；手部：原文手，本轮实见手",
+-          "per_issue_reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "specific_coverage_facts": [
+-            "手部：原文手，本轮实见手"
+-          ],
+-          "supporting_main_observations": [
+-            {
+-              "index": 2,
+-              "record": {
+-                "panel": 3,
+-                "visible": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。",
+-                "text_and_speakers": "无对白。"
++          "reader_impact": "G3朋友单手抓折车上把、车布斗垂合无货；轮缘近阶边，不能宣称都有明显空隙。三份同版实读自然读作拎车下阶。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "evidence_kind": "registered_main_group",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-07",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-01",
++            "source_group_assessment_index": 0,
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "group_finding": "not_present",
++            "group_observation": "两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。",
++            "group_reader_impact": "相对位置和动作不会使读者误认人物正在做什么。",
++            "group_severity": "blocking",
++            "per_issue_constraint": "折车明确由一手承重离地，空手平衡。",
++            "per_issue_same_object_reason": "预登记对象「人物动作、姿态与相对位置」的本条约束已按对象及具体条件核对；手部：原文手，本轮实见手",
++            "per_issue_reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "specific_coverage_facts": [
++              "手部：原文手，本轮实见手"
++            ],
++            "supporting_main_observations": [
++              {
++                "index": 2,
++                "record": {
++                  "panel": 3,
++                  "visible": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。",
++                  "text_and_speakers": "无对白。"
++                }
+               }
+-            }
+-          ],
+-          "reader_policy_making_detail_basis": null,
+-          "source_registered_panel_scope": [
+-            1,
+-            3,
+-            4
+-          ],
+-          "candidate_only": true,
+-          "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++            ],
++            "reader_policy_making_detail_basis": null,
++            "source_registered_panel_scope": [
++              1,
++              3,
++              4
++            ],
++            "candidate_only": true,
++            "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-08",
+@@ -282172,6 +282434,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
+       }
+     },
+     {
+@@ -282248,6 +282519,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
+       }
+     },
+     {
+@@ -284868,6 +285148,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -298273,6 +298562,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -298291,30 +298589,44 @@
+       "shared_prompt_key": "takeover-full-page",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
+           "policy_version": "reader-impact-v1",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "原项具体约束：『没用，解气。』气泡尾向本格未央头部附近。；本次同版实际完整主复核在该对象组未见原疑点，实际所见：第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。；阅读影响：未见会使读者认错说话人的指向问题。。此为当版依据的重新分级，不声称原像素已被返修。",
+-          "followup_check_indices": [
+-            0
+-          ],
+-          "object_anchor": "气泡",
+-          "object_match_reason": "原问题DS20261126-10-P03-TAKEOVER-v005-R04-02、主复核组DS20261126-10-P03-MAIN-CHECK-04和第0项实际检查共同记录「气泡」；原位置x625–872 y964–1049，组实读位置第1格、第4格；具体检查观察：可见文字依次为“别晃。”“没晃，底软。”“我要给导航打差评。”“有用吗？”“没用，解气。”，与本页所给文字一致。",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-04",
+-          "source_group_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "source_group_finding": "not_present",
+-          "source_group_actual_observation": "第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。",
+-          "source_group_original_severity": "blocking",
+-          "source_group_reader_impact": "未见会使读者认错说话人的指向问题。",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-02",
+-          "source_issue_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第04轮_10_实读.jsonl#DS20261126-10-P03-v005",
+-          "source_issue_expectation": "『没用，解气。』气泡尾向本格未央头部附近。",
+-          "zero_based_check_indices": true,
+-          "candidate_only": true,
+-          "severity": "advisory"
++          "severity": "advisory",
++          "reader_impact": "G4首末泡均有朝右的独立尾线，左泡朝朋友；右边尾端未贴嘴，保留泡尾精度意见。"
+         }
+-      }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "reader_impact": "原项具体约束：『没用，解气。』气泡尾向本格未央头部附近。；本次同版实际完整主复核在该对象组未见原疑点，实际所见：第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。；阅读影响：未见会使读者认错说话人的指向问题。。此为当版依据的重新分级，不声称原像素已被返修。",
++            "followup_check_indices": [
++              0
++            ],
++            "object_anchor": "气泡",
++            "object_match_reason": "原问题DS20261126-10-P03-TAKEOVER-v005-R04-02、主复核组DS20261126-10-P03-MAIN-CHECK-04和第0项实际检查共同记录「气泡」；原位置x625–872 y964–1049，组实读位置第1格、第4格；具体检查观察：可见文字依次为“别晃。”“没晃，底软。”“我要给导航打差评。”“有用吗？”“没用，解气。”，与本页所给文字一致。",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-04",
++            "source_group_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "source_group_finding": "not_present",
++            "source_group_actual_observation": "第1格两处气泡分别对应朋友与未央；第4格的三处气泡依次对应未央、朋友、未央，位置与人物相符。",
++            "source_group_original_severity": "blocking",
++            "source_group_reader_impact": "未见会使读者认错说话人的指向问题。",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-02",
++            "source_issue_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第04轮_10_实读.jsonl#DS20261126-10-P03-v005",
++            "source_issue_expectation": "『没用，解气。』气泡尾向本格未央头部附近。",
++            "zero_based_check_indices": true,
++            "candidate_only": true,
++            "severity": "advisory"
++          },
++          "why": "保留历史版本"
++        }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-03",
+@@ -298392,101 +298704,32 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+-      "issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-04",
+-      "status": "open",
+-      "image_ids": [
+-        "DS20261126-10-P03"
+-      ],
+-      "version": "v005",
+-      "location": "格1 x62–365 y38–237",
+-      "observation": "『没晃，底软。』仍置于『别晃。』之上。",
+-      "expected": "先读短发朋友提醒，再读未央的回应。",
+-      "issue_family": "continuity",
+-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第04轮_10_实读.jsonl#DS20261126-10-P03-v005",
+-      "prompt_problem_key": "continuity:G1:2",
+-      "shared_prompt_key": null,
+-      "continuing_issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-05",
+-      "severity": "still_present",
+-      "reassessments": {
+-        "DS20261126-10-P03": {
+-          "policy_version": "reader-impact-v1",
+-          "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "提醒与回应的说话人、软箱底的解释清楚，读者不会因两泡高低差认反事件。",
+-          "evidence_kind": "registered_source_semantic_check",
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-04",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-03",
+-          "per_issue_constraint": "先读短发朋友提醒，再读未央的回应。",
+-          "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题关键约束语义裁决.json",
+-          "semantic_case_id": "0175",
+-          "object_match_reason": "源约束「先读短发朋友提醒，再读未央的回应。」；旧观察为「『没晃，底软。』仍置于『别晃。』之上。」。当版v007的实际记录为「第1格先读到朋友的“别晃。”再读到未央的回应；第4格按气泡位置读到未央发言、朋友提问、未央回应，气泡位置与人物相对位置相符。」「第1格的提醒与回应按左右顺序排列；第4格的吐槽、提问、回应按气泡位置自然衔接。」。旧约束要求别晃必须严格位于没晃底软上方；旧当版记录也承认朋友泡在左、未央答泡在右。当前第1格左右、尾指及语义支持朋友提醒后未央回应，专项明确自然读序成立；泡顶高低不成为新硬门槛。",
+-          "specific_support": {
+-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-            "image_id": "DS20261126-10-P03",
+-            "version": "v007",
+-            "sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-            "identity_compared_to_material": true,
+-            "check_indices": [
+-              1
+-            ],
+-            "observation_indices": [
+-              0
+-            ],
+-            "quotes": [
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 1,
+-                "location": "第1格、第4格",
+-                "question": "对白归属和自然读序是否清楚？",
+-                "quote": "第1格先读到朋友的“别晃。”再读到未央的回应；第4格按气泡位置读到未央发言、朋友提问、未央回应，气泡位置与人物相对位置相符。",
+-                "result": "pass",
+-                "reader_impact": "问答关系和说话人可辨，没有因读序导致的误解。"
+-              },
+-              {
+-                "field": "observations.visible",
+-                "index": 0,
+-                "panel": 1,
+-                "quote": "灰紫短发朋友在前景台阶上行走，回头看向身后；黑发马尾、发侧有星形发饰的未央在后方抱着纸箱下台阶。朋友穿灰紫外套和深色裤，未央穿米白开衫和浅灰裤。"
+-              },
+-              {
+-                "field": "observations.text_and_speakers",
+-                "index": 0,
+-                "panel": 1,
+-                "quote": "按左右读序，短发朋友说“别晃。”；未央回应“没晃，底软。”两处气泡分别靠近对应人物，尾尖朝向也支持该归属。"
+-              },
+-              {
+-                "field": "legacy_issue_assessments.observation",
+-                "index": 2,
+-                "group_id": "DS20261126-10-P03-MAIN-CHECK-03",
+-                "quote": "第1格的提醒与回应按左右顺序排列；第4格的吐槽、提问、回应按气泡位置自然衔接。",
+-                "reader_impact": "对话顺序没有颠倒关键因果或造成问答难以理解。"
+-              }
+-            ]
+-          }
+-        }
+-      }
+-    },
+-    {
+-      "issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-05",
++      "issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-04",
+       "status": "open",
+       "image_ids": [
+         "DS20261126-10-P03"
+       ],
+       "version": "v005",
+-      "location": "格2 x543–978 y110–706",
+-      "observation": "首趟底两、顶端第三和空车位置正确，但台阶约十级，超过要求的七八级。",
+-      "expected": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
++      "location": "格1 x62–365 y38–237",
++      "observation": "『没晃，底软。』仍置于『别晃。』之上。",
++      "expected": "先读短发朋友提醒，再读未央的回应。",
+       "issue_family": "continuity",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第04轮_10_实读.jsonl#DS20261126-10-P03-v005",
+-      "prompt_problem_key": "continuity:G2顶端箱车及台阶:2",
++      "prompt_problem_key": "continuity:G1:2",
+       "shared_prompt_key": null,
+-      "continuing_issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-06",
++      "continuing_issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-05",
+       "severity": "still_present",
+       "reassessments": {
+         "DS20261126-10-P03": {
+@@ -298495,57 +298738,158 @@
+           "verified_version": "v007",
+           "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "三箱和折叠车都到下端的结果可读，精确台阶数及折叠瞬间不作阅读硬伤。",
++          "reader_impact": "提醒与回应的说话人、软箱底的解释清楚，读者不会因两泡高低差认反事件。",
+           "evidence_kind": "registered_source_semantic_check",
+           "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-05",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
+-          "per_issue_constraint": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
+-          "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
+-          "semantic_case_id": "0518",
+-          "object_match_reason": "旧约束为“第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。”。当版v007既有阅读记录：空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。；未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。；短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。；第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。。语义对应：旧项要求首趟底部两箱、第三箱与车留顶，再卸箱折车，并固定七八阶；当版底两、顶一和车的分布及末格三箱重装明确。折车动作可省略，实际阶数比七八多一两级不改变楼梯阻车的原因。",
++          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-04",
++          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-03",
++          "per_issue_constraint": "先读短发朋友提醒，再读未央的回应。",
++          "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题关键约束语义裁决.json",
++          "semantic_case_id": "0175",
++          "object_match_reason": "源约束「先读短发朋友提醒，再读未央的回应。」；旧观察为「『没晃，底软。』仍置于『别晃。』之上。」。当版v007的实际记录为「第1格先读到朋友的“别晃。”再读到未央的回应；第4格按气泡位置读到未央发言、朋友提问、未央回应，气泡位置与人物相对位置相符。」「第1格的提醒与回应按左右顺序排列；第4格的吐槽、提问、回应按气泡位置自然衔接。」。旧约束要求别晃必须严格位于没晃底软上方；旧当版记录也承认朋友泡在左、未央答泡在右。当前第1格左右、尾指及语义支持朋友提醒后未央回应，专项明确自然读序成立；泡顶高低不成为新硬门槛。",
+           "specific_support": {
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "image_id": "DS20261126-10-P03",
++            "version": "v007",
++            "sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "identity_compared_to_material": true,
+             "check_indices": [
+-              2,
+-              3
++              1
+             ],
+             "observation_indices": [
+-              1,
+-              2,
+-              3
++              0
+             ],
+             "quotes": [
+               {
+-                "field": "observations.combined",
++                "field": "challenge_checks.observation",
+                 "index": 1,
+-                "quote": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。"
++                "location": "第1格、第4格",
++                "question": "对白归属和自然读序是否清楚？",
++                "quote": "第1格先读到朋友的“别晃。”再读到未央的回应；第4格按气泡位置读到未央发言、朋友提问、未央回应，气泡位置与人物相对位置相符。",
++                "result": "pass",
++                "reader_impact": "问答关系和说话人可辨，没有因读序导致的误解。"
+               },
+               {
+-                "field": "observations.combined",
+-                "index": 2,
+-                "quote": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。"
++                "field": "observations.visible",
++                "index": 0,
++                "panel": 1,
++                "quote": "灰紫短发朋友在前景台阶上行走，回头看向身后；黑发马尾、发侧有星形发饰的未央在后方抱着纸箱下台阶。朋友穿灰紫外套和深色裤，未央穿米白开衫和浅灰裤。"
+               },
+               {
+-                "field": "observations.combined",
+-                "index": 3,
+-                "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++                "field": "observations.text_and_speakers",
++                "index": 0,
++                "panel": 1,
++                "quote": "按左右读序，短发朋友说“别晃。”；未央回应“没晃，底软。”两处气泡分别靠近对应人物，尾尖朝向也支持该归属。"
+               },
+               {
+-                "field": "challenge_checks.observation",
++                "field": "legacy_issue_assessments.observation",
+                 "index": 2,
+-                "quote": "第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。"
+-              },
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 3,
+-                "quote": "第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。"
++                "group_id": "DS20261126-10-P03-MAIN-CHECK-03",
++                "quote": "第1格的提醒与回应按左右顺序排列；第4格的吐槽、提问、回应按气泡位置自然衔接。",
++                "reader_impact": "对话顺序没有颠倒关键因果或造成问答难以理解。"
+               }
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
++    {
++      "issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-05",
++      "status": "open",
++      "image_ids": [
++        "DS20261126-10-P03"
++      ],
++      "version": "v005",
++      "location": "格2 x543–978 y110–706",
++      "observation": "首趟底两、顶端第三和空车位置正确，但台阶约十级，超过要求的七八级。",
++      "expected": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
++      "issue_family": "continuity",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第04轮_10_实读.jsonl#DS20261126-10-P03-v005",
++      "prompt_problem_key": "continuity:G2顶端箱车及台阶:2",
++      "shared_prompt_key": null,
++      "continuing_issue_id": "DS20261126-10-P03-TAKEOVER-v004-R03-06",
++      "severity": "still_present",
++      "reassessments": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-10-P03/v010逐问题核对与当前工作图登记.json",
++          "policy_version": "reader-impact-v1",
++          "severity": "advisory",
++          "reader_impact": "G2保留阶下两箱、阶上一箱与展开空车的两个平台，但台阶可见超过八级；本版并未恢复旧级数，不影响两趟和方向。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "reader_impact": "三箱和折叠车都到下端的结果可读，精确台阶数及折叠瞬间不作阅读硬伤。",
++            "evidence_kind": "registered_source_semantic_check",
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-05",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
++            "per_issue_constraint": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
++            "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
++            "semantic_case_id": "0518",
++            "object_match_reason": "旧约束为“第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。”。当版v007既有阅读记录：空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。；未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。；短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。；第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。。语义对应：旧项要求首趟底部两箱、第三箱与车留顶，再卸箱折车，并固定七八阶；当版底两、顶一和车的分布及末格三箱重装明确。折车动作可省略，实际阶数比七八多一两级不改变楼梯阻车的原因。",
++            "specific_support": {
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++              "check_indices": [
++                2,
++                3
++              ],
++              "observation_indices": [
++                1,
++                2,
++                3
++              ],
++              "quotes": [
++                {
++                  "field": "observations.combined",
++                  "index": 1,
++                  "quote": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。"
++                },
++                {
++                  "field": "observations.combined",
++                  "index": 2,
++                  "quote": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。"
++                },
++                {
++                  "field": "observations.combined",
++                  "index": 3,
++                  "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 2,
++                  "quote": "第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 3,
++                  "quote": "第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。"
++                }
++              ]
++            }
++          },
++          "why": "保留历史版本"
++        }
++      ]
++    },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-06",
+       "status": "open",
+@@ -298564,47 +298908,61 @@
+       "severity": "uncertain",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "evidence_kind": "registered_main_group",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-06",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-01",
+-          "source_group_assessment_index": 0,
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "group_finding": "not_present",
+-          "group_observation": "两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。",
+-          "group_reader_impact": "相对位置和动作不会使读者误认人物正在做什么。",
+-          "group_severity": "blocking",
+-          "per_issue_constraint": "折车明确由一手承重离地，空手平衡。",
+-          "per_issue_same_object_reason": "预登记对象「人物动作、姿态与相对位置」的本条约束已按对象及具体条件核对；手部：原文手，本轮实见手",
+-          "per_issue_reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "specific_coverage_facts": [
+-            "手部：原文手，本轮实见手"
+-          ],
+-          "supporting_main_observations": [
+-            {
+-              "index": 2,
+-              "record": {
+-                "panel": 3,
+-                "visible": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。",
+-                "text_and_speakers": "无对白。"
++          "reader_impact": "G3朋友单手抓折车上把、车布斗垂合无货；轮缘近阶边，不能宣称都有明显空隙。三份同版实读自然读作拎车下阶。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "evidence_kind": "registered_main_group",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-06",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-01",
++            "source_group_assessment_index": 0,
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "group_finding": "not_present",
++            "group_observation": "两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。",
++            "group_reader_impact": "相对位置和动作不会使读者误认人物正在做什么。",
++            "group_severity": "blocking",
++            "per_issue_constraint": "折车明确由一手承重离地，空手平衡。",
++            "per_issue_same_object_reason": "预登记对象「人物动作、姿态与相对位置」的本条约束已按对象及具体条件核对；手部：原文手，本轮实见手",
++            "per_issue_reader_impact": "本条原约束为「折车明确由一手承重离地，空手平衡。」。当前同版实际组观察为「两人在台阶上的朝向和动作可辨；朋友在末格蹲在小车旁，未央站在车侧拿手机。」；实际阅读影响为「相对位置和动作不会使读者误认人物正在做什么。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "specific_coverage_facts": [
++              "手部：原文手，本轮实见手"
++            ],
++            "supporting_main_observations": [
++              {
++                "index": 2,
++                "record": {
++                  "panel": 3,
++                  "visible": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。",
++                  "text_and_speakers": "无对白。"
++                }
+               }
+-            }
+-          ],
+-          "reader_policy_making_detail_basis": null,
+-          "source_registered_panel_scope": [
+-            1,
+-            3,
+-            4
+-          ],
+-          "candidate_only": true,
+-          "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++            ],
++            "reader_policy_making_detail_basis": null,
++            "source_registered_panel_scope": [
++              1,
++              3,
++              4
++            ],
++            "candidate_only": true,
++            "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v005-R04-07",
+@@ -298682,6 +299040,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -304065,6 +304432,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -304131,6 +304507,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
+       }
+     },
+     {
+@@ -304196,6 +304581,15 @@
+           "candidate_only": true,
+           "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "现版P02末格及P03开篇均为未央浅灰长裤、浅袜和深鞋；两趟保持角色与衣装。"
++        }
+       }
+     },
+     {
+@@ -304274,6 +304668,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -304352,6 +304755,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -304430,6 +304842,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -304450,61 +304871,75 @@
+       "severity": "still_present",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-10-P03/v010逐问题核对与当前工作图登记.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "三箱和折叠车都到下端的结果可读，精确台阶数及折叠瞬间不作阅读硬伤。",
+-          "evidence_kind": "registered_source_semantic_check",
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v006-R05-07",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
+-          "per_issue_constraint": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
+-          "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
+-          "semantic_case_id": "0519",
+-          "object_match_reason": "旧约束为“第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。”。当版v007既有阅读记录：空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。；未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。；短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。；第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。。语义对应：旧项要求首趟底部两箱、第三箱与车留顶，再卸箱折车，并固定七八阶；当版底两、顶一和车的分布及末格三箱重装明确。折车动作可省略，实际阶数比七八多一两级不改变楼梯阻车的原因。",
+-          "specific_support": {
++          "reader_impact": "G2保留阶下两箱、阶上一箱与展开空车的两个平台，但台阶可见超过八级；本版并未恢复旧级数，不影响两趟和方向。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-            "check_indices": [
+-              2,
+-              3
+-            ],
+-            "observation_indices": [
+-              1,
+-              2,
+-              3
+-            ],
+-            "quotes": [
+-              {
+-                "field": "observations.combined",
+-                "index": 1,
+-                "quote": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。"
+-              },
+-              {
+-                "field": "observations.combined",
+-                "index": 2,
+-                "quote": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。"
+-              },
+-              {
+-                "field": "observations.combined",
+-                "index": 3,
+-                "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
+-              },
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 2,
+-                "quote": "第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。"
+-              },
+-              {
+-                "field": "challenge_checks.observation",
+-                "index": 3,
+-                "quote": "第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。"
+-              }
+-            ]
+-          }
++            "reader_impact": "三箱和折叠车都到下端的结果可读，精确台阶数及折叠瞬间不作阅读硬伤。",
++            "evidence_kind": "registered_source_semantic_check",
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v006-R05-07",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
++            "per_issue_constraint": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
++            "semantic_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/旧问题对象语义裁决.json",
++            "semantic_case_id": "0519",
++            "object_match_reason": "旧约束为“第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。”。当版v007既有阅读记录：空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。；未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。；短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”；第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。；第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。。语义对应：旧项要求首趟底部两箱、第三箱与车留顶，再卸箱折车，并固定七八阶；当版底两、顶一和车的分布及末格三箱重装明确。折车动作可省略，实际阶数比七八多一两级不改变楼梯阻车的原因。",
++            "specific_support": {
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++              "check_indices": [
++                2,
++                3
++              ],
++              "observation_indices": [
++                1,
++                2,
++                3
++              ],
++              "quotes": [
++                {
++                  "field": "observations.combined",
++                  "index": 1,
++                  "quote": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。 无对白。"
++                },
++                {
++                  "field": "observations.combined",
++                  "index": 2,
++                  "quote": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。 无对白。"
++                },
++                {
++                  "field": "observations.combined",
++                  "index": 3,
++                  "quote": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。 上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 2,
++                  "quote": "第1格未央双臂抱着纸箱；第3格未央仍抱箱，朋友单手拎着折起的小车，另一手向前伸。接触关系和物件状态清楚。"
++                },
++                {
++                  "field": "challenge_checks.observation",
++                  "index": 3,
++                  "quote": "第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。"
++                }
++              ]
++            }
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v006-R05-08",
+@@ -304582,6 +305017,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -337812,6 +338256,15 @@
+           "candidate_only": true,
+           "severity": "advisory"
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
+       }
+     },
+     {
+@@ -337934,6 +338387,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1两人各自双手托自己的单独箱子并相继下行；G2两箱留阶脚，两人空手返上。"
++        }
+       }
+     },
+     {
+@@ -338012,6 +338474,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -338032,63 +338503,77 @@
+       "severity": "still_present",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-10-P03/v010逐问题核对与当前工作图登记.json",
+           "policy_version": "reader-impact-v1",
+           "severity": "advisory",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "本条原约束为「绿棚在低端一条轴上，楼梯两端固定，7–8 级。」。当前同版实际组观察为「第2格展示完整台阶及上下方空地；第3格两人在底部附近；第4格在台阶下方巷道装好三箱。」；实际阅读影响为「台阶的高低和场景位置连续，未见空间关系导致的误读。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "evidence_kind": "registered_main_group",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-04",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-05",
+-          "source_group_assessment_index": 4,
+-          "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
+-          "group_finding": "not_present",
+-          "group_observation": "第2格展示完整台阶及上下方空地；第3格两人在底部附近；第4格在台阶下方巷道装好三箱。",
+-          "group_reader_impact": "台阶的高低和场景位置连续，未见空间关系导致的误读。",
+-          "group_severity": "blocking",
+-          "per_issue_constraint": "绿棚在低端一条轴上，楼梯两端固定，7–8 级。",
+-          "per_issue_same_object_reason": "预登记对象「巷道高低与台阶」的本条约束已按对象及具体条件核对；台阶与落差：原文绿棚，本轮实见台阶,雨棚",
+-          "per_issue_reader_impact": "本条原约束为「绿棚在低端一条轴上，楼梯两端固定，7–8 级。」。当前同版实际组观察为「第2格展示完整台阶及上下方空地；第3格两人在底部附近；第4格在台阶下方巷道装好三箱。」；实际阅读影响为「台阶的高低和场景位置连续，未见空间关系导致的误读。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
+-          "specific_coverage_facts": [
+-            "台阶与落差：原文绿棚，本轮实见台阶,雨棚"
+-          ],
+-          "supporting_main_observations": [
+-            {
+-              "index": 1,
+-              "record": {
+-                "panel": 2,
+-                "visible": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。",
+-                "text_and_speakers": "无对白。"
+-              }
+-            },
+-            {
+-              "index": 2,
+-              "record": {
+-                "panel": 3,
+-                "visible": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。",
+-                "text_and_speakers": "无对白。"
+-              }
+-            },
+-            {
+-              "index": 3,
+-              "record": {
+-                "panel": 4,
+-                "visible": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。",
+-                "text_and_speakers": "上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++          "reader_impact": "G2保留阶下两箱、阶上一箱与展开空车的两个平台，但台阶可见超过八级；本版并未恢复旧级数，不影响两趟和方向。"
++        }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "severity": "advisory",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "reader_impact": "本条原约束为「绿棚在低端一条轴上，楼梯两端固定，7–8 级。」。当前同版实际组观察为「第2格展示完整台阶及上下方空地；第3格两人在底部附近；第4格在台阶下方巷道装好三箱。」；实际阅读影响为「台阶的高低和场景位置连续，未见空间关系导致的误读。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "evidence_kind": "registered_main_group",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-04",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-05",
++            "source_group_assessment_index": 4,
++            "source_group_registry": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/主复核问题分组.json",
++            "group_finding": "not_present",
++            "group_observation": "第2格展示完整台阶及上下方空地；第3格两人在底部附近；第4格在台阶下方巷道装好三箱。",
++            "group_reader_impact": "台阶的高低和场景位置连续，未见空间关系导致的误读。",
++            "group_severity": "blocking",
++            "per_issue_constraint": "绿棚在低端一条轴上，楼梯两端固定，7–8 级。",
++            "per_issue_same_object_reason": "预登记对象「巷道高低与台阶」的本条约束已按对象及具体条件核对；台阶与落差：原文绿棚，本轮实见台阶,雨棚",
++            "per_issue_reader_impact": "本条原约束为「绿棚在低端一条轴上，楼梯两端固定，7–8 级。」。当前同版实际组观察为「第2格展示完整台阶及上下方空地；第3格两人在底部附近；第4格在台阶下方巷道装好三箱。」；实际阅读影响为「台阶的高低和场景位置连续，未见空间关系导致的误读。」。按reader-impact-v1记为当前不阻断；原断言、raw评分及像素来源均保留，不声称像素返修。",
++            "specific_coverage_facts": [
++              "台阶与落差：原文绿棚，本轮实见台阶,雨棚"
++            ],
++            "supporting_main_observations": [
++              {
++                "index": 1,
++                "record": {
++                  "panel": 2,
++                  "visible": "空台阶连接上下两处巷道；下方空地靠墙放着两个纸箱，上方平台可见一个纸箱和折叠小车。",
++                  "text_and_speakers": "无对白。"
++                }
++              },
++              {
++                "index": 2,
++                "record": {
++                  "panel": 3,
++                  "visible": "未央抱着纸箱走在左侧；短发朋友在右侧拎着折起的小车，另一只手向前伸。两人处在台阶底部附近，人物衣装延续前格。",
++                  "text_and_speakers": "无对白。"
++                }
++              },
++              {
++                "index": 3,
++                "record": {
++                  "panel": 4,
++                  "visible": "短发朋友蹲在摊开的小车旁，一只手按在箱角上；车内可见三只纸箱。未央站在右侧看手机并抬起另一只手，面带笑容。背景可见绿色雨棚和巷道。",
++                  "text_and_speakers": "上方气泡是未央的“我要给导航打差评。”；中间偏左气泡是短发朋友的“有用吗？”；下方气泡是未央的“没用，解气。”"
++                }
+               }
+-            }
+-          ],
+-          "reader_policy_making_detail_basis": null,
+-          "source_registered_panel_scope": [
+-            2,
+-            3,
+-            4
+-          ],
+-          "candidate_only": true,
+-          "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++            ],
++            "reader_policy_making_detail_basis": null,
++            "source_registered_panel_scope": [
++              2,
++              3,
++              4
++            ],
++            "candidate_only": true,
++            "conditional_on": "strict_registered_main_group_validator_and_parent_per_issue_semantic_acceptance"
++          },
++          "why": "保留历史版本"
+         }
+-      }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-05",
+@@ -338166,6 +338651,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -338244,6 +338738,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -338322,6 +338825,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -338342,30 +338854,44 @@
+       "severity": "still_present",
+       "reassessments": {
+         "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-10-P03/v010逐问题核对与当前工作图登记.json",
+           "policy_version": "reader-impact-v1",
+-          "verified_version": "v007",
+-          "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
+-          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "reader_impact": "原项具体约束：第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。；本次同版实际完整主复核在该对象组未见原疑点，实际所见：第1格未央抱箱；第2格两箱已在台阶底部、另一个箱子和折叠车在上方；第3格未央抱箱、朋友拎折叠车。；阅读影响：纸箱和小车的持有及搬运状态可以理解。。此为当版依据的重新分级，不声称原像素已被返修。",
+-          "followup_check_indices": [
+-            3
+-          ],
+-          "object_anchor": "台阶",
+-          "object_match_reason": "原问题DS20261126-10-P03-TAKEOVER-v007-R06-08、主复核组DS20261126-10-P03-MAIN-CHECK-02和第3项实际检查共同记录「台阶」；原位置格2 x542–1005 y203–699及格3折车，组实读位置第1格至第3格；具体检查观察：第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。",
+-          "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
+-          "source_group_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
+-          "source_group_finding": "not_present",
+-          "source_group_actual_observation": "第1格未央抱箱；第2格两箱已在台阶底部、另一个箱子和折叠车在上方；第3格未央抱箱、朋友拎折叠车。",
+-          "source_group_original_severity": "blocking",
+-          "source_group_reader_impact": "纸箱和小车的持有及搬运状态可以理解。",
+-          "source_issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-08",
+-          "source_issue_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_10_实读.jsonl#DS20261126-10-P03-v007",
+-          "source_issue_expectation": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
+-          "zero_based_check_indices": true,
+-          "candidate_only": true,
+-          "severity": "advisory"
++          "severity": "advisory",
++          "reader_impact": "G2保留阶下两箱、阶上一箱与展开空车的两个平台，但台阶可见超过八级；本版并未恢复旧级数，不影响两趟和方向。"
+         }
+-      }
++      },
++      "reassessment_history": [
++        {
++          "image_id": "DS20261126-10-P03",
++          "reassessments": {
++            "policy_version": "reader-impact-v1",
++            "verified_version": "v007",
++            "verified_sha256": "9418d1802f12340089f69985c7e98c8559e4ed5ea6e8f4da8599d4be330e5da4",
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "reader_impact": "原项具体约束：第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。；本次同版实际完整主复核在该对象组未见原疑点，实际所见：第1格未央抱箱；第2格两箱已在台阶底部、另一个箱子和折叠车在上方；第3格未央抱箱、朋友拎折叠车。；阅读影响：纸箱和小车的持有及搬运状态可以理解。。此为当版依据的重新分级，不声称原像素已被返修。",
++            "followup_check_indices": [
++              3
++            ],
++            "object_anchor": "台阶",
++            "object_match_reason": "原问题DS20261126-10-P03-TAKEOVER-v007-R06-08、主复核组DS20261126-10-P03-MAIN-CHECK-02和第3项实际检查共同记录「台阶」；原位置格2 x542–1005 y203–699及格3折车，组实读位置第1格至第3格；具体检查观察：第2格明确展示台阶上下两处空地及箱子、小车位置；第3格两人出现在台阶底部附近；第4格三只箱子装在已摊开的小车上，背景仍是台阶下方巷道。",
++            "source_group_id": "DS20261126-10-P03-MAIN-CHECK-02",
++            "source_group_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/独立主复核/DS20261126-10-P03_v007.json",
++            "source_group_finding": "not_present",
++            "source_group_actual_observation": "第1格未央抱箱；第2格两箱已在台阶底部、另一个箱子和折叠车在上方；第3格未央抱箱、朋友拎折叠车。",
++            "source_group_original_severity": "blocking",
++            "source_group_reader_impact": "纸箱和小车的持有及搬运状态可以理解。",
++            "source_issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-08",
++            "source_issue_evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_10_实读.jsonl#DS20261126-10-P03-v007",
++            "source_issue_expectation": "第一趟两箱下端、第三箱和车保持上端原位，之后再卸箱折车；维持同一七八级台阶。",
++            "zero_based_check_indices": true,
++            "candidate_only": true,
++            "severity": "advisory"
++          },
++          "why": "保留历史版本"
++        }
++      ]
+     },
+     {
+       "issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-09",
+@@ -338443,6 +338969,15 @@
+             ]
+           }
+         }
++      },
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
+       }
+     },
+     {
+@@ -369135,7 +369670,15 @@
+       "first_read_question": "空车与未搬的箱子在哪里？搬下去的箱子在哪里？目的地还要往哪边走？",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+       "status": "open",
+-      "resolutions": {},
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G2阶顶只见一箱、展开车和墙；G3阶脚两只已搬下的箱朝下；G4左为台阶，右为另一条同层平巷通绿棚。"
++        }
++      },
+       "prompt_problem_key": "continuity:格3台阶尽头绿棚及格4车后绿棚:1",
+       "confirmation_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第01轮独立审核.json",
+       "continuing_issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-01"
+@@ -369342,7 +369885,15 @@
+       "first_read_question": "第一次搬运和空手返回是否清楚？",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第01轮独立审核.json",
+       "status": "open",
+-      "resolutions": {},
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1两人各自双手托自己的单独箱子并相继下行；G2两箱留阶脚，两人空手返上。"
++        }
++      },
+       "prompt_problem_key": "continuity:格1短发朋友手和左上两泡:2",
+       "continuing_issue_id": "DS20261126-10-P03-TAKEOVER-v007-R06-02"
+     },
+@@ -369363,7 +369914,15 @@
+       "first_read_question": "未央是否把手机朝来路向上拍？",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第08次_v008即时独立复审.json",
+       "status": "open",
+-      "resolutions": {},
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G4竖持手机，屏幕有横阶与相机快门、无绿棚，手机朝台阶且非朝朋友拍摄。"
++        }
++      },
+       "prompt_problem_key": "continuity:G4手机取景方向:1"
+     },
+     {
+@@ -369459,7 +370018,15 @@
+       "first_read_question": "能否按规定顺序自然读出提醒与回应？",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第02轮_整批正式独立复审.json",
+       "status": "open",
+-      "resolutions": {},
++      "resolutions": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "status": "resolved",
++          "observation": "G1左上「别晃。」尾线落短发者附近；未央答句在右下，读序不再反。"
++        }
++      },
+       "prompt_problem_key": "speech_order:G1提醒先于回答:1"
+     },
+     {
+@@ -369480,7 +370047,17 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R01/DS20261126-10-P03/第02轮_整批正式独立复审.json",
+       "status": "open",
+       "resolutions": {},
+-      "prompt_problem_key": "physical_contact:G3折车轮与阶面:1"
++      "prompt_problem_key": "physical_contact:G3折车轮与阶面:1",
++      "reassessments": {
++        "DS20261126-10-P03": {
++          "verified_version": "v010",
++          "verified_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json",
++          "policy_version": "reader-impact-v1",
++          "severity": "advisory",
++          "reader_impact": "G3朋友单手抓折车上把、车布斗垂合无货；轮缘近阶边，不能宣称都有明显空隙。三份同版实读自然读作拎车下阶。"
++        }
++      }
+     },
+     {
+       "issue_id": "READER-20261201-DS20261126-08-P10-5",
