@@ -6,6 +6,7 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime
 import hashlib
+from http.client import IncompleteRead
 import json
 import os
 from pathlib import Path
@@ -18,7 +19,8 @@ PRIVATE_KEY = Path.home() / ".config/opencode/boft.key"
 ENDPOINT = "https://api.boft.ai/v1/chat/completions"
 SETTINGS = {"model": "deepseek-v4.1-flash", "thinking": {"type": "enabled"}, "reasoning_effort": "high",
             "tools": [{"type": "deepseek_web_search"}, {"type": "deepseek_read_url"}],
-            "stream": True, "stream_options": {"include_usage": True}, "max_tokens": 12000}
+            "stream": False, "max_tokens": 12000}
+REQUEST_TIMEOUT_SECONDS = 900
 STATE_NAME = "调用状态.json"
 STORY_NAME = "故事正文_DS原文.md"
 MAX_WARMUP_STORIES = 3
@@ -35,32 +37,22 @@ class ProviderResponseError(ValueError):
         super().__init__("服务明确返回错误；原始响应已保留")
 
 
-def response_chunks(response, folder: Path, key: str):
-    """兼容网关返回普通 JSON、以及冒号后没有空格的 SSE。"""
-    headers = getattr(response, "headers", {})
+def save_response(response, folder: Path, key: str) -> bytes:
+    headers = getattr(response, "headers", None) or {}
     write_json(folder / "响应元数据.json", {
         "http_status": getattr(response, "status", None),
         "content_type": headers.get("Content-Type"),
         "request_id": headers.get("x-request-id"),
     })
-    non_sse = []
-    saw_data = False
-    with (folder / "原始响应.txt").open("wb") as evidence:
-        for raw in response:
-            evidence.write(raw.replace(key.encode("utf-8"), b"[REDACTED]"))
-            evidence.flush()
-            if not raw.startswith(b"data:"):
-                if raw.strip():
-                    non_sse.append(raw)
-                continue
-            saw_data = True
-            payload = raw[5:].strip()
-            if payload == b"[DONE]":
-                return
-            if payload:
-                yield json.loads(payload)
-    if not saw_data and non_sse:
-        yield json.loads(b"".join(non_sse))
+    evidence = folder / "原始响应.txt"
+    key_bytes = key.encode("utf-8")
+    try:
+        body = response.read()
+    except IncompleteRead as exc:
+        evidence.write_bytes(exc.partial.replace(key_bytes, b"[REDACTED]"))
+        raise
+    evidence.write_bytes(body.replace(key_bytes, b"[REDACTED]"))
+    return body
 
 
 def now() -> str:
@@ -69,6 +61,11 @@ def now() -> str:
 
 def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def cache_prefix_sha256(settings: dict, common: str) -> str:
+    identity = json.dumps([ENDPOINT, settings, common], ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(identity.encode("utf-8")).hexdigest()
 
 
 def request_for(prefix: str, content: str, title: str, *, text_only: bool = False) -> tuple[dict, str]:
@@ -82,9 +79,8 @@ def request_for(prefix: str, content: str, title: str, *, text_only: bool = Fals
     settings = dict(SETTINGS)
     if text_only:
         settings.pop("tools")
-    identity = json.dumps([ENDPOINT, settings, common], ensure_ascii=False, sort_keys=True)
-    prefix_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
-    return {**settings, "messages": [{"role": "user", "content": prompt}]}, prefix_id
+    request = {**settings, "messages": [{"role": "user", "content": prompt}]}
+    return request, cache_prefix_sha256(settings, common)
 
 
 def cached_input_tokens(usage) -> int | None:
@@ -115,7 +111,7 @@ def lock_batch(batch_dir: Path):
         lock.unlink()
 
 
-def check_batch(batch_dir: Path, prefix_id: str) -> None:
+def check_batch(batch_dir: Path, prefix_id: str, *, legacy_prefix_id: str | None = None) -> None:
     completed = []
     for path in batch_dir.glob(f"*/{STATE_NAME}"):
         state = json.loads(path.read_text(encoding="utf-8"))
@@ -124,13 +120,15 @@ def check_batch(batch_dir: Path, prefix_id: str) -> None:
             if state.get("state") != "completed":
                 raise ValueError("同批有旧入口未确认请求，先核对原调用")
             continue
-        if existing != prefix_id:
+        if existing not in (prefix_id, legacy_prefix_id):
             raise ValueError("同批公共前缀、模型和请求设置须沿用原绑定")
         if state.get("state") == "failed" and state.get("retryable_provider_error") is True:
             continue
         if state.get("state") != "completed":
             raise ValueError("同批有未确认请求，先核对原调用")
-        completed.append(state)
+        # 旧流式稿件可以复用，切换后的缓存命中由非流式请求重新验证。
+        if existing == prefix_id:
+            completed.append(state)
     completed.sort(key=lambda state: state["completed_at"])
     hits = [bool(state.get("cached_input_tokens")) for state in completed]
     # 第二个共前缀请求也可能只触发落盘。样本全部来自实际要写的故事。
@@ -153,26 +151,33 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
     req = urllib.request.Request(ENDPOINT,
         data=json.dumps(request_body, ensure_ascii=False).encode("utf-8"),
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
-                 "User-Agent": "oc-curated-ds/1.0"}, method="POST")
-    content, finish, usage, tool_events = [], None, None, []
+                 "Accept": "application/json", "User-Agent": "oc-curated-ds/1.0"}, method="POST")
+    content, finish, tool_events = [], None, []
     reasoning_chars = 0
+    http_status = None
     try:
-        with urllib.request.build_opener(NoRedirect).open(req, timeout=300) as response:
-            for chunk in response_chunks(response, folder, key):
-                usage = chunk.get("usage") or usage
-                if chunk.get("error"):
-                    details = json.loads(json.dumps(chunk["error"], ensure_ascii=False).replace(key, "[REDACTED]"))
-                    write_json(folder / "服务错误.json", details)
-                    raise ProviderResponseError(details)
-                for choice in chunk.get("choices", []):
-                    delta = choice.get("delta") or choice.get("message") or {}
-                    if delta.get("content"):
-                        content.append(delta["content"])
-                    reasoning_chars += len(delta.get("reasoning_content") or "")
-                    for event_key in ("tool_calls", "server_tool_calls", "search_results"):
-                        if delta.get(event_key):
-                            tool_events.append({"field": event_key, "value": delta[event_key]})
-                    finish = choice.get("finish_reason") or finish
+        with urllib.request.build_opener(NoRedirect).open(req, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+            http_status = response.status
+            raw = save_response(response, folder, key)
+        payload = json.loads(raw)
+        if not isinstance(payload, dict):
+            raise ValueError("响应并非单个 JSON 对象")
+        if payload.get("error"):
+            details = json.loads(json.dumps(payload["error"], ensure_ascii=False).replace(key, "[REDACTED]"))
+            write_json(folder / "服务错误.json", details)
+            raise ProviderResponseError(details)
+        if key.encode("utf-8") in raw:
+            raise ValueError("模型响应包含私有凭据，原始回执已脱敏")
+        usage = payload.get("usage")
+        for choice in payload.get("choices", []):
+            message = choice.get("message") or {}
+            if message.get("content"):
+                content.append(message["content"])
+            reasoning_chars += len(message.get("reasoning_content") or "")
+            for event_key in ("tool_calls", "server_tool_calls", "search_results"):
+                if message.get(event_key):
+                    tool_events.append({"field": event_key, "value": message[event_key]})
+            finish = choice.get("finish_reason") or finish
         text = "".join(content)
         if not text.strip() or finish != "stop":
             raise ValueError("正文为空或响应未正常结束")
@@ -192,13 +197,14 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
         return 0
     except Exception as exc:
         if isinstance(exc, urllib.error.HTTPError):
-            raw_error = exc.read().replace(key.encode("utf-8"), b"[REDACTED]")
-            (folder / "原始响应.txt").write_bytes(raw_error)
-            write_json(folder / "响应元数据.json", {
-                "http_status": exc.code, "content_type": exc.headers.get("Content-Type"),
-                "request_id": exc.headers.get("x-request-id"),
-            })
-        state.update(state="needs_verification", error_type=type(exc).__name__, http_status=getattr(exc, "code", None),
+            http_status = exc.code
+            with exc:
+                try:
+                    save_response(exc, folder, key)
+                except (IncompleteRead, OSError):
+                    pass
+        state.update(state="needs_verification", error_type=type(exc).__name__, http_status=http_status,
+                     finish_reason=finish,
                      received_story_chars=sum(map(len, content)), message="原请求已发出，核实后再决定是否补作")
         if isinstance(exc, ProviderResponseError):
             state["provider_error"] = exc.details
@@ -241,8 +247,8 @@ def main(argv=None) -> int:
             return 0
         if not (args.prefix and args.prompt and args.title):
             raise ValueError("新请求需提供--prefix、--prompt和--title")
-        request, prefix_id = request_for(args.prefix.read_bytes().decode("utf-8"),
-                                         args.prompt.read_text(encoding="utf-8"), args.title,
+        prefix = args.prefix.read_bytes().decode("utf-8")
+        request, prefix_id = request_for(prefix, args.prompt.read_text(encoding="utf-8"), args.title,
                                          text_only=args.text_only)
         if key and key in request["messages"][0]["content"]:
             raise ValueError("输入误含凭据")
@@ -254,8 +260,11 @@ def main(argv=None) -> int:
             return 0
         if not key:
             raise ValueError("未找到已授权的 BOFT DS 凭据")
+        legacy_settings = {k: v for k, v in request.items() if k != "messages"}
+        legacy_settings.update(stream=True, stream_options={"include_usage": True})
+        legacy_prefix_id = cache_prefix_sha256(legacy_settings, prefix + "\n\n")
         with lock_batch(folder.parent):
-            check_batch(folder.parent, prefix_id)
+            check_batch(folder.parent, prefix_id, legacy_prefix_id=legacy_prefix_id)
             return run_request(folder, request, prefix_id, key)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
