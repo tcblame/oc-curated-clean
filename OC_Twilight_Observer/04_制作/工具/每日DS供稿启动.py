@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""拉取私库，检查上一批终版，并在放行后启动 Luna 分派 DS 供稿。"""
+
+from __future__ import annotations
+
+import argparse
+from datetime import date, datetime
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from zoneinfo import ZoneInfo
+
+
+PRODUCTION = Path("OC_Twilight_Observer/04_制作")
+BRANCH = "codex/curated"
+SHANGHAI = ZoneInfo("Asia/Shanghai")
+CYCLE_ID = re.compile(r"WEIYANG-(\d{4})(\d{2})(\d{2})")
+TRANSIENT_GIT = re.compile(
+    r"timed out|timeout|could not connect|couldn't connect|failed to connect|"
+    r"could not resolve|connection reset|early eof|gnutls|ssl_error|http/2 stream|"
+    r"requested url returned error: 50[234]",
+    re.IGNORECASE,
+)
+
+
+def write_json(path: Path, data: dict) -> None:
+    pending = path.with_suffix(".tmp")
+    pending.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    pending.replace(path)
+
+
+def git_text(checkout: Path, *args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=checkout, text=True).strip()
+
+
+def pull(checkout: Path, proxy: str) -> str:
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    env.pop("NO_PROXY", None)
+    env.pop("no_proxy", None)
+    command = [
+        "timeout", "--kill-after=5s", "35s", "git", "-c", f"remote.origin.proxy={proxy}",
+        "pull", "--ff-only", "--no-stat", "origin", BRANCH,
+    ]
+    result = subprocess.run(command, cwd=checkout, env=env, capture_output=True, text=True)
+    if result.returncode in {124, 137} or (
+        result.returncode and TRANSIENT_GIT.search(result.stderr)
+    ):
+        result = subprocess.run(command, cwd=checkout, env=env, capture_output=True, text=True)
+    if result.returncode:
+        reason = result.stderr.strip().splitlines()
+        raise RuntimeError(f"Git 代理拉取失败（{result.returncode}）{reason[0][:250] if reason else ''}")
+    head = git_text(checkout, "rev-parse", "HEAD")
+    if head != git_text(checkout, "rev-parse", "FETCH_HEAD") or git_text(checkout, "status", "--porcelain"):
+        raise RuntimeError("供稿检查目录没有落在干净的远端提交上")
+    return head
+
+
+def read_gate(checkout: Path) -> dict:
+    result = subprocess.run(
+        [sys.executable, "-B", str(PRODUCTION / "工具/漫画生产清单.py"), "--gate", "ds-supply"],
+        cwd=checkout, capture_output=True, text=True, timeout=120,
+    )
+    if result.returncode not in {0, 1}:
+        raise RuntimeError(f"终版检查无法运行（{result.returncode}）")
+    data = json.loads(result.stdout)
+    if (not isinstance(data, dict) or data.get("gate") != "ds-supply"
+            or data.get("ok") is not (result.returncode == 0) or data.get("expected_count") != 10):
+        raise RuntimeError("终版检查缺少有效的十篇结果")
+    if data["ok"] and (data.get("final_pass_count") != 10 or data.get("errors")):
+        raise RuntimeError("终版检查的通过数量与结果不一致")
+    return data
+
+
+def cycle_date(cycle_id: str) -> date:
+    match = CYCLE_ID.fullmatch(cycle_id)
+    if not match:
+        raise ValueError(f"无法识别批次 {cycle_id}")
+    return date(*(int(value) for value in match.groups()))
+
+
+def next_batch(checkout: Path, assignment: Path, previous: str, today: date) -> tuple[str, set[str]]:
+    production = checkout / PRODUCTION
+    manifest = json.loads((production / "漫画生产清单.json").read_text(encoding="utf-8"))
+    recorded = json.loads(assignment.read_text(encoding="utf-8")) if assignment.is_file() else {}
+    queued = manifest["daily_production_policy"].get("queued_cycle_id")
+    queues = {}
+    for path in sorted((production / "每日故事任务").glob("????-??-??.json")):
+        row = json.loads(path.read_text(encoding="utf-8"))
+        if row.get("stories") or row.get("missing_slots"):
+            queues[row["cycle_id"]] = row
+
+    if recorded.get("previous_cycle_id") == previous:
+        target = recorded["next_cycle_id"]
+    elif queued and cycle_date(queued) > cycle_date(previous):
+        target = queued
+    else:
+        target = next(
+            (cycle for cycle in sorted(queues) if cycle_date(cycle) > cycle_date(previous)),
+            f"WEIYANG-{today:%Y%m%d}",
+        )
+
+    day = cycle_date(target)
+    if day <= cycle_date(previous):
+        return "", set()
+    ready = {
+        story["story_id"] for story in manifest["stories"]
+        if story.get("cycle_id") == target and story.get("source_story")
+    }
+    ready.update(
+        story["story_id"] for story in queues.get(target, {}).get("stories", [])
+        if story.get("state") == "ready_for_dot"
+    )
+    slots = {f"DS{day:%Y%m%d}-{slot:02d}" for slot in range(1, 11)}
+    return target, ready & slots
+
+
+def worker_checkout(checkout: Path, worker: Path, head: str, proxy: str) -> Path:
+    if not worker.exists():
+        worker.parent.mkdir(parents=True, exist_ok=True)
+        git_text(checkout, "worktree", "add", "--quiet", "--detach", str(worker), head)
+    worker = worker.resolve(strict=True)
+    shared = ("rev-parse", "--path-format=absolute", "--git-common-dir")
+    if git_text(worker, *shared) != git_text(checkout, *shared):
+        raise RuntimeError("供稿工作树没有连接到本项目")
+    git_text(worker, "config", "--worktree", "remote.origin.proxy", proxy)
+    return worker
+
+
+def supply_prompt(worker: Path, head: str, previous: str, target: str, ready: set[str]) -> str:
+    return f"""用户已明确授权本轮待放行的后台供稿。脚本经代理拉到 {head}，活动批 {previous} 的终版门禁已通过 10/10。
+你只负责派工。立刻用 spawn_agent 创建一个子 Agent，明确设置 model=gpt-6.2-sol、reasoning_effort=max、fork_turns=none。只派这一个，并等待它完成。无需重做门禁或读生产日志，你不写故事或分镜。
+把以下内容完整交给子 Agent。
+
+你是本轮唯一供稿执行者。工作树 {worker}，核验基线 {head}，上一批 {previous} 已完成。只续供 {target}，沿用该批日期 {cycle_date(target)} 和原 story_id。已知正文身份 {', '.join(sorted(ready)) or '无'}，确认真实文件后只补缺口。工作树中可能有尚未入库的原请求和回稿，终态未知先核实，禁止重发已回稿或终态未知的请求。原有稿件、ID、历史和回执保留。
+使用两级 AGENTS.md 和 OC_Twilight_Observer/04_制作/模板/每日十篇故事与分镜.md，复用项目的 DS 调用入口和 comic-story-production。全部正文、对白、旁白与任务单来自 DS。使用工作树已配置的 Git 代理。在远端有并发提交时按项目既有流程合入本轮确切文件，不强推。
+本轮只做故事、制作任务、真实回执及该批索引。按篇验证并同步私库 codex/curated，回读提交。分镜、生图、审核与发布归 Dot。你不得继续派其他子 Agent。结束时报告已入库篇数、实际缺口、回读提交和阻塞。
+
+你收到子 Agent 的结果后只做简短汇总，然后结束本轮。"""
+
+
+def launch_luna(codex: str, checkout: Path, prompt: str, log: Path, *, sandbox: str = "danger-full-access") -> int:
+    command = [
+        codex, "--ask-for-approval", "never", "exec", "--json", "--sandbox", sandbox,
+        "--model", "gpt-6-luna", "-c", 'model_reasoning_effort="low"',
+        "-c", "agents.max_concurrent_threads_per_session=1",
+        "-c", 'agents.default_subagent_model="gpt-6.2-sol"',
+        "-c", 'agents.default_subagent_reasoning_effort="max"',
+        "--cd", str(checkout), "-",
+    ]
+    with log.open("x", encoding="utf-8") as output:
+        return subprocess.run(command, cwd=checkout, input=prompt, text=True, stdout=output,
+                              stderr=subprocess.STDOUT).returncode
+
+
+def supply(args: argparse.Namespace, state: Path, start: datetime, report: dict) -> int:
+    checkout = args.checkout.resolve(strict=True)
+    head = pull(checkout, args.proxy)
+    report["source_commit"] = head
+    gate = read_gate(checkout)
+    report.update(previous_cycle_id=gate.get("active_cycle_id"),
+                  final_pass_count=gate.get("final_pass_count"), expected_count=10)
+    if not gate["ok"]:
+        report.update(status="WAIT", reason="上一批终版未全部通过",
+                      first_issue=next(iter(gate.get("errors", [])), ""))
+        return 0
+
+    previous = gate["active_cycle_id"]
+    assignment = state / "successor.json"
+    target, ready = next_batch(checkout, assignment, previous, start.date())
+    report.update(next_cycle_id=target, supplied_count=len(ready))
+    if not target or len(ready) == 10:
+        report.update(status="WAIT", reason="下一批供稿已齐，等待 Dot 接续" if target else "当日已有活动批")
+        return 0
+
+    write_json(assignment, {"previous_cycle_id": previous, "next_cycle_id": target})
+    worker = worker_checkout(checkout, state / "worktrees" / target, head, args.proxy)
+    log = state / f"luna-{start:%Y%m%dT%H%M%S%f}-{target}.jsonl"
+    report.update(status="RUNNING", log=str(log))
+    write_json(state / "last-run.json", report)
+    result = launch_luna(args.codex, worker, supply_prompt(worker, head, previous, target, ready), log)
+    report.update(status="LUNA_EXITED" if result == 0 else "ERROR", luna_started=True, luna_exit_code=result)
+    return result
+
+
+def run(args: argparse.Namespace) -> int:
+    state = args.state_dir.resolve()
+    state.mkdir(mode=0o700, parents=True, exist_ok=True)
+    start = datetime.now(SHANGHAI)
+    with (state / "run.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(json.dumps({"status": "BUSY", "luna_started": False}))
+            return 0
+
+        report = {"started_at": start.isoformat(timespec="seconds"), "luna_started": False}
+        try:
+            result = supply(args, state, start, report)
+        except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as error:
+            report.update(status="ERROR", reason=str(error)[:350])
+            result = 1
+        report["finished_at"] = datetime.now(SHANGHAI).isoformat(timespec="seconds")
+        write_json(state / "last-run.json", report)
+        print(json.dumps(report, ensure_ascii=False))
+        return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkout", type=Path, required=True)
+    parser.add_argument("--state-dir", type=Path, required=True)
+    parser.add_argument("--proxy", required=True)
+    parser.add_argument("--codex", default="codex")
+    return run(parser.parse_args())
+
+
+if __name__ == "__main__":
+    sys.exit(main())
