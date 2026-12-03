@@ -530,8 +530,15 @@ def job(root, tip, jid, file, local):
                 expected = set(paths) | ({MANIFEST} if has_patch else set())
                 actual = git(work, "diff", "--cached", "--no-renames", "--name-only", "-z").decode().split("\0")
                 require(expected == set(filter(None, actual)), "候选暂存文件与已核对来源不一致")
-                required.append({"gate": "staged"})
-                if any(target_kind(PurePosixPath(path)) != "story" for path in paths):
+                includes_collection = any(target_kind(PurePosixPath(path)) != "story" for path in paths)
+                scoped_staged = [check for check in checks
+                                 if check.get("gate") == "staged" and "work_order" in check]
+                # The staged gate verifies that the entire candidate belongs to the requested work order.
+                if not includes_collection and len(scoped_staged) == 1:
+                    required.append(scoped_staged[0])
+                else:
+                    required.append({"gate": "staged"})
+                if includes_collection:
                     required.extend({"gate": "final", "story": story} for story in stories)
                 receipt["publication_paths"] = paths
             if op != "gate":

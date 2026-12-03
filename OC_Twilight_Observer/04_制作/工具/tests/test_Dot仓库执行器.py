@@ -139,7 +139,7 @@ class WorkerTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, key):
                     worker.protect_manifest_history(old, new)
 
-    def test_published_base_page_passes_real_staged_before_4k_exists(self):
+    def publish_reviewed_base_page(self, checks):
         import test_Dot候选发布 as publication
         import test_漫画生产清单 as production
 
@@ -165,10 +165,25 @@ class WorkerTests(unittest.TestCase):
         self.base = self.sha("HEAD")
         image["path"] = publication.STORY_TARGET
         spec = self.patch_spec(self.encode(fixture.data))
-        spec.update(operation="publish", stories=["story"], files=[{"source": publication.ORIGINAL,
-                    "target": publication.STORY_TARGET, "source_blob": self.sha(self.base + ":" + publication.ORIGINAL)}])
+        spec.update(operation="publish", stories=["story"], checks=checks,
+                    files=[{"source": publication.ORIGINAL, "target": publication.STORY_TARGET,
+                            "source_blob": self.sha(self.base + ":" + publication.ORIGINAL)}])
         self.submit(spec)
-        result = self.process()
+        return self.process(), raw, story
+
+    def test_scoped_base_publication_runs_the_requested_gate_and_rejects_unknown_order(self):
+        result, _, _ = self.publish_reviewed_base_page([{"gate": "staged", "work_order": "unknown"}])
+        self.assertEqual(result["status"], "failed", result)
+        self.assertIsNone(result["production_commit"])
+        structure, staged = result["checks"]
+        self.assertEqual(structure["result"]["gate"], "structure")
+        self.assertEqual(staged["command"][-4:], ["--gate", "staged", "--work-order", "unknown"])
+        self.assertIn("找不到指定增量工单", staged["result"]["errors"])
+
+    def test_published_base_page_passes_real_staged_before_4k_exists(self):
+        import test_Dot候选发布 as publication
+
+        result, raw, story = self.publish_reviewed_base_page([])
         self.assertEqual(result["status"], "passed", result)
         self.assertEqual([c["result"]["gate"] for c in result["checks"]], ["structure", "staged"])
         self.assertEqual(self.git("show", worker.PROD + ":" + publication.STORY_TARGET), raw)
