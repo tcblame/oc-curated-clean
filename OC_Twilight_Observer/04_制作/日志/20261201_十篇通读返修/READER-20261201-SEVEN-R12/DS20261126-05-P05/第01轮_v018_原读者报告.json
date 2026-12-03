@@ -1,0 +1,81 @@
+{
+  "work_order": "R12",
+  "reader": "laundry05_r12_v018_fresh",
+  "attempt": "第1次新方案独立读图",
+  "target": {
+    "image_id": "ds20261126_05_p05_v018.png",
+    "version": "v018",
+    "sha256": "0c7c7d41d62d3e8b6d3afbbbe5b52561bca751465aa7ca1759ec24eefd0f28bd",
+    "git_blob": "2215dab3196fdd56899b60c7f81efa4b250a8bb9",
+    "bytes": 2519552,
+    "target_opens": 1
+  },
+  "utc": {
+    "before": "2026-12-03T16:55:18.124Z",
+    "after": "2026-12-03T16:55:19.375Z",
+    "reviewed": "2026-12-03T16:55:42.583Z"
+  },
+  "read_receipts": [
+    {"input": "ds20261126_05_p04_v008.png", "tool": "view_image", "result": "returned_visible_image", "wrapper_wall_seconds": 1.2},
+    {"input": "ds20261126_05_p05_v018.png", "tool": "view_image", "result": "returned_visible_image", "elapsed_ms": 1251, "wrapper_wall_seconds": 1.3},
+    {"input": "ds20261126_05_p06_v011.png", "tool": "view_image", "result": "returned_visible_image", "wrapper_wall_seconds": 1.1}
+  ],
+  "receipt_note": "三张单独调用，取工具实际返回图及工具外层耗时；工具未提供独立回执 ID。目标调用紧前及紧后由实时 UTC 取样。",
+  "inputs": [
+    {"file": "ds20261126_05_p04_v008.png", "bytes": 2642290, "sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4", "git_blob": "38a910dd1bb91d0f5bd46577a75f8ed8aaf843f3"},
+    {"file": "ds20261126_05_p05_v018.png", "bytes": 2519552, "sha256": "0c7c7d41d62d3e8b6d3afbbbe5b52561bca751465aa7ca1759ec24eefd0f28bd", "git_blob": "2215dab3196fdd56899b60c7f81efa4b250a8bb9"},
+    {"file": "ds20261126_05_p06_v011.png", "bytes": 2340600, "sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e", "git_blob": "05d28c6b6224e2911a325df4a429a1c96682c8d1"},
+    {"file": "r12_dec04/acceptance_v018.json", "bytes": 5989, "sha256": "bfa6a2a588abc9f9417471b3d0aa2af2839faf0de43a03060ffb46113c180d3d", "git_blob": "0098fdcce92ebf3b104047fbd97d1282ae50f2ad", "read_after_visual_observation": true}
+  ],
+  "context": {
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": true,
+    "kb_hints": "none",
+    "kb_retrieved": false,
+    "previous_reviews_retrieved": false,
+    "external_sources_read": false,
+    "files_changed": false
+  },
+  "review_scope": "full_image",
+  "checked_categories": ["identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"],
+  "blind_read": {
+    "sequence": "上左：坐着的低马尾女生拿着橘子和弯片调侃两人，短发朋友抱着装衣篮回嘴。上右：两人蹲在空蓝灰篮和装衣奶白篮后继续斗嘴。下左：未央缩身护头，一片橘皮悬空，短发朋友的脸及手指在右边。下中：短发朋友的手指触到机顶橘皮，发出一声啧。下右：她带篮看手机走向门口，未央提蓝灰篮追问，垃圾桶里可见橘皮。",
+    "dialogue": {
+      "G1": ["你们俩真有意思。一个怕对方不高兴，一个明明介意还嘴硬说不生气。", "我没介意！"],
+      "G2": ["你刚听说可能被混洗的时候，眉毛都快拧成麻花了。", "那是洗衣房太冷，我冻的。", "今天二十七度。"],
+      "G3": [],
+      "G4": ["啧"],
+      "G5": ["行了，还有二十七分钟。我上楼拿个东西，你帮我看着。", "看什么，你衣服不是收完了吗？"]
+    }
+  },
+  "observations": [
+    {"panel":"G1 上左","identity_outfit":"三人可区分；低马尾、浅藕外套灰蓝裤黑鞋；未央星饰高马尾、米白开衫藏蓝裤深灰鞋；朋友灰紫短发、灰绿卫衣深灰裤浅灰鞋。","anatomy_position":"左者一手拿果实一手拈弯片，未央托腮，朋友双手抱篮，归属清楚。","exact_text":"逐字匹配两句。","balloons_reading":"左侧较高先读，分别指向周韵和朋友。","continuity_regression":"奶白篮看得见装衣；地上两只袋明显不同，但装橘子素袋与P04机顶袋无可见一致外观或移位。"},
+    {"panel":"G2 上右","identity_outfit":"未央与朋友可见发型和衣装延续。","anatomy_position":"未央两手向下分别指篮，朋友双臂交叠。","exact_text":"逐字匹配三句。","balloons_reading":"上左、右侧、中间偏下，顺序及未央、朋友、未央的尾巴归属明白。","continuity_regression":"蓝灰篮可见内底及边壁，未见衣物；奶白篮明显装衣，位置对应原主。"},
+    {"panel":"G3 下左","identity_outfit":"星饰马尾及短紫发明确区分。","anatomy_position":"未央护头和缩身可见；橘皮悬空、白色短弧、朋友侧脸及画边伸指可见。手到肩未完整入画，也没有离指起点。","exact_text":"无，符合。","balloons_reading":"无，符合。","continuity_regression":"橘皮在两张脸之间、紧邻未央护头手；弧线没有能确定经过朋友头发的有向信息。"},
+    {"panel":"G4 下中","identity_outfit":"朋友短紫发、灰绿卫衣与前格一致。","anatomy_position":"指尖实际碰到机顶弯形橘皮，动作可读为去捻；尚未实见皮已离开台面。","exact_text":"啧，逐字匹配。","balloons_reading":"单泡尾巴指向朋友。","continuity_regression":"机面 P04 标记可对应 G5 中央机；与G3橘皮同形，但落至机顶的途中未画。"},
+    {"panel":"G5 下右","identity_outfit":"发型及主衣装与前格对应，未见短发朋友身上有P06的橙挎包。","anatomy_position":"朋友背向未央，抬手看手机，奶白篮柄在同侧臂处，另一手垂下；未央提蓝灰篮。无人做可见投掷动作。","exact_text":"逐字匹配两句。","balloons_reading":"朋友上方大泡先，未央下方小泡后，尾巴接近各自头侧。","continuity_regression":"中央P04机显示27:00，滚筒有衣，P06的26:42→26:18读作计时继续。蓝灰篮未见衣物；奶白篮随朋友，篮里被俯视角度和手臂遮住，不从此格单独确认衣物。垃圾桶顶可见橘皮；P06 G1朋友已挎橙包。"}
+  ],
+  "challenge_checks": [
+    {"question":"能从放手画面辨认朋友本人右手吗？","location":"G3右边","observation":"伸指与朋友同侧，但腕和肩的连接被画框切断，橘皮已悬空；没有可读的放手端。","result":"uncertain","severity":"blocking","reader_impact":"不能把挨在旁边的手确定为朋友本人右手，更不能确认抛出。"},
+    {"question":"能辨认橘皮飞过朋友自己的头发吗？","location":"G3中央偏右","observation":"皮贴近未央上举的手，白弧靠两人之间；弧线不能唯一指向短发朋友头发的经过路线，未央护头反而是最强提示。","result":"fail","severity":"blocking","reader_impact":"能读出躲避，读不出要求的反差动作。"},
+    {"question":"同一橘皮落在同机顶、被拾起再由朋友投入桶是否完整可读？","location":"G3→G4→G5","observation":"实见半空、机顶指尖接触、桶内三种状态；弯形相近，G4/G5的机标相容，但不见落下轨迹、实见拾离和投掷。","result":"uncertain","severity":"blocking","reader_impact":"可推断出处和去向，不能把同一物及主动投掷写成实证。"},
+    {"question":"两篮归属及主要盛装状态？","location":"P04 G2/G3；P05 G1/G2/G5；P06 G1/G2","observation":"G1朋友抱奶白装衣篮，G2蓝灰空篮与奶白装衣篮都有清楚内侧，G5仍各自带对应篮。P04 G2卸进奶白篮，G4该篮从角度上未清楚展示衣物；不覆盖P05实见。","result":"pass","severity":"none","reader_impact":"本页能区分谁已收衣、谁的衣服在机器里。"},
+    {"question":"装橘子的袋与周韵外卖袋是否区分，且能否追到P04机顶？","location":"P04机顶；P05 G1地面两侧；P06","observation":"P05周韵旁红领边外卖袋与朋友脚边露橘子的米色素袋形色不同。P04机顶可见红白杯印袋，不见里面是否装橘子，也没有可追踪的移位；P06给的是单个橘子，不显示装橘子的袋。","result":"uncertain","severity":"advisory","reader_impact":"本页能区分两袋，不能归证朋友脚边物是机顶那只。"},
+    {"question":"朋友离场时随身橙挎包是否连续？","location":"P05 G5背面→P06 G1/G2/G3","observation":"P05朋友后背及两侧未见橙包、橙色肩带；P06朋友左肩已有显著橙带和包，之后带它离开。P04显著橙包则由未央背着，不能把两只认成同一件。","result":"fail","severity":"advisory","reader_impact":"同段离场出现无交代的道具跳变；不能推定转交。"},
+    {"question":"所有对白及读序、说话人是否清楚？","location":"G1/G2/G4/G5","observation":"八句逐字匹配；G3无泡；G5明确是朋友交代在先、未央追问在后。","result":"pass","severity":"none","reader_impact":"不需倒读或自行补说话人。"},
+    {"question":"可否确认角色衣装及独立身份原图？","location":"G1–G5及两邻页","observation":"本页发型、星饰、可见上衣、裤鞋与逐字表和邻页相容。高光处袜色近白或米色，部分遮挡；输入无身份原图，不能做原图比对。","result":"pass","severity":"advisory","reader_impact":"页内和邻页识别无障碍；本项不代表完成独立原图比对。"}
+  ],
+  "blocking": [
+    {"location":"G3右缘／中央","finding":"朋友右手放手无可见证据；不能读出皮经过朋友自己的头发。"},
+    {"location":"G3→G4→G5","finding":"人物主动捡起再扔进桶的连续动作只有状态点，关键动作和同一橘皮靠叙事推定。"}
+  ],
+  "advisory": [
+    {"location":"P04机顶→P05 G1→P06","finding":"装橘子的袋跨页同一性不可证；P05两袋本身清楚可分。"},
+    {"location":"P05 G5→P06 G1","finding":"朋友随身橙挎包在相邻两页可见性跳变，未见拿包或转交。"},
+    {"location":"G1–G5","finding":"参考原图不属于本次输入；未把页内识别当成原图身份核验。"}
+  ],
+  "verdict": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}
