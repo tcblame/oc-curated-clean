@@ -21,6 +21,8 @@
 
 ## 当前下一步
 
+> **12 月 3 日 10:43 原任务实跑**：Dot 提交 R07 开轮并获得[生产合入](https://github.com/tcblame/oc-curated/actions/runs/47022665439)，新读 v013 满足返修条件并通过[实际提示词预检](https://github.com/tcblame/oc-curated/actions/runs/47024160864)。第 14 次已结束，v014 [工作原图与终态](https://github.com/tcblame/oc-curated/commit/e77b46ce47)和[即时独立实读](https://github.com/tcblame/oc-curated/commit/cab28a3968)已由 Dot 提交。单字「啧」已读准，本版仍有分拍布局等 blocking。续做从 R07 正式复审入口及真实回执恢复，累计 14/20。第 65 号回写遇账本截断，旧行已按第 14 次启动提交的 Git 原字节恢复并保留第 14 次已核终态，读取镜像已核对。
+
 截至 12 月 3 日 10:17，洗衣 P03 v010 [正式入库](https://github.com/tcblame/oc-curated/commit/83b5a430d15ba46eb2441a92aba5cace684e441b)，正式路径和工作原件为同一张图。[正式暂存回执](https://github.com/tcblame/oc-curated/actions/runs/47017387939)已通过。洗衣 P05 的次日方案已由[真实执行器](https://github.com/tcblame/oc-curated/actions/runs/47018230379)合入 `cbb7895e`，从 v013 进入原工单下的新单图第一轮，仍为 13/20。先回读现行生产头和调用账本，沿原小时任务推进。[生产队列第 60 号回执](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/60-SEVEN-R07-ready-readback-20261203-01.json)已核对上述新旧单图号，只授权规划。
 
 1. 从现行工单 `READER-20261201-SEVEN` 的最新冻结 R06 取新 `work_queue`，以当前环境真实回执准备 R07。当前打算先办洗衣 P05 v013，按本篇已提交的 `P05_v003_次日视觉描述.json` 派一位新独立读者，逐字核「啧」并核橘皮动作。真实当版实读有阻断才走返修预检，下一次为第 14 次。对照第 13 次实际账本中的 `v013_拟发全文_未发送.txt`，以调用与终态回执核对其实际实发身份和摘要。若仍是「啧」字阻断，逐句对照实际新旧提示词，说明拆动作和扩大对白气泡的具体改法。调用发出后立即归档输入、启动、终态和独立即时实读，再同轮回写。
