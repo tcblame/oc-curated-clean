@@ -8,6 +8,8 @@ import re
 import subprocess
 import tempfile
 
+from Dot审核身份 import verify_new_reviews
+
 MANIFEST = "OC_Twilight_Observer/04_制作/漫画生产清单.json"
 REQUESTS = "OC_Twilight_Observer/04_制作/Dot执行请求"
 
@@ -16,18 +18,19 @@ def git_blob(raw):
     return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
 
 
-def prepare(base_commit, base_file, updated_file, job_id, output_root, checks=None):
+def prepare(base_commit, base_file, updated_file, job_id, output_root, checks=None, repo_root=None):
     if not re.fullmatch(r"[0-9a-f]{40}", base_commit):
         raise ValueError("须使用取回原清单时固定的完整提交")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", job_id):
         raise ValueError("job_id 格式错误")
     before, after = base_file.read_bytes(), updated_file.read_bytes()
-    for raw in (before, after):
-        data = json.loads(raw)
+    previous, candidate = json.loads(before), json.loads(after)
+    for data in (previous, candidate):
         if not isinstance(data, dict) or data.get("schema_version") != 1:
             raise ValueError("输入须为原有生产清单，不能传单个页面或摘要")
     if before == after:
         raise ValueError("清单没有变化，无需创建回写请求")
+    verify_new_reviews(repo_root or output_root, previous, candidate)
     directory = output_root / REQUESTS
     request_path, patch_path = directory / f"{job_id}.json", directory / f"{job_id}.patch"
     if request_path.exists() or patch_path.exists():
@@ -74,6 +77,7 @@ def main():
     parser.add_argument("--job-id", required=True)
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--checks-json", type=Path, help="可选正式检查对象列表；没有时仍运行结构检查")
+    parser.add_argument("--repo-root", type=Path, help="真实账本、返修原图和审核证据所在的仓库根目录，默认使用 --output-root")
     args = parser.parse_args()
     checks = json.loads(args.checks_json.read_bytes()) if args.checks_json else []
     if not isinstance(checks, list):

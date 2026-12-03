@@ -523,6 +523,8 @@ def job(root, tip, jid, file, local):
                 candidate = json.loads((work / MANIFEST).read_bytes())
                 targets = {item.get("target") for item in spec["files"]} if op == "publish" else set()
                 required.extend(protect_manifest_history(previous, candidate, targets))
+                from Dot审核身份 import verify_new_reviews
+                verify_new_reviews(work, previous, candidate)
                 receipt["manifest_history_checked_against"] = tip
             if op == "publish":
                 from Dot候选发布 import stage_publication, target_kind
