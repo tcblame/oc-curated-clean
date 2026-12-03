@@ -1,0 +1,177 @@
+{
+  "source": "真实 GitHub worker 回执和同版图位绑定",
+  "checked_commit": "a83857add3bad4781c13b683b940ffa497fbf82d",
+  "round": "READER-20261201-SEVEN-R09",
+  "candidate_images": [
+    {
+      "id": "DS20261126-08-P02",
+      "version": "v015",
+      "blob": "7228862f1b7a5644b514d0170c7a9b38938dfa1b",
+      "formal_passes": [
+        "R01",
+        "R02",
+        "R03"
+      ]
+    },
+    {
+      "id": "DS20261126-08-P10",
+      "version": "v009",
+      "blob": "8ca50a7476a21639c83567b97d10e9af885d2a67",
+      "formal_passes": [
+        "R02",
+        "R03",
+        "R04"
+      ]
+    },
+    {
+      "id": "DS20261126-10-P04",
+      "version": "v009",
+      "blob": "dcca675fe61fd5ca1a54527392f21cec5ede2b56",
+      "formal_passes": [
+        "R02",
+        "R03",
+        "R04"
+      ]
+    }
+  ],
+  "gate_receipt": {
+    "schema_version": 1,
+    "job_id": "79-SEVEN-three-ready-pages-release-readback-20261203-01",
+    "status": "passed",
+    "checked_commit": "a83857add3bad4781c13b683b940ffa497fbf82d",
+    "requested_base": "afa82f6b48eabdbf5951acfc9fc61569882699f0",
+    "job_blob": "452ee89b451b11f8ec10f6edcd33f42db891cf6c",
+    "request_commit": "97736891a66d2672f546ae709f4ae9357a1e2b9a",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "--gate",
+          "dot-review",
+          "--image",
+          "DS20261126-08-P02"
+        ],
+        "exit_code": 0,
+        "result": {
+          "ok": true,
+          "gate": "dot-review",
+          "stories": 13,
+          "images": 152,
+          "errors": [],
+          "visual_quality_verified_by_this_tool": false
+        }
+      },
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "--gate",
+          "dot-review",
+          "--image",
+          "DS20261126-08-P10"
+        ],
+        "exit_code": 0,
+        "result": {
+          "ok": true,
+          "gate": "dot-review",
+          "stories": 13,
+          "images": 152,
+          "errors": [],
+          "visual_quality_verified_by_this_tool": false
+        }
+      },
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "--gate",
+          "dot-review",
+          "--image",
+          "DS20261126-10-P04"
+        ],
+        "exit_code": 0,
+        "result": {
+          "ok": true,
+          "gate": "dot-review",
+          "stories": 13,
+          "images": 152,
+          "errors": [],
+          "visual_quality_verified_by_this_tool": false
+        }
+      },
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "--gate",
+          "batch",
+          "--step",
+          "submit",
+          "--work-order",
+          "READER-20261201-SEVEN"
+        ],
+        "exit_code": 0,
+        "result": {
+          "ok": true,
+          "gate": "batch",
+          "stories": 13,
+          "images": 152,
+          "due_image_ids": [
+            "DS20261126-05-P05",
+            "DS20261126-06-P08",
+            "DS20261126-10-P03"
+          ],
+          "repair_image_ids": [
+            "DS20261126-05-P05"
+          ],
+          "recheck_image_ids": [
+            "DS20261126-05-P05"
+          ],
+          "submit_image_ids": [],
+          "work_order_id": "READER-20261201-SEVEN",
+          "rereview_phase_ready": true,
+          "pending_rereview_image_ids": [],
+          "recorded_rereview_image_ids": [
+            "DS20261126-05-P05"
+          ],
+          "recorded_rereviews": {
+            "DS20261126-05-P05": {
+              "outcome": "fail",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R09/DS20261126-05-P05/第04轮_v016_正式独立复审_字段补正.json",
+              "round": 4,
+              "image_version": "v016",
+              "image_sha256": "8bc67b6805c4fcf906368603e76d6bcd626a24a275d9c67dc71cf9a574525fa1"
+            }
+          },
+          "already_tracked_image_ids": [],
+          "archive_image_ids": [
+            "DS20261126-05-P03",
+            "DS20261126-05-P05",
+            "DS20261126-06-P08",
+            "DS20261126-08-P02",
+            "DS20261126-08-P10",
+            "DS20261126-10-P03",
+            "DS20261126-10-P04"
+          ],
+          "errors": [],
+          "visual_quality_verified_by_this_tool": false
+        }
+      }
+    ],
+    "production_commit": null,
+    "error": null,
+    "observed_at": "2026-12-03T07:53:24.441648Z",
+    "github_run_id": "47061480101",
+    "github_run_attempt": "1",
+    "github_run_url": "https://github.com/tcblame/oc-curated/actions/runs/47061480101/attempts/1",
+    "completed_at": "2026-12-03T07:53:45.809717Z"
+  },
+  "close_receipt": {
+    "job_id": "78-SEVEN-R09-close-20261203-01",
+    "production_commit": "a83857add3bad4781c13b683b940ffa497fbf82d",
+    "submit_image_ids": []
+  },
+  "outcome": "三页逐图均通过，当前整轮 submit 集合空，未运行会提交非达标图的 publish；不是图面复审失败",
+  "next": "保持同版与三次实读，核验能否以各页真实已封账轮次作发布来源并在原逐图、预算、历史提示词和精确像素暂存门禁下发布。不更改现行门禁或过去的轮次。"
+}
