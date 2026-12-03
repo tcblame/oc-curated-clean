@@ -1,0 +1,227 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 92b876eee897097763f271e8bff3ffc10df32b15..72f26430a40caaee98dfaf8b277d8c65563c026e 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -139049,6 +139049,133 @@
+           ],
+           "focus": "exact_text",
+           "opened_at_basis": "开图前实测 UTC，实际整图显示的紧前边界；详见原审回执"
++        },
++        {
++          "policy_version": "reader-impact-v1",
++          "image_id": "DS20261126-05-P05",
++          "image_version": "v014",
++          "image_sha256": "31dc0fb8c6d19872f44217a3e40078ea8fc2ffd59e47488e405d37b237c7ce3d",
++          "round": 2,
++          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05:20261203B",
++          "batch_round_id": "READER-20261201-SEVEN-R07",
++          "opened_image": true,
++          "opened_at": "2026-12-03T03:04:55.453002782Z",
++          "reviewed_at": "2026-12-03T03:05:34.486421474Z",
++          "reviewer": "/root/laundry05_r07_v014_immediate",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/laundry05_r07_v014_immediate",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/第14次_v014新上下文.json",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": true,
++          "kb_used": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/第14次_v014即时独立复审.json",
++          "outcome": "fail",
++          "observations": [
++            "身份、造型 G1–G4：星饰、高马尾、未央米开衫蓝裤，友人绿帽衫紫发，周韵粉衬衣和黑低马尾，身份和场景服装清楚。",
++            "G1–4文字、泡序：33–40 逐字吻合。G3 盲抄「啧」，后放大确认左口右责，尾朝短发朋友脸。G4 先右上朋友嘱咐，再左下未央追问。",
++            "G2蓝灰篮：蓝灰篮内未见衣，内口及内壁可见，底不完整；奶白篮衣物可见。",
++            "G3抛与捡：上拍近侧右手朝左伸指，皮在指尖左，未央偏身闭眼护头；下拍朋友的拇食指捏住关闭 P04 机顶的皮，未央托腮，无第二片皮。",
++            "G3分拍：窄缝分拍但实际堆为上动下停，而非批准的左右两拍。",
++            "G3耳边轨迹：上拍皮位靠未央发束，未见经过朋友耳边的可追弧线。",
++            "G4和邻页洗衣：朋友挎奶白篮往门口，桶口可见皮，未央守机持蓝灰空篮；显示 27:00，邻页保持归属且 26:42→26:18。",
++            "P04→P05→P06：P04未央挎橙包，P05无人挎橙包、周韵脚边红白袋归属不明，P06朋友挎橙包却没画从包取橘；她递整橘给未央可见。"
++          ],
++          "challenge_checks": [
++            {
++              "location": "身份、造型 G1–G4",
++              "question": "原身份与本篇衣装是否保留？",
++              "observation": "星饰、高马尾、未央米开衫蓝裤，友人绿帽衫紫发，周韵粉衬衣和黑低马尾，身份和场景服装清楚。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "三人不混。"
++            },
++            {
++              "location": "G1–4文字、泡序",
++              "question": "八句原话及泡尾可读吗？",
++              "observation": "33–40 逐字吻合。G3 盲抄「啧」，后放大确认左口右责，尾朝短发朋友脸。G4 先右上朋友嘱咐，再左下未央追问。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "指定文字和归属可读。"
++            },
++            {
++              "location": "G2蓝灰篮",
++              "question": "空底完整露出吗？",
++              "observation": "蓝灰篮内未见衣，内口及内壁可见，底不完整；奶白篮衣物可见。",
++              "result": "uncertain",
++              "severity": "advisory",
++              "reader_impact": "未误读为有衣，不宣称整底可见。"
++            },
++            {
++              "location": "G3抛与捡",
++              "question": "能否看出谁抛皮、谁躲、谁拾取？",
++              "observation": "上拍近侧右手朝左伸指，皮在指尖左，未央偏身闭眼护头；下拍朋友的拇食指捏住关闭 P04 机顶的皮，未央托腮，无第二片皮。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "谁弹、谁躲、谁捡可读。"
++            },
++            {
++              "location": "G3分拍",
++              "question": "是否符合次日验收的横向左动右停？",
++              "observation": "窄缝分拍但实际堆为上动下停，而非批准的左右两拍。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "动作顺序尚可读，但未达到本次指定构图。"
++            },
++            {
++              "location": "G3耳边轨迹",
++              "question": "路径是否显出原文经过朋友头发？",
++              "observation": "上拍皮位靠未央发束，未见经过朋友耳边的可追弧线。",
++              "result": "fail",
++              "severity": "advisory",
++              "reader_impact": "人物动作仍可读，不称原文细部已兑现。"
++            },
++            {
++              "location": "G4和邻页洗衣",
++              "question": "两篮去留与快洗续上了吗？",
++              "observation": "朋友挎奶白篮往门口，桶口可见皮，未央守机持蓝灰空篮；显示 27:00，邻页保持归属且 26:42→26:18。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "去留及洗衣流程好读。"
++            },
++            {
++              "location": "P04→P05→P06",
++              "question": "能确认独立水果袋和橘子的储存来源吗？",
++              "observation": "P04未央挎橙包，P05无人挎橙包、周韵脚边红白袋归属不明，P06朋友挎橙包却没画从包取橘；她递整橘给未央可见。",
++              "result": "uncertain",
++              "severity": "advisory",
++              "reader_impact": "不能证明同包换人或水果袋就位；前次跨页问题留开，不计解决。"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "READER-20261201-DS20261126-05-P05-R07-TWO-BEATS",
++              "location": "G3分拍",
++              "question": "是否符合次日验收的横向左动右停？",
++              "observation": "窄缝分拍但实际堆为上动下停，而非批准的左右两拍。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "动作顺序尚可读，但未达到本次指定构图。"
++            }
++          ],
++          "review_phase": "immediate",
++          "release_eligible": false,
++          "opened_at_basis": "实际开原图前 UTC；下附开后及完成时",
++          "issue_ids": [
++            "READER-20261201-DS20261126-05-P05-R07-TWO-BEATS"
++          ],
++          "focus": "continuity_regression"
+         }
+       ],
+       "dot_repairs": [
+@@ -139419,6 +139546,30 @@
+           "addressed_issue_ids": [
+             "READER-20261201-DS20261126-05-P05-3"
+           ]
++        },
++        {
++          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05:20261203B",
++          "batch_round_id": "READER-20261201-SEVEN-R07",
++          "round": 1,
++          "image_id": "DS20261126-05-P05",
++          "action": "repaired",
++          "target": "image",
++          "input_version": "v013",
++          "input_sha256": "583c702d848dbc04aa3e4ccf91719f1d19a601b868e869f7dbd8653de3bf3a1d",
++          "output_version": "v014",
++          "output_sha256": "31dc0fb8c6d19872f44217a3e40078ea8fc2ffd59e47488e405d37b237c7ce3d",
++          "started_at": "2026-12-03T03:02:43.470Z",
++          "completed_at": "2026-12-03T03:04:27.266Z",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/P05_v013_R07第01轮独立实读.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/第14次_实际终态与工作原图.json",
++          "tool": "image_gen.imagegen",
++          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/第14次_实际终态与工作原图.json",
++          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/v014_拟发全文_未发送.txt",
++          "budget_id": "DS20261126-05-P05",
++          "addressed_issue_ids": [
++            "READER-20261201-DS20261126-05-P05-3",
++            "READER-20261201-DS20261126-05-P05-2"
++          ]
+         }
+       ],
+       "next_action": "按READER-20261201-SEVEN从v008及所列邻页实读，核对投衣后的空篮，依修订分镜与拟发全文定向返修。图位已用8/20，本展示方案剩余最多5次。",
+@@ -140407,21 +140558,21 @@
+         "blocked_until_actual_read": true
+       },
+       "work_order_candidate": {
+-        "version": "v013",
+-        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-05-P05_v013_模型原图.png",
+-        "bridge_id": "ds20261126_05_p05_v013",
+-        "git_blob": "54a52e4789f62a9c9b400de59cb796d1112914d5",
+-        "sha256": "583c702d848dbc04aa3e4ccf91719f1d19a601b868e869f7dbd8653de3bf3a1d",
+-        "bytes": 2589391,
++        "version": "v014",
++        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-05-P05_v014_模型原图.png",
++        "bridge_id": "ds20261126_05_p05_v014",
++        "git_blob": "a50ed00377cc316104e575124e4d5ce0288f9ad7",
++        "sha256": "31dc0fb8c6d19872f44217a3e40078ea8fc2ffd59e47488e405d37b237c7ce3d",
++        "bytes": 2621167,
+         "dimensions": [
+           1024,
+           1536
+         ],
+-        "review_state": "展示方案达五次上限并维持逐字未过；原图只读，不放行；待次日实际描述修订。",
++        "review_state": "即刻独立实读：啧及抛捡归属清楚，左右两拍不符；待整批正式复审，不放行。",
+         "release_eligible": false,
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/第13次_实际终态与工作原图.json",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/第14次_实际终态与工作原图.json",
+         "independent_first_rereview": {
+-          "path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-05-P05/第13次_v013即时独立复审.json",
++          "path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/第14次_v014即时独立复审.json",
+           "outcome": "fail",
+           "formal_count_applied": false
+         }
+@@ -370488,6 +370639,26 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/P05_v013_R07第01轮独立实读.json",
+       "status": "open",
+       "resolutions": {}
++    },
++    {
++      "issue_id": "READER-20261201-DS20261126-05-P05-R07-TWO-BEATS",
++      "source": "reader_work_order",
++      "image_ids": [
++        "DS20261126-05-P05"
++      ],
++      "story_id": "DS20261126-05",
++      "version": "v014",
++      "verified_sha256": "31dc0fb8c6d19872f44217a3e40078ea8fc2ffd59e47488e405d37b237c7ce3d",
++      "policy_version": "reader-impact-v1",
++      "severity": "blocking",
++      "location": "G3分拍",
++      "observation": "窄缝分拍但实际堆为上动下停，而非批准的左右两拍。",
++      "reader_impact": "动作顺序尚可读，但未达到本次指定构图。",
++      "first_read_question": "是否符合次日验收的横向左动右停？",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R07/DS20261126-05-P05/第14次_v014即时独立复审.json",
++      "status": "open",
++      "resolutions": {},
++      "prompt_problem_key": "continuity:G3分开的横向两拍"
+     }
+   ],
+   "handoffs": [
