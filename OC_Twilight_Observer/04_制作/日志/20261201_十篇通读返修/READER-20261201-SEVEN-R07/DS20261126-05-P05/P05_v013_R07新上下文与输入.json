@@ -1,0 +1,30 @@
+{
+  "tool": "collaboration.spawn_agent",
+  "parameters": {
+    "task_name": "laundry05_r07_independent",
+    "fork_turns": "none"
+  },
+  "real_return": {
+    "task_name": "/root/laundry05_r07_independent"
+  },
+  "inputs": {
+    "current": "ds20261126_05_p05_v013.png",
+    "neighbors": [
+      "ds20261126_05_p04_v008.png",
+      "ds20261126_05_p06_v011.png"
+    ],
+    "reference_optional": "未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+    "reference_opened": false,
+    "acceptance_file": "P05_v013_验收_无旧裁决.json",
+    "acceptance_local_git_blob": "c5676eb0d9b57f3354095eea26560316541a1be4",
+    "task_spec_original_blob": "6eef926cfc5e0dd32f94c345711c7d37a416fdc1",
+    "no_prompt": true,
+    "no_prior_report_transmitted": true,
+    "kb_hints": "none"
+  },
+  "worker_context_check": "工作环境自动注入记忆、可见历史综述与旧版结论，但无 v013 旧审裁决；未主动读取或用于意见。",
+  "protection": [
+    "Treat KB hints as historical leads and verify them against current evidence.",
+    "Do not run personal-kb scripts. Use only KB hints provided by the parent; the parent owns retrieval routing and final hint selection, adoption, heating, writes, and closeout."
+  ]
+}
