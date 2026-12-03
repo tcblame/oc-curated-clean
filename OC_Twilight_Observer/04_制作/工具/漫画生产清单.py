@@ -946,6 +946,40 @@ def work_order_presentation_transition(image, prior, following, root, opened_at=
                 and (opened_at is None or batch_opened <= opened_at))
 
 
+def deferred_work_order_member(image, wave, root, *, opened_at=None):
+    """Return the frozen input of an explicitly deferred round with no existing disposition."""
+    iid = image["image_id"]
+    member = wave.get("members", {}).get(iid)
+    block = wave.get("blocked", {}).get(iid)
+    closed = review_time(wave.get("closed_at"))
+    if (not member or not isinstance(block, dict) or not closed
+            or (opened_at is not None and opened_at < closed)
+            or not all(text_value(block.get(k)) for k in ("reason", "evidence", "resume_when"))):
+        return None
+    blocked_at = review_time(block.get("blocked_at"))
+    evidence = Path(block["evidence"])
+    if (not blocked_at or blocked_at > closed or evidence.is_absolute() or ".." in evidence.parts
+            or not (root / evidence).resolve().is_relative_to(root.resolve()) or not (root / evidence).is_file()):
+        return None
+    for fix in image.get("dot_repairs", []):
+        if (fix.get("batch_id"), fix.get("round")) == (member.get("batch_id"), member.get("round")):
+            completed = review_time(fix.get("completed_at"))
+            if opened_at is None or not completed or completed <= opened_at:
+                return None
+    return member
+
+
+def latest_work_order_wave(waves, iid):
+    return next((wave for wave in reversed(waves) if iid in wave.get("members", {})), {})
+
+
+def work_order_candidate_identity(image):
+    candidate = image.get("work_order_candidate")
+    if candidate:
+        return candidate.get("version"), candidate.get("sha256")
+    return image.get("version"), (image.get("identity") or {}).get("sha256")
+
+
 def work_order_registry(workflow, images, root, *, staged=False):
     """工单范围由任务单逐页核实，主轮和各工单各自维护原有轮次。"""
     orders = workflow.get("incremental_work_orders", [])
@@ -1019,6 +1053,7 @@ def work_order_registry(workflow, images, root, *, staged=False):
             errors.append(f"{oid}: 工单轮次须为对象列表")
             continue
         prior_members = {}
+        previous_waves = {}
         previous_batches = {}
         retired_batches = set()
         for index, wave in enumerate(waves):
@@ -1048,8 +1083,11 @@ def work_order_registry(workflow, images, root, *, staged=False):
                     and review_time(waves[index - 1].get("closed_at")) <= opened
                     and work_order_presentation_transition(image, prior, batch, root, opened)
                 )
+                opened = review_time(wave.get("opened_at"))
+                resumed = bool(not switched and previous and opened and member == deferred_work_order_member(
+                    image, previous_waves[i], root, opened_at=opened))
                 if (not isinstance(member, dict) or not batch or not valid_switch
-                        or type(n) is not int or member.get("round") != n + 1
+                        or type(n) is not int or (not resumed and member.get("round") != n + 1)
                         or "carry_review_evidence" in member
                         or (n == 0 and (member.get("image_sha256"), member.get("image_version")) !=
                             (batch.get("start_image_sha256"), batch.get("start_image_version")))):
@@ -1058,6 +1096,7 @@ def work_order_registry(workflow, images, root, *, staged=False):
                 if switched:
                     retired_batches.add((i, prior.get("batch_id")))
                 prior_members[i] = member
+                previous_waves[i] = wave
                 previous_batches[i] = batch
             if index == 0 and scope - members.keys() - blocked.keys():
                 errors.append(f"{oid}: 工单首轮遗漏图位")
@@ -1120,7 +1159,24 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
             result["resume_round_id"] = rounds[-1].get("round_id")
         else:
             old = rounds[-1].get("members", {}) if rounds else {}
-            result["suggested_members"] = {i: proposed_member(images[i], old, not rounds, stages) for i in sorted(due)}
+            suggested = {}
+            for iid in sorted(due):
+                image = images[iid]
+                if work_order:
+                    prior_wave = latest_work_order_wave(rounds, iid)
+                    prior_members = prior_wave.get("members", {})
+                    deferred = deferred_work_order_member(image, prior_wave, root)
+                    batch = image.get("review_batch") or {}
+                    if deferred and deferred.get("batch_id") == batch.get("batch_id"):
+                        if work_order_candidate_identity(image) != (deferred.get("image_version"), deferred.get("image_sha256")):
+                            result.setdefault("suggested_blocked", {})[iid] = prior_wave["blocked"][iid]
+                            continue
+                        suggested[iid] = deferred
+                        continue
+                    suggested[iid] = proposed_member(image, prior_members, not rounds, stages)
+                else:
+                    suggested[iid] = proposed_member(image, old, not rounds, stages)
+            result["suggested_members"] = suggested
             if work_order and not rounds and any(not m or m["round"] != 1 or "carry_review_evidence" in m
                     for m in result["suggested_members"].values()):
                 errors.append("工单首轮必须从实际新审开始，不能借用已有批次的审核")
@@ -1196,6 +1252,10 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         inputs[i] = (n, r, repairs.get(n), reviews.get(n + 1))
         earliest, allowed_ids = opened, {rid}
         previous_member = (prior.get("members") or {}).get(i, {})
+        resume = work_order and m == deferred_work_order_member(
+            image, latest_work_order_wave(rounds[:-1], i), root, opened_at=opened)
+        if resume and not repairs.get(n) and work_order_candidate_identity(image) != identity:
+            errors.append(f"{i}: 暂缓轮的冻结输入与当前工作原图不符，须核对后恢复")
         carried = recovered_images and "carry_review_evidence" in m
         if carried:
             old_reviews = recovered_images.get(i, {}).get("dot_reviews") or []
@@ -1208,6 +1268,15 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
                 errors.append(f"{i}: 续接审核必须是旧轮快照中真实、同版且未提前返修的完整回执")
             else:
                 earliest, allowed_ids = None, set()
+        elif resume and r and r.get("batch_round_id") != rid:
+            r_wave = r.get("batch_round_id")
+            stage = stages.get((str(r_wave), i, n))
+            source_wave = next((candidate for candidate in rounds[:-1] if candidate.get("round_id") == r_wave), {})
+            source_closed = review_time(source_wave.get("closed_at"))
+            read_at = review_time(r.get("reviewed_at"))
+            if stage and not stage[0] and stage[1] and read_at and source_closed and read_at <= source_closed <= opened:
+                # The existing read retains its old identity and context; only its missing disposition resumes.
+                earliest, allowed_ids = stage[1], {r_wave}
         elif (r and prior and not recovered_images and previous_member.get("batch_id") == bid
                 and previous_member.get("round") == n - 1 and r.get("batch_round_id") == prior["round_id"]):
             earliest, allowed_ids = review_time(prior["opened_at"]), {prior["round_id"]}
@@ -1219,7 +1288,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         if step == "review":
             if requested_image == i and r:
                 errors.append(f"{i}: 本轮已有读图回执，请接续其他图")
-            if carried:
+            if carried or (resume and r):
                 errors += [f"{i}: {reason}" for reason in round_read_errors(
                     r, identity, earliest, allowed_ids, policy_version=(image.get("review_batch") or {}).get("policy_version"))]
             continue

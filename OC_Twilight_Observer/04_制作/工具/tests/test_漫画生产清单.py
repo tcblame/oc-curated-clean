@@ -1247,6 +1247,58 @@ class GateTests(unittest.TestCase):
         self.assertTrue(self.order_gate("review", "page")[0])
         self.assertEqual(self.order_gate("repair")[0], [])
 
+    def test_held_work_order_member_resumes_same_slot_with_original_input_and_read(self):
+        _, order, records = self.incremental_pair()
+        _, plan = self.order_gate("plan")
+        first_wave = {"round_id": "reader-1", "opened_at": "2026-11-28T09:05:00+08:00",
+                      "members": plan["suggested_members"], "closed_at": "2026-11-28T09:21:00+08:00"}
+        order["rounds"].append(first_wave)
+        for image in self.data["images"]:
+            reads, fixes = records[image["image_id"]]
+            image.update(dot_reviews=reads[:2], dot_repairs=fixes[:1])
+        errors, plan = self.order_gate("plan")
+        self.assertEqual(errors, [])
+        held = {"reason": "等待核对候选和既有实读", "evidence": "deferred.json",
+                "resume_when": "原版和前序实读均已确认", "blocked_at": "2026-11-28T09:23:00+08:00"}
+        (self.root / held["evidence"]).write_text(json.dumps(held))
+        second_wave = {"round_id": "reader-2", "opened_at": first_wave["closed_at"],
+                       "members": plan["suggested_members"], "blocked": {"page": held},
+                       "closed_at": "2026-11-28T09:30:00+08:00"}
+        order["rounds"].append(second_wave)
+        self.data["images"][1]["dot_repairs"].append(records["second"][1][1])
+        original = second_wave["members"]["page"]
+        self.assertEqual(original["round"], 2)
+        candidate = {"version": original["image_version"], "sha256": original["image_sha256"]}
+        self.image["work_order_candidate"] = candidate
+        with patch.dict(candidate, {"version": "different-candidate"}):
+            errors, conflict = self.order_gate("plan")
+            self.assertEqual(errors, [])
+            self.assertNotIn("page", conflict["suggested_members"])
+            self.assertEqual(conflict["suggested_blocked"]["page"], held)
+
+        errors, plan = self.order_gate("plan")
+        self.assertEqual(errors, [])
+        self.assertEqual(plan["suggested_members"]["page"], original)
+        successor = {"round_id": "reader-3", "opened_at": second_wave["closed_at"],
+                     "members": copy.deepcopy(plan["suggested_members"])}
+        order["rounds"].append(successor)
+        self.assertEqual(self.order_gate("review")[0], [])
+        self.assertTrue(self.order_gate("review", "page")[0])  # 上一轮已有正式实读，不能重复派审。
+        # 单独验证原实读仍按其所属轮的时间与上下文接续，其他图保留真实待办。
+        successor["blocked"] = {"second": dict(held, blocked_at=successor["opened_at"])}
+        self.assertEqual(self.order_gate("repair")[0], [])
+        read = self.image["dot_reviews"][1]
+        for label, target, changes in (
+            ("different frozen input", successor["members"]["page"], {"image_sha256": "9" * 64}),
+            ("candidate no longer matches", candidate, {"sha256": "9" * 64}),
+            ("missing prior block evidence", held, {"evidence": "missing.json"}),
+            ("missing predecessor output", self.image["dot_repairs"][0], {"output_version": "other"}),
+            ("wrong review wave", read, {"batch_round_id": "unknown-wave"}),
+            ("late prior read", read, {"reviewed_at": "2026-11-28T10:00:00+08:00"}),
+        ):
+            with self.subTest(label=label), patch.dict(target, changes):
+                self.assertTrue(self.order_gate("repair")[0])
+
     def test_next_day_work_order_batch_restarts_from_last_actual_repair(self):
         self.image_repair_in_round()
         _, order, records = self.incremental_pair()

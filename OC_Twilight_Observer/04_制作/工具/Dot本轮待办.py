@@ -122,6 +122,8 @@ def queue(data, root, work_order=None, round_id=None, local_facts=()):
         if problems:
             raise ValueError("；".join(problems))
         result.update(stage="plan", suggested_members=plan.get("suggested_members", {}))
+        if plan.get("suggested_blocked"):
+            result["suggested_blocked"] = plan["suggested_blocked"]
         return result
 
     # 优先取最靠后的实际阶段；退回时仍让所有无依赖的同阶段页一起进队。
