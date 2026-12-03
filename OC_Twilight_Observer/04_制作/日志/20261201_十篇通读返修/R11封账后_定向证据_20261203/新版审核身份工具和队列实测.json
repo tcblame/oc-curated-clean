@@ -1,0 +1,154 @@
+{
+  "fixed_commit": "7b5e5d291562c463ca5b55368012de0f7cb8c135",
+  "scope": "本地只读复验新审核身份工具，不修改旧回执",
+  "unit_tests": 4,
+  "unit_output": "test_formal_review_fills_missing_version_from_actual_output (test_Dot审核身份.ReviewIdentityTests.test_formal_review_fills_missing_version_from_actual_output) ... ok\ntest_historical_review_enrichment_keeps_existing_worker_rules (test_Dot审核身份.ReviewIdentityTests.test_historical_review_enrichment_keeps_existing_worker_rules) ... ok\ntest_same_original_recovers_only_version_and_evidence (test_Dot审核身份.ReviewIdentityTests.test_same_original_recovers_only_version_and_evidence) ... ok\ntest_wrong_actual_read_or_output_is_never_recovered (test_Dot审核身份.ReviewIdentityTests.test_wrong_actual_read_or_output_is_never_recovered) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.009s\n\nOK\n",
+  "real_recovery_test": {
+    "target": "DS20261126-05-P05",
+    "original_label": "v016",
+    "actual_version": "v018",
+    "original_blob": "2215dab3196fdd56899b60c7f81efa4b250a8bb9",
+    "original_decision": "fail",
+    "after_decision": "fail",
+    "original_worker_report_equal": true,
+    "actual_tool_used": "Dot审核身份.py --recover-version",
+    "temporary_output_only": true
+  },
+  "closed_queue_receipt": {
+    "schema_version": 1,
+    "job_id": "88-SEVEN-post-R11-work-queue-20261203-01",
+    "status": "passed",
+    "checked_commit": "0058af1ad1d9a2ea41029694cff4dd9eaf364f72",
+    "requested_base": "7b5e5d291562c463ca5b55368012de0f7cb8c135",
+    "job_blob": "666b39b5b1789af88b3f04198e2dfbc52d617ba5",
+    "request_commit": "0058af1ad1d9a2ea41029694cff4dd9eaf364f72",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/Dot本轮待办.py",
+          "--work-order",
+          "READER-20261201-SEVEN",
+          "--round-id",
+          "READER-20261201-SEVEN-R11"
+        ],
+        "exit_code": 0,
+        "result": {
+          "ok": true,
+          "send_authorized": false,
+          "cycle_id": "WEIYANG-20261126",
+          "work_order": "READER-20261201-SEVEN",
+          "round_id": "READER-20261201-SEVEN-R11",
+          "pages": [],
+          "independent": [
+            {
+              "image_id": "DS20261126-01-P07",
+              "action": "reconcile_existing_original",
+              "round_id": "WEIYANG-20261126-W08",
+              "ledger": {
+                "used": 19,
+                "limit": 20,
+                "inflight": [],
+                "latest_terminal": {
+                  "attempt": 19,
+                  "state": "completed",
+                  "image_version": "v019",
+                  "sha256": "b653bba79d143f49160d33b87ccee2aa6bb9f20b359d5c3110f65f01f798c94a"
+                },
+                "source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用事实.jsonl"
+              },
+              "manifest_version": "v018",
+              "working_version": "v019",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_GitHub原件读取修复/P07_v019最后一轮修整范围_1843.md"
+            },
+            {
+              "image_id": "DS20261126-01-P08",
+              "action": "reconcile_existing_original",
+              "round_id": "WEIYANG-20261126-W08",
+              "ledger": {
+                "used": 16,
+                "limit": 20,
+                "inflight": [],
+                "latest_terminal": {
+                  "attempt": 16,
+                  "state": "completed",
+                  "image_version": "v016",
+                  "sha256": "8e50da1ee6acf7bb911670f6d0c47d02eca90266bbef03c2202bbc992ac102fd"
+                },
+                "source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用事实.jsonl"
+              },
+              "manifest_version": "v014",
+              "working_version": "v016",
+              "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/P08_attempt16/当前版三次确认与交接.json"
+            }
+          ],
+          "stage": "plan",
+          "suggested_members": {
+            "DS20261126-06-P08": {
+              "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
+              "round": 6,
+              "image_version": "v010",
+              "image_sha256": "0847428a901e59c663171e3cac7203db74e817052a654fac573845bd6df777c9"
+            },
+            "DS20261126-10-P03": {
+              "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
+              "round": 6,
+              "image_version": "v010",
+              "image_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a"
+            }
+          }
+        }
+      }
+    ],
+    "production_commit": null,
+    "error": null,
+    "observed_at": "2026-12-03T10:44:45.546642Z",
+    "github_run_id": "47088932463",
+    "github_run_attempt": "1",
+    "github_run_url": "https://github.com/tcblame/oc-curated/actions/runs/47088932463/attempts/1",
+    "operation": "work_queue",
+    "work_order": "READER-20261201-SEVEN",
+    "round_id": "READER-20261201-SEVEN-R11",
+    "completed_at": "2026-12-03T10:45:19.918144Z"
+  },
+  "exact_budget_checks": [
+    {
+      "target": "DS20261126-06-P08",
+      "used": 10,
+      "inflight": [],
+      "latest": [
+        {
+          "state": "started",
+          "image_version": "v010",
+          "attempt": 10
+        },
+        {
+          "state": "completed",
+          "image_version": "v010",
+          "attempt": 10
+        }
+      ],
+      "ledger_blob": "371cf5206838760ba2c31060c9a3985a01b86a02"
+    },
+    {
+      "target": "DS20261126-10-P03",
+      "used": 10,
+      "inflight": [],
+      "latest": [
+        {
+          "state": "started",
+          "image_version": "v010",
+          "attempt": 10
+        },
+        {
+          "state": "completed",
+          "image_version": "v010",
+          "attempt": 10
+        }
+      ],
+      "ledger_blob": "344ced1e1f4fd62dd98629152d048971e711341c"
+    }
+  ],
+  "no_model_call": true,
+  "no_image_release": true
+}

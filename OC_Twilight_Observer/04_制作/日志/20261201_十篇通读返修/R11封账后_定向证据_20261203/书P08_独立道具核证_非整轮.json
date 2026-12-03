@@ -1,0 +1,72 @@
+{
+  "scope": "只读定向道具复核；不是正式整轮、没有追加正式通过",
+  "reviewer": "/root/r12_bookcard_object_probe",
+  "context": {
+    "fork_turns": "none",
+    "KB_hints": "none",
+    "prior_verdict_used_as_evidence": false,
+    "automated_background_visible": true
+  },
+  "targets": [
+    {
+      "page": "P02",
+      "version": "v011",
+      "blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+      "sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+      "bytes": 2395048,
+      "view": "10:43:12.531–13.909Z",
+      "tool_receipt": "6cf903/00f4dd"
+    },
+    {
+      "page": "P07",
+      "version": "v007",
+      "blob": "8b962609faf8645a003c1c33f39e658574d6ee04",
+      "sha256": "245d775fb278a5ed73c24b5ab3623e622dbefdc894664c71d72181aa9596f5f5",
+      "bytes": 2544834,
+      "view": "10:43:14.201–15.205Z",
+      "tool_receipt": "bd38b1/bd3827"
+    },
+    {
+      "page": "P08",
+      "version": "v010",
+      "blob": "b9951858b65c89e09a4d17dc178daa3baf285e4e",
+      "sha256": "0847428a901e59c663171e3cac7203db74e817052a654fac573845bd6df777c9",
+      "bytes": 2388361,
+      "view": "首调用10:43:15.508–16.452Z，聚合丢弃；随后单独返回同一PNG，在10:43:16.452–23.562Z首次实际看见",
+      "tool_receipt": "6242cc/621a39（聚合）"
+    }
+  ],
+  "criteria": {
+    "source": "分镜TaskSpec.json",
+    "blob": "0d76d48c8335629078376419c8864ea4fed5abc4",
+    "after": "10:43:23.562Z",
+    "receipt": "49c296"
+  },
+  "observations": [
+    {
+      "location": "P02 G4 x680–960,y1070–1400 对 P08 G3 x70–475,y935–1400",
+      "question": "回想同一章页？",
+      "observation": "P02 右页只印黑洞，先黑洞图、再小正文；P08 有第6章 黑洞与6.1 什么是黑洞，先正文再图，图构图也变。不是同页简单放大。",
+      "result": "mismatch"
+    },
+    {
+      "location": "P02 G2 x650–840,y470–675，G3 x245–345,y1160–1290，G4页缘x706–811,y1000–1063；P08 G3 x298–492,y1160–1426",
+      "question": "折卡是否同一块、仍夹页？",
+      "observation": "P02赭黄硬卡蓝格、红圆戳2019.06.12、右下折；G4在页缘后仅露蓝线黄卡上沿，日期看不清。P08奶白圆角卡，印蓝字2023-10-17和2023-11-03，未见红戳，右下角独立折，整卡压正文图版上并非夹页。",
+      "result": "mismatch"
+    },
+    {
+      "location": "P08 G3右页边 x390,y1100；P02 G4",
+      "question": "是否重复误写或提前显示『好看。』？",
+      "observation": "P08灰铅笔「好看。✓」及下划线仅一次、在页边、无泡；P02不露边注，吻合暂藏。",
+      "result": "stable"
+    },
+    {
+      "location": "P07末G3→P08 G1/G2/G4",
+      "question": "原书和两包持有人是否连续？",
+      "observation": "短紫发怀抱深蓝《大众天文学》和深色金拉链双肩包，未央浅米单肩包带圆吊饰。P08由朋友撑自己的包并把书推入，末格同包背回，未央叼糖无书；拉链小滑头不额外断言。",
+      "result": "stable"
+    }
+  ],
+  "conclusion": "同一本书的回想意图可读，但章页、卡本体和夹法实体不一致；不能重发第9次，不改历史已发生通过。仅后继合法交换到现行局部问题后拟G3。"
+}
