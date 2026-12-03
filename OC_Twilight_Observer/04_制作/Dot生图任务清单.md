@@ -21,6 +21,8 @@
 
 ## 当前下一步
 
+> **12 月 3 日 13:43 原任务实跑**：R07 [已封账](https://github.com/tcblame/oc-curated/commit/f5e5b1de3a623401577943dcd536f4e105129a38)，R08 洗衣 P05 第 15 次预检通过，已完成 [v015 工作原件及账本](https://github.com/tcblame/oc-curated/commit/d174ac3a8c541e99c2f3f8b60bc3bc65bcb894b0)。即时读出「啧」，正式读者同版裸读仍为「喷」，且末格先读追问、置信不足；左右两拍和抛捡主动作已读清。P04–P06 橘袋断链仍开放。已提交正式实读及轮末提交检查请求 `71-SEVEN-R08-P05-v015-formal-20261203-01`，先读真实回执再封账。15/20，本次日方案已用两次，未放行、无生图在途。下一次先把泡序及邻页道具分别核到对应格位和版本，不重复本次生图或本版即时/正式读图。
+
 > **12 月 3 日 10:43 原任务实跑**：Dot 提交 R07 开轮并获得[生产合入](https://github.com/tcblame/oc-curated/actions/runs/47022665439)，新读 v013 满足返修条件并通过[实际提示词预检](https://github.com/tcblame/oc-curated/actions/runs/47024160864)。第 14 次已结束，v014 [工作原图与终态](https://github.com/tcblame/oc-curated/commit/e77b46ce47)和[即时独立实读](https://github.com/tcblame/oc-curated/commit/cab28a3968)已由 Dot 提交。单字「啧」已读准，本版仍有分拍布局等 blocking。续做从 R07 正式复审入口及真实回执恢复，累计 14/20。第 65 号回写遇账本截断，旧行已按第 14 次启动提交的 Git 原字节恢复并保留第 14 次已核终态，读取镜像已核对。
 
 截至 12 月 3 日 10:17，洗衣 P03 v010 [正式入库](https://github.com/tcblame/oc-curated/commit/83b5a430d15ba46eb2441a92aba5cace684e441b)，正式路径和工作原件为同一张图。[正式暂存回执](https://github.com/tcblame/oc-curated/actions/runs/47017387939)已通过。洗衣 P05 的次日方案已由[真实执行器](https://github.com/tcblame/oc-curated/actions/runs/47018230379)合入 `cbb7895e`，从 v013 进入原工单下的新单图第一轮，仍为 13/20。先回读现行生产头和调用账本，沿原小时任务推进。[生产队列第 60 号回执](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/60-SEVEN-R07-ready-readback-20261203-01.json)已核对上述新旧单图号，只授权规划。
