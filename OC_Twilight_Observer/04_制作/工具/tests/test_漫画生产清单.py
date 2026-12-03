@@ -1247,6 +1247,63 @@ class GateTests(unittest.TestCase):
         self.assertTrue(self.order_gate("review", "page")[0])
         self.assertEqual(self.order_gate("repair")[0], [])
 
+    def test_next_day_work_order_batch_restarts_from_last_actual_repair(self):
+        self.image_repair_in_round()
+        _, order, records = self.incremental_pair()
+        members = {}
+        for image in self.data["images"]:
+            iid = image["image_id"]
+            reads, repairs = records[iid]
+            members[iid] = {key: reads[0][key] for key in ("batch_id", "round", "image_version", "image_sha256")}
+            repairs[0].update(budget_id=iid, started_at="2026-11-28T09:11:00+08:00",
+                              completed_at="2026-11-28T09:12:00+08:00")
+            image.update(dot_reviews=reads[:2], dot_repairs=repairs[:1])
+        old_wave = {"round_id": "reader-1", "opened_at": "2026-11-28T09:05:00+08:00",
+                    "closed_at": "2026-11-28T09:30:00+08:00", "members": members}
+        order["rounds"].append(old_wave)
+        old = self.image["review_batch"]
+        old.update(image_id="page", status="abandoned", presentation_status="abandoned",
+                   abandoned_at=old_wave["closed_at"], description_source_revision="description-v1")
+        self.image["review_batch_history"] = [old]
+        iteration = {"status": "description_ready", "abandoned_batch_id": old["batch_id"],
+                     "abandoned_at": old["abandoned_at"], "iterated_at": "2026-11-29T08:00:00+08:00",
+                     "iterated_by": "dot", "workflow_policy": DOT_WORKFLOW_POLICY,
+                     "source_revision_before": "description-v1", "source_revision_after": "description-v2",
+                     "evidence": "revised-description.json"}
+        self.image["presentation_iteration"] = iteration
+        (self.root / iteration["evidence"]).write_text(json.dumps(iteration))
+        repair = self.image["dot_repairs"][0]
+        new = dict(old, batch_id="new-page-batch", presentation_id="new-page-presentation",
+                   status="in_progress", presentation_status="active", opened_at=iteration["iterated_at"],
+                   start_image_version=repair["output_version"], start_image_sha256=repair["output_sha256"],
+                   description_source_revision=iteration["source_revision_after"],
+                   description_iteration_evidence=iteration["evidence"])
+        del new["abandoned_at"]
+        self.image["review_batch"] = new
+
+        errors, plan = self.order_gate("plan")
+        self.assertEqual(errors, [])
+        member = plan["suggested_members"]["page"]
+        self.assertEqual(member, {"batch_id": new["batch_id"], "round": 1, "image_version": "v3",
+                                  "image_sha256": repair["output_sha256"]})
+        for label, target, changes in (
+            ("same-day", iteration, {"iterated_at": "2026-11-28T23:59:00+08:00"}),
+            ("changed historical start", old, {"start_image_sha256": "9" * 64}),
+            ("stale new start", new, {"start_image_sha256": old["start_image_sha256"]}),
+            ("cross-budget", new, {"budget_id": "second"}),
+            ("opened before revision", new, {"opened_at": "2026-11-29T07:59:59+08:00"}),
+            ("unclosed history", old_wave, {"closed_at": None}),
+        ):
+            with self.subTest(label=label), patch.dict(target, changes):
+                self.assertTrue(self.order_gate("plan")[0])
+
+        order["rounds"].append({"round_id": "reader-2", "opened_at": new["opened_at"],
+                                "members": plan["suggested_members"]})
+        self.assertEqual(self.order_gate("review", "page")[0], [])
+        self.assertTrue(self.order_gate("repair", "page")[0])
+        with patch.dict(member, {"carry_review_evidence": self.image["dot_reviews"][0]["evidence"]}):
+            self.assertTrue(self.order_gate("review", "page")[0])
+
     def test_candidate_sidecar_cannot_be_recounted_as_an_independent_formal_read(self):
         self.image["work_order_candidate"] = {"version": "v2", "sha256": self.image["identity"]["sha256"],
             "independent_first_rereview": {"path": "immediate.json", "formal_count_applied": False}}

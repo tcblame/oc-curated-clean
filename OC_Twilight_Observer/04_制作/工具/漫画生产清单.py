@@ -907,6 +907,45 @@ def recovered_historical_repairs(data, root):
     return historical
 
 
+def work_order_presentation_transition(image, prior, following, root, opened_at=None):
+    """只识别有真实次日迭代凭据的已停用方案到后继方案；不继承审核积分。"""
+    if (not prior or not following or prior.get("batch_id") == following.get("batch_id")
+            or prior.get("status") != "abandoned" or prior.get("presentation_status") != "abandoned"
+            or not prior.get("abandoned_at") or not prior.get("description_source_revision")
+            or not following.get("description_source_revision") or not following.get("description_iteration_evidence")
+            or any(not prior.get(k) or prior[k] != following.get(k) for k in ("image_id", "budget_id", "work_order_id"))
+            or prior.get("presentation_id") == following.get("presentation_id")
+            or following.get("prior_actual_generation_rounds_in_same_presentation") != 0
+            or following.get("maximum_total_actual_generation_rounds") != MAX_REPAIR_ROUND):
+        return False
+    repairs = [r for r in image.get("dot_repairs", []) if r.get("batch_id") == prior["batch_id"]
+               and r.get("action") == "repaired" and r.get("target") == "image" and type(r.get("round")) is int]
+    latest = max(repairs, key=lambda r: r["round"], default=None)
+    start = ((latest.get("output_version"), latest.get("output_sha256")) if latest else
+             (prior.get("start_image_version"), prior.get("start_image_sha256")))
+    if not all(start) or start != (following.get("start_image_version"), following.get("start_image_sha256")):
+        return False
+    rows = [image.get("presentation_iteration") or {}, *image.get("presentation_iteration_history", [])]
+    transition = [i for i in rows if isinstance(i, dict) and i.get("status") == "description_ready"
+                  and i.get("abandoned_batch_id") == prior.get("batch_id")
+                  and i.get("abandoned_at") == prior.get("abandoned_at")
+                  and i.get("source_revision_before") == prior.get("description_source_revision")
+                  and i.get("source_revision_after") == following.get("description_source_revision")
+                  and i.get("source_revision_before") != i.get("source_revision_after")
+                  and i.get("evidence") == following.get("description_iteration_evidence")
+                  and production_actor_allowed(i, "iterated_by") and next_day_description(i)]
+    if len(transition) != 1:
+        return False
+    iteration = transition[0]
+    evidence = Path(iteration["evidence"])
+    when = review_time(iteration.get("iterated_at"))
+    batch_opened = review_time(following.get("opened_at"))
+    return bool(not evidence.is_absolute() and ".." not in evidence.parts
+                and (root / evidence).resolve().is_relative_to(root.resolve()) and (root / evidence).is_file()
+                and when and batch_opened and when <= batch_opened
+                and (opened_at is None or batch_opened <= opened_at))
+
+
 def work_order_registry(workflow, images, root, *, staged=False):
     """工单范围由任务单逐页核实，主轮和各工单各自维护原有轮次。"""
     orders = workflow.get("incremental_work_orders", [])
@@ -980,6 +1019,8 @@ def work_order_registry(workflow, images, root, *, staged=False):
             errors.append(f"{oid}: 工单轮次须为对象列表")
             continue
         prior_members = {}
+        previous_batches = {}
+        retired_batches = set()
         for index, wave in enumerate(waves):
             rid, members, blocked = wave.get("round_id"), wave.get("members"), wave.get("blocked", {})
             if (not isinstance(rid, str) or not rid or rid in round_ids or not isinstance(members, dict)
@@ -988,19 +1029,45 @@ def work_order_registry(workflow, images, root, *, staged=False):
                 continue
             round_ids.add(rid)
             for i, member in members.items():
+                image = images.get(i, {})
+                active = image.get("review_batch") or {}
+                bid = member.get("batch_id") if isinstance(member, dict) else None
+                same_active = bool(bid and bid == active.get("batch_id"))
+                history = [b for b in image.get("review_batch_history", [])
+                           if isinstance(b, dict) and b.get("batch_id") == bid
+                           and b.get("work_order_id") == oid and b.get("image_id") == i and b.get("budget_id") == i]
+                batch = active if same_active else history[0] if wave.get("closed_at") and len(history) == 1 else {}
                 previous = prior_members.get(i, {})
-                n = previous.get("round", 0)
-                batch = images.get(i, {}).get("review_batch") or {}
-                if (not isinstance(member, dict) or type(n) is not int or member.get("round") != n + 1
+                prior = previous_batches.get(i, {})
+                switched = bool(prior and prior.get("batch_id") != bid)
+                n = previous.get("round", 0) if not switched else 0
+                valid_switch = not switched or (
+                    (i, bid) not in retired_batches
+                    and bool(index and review_time(waves[index - 1].get("closed_at")))
+                    and (opened := review_time(wave.get("opened_at"))) is not None
+                    and review_time(waves[index - 1].get("closed_at")) <= opened
+                    and work_order_presentation_transition(image, prior, batch, root, opened)
+                )
+                if (not isinstance(member, dict) or not batch or not valid_switch
+                        or type(n) is not int or member.get("round") != n + 1
                         or "carry_review_evidence" in member
-                        or member.get("batch_id") != batch.get("batch_id")
-                        or (not previous and (member.get("image_sha256"), member.get("image_version")) !=
+                        or (n == 0 and (member.get("image_sha256"), member.get("image_version")) !=
                             (batch.get("start_image_sha256"), batch.get("start_image_version")))):
                     errors.append(f"{oid}/{rid}/{i}: 工单须从真实首轮开始并顺次衔接本工单的单图审核")
-                if isinstance(member, dict):
-                    prior_members[i] = member
+                    continue
+                if switched:
+                    retired_batches.add((i, prior.get("batch_id")))
+                prior_members[i] = member
+                previous_batches[i] = batch
             if index == 0 and scope - members.keys() - blocked.keys():
                 errors.append(f"{oid}: 工单首轮遗漏图位")
+        for i, prior in previous_batches.items():
+            image = images.get(i, {})
+            active = image.get("review_batch") or {}
+            if prior.get("batch_id") != active.get("batch_id"):
+                if (not waves[-1].get("closed_at") or (i, active.get("batch_id")) in retired_batches
+                        or not work_order_presentation_transition(image, prior, active, root)):
+                    errors.append(f"{oid}/{i}: 未封账或缺少同工单次日展示方案切换凭据")
     for i in set(workflow.get("planned_image_ids", [])) & images.keys():
         if (images[i].get("review_batch") or {}).get("work_order_id") and i not in assigned:
             errors.append(f"{i}: 单图批次声明的增量工单没有登记该成员")
@@ -1536,7 +1603,12 @@ def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
                 before, after = old_image.get("review_batch") or {}, image.get("review_batch") or {}
                 if any(before.get(k) != after.get(k) for k in ("batch_id", "work_order_id", "budget_id", "presentation_id",
                         "prior_actual_generation_rounds_in_same_presentation", "start_image_version", "start_image_sha256")):
-                    errors.append(f"{i}: 工单的展示方案、起始身份、预算及既有返修次数不可重置")
+                    closed = review_time(previous_rounds[-1].get("closed_at")) if previous_rounds else None
+                    next_opened = review_time(after.get("opened_at"))
+                    if (not closed or not next_opened or closed > next_opened
+                            or before not in image.get("review_batch_history", [])
+                            or not work_order_presentation_transition(image, before, after, root)):
+                        errors.append(f"{i}: 工单的展示方案、起始身份、预算及既有返修次数不可重置")
                 if after.get("status") == "completed" and before.get("status") != "completed":
                     newly_approved.add(i)
         if manifest_path in paths and len(rounds) > len(previous_rounds):
