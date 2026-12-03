@@ -17,7 +17,7 @@
       "config_path": "/mnt/c/Users/15875/.codex/automations/weiyang-daily-stories/automation.toml",
       "first_run_verified": false,
       "previous_independent_time": "20:00",
-      "trigger": "daily_DS_story_and_task_supply_independent_of_previous_batch_final",
+      "trigger": "daily_check_then_DS_supply_after_previous_batch_final",
       "orchestrator_config_path": null,
       "previous_observed_task_row": "未央每日十篇故事与分镜今天 20时每天 20:00",
       "previous_runtime_registration_verified": true,
@@ -371822,6 +371822,7 @@
   },
   "daily_production_policy": {
     "sequence": [
+      "previous_batch_all_ten_pass_final",
       "daily_DS_ten_stories_and_task_queue",
       "Dot_plan_storyboards_and_references",
       "generate_all_available_initials",
@@ -371913,7 +371914,7 @@
       "scheduled_main_followup": "PAUSED"
     },
     "story_supply_schedule": "09:00 Asia/Shanghai",
-    "story_supply_requires_previous_final": false,
+    "story_supply_requires_previous_final": true,
     "story_task_queue": "OC_Twilight_Observer/04_制作/每日故事任务"
   },
   "daily_cycles": [

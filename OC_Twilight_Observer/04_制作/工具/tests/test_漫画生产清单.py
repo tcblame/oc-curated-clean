@@ -185,6 +185,42 @@ class GateTests(unittest.TestCase):
         self.assertTrue(gate.story_gate(self.data, "story", self.root))
         self.assertTrue(gate.story_gate(self.data, "story", self.root, final=True))
 
+    def test_ds_supply_requires_every_story_in_the_active_batch_to_pass_final(self):
+        active_stories = [
+            {"story_id": f"previous-{slot}", "cycle_id": "previous", "page_count": 1}
+            for slot in range(1, 11)
+        ]
+        self.data["stories"] = active_stories + [{"story_id": "next-01", "cycle_id": "next", "page_count": 1}]
+        self.data["daily_production_policy"] = {
+            "active_cycle_id": "previous",
+            "story_supply_requires_previous_final": True,
+        }
+
+        with patch.object(gate, "story_gate", side_effect=[[]] * 9 + [["终版未齐"]]) as final_check:
+            errors, detail = gate.ds_supply_gate(self.data, self.root)
+        self.assertEqual(errors, ["previous-10: 终版未齐"])
+        self.assertEqual(detail["final_pass_count"], 9)
+        self.assertEqual([call.args[1] for call in final_check.call_args_list],
+                         [story["story_id"] for story in active_stories])
+        self.assertTrue(all(call.kwargs == {"final": True} for call in final_check.call_args_list))
+
+        with patch.object(gate, "story_gate", return_value=[]):
+            errors, detail = gate.ds_supply_gate(self.data, self.root)
+        self.assertEqual(errors, [])
+        self.assertEqual(detail["final_pass_count"], 10)
+
+    def test_ds_supply_blocks_an_incomplete_active_batch(self):
+        self.data["stories"][0]["cycle_id"] = "previous"
+        self.data["daily_production_policy"] = {
+            "active_cycle_id": "previous",
+            "story_supply_requires_previous_final": True,
+        }
+        with patch.object(gate, "story_gate") as final_check:
+            errors, detail = gate.ds_supply_gate(self.data, self.root)
+        self.assertEqual(errors, ["活动批须有十篇故事，实际登记 1 篇"])
+        self.assertEqual(detail["final_pass_count"], 0)
+        final_check.assert_not_called()
+
     def test_dot_4k_requires_versioned_later_review_from_another_reader(self):
         self.reader_impact_batch()
         review = self.image["main_review"]

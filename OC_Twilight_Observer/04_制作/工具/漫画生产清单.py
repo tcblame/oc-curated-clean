@@ -1309,6 +1309,34 @@ def story_gate(data: dict, story_id: str, root: Path, *, final: bool = False) ->
     return errors
 
 
+def ds_supply_gate(data: dict, root: Path) -> tuple[list[str], dict]:
+    policy = data.get("daily_production_policy", {})
+    cycle_id = policy.get("active_cycle_id")
+    expected_count = 10
+    detail = {"active_cycle_id": cycle_id, "expected_count": expected_count, "final_pass_count": 0}
+    if policy.get("story_supply_requires_previous_final") is not True:
+        return ["当前清单未启用上一批终版检查"], detail
+    if not isinstance(cycle_id, str) or not cycle_id:
+        return ["缺少活动批次，无法核对上一批终版"], detail
+
+    stories = [story for story in data["stories"] if story.get("cycle_id") == cycle_id]
+    if len(stories) != expected_count:
+        return [f"活动批须有十篇故事，实际登记 {len(stories)} 篇"], detail
+
+    errors = []
+    for story in stories:
+        story_id = story["story_id"]
+        page_count = story.get("page_count")
+        if type(page_count) is not int or page_count < 1:
+            errors.append(f"{story_id}: 未登记有效页数")
+            continue
+        failures = story_gate(data, story_id, root, final=True)
+        if failures:
+            errors.append(f"{story_id}: {failures[0]}")
+    detail["final_pass_count"] = len(stories) - len(errors)
+    return errors, detail
+
+
 def staged_working_originals(data, root, paths, orders):
     """只认所属故事待审目录下、由暂存候选和真实完成回执共同指认的工作 PNG。"""
     if not paths:
@@ -1619,7 +1647,7 @@ def reader_impact_rereview_gate(root: Path, data: dict, image_id: str, request: 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
-    parser.add_argument("--gate", choices=["staged", "dot-review", "batch", "4k", "final", "prompts", "prompt-plan"])
+    parser.add_argument("--gate", choices=["staged", "dot-review", "batch", "4k", "final", "ds-supply", "prompts", "prompt-plan"])
     parser.add_argument("--step", choices=["plan", "review", "repair", "rereview", "submit"])
     parser.add_argument("--work-order", help="指定增量返修工单（用于 batch 或 staged）")
     parser.add_argument("--story")
@@ -1642,6 +1670,8 @@ def main(argv=None) -> int:
         errors += image_gate(data, image, ROOT, require_main=False) if image else ["找不到待核对图片"]
     elif not errors and args.gate in {"4k", "final"}:
         errors += story_gate(data, args.story or "", ROOT, final=args.gate == "final")
+    elif not errors and args.gate == "ds-supply":
+        errors, detail = ds_supply_gate(data, ROOT)
     if args.gate in {"prompts", "prompt-plan"}:
         if args.gate == "prompt-plan" and not (args.request and args.image):
             errors.append("返修预检需要 --request 与 --image")
