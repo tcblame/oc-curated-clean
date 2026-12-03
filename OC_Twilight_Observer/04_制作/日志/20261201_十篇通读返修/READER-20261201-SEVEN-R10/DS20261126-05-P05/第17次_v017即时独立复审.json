@@ -1,0 +1,342 @@
+{
+  "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05:20261203B",
+  "batch_round_id": "READER-20261201-SEVEN-R10",
+  "round": 5,
+  "review_phase": "immediate",
+  "release_eligible": false,
+  "image_id": "DS20261126-05-P05",
+  "image_version": "v017",
+  "image_sha256": "0674df7f44fca5e85748bd2fd8e0b1b272cf3e5ca1b02234044a675add9af66a",
+  "reviewer": "/root/laundry05_r10_v017_immediate",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/laundry05_r10_v017_immediate",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R10/DS20261126-05-P05/第17次_v017即时独立复审.json#creation",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "opened_image": true,
+  "opened_at": "2026-12-03T08:50:59.163Z",
+  "opened_at_basis": "真实原图返回时间上界；精确打开时刻未给出",
+  "reviewed_at": "2026-12-03T08:51:24Z",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R10/DS20261126-05-P05/第17次_v017即时独立复审.json",
+  "policy_version": "reader-impact-v1",
+  "observations": [
+    {
+      "panel": 1,
+      "observation": "周韵左侧持橘瓣及橘子，未央托腮，紫发朋友右抱装衣奶油筐，右脚边奶油果袋露两颗。",
+      "exact_text": [
+        "你们俩真有意思。一个怕对方不高兴，一个明明介意还嘴硬说不生气。",
+        "我没介意！"
+      ]
+    },
+    {
+      "panel": 2,
+      "observation": "未央蹲双手分指蓝空和奶油有衣筐，紫发蹲抱臂，手机在地，果袋未见。",
+      "exact_text": [
+        "你刚听说可能被混洗的时候，眉毛都快拧成麻花了。",
+        "那是洗衣房太冷，我冻的。",
+        "今天二十七度。"
+      ]
+    },
+    {
+      "panel": 3,
+      "observation": "成单独一格。紫发疑右手弹抛，白轨从指尖附近右上弯向左下、橘皮在未央头上方偏右。未央闭眼缩肩护头。无分隔、无右拍、无气泡。",
+      "exact_text": []
+    },
+    {
+      "panel": 4,
+      "observation": "朋友持手机挎奶白筐往门口，未央持空蓝筐，关机27:00、桶口有皮；先上后下。",
+      "exact_text": [
+        "行了，还有二十七分钟。我上楼拿个东西，你帮我看着。",
+        "看什么，你衣服不是收完了吗？"
+      ]
+    }
+  ],
+  "outcome": "fail",
+  "issue_ids": [
+    "READER-20261201-DS20261126-05-P05-2",
+    "READER-20261201-DS20261126-05-P05-R07-TWO-BEATS",
+    "READER-20261201-DS20261126-05-P05-3",
+    "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "三人身份衣装是否稳定？",
+      "location": "G1–G4",
+      "observation": "未央星饰马尾奶油开衫；朋友紫短发橄榄帽衫；周韵粉衣黑低马尾；不串位。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "身份可读。"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "能否确认指尖放手与过自己的耳边？",
+      "location": "G3画右指尖、白轨、未央头边",
+      "observation": "疑右手拇食指弯曲弹皮，白轨自手附近往左下，未经过可定位的紫发耳边。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "抛皮大意可读，规定路径不成立。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-2"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "放手后有独立右拍拾皮吗？",
+      "location": "G3原左下区域",
+      "observation": "只有一块连续画面和一条皮轨，缺隔开的右拍，没有机顶落皮/俯身捏拾。G4桶里有皮不是右拍。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "此前左右两拍的叙事回退。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-TWO-BEATS"
+    },
+    {
+      "category": "exact_text",
+      "question": "G3单字是否保持「啧」？",
+      "location": "G3应在后拍的单白泡",
+      "observation": "整格没有字和气泡。G1、G2、G4的七句逐字吻合。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "丢失原作整句，泡尾也一同丢失。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-3"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "G4能否先朋友后未央？",
+      "location": "G1/G2/G4；对照G3",
+      "observation": "三格顺序和归属清楚。G4顶部紫发语句后左下未央；G3死失单泡单列。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "G4修正保持。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-R08-G4-ORDER"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "篮和快洗倒计时是否连续？",
+      "location": "P04→P05 G2/G4→P06",
+      "observation": "奶白有衣归朋友，蓝灰空归未央；27:00→26:42→26:18相容。G2手机主人不可自证，不另列硬伤。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "筐和机器链成立。"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "P05浅果袋是否接 P06？",
+      "location": "P04 G2/G4→P05 G1/G4→P06",
+      "observation": "P05朋友右脚边见果袋和两枚橘，随后不见；P04未央挎橙包，P06朋友挎橙包并递最甜橘，缺过渡，不能硬认同一件。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "本页果袋仍在，但跨页断开。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE"
+    }
+  ],
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "question": "能否确认指尖放手与过自己的耳边？",
+      "location": "G3画右指尖、白轨、未央头边",
+      "observation": "疑右手拇食指弯曲弹皮，白轨自手附近往左下，未经过可定位的紫发耳边。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "抛皮大意可读，规定路径不成立。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-2"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "放手后有独立右拍拾皮吗？",
+      "location": "G3原左下区域",
+      "observation": "只有一块连续画面和一条皮轨，缺隔开的右拍，没有机顶落皮/俯身捏拾。G4桶里有皮不是右拍。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "此前左右两拍的叙事回退。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-TWO-BEATS"
+    },
+    {
+      "category": "exact_text",
+      "question": "G3单字是否保持「啧」？",
+      "location": "G3应在后拍的单白泡",
+      "observation": "整格没有字和气泡。G1、G2、G4的七句逐字吻合。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "丢失原作整句，泡尾也一同丢失。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-3"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "P05浅果袋是否接 P06？",
+      "location": "P04 G2/G4→P05 G1/G4→P06",
+      "observation": "P05朋友右脚边见果袋和两枚橘，随后不见；P04未央挎橙包，P06朋友挎橙包并递最甜橘，缺过渡，不能硬认同一件。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "本页果袋仍在，但跨页断开。",
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE"
+    }
+  ],
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "prompt_issue_results": {
+    "READER-20261201-DS20261126-05-P05-2": {
+      "location": "G3画右指尖、白轨、未央头边",
+      "observation": "疑右手拇食指弯曲弹皮，白轨自手附近往左下，未经过可定位的紫发耳边。",
+      "result": "still_present"
+    },
+    "READER-20261201-DS20261126-05-P05-3": {
+      "location": "G3应在后拍的单白泡",
+      "observation": "整格没有字和气泡。G1、G2、G4的七句逐字吻合。",
+      "result": "still_present"
+    }
+  },
+  "read_receipt": {
+    "tool": "functions.exec → tools.view_image",
+    "open_after": "2026-12-03T08:50:58.010Z",
+    "return_before": "2026-12-03T08:50:59.163Z",
+    "exact": null,
+    "clock_receipts": {
+      "target": "校身份SHA/blob/字节，唯一目标 tools.view_image；先冻结裸读",
+      "criteria": "exec_command 读取无旧裁决验收",
+      "adjacent": "P04 08:51:17.830–19.135Z；P06 08:51:19.135–20.020Z；各实开一次"
+    }
+  },
+  "creation": {
+    "tool": "collaboration.spawn_agent",
+    "fork_turns": "none",
+    "tool_return": {
+      "task_name": "/root/laundry05_r10_v017_immediate"
+    },
+    "native_context_id": null,
+    "kb_hints": "none",
+    "previous_reports_supplied": false
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P05",
+      "version": "v016",
+      "git_blob": "a9c053c8357661336eb12da04f9e0cb47aafaee0",
+      "sha256": "0674df7f44fca5e85748bd2fd8e0b1b272cf3e5ca1b02234044a675add9af66a",
+      "bytes": 2538340
+    },
+    "adjacent": [
+      "P04 v008",
+      "P06 v011"
+    ],
+    "criteria": "P05_v013_验收_无旧裁决.json",
+    "target_opens": 1
+  },
+  "worker_report": {
+    "outcome": "fail",
+    "before": "2026-12-03T08:50:58.010Z",
+    "returned": "2026-12-03T08:50:59.163Z",
+    "completed": "2026-12-03T08:51:24Z",
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": null,
+    "tool_receipts": {
+      "target": "校身份SHA/blob/字节，唯一目标 tools.view_image；先冻结裸读",
+      "criteria": "exec_command 读取无旧裁决验收",
+      "adjacent": "P04 08:51:17.830–19.135Z；P06 08:51:19.135–20.020Z；各实开一次"
+    },
+    "panels": [
+      [
+        "周韵左侧持橘瓣及橘子，未央托腮，紫发朋友右抱装衣奶油筐，右脚边奶油果袋露两颗。",
+        [
+          "你们俩真有意思。一个怕对方不高兴，一个明明介意还嘴硬说不生气。",
+          "我没介意！"
+        ]
+      ],
+      [
+        "未央蹲双手分指蓝空和奶油有衣筐，紫发蹲抱臂，手机在地，果袋未见。",
+        [
+          "你刚听说可能被混洗的时候，眉毛都快拧成麻花了。",
+          "那是洗衣房太冷，我冻的。",
+          "今天二十七度。"
+        ]
+      ],
+      [
+        "成单独一格。紫发疑右手弹抛，白轨从指尖附近右上弯向左下、橘皮在未央头上方偏右。未央闭眼缩肩护头。无分隔、无右拍、无气泡。",
+        []
+      ],
+      [
+        "朋友持手机挎奶白筐往门口，未央持空蓝筐，关机27:00、桶口有皮；先上后下。",
+        [
+          "行了，还有二十七分钟。我上楼拿个东西，你帮我看着。",
+          "看什么，你衣服不是收完了吗？"
+        ]
+      ]
+    ],
+    "checks": [
+      [
+        "identity_outfit",
+        "三人身份衣装是否稳定？",
+        "G1–G4",
+        "未央星饰马尾奶油开衫；朋友紫短发橄榄帽衫；周韵粉衣黑低马尾；不串位。",
+        "pass",
+        "身份可读。",
+        null
+      ],
+      [
+        "anatomy_position",
+        "能否确认指尖放手与过自己的耳边？",
+        "G3画右指尖、白轨、未央头边",
+        "疑右手拇食指弯曲弹皮，白轨自手附近往左下，未经过可定位的紫发耳边。",
+        "fail",
+        "抛皮大意可读，规定路径不成立。",
+        "-2"
+      ],
+      [
+        "anatomy_position",
+        "放手后有独立右拍拾皮吗？",
+        "G3原左下区域",
+        "只有一块连续画面和一条皮轨，缺隔开的右拍，没有机顶落皮/俯身捏拾。G4桶里有皮不是右拍。",
+        "fail",
+        "此前左右两拍的叙事回退。",
+        "-R07-TWO-BEATS"
+      ],
+      [
+        "exact_text",
+        "G3单字是否保持「啧」？",
+        "G3应在后拍的单白泡",
+        "整格没有字和气泡。G1、G2、G4的七句逐字吻合。",
+        "fail",
+        "丢失原作整句，泡尾也一同丢失。",
+        "-3"
+      ],
+      [
+        "balloons_reading",
+        "G4能否先朋友后未央？",
+        "G1/G2/G4；对照G3",
+        "三格顺序和归属清楚。G4顶部紫发语句后左下未央；G3死失单泡单列。",
+        "pass",
+        "G4修正保持。",
+        "-R08-G4-ORDER"
+      ],
+      [
+        "continuity_regression",
+        "篮和快洗倒计时是否连续？",
+        "P04→P05 G2/G4→P06",
+        "奶白有衣归朋友，蓝灰空归未央；27:00→26:42→26:18相容。G2手机主人不可自证，不另列硬伤。",
+        "pass",
+        "筐和机器链成立。",
+        null
+      ],
+      [
+        "continuity_regression",
+        "P05浅果袋是否接 P06？",
+        "P04 G2/G4→P05 G1/G4→P06",
+        "P05朋友右脚边见果袋和两枚橘，随后不见；P04未央挎橙包，P06朋友挎橙包并递最甜橘，缺过渡，不能硬认同一件。",
+        "fail",
+        "本页果袋仍在，但跨页断开。",
+        "-R07-ORANGE-SOURCE"
+      ]
+    ]
+  }
+}
