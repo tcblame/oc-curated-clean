@@ -24,6 +24,8 @@
 
 ## 当前下一步
 
+**12 月 5 日 00:43 原任务 R19 收尾**：正式预检通过后实际做第25次。[v025原件、终态与主账本](https://github.com/tcblame/oc-curated/commit/4062c6dd0c7fc6e911f3867ec9447bbb35f624bd)回读 2,574,095 字节、blob `c91b2c804eac8bd49d1184696c0412267c8871c5`，未放行。即时与正式独立全图实读都 FAIL：末格小框把皮画进了蓝灰有孔的洗衣篮，银色无孔垃圾桶另在门边；正式另判机顶浅袋与橙肩带不能追成唯一果袋。朋友带奶白篮、看手机及对白读清，正式读者能读出擦自身外发和随后落机顶，即时读者认为轨迹不足，原裁决分开留。25/40，本次新构图实修2/5，无在途。两版入桶没读通，停用只凭裁切小窗认桶的表达；[下一表达备忘](日志/20261201_十篇通读返修/READER-20261201-SEVEN-R19/DS20261126-05-P05/同硬伤两次后_改表达备忘_未发送.md)不是第26次实发，不停用整个方案、不重置预算；其他图位阻塞不变。[封账回执](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r19-p05-attempt25-formal-close-01.json)。
+
 **12 月 5 日 00:43 原任务**：P05 跨日实改描述并走原工单 R18，[新描述与开轮门禁](https://github.com/tcblame/oc-curated/actions/runs/47378804653)通过；[第24次预检回执](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r18-p05-z-attempt24-preflight-01.json)的整轮 repair 与单页 prompt-plan 都退出0。内置调用已完成，[v024 原件、实发与终态](https://github.com/tcblame/oc-curated/commit/acdf1eba1e69f4cbb9bf257ace50a61f574d7107)仅工作档，2,535,420字节，blob `d4787d6344cc3610ef8dd04a75b9d640e6dfdff3`。两位独立新读者均未过：正式读者认出右手及实接触自己的鬓发，即时读者仍不能锁准路线；两人均见末格缺可读的弃皮入桶、携奶白篮，正式另判浅色袋仍留机顶、与橙色肩袋及赠橘不连续。已送[正式封账](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r18-p05-attempt24-formal-close-01.json)，取真实回执再从v024续接本方案第2次返修（累计第25次），明确保留已看清的右手、照原对白和两篮；24/40，现在无在途，不放行。
 
 **12 月 4 日 23:43 原任务**：[洗衣 P05 跨日输入与账本核证](日志/20261204_2343续接/P05跨日输入与账本核证.json)。六张现存原件逐个核对 Git blob 和字节，底图是未放行的 v023；账本 23 次启动均有终态、总额 40，无在途。仅提前备齐原件、未启用新描述。跨北京午夜后先写实质新描述并走正式原图位预检，再判断第 24 次；不重画邻页。地图下一次合规全图实读用 DS 原句核台阶，保持上轮原独立裁决。
