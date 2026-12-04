@@ -24,6 +24,12 @@
 
 ## 当前下一步
 
+**12 月 4 日 18:43 原任务实跑**：[十篇对账](日志/20261204_1843逐项实跑/十篇实跑对账.json)逐个核对远端账本 blob 和 74 个基础页；五笔伞篇与一笔地图旧事件仍缺供应端终态，未重发。正式十篇 [47318815152](https://github.com/tcblame/oc-curated/actions/runs/47318815152) 五篇基础检查通过、五篇受阻，0 张 4K。录音十页保留，[整篇仅 P10 v009 失败](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1204-1843-base-08.json)：G2 三扇→三扁并按 P09 核同场衣领，须让后置新发现进入原图位正式返修入口再发第10次；P02 v015 不动。
+
+洗衣 P05 [实际启动](https://github.com/tcblame/oc-curated/commit/8b83c19063d921b85bc7d5704e69f4a8e5f2076c)及 [归档终态](https://github.com/tcblame/oc-curated/commit/08edf7e19ac78295b9f9ad70e888eef847bb3cf8)：23/40，本方案实际修图5/5，无模型在途。v023 原 PNG 2,565,604 字节、Git blob `dac269e7fef3678a895d36e4154d007e32458423`；两位实际独立读者均 FAIL。G3 两拍同向已读通，但没有橘皮与她本人发梢的视觉接触；正式读者无法定手的左右。两份原始报告和裁决原样保留，未发布图片。[47321081204 正式封账](https://github.com/tcblame/oc-curated/actions/runs/47321081204)结构、submit、plan 均退出 0，放行集合为空；现方案已停用，最早北京时间 12 月 5 日另做真实视觉描述，仍在同一图位同一预算。下一项继续原第 6 槽的借书卡 P08 v010、地图 P03 v010，两页旧当版 PASS 与新跨页疑点均保留，先解决合法接入，不重复旧轮。
+
+地图 P02 历史 v008 首审只补原始四格观察字段，原 FAIL 不改、当前像素不变，[正式结构通过](https://github.com/tcblame/oc-curated/commit/ecb5666bb15a1b9d2f106a582ce28e0a933e1c4f)；[全篇复跑](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1204-1843-map-base-after-p02-rebind-01.json)已不阻 P02，仍等 P03 和 P04 的跨页问题解决。W08 [三原件已对账](日志/20261204_1843逐项实跑/W08原件与冻结页对账.json)：P07 v018 取图障碍已解除，最新工作 v019；P08 冻结 v014 和三次确认 v016 不混记，需按原 W08 正式绑定才能接续。不另改日程。
+
 **12 月 4 日 17:43 原任务接续**：洗衣 P05 R16 沿原图位与原预算，不重开方案，原 G3 单拍改两拍。第 22 次[整轮及逐图预检](https://github.com/tcblame/oc-curated/actions/runs/47309896248)全过后，仅发一次内置 imagegen；[实际启动与输入](https://github.com/tcblame/oc-curated/commit/8bceb845d3054d5a3326979934a00887165354bb)、[v022 工作原图及终态](https://github.com/tcblame/oc-curated/commit/f1e8b3e604d7347bdc0ae03124057c3543c8a457)已回读。PNG 1024×1536、2,542,681 字节、Git blob `78890b6368e6cd1ab10074acb4ede1c08af4347d`。22/40、无在途、本方案已用四次。两位新读者实际完整打开同一 v022，皆未过：G3 左拍离手读向左下，右拍擦发却从左下回向右上，前后不能连成一条。即时读者右手未能唯一定位，正式读者能读成右手；保留两份，不把前者改写成后者。「啧」、机顶拾皮、丢桶和对白均可读。无放行、不发第 23 次；需换能让两拍保持同一空间方向的表达，再验原阶段和剩余次数。录音 P10、借书卡 P08、地图 P03 和 W08 仍按各自正式续接条件解除阻塞。 R16 [封账](https://github.com/tcblame/oc-curated/actions/runs/47311602817)结构、submit、plan 均退出 0，图片放行集合为空；[同轴两拍表达备忘](日志/20261201_十篇通读返修/READER-20261201-SEVEN-R16/DS20261126-05-P05/P05_v022_同轴设想_未启用.md)未启用，不作为发图许可。
 
 
