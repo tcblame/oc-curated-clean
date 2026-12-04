@@ -25,6 +25,9 @@
 ## 当前下一步
 
 
+**12 月 5 日 01:43 原任务接续 R21（02:03 返回）**：[第27次预检](https://github.com/tcblame/oc-curated/actions/runs/47392760990) 退出0，[实发](https://github.com/tcblame/oc-curated/commit/82fd16c7b3ff5d393b24fc6fc7536cfa86f2a758)、[v027 终态与私库工作原图](https://github.com/tcblame/oc-curated/commit/819e99d397920b79fd95d0185ff5c14ee0d85be7) 已回读，2,552,681 B、blob `3dcbe965777e0af5a2ea71913f3cf96e6e141d08`。两位独立读者都确认右拍两泡的时点与尾尖、橙袋露整橘、丢入实壁桶后看手机；都不能由 G3c 的反光平面确认是洗衣机顶。即时 UNCERTAIN、正式 FAIL（同一不确定硬伤），原报告留存、不放行。当前 27/40，本展示方案 4/5 次实修，无模型在途。待[正式封账](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r21-p05-attempt27-formal-close-01.json)回执，下一步只改 G3c 机顶正证：在同格露机顶前沿与向下相接的圆舱门外圈，留原捏皮、「啧」及其它已读清画面。
+
+
 **12 月 5 日 01:43 原任务 R20**：实跑第26次，[预检 47390285774](https://github.com/tcblame/oc-curated/actions/runs/47390285774) 全过，[实发与预算启动](https://github.com/tcblame/oc-curated/commit/6d38803200b2464c32f2a73846aaa3697a49b7b0)，[终态与 v026 原件](https://github.com/tcblame/oc-curated/commit/69f9cb719a0956fa58df05c8eb9dcdfc1a865bd2) 2,567,428 B、blob `70cd4bfa62f31eb52dd68bd187f25e5361674995`。两位独立读者实读均未过，但实际看清弃皮入银色实壁桶后才看手机、奶白篮在朋友手上。即时读者报告先撞反问；正式读者可按泡高恢复先朋友，却见两泡尾均扎进左边正在弃皮的一拍，实际发生在手机前。果源仍未确证。26/40、当前方案3/5，无模型在途，v026只留工作档。[正式封账回执](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r20-p05-attempt26-formal-close-01.json)返回后接续：锁左拍和入桶动作，只修右拍两个泡尾及既有橙软袋开口。从P06的独立补证只保留赠果与离场清楚、两只袋可区分；不写成已确认同一果袋，不重画P06。
 
 [地图 P03 v010 独立原报告和十篇账本重查](https://github.com/tcblame/oc-curated/commit/ed9872407a2335b5f6e65e9e6fe6f7fe354edaa4)：G2整段14–15级，原文七八级。P02 v015 与 P04 v009 实际同读；两趟三箱、绿棚在下巷已读清；仍须原图位合法承接，不覆盖第6槽旧裁决、不先重画P04。十篇其它账本blob未变，六笔历史未知终态不重派，无新入库或真4K。七页工单的31次模型启动、20个工作轮次、当前小时触发是不同口径。
