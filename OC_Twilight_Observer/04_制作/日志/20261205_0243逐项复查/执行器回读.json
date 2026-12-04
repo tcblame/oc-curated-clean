@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "job_id": "1205-0243-active-queue-after-r22-01",
+  "status": "passed",
+  "checked_commit": "95e3f12475c01e0ab56e4f218ec52900f989dda0",
+  "requested_base": "c3d917886f710975aff87ec1a94bb95e4b4aaad0",
+  "job_blob": "890e5ad985aac9a6577f579e98d46ec1a7939917",
+  "request_commit": "95e3f12475c01e0ab56e4f218ec52900f989dda0",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/Dot本轮待办.py",
+        "--work-order",
+        "READER-20261201-SEVEN",
+        "--round-id",
+        "READER-20261201-SEVEN-R22"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "send_authorized": false,
+        "cycle_id": "WEIYANG-20261126",
+        "work_order": "READER-20261201-SEVEN",
+        "round_id": "READER-20261201-SEVEN-R22",
+        "pages": [],
+        "independent": [
+          {
+            "image_id": "DS20261126-01-P07",
+            "action": "reconcile_existing_original",
+            "round_id": "WEIYANG-20261126-W08",
+            "ledger": {
+              "used": 19,
+              "limit": 20,
+              "inflight": [],
+              "latest_terminal": {
+                "attempt": 19,
+                "state": "completed",
+                "image_version": "v019",
+                "sha256": "b653bba79d143f49160d33b87ccee2aa6bb9f20b359d5c3110f65f01f798c94a"
+              },
+              "source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用事实.jsonl"
+            },
+            "manifest_version": "v018",
+            "working_version": "v019",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_GitHub原件读取修复/P07_v019最后一轮修整范围_1843.md"
+          },
+          {
+            "image_id": "DS20261126-01-P08",
+            "action": "reconcile_existing_original",
+            "round_id": "WEIYANG-20261126-W08",
+            "ledger": {
+              "used": 16,
+              "limit": 20,
+              "inflight": [],
+              "latest_terminal": {
+                "attempt": 16,
+                "state": "completed",
+                "image_version": "v016",
+                "sha256": "8e50da1ee6acf7bb911670f6d0c47d02eca90266bbef03c2202bbc992ac102fd"
+              },
+              "source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用事实.jsonl"
+            },
+            "manifest_version": "v014",
+            "working_version": "v016",
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/P08_attempt16/当前版三次确认与交接.json"
+          }
+        ],
+        "stage": "plan",
+        "suggested_members": {
+          "DS20261126-06-P08": {
+            "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
+            "round": 6,
+            "image_version": "v010",
+            "image_sha256": "0847428a901e59c663171e3cac7203db74e817052a654fac573845bd6df777c9"
+          },
+          "DS20261126-10-P03": {
+            "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
+            "round": 6,
+            "image_version": "v010",
+            "image_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a"
+          }
+        }
+      }
+    }
+  ],
+  "production_commit": null,
+  "error": null,
+  "observed_at": "2026-12-04T18:45:13.872288Z",
+  "github_run_id": "47400835087",
+  "github_run_attempt": "1",
+  "github_run_url": "https://github.com/tcblame/oc-curated/actions/runs/47400835087/attempts/1",
+  "operation": "work_queue",
+  "work_order": "READER-20261201-SEVEN",
+  "round_id": "READER-20261201-SEVEN-R22",
+  "completed_at": "2026-12-04T18:45:33.232069Z"
+}
