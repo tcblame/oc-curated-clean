@@ -25,6 +25,9 @@
 ## 当前下一步
 
 
+**12 月 5 日 01:43 原任务延续 R22（02:16 返回、02:21正式实读完）**：[最后一次预检](https://github.com/tcblame/oc-curated/actions/runs/47395087323) 双项退出0；[第 28 次实发](https://github.com/tcblame/oc-curated/commit/58713323554aa391424fa9597d47d8452c8cc040)；[v028 真实终态和工作原图](https://github.com/tcblame/oc-curated/commit/2bdc305508cc9d4f5c91623f491a57114d975cd6) 2,559,175 B，blob `4dc8fc8c4379a2c50abbff1ca9811243b61cc32d`。即时与正式独立均 FAIL；正式确认皮和手都在与滚筒门一体的机顶，末排对白和投桶→看手机可读，但 G3 口旁拟声右侧偏向「喷」的错形，无法逐字验为「啧」。末排露出截断底边，作为可读但须留意的提示。即时另外质疑擦拭时点和果袋，正式独立证据及两份原报告分别保存，不合并改判。累计 28/40，现方案五实修到顶，停用请求已提交，v028不入库。不发第六次，不当天换批继续。最早北京时间 **12 月 6 日** 据五次证据真实迭代整页表达，再用原图位预算走门禁。只读失败图和实发指针随[正式封账](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r22-p05-attempt28-formal-close-01.json)保存。
+
+
 **12 月 5 日 01:43 原任务接续 R21（02:03 返回）**：[第27次预检](https://github.com/tcblame/oc-curated/actions/runs/47392760990) 退出0，[实发](https://github.com/tcblame/oc-curated/commit/82fd16c7b3ff5d393b24fc6fc7536cfa86f2a758)、[v027 终态与私库工作原图](https://github.com/tcblame/oc-curated/commit/819e99d397920b79fd95d0185ff5c14ee0d85be7) 已回读，2,552,681 B、blob `3dcbe965777e0af5a2ea71913f3cf96e6e141d08`。两位独立读者都确认右拍两泡的时点与尾尖、橙袋露整橘、丢入实壁桶后看手机；都不能由 G3c 的反光平面确认是洗衣机顶。即时 UNCERTAIN、正式 FAIL（同一不确定硬伤），原报告留存、不放行。当前 27/40，本展示方案 4/5 次实修，无模型在途。待[正式封账](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r21-p05-attempt27-formal-close-01.json)回执，下一步只改 G3c 机顶正证：在同格露机顶前沿与向下相接的圆舱门外圈，留原捏皮、「啧」及其它已读清画面。
 
 
