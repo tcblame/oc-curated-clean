@@ -197,6 +197,87 @@ def recover_cutover(entry, start, end, ledger, image, source, blob, prompt):
     return fix
 
 
+W08_LEDGER = ("OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用事实.jsonl")
+W08_RECORDED = "b141c81d092c95df03a71b5039fd01cedaee8f9b"
+W08_CALLS = {
+    "DS20261126-01-P07": (19, "v019", "39574f402a78fc97e32fff2371ea65b04c75407c",
+                          "20261201_GitHub原件读取修复/P07_attempt19", "工作原图归档身份.json"),
+    "DS20261126-01-P08": (16, "v016", "77b8036c40e5cc9a87e17dc941743bb5a3b916f4",
+                          "20261201_Dot提示词优先与主动催办/P08_attempt16", "实发时间和提示词身份补证.json"),
+}
+
+
+def w08_native_archive(root, tip, source, blob, selected):
+    """只恢复两次已归档的旧工具记录。保留原用途和时钟来源，图面仍走单独的门禁。"""
+    ids = [iid for iid in W08_CALLS if selected(iid)]
+    if not ids or git(root, "merge-base", "--is-ancestor", W08_RECORDED, tip, check=False).returncode:
+        return {}
+
+    def pinned(ref, path):
+        raw = blob(ref, path)
+        if not raw or raw != blob(source, path):
+            raise ValueError(f"W08 固定原始凭据缺失或已变更：{path}")
+        return raw
+
+    current = rows_from(blob(source, W08_LEDGER), W08_LEDGER)
+    records = {}
+    for iid in ids:
+        attempt, version, terminal_commit, evidence_dir, sidecar_name = W08_CALLS[iid]
+        evidence_dir = "OC_Twilight_Observer/04_制作/日志/" + evidence_dir + "/"
+        sidecar = json.loads(pinned(W08_RECORDED, evidence_dir + sidecar_name))
+        original_rows = rows_from(blob(terminal_commit, W08_LEDGER), W08_LEDGER)
+        original = [r for _, r in original_rows if (r.get("target_id"), r.get("attempt")) == (iid, attempt)]
+        active = [r for _, r in current if (r.get("target_id"), r.get("attempt")) == (iid, attempt)]
+        if len(original) != 2 or active != original:
+            raise ValueError(f"{iid} 第{attempt}次与固定的原始账本起止记录不符")
+        start, end = original
+        terminal = json.loads(pinned(terminal_commit, evidence_dir + "实发终态.json"))
+        clock = start.get("started_at")
+        digest = start.get("prompt_sha256")
+        clock_source = "原始调用账本"
+        if iid == "DS20261126-01-P08":
+            receipt = end.get("tool_receipt") or {}
+            if (clock is not None or end.get("started_at") is not None or digest is not None or
+                    sidecar.get("record_type") != "supplement_do_not_overwrite_actual_events" or
+                    sidecar.get("stable_call_association") != f"{iid}/{attempt}/{version}" or
+                    sidecar.get("native_output_basename") != receipt.get("tool_native_basename") or
+                    sidecar.get("native_provider_request_id") is not None or
+                    sidecar.get("terminal_at") != end.get("completed_at") or
+                    sidecar.get("terminal_commit") != terminal_commit or
+                    sidecar.get("started_commit") != end.get("started_commit") or
+                    sidecar.get("prompt_commit") != start.get("intended_prompt_commit") or
+                    sidecar.get("prompt_path") != start.get("prompt_path")):
+                raise ValueError(f"{iid} 第{attempt}次的任务时钟补证未绑定原始调用")
+            clock, digest = sidecar["started_at"], sidecar["prompt_sha256"]
+            clock_source = sidecar["started_at_source"]
+            output = sidecar["archived_original"]
+        else:
+            if (start != json.loads(pinned(terminal_commit, evidence_dir + "实发started.json")) or
+                    sidecar.get("tool_event_commit") != terminal_commit or start.get("prompt_use") != "actual"):
+                raise ValueError(f"{iid} 第{attempt}次的编辑回执未绑定原始调用")
+            output = dict(sidecar, path=sidecar["archive_path"], blob=sidecar["source_git_blob"])
+        prompt_path = start["prompt_path"]
+        prompt_commit = start["intended_prompt_commit"]
+        pixels = pinned(W08_RECORDED, output["path"])
+        body = pinned(prompt_commit, prompt_path)
+        began, ended = timestamp(clock), timestamp(end.get("completed_at"))
+        if (start.get("state") != "started" or end.get("state") != "completed" or end != terminal or
+                any(r.get("image_version") != version or r.get("tool") != "image_gen.imagegen" or
+                    r.get("prompt_path") != prompt_path or r.get("budget_id") != iid for r in original) or
+                not began or not ended or began > ended or prompt_digest(body) != digest or
+                len(pixels) != end.get("bytes") or prompt_digest(pixels) != end.get("sha256") or
+                git(root, "rev-parse", f"{W08_RECORDED}:{output['path']}").stdout.decode().strip() != output["blob"]):
+            raise ValueError(f"{iid} 第{attempt}次的实发全文、原图或工具结果与固定证据不符")
+        archive = {"image_id": iid, "attempt": attempt, "image_version": version, "state": "completed",
+                   "started_at": clock, "started_at_source": clock_source, "ledger_started_at": start.get("started_at"),
+                   "prompt_use": start.get("prompt_use"), "source_prompt_use": sidecar.get("prompt_use", "actual"),
+                   "prompt_path": prompt_path, "prompt_commit": prompt_commit, "prompt_sha256": digest,
+                   "publication_status": "historical_input_verified"}
+        for row in original:
+            records[signature(row)] = archive
+    return records
+
+
 # 这份已提交裁决只覆盖该图的这一次请求。其他缺字段调用仍走原门禁。
 P08_RECOVERY_KEY = ("DS20261126-06-P08", "2026-12-01T13:20:54.970Z")
 P08_AUTHORIZATION = "2325590514f507792de4e454d5b93654946a008a"
@@ -406,6 +487,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
         for (iid, _), (entry, _, _) in cutover.items():
             if iid not in image_ids and changed_paths.intersection((entry["exact_prompt_sidecar"], entry["receipt"][0])):
                 errors.append(f"{iid}: 暂存改写了工单以外的原始调用或补档凭据")
+    w08_archive = w08_native_archive(root, tip, source, blob, selected)
     for path in sorted(paths):
         raw = blob(source, path)
         old_bytes = blob(baseline, path) or b""
@@ -428,6 +510,9 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             sig = signature(row)
             ledger_signatures.add(sig)
             iid, time = occurrence_key(row)
+            historical_w08 = w08_archive.get(sig) if path == W08_LEDGER else None
+            if historical_w08:
+                time = historical_w08["started_at"]
             if changed_paths and iid not in image_ids:
                 change = row.get("prompt_change") or {}
                 proofs = [row.get("prompt_path"), row.get("tool_receipt")]
@@ -527,6 +612,10 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
                                  "publication_status": "recovered_late",
                                  "repair": repair_summary(images[iid], issues, recovered_start, end)})
                 recovered.add(key)
+                continue
+            historical_w08 = w08_archive.get(signature(start)) if attempt_ledgers[key] == W08_LEDGER else None
+            if historical_w08:
+                archived.append(historical_w08)
                 continue
             late_audit = {}
             if key == P08_RECOVERY_KEY:
