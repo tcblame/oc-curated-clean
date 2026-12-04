@@ -1,0 +1,218 @@
+{
+  "reader": "laundry_p05_r16_v022_immediate",
+  "opened_at": "2026-12-04T09:50:52.354060908Z",
+  "target_read_finished_at": "2026-12-04T09:50:52.910613726Z",
+  "reviewed_at": "2026-12-04T09:51:29.324996Z",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "previous_reviews_visibility_note": "会话继承及自动注入的背景有可见既往审核摘要，未主动取阅或使用，也未打开旧目标版本。",
+  "kb_hints": "none",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "FAIL",
+  "target_identity": {
+    "story_id": "DS20261126-05",
+    "page": 5,
+    "version": "v022",
+    "filename": "native-return.png",
+    "bytes": 2542681,
+    "sha256": "cfa5b7556007b4093c55bdd74cf5ebdaf3d3662012327d1c6cd9565f2467b146",
+    "git_blob": "78890b6368e6cd1ab10074acb4ede1c08af4347d"
+  },
+  "tool_receipts": [
+    {
+      "tool": "functions.exec",
+      "wall_time_seconds": 0.8,
+      "ordered_calls": [
+        {
+          "tool": "exec_command",
+          "chunk_id": "3c913f",
+          "exit_code": 0,
+          "output": "2026-12-04T09:50:52.354060908Z"
+        },
+        {
+          "tool": "view_image",
+          "path": "review-input/native-return.png",
+          "returned": "raw image displayed inline",
+          "target_open_count": 1
+        },
+        {
+          "tool": "exec_command",
+          "chunk_id": "8bd586",
+          "exit_code": 0,
+          "output": "2026-12-04T09:50:52.910613726Z\n2542681 native-return.png\ncfa5b7556007b4093c55bdd74cf5ebdaf3d3662012327d1c6cd9565f2467b146  native-return.png\n78890b6368e6cd1ab10074acb4ede1c08af4347d\n[followed by review-acceptance.json]"
+        }
+      ]
+    },
+    {
+      "tool": "view_image",
+      "inputs": [
+        "P04_v008.png",
+        "P06_v011.png"
+      ],
+      "returned": "both displayed inline"
+    },
+    {
+      "tool": "view_image",
+      "inputs": [
+        "ref1.png"
+      ],
+      "returned": "first result omitted by output limit; second displayed inline"
+    }
+  ],
+  "observations": {
+    "G1": "周韵左侧举橘，未央居中坐，朋友右侧抱满奶白篮反驳。",
+    "G2": "未央双手分别指篮、朋友抱臂蹲，手机脚边，滚筒门闭。",
+    "G3a": "朋友近脸、袖口和张开的手，皮在画面左下。",
+    "G3b": "未央躲，短发朋友前发梢一侧见橘皮，白长轨线自未央侧延向她。",
+    "G4": "短发朋友向机顶捏弯皮，泡‘啧’。",
+    "G5": "朋友持手机、带奶白篮、向桶丢弯皮，未央留在机旁提蓝灰篮。"
+  },
+  "categories": {
+    "identity_outfit": {
+      "result": "pass",
+      "challenge_indices": [
+        1
+      ]
+    },
+    "anatomy_position": {
+      "result": "uncertain",
+      "challenge_indices": [
+        3
+      ]
+    },
+    "exact_text": {
+      "result": "pass",
+      "challenge_indices": [
+        6
+      ]
+    },
+    "balloons_reading": {
+      "result": "pass",
+      "challenge_indices": [
+        7
+      ]
+    },
+    "continuity_regression": {
+      "result": "fail",
+      "challenge_indices": [
+        2,
+        4,
+        5,
+        8
+      ]
+    }
+  },
+  "exact_transcription": {
+    "G1": [
+      "你们俩真有意思。一个怕对方不高兴，一个明明介意还嘴硬说不生气。",
+      "我没介意！"
+    ],
+    "G2": [
+      "你刚听说可能被混洗的时候，眉毛都快拧成麻花了。",
+      "那是洗衣房太冷，我冻的。",
+      "今天二十七度。"
+    ],
+    "G3": [],
+    "G4": [
+      "啧"
+    ],
+    "G5": [
+      "行了，还有二十七分钟。我上楼拿个东西，你帮我看着。",
+      "看什么，你衣服不是收完了吗？"
+    ]
+  },
+  "challenge_checks": [
+    {
+      "question": "三人身份、故事服装和鞋袜是否清楚？",
+      "location": "G1–G5",
+      "observation": "未央星饰、金棕眼、黑高马尾和米白开衫、深蓝裤、浅袜深鞋；短发朋友紫灰波波、灰绿卫衣、深裤、浅袜浅鞋；周韵低马尾藕色外衣灰蓝裤黑鞋，袜色仅小面积可见。与相邻页可辨。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "三人无误认"
+    },
+    {
+      "question": "蓝灰篮空、奶白篮为朋友的已洗衣物？",
+      "location": "G1、G2、G5",
+      "observation": "G1朋友护奶白满篮；G2未央指向蓝灰空篮和奶白满篮，手机在左脚边；G5未央提蓝灰篮，篮口可见内壁无布料，朋友带有衣物的奶白篮，机器中另有衣物。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "两篮和各自衣物清楚"
+    },
+    {
+      "question": "本人手与离皮是否可见？",
+      "location": "G3a",
+      "observation": "同色袖口贴在短发朋友的面部近景，伸手张指，橘皮在手左下并已和手分离，可读成从她手里弹出。肩臂连接出框，掌背透视不足以排除另一只手。",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "可猜是朋友弹出，不能确认本人右手"
+    },
+    {
+      "question": "能否顺着同一片皮看见擦过自己发梢？",
+      "location": "G3a→G3b",
+      "observation": "G3a离手点在右、皮在左下，短轨迹倾向往画面左下离手；G3b白弧从靠未央一侧起、向画面右上到短发朋友前侧发梢，橘皮确与自身发梢贴近，未央低肩躲；没有明确回旋、中介或反打空间锚使两条轨迹顺接。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "像从未央一侧飞回来或换了一次飞行，无法看清短发朋友自己扔又擦自己头发的笑点"
+    },
+    {
+      "question": "机顶落点、拾取到弃桶是否可读？",
+      "location": "G4→G5",
+      "observation": "朋友俯身捏机顶表面上弯月同色橘皮；G5面朝门边垃圾桶，放手下方画同形橘皮及下落线。落地前一瞬未画但机顶拾起与入桶方向可读。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "能认出后半段处理动作"
+    },
+    {
+      "question": "逐字正文和第4格是否正确？",
+      "location": "G1–G5",
+      "observation": "正文八条与验收逐字一致，G4清楚是‘啧’单字，未见加字或句末标点。G2控制面板边缘有像‘72’的微小字样，非正文。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "正文无需猜字"
+    },
+    {
+      "question": "泡尾与接话顺序会不会误读？",
+      "location": "G1、G2、G4、G5",
+      "observation": "说话者方向正确。G2右上第二句虽在下方未央泡上沿附近，但高于第三泡正文，按质问→辩解→气温回嘴可顺读。G5朋友长句高在未央问句之前。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "对话顺序和人物清楚"
+    },
+    {
+      "question": "邻页接续是否仍有未交代道具或动作？",
+      "location": "P04尾→G1；G5→P06首",
+      "observation": "P04未央背橙色斜挎包，P05未见；P06短发朋友背近似橙色斜挎包，P05末未见。P05朋友持手机但眼朝弃皮和门口方向，不能确认看屏时间。P04启动27分钟→P05台词27分钟→P06可见26:42，主线成立。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "包与看表未接牢，不足以混淆两篮和正在运行的快洗"
+    }
+  ],
+  "issues": [
+    {
+      "question": "本人手与离皮是否可见？",
+      "location": "G3a",
+      "observation": "同色袖口贴在短发朋友的面部近景，伸手张指，橘皮在手左下并已和手分离，可读成从她手里弹出。肩臂连接出框，掌背透视不足以排除另一只手。",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "可猜是朋友弹出，不能确认本人右手"
+    },
+    {
+      "question": "能否顺着同一片皮看见擦过自己发梢？",
+      "location": "G3a→G3b",
+      "observation": "G3a离手点在右、皮在左下，短轨迹倾向往画面左下离手；G3b白弧从靠未央一侧起、向画面右上到短发朋友前侧发梢，橘皮确与自身发梢贴近，未央低肩躲；没有明确回旋、中介或反打空间锚使两条轨迹顺接。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "像从未央一侧飞回来或换了一次飞行，无法看清短发朋友自己扔又擦自己头发的笑点"
+    },
+    {
+      "question": "邻页接续是否仍有未交代道具或动作？",
+      "location": "P04尾→G1；G5→P06首",
+      "observation": "P04未央背橙色斜挎包，P05未见；P06短发朋友背近似橙色斜挎包，P05末未见。P05朋友持手机但眼朝弃皮和门口方向，不能确认看屏时间。P04启动27分钟→P05台词27分钟→P06可见26:42，主线成立。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "包与看表未接牢，不足以混淆两篮和正在运行的快洗"
+    }
+  ]
+}
