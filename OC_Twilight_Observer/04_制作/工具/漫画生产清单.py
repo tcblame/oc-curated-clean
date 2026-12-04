@@ -980,6 +980,73 @@ def work_order_candidate_identity(image):
     return image.get("version"), (image.get("identity") or {}).get("sha256")
 
 
+def deferred_publication_gate(data, order, wave, images, root):
+    """Release unchanged candidates using the completed dispositions of their original rounds."""
+    publication = wave["deferred_publication"]
+    revision, sources = publication["source_revision"], publication["sources"]
+    if subprocess.run(["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root,
+                      capture_output=True).returncode:
+        return ["补充暂存必须引用本分支已提交的源清单"]
+    manifest = MANIFEST.relative_to(ROOT).as_posix()
+    frozen = subprocess.run(["git", "show", f"{revision}:{manifest}"], cwd=root, capture_output=True)
+    if frozen.returncode:
+        return ["无法读取补充暂存的源清单"]
+    old = json.loads(frozen.stdout)
+    old_orders = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {}).get("incremental_work_orders", [])
+    old_order = next((o for o in old_orders if o["work_order_id"] == order["work_order_id"]), {})
+    old_rounds = {r["round_id"]: r for r in old_order.get("rounds", [])}
+    current_rounds = {r["round_id"]: r for r in order["rounds"]}
+    old_images = {image["image_id"]: image for image in old.get("images", [])}
+    stages = work_order_read_stages(old_order, old_images)
+    errors = []
+    for iid, source_id in sources.items():
+        original, image = old_images.get(iid, {}), images[iid]
+        source = old_rounds.get(source_id, {})
+        member = source.get("members", {}).get(iid, {})
+        closed = review_time(source.get("closed_at"))
+        batch = original.get("review_batch") or {}
+        candidate = original.get("work_order_candidate") or {}
+        identity = original.get("version"), (original.get("identity") or {}).get("sha256")
+        source_path = candidate.get("path")
+        layout = original.get("layout_source")
+        if (not closed or closed > review_time(wave["opened_at"]) or source != current_rounds.get(source_id)
+                or iid in source.get("blocked", {}) or not member
+                or batch.get("batch_id") != member.get("batch_id")
+                or identity != (member.get("image_version"), member.get("image_sha256"))):
+            errors.append(f"{iid}: 补充暂存须绑定已封账的原轮可执行成员及同版身份")
+            continue
+        rounds = formal_reviews(original, stages)
+        last = max(rounds, key=lambda r: r["round"], default={})
+        fixes = [f for f in original.get("dot_repairs", []) if f.get("batch_id") == batch.get("batch_id")
+                 and f.get("round") == member.get("round")]
+        disposition = fixes[0] if len(fixes) == 1 else {}
+        end = review_time(disposition.get("completed_at"))
+        if (last.get("round") != member.get("round") or last.get("outcome") != "pass"
+                or disposition.get("action") != "no_repair_needed" or not end or end > closed
+                or disposition.get("batch_round_id") != source_id
+                or disposition.get("review_evidence") != last.get("evidence")):
+            errors.append(f"{iid}: 补充暂存缺少原轮已完成的同版通过及处置")
+            continue
+        if (original.get("state") != "dot_review_passed_working_candidate"
+                or original.get("release_eligible") is not False or not source_path or not layout
+                or source_path != original.get("path") or not candidate.get("git_blob")
+                or identity != (candidate.get("version"), candidate.get("sha256"))):
+            errors.append(f"{iid}: 源清单未登记可核验的已通过工作原图")
+            continue
+        target = Path(layout).parent / "AI同意" / f"P{original['page']:02}_{identity[0]}_阅读审核.png"
+        expected = {**original, "path": target.as_posix(), "state": "dot_review_passed_committed",
+                    "release_eligible": True}
+        if image != expected:
+            errors.append(f"{iid}: 补充暂存只允许把已通过的同版工作原图转入正式图位")
+            continue
+        blob = subprocess.run(["git", "rev-parse", "--verify", f"{revision}:{source_path}"], cwd=root,
+                              capture_output=True, text=True)
+        if blob.returncode or blob.stdout.strip() != candidate["git_blob"]:
+            errors.append(f"{iid}: 工作原图不属于已提交的源清单")
+        errors.extend(f"{iid}: {error}" for error in image_gate(data, image, root))
+    return errors
+
+
 def work_order_registry(workflow, images, root, *, staged=False):
     """工单范围由任务单逐页核实，主轮和各工单各自维护原有轮次。"""
     orders = workflow.get("incremental_work_orders", [])
@@ -1056,6 +1123,7 @@ def work_order_registry(workflow, images, root, *, staged=False):
         previous_waves = {}
         previous_batches = {}
         retired_batches = set()
+        deferred = set()
         for index, wave in enumerate(waves):
             rid, members, blocked = wave.get("round_id"), wave.get("members"), wave.get("blocked", {})
             if (not isinstance(rid, str) or not rid or rid in round_ids or not isinstance(members, dict)
@@ -1063,6 +1131,21 @@ def work_order_registry(workflow, images, root, *, staged=False):
                 errors.append(f"{oid}: 工单轮次 ID 冲突、成员超出工单或输入登记无效")
                 continue
             round_ids.add(rid)
+            if "deferred_publication" in wave:
+                publication = wave["deferred_publication"]
+                sources = publication.get("sources") if isinstance(publication, dict) else None
+                revision = publication.get("source_revision") if isinstance(publication, dict) else None
+                prior_closed = review_time(waves[index - 1].get("closed_at")) if index else None
+                opened, closed = review_time(wave.get("opened_at")), review_time(wave.get("closed_at"))
+                if (members or blocked or not prior_closed or not opened or not closed or not prior_closed <= opened <= closed
+                        or not isinstance(revision, str) or len(revision) not in (40, 64)
+                        or any(c not in "0123456789abcdef" for c in revision)
+                        or not isinstance(sources, dict) or not sources or set(sources) - scope or set(sources) & deferred
+                        or any(not text_value(value) for value in sources.values())):
+                    errors.append(f"{oid}/{rid}: 补充暂存须为独立封账轮且只登记原工单内未重复的已审页")
+                    continue
+                deferred.update(sources)
+                continue
             for i, member in members.items():
                 image = images.get(i, {})
                 active = image.get("review_batch") or {}
@@ -1194,6 +1277,16 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
     if prior and not recovered_images and (
             not review_time(prior.get("closed_at")) or review_time(prior["closed_at"]) > opened):
         errors.append("上一整轮尚未收尾")
+    if work_order and "deferred_publication" in wave:
+        sources = wave["deferred_publication"]["sources"]
+        if requested_image and requested_image not in sources:
+            errors.append("该图不属于此补充暂存轮")
+        errors.extend(deferred_publication_gate(data, orders[work_order], wave, images, root))
+        result["deferred_publication_sources"] = sources
+        if not errors:
+            result["submit_image_ids"] = sorted(sources)
+            result["already_tracked_image_ids"] = sorted(published_pixels.intersection(sources))
+        return errors, result
     if recovered_images and not any(
             (images[i].get("review_batch") or {}).get("batch_id") != member.get("batch_id")
             for i, member in prior["members"].items() if i in images):
@@ -1212,6 +1305,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
     review_end = opened
     evidence = set()
     inputs = {}
+    prior_review_wave = next((w for w in reversed(rounds[:-1]) if "deferred_publication" not in w), {})
     for i, m in members.items():
         if i not in planned or i not in images or not isinstance(m, dict):
             errors.append(f"{i}: 非本批登记图")
@@ -1251,7 +1345,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         r = reviews.get(n)
         inputs[i] = (n, r, repairs.get(n), reviews.get(n + 1))
         earliest, allowed_ids = opened, {rid}
-        previous_member = (prior.get("members") or {}).get(i, {})
+        previous_member = (prior_review_wave.get("members") or {}).get(i, {})
         resume = work_order and m == deferred_work_order_member(
             image, latest_work_order_wave(rounds[:-1], i), root, opened_at=opened)
         if resume and not repairs.get(n) and work_order_candidate_identity(image) != identity:
@@ -1277,9 +1371,9 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
             if stage and not stage[0] and stage[1] and read_at and source_closed and read_at <= source_closed <= opened:
                 # The existing read retains its old identity and context; only its missing disposition resumes.
                 earliest, allowed_ids = stage[1], {r_wave}
-        elif (r and prior and not recovered_images and previous_member.get("batch_id") == bid
-                and previous_member.get("round") == n - 1 and r.get("batch_round_id") == prior["round_id"]):
-            earliest, allowed_ids = review_time(prior["opened_at"]), {prior["round_id"]}
+        elif (r and prior_review_wave and not recovered_images and previous_member.get("batch_id") == bid
+                and previous_member.get("round") == n - 1 and r.get("batch_round_id") == prior_review_wave["round_id"]):
+            earliest, allowed_ids = review_time(prior_review_wave["opened_at"]), {prior_review_wave["round_id"]}
         elif (not work_order and not prior and r and m.get("carry_review_evidence") == r.get("evidence")
               and r.get("evidence") and not r.get("batch_round_id")
               and (n not in repairs or (review_time(repairs[n].get("completed_at")) or opened) >= opened)):

@@ -1148,6 +1148,59 @@ class GateTests(unittest.TestCase):
     def order_gate(self, step, image=None):
         return gate.batch_gate(self.data, step, image, root=self.root, work_order="reader")
 
+    def test_deferred_publication_stages_only_unchanged_approved_pages(self):
+        _, order, records = self.incremental_pair()
+        manifest = self.root / gate.MANIFEST.relative_to(gate.ROOT)
+        manifest.parent.mkdir(parents=True)
+
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
+
+        git("init", "-q")
+        for n in range(1, 4):
+            members = {}
+            order["rounds"].append({"round_id": f"reader-{n}", "members": members,
+                "opened_at": f"2026-11-28T09:{10*n-5:02}:00+08:00",
+                "closed_at": f"2026-11-28T09:{10*n+4:02}:00+08:00"})
+            for image in self.data["images"]:
+                iid = image["image_id"]
+                reads, fixes = records[iid]
+                read, fix = reads[n-1], fixes[n-1]
+                members[iid] = {k: read[k] for k in ("batch_id", "round", "image_version", "image_sha256")}
+                fix["batch_round_id"] = f"reader-{n}"
+                image["dot_reviews"].append(read)
+                image["dot_repairs"].append(fix)
+        self.image.update(page=1, layout_source="layout.json", state="dot_review_passed_working_candidate",
+                          release_eligible=False)
+        self.image["review_batch"]["status"] = "completed"
+        path = self.image["path"]
+        self.image["work_order_candidate"] = {"path": path, "git_blob": git("hash-object", path),
+            "version": self.image["version"], "sha256": self.image["identity"]["sha256"]}
+        manifest.write_text(json.dumps(self.data))
+        git("add", "--", manifest.relative_to(self.root), order["source_record"], path)
+        git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "source")
+        selection = {"page": "reader-3"}
+        publication = {"round_id": "delayed", "members": {}, "opened_at": "2026-11-28T09:40:00+08:00",
+            "closed_at": "2026-11-28T09:41:00+08:00",
+            "deferred_publication": {"source_revision": git("rev-parse", "HEAD"), "sources": selection}}
+        order["rounds"].append(publication)
+        target = self.root / "AI同意/P01_v2_阅读审核.png"
+        target.parent.mkdir()
+        target.write_bytes((self.root / path).read_bytes())
+        self.image.update(path=target.relative_to(self.root).as_posix(), state="dot_review_passed_committed",
+                          release_eligible=True)
+        manifest.write_text(json.dumps(self.data))
+        git("add", "--", manifest.relative_to(self.root))
+        self.assertEqual(self.order_gate("submit")[1]["submit_image_ids"], ["page"])
+        self.assertTrue(gate.staged_gate(self.data, self.root, work_order="reader"))
+        git("add", "--", target.relative_to(self.root))
+        self.assertEqual(gate.staged_gate(self.data, self.root, work_order="reader"), [])
+        self.assertEqual(self.order_gate("plan")[1]["suggested_members"]["second"]["round"], 4)
+        with patch.dict(selection, {"page": "reader-2"}):
+            self.assertTrue(self.order_gate("submit")[0])
+        with patch.dict(self.image["dot_reviews"][-1], {"observations": "rewritten"}):
+            self.assertTrue(self.order_gate("submit")[0])
+
     def test_immediate_history_and_formal_reread_share_a_slot_without_reusing_or_double_counting(self):
         self.image_repair_in_round()
         _, order, records = self.incremental_pair()
