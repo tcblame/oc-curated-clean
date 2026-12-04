@@ -24,6 +24,11 @@
 
 ## 当前下一步
 
+
+**12 月 5 日 01:43 原任务 R20**：实跑第26次，[预检 47390285774](https://github.com/tcblame/oc-curated/actions/runs/47390285774) 全过，[实发与预算启动](https://github.com/tcblame/oc-curated/commit/6d38803200b2464c32f2a73846aaa3697a49b7b0)，[终态与 v026 原件](https://github.com/tcblame/oc-curated/commit/69f9cb719a0956fa58df05c8eb9dcdfc1a865bd2) 2,567,428 B、blob `70cd4bfa62f31eb52dd68bd187f25e5361674995`。两位独立读者实读均未过，但实际看清弃皮入银色实壁桶后才看手机、奶白篮在朋友手上。即时读者报告先撞反问；正式读者可按泡高恢复先朋友，却见两泡尾均扎进左边正在弃皮的一拍，实际发生在手机前。果源仍未确证。26/40、当前方案3/5，无模型在途，v026只留工作档。[正式封账回执](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r20-p05-attempt26-formal-close-01.json)返回后接续：锁左拍和入桶动作，只修右拍两个泡尾及既有橙软袋开口。从P06的独立补证只保留赠果与离场清楚、两只袋可区分；不写成已确认同一果袋，不重画P06。
+
+[地图 P03 v010 独立原报告和十篇账本重查](https://github.com/tcblame/oc-curated/commit/ed9872407a2335b5f6e65e9e6fe6f7fe354edaa4)：G2整段14–15级，原文七八级。P02 v015 与 P04 v009 实际同读；两趟三箱、绿棚在下巷已读清；仍须原图位合法承接，不覆盖第6槽旧裁决、不先重画P04。十篇其它账本blob未变，六笔历史未知终态不重派，无新入库或真4K。七页工单的31次模型启动、20个工作轮次、当前小时触发是不同口径。
+
 **12 月 5 日 00:43 原任务 R19 收尾**：正式预检通过后实际做第25次。[v025原件、终态与主账本](https://github.com/tcblame/oc-curated/commit/4062c6dd0c7fc6e911f3867ec9447bbb35f624bd)回读 2,574,095 字节、blob `c91b2c804eac8bd49d1184696c0412267c8871c5`，未放行。即时与正式独立全图实读都 FAIL：末格小框把皮画进了蓝灰有孔的洗衣篮，银色无孔垃圾桶另在门边；正式另判机顶浅袋与橙肩带不能追成唯一果袋。朋友带奶白篮、看手机及对白读清，正式读者能读出擦自身外发和随后落机顶，即时读者认为轨迹不足，原裁决分开留。25/40，本次新构图实修2/5，无在途。两版入桶没读通，停用只凭裁切小窗认桶的表达；[下一表达备忘](日志/20261201_十篇通读返修/READER-20261201-SEVEN-R19/DS20261126-05-P05/同硬伤两次后_改表达备忘_未发送.md)不是第26次实发，不停用整个方案、不重置预算；其他图位阻塞不变。[封账回执](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r19-p05-attempt25-formal-close-01.json)。
 
 **12 月 5 日 00:43 原任务**：P05 跨日实改描述并走原工单 R18，[新描述与开轮门禁](https://github.com/tcblame/oc-curated/actions/runs/47378804653)通过；[第24次预检回执](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r18-p05-z-attempt24-preflight-01.json)的整轮 repair 与单页 prompt-plan 都退出0。内置调用已完成，[v024 原件、实发与终态](https://github.com/tcblame/oc-curated/commit/acdf1eba1e69f4cbb9bf257ace50a61f574d7107)仅工作档，2,535,420字节，blob `d4787d6344cc3610ef8dd04a75b9d640e6dfdff3`。两位独立新读者均未过：正式读者认出右手及实接触自己的鬓发，即时读者仍不能锁准路线；两人均见末格缺可读的弃皮入桶、携奶白篮，正式另判浅色袋仍留机顶、与橙色肩袋及赠橘不连续。已送[正式封账](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1205-seven-r18-p05-attempt24-formal-close-01.json)，取真实回执再从v024续接本方案第2次返修（累计第25次），明确保留已看清的右手、照原对白和两篮；24/40，现在无在途，不放行。
