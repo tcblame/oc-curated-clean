@@ -1,0 +1,210 @@
+{
+  "bare_read": "先左上：粉衣女孩持橘及小弧片，未央坐着，紫发抱装衣奶油筐、背橙色肩包。右上：未央指两筐，紫发抱臂，空蓝筐、满奶油筐、地上手机。中左：紫发手指捏橙色弧片近脸。中右：紫发伸手，弧片看似从左向右经过紫发自己额前发丝；未央缩肩闭眼笑。下横：紫发在台上捡弧片，旁边是浅色双提手橘子袋。底横：未央提蓝筐，紫发在门及垃圾桶旁看手机；未见投掷入桶；人物从左至右但底格右上气泡先。",
+  "work_order": "READER-20261201-SEVEN-R18",
+  "item": "DS20261126-05-P05",
+  "version": "v024",
+  "slot": 2,
+  "reader": "laundry_p05_r18_v024_formal",
+  "context_id": null,
+  "platform_uuid": null,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "fail",
+  "target_open_count": 1,
+  "target_open_tool": "functions.exec -> tools.view_image",
+  "target_open_return": "Rendered target image returned; tool wrapper reported Script completed, Wall time 0.4 seconds",
+  "trace_id": null,
+  "open_before_utc": "2026-12-04T16:54:37.292240601Z",
+  "open_after_utc": "2026-12-04T16:54:41.065058540Z",
+  "challenge_checks": [
+    {
+      "question": "朋友用右手掷橘皮，橘皮擦的是她自己的发吗？",
+      "location": "P05 G3a中左、G3b中右、G3c下横",
+      "observation": "实见短发朋友捏弧片；G3b画面左出的胳膊从朋友身体自身右肩方向伸出，未央缩肩；弧片叠在朋友自己画面左侧额鬓发缘，白线由画面左侧接近弧片；G3c指尖在台面上拾起同样弧片。右手及擦朋友自己的发可读，但运动线从伸手侧回向朋友头发，没有清楚交代先掷向未央再回到朋友发边的路径。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "关键人物与手别可认；完整掷抛路径仍靠推断。"
+    },
+    {
+      "question": "朋友本人的果袋能从上页接到P06赠橘吗？",
+      "location": "P03 G1–2、P04 G1–4、P05 G1/G3c/G4、P06 G1–3",
+      "observation": "P03朋友身有橙袋、下一格机顶为橙袋；P04未央背橙包，机顶见红白杯标袋，没看见可独立追踪的果袋。P05机顶新出现装橘的浅色双提手袋，朋友则背橙色单肩包，周韵脚边另有红白袋。P06未央台词说“你的橘子”，朋友确实放一颗在膝上，但取果的袋口和取果动作未入镜；可见橙肩包而非P05浅色果袋。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "对白证明橘子属于朋友，不证明从前页自己的同一袋取出；外观变化和橙包换人让果袋无法追踪。"
+    },
+    {
+      "question": "捡皮后先扔桶，再看自己的手机吗？",
+      "location": "P05 G3c下横→G4底横；对照G2地面手机",
+      "observation": "G3c指尖捡起台面弧片；G4朋友已经举起手机看，桶在右下角，未见手伸向桶、飞行的皮或桶内可辨的皮。G2地面另有一部手机，G4未画朋友从自己身上取机。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "顺序从捡皮直接切到看手机；不能以桶出现推定已经先弃皮，也不能从可见动作确定机主。"
+    }
+  ],
+  "issues": [
+    {
+      "question": "朋友本人的果袋能从上页接到P06赠橘吗？",
+      "location": "P03 G1–2、P04 G1–4、P05 G1/G3c/G4、P06 G1–3",
+      "observation": "P03朋友身有橙袋、下一格机顶为橙袋；P04未央背橙包，机顶见红白杯标袋，没看见可独立追踪的果袋。P05机顶新出现装橘的浅色双提手袋，朋友则背橙色单肩包，周韵脚边另有红白袋。P06未央台词说“你的橘子”，朋友确实放一颗在膝上，但取果的袋口和取果动作未入镜；可见橙肩包而非P05浅色果袋。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "对白证明橘子属于朋友，不证明从前页自己的同一袋取出；外观变化和橙包换人让果袋无法追踪。"
+    },
+    {
+      "question": "捡皮后先扔桶，再看自己的手机吗？",
+      "location": "P05 G3c下横→G4底横；对照G2地面手机",
+      "observation": "G3c指尖捡起台面弧片；G4朋友已经举起手机看，桶在右下角，未见手伸向桶、飞行的皮或桶内可辨的皮。G2地面另有一部手机，G4未画朋友从自己身上取机。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "顺序从捡皮直接切到看手机；不能以桶出现推定已经先弃皮，也不能从可见动作确定机主。"
+    },
+    {
+      "question": "朋友走向门时是否带走自己的奶白洗衣篮？",
+      "location": "P05 G1/G2/G4→P06 G2/G3",
+      "observation": "G1她抱满奶白篮，G2篮在眼前；G4手里仅见手机，肩上仅见橙包，未呈现奶白篮或提手（下方构图有截断）；P06 G2/G3又可见她提奶白篮。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "离开动作没有接上篮子，P06篮重新出现。"
+    },
+    {
+      "question": "袋子视觉身份是否不经交接就换人？",
+      "location": "P04 G2–4→P05 G1/G3b/G3c/G4",
+      "observation": "P04橙色有翻盖肩包在未央身，P05朋友穿橙肩带且底格是橙色软袋；不是可证的同一物件。周韵的红白袋印记也从P03杯形改为P05白框。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "可为不同包，但相近的颜色加上缺少交代使读者容易串联错对象。"
+    },
+    {
+      "question": "右上手机能否确认为周韵的？",
+      "location": "P05 G2",
+      "observation": "手机躺在画面左下、靠未央脚侧，周韵在该格未入画；无可见交接或识别特征。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "可确认机位，但不可凭页表指定谁的手机。"
+    },
+    {
+      "question": "右上读序会把“今天二十七度”提前吗？",
+      "location": "P05 G2",
+      "observation": "第三泡独立置于第一个左泡下方，泡体顶部低于右侧第二泡，右泡向紫发，中央泡向未央。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "按泡体高度和对话递进可读作35→36→37，中央位置略需扫视。"
+    }
+  ],
+  "panels": [
+    {
+      "panel": "G1",
+      "location": "上左",
+      "identity_outfit": "pass：周韵低马尾藕粉衣灰蓝裤黑鞋；未央星饰黑马尾、米色衫藏蓝裤浅袜深灰鞋；朋友紫短发、灰绿卫衣深裤浅鞋。",
+      "anatomy_position": "pass：周韵左坐举橙色小弧片，未央托脸，右侧朋友扭头双手抱满篮。",
+      "exact_text": "pass：33「你们俩真有意思。一个怕对方不高兴，一个明明介意还嘴硬说不生气。」；34「我没介意！」。",
+      "balloons_reading": "pass：左大泡尾向周韵，右泡尾向朋友，33→34。",
+      "continuity_regression": "fail：奶白篮及衣服延续，背包和机顶新浅果袋不能与P04可靠接续。"
+    },
+    {
+      "panel": "G2",
+      "location": "上右",
+      "identity_outfit": "pass：未央星饰黑高马尾米衣，朋友短紫发卫衣灰裤浅鞋；袜部分遮挡。",
+      "anatomy_position": "pass：两人蹲，未央分别指蓝空筐、奶白满筐，朋友收眉抱臂；无明显肢体穿帮。",
+      "exact_text": "pass：35「你刚听说可能被混洗的时候，眉毛都快拧成麻花了。」；36「那是洗衣房太冷，我冻的。」；37「今天二十七度。」。",
+      "balloons_reading": "pass：左上未央→右上朋友→中央较低的未央泡。",
+      "continuity_regression": "pass：篮色、内容区分明确，机门闭合；地面手机机主不可见为附注。"
+    },
+    {
+      "panel": "G3a",
+      "source_panel": 3,
+      "location": "中左窄格",
+      "identity_outfit": "pass：朋友紫灰刘海、卫衣袖；近景不要求见全衣。",
+      "anatomy_position": "pass：袖口接手，手指捏单一橘色弧片。",
+      "exact_text": "pass：无台词，38在G3c。",
+      "balloons_reading": "pass：无泡，先建立手与弧片。",
+      "continuity_regression": "pass：与G3b同形物件；此处不证明橘袋归属。"
+    },
+    {
+      "panel": "G3b",
+      "source_panel": 3,
+      "location": "中右宽格",
+      "identity_outfit": "pass：未央星饰黑马尾与米衫、朋友灰绿衣紫短发；橙肩带另行记连续性。",
+      "anatomy_position": "pass：紫发张开伸臂，未央缩肩躲；弧片贴朋友自身发缘，出手后完整轨迹不清。",
+      "exact_text": "pass：无台词，38在G3c。",
+      "balloons_reading": "pass：无泡，横读接下条。",
+      "continuity_regression": "pass：闭合圆门局部仍可见，皮与下格形状接续；橙带接P05自身G1。"
+    },
+    {
+      "panel": "G3c",
+      "source_panel": 3,
+      "location": "下横捡皮",
+      "identity_outfit": "pass：朋友短紫发、灰绿袖，右缘橙肩带。",
+      "anatomy_position": "pass：朋友俯在台前，用指尖起皮，果袋独立摆在左。",
+      "exact_text": "pass：38读为「啧」，无额外台词。",
+      "balloons_reading": "pass：单泡尾朝朋友口边。",
+      "continuity_regression": "fail：捡起可见；果袋无邻页可追踪的同件外观，且下一格未画处理皮。"
+    },
+    {
+      "panel": "G4",
+      "location": "底部通栏",
+      "identity_outfit": "pass：未央星饰马尾米衣藏蓝裤；朋友短紫发灰绿卫衣深裤，鞋袜出框。",
+      "anatomy_position": "fail：朋友朝门举手机，未央提空蓝篮；朋友应携奶白篮且先弃皮，两点均无画面确认。",
+      "exact_text": "pass：39「行了，还有二十七分钟。我上楼拿个东西，你帮我看着。」；40「看什么，你衣服不是收完了吗？」。",
+      "balloons_reading": "pass：上方大泡尾向右侧朋友先读，左下泡尾向未央后读；角色位置不等于发言顺序。",
+      "continuity_regression": "fail：洗衣筒内衣物与P06快洗可接，然而杂物处理缺失，奶白篮在下页再现且无携带过渡。"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "review-input/P05_v024.png",
+      "role": "唯一目标",
+      "bytes": 2535420,
+      "sha256": "c59c519082e5922cddef557e3518de9b723824301221ac4e2f2a72b4d7f22a6a",
+      "git_blob": "d4787d6344cc3610ef8dd04a75b9d640e6dfdff3"
+    },
+    {
+      "path": "review-input/P03_v010.png",
+      "role": "前序果袋和衣篮",
+      "bytes": 2595780,
+      "sha256": "52ef1a419ff5a7ab0d159c06468b77cbfaa9a6040038c7ef3d03bbf13b9e1147",
+      "git_blob": "746fc2dae9590bceb6656936544b71e78f158c04"
+    },
+    {
+      "path": "review-input/P04_v008.png",
+      "role": "直接上页",
+      "bytes": 2642290,
+      "sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+      "git_blob": "38a910dd1bb91d0f5bd46577a75f8ed8aaf843f3"
+    },
+    {
+      "path": "review-input/P06_v011.png",
+      "role": "直接下页",
+      "bytes": 2340600,
+      "sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+      "git_blob": "05d28c6b6224e2911a325df4a429a1c96682c8d1"
+    },
+    {
+      "path": "review-input/weiyang_v002.png",
+      "role": "仅身份",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+    },
+    {
+      "path": "review-input/acceptance.json",
+      "role": "原文、逐字台词和动作",
+      "bytes": 22878,
+      "sha256": "b91ec59e7ef43606d6c7829dd9d0fc0d4b4f004d20de97f12bc8be0827f1509a",
+      "git_blob": "7c5a755e2ff051744fff0f1efd86bdce4618c52c"
+    }
+  ],
+  "target": {
+    "path": "review-input/P05_v024.png",
+    "role": "唯一目标",
+    "bytes": 2535420,
+    "sha256": "c59c519082e5922cddef557e3518de9b723824301221ac4e2f2a72b4d7f22a6a",
+    "git_blob": "d4787d6344cc3610ef8dd04a75b9d640e6dfdff3"
+  },
+  "reviewed_utc": "2026-12-04T16:55:27.843069Z"
+}
