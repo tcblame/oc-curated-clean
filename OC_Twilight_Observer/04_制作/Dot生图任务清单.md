@@ -24,6 +24,12 @@
 
 ## 当前下一步
 
+**12 月 4 日全批逐项实跑**：[十篇首轮门禁与逐页账本](日志/20261204_Dot全批逐项实跑/十篇首轮正式门禁索引.json)和[后置实读](日志/20261204_Dot全批逐项实跑/批次执行索引.json)已归档。伞、馄饨、窗边、黑板四篇通过整篇基础页检查；取件码 P05 仅补 v010 原实读的范围字段，原 fail 与入库 v014 保留，[复跑通过](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1204-parcel-p05-scope-and-base-01.json)。五篇基础门禁通过，不等于真 4K 或整篇 final。没有新出图或图片发布。
+
+录音篇 10 张原件保留，P02 v015 后置独立实读按现行阅读影响通过；P10 v009 正式后置未过，G2「三扇」须改回「三扁」，同场 G3 恢复居家圆领。[回写](https://github.com/tcblame/oc-curated/commit/5f19e6d552721c8087c3476f113b3326dd784754)完成；[复跑](https://github.com/tcblame/oc-curated/blob/codex/dot-runtime/jobs/1204-recording-base-after-later-01.json)仅阻塞 P10。下一项 P10 合法续接与同图第 10 次前置检查，[范围备稿](日志/20261204_Dot全批逐项实跑/下一步_待正式承接.md)未发。洗衣 P03 v010 后置复核通过；P05 v021（21/40）暂缓原单拍，等改表达与门禁。地图 P04 v009 本页不改，先处理 P03 的台阶与绿棚衔接，再复读跨页。借书卡 P08、地图 P03 两工作稿 v010 均等原第 6 槽承接；W08 P07 v019、P08 v016 的已知请求均有终态，P08 当版正式回执绑定/W08 返修门禁仍须完成。七页 R15 队列回执只建议后继成员，不授权发图。
+
+[旧调用终态补证](日志/20261204_Dot全批逐项实跑/旧调用终态与旧实发对账.json)：伞篇五笔旧启动的本地通信中断原回执已找回，供应端终态仍未知；地图折叠车一笔归档中断，未见匹配原图或终态。不改原账本，不重派。本次实际模型启动 0。
+
 **12 月 4 日恢复实跑结果（16:36 北京时间）**：R14 走正式同版补充暂存，[job 105](https://github.com/tcblame/oc-curated/actions/runs/47296094268) 放行录音 P02 v015、P10 v009，地图 P04 v009，[000afba 三页入库](https://github.com/tcblame/oc-curated/commit/000afba6b2d868edd216f4f767fc485424bd0c8b)；逐个回读的 Git blob 与原图相同。没有重画或重计审核。洗衣 P03 v010 仍为此前已入库版本。
 
 洗衣 P05 **21/40，无模型在途**。[job 108 预检](https://github.com/tcblame/oc-curated/actions/runs/47296681424)通过后仅发一次内置模型；[v021 与真实终态](https://github.com/tcblame/oc-curated/commit/a893e7cb88d74321c61b67c8cd6c41e5a393f8ea)归档，正式独立实读仍不能锁定 G3 的出手方向与落点，正式判未过。G4 即时读者存疑，正式读者读作「啧」，两者均保留。R15 [job 114](https://github.com/tcblame/oc-curated/actions/runs/47298691659)封账退出 0，放行 0。v020 与 v021 同一动作硬伤重复，暂停当前单拍表达；[替代表达未启用](日志/20261204_Dot恢复与并行/P05_同硬伤后替代表达_未启用.md)，未发第 22 次。不改累计预算，不复用已存正式读者。
