@@ -278,6 +278,71 @@ def w08_native_archive(root, tip, source, blob, selected):
     return records
 
 
+W08_API_ARCHIVE = "d51579cb08cea6166497342c3080c330b9da3793"
+W08_API_TERMINALS = {
+    ("DS20261126-01-P07", 17): "fc6c215093fcc7dfecb3868e56d1a9c49385c44d",
+    ("DS20261126-01-P08", 15): "4e1de7feb5e9c9a7d77136c6e79e4723667296bb",
+    ("DS20261126-01-P07", 18): "741178bc43c6b39fb90acff95099f16479459eb0",
+}
+
+
+def w08_api_archive(root, tip, source, blob, selected):
+    if (not any(selected(iid) for iid, _ in W08_API_TERMINALS) or
+            git(root, "merge-base", "--is-ancestor", W08_API_ARCHIVE, tip, check=False).returncode):
+        return {}
+
+    def pinned(ref, path):
+        raw = blob(ref, path)
+        if not raw or raw != blob(source, path):
+            raise ValueError(f"W08 旧 API 凭据缺失或已变更：{path}")
+        return raw
+
+    comparison_path = "OC_Twilight_Observer/04_制作/日志/20261202_正式暂存旧账本核对/旧调用提示词与暂存阻塞核对.json"
+    comparisons = json.loads(pinned(W08_API_ARCHIVE, comparison_path))["archive_comparisons"]
+    current = rows_from(blob(source, W08_LEDGER), W08_LEDGER)
+    records = {}
+    for comparison in comparisons:
+        iid, attempt = comparison["image_id"], comparison["attempt"]
+        ref = W08_API_TERMINALS.get((iid, attempt))
+        if not ref or not selected(iid):
+            continue
+        receipt_path = comparison["terminal_receipt"]["path"]
+        receipt_dir = PurePosixPath(receipt_path).parent
+        start = json.loads(pinned(ref, str(receipt_dir / "实发started.json")))
+        end = json.loads(pinned(ref, str(receipt_dir / "实发终态.json")))
+        response = json.loads(pinned(ref, receipt_path))
+        plan = json.loads(pinned(ref, str(receipt_dir / "拟发请求.json")))
+        calls = [o for o in response["output"] if o.get("type") == "image_generation_call"]
+        raw_rows = [r for _, r in current if (r.get("target_id"), r.get("attempt")) == (iid, attempt)]
+        page_path = comparison["page_prompt"]["path"]
+        common_path = comparison["common_prompt"]["path"]
+        archived_path = comparison["archived_full_prompt"]["path"]
+        raw = pinned(ref, common_path) + b"\n" + pinned(ref, page_path)
+        began, ended = timestamp(start.get("started_at")), timestamp(end.get("completed_at"))
+        if (raw_rows != [start, end] or not began or not ended or began > ended or
+                start.get("state") != "started" or end.get("state") != "completed" or
+                start.get("started_at") != comparison["started_at"] or
+                any(end.get(k) != v for k, v in start.items() if k != "state") or
+                not start["prompt_path"].endswith("/" + page_path) or
+                not start["common_prompt_path"].endswith("/" + common_path) or
+                not end["tool_receipt"].endswith("/" + receipt_path) or
+                end.get("response_id") != response.get("id") or response.get("status") != "completed" or
+                len(calls) != 1 or calls[0].get("status") != "completed" or
+                calls[0].get("action") != plan.get("action") or
+                not (calls[0].get("result") or {}).get("omitted_image_base64") or
+                raw != pinned(W08_API_ARCHIVE, archived_path) or
+                prompt_digest(raw) != start["prompt_sha256"] or
+                prompt_digest(raw) != comparison["archived_full_prompt"]["sha256"]):
+            raise ValueError(f"{iid} 第{attempt}次旧 API 的输入或工具结果与原始调用不符")
+        records[signature(start)] = {"image_id": iid, "attempt": attempt, "image_version": start["image_version"],
+                                     "state": end["state"], "started_at": start["started_at"],
+                                     "prompt_use": start["prompt_use"], "api_action": plan["action"],
+                                     "original_prompt_path": start["prompt_path"], "prompt_path": archived_path,
+                                     "prompt_sha256": start["prompt_sha256"], "prompt_commit": W08_API_ARCHIVE,
+                                     "publication_status": "historical_input_verified"}
+    return records
+
+
 # 这份已提交裁决只覆盖该图的这一次请求。其他缺字段调用仍走原门禁。
 P08_RECOVERY_KEY = ("DS20261126-06-P08", "2026-12-01T13:20:54.970Z")
 P08_AUTHORIZATION = "2325590514f507792de4e454d5b93654946a008a"
@@ -488,6 +553,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             if iid not in image_ids and changed_paths.intersection((entry["exact_prompt_sidecar"], entry["receipt"][0])):
                 errors.append(f"{iid}: 暂存改写了工单以外的原始调用或补档凭据")
     w08_archive = w08_native_archive(root, tip, source, blob, selected)
+    w08_api = w08_api_archive(root, tip, source, blob, selected)
+    w08_api_images = {row["image_id"] for row in w08_api.values()}
     for path in sorted(paths):
         raw = blob(source, path)
         old_bytes = blob(baseline, path) or b""
@@ -617,6 +684,10 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             if historical_w08:
                 archived.append(historical_w08)
                 continue
+            historical_api = w08_api.get(signature(start)) if attempt_ledgers[key] == W08_LEDGER else None
+            if historical_api:
+                archived.append(historical_api)
+                continue
             late_audit = {}
             if key == P08_RECOVERY_KEY:
                 start, fix, late_audit = recover_authorized_p08(root, tip, source, blob, start, events.get("completed"), attempt_ledgers[key], images[iid])
@@ -669,7 +740,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             reuse = image.get("reuse_source_image_id")
             if not reuse or not ((reuse, pixels) in previous_pixels or all_outputs.get((reuse, pixels))):
                 errors.append(f"{iid} 新登记图像没有对应的真实调用输出或同像素复用来源")
-        must_read = require_review is True or (isinstance(require_review, set) and iid in require_review)
+        must_read = (require_review is True or (isinstance(require_review, set) and iid in require_review)
+                     or (view == "staged" and iid in w08_api_images))
         errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs,
                                      authorized_reads, official.get(iid)))
     if started_at:
