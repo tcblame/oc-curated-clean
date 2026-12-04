@@ -1,0 +1,157 @@
+{
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "reviewer": "book_p08_full_later_1204",
+  "context_id": null,
+  "context_evidence": {
+    "agent_path": "/root/book_p08_full_later_1204",
+    "context_creation_receipt": "由父代理留存；子代理工具未提供真实 context id"
+  },
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "opened_image": "/workspace/shared/dot1204_reader_evidence/book/target.png",
+  "opened_at": "2026-12-04T14:47:09.023429306Z",
+  "open_finished_at": "2026-12-04T14:47:09.738269098Z",
+  "reviewed_at": "2026-12-04T14:47:46.174271Z",
+  "image_version": "DS20261126-06-P08 v010",
+  "image_sha256": "0847428a901e59c663171e3cac7203db74e817052a654fac573845bd6df777c9",
+  "read_evidence": {
+    "tool": "view_image",
+    "trace_id": null,
+    "target_receipt": "工具返回并呈现完整2×2原图；UTC由同一函数调用内图像工具前后两个 shell date 取得。函数报告总耗时0.9秒，不冒充视图独立耗时。",
+    "verified_bytes": 2388361,
+    "git_commit": "4ec3b8dd44f21f611129f2a9be93414f607c0fcc",
+    "git_blob": "b9951858b65c89e09a4d17dc178daa3baf285e4e",
+    "git_verification": "父已校验，子独立核对文件字节与SHA256",
+    "references_opened": [
+      "book/reference-2.png",
+      "book/reference-7.png",
+      "identity.png"
+    ],
+    "acceptance_blob": "0d76d48c8335629078376419c8864ea4fed5abc4"
+  },
+  "observations": [
+    "先看目标全图，未读验收：左上朋友抱天文书问未央，未央说听见她夸黑洞；右上朋友边纳闷边往自己的深色包收书；左下暖边是此前翻书，右页有「好看。」和折角卡；右下回食堂取餐，朋友催未央赶紧。",
+    "随后分别打开P02、P07、批准身份图，再按页表检查全部四格五类。历史摘要可见但未检索或用过往判断代替图证。",
+    "后置独立证据，非正式通过槽。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "两位主角是否可辨且本篇服装正确？",
+      "location": "G1/G2/G4，身份图和P07",
+      "observation": "未央黑色高马尾、金星、琥珀眼、红蝴蝶结、米白开衫；G4白袜和黑便鞋符合本篇而非三视图的深长袜。朋友灰紫齐短发、藏蓝针织、灰百褶裙、G4浅灰短袜白鞋，两人不混淆。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "角色识别稳定。"
+    },
+    {
+      "question": "书和两个包是否发生未经说明的换主或换样？",
+      "location": "P07 G3→P08 G1/G2/G4",
+      "observation": "P07队尾与G1均是短发朋友抱深蓝精装书；两包颜色、金色五金和款式相符，G2朋友把她自己的深色背包转到身前并把书滑入主仓；G4背包回背后，没有露书或换手。未央始终用浅色单肩包。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "现时线归属可追踪。"
+    },
+    {
+      "question": "动作与人体接触是否能执行？",
+      "location": "G1–G4",
+      "observation": "G1手臂夹书；G2一手按书上沿一手撑包口，双手各有接触目标；G3左手扶页角，右拇指贴卡面边，未见明显多手或穿模；G4朋友回头、未央叼糖快步跟，腿脚站姿清楚。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "没有动作物理硬伤。"
+    },
+    {
+      "question": "G1队列与问答是否完整？",
+      "location": "P07 G3→P08 G1",
+      "observation": "食堂外景的逆拍让G1自身看不见队列，但G2立即重现队列和隔离带；G1从上到下读到未央「你上回课间看书的时候自己嘟囔了一句，说黑洞那章挺好看。我听见了。」、朋友「我嘟囔了？」、未央「你嘟囔了。」；短发朋友头发旁的问号不构成独立对白。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "不改人物身份或对话次序。"
+    },
+    {
+      "question": "G2对白与尾巴是否正确？",
+      "location": "G2上部",
+      "observation": "朋友「我什么时候嘟囔的……」，上下文与尾巴指向短发朋友。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "当下的自问清楚。"
+    },
+    {
+      "question": "G3是回想还是现在又取出了书？",
+      "location": "G2→G3→G4",
+      "observation": "下左有唯一窄暖橙框，暖色树影替代食堂窗口，米白袖才在此出现扶书，G4回同一窗口及队列且书不可见；自然先读为过去翻书的插入。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "时间段可辨，不是书被未央从包中取出。"
+    },
+    {
+      "question": "折的是纸页还是独立借书卡？",
+      "location": "G3下右",
+      "observation": "奶白卡有完整独立边和投影、文字「借书卡」，盾状三角折痕在卡正面右下，书页没有折角。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "标题道具在本格单独可辨。"
+    },
+    {
+      "question": "回想里卡与P02同一张、仍夹在同一处吗？",
+      "location": "P02 G2/G3/G4→P08 G3",
+      "observation": "P02的奶白蓝格硬卡带醒目的圆形红戳「2019.06.17」，在封三纸袋出现后由朋友夹回读页，卡上沿从黑洞章顶页缘探出。P08却是一张印有「借书卡」「借阅日期」「归还日期」、蓝字「2023-10-17」「2023-11-03」、无可辨旧红戳的卡，完整压在右页下半的黑洞图上，右拇指压住卡上角；不是被相邻页夹着露一截。",
+      "result": "fail",
+      "severity": "major",
+      "reader_impact": "折角虽对，但跨回想的道具身份和书签位置不同，读者会以为是另一张卡或已取出来。"
+    },
+    {
+      "question": "G3能否认作P02同一黑洞章节的同一页？",
+      "location": "P02 G4→P08 G3",
+      "observation": "P02右页上方居中「黑洞」，下方大图、再下为多行正文；P08改成「第6章 黑洞」「6.1 什么是黑洞」加多行说明后才放图，图构图也相异。并非仅因拉近看见原页较小的文字。深蓝封皮本身仍一致。",
+      "result": "fail",
+      "severity": "major",
+      "reader_impact": "同一本书可认，但回想被读为不同页，削弱同一眼看见边注的回收。"
+    },
+    {
+      "question": "「好看。」是否一次、在纸面、非气球？",
+      "location": "G3右页",
+      "observation": "灰铅笔「好看。」一次，旁有短下划斜线和勾，落在书页空白并跟透视，无尾线和气泡；章节正文另有线，不把边注当对白。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "读者能看到揭示的两个字。"
+    },
+    {
+      "question": "末格对白及现时结尾是否清楚？",
+      "location": "G4上部及人物",
+      "observation": "先是朋友「你快点，红烧肉快没了。」气泡尾指朋友，再是未央「来了来了。」尾指未央；她仍叼糖空手，二人跟随队列，没有书或卡再次出现；主仓看不到敞口，不能看清具体拉链头合拢动作。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "催促和回到现在均明确。"
+    },
+    {
+      "question": "是否能确认所有背景排队者均是女学生？",
+      "location": "G2队列远景、G4最右",
+      "observation": "G2/G4边缘有短发、衬衫长裤且较男生化的背面轮廓，受遮挡，无足够线索确认身份；P07队列较明确呈多名裙装女生。",
+      "result": "uncertain",
+      "severity": "minor",
+      "reader_impact": "不影响主角动作，不宜把外形推断为已证实男角色。"
+    },
+    {
+      "question": "逐字与气泡顺序是否缺字、多出实质对白？",
+      "location": "G1–G4，页表74–80",
+      "observation": "核对六个话泡与一处边注，话泡依次左上三、右上一、右下二，左下仅书页注。省略号为六点格式，未见错漏字。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "对白阅读没有实质歧义。"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "FAIL"
+}
