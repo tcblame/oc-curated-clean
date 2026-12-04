@@ -1,0 +1,198 @@
+{
+  "reader": "later_recording02_1204",
+  "work_id": "DS20261126-08-P02",
+  "story": "你先别按删除",
+  "version": "v015",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "opened_at": "2026-12-04T09:02:29Z",
+  "target_read_finished_at": "2026-12-04T09:02:33Z",
+  "reviewed_at": "2026-12-04T09:02:48Z",
+  "time_receipt_note": "opened_at 为实际 view_image 调用前 clock.curr_time 的午前 UTC 截点；target_read_finished_at 为收到完整图后同一 clock 工具截点，均为秒级；不得冒充工具内部毫秒级开始/终止。",
+  "initial_context": {
+    "kb_hints": "none",
+    "explicit_kb_search": false,
+    "explicit_memory_or_history_retrieval": false,
+    "evidence_separation": "运行时注入/继承的 surrounding context 完全隔离不能核证，不作证也未主动检索。只用三张已指定原图与指定 TaskSpec 字段。先看图，再展开目标逐格规格。"
+  },
+  "evidence_use": [
+    "TaskSpec task08.json appearance_requirements",
+    "TaskSpec p02 每格原文、动作、引线规则",
+    "TaskSpec p01 g4、p03 g1 必要接续规范",
+    "三张未裁未改原 PNG；各单独调用 view_image",
+    "wc -c、sha256sum、git hash-object 分别实算"
+  ],
+  "image_receipts": [
+    {
+      "role": "previous",
+      "tool": "tools.view_image",
+      "args": {
+        "path": "review-input/08-P01-v004.png"
+      },
+      "receipt": "functions.exec completed；0.3s；直接返回可见整页图；在目标前单独调用",
+      "bytes": 2188457,
+      "sha256": "b8dab52791e1a99fbdcc7d3c094b2011cb3b4ea3392d6ad542ff45d8841f8631",
+      "git_blob": "463d60554f4f4f97385a47278d2a4986999c207e"
+    },
+    {
+      "role": "target",
+      "tool": "tools.view_image",
+      "args": {
+        "path": "review-input/08-P02-v015.png"
+      },
+      "receipt": "functions.exec completed；0.3s；该回执返回可见整页及四格，非仅元数据；09:02:29Z–09:02:33Z 工具夹时",
+      "bytes": 2327278,
+      "sha256": "3578a59e4d76252be75fd54653a28a083eeb10fb5f8f906551a46e7225a4f298",
+      "git_blob": "7228862f1b7a5644b514d0170c7a9b38938dfa1b"
+    },
+    {
+      "role": "next",
+      "tool": "tools.view_image",
+      "args": {
+        "path": "review-input/08-P03-v012.png"
+      },
+      "receipt": "functions.exec completed；0.3s；直接返回可见整页图；在目标后单独调用",
+      "bytes": 2399354,
+      "sha256": "a4df738843d065e59c4529ca0c64d2fb8d016774d72d291fc4bed702431b1f43",
+      "git_blob": "781e4b2a3ab7d73153605f3b0cebd0456a145db8"
+    }
+  ],
+  "observations": [
+    {
+      "location": "P02 G1 左上",
+      "identity_outfit": "左为深色高马尾星饰、米白开衫白领未央，右为灰紫波波头、深色西装和白领短发朋友，后者合唇。",
+      "anatomy_position": "未央一侧入耳，手到下巴，耳线到桌面紫边手机；U盘与手机分置。",
+      "exact_text": "……然后呢，让我们把目光投向——；另列[咳嗽] [杯倒] [沙沙杂音（约5秒）]。",
+      "balloons_reading": "录音为深底方框，右侧无指向朋友嘴的现场气泡；左缘有往耳线/耳机方向的折线，底有落至手机的尖角。",
+      "continuity_regression": "P01 G4 按下三角键后，手机此格显示双竖线和波形，处于播放。"
+    },
+    {
+      "location": "P02 G2 右上",
+      "identity_outfit": "未央在左，短发朋友在右且张口，校服主色和辨识特征延续。",
+      "anatomy_position": "未央双手握手机，右拇指邻近屏上的三角按钮。",
+      "exact_text": "校稿念错行，把下一段标题念进去了。／卡壳之后我又假装这是节目效果，即兴说了一段‘生活就像随机播放’，越说越乱。最后三分钟全是车祸。",
+      "balloons_reading": "上下两泡顺序清楚。第二泡尾往右指朋友；第一泡被叠接下方泡，无独立归属尾尖。",
+      "continuity_regression": "三角键和 07:26 / 10:29 可辨；手机接头仍在。"
+    },
+    {
+      "location": "P02 G3 左下",
+      "identity_outfit": "未央米白开衫下出现大酒红领结；短发朋友深外套、浅衬衫。",
+      "anatomy_position": "未央看向右边，朋友伸右手朝手机，屏幕与指尖留空，U盘放在手机右侧。",
+      "exact_text": "那你打算怎么办？／删了重录，省得明早传错版本。",
+      "balloons_reading": "左问右答，两泡有独立指向各自人物的方向。",
+      "continuity_regression": "手机仍在 07:26 / 10:29 显示三角；桌上U盘未被拿走。"
+    },
+    {
+      "location": "P02 G4 右下",
+      "identity_outfit": "未央仍戴酒红领结，朋友服装一致、收臂。",
+      "anatomy_position": "未央双手收住手机，右侧动作线提示横移；朋友收手抱臂、视线朝左下。",
+      "exact_text": "哎——你先别按删除。／你让我听完再决定。",
+      "balloons_reading": "上下两泡，从上到下可读，第二泡尾往左下给未央；第一泡同样贴接下一泡且无独立尾尖。",
+      "continuity_regression": "07:26 / 10:29 与三角键不变；P03 G1 耳线、紫边手机与分置U盘可见，手机换回双竖线，两音框引线指耳机。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "能把首句误读成短发朋友当面开口吗？",
+      "location": "G1→G2",
+      "observation": "先看到合唇朋友与有方框+波形+设备连接的文本；只有 G2 女友张口时出现白底圆泡。",
+      "result": "pass_source_separation",
+      "severity": "none",
+      "reader_impact": "录音内声与现场解释的顺序成立。"
+    },
+    {
+      "question": "G1 细引线能追到耳塞本身，而不仅是线/手机吗？",
+      "location": "G1 方框左上、未央左耳",
+      "observation": "白边折线可追到耳线向耳朵的路径，耳塞近处有遮叠，另有清楚指手机的下尾；不能独立确认细引线恰在耳塞壳上终止。",
+      "result": "uncertain_precise_endpoint",
+      "severity": "uncertain",
+      "reader_impact": "不妨碍理解为录音，但不足以认证该严格空间锚点。"
+    },
+    {
+      "question": "现场同人连续两句能各自按嘴边尾尖规则定位吗？",
+      "location": "G2、G4 第1泡；对照 G3",
+      "observation": "G2/G4 上泡的边缘直接消失于下一泡接面，只有下泡有伸出尾；G3 的两个分尾清晰，排除只是所有气泡尾都太细的情况。",
+      "result": "fail_individual_tails",
+      "severity": "hard_spec_fail",
+      "reader_impact": "语义仍可从下泡尾和张口推知，但首泡不能独立定位，明确要求未达。"
+    },
+    {
+      "question": "是否一直没有暂停，或者到 P03 仍停？",
+      "location": "G1–G4 手机和 P03 G1",
+      "observation": "G1 双竖线；G2–G4 三角定格同一时码，P03 G1 切回双竖线并出现录音框。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "能读出播放、暂停、恢复播放。"
+    },
+    {
+      "question": "是否漏、错、串七条原文？",
+      "location": "G1–G4",
+      "observation": "七条正文逐字对照 7–13，无可确认字词错漏；破折号、长句内单引号没有读成对白正文的其他字词。音效另排。",
+      "result": "pass_text_only",
+      "severity": "none",
+      "reader_impact": "剧情正文可读；气泡归属的形式问题另算。"
+    },
+    {
+      "question": "人物外观换了人或换件吗？",
+      "location": "P01 G2→P02 G3/G4→P03 G1",
+      "observation": "未央脸、发饰、开衫与朋友发型/外套可追；P01 G2 的白领及前襟清楚但无领结，从 P02 下排起出现醒目的大酒红领结并延续至 P03。连续同一课桌录音事件中无佩戴交代。鞋袜不在目标镜头内，不对其作通过声明。",
+      "result": "fail_continuity_regression",
+      "severity": "visible_regression",
+      "reader_impact": "未到误认人物，但同一时段近镜服装明显变化。"
+    },
+    {
+      "question": "P01 文件名是否能逐字从 P02 证明仍是同一条复制件？",
+      "location": "P01 G4 → P02 G2 手机标题",
+      "observation": "P01 G4 长名可见，P02 G2 小字标题明显压短且有 .mp3；P02 单页未指定文字标牌，未凭小像素猜中间字。",
+      "result": "advisory_shorter_display_label",
+      "severity": "minor",
+      "reader_impact": "设备、耳机、文件内容与时码仍足以读为同一录音，不能主张屏幕文件名逐字一致。"
+    }
+  ],
+  "issues": [
+    {
+      "location": "G2及G4各第一泡",
+      "category": "balloons_reading",
+      "severity": "hard_spec_fail",
+      "evidence": "无独立朝指定说话人嘴边的尾尖；TaskSpec 明确分别规定。"
+    },
+    {
+      "location": "G1",
+      "category": "balloons_reading",
+      "severity": "uncertain",
+      "evidence": "耳机及手机来源明确，细引线是否确切终止于耳塞本身不作通过。"
+    },
+    {
+      "location": "P01 G2→P02 G3/G4→P03 G1",
+      "category": "continuity_regression",
+      "severity": "visible_regression",
+      "evidence": "同场连续的大酒红领结凭空出现；两人身份仍明晰。"
+    }
+  ],
+  "outcome": "FAIL",
+  "accepted": false,
+  "outcome_note": "叙事来源、暂停与恢复以及正文文本成立；明确的两个首泡无独立尾尖，加上衣装连续性问题及 G1 耳塞锚点不能证实，不放行。没有修改、再生或提交。",
+  "reader_impact_v1": {
+    "cold_read_speaker_assignment": {
+      "G2": "唯一可合理归入右侧张口朋友。第二个气泡独立向右，连着首泡，首泡念错行与次泡补救以同一个第一人称连续解释；左侧拿手机的未央没有竞争尾。",
+      "G4": "唯一可合理归入左侧张口未央。第二泡独立向左，连着首泡，内容是同一个阻止删除再听完的请求；右侧朋友闭嘴抱臂。",
+      "observed_wrong_speaker_read": false
+    },
+    "bow_identity": {
+      "description": "P01 G2 无大领结，后有，属于同场衣装差异；星饰、黑长马尾、白领米白开衫及灰紫短发对照足够，未导致换人或角色误识。",
+      "observed_identity_confusion": false
+    },
+    "recording_anchor": {
+      "description": "即使精确终点无法认证，也可凭录音框波形、手机下尾、耳线、朋友合唇唯一读为录音。",
+      "observed_source_confusion": false
+    },
+    "verdict": "PASS_READER_IMPACT_ONLY",
+    "qualification": "保留原始按严格 TaskSpec 的 FAIL；另列按实际读者影响无硬伤的结论，不混写为逐字明确形式达标。"
+  }
+}
