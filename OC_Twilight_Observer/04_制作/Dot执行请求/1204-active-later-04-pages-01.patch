@@ -1,0 +1,640 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index d25b2dd56c940f9d6d5df571e537988d5c011455..4a6a2bfbcc1e534fcccc177cccc3c6fcb95777d1 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -5796,7 +5796,7 @@
+       "source_receipt": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/DS来源回执.json",
+       "text_status": "ds_original_received_editorially_checked_for_storyboard",
+       "state": "base_pages_targeted_rework_pending_dot",
+-      "next_action": "按通读返修工单处理P02、P10；其余页沿用已交付版本。",
++      "next_action": "保持10张基础原件；P02 v015后置独立复核通过。P10 v009先处置G2「三扁」及早餐衣装，合法承接及预检通过后方可发送；整篇门禁仍未过。",
+       "storyboard": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/详细分镜.md",
+       "task_spec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
+       "page_count": 10,
+@@ -5880,16 +5880,16 @@
+       "reading_review_result": {
+         "policy_version": "reader-impact-v1",
+         "pages": 10,
+-        "passed": 8,
+-        "blocked": 2,
++        "passed": 9,
++        "blocked": 1,
+         "open_image_ids": [
+-          "DS20261126-08-P02",
+           "DS20261126-08-P10"
+         ],
+         "base_pages_all_reading_approved": false,
+         "four_k_started_this_task": false,
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+-        "unchanged_pages_source": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/当前逐页审核汇总.json"
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/DS20261126-08-P10_后置独立原始实读.json",
++        "unchanged_pages_source": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/当前逐页审核汇总.json",
++        "count_scope": "阅读证据：既有八页、P02现行阅读尺度通过。正式整篇门禁独立回读，不把此字段当作门禁通过。"
+       },
+       "reading_review_result_history": [
+         {
+@@ -5901,6 +5901,20 @@
+           "image_git_commit": "60a45e5dcf4db1fd599b79e97997c8da06a4a8c6",
+           "four_k_started_this_task": false,
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/当前逐页审核汇总.json"
++        },
++        {
++          "policy_version": "reader-impact-v1",
++          "pages": 10,
++          "passed": 8,
++          "blocked": 2,
++          "open_image_ids": [
++            "DS20261126-08-P02",
++            "DS20261126-08-P10"
++          ],
++          "base_pages_all_reading_approved": false,
++          "four_k_started_this_task": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
++          "unchanged_pages_source": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/当前逐页审核汇总.json"
+         }
+       ]
+     },
+@@ -133708,7 +133722,7 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R06/DS20261126-05-P03/v010逐问题核对与当前工作图登记.json"
+         }
+       ],
+-      "next_action": "按READER-20261201-SEVEN从v007及所列邻页实读，核对篮子的归属，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。",
++      "next_action": "P03当前版独立后置复核通过；洗衣筐和九句对白可连续追踪。",
+       "budget_id": "DS20261126-05-P03",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
+       "budget_scope": "image",
+@@ -134225,6 +134239,11 @@
+             "READERIMPACT-MAIN-DS20261126-05-P03-v007-01a22bcb-955b-7fd3-9671-68a2d779cdb2-01"
+           ],
+           "reviewer_model": "Luna Max"
++        },
++        {
++          "outcome": "pending",
++          "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
++          "reason": "新修订交接后待候选实图及独立复核。"
+         }
+       ],
+       "policy_reassessment_history": [
+@@ -134383,9 +134402,98 @@
+         "issue_id": "READER-20261201-DS20261126-05-P03"
+       },
+       "main_review": {
+-        "outcome": "pending",
+-        "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+-        "reason": "新修订交接后待候选实图及独立复核。"
++        "reviewer": "dot",
++        "workflow_policy": "dot-independent-v1",
++        "reviewer_role": "independent_reviewer",
++        "actual_reader": "later_laundry03_1204",
++        "context_mode": "fresh_subagent",
++        "context_id": "/root/later_laundry03_1204",
++        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/批次执行索引.json#new_independent_reader_requests",
++        "platform_context_uuid": null,
++        "history_inherited": true,
++        "memory_attached": true,
++        "previous_reviews_visible": null,
++        "kb_used": false,
++        "policy_version": "reader-impact-v1",
++        "decision_basis": "current_image_and_acceptance",
++        "prior_verdict_used_as_evidence": false,
++        "image_id": "DS20261126-05-P03",
++        "image_version": "v010",
++        "image_sha256": "52ef1a419ff5a7ab0d159c06468b77cbfaa9a6040038c7ef3d03bbf13b9e1147",
++        "batch_id": "READER-20261201-SEVEN:DS20261126-05-P03",
++        "reviewed_through_round": 7,
++        "review_scope": "full_image",
++        "checked_categories": [
++          "identity_outfit",
++          "anatomy_position",
++          "exact_text",
++          "balloons_reading",
++          "continuity_regression"
++        ],
++        "opened_image": true,
++        "opened_at": "2026-12-04T09:02:39.369199100Z",
++        "reviewed_at": "2026-12-04T09:03:16.726483330Z",
++        "outcome": "pass",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/DS20261126-05-P03_后置独立原始实读.json",
++        "observations": [
++          "P03当前版独立后置复核通过；洗衣筐和九句对白可连续追踪。"
++        ],
++        "challenge_checks": [
++          {
++            "question": "蓝灰篮是否掉地或混成已洗衣？",
++            "location": "P02 G3–4→P03 G2–3→P04 G3",
++            "observation": "P02 蓝灰篮在台边且内部只部分可见；P03 两格均在台面、内有衣，朋友指向此篮而非筒门，未央未摸筒或篮；P04 G3 蓝灰篮呈空并开始快洗。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "未央待洗衣的位置和后续投入能追踪。"
++          },
++          {
++            "question": "朋友奶白篮是否预装衣服或被未央抱着？",
++            "location": "P03 G2–4→P04 G1–2",
++            "observation": "G2 机旁地面见空口，G3 明确见空内底；人物膝上均无篮。G4 因近景未拍入篮。P04 门呈END后朋友本人开门并把湿衣取入奶白篮。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "湿衣与待洗衣的归属以及取衣时点清楚。"
++          },
++          {
++            "question": "倒计时或门状态是否让读者误判已经开始换洗？",
++            "location": "P02 G1/G3/G4→P03 G1–3→P04 G1–3",
++            "observation": "P02 红屏00:07配台词七分钟；P03 G2 正文三分钟与蓝白03:00，筒在P03不打开；P04 END后才取、再快洗。跨页屏字体颜色和计时显示形式不完全一样。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "显示样式有跳变，但台词和门的实际动作锚定时间，不会误读成提前取衣。"
++          },
++          {
++            "question": "水果与袋是同一动作链，有无未展示的关键转移？",
++            "location": "P02 G4→P03 G1–4，旁看P04 G2–4",
++            "observation": "紫发携装橘橙色软提袋入场；递整橘、袋在机顶、剥开分瓣以及口边吃到的果肉连续。机顶未明确刻画凹槽且袋口仅见浅色内容，无须靠袋口识别橘子。P04 未央的橙色小挎包外形与软提袋不同，不据此认定水果袋换人。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "水果从哪来、谁拿以及给谁仍明确；机顶凹槽不是承接动作的必要信息。"
++          },
++          {
++            "question": "对白逐字、泡序和动作是否缺人或误指？",
++            "location": "P03 全四格",
++            "observation": "九句与第3页清单一致。G1及G3同一说话者的两句为双叶连泡，共用一个清楚的尾；G2/G4双人分尾。三人特征、衣着与邻页相符，持橘、指篮、递接、肘碰动作可辨；G1 未央瞳向更偏右，无法单凭眼睛确认扫向左侧洗衣机。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "两处连泡不串台，眼神微差不妨碍对白指的是左边门内卫衣。"
++          }
++        ],
++        "issues": [
++          {
++            "location": "P03 G1",
++            "observation": "未央眼神读成转向朋友，扫过旁边玻璃门的指令靠同框支持而非明确视线。",
++            "reader_impact": "显示样式有跳变，但台词和门的实际动作锚定时间，不会误读成提前取衣。",
++            "severity": "advisory"
++          },
++          {
++            "location": "P03 G2",
++            "observation": "机顶凹处弱，P02→P03 倒计时屏样式与格式改变；叙事动作仍明确。",
++            "reader_impact": "未央待洗衣的位置和后续投入能追踪。",
++            "severity": "advisory"
++          }
++        ]
+       },
+       "user_feedback_execution": {
+         "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+@@ -134476,6 +134584,9 @@
+           "width": 1024,
+           "height": 1536
+         }
++      ],
++      "next_action_history": [
++        "按READER-20261201-SEVEN从v007及所列邻页实读，核对篮子的归属，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。"
+       ]
+     },
+     {
+@@ -173015,7 +173126,7 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P04/第05轮_保留同版不返修.json"
+         }
+       ],
+-      "next_action": "按READER-20261201-SEVEN从v007及所列邻页实读，核对搬完后往目的地走，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。",
++      "next_action": "P04 v009单页不重画。跨页不能放行：本次使用正式P03 v007，G3绿棚在阶顶，与P04阶底平地冲突；应先完成P03承接，再核P03→P04。",
+       "budget_id": "DS20261126-10-P04",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
+       "budget_scope": "image",
+@@ -173514,6 +173625,11 @@
+             "READERIMPACT-MAIN-DS20261126-10-P04-v007-01a22bdf-2f21-7b83-ba4f-112f179a10a5-01"
+           ],
+           "reviewer_model": "Luna Max"
++        },
++        {
++          "outcome": "pending",
++          "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
++          "reason": "新修订交接后待候选实图及独立复核。"
+         }
+       ],
+       "policy_reassessment_history": [
+@@ -173589,9 +173705,100 @@
+         "issue_id": "READER-20261201-DS20261126-10-P04"
+       },
+       "main_review": {
+-        "outcome": "pending",
+-        "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+-        "reason": "新修订交接后待候选实图及独立复核。"
++        "reviewer": "dot",
++        "workflow_policy": "dot-independent-v1",
++        "reviewer_role": "independent_reviewer",
++        "actual_reader": "later_map04_1204",
++        "context_mode": "fresh_subagent",
++        "context_id": "/root/later_map04_1204",
++        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/批次执行索引.json#new_independent_reader_requests",
++        "platform_context_uuid": null,
++        "history_inherited": true,
++        "memory_attached": null,
++        "previous_reviews_visible": null,
++        "kb_used": false,
++        "policy_version": "reader-impact-v1",
++        "decision_basis": "current_image_and_acceptance",
++        "prior_verdict_used_as_evidence": false,
++        "image_id": "DS20261126-10-P04",
++        "image_version": "v009",
++        "image_sha256": "5e787c15a5cb3c132c0abb2dfe75a4529b14f57800827ffc1513014787ef2cd3",
++        "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
++        "reviewed_through_round": 5,
++        "review_scope": "full_image",
++        "checked_categories": [
++          "identity_outfit",
++          "anatomy_position",
++          "exact_text",
++          "balloons_reading",
++          "continuity_regression"
++        ],
++        "opened_image": true,
++        "opened_at": "2026-12-04T09:02:37Z",
++        "reviewed_at": "2026-12-04T09:02:56Z",
++        "outcome": "fail",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/DS20261126-10-P04_后置独立原始实读.json",
++        "observations": [
++          "P04 v009单页不重画。跨页不能放行：本次使用正式P03 v007，G3绿棚在阶顶，与P04阶底平地冲突；应先完成P03承接，再核P03→P04。"
++        ],
++        "challenge_checks": [
++          {
++            "question": "是否把绿棚画在楼梯顶？",
++            "location": "P04 G1/G3/G4",
++            "observation": "上端无绿棚；远左阶梯底连近右绿棚店门，车轮与门前铺面同高。近景的推入转向和邀请呼应。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "本页明示不用推回楼梯。"
++          },
++          {
++            "question": "相同雨棚是否在邻页被明确画作另一个高度？能否用镜头转向解释？",
++            "location": "P03 v007 G3/G4 → P04 v009 G1/G3",
++            "observation": "P03 G3 两人在最下方平地，阶梯连续上升直至绿拱棚玻璃入口的平台，棚与玻璃门不是抽象色块；P03 G4 装满的同车又在同造型门棚的近侧平地。P04 G1 上端是普通巷口，G3 相似绿棚玻璃门明确在下方平路右边，非因换镜位就能把到门前的连续阶梯消掉。可假设两所相似门店，但图文没交代两栋且 P03 G3 将其清楚布置为目的地的视觉线索。",
++            "result": "fail",
++            "severity": "blocking",
++            "reader_impact": "连续翻页时读者会把同一活动中心先读成阶顶、再读成阶底，同一路线互相否定。"
++          },
++          {
++            "question": "阿姨指的是再走原台阶还是侧巷？",
++            "location": "P04 G1–G2",
++            "observation": "G1 未央斜指上街，G2 阿姨手指近乎横向离开向画面纵深升起的阶梯轴，指向右侧巷路；两人还在车旁。不是画出整条坡道。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "分得清来路和可绕行方向。"
++          },
++          {
++            "question": "推车及箱子在交接前后是否跳变，绑绳是否凭空在目标页被处理？",
++            "location": "P03 G4 → P04 G1–G4 → P05 G1/G3",
++            "observation": "深车布配赤棕 X 架，三箱从 P03 已装车到 P04 仍在车内，P05 三箱转到室内桌、车内无箱只见绳；P04 没拍到载货箱底部，不能把未见绳当作丢失。P05 G3 门和阶梯同在后方、人物从平路走出。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "读者可跟上装载、到达、卸货、返程。"
++          },
++          {
++            "question": "动作和衣装有无错人或不可用的握法？",
++            "location": "P04 G1–G4",
++            "observation": "两位学生标志性发型衣装连贯；阿姨坐姿、红袋与豆角延续；姐姐外套/黑裤与下页相符，鞋不完整入镜，不虚报；朋友 G3 两手握把、G4 右手主握；未央从指路转同行，未代推或错持物。可见腕指够完成动作，若按逐根手指验收，遮住处无法核实。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "身份、职责和动作都不产生误读。"
++          },
++          {
++            "question": "逐字、泡序及尾指有没有串话？",
++            "location": "P04 G1–G4",
++            "observation": "台词与规格十句逐字相符（省略号以六点呈现）。G3 两个姐姐泡的尾偏肩/身躯；G4 右泡略高，答话链仍能把左泡先读，两人归属可辨。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "个别尾尖不精准，但无须重读才能分清。"
++          }
++        ],
++        "issues": [
++          {
++            "location": "P03 v007 G3/G4 → P04 v009 G1/G3",
++            "observation": "绿棚入口被画于台阶顶平台与下巷平地两个互相冲突位置；硬伤起于邻页 P03 画面，不将 P04 现有平地空间标为失败。",
++            "reader_impact": "连续翻页时读者会把同一活动中心先读成阶顶、再读成阶底，同一路线互相否定。",
++            "severity": "blocking"
++          }
++        ]
+       },
+       "user_feedback_execution": {
+         "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+@@ -173662,6 +173869,9 @@
+           "width": 1024,
+           "height": 1536
+         }
++      ],
++      "next_action_history": [
++        "按READER-20261201-SEVEN从v007及所列邻页实读，核对搬完后往目的地走，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。"
+       ]
+     },
+     {
+@@ -182810,7 +183020,7 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R04/DS20261126-08-P02/第04轮_保留同版不返修.json"
+         }
+       ],
+-      "next_action": "R01 第 15 次已生成 v015，已用 15/20，本展示方案剩余最多 3 次。即时独立复审读清录音、现场对白与暂停，正式通过次数为 0。按原整轮复审条件继续核对本版。",
++      "next_action": "录音来源、暂停/恢复与七句正文清楚；保留原报告的严格格式判定，现行阅读影响下为非阻断。",
+       "budget_id": "DS20261126-08-P02",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
+       "width": 1024,
+@@ -183331,6 +183541,11 @@
+             "READERIMPACT-MAIN-DS20261126-08-P02-v014-01a22be0-c52a-7070-aff7-03cc1bee7ef7-01"
+           ],
+           "reviewer_model": "Luna Max"
++        },
++        {
++          "outcome": "pending",
++          "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
++          "reason": "新修订交接后待候选实图及独立复核。"
+         }
+       ],
+       "last_dot_submission": {
+@@ -183483,9 +183698,120 @@
+         "issue_id": "READER-20261201-DS20261126-08-P02"
+       },
+       "main_review": {
+-        "outcome": "pending",
+-        "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+-        "reason": "新修订交接后待候选实图及独立复核。"
++        "reviewer": "dot",
++        "workflow_policy": "dot-independent-v1",
++        "reviewer_role": "independent_reviewer",
++        "actual_reader": "later_recording02_1204",
++        "context_mode": "fresh_subagent",
++        "context_id": "/root/later_recording02_1204",
++        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/批次执行索引.json#new_independent_reader_requests",
++        "platform_context_uuid": null,
++        "history_inherited": null,
++        "memory_attached": null,
++        "previous_reviews_visible": null,
++        "kb_used": false,
++        "policy_version": "reader-impact-v1",
++        "decision_basis": "current_image_and_acceptance",
++        "prior_verdict_used_as_evidence": false,
++        "image_id": "DS20261126-08-P02",
++        "image_version": "v015",
++        "image_sha256": "3578a59e4d76252be75fd54653a28a083eeb10fb5f8f906551a46e7225a4f298",
++        "batch_id": "READER-20261201-SEVEN:DS20261126-08-P02",
++        "reviewed_through_round": 4,
++        "review_scope": "full_image",
++        "checked_categories": [
++          "identity_outfit",
++          "anatomy_position",
++          "exact_text",
++          "balloons_reading",
++          "continuity_regression"
++        ],
++        "opened_image": true,
++        "opened_at": "2026-12-04T09:02:29Z",
++        "reviewed_at": "2026-12-04T09:02:48Z",
++        "outcome": "pass",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/DS20261126-08-P02_后置独立原始实读.json",
++        "observations": [
++          "录音来源、暂停/恢复与七句正文清楚；保留原报告的严格格式判定，现行阅读影响下为非阻断。"
++        ],
++        "challenge_checks": [
++          {
++            "question": "能把首句误读成短发朋友当面开口吗？",
++            "location": "G1→G2",
++            "observation": "先看到合唇朋友与有方框+波形+设备连接的文本；只有 G2 女友张口时出现白底圆泡。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "录音内声与现场解释的顺序成立。"
++          },
++          {
++            "question": "G1 细引线能追到耳塞本身，而不仅是线/手机吗？",
++            "location": "G1 方框左上、未央左耳",
++            "observation": "白边折线可追到耳线向耳朵的路径，耳塞近处有遮叠，另有清楚指手机的下尾；不能独立确认细引线恰在耳塞壳上终止。",
++            "result": "uncertain",
++            "severity": "advisory",
++            "reader_impact": "不妨碍理解为录音，但不足以认证该严格空间锚点。"
++          },
++          {
++            "question": "现场同人连续两句能各自按嘴边尾尖规则定位吗？",
++            "location": "G2、G4 第1泡；对照 G3",
++            "observation": "G2/G4 上泡的边缘直接消失于下一泡接面，只有下泡有伸出尾；G3 的两个分尾清晰，排除只是所有气泡尾都太细的情况。",
++            "result": "fail",
++            "severity": "advisory",
++            "reader_impact": "语义仍可从下泡尾和张口推知，但首泡不能独立定位，明确要求未达。"
++          },
++          {
++            "question": "是否一直没有暂停，或者到 P03 仍停？",
++            "location": "G1–G4 手机和 P03 G1",
++            "observation": "G1 双竖线；G2–G4 三角定格同一时码，P03 G1 切回双竖线并出现录音框。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "能读出播放、暂停、恢复播放。"
++          },
++          {
++            "question": "是否漏、错、串七条原文？",
++            "location": "G1–G4",
++            "observation": "七条正文逐字对照 7–13，无可确认字词错漏；破折号、长句内单引号没有读成对白正文的其他字词。音效另排。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "剧情正文可读；气泡归属的形式问题另算。"
++          },
++          {
++            "question": "人物外观换了人或换件吗？",
++            "location": "P01 G2→P02 G3/G4→P03 G1",
++            "observation": "未央脸、发饰、开衫与朋友发型/外套可追；P01 G2 的白领及前襟清楚但无领结，从 P02 下排起出现醒目的大酒红领结并延续至 P03。连续同一课桌录音事件中无佩戴交代。鞋袜不在目标镜头内，不对其作通过声明。",
++            "result": "fail",
++            "severity": "advisory",
++            "reader_impact": "未到误认人物，但同一时段近镜服装明显变化。"
++          },
++          {
++            "question": "P01 文件名是否能逐字从 P02 证明仍是同一条复制件？",
++            "location": "P01 G4 → P02 G2 手机标题",
++            "observation": "P01 G4 长名可见，P02 G2 小字标题明显压短且有 .mp3；P02 单页未指定文字标牌，未凭小像素猜中间字。",
++            "result": "uncertain",
++            "severity": "advisory",
++            "reader_impact": "设备、耳机、文件内容与时码仍足以读为同一录音，不能主张屏幕文件名逐字一致。"
++          }
++        ],
++        "issues": [
++          {
++            "location": "G2及G4各第一泡",
++            "observation": "无独立朝指定说话人嘴边的尾尖；TaskSpec 明确分别规定。",
++            "reader_impact": "录音来源、暂停/恢复与七句正文清楚；保留原报告的严格格式判定，现行阅读影响下为非阻断。",
++            "severity": "advisory"
++          },
++          {
++            "location": "G1",
++            "observation": "耳机及手机来源明确，细引线是否确切终止于耳塞本身不作通过。",
++            "reader_impact": "录音内声与现场解释的顺序成立。",
++            "severity": "advisory"
++          },
++          {
++            "location": "P01 G2→P02 G3/G4→P03 G1",
++            "observation": "同场连续的大酒红领结凭空出现；两人身份仍明晰。",
++            "reader_impact": "未到误认人物，但同一时段近镜服装明显变化。",
++            "severity": "advisory"
++          }
++        ]
+       },
+       "user_feedback_execution": {
+         "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+@@ -183518,7 +183844,10 @@
+           "outcome": "pass",
+           "formal_count_applied": false
+         }
+-      }
++      },
++      "next_action_history": [
++        "R01 第 15 次已生成 v015，已用 15/20，本展示方案剩余最多 3 次。即时独立复审读清录音、现场对白与暂停，正式通过次数为 0。按原整轮复审条件继续核对本版。"
++      ]
+     },
+     {
+       "image_id": "DS20261126-08-P03",
+@@ -199439,7 +199768,7 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-08-P10/第05轮_保留同版不返修.json"
+         }
+       ],
+-      "next_action": "按READER-20261201-SEVEN从v007及所列邻页实读，核对群聊收尾，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。",
++      "next_action": "G2正文「三扇」不是规定的「三扁」，关键笑点不合；G3早餐针织层内新增白翻领及红领结。保留当前基础页及旧审核，待合法承接修正。",
+       "budget_id": "DS20261126-08-P10",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
+       "budget_scope": "image",
+@@ -199993,6 +200322,11 @@
+           "main_review_epoch": 0,
+           "issue_ids": [],
+           "reviewer_model": "Luna Max"
++        },
++        {
++          "outcome": "pending",
++          "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
++          "reason": "新修订交接后待候选实图及独立复核。"
+         }
+       ],
+       "policy_reassessment_history": [
+@@ -200068,9 +200402,98 @@
+         "issue_id": "READER-20261201-DS20261126-08-P10"
+       },
+       "main_review": {
+-        "outcome": "pending",
+-        "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+-        "reason": "新修订交接后待候选实图及独立复核。"
++        "reviewer": "dot",
++        "workflow_policy": "dot-independent-v1",
++        "reviewer_role": "independent_reviewer",
++        "actual_reader": "later_recording10_1204",
++        "context_mode": "fresh_subagent",
++        "context_id": "/root/later_recording10_1204",
++        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/批次执行索引.json#new_independent_reader_requests",
++        "platform_context_uuid": null,
++        "history_inherited": null,
++        "memory_attached": true,
++        "previous_reviews_visible": null,
++        "kb_used": false,
++        "policy_version": "reader-impact-v1",
++        "decision_basis": "current_image_and_acceptance",
++        "prior_verdict_used_as_evidence": false,
++        "image_id": "DS20261126-08-P10",
++        "image_version": "v009",
++        "image_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++        "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
++        "reviewed_through_round": 5,
++        "review_scope": "full_image",
++        "checked_categories": [
++          "identity_outfit",
++          "anatomy_position",
++          "exact_text",
++          "balloons_reading",
++          "continuity_regression"
++        ],
++        "opened_image": true,
++        "opened_at": "2026-12-04T09:02:30.342Z",
++        "reviewed_at": "2026-12-04T09:03:01.259Z",
++        "outcome": "fail",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/DS20261126-08-P10_后置独立原始实读.json",
++        "observations": [
++          "G2正文「三扇」不是规定的「三扁」，关键笑点不合；G3早餐针织层内新增白翻领及红领结。保留当前基础页及旧审核，待合法承接修正。"
++        ],
++        "challenge_checks": [
++          {
++            "question": "错字是否真为三扁，而非形近字？",
++            "location": "G2 右栏原消息第2行",
++            "observation": "可见三扇：目标字下半呈两个羽部，并非扁的册形。后接逗号及其余台词正确。",
++            "result": "fail",
++            "severity": "blocking",
++            "reader_impact": "最后一页核心错字笑点与剧本字形不同；读者读到的是三扇。"
++          },
++          {
++            "question": "是否误读为在现场说，或真发送两次？",
++            "location": "G1–G3",
++            "observation": "屏框、系统栏、二人群、左右头像和输入条包住所有对白；G2是G1同一会话特写，起首在G1后段由贴边拇指形成遮挡叙事；G3没有第二套对白。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "能跟上发送者及阅读顺序；G1拇指贴消息尾边，后半不可见，视觉遮挡略紧。"
++          },
++          {
++            "question": "朋友有无无交代地穿过玻璃轨，或对视时回到另一侧？",
++            "location": "P09 G1/G2；P10 G1/G4",
++            "observation": "P09朋友在阳台紫花盆旁；P10 G1和G4可用同款盆花、室外铺砖、室内木地/木桌及轨线定位。G4 未央在内，朋友在外，没有换边证据。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "收尾的隔门笑可读。"
++          },
++          {
++            "question": "早餐衣装有无在同一动作中变成校服式搭配？",
++            "location": "P09 G1/G3/G4 与 P10 G3",
++            "observation": "P09同一次早餐，米色居家针织内缘是浅色圆领；P10 G3明显白翻领及红蝴蝶结。没有换衣时间跳跃。",
++            "result": "fail",
++            "severity": "blocking",
++            "reader_impact": "不至误认角色，但把连续居家早餐画成校服式混搭。下装/袜鞋被遮，不臆测。"
++          },
++          {
++            "question": "动作和道具会不会把结尾读成仍在发送？",
++            "location": "G3–G4",
++            "observation": "G3手机放桌，包子离嘴；G4手机黑屏，咬过包子见于桌前，无对白。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "消息结束并转入无声交流。"
++          }
++        ],
++        "issues": [
++          {
++            "location": "G2",
++            "observation": "三扇≠三扁，关键错字不符。",
++            "reader_impact": "最后一页核心错字笑点与剧本字形不同；读者读到的是三扇。",
++            "severity": "blocking"
++          },
++          {
++            "location": "G3",
++            "observation": "居家浅色圆领在连续早餐镜头变成白翻领及红领结。",
++            "reader_impact": "能跟上发送者及阅读顺序；G1拇指贴消息尾边，后半不可见，视觉遮挡略紧。",
++            "severity": "blocking"
++          }
++        ]
+       },
+       "user_feedback_execution": {
+         "source": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+@@ -200141,6 +200564,9 @@
+           "width": 1024,
+           "height": 1536
+         }
++      ],
++      "next_action_history": [
++        "按READER-20261201-SEVEN从v007及所列邻页实读，核对群聊收尾，依修订分镜与拟发全文定向返修。图位已用7/20，本展示方案剩余最多5次。"
+       ]
+     },
+     {
+@@ -374610,6 +375036,25 @@
+       "status": "open",
+       "resolutions": {},
+       "prompt_problem_key": "balloons_reading:G4-39-before-40"
++    },
++    {
++      "issue_id": "DOT-1204-DS20261126-08-P10-EXACT-01",
++      "image_ids": [
++        "DS20261126-08-P10"
++      ],
++      "story_id": "DS20261126-08",
++      "source": "independent_later_review",
++      "policy_version": "reader-impact-v1",
++      "severity": "blocking",
++      "version": "v009",
++      "verified_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++      "location": "G2 右侧原消息第2行",
++      "observation": "独立实读看见「三扇」，TaskSpec 及 DS 要求「三扁」。原字下部羽形。",
++      "reader_impact": "「三扁」是三遍打错的指定笑点；接到不同字形会失去原故事的揭晓。",
++      "first_read_question": "拇指移开后，原消息是否逐字呈现「三扁」？",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261204_Dot全批逐项实跑/DS20261126-08-P10_后置独立原始实读.json",
++      "status": "open",
++      "prompt_problem_key": "exact_text:G2原消息指定错字:1"
+     }
+   ],
+   "handoffs": [
