@@ -1267,7 +1267,10 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
     if not isinstance(rounds, list) or not rounds or any(not isinstance(r, dict) for r in rounds):
         return errors + ["先用 plan 核对全批并登记本轮范围"], result
     wave = rounds[-1]
-    if wave.get("closed_at") and step != "submit":
+    deferred_publication = work_order is not None and "deferred_publication" in wave
+    # The worker runs the whole-round review check before submit when atomically appending a closed round.
+    if wave.get("closed_at") and step != "submit" and not (
+            deferred_publication and step == "review" and requested_image is None):
         return errors + ["该轮已收尾，用 plan 核对下一轮范围"], result
     rid, members = wave.get("round_id"), wave.get("members")
     opened = review_time(wave.get("opened_at"))
@@ -1277,13 +1280,13 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
     if prior and not recovered_images and (
             not review_time(prior.get("closed_at")) or review_time(prior["closed_at"]) > opened):
         errors.append("上一整轮尚未收尾")
-    if work_order and "deferred_publication" in wave:
+    if deferred_publication:
         sources = wave["deferred_publication"]["sources"]
         if requested_image and requested_image not in sources:
             errors.append("该图不属于此补充暂存轮")
-        errors.extend(deferred_publication_gate(data, orders[work_order], wave, images, root))
         result["deferred_publication_sources"] = sources
-        if not errors:
+        errors.extend(deferred_publication_gate(data, orders[work_order], wave, images, root))
+        if not errors and step == "submit":
             result["submit_image_ids"] = sorted(sources)
             result["already_tracked_image_ids"] = sorted(published_pixels.intersection(sources))
         return errors, result

@@ -1191,6 +1191,8 @@ class GateTests(unittest.TestCase):
                           release_eligible=True)
         manifest.write_text(json.dumps(self.data))
         git("add", "--", manifest.relative_to(self.root))
+        self.assertEqual(self.order_gate("review")[0], [])
+        self.assertTrue(self.order_gate("review", "page")[0])
         self.assertEqual(self.order_gate("submit")[1]["submit_image_ids"], ["page"])
         self.assertTrue(gate.staged_gate(self.data, self.root, work_order="reader"))
         git("add", "--", target.relative_to(self.root))
