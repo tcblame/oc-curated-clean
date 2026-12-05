@@ -1,0 +1,64 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 1209c982e2d92f2c8b6f26159568f6a2783efdbf..511717c4b946e19d20b32bbab81dd3328cbf82cd 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -4582,6 +4582,32 @@
+                   }
+                 },
+                 "closed_at": "2026-12-05T17:18:17.489Z"
++              },
++              {
++                "round_id": "READER-20261201-SEVEN-R25",
++                "opened_at": "2026-12-05T17:20:14.428Z",
++                "members": {
++                  "DS20261126-05-P05": {
++                    "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05:20261206E",
++                    "round": 3,
++                    "image_version": "v029",
++                    "image_sha256": "d784fd937ae4731886ec1518441f65ef0c5ae9e69b27e0e56eb7432081473bfe"
++                  }
++                },
++                "blocked": {
++                  "DS20261126-06-P08": {
++                    "reason": "v010已定位跨页疑点，当前原第6槽有历史PASS而无合规新返修入口；不发图。",
++                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/R11封账后_定向证据_20261203/原第6槽续接试算_未开轮.json",
++                    "blocked_at": "2026-12-03T17:15:11.888Z",
++                    "resume_when": "真实手续支持同版新发现和可执行修复时按最小范围恢复。"
++                  },
++                  "DS20261126-10-P03": {
++                    "reason": "v010已定位跨页疑点，当前原第6槽有历史PASS而无合规新返修入口；不发图。",
++                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/R11封账后_定向证据_20261203/原第6槽续接试算_未开轮.json",
++                    "blocked_at": "2026-12-03T17:15:11.888Z",
++                    "resume_when": "真实手续支持同版新发现和可执行修复时按最小范围恢复。"
++                  }
++                }
+               }
+             ]
+           }
+@@ -147852,9 +147878,25 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R24/DS20261126-05-P05/第02轮_v029_同版确认处置.json",
+           "reason": "仅本轮输入的正式逐格审读未报blocking，先保留同版确认，不发图；即时异议和果袋来源问题仍留原记录，不判整页放行。",
+           "addressed_issue_ids": []
++        },
++        {
++          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05:20261206E",
++          "batch_round_id": "READER-20261201-SEVEN-R25",
++          "round": 3,
++          "image_id": "DS20261126-05-P05",
++          "action": "no_repair_needed",
++          "input_version": "v029",
++          "input_sha256": "d784fd937ae4731886ec1518441f65ef0c5ae9e69b27e0e56eb7432081473bfe",
++          "output_version": "v029",
++          "output_sha256": "d784fd937ae4731886ec1518441f65ef0c5ae9e69b27e0e56eb7432081473bfe",
++          "completed_at": "2026-12-05T17:20:14.428Z",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R24/DS20261126-05-P05/第03轮_v029_同版正式独立确认.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R25/DS20261126-05-P05/第03轮_v029_同版确认处置.json",
++          "reason": "R24 正式完整无阻断，只继续同版确认，不动像素，不关闭跨页果源。",
++          "addressed_issue_ids": []
+         }
+       ],
+-      "next_action": "R24 v029正式同版确认 pass，无新增模型，29/40。正式累计 2/3；跨页果源仍未核实，不提前放行。",
++      "next_action": "R25 冻结 v029 同版；前两次正式通过，有独立复核待做；不标果源已解决，不开模型第30次。",
+       "budget_id": "DS20261126-05-P05",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
+       "budget_scope": "image",
