@@ -35737,6 +35737,190 @@
           "prior_verdict_used_as_evidence": false,
           "focus": "anatomy_position",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_0243原批实跑/W08_P08_v014_完整首读回执.json"
+        },
+        {
+          "image_id": "DS20261126-01-P08",
+          "image_version": "v017",
+          "image_sha256": "17b3244a34563f966ce0150c4a67553c7d163d87a48a7247e96d953be2231126",
+          "round": 2,
+          "batch_id": "DS20261126-01-P08-PRESENTATION-20261201A",
+          "batch_round_id": "WEIYANG-20261126-W08",
+          "review_phase": "batch_rereview",
+          "policy_version": "reader-impact-v1",
+          "outcome": "fail",
+          "reviewer": "/root/needle_w08_p08_v017_formal_0343",
+          "actual_reader": "/root/needle_w08_p08_v017_formal_0343",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/needle_w08_p08_v017_formal_0343",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_W08_P08承接/P08_v017_正式独立复审.json#creation",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "opened_image": true,
+          "opened_at": "2026-12-05T19:43:50.575159452Z",
+          "open_after_utc": "2026-12-05T19:43:51.118482972Z",
+          "reviewed_at": "2026-12-05T19:44:45.831163Z",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": {
+            "G1": "左未央右周荞，沿同一砖墙，互看带笑；左臂夹白衬衫，右手拎纸袋提绳而非握纸袋下端；周荞放松垂臂。人物身份、衣装对照吻合。左胸上方对白尾3偏肩/上臂但仍只能指未央。",
+            "G2": "未央在左，右手从画面左袖和腕连出按入折衬衫，左手从画面右袖连出拉住深色包口；周荞在右看她、衣装同前。未另持手机、纸袋或红薯；手机口袋在此裁切下不可确认已有手机，但不出现相反动作；未央视线更像落向包口而非明确看周荞头发。",
+            "G3": "周荞左边往窄巷迈步回眸，呈背转姿势，靠画面右的右手挥，左手下垂；未央右侧站立背深包，两臂自然鞋袜全见。格裙与校裤辨别清楚；鞋袜与参照主体一致，黑鞋画得略厚。尾3上指向周荞右侧背/上臂附近而非头旁；尾4明显上指未央大腿，远离头，仍可辨各自归属。",
+            "G4": "只有未央且无字：画面左侧右手及右前臂捏袖口，画面右侧左手及左前臂扶包，分别连回各自肩膀、不交叉；手机仅露外袋一角，没人摸手机；折衬衫是从包内露出的袖部，扣子清楚，边缝有细暗线，未能独立指认证作修补的密实短针脚。表情安静且目光向下，背景回家小路虚化。"
+          },
+          "challenge_checks": [
+            {
+              "location": "G1",
+              "question": "右手是否握纸袋下端？",
+              "observation": "手抓提绳，纸袋垂在下方",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "纸袋与持有人明确；是动作细节偏差。"
+            },
+            {
+              "location": "G1/G2/G3",
+              "question": "对白逐字及格内读序？",
+              "observation": "10条对白逐字和标点可读，格内先左上再右上（略低），其后顺次向下；G2中间左向第三泡仍低于前两泡。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "无需猜漏字或颠倒长对白次序。"
+            },
+            {
+              "location": "G1.3/G3.3/G3.4",
+              "question": "尾尖是否落在剧本指定的可见头旁？",
+              "observation": "G1.3朝未央肩/上臂；G3.3朝周荞背/上臂区域；G3.4朝未央大腿。尤以G3.4明确违反头旁规定。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "严格门禁阻断；读者仍可由朝向与位置确认说话人，未发现实际归属歧义。",
+              "issue_id": "W08-DS20261126-01-P08-V017-BALLOON-ENDPOINT"
+            },
+            {
+              "location": "G2",
+              "question": "两个动作是否可追溯到未央本人两胳膊且左右正确？",
+              "observation": "画左右手按衬衫、画右左手固定包口，两袖、腕可分别回溯；未多画手机或纸袋手。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "无第三手，入包动作单一可读。"
+            },
+            {
+              "location": "G2",
+              "question": "是否明确看周荞头发而非包？",
+              "observation": "未央头脸微侧但瞳线向下，未明确落在周荞头发；周荞的视线向左下。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "动作和打趣对白不受影响。"
+            },
+            {
+              "location": "G3",
+              "question": "岔路、挥手侧别与鞋袜是否成立？",
+              "observation": "周荞向左迈步回头挥右手，未央站右、包已上背；四只鞋及短袜都可见。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "分路与人物动作均可独立阅读。"
+            },
+            {
+              "location": "G4",
+              "question": "末格是否仅见两只手分别捏、扶，手机静止？",
+              "observation": "右手捏袖口、左手扶边，各自连肩；手机在包外袋露一角，没被碰。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "没有误判成看手机或装手机的第二动作。"
+            },
+            {
+              "location": "G4",
+              "question": "密实短针脚能否与普通袖口线区分？",
+              "observation": "扣面清楚，袖口附近可见细暗缝线，但只能确认有缝线，不能确认独立清晰的密实短针脚。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "看得懂是在看补好的扣子，针脚的回收力度偏弱。"
+            },
+            {
+              "location": "G1–G4/P07→P08",
+              "question": "同场衣装与服装参照是否吻合；相邻页有无差别？",
+              "observation": "本页未央四格均为藏蓝翻领，G3明确为直筒裤白袜黑鞋；周荞三次出现皆紫灰波波头及深蓝外套格裙。P07末格未央是拉链运动校服并有浅条；P08第一格改翻领金扣校服，无换装交代。P07两人手中各有红薯，P08进入沿墙步行、未央右手出现纸袋而周荞空手，可以读为离摊后已收拢，无法从纸袋外面证实内容。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "存在跨页换装跳差；不以冻结邻页作本页服装标准。衬衫、回话、袜子及末格扣子主因果连续。",
+              "issue_id": "W08-DS20261126-01-P08-V014-OUTFIT-CONTINUITY"
+            }
+          ],
+          "issues": [
+            {
+              "location": "G1",
+              "question": "右手是否握纸袋下端？",
+              "observation": "手抓提绳，纸袋垂在下方",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "纸袋与持有人明确；是动作细节偏差。"
+            },
+            {
+              "location": "G1.3/G3.3/G3.4",
+              "question": "尾尖是否落在剧本指定的可见头旁？",
+              "observation": "G1.3朝未央肩/上臂；G3.3朝周荞背/上臂区域；G3.4朝未央大腿。尤以G3.4明确违反头旁规定。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "严格门禁阻断；读者仍可由朝向与位置确认说话人，未发现实际归属歧义。",
+              "issue_id": "W08-DS20261126-01-P08-V017-BALLOON-ENDPOINT"
+            },
+            {
+              "location": "G2",
+              "question": "是否明确看周荞头发而非包？",
+              "observation": "未央头脸微侧但瞳线向下，未明确落在周荞头发；周荞的视线向左下。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "动作和打趣对白不受影响。"
+            },
+            {
+              "location": "G4",
+              "question": "密实短针脚能否与普通袖口线区分？",
+              "observation": "扣面清楚，袖口附近可见细暗缝线，但只能确认有缝线，不能确认独立清晰的密实短针脚。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "看得懂是在看补好的扣子，针脚的回收力度偏弱。"
+            },
+            {
+              "location": "G1–G4/P07→P08",
+              "question": "同场衣装与服装参照是否吻合；相邻页有无差别？",
+              "observation": "本页未央四格均为藏蓝翻领，G3明确为直筒裤白袜黑鞋；周荞三次出现皆紫灰波波头及深蓝外套格裙。P07末格未央是拉链运动校服并有浅条；P08第一格改翻领金扣校服，无换装交代。P07两人手中各有红薯，P08进入沿墙步行、未央右手出现纸袋而周荞空手，可以读为离摊后已收拢，无法从纸袋外面证实内容。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "存在跨页换装跳差；不以冻结邻页作本页服装标准。衬衫、回话、袜子及末格扣子主因果连续。",
+              "issue_id": "W08-DS20261126-01-P08-V014-OUTFIT-CONTINUITY"
+            }
+          ],
+          "issue_ids": [
+            "W08-DS20261126-01-P08-V017-BALLOON-ENDPOINT",
+            "W08-DS20261126-01-P08-V014-OUTFIT-CONTINUITY"
+          ],
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "focus": "balloons_reading",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_W08_P08承接/P08_v017_正式独立复审_问题键对账.json",
+          "prompt_issue_results": {
+            "USER-20261201-DS20261126-01-P08-HAND": {
+              "location": "G2/G4",
+              "observation": "画左右手按衬衫、画右左手固定包口，两袖、腕可分别回溯；未多画手机或纸袋手。；右手捏袖口、左手扶边，各自连肩；手机在包外袋露一角，没被碰。",
+              "result": "resolved"
+            },
+            "W08-DS20261126-01-P08-V014-G2-HAND": {
+              "location": "G2",
+              "observation": "画左右手按衬衫、画右左手固定包口，两袖、腕可分别回溯；未多画手机或纸袋手。",
+              "result": "resolved"
+            },
+            "W08-DS20261126-01-P08-V014-OUTFIT-CONTINUITY": {
+              "location": "G1–G4/P07→P08",
+              "observation": "本页未央四格均为藏蓝翻领，G3明确为直筒裤白袜黑鞋；周荞三次出现皆紫灰波波头及深蓝外套格裙。P07末格未央是拉链运动校服并有浅条；P08第一格改翻领金扣校服，无换装交代。P07两人手中各有红薯，P08进入沿墙步行、未央右手出现纸袋而周荞空手，可以读为离摊后已收拢，无法从纸袋外面证实内容。",
+              "result": "still_present"
+            }
+          }
         }
       ],
       "dot_repairs": [
@@ -36119,7 +36303,7 @@
           "budget_id": "DS20261126-01-P08"
         }
       ],
-      "next_action": "累计 17/20；v017 即时独立未过，已读清衣袖检查和双手。等 W08 独立正式整轮复审；前页服装连续性不能通过重画 P08 来掩盖。",
+      "next_action": "v017 双手、袖口、外袋手机及十条对白已双独立确认；正式未过：第1与第3格泡尾3处不落头旁。跨页衣装先处理P07；即时判阻断、正式列建议，分开保留。累计17/20；未入库、不续发第18次，等待原 W08 收尾与可核图位续接。",
       "budget_id": "DS20261126-01-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v003",
@@ -36821,6 +37005,12 @@
           "outcome": "fail",
           "opened_at": "2026-12-05T19:42:26.444539943Z",
           "reviewed_at": "2026-12-05T19:43:33.346989Z"
+        },
+        "formal_rereview": {
+          "path": "OC_Twilight_Observer/04_制作/日志/20261206_W08_P08承接/P08_v017_正式独立复审_问题键对账.json",
+          "actual_reader": "/root/needle_w08_p08_v017_formal_0343",
+          "outcome": "fail",
+          "reviewed_at": "2026-12-05T19:44:45.831163Z"
         }
       }
     },
@@ -380339,6 +380529,25 @@
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_0243原批实跑/W08_P08_v014_完整首读回执.json",
       "status": "open",
       "prompt_problem_key": "W08-DS20261126-01-P08-V014-OUTFIT-CONTINUITY"
+    },
+    {
+      "issue_id": "W08-DS20261126-01-P08-V017-BALLOON-ENDPOINT",
+      "image_ids": [
+        "DS20261126-01-P08"
+      ],
+      "story_id": "DS20261126-01",
+      "source": "formal_rereview",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "version": "v017",
+      "verified_sha256": "17b3244a34563f966ce0150c4a67553c7d163d87a48a7247e96d953be2231126",
+      "severity": "blocking",
+      "location": "G1.3/G3.3/G3.4",
+      "observation": "G1.3朝未央肩/上臂；G3.3朝周荞背/上臂区域；G3.4朝未央大腿。尤以G3.4明确违反头旁规定。",
+      "reader_impact": "严格门禁阻断；读者仍可由朝向与位置确认说话人，未发现实际归属歧义。",
+      "first_read_question": "尾尖是否落在剧本指定的可见头旁？",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_W08_P08承接/P08_v017_正式独立复审.json",
+      "prompt_problem_key": "W08-P08-TAIL-ENDPOINT-HEAD"
     }
   ],
   "handoffs": [
