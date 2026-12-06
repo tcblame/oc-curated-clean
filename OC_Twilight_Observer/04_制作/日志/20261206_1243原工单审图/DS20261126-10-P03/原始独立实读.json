@@ -1,0 +1,197 @@
+{
+  "round": "READER-20261201-SEVEN-R26",
+  "slot": 6,
+  "page": "DS20261126-10-P03",
+  "version": "v010",
+  "reviewer": "/root/map_p03_frozen_read",
+  "opened_at": "2026-12-06T04:42:50.638Z",
+  "reviewed_at": "2026-12-06T04:43:31Z",
+  "standard": "reader-impact-v1",
+  "result": "fail",
+  "scope": "target.png 1024×1536 RGB，通读整图四格、全部五个维度；prev/next 仅用于穿页连续性",
+  "initial_context_visibility": {
+    "forked_context": true,
+    "automatic_environment_memory": "visible at startup; prior map information was not used as evidence",
+    "prior_chat_accessed": false,
+    "memory_tools_or_files_accessed": false,
+    "historical_reports_accessed": false,
+    "other_tasks_or_generation_prompts_accessed": false,
+    "kb_hints": "none",
+    "standalone_identity_reference_opened": false
+  },
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "minimum_inputs": [
+    {
+      "file": "acceptance.json",
+      "sha256": "05da050006ecc1c5ca4247d3560b817d6b0eb66815731210d8c338c3d650e024",
+      "bytes": 17199
+    },
+    {
+      "file": "target.png",
+      "bytes": 2910209,
+      "sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
+      "git_blob": "6b1bc2c234df446d6f0d8adea1e90fa5a91c6590",
+      "opened_using": "view_image",
+      "open_started_at": "2026-12-06T04:42:50.268Z",
+      "open_returned_at": "2026-12-06T04:42:50.638Z",
+      "open_receipt": "functions.exec displayed whole 1024×1536 target image; no standalone view_image event ID was exposed"
+    },
+    {
+      "file": "prev.png",
+      "role": "P02 v015 continuity only",
+      "bytes": 2959789,
+      "sha256": "4fe852878eb301a2cde9b30c3ecd63c87e44ec850cfb431c17dc0e283e90f53b",
+      "git_blob": "70a2bfb3dd96d60790c7be6073bab470bd5dac32",
+      "opened_using": "view_image",
+      "open_started_at": "2026-12-06T04:42:52.282Z",
+      "open_returned_at": "2026-12-06T04:42:52.704Z"
+    },
+    {
+      "file": "next.png",
+      "role": "P04 v009 continuity only",
+      "bytes": 2778658,
+      "sha256": "5e787c15a5cb3c132c0abb2dfe75a4529b14f57800827ffc1513014787ef2cd3",
+      "git_blob": "dcca675fe61fd5ca1a54527392f21cec5ede2b56",
+      "opened_using": "view_image",
+      "open_started_at": "2026-12-06T04:42:54.471Z",
+      "open_returned_at": "2026-12-06T04:42:54.808Z"
+    }
+  ],
+  "five_categories": {
+    "identity_outfit": {
+      "result": "pass",
+      "observation": "未央黑高马尾黄星、开衫、浅灰运动裤；朋友灰紫波波头、紫色运动外套、深裤；可见白袜深色低帮鞋。与两邻页可辨角色一致。"
+    },
+    "anatomy_position": {
+      "result": "pass",
+      "observation": "两趟上下方向可辨，手托箱、手拎车、拍箱角及手机取景各自可辨；未发现额外肢体、根本失衡或上下楼人物互换。"
+    },
+    "exact_text": {
+      "result": "pass",
+      "observation": "5句原标点读得出，未见多余文字或页码。"
+    },
+    "balloons_reading": {
+      "result": "pass",
+      "observation": "G1依上下读；G4右上→左中→右下，W/F/W。右上、右下泡尾不都精确触嘴，但右侧唯一说话者是未央，左泡明显归短发朋友；无读者层面误归。"
+    },
+    "continuity_regression": {
+      "result": "fail",
+      "observation": "地理和两趟三箱叙事成立；但G2完整阶面远超相邻验收定义的同一段七八级，且G1/G3的侧面镜头同样加强长梯印象。"
+    }
+  },
+  "panels": [
+    {
+      "panel": 1,
+      "coordinates_xyxy": [
+        7,
+        5,
+        508,
+        764
+      ],
+      "identity_outfit": "左下紫衣短发，右上米衣星饰马尾，浅灰裤；白袜深鞋可见",
+      "anatomy_position": "二人托箱于箱底，朋友在较低处回头，未央高处落前脚并向下看；透视下不宜以鞋尖落差硬判精确间距",
+      "exact_text": [
+        "别晃。",
+        "没晃，底软。"
+      ],
+      "balloons_reading": "左上长尾到短发头顶；右泡尾到未央脸侧，左上先读",
+      "continuity_regression": "第一趟两箱，与P02末格一致；侧墙无绿棚，箱三及小车未入画"
+    },
+    {
+      "panel": 2,
+      "coordinates_xyxy": [
+        519,
+        5,
+        1016,
+        764
+      ],
+      "identity_outfit": "从背后仍能凭发型、星饰及外套、裤色分辨；白袜及深灰低帮一致",
+      "anatomy_position": "空手背向镜头迈向高处；两箱在近处平地；顶平台一箱与已展开的空车并列，箱不在车内",
+      "exact_text": [],
+      "balloons_reading": "无泡",
+      "continuity_regression": "两箱+顶平台第三箱=三；上端无绿棚；该正视全梯约14–15级，而不是七八级"
+    },
+    {
+      "panel": 3,
+      "coordinates_xyxy": [
+        7,
+        773,
+        508,
+        1530
+      ],
+      "identity_outfit": "左前未央与右后紫衣朋友同上一趟",
+      "anatomy_position": "未央两手托末箱先下；短发朋友仅一手握合拢小车顶把，车竖直、空载，车轮贴近踏步边缘但画面未明确显示滚下；下边两箱仍平放",
+      "exact_text": [],
+      "balloons_reading": "无泡",
+      "continuity_regression": "前置两箱+末箱，折车未载货；侧面长踏步及灰墙与前格对应"
+    },
+    {
+      "panel": 4,
+      "coordinates_xyxy": [
+        519,
+        773,
+        1016,
+        1530
+      ],
+      "identity_outfit": "短发紫衣蹲在小车左侧；未央右前景只见侧面星饰、发束和开衫，制服辨识无冲突",
+      "anatomy_position": "左侧拍纸箱有动作线；右侧手持手机向左后方拍台阶，屏幕显示阶面；展开小车的轮落在下巷平地",
+      "exact_text": [
+        "我要给导航打差评。",
+        "有用吗？",
+        "没用，解气。"
+      ],
+      "balloons_reading": "右上先，左中次，右下末；左尾归短发，两个右尾指向未央侧，没出现两人互换",
+      "continuity_regression": "3箱复装。左阶梯与右侧平巷分轴，绿棚小檐在右侧巷路的消失方向，不在阶梯上端；接上P04下端的三箱小车和到门口的平路"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "G2是七八级，只因阳光影缝或平台被误计为额外级数吗？",
+      "position": "G2右上，墙边踏步前缘与相邻暗立面从y≈217至约618（全图像素）",
+      "observation": "在人物之外的梯面窄条跟踪横向亮唇并配对暗立面；前缘约 y=217、229、244、260、279、301、325、350、377、406、438、472、509、547、585。上平台接缝是否计入可使结果差一级，底部y≈618是台阶接平地的底线，不另计。保守14–15，明显不可能落在7–8。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "本篇的决定性障碍是这段台阶，整幅反望和双人攀爬给读者的是近两倍长的楼梯；不是某一条不影响读法的装饰误差。"
+    },
+    {
+      "question": "绿棚会不会被读为在楼梯顶端，导致P04路线反向？",
+      "position": "G2上端墙和平台、G3侧视、G4左梯/右巷；P02 G1/G4、P04 G1–G3",
+      "observation": "G2顶部只有平地、车箱和灰墙；G3无绿棚；G4绿棚在右侧平巷远端，左阶不通门。P02角色向下去棚方向；P04先在下端仰问上端，再于绿棚门口平路到达，远处楼梯在反方向。",
+      "result": "pass",
+      "severity": "none"
+    },
+    {
+      "question": "两趟的第三箱或车会不会在阶上凭空消失、滚动或换手？",
+      "position": "G1双箱、G2顶端、G3右手车把及左下箱、G4车内",
+      "observation": "两箱第一趟；G2两箱留在下端、远处一箱和空车都存在；G3一箱与折车由两人各带，G4三箱入展开车。G2箱摆在车旁而非车内，是不损害两趟计数的小差异；G3轮贴近台阶，但整体为拎折车读法。",
+      "result": "pass",
+      "severity": "advisory"
+    },
+    {
+      "question": "G4第1及第3句会不会因画面左右关系被归给朋友或换序？",
+      "position": "G4三枚泡及二人头部",
+      "observation": "右上首句最高，左泡问答居中，右下末句；左泡尾向左方短发，首尾右向落到右部未央一侧而未精确触嘴。形状及语义均能消歧。",
+      "result": "pass",
+      "severity": "advisory"
+    }
+  ],
+  "blocking": [
+    {
+      "category": "continuity_regression",
+      "panel": 2,
+      "issue": "反望的同一段台阶肉眼可数约14–15级，验收基线为七八级。"
+    }
+  ],
+  "advisory": [
+    {
+      "panel": 2,
+      "issue": "第三箱放在顶平台车边，不是在车里，但读得出三箱守恒和两趟。"
+    },
+    {
+      "panel": 4,
+      "issue": "右泡尾尖离未央嘴边有一段，未造成说错人或错序。"
+    }
+  ],
+  "repair_minimum": "优先调整G2完整台阶的踏步密度与视差至七八级，并以同一物理台阶段复查G1/G3及两邻页，不动已读通的右巷绿棚、三箱与台词。"
+}

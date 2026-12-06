@@ -1,0 +1,130 @@
+{
+  "image_id": "DS20261126-08-P10",
+  "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
+  "batch_round_id": "READER-20261201-SEVEN-R26",
+  "round": 6,
+  "review_phase": "deferred_replacement",
+  "image_version": "v009",
+  "image_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
+  "opened_image": true,
+  "opened_at": "2026-12-06T04:42:55.198Z",
+  "reviewed_at": "2026-12-06T04:43:19.457Z",
+  "reviewer": "dot",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/record_p10_frozen_read",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/record_p10_frozen_read",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-08-P10/调用与输入登记.json",
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": "G1",
+      "location": "左上",
+      "identity_outfit": "黑长马尾金星配米白针织，与阳台灰紫短发浅蓝卫衣、灰裤白鞋可区分",
+      "anatomy_position": "未央近处一手托已咬肉包、一手握手机，拇指盖上边消息后段；朋友蹲在盆栽旁使用另一部手机",
+      "exact_text": "右上‘昨天那段我听了’，左下‘你先把嘴里的包子咽了再打字。’",
+      "balloons_reading": "全在手机玻璃内，右列星饰头像在上、左列短发头像在下；无漫画气泡",
+      "continuity_regression": "木桌、包子豆浆、玻璃轨道、花盆和衣外层承接P09"
+    },
+    {
+      "panel": "G2",
+      "location": "右上",
+      "identity_outfit": "未央星饰和米白袖口一致；短发朋友由左侧头像标示",
+      "anatomy_position": "双手握手机两侧、原先遮字的拇指离开文字",
+      "exact_text": "右栏实读‘昨天那段我听了三扇，真挺好，你以后少端着点。’，不符‘三扁’；左栏仍是‘你先把嘴里的包子咽了再打字。’",
+      "balloons_reading": "未央右上同一消息连续三行，短发朋友左下，字未溢出玻璃",
+      "continuity_regression": "承接G1同类暖金边框、二人群页头、08:42及两头像，右栏原消息展开"
+    },
+    {
+      "panel": "G3",
+      "location": "左下",
+      "identity_outfit": "未央星饰与马尾清楚；米白开衫内露出白尖领和红蝴蝶结",
+      "anatomy_position": "未央双手持肉包离嘴，手机平放桌面，豆浆和盘在侧",
+      "exact_text": "右上‘生活感。’，左下‘滚。’可读",
+      "balloons_reading": "右上未央头像、左下朋友头像，两个消息块同一屏，先右后左",
+      "continuity_regression": "桌上二人群手机、早餐和窗光承接；领口与P09不一致"
+    },
+    {
+      "panel": "G4",
+      "location": "右下",
+      "identity_outfit": "未央星饰/黑马尾和朋友灰紫短发不混；未央侧领亦露尖领；朋友服饰继续浅蓝、灰色",
+      "anatomy_position": "未央支下巴、朋友蹲桌外阳台侧托腮，隔门对望微笑；手部未见阻断性异常",
+      "exact_text": "无字、屏已暗",
+      "balloons_reading": "无气泡/消息外浮",
+      "continuity_regression": "同一轨道隔开餐桌和阳台，花盆落稳，仍有豆浆和咬开的肉包，安静收尾成立"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否实际写‘三扁’，以及在正确一条消息中？",
+      "location": "P10 G2 右栏第一条第二行开头",
+      "observation": "所见下部呈羽式的‘扇’，直接读为‘三扇’，不是目标‘三扁’；整条原消息位置和后续夸奖正确。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "指定错词「三扁」本身是回看消息时揭晓的笑点，不是「三扇」。",
+      "issue_id": "DOT-1204-DS20261126-08-P10-EXACT-01"
+    },
+    {
+      "question": "是否还有聊天串人或读序颠倒？",
+      "location": "P10 G1–G3 各屏",
+      "observation": "未央右栏金星头像、朋友左栏紫短发头像；上到下顺序清楚，第三格回话位于底部。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本项观察未阻断当前动作和信息读取。"
+    },
+    {
+      "question": "是否同一早餐时段衣领连续？",
+      "location": "P09 G1/G3/G4 对 P10 G3/G4",
+      "observation": "P09 米白针织下见浅色圆领；P10 G3 是白尖领及红蝴蝶结，G4侧领亦见白尖领。跨页没有换衣线索。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "advisory；视觉跳变但未央身份不混、没有阻断动作或笑点。可见范围以外鞋袜不判。"
+    },
+    {
+      "question": "末格是否真正无字且坐标延续？",
+      "location": "P10 G4",
+      "observation": "手机平放黑屏，门框和轨道分出室内外，花盆仍在短发朋友旁，两人同笑。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本项观察未阻断当前动作和信息读取。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1204-DS20261126-08-P10-EXACT-01",
+      "severity": "blocking",
+      "location": "P10 G2 右栏第一条第二行开头",
+      "observation": "所见下部呈羽式的‘扇’，直接读为‘三扇’，不是目标‘三扁’；整条原消息位置和后续夸奖正确。",
+      "reader_impact": "指定错词「三扁」本身是回看消息时揭晓的笑点，不是「三扇」。",
+      "prompt_problem_key": "exact_text:G2原消息指定错字:1"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1204-DS20261126-08-P10-EXACT-01"
+  ],
+  "outcome": "fail",
+  "focus": "exact_text",
+  "input_manifest": {
+    "target": {
+      "bytes": 2414903,
+      "git_blob": "8ca50a7476a21639c83567b97d10e9af885d2a67",
+      "sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-08-P10/原始独立实读.json"
+  }
+}

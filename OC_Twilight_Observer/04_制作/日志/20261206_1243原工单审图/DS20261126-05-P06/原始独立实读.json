@@ -1,0 +1,229 @@
+{
+  "work_order": "READER-20261206-LAUNDRY-P06-R01",
+  "target_id": "DS20261126-05-P06",
+  "version": "v011",
+  "round": 1,
+  "opened_at": "2026-12-06T04:42:41.885760283Z",
+  "opened_at_semantics": "UTC immediately after successful target view_image; bracket recorded in inputs",
+  "review_scope": {
+    "entire_target_image": true,
+    "panels": [
+      "G1 upper left",
+      "G2 upper right",
+      "G3 lower left",
+      "G4 lower right"
+    ],
+    "neighbors": "P05/P03 only, for continuity; not scored"
+  },
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "kb_hints": [],
+  "initial_context_visibility": {
+    "fresh_independent_reader": true,
+    "background": "Inherited startup context automatically included historical memory; cannot claim context was blank. Did not access additional memory, prior reports, prompts or parent chat. Used only specified images and frozen acceptance as evidence."
+  },
+  "profile": "reader-impact-v1",
+  "result": "fail",
+  "inputs": [
+    {
+      "file": "acceptance.json",
+      "identification": "P03/P05/P06 frozen acceptance",
+      "bytes": 17258,
+      "sha256": "36eb08491f618dcb568dd9f2fa08c503aabdebf0934dfdfaa7db1963c77dc00c",
+      "git_blob": "cc5592803a6bbe2c23013db1b78e7070a233be38",
+      "opened": true,
+      "tool": "exec_command cat",
+      "receipt": "chunk_id 2d0bf5",
+      "read_before_target": true
+    },
+    {
+      "file": "target.png",
+      "identification": "DS20261126-05-P06 v011",
+      "bytes": 2340600,
+      "sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+      "git_blob": "05d28c6b6224e2911a325df4a429a1c96682c8d1",
+      "tool": "functions.exec -> tools.view_image",
+      "event_id": null,
+      "event_id_note": "No distinct view-image event ID exposed",
+      "utc_before": "2026-12-06T04:42:41.224904894Z",
+      "utc_after": "2026-12-06T04:42:41.885760283Z",
+      "displayed": true,
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "prev.png",
+      "identification": "DS20261126-05-P05 v029",
+      "bytes": 2565691,
+      "sha256": "d784fd937ae4731886ec1518441f65ef0c5ae9e69b27e0e56eb7432081473bfe",
+      "git_blob": "87f2129c072658505987624a7f41ae247fda60fa",
+      "tool": "functions.exec -> tools.view_image",
+      "event_id": null,
+      "event_id_note": "No distinct view-image event ID exposed",
+      "utc_before": "2026-12-06T04:42:42.121733274Z",
+      "utc_after": "2026-12-06T04:42:42.641849291Z",
+      "displayed": true,
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "earlier.png",
+      "identification": "DS20261126-05-P03 v010",
+      "bytes": 2595780,
+      "sha256": "52ef1a419ff5a7ab0d159c06468b77cbfaa9a6040038c7ef3d03bbf13b9e1147",
+      "git_blob": "746fc2dae9590bceb6656936544b71e78f158c04",
+      "tool": "functions.exec -> tools.view_image",
+      "event_id": null,
+      "event_id_note": "No distinct view-image event ID exposed",
+      "utc_before": "2026-12-06T04:42:46.126914094Z",
+      "utc_after": "2026-12-06T04:42:46.662248628Z",
+      "displayed": true,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "display_note": "First call at 04:42:42.858–04:42:43.410 UTC was truncated by combined image-output limit; second individual call displayed full image."
+    }
+  ],
+  "target_open_record": {
+    "file": "target.png",
+    "identification": "DS20261126-05-P06 v011",
+    "bytes": 2340600,
+    "sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+    "git_blob": "05d28c6b6224e2911a325df4a429a1c96682c8d1",
+    "tool": "functions.exec -> tools.view_image",
+    "event_id": null,
+    "event_id_note": "No distinct view-image event ID exposed",
+    "utc_before": "2026-12-06T04:42:41.224904894Z",
+    "utc_after": "2026-12-06T04:42:41.885760283Z",
+    "displayed": true,
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "panel_observations": [
+    {
+      "panel": "G1",
+      "identity_outfit": "短灰紫波波头、灰绿偏橄榄卫衣、深灰裤的朋友在左；未央在右，金星、高黑马尾、米白开衫、藏蓝裤。鞋袜不入镜。",
+      "anatomy_position": "朋友前倾，以空手掌向仍在转动的滚筒示意，另一手垂在左侧腿旁；未央靠蓝灰篮、举掌应声，两人带笑。",
+      "exact_text": [
+        "看洗衣机啊。",
+        "万一有人想动你的桶呢。",
+        "快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。",
+        "机屏 26:42"
+      ],
+      "balloons_reading": "上到下可顺读；第二泡尾指朋友，第三泡尾指未央，首泡下沿未见独立清楚指向头部的尾，承接第二泡与问答仍能辨说话人。",
+      "continuity_regression": "朋友肩上橙袋明确可见；奶白篮未见，两手也未提篮。未央仍靠自己蓝灰篮，空底被手与裁切部分遮住；没有看到衣物溢出。"
+    },
+    {
+      "panel": "G2",
+      "identity_outfit": "左友右未央，主要角色发饰和衣装接前格。",
+      "anatomy_position": "朋友俯身面向未央，一手握奶白篮把，另一手接触膝上的完整橘；未央双手接围，指掌和篮把没有明显错接。表现的是已经递抵膝上的一瞬；取果前的手位、挑选动作不在图上。窗及座椅构成背景，未见门框用于独立确认回身位置。",
+      "exact_text": [
+        "留着这个。这个最甜。"
+      ],
+      "balloons_reading": "单泡在上，尾指向朋友头侧，顺序、归属清楚。",
+      "continuity_regression": "朋友左边画缘可见橙袋袋身与肩带；袋口、余果及取用在本格不可见。膝上橘看起来较大，但无其他果作比较。篮内被把手和角度挡住，不能确认衣物状态。"
+    },
+    {
+      "panel": "G3",
+      "identity_outfit": "朋友灰紫短发、橄榄灰绿卫衣、深灰裤；门口背影的鞋看着较深且露浅袜。周韵黑低马尾、藕色外套、灰蓝裤、浅袜、黑鞋。未央延续星饰/开衫/藏蓝裤，鞋画面下缘不能完整确认。",
+      "anatomy_position": "门框左前方朋友背身提篮离开；周韵坐在未央左边吃橘，二人向左看；未央手围膝上整果，不是周韵的橘瓣。",
+      "exact_text": [
+        "你朋友真好。",
+        "还行吧。"
+      ],
+      "balloons_reading": "左上先、右偏下后；尾分别朝周韵与未央。",
+      "continuity_regression": "朋友仍背橙袋提奶白篮。左下红白袋是周韵附近的独立道具，不能当作橙袋；它与P03左下袋的红白配色、把手相近，图标有变化。"
+    },
+    {
+      "panel": "G4",
+      "identity_outfit": "未央独坐，黑马尾、星饰、浅开衫、深蓝裤延续。",
+      "anatomy_position": "双手托完整橘，坐稳看处于纵深的转动滚筒，表情松弛。",
+      "exact_text": [
+        "无对话",
+        "机屏 26:18"
+      ],
+      "balloons_reading": "无气泡，提供静默收尾。",
+      "continuity_regression": "橘及同类蓝白洗衣/机屏接上；26:42到26:18下降24秒；收尾实际为右下格，而非规格里的通栏。"
+    }
+  ],
+  "categories": {
+    "identity_outfit": {
+      "verdict": "pass",
+      "advisory": [
+        "朋友G3背面落地鞋看起来比P03浅灰鞋更深，但远景、逆光，发型衣装和浅袜仍使身份唯一。靴鞋等被画框裁掉的部分不认定为已验证。没有独立身份参考图，结论限于本页及所给邻页。"
+      ]
+    },
+    "anatomy_position": {
+      "verdict": "fail",
+      "blocking": [
+        "G2实际呈现单手已将完整橘轻放到膝上，另一手扶篮；没有取果手与自己橙袋口的可见关系，也没有余果作挑选对照。承接的是专门挑取最甜一颗的动作，不能将看见送达写成已确认挑取。"
+      ],
+      "advisory": [
+        "G2门口回身由相邻格的位置推知，本格只见转身后的面对姿势和窗边座椅。"
+      ]
+    },
+    "exact_text": {
+      "verdict": "pass",
+      "evidence": [
+        "G1至G3六条与验收字句一致；G4无对话。机屏 26:42 和 26:18 可读。"
+      ]
+    },
+    "balloons_reading": {
+      "verdict": "pass",
+      "advisory": [
+        "G1 最高的“看洗衣机啊。”没有可确认的独立尾端；由紧接第二泡、朋友示意、未央第三泡应答，不影响人物对话归属。严格尾巴要求并未完全验证。"
+      ]
+    },
+    "continuity_regression": {
+      "verdict": "pass",
+      "advisory": [
+        "P03 G1橙袋挎于朋友身侧、G2搁机顶且袋口见浅色物；P05 G1朋友身侧橙袋露两颗果，P06 G1–G3同角色有橙袋和相近肩带，但不能因跨页同袋就认定G2确实从袋内取了这颗。",
+        "P05末镜能见朋友转身、看手机，奶白篮局部保留；P06 G1奶白篮不在画面里，G2扶篮/G3提篮恢复，不能确认在G1手上，也没有镜头显示中途丢失或换篮。P06 G2/G3篮里衣物不完全可见，不判为空。",
+        "G4不是规格的通栏；无阅读次序或结尾信息损失。"
+      ]
+    }
+  },
+  "challenge_checks": [
+    {
+      "question": "朋友有没有从自己的橙袋取果，还是只确认递到膝上？",
+      "location": "G2左缘橙袋与中央橘及手",
+      "observation": "橙袋仅见袋身/肩带，手已落在膝上橘，另一手握奶白篮把，不见袋口、袋内剩果或从袋口出的手。",
+      "conclusion": "递送与篮把可确认；来源及挑取在当前画面未表达；核心动作阅读阻断。"
+    },
+    {
+      "question": "邻页能否把 P06 这颗具体橘子的来源坐实？",
+      "location": "P03 G1/G2 → P05 G1 → P06 G1/G2/G3",
+      "observation": "P03朋友挎橙袋、同类袋放机顶，P05朋友挎袋有露果；P06三格有袋但未见任何取果接触。",
+      "conclusion": "朋友有装橘子的橙袋得到跨页支持；不能把袋的身份连续合并为这一颗的取果动作。"
+    },
+    {
+      "question": "两篮是否被换人或凭空消失？",
+      "location": "P05底端、P06 G1下沿、G2左下、G3门内左侧",
+      "observation": "P05朋友用奶白篮，未央有蓝灰篮；G1只见未央身边的蓝灰篮，G2与G3朋友明确持奶白篮。",
+      "conclusion": "各篮归属清楚；G1朋友篮短暂离画/缺少记录为 advisory，不能假定篮在其手上或已经拿走。"
+    },
+    {
+      "question": "G1首泡缺独立尾是否会读错？",
+      "location": "G1 顶部两泡与左侧朋友的手势",
+      "observation": "顶泡无可确认独立尾，第二泡长尾朝朋友，未央右侧第三泡有尾且是答话。",
+      "conclusion": "能辨认同一朋友发前两句；advisory。"
+    },
+    {
+      "question": "读者会把G3地上的红白袋认成橘袋吗，收尾是否倒读？",
+      "location": "G3左下与门框、G4机屏",
+      "observation": "红白袋在椅边，与朋友门口身侧橙挎袋分离，机屏由26:42到26:18。",
+      "conclusion": "不是橙袋，未观察到倒序或错误衔接。"
+    }
+  ],
+  "blocking": [
+    "G2的送果成立，但规格所列的核心动作：回身从自己的袋里挑取一颗再搁到膝上，当前画面没有可读的取果证据；邻页只能说明朋友的袋子装过橘。"
+  ],
+  "reviewed_at": "2026-12-06T04:43:19.662972Z"
+}
