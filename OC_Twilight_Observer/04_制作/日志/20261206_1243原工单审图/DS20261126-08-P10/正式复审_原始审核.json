@@ -1,0 +1,168 @@
+{
+  "reader_job": "READER-20261201-SEVEN-R26",
+  "slot": 7,
+  "page_id": "DS20261126-08-P10",
+  "version": "v010",
+  "reader_context": "/root/record_p10_v010_formal_r26",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_policy": "reader-impact-v1",
+  "verdict": "FAIL",
+  "result": "FAIL",
+  "context_disclosure": {
+    "automatically_inherited": "运行环境自动呈现了含既往工作背景与结论的上下文，无法称无先验暴露；未额外调阅父聊天、KB、记忆、旧报告、回执、其他任务或生图Prompt；没有进入 post。只由本轮实际看见的授权图和 acceptance.json 得出结论。",
+    "kb_hints": "none",
+    "true_platform_context_id": "工具未返回；不编造。"
+  },
+  "manifest": {
+    "acceptance.json": {
+      "sha256": "29c5c13c154a5caed4607007277b5285341edb8ada857bbbae08ca270f5795a4"
+    },
+    "target.png": {
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2404554,
+      "git_blob": "871cc79277a3ab980b814548a5b145b4ef3e51dc",
+      "sha256": "9cbd55cc7b482c56a27ac22bc8aa2f3a9dfab118a6b33d1d46cad991716fa9bf"
+    },
+    "prev.png": {
+      "role": "P09 v005相邻页",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "bytes": 2391288,
+      "git_blob": "306b2632d20c32be78149caa94798136cbd2db88",
+      "sha256": "7d24306d86e176d09d050734caa86862281f66031663871d534d5b9da57b6311"
+    },
+    "weiyang_v002.png": {
+      "role": "未央身份，仅用于脸、眼、刘海、发饰与马尾",
+      "bytes": 4869780,
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c"
+    }
+  },
+  "read_receipts": {
+    "method": "每张原图独立调用 tools.view_image，成功向读者输出图；view_image 只返回 image_url，未提供可记录的单调用ID；以下为真实UTC计时与 exec_command 可见 chunk ID。",
+    "manifest_chunks": [
+      "d18b45",
+      "0cabd9",
+      "263e18"
+    ],
+    "images": [
+      {
+        "file": "target.png",
+        "before": "2026-12-06T05:49:45.452Z",
+        "returned": "2026-12-06T05:49:45.717Z",
+        "visible": true
+      },
+      {
+        "file": "prev.png",
+        "before": "2026-12-06T05:49:45.718Z",
+        "returned": "2026-12-06T05:49:46.034Z",
+        "visible": true
+      },
+      {
+        "file": "weiyang_v002.png",
+        "before": "2026-12-06T05:49:46.034Z",
+        "returned": "2026-12-06T05:49:46.534Z",
+        "visible": false,
+        "note": "外层工具输出图片被截限，重新单发。"
+      },
+      {
+        "file": "weiyang_v002.png",
+        "before": "2026-12-06T05:49:48.727Z",
+        "returned": "2026-12-06T05:49:49.182Z",
+        "visible": true
+      }
+    ],
+    "diagnostic_views": [
+      {
+        "panel": "G2",
+        "original_crop": "200x125+710+296",
+        "scale": "350% nearest",
+        "before": "2026-12-06T05:49:55.179Z",
+        "returned": "2026-12-06T05:49:55.343Z"
+      },
+      {
+        "panel": "G3",
+        "original_crop": "125x105+205+1342",
+        "scale": "500% nearest",
+        "before": "2026-12-06T05:49:55.343Z",
+        "returned": "2026-12-06T05:49:55.510Z"
+      },
+      {
+        "panel": "G1",
+        "original_crop": "195x190+232+416",
+        "scale": "300% nearest",
+        "before": "2026-12-06T05:49:58.664Z",
+        "returned": "2026-12-06T05:49:58.836Z"
+      }
+    ],
+    "notes": "诊断只读复制像素至临时裁切，不改原图；下列完成时间为四格综合评完，没有独立的逐图评完事件。"
+  },
+  "required_issue_checks": [
+    {
+      "issue_id": "DOT-1204-DS20261126-08-P10-EXACT-01",
+      "location": "P10 G2 右栏未央首条既发消息第二排开头，「三」之后、逗号之前（原图约 x749–776, y339–367）",
+      "observation": "全图先看有扇/扁近形风险，原始像素放大后下部属于同一连通格架：贯通横线跨过多根竖笔、最右外框下钩；没有「扇」两个分立羽形。读为「三扁，」。同一块气泡前承G1右栏起首，三行完整连读，左栏朋友回复仍在其下。",
+      "result": "resolved"
+    }
+  ],
+  "panels": {
+    "G1": {
+      "identity_outfit": "未央黑高马尾、金星、琥珀眼及米白针织；远处朋友灰紫短波波、浅蓝上衣、灰裤白鞋，与上页对应。",
+      "anatomy_position": "未央一手捏咬过的包子，另一手握手机并以拇指盖右气泡末端；朋友在滑门后花盆右侧蹲看自己的手机。",
+      "exact_text": "右上「昨天那段我听了」，其余被拇指挡；左下「你先把嘴里的包子咽了再打字。」可完整连读；标题「二人群」。",
+      "balloons_reading": "先右上后左下；黑发金星与灰紫头像各归其主，文字不出屏，无对白气泡。",
+      "continuity_regression": "P09 G4叫她发消息后接此格合理；同早餐光、餐具、门轨、紫色花盆。"
+    },
+    "G2": {
+      "identity_outfit": "未央后侧头发、金星和米白袖口可辨；朋友仅头像，灰紫短发一致。",
+      "anatomy_position": "两手移至手机边缘，没再盖文字；背景豆浆和包子仍锚定同一早餐桌。",
+      "exact_text": "右栏「昨天那段我听了／三扁，真挺好，／你以后少端着点。」；左栏额外重复 G1 朋友完整回复「你先把嘴里的包子咽了再打字。」；标题「二人群」。",
+      "balloons_reading": "右栏三行属于同一白块，读取在左栏回复之前；两头像未换边。",
+      "continuity_regression": "同一手机、同一段对话从局部遮挡到完整可见，没有倒序或另发一条的误读。"
+    },
+    "G3": {
+      "identity_outfit": "未央马尾面貌仍可辨，白尖领红领结明显区别 P09 无领结浅色圆领，米色针织仍在。",
+      "anatomy_position": "手机平放桌面，未央双手拿包子离嘴；手、食物和玻璃杯位置合理，手机边框可追踪。",
+      "exact_text": "右上未央块实际为「生活[不能确认为感的畸形字]。」；末字堆起密列近竖格，下缘没有可辨的「心」钩与点，不可把规范文本猜填为实见。左下朋友回复「滚。」可读，标题「二人群」。",
+      "balloons_reading": "两个消息块右上左下且头像正确；没有顺序或发言身份故障，阅读阻断来自右上文字。",
+      "continuity_regression": "界面滚到新消息、手机和桌上包子豆浆都延续；圆领变尖领红结是同一早餐服装回归偏差。"
+    },
+    "G4": {
+      "identity_outfit": "未央的金星、高马尾与琥珀眼稳定；白尖领仍露一角；朋友发型浅蓝衣灰裤白鞋稳定。",
+      "anatomy_position": "未央在门轨内、朋友在门轨外，托腮、视线相交；花盆贴阳台地面，不占室内；手脚未见造成功能歧义。",
+      "exact_text": "无对白、手机息屏无消息，符合无字要求。",
+      "balloons_reading": "无气泡；门框隔开二人的无声笑，焦点从手机转回人。",
+      "continuity_regression": "与P09阳台花盆/早餐位置吻合；近前包子掰开露馅、豆浆保留、手机黑屏，能完成收束。"
+    }
+  },
+  "findings": [
+    {
+      "category": "exact_text",
+      "severity": "blocking",
+      "reader_impact": "required_message_not_readable",
+      "location": "G3 右上未央第一条新消息第三字",
+      "observation": "全图和像素放大均不能读为「感」；下方「滚。」清楚，上方缺掉连接 G2 错字与回嘴的自嘲。",
+      "expected": "生活感。"
+    },
+    {
+      "category": "identity_outfit",
+      "severity": "advisory",
+      "reader_impact": "visible_continuity_but_no_identity_confusion",
+      "location": "P09 G1/G3/G4 对照 P10 G3/G4 未央颈口",
+      "observation": "同一顿早餐的浅圆领变成白尖领红领结，没有换衣时间；仍可明确辨认未央。未央下装及鞋袜被桌/画幅遮住，不能凭参考断言。"
+    }
+  ],
+  "active_disconfirmation": [
+    "不把录入的目标字当作实见：特查 G2 是羽片还是扁格、G3 两条新消息是否都能独立认出；G2目标字通过而G3右上末字失败。",
+    "逐条反查头像与纵向顺序，排除左右换人／把原话当回复／G3上下倒置；未发现。",
+    "对照上页反查滑门内外、花盆归属和二人实际目光，未发现故事动作矛盾；发现领口穿搭变化。",
+    "未央三视图仅用于身份；未拿校服替代此场应穿早餐居家服。"
+  ],
+  "review_finished_utc": "2026-12-06T05:50:31.213531Z"
+}
