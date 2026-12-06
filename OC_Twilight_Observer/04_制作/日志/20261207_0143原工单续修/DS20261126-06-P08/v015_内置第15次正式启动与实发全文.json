@@ -1,0 +1,74 @@
+{
+  "task_id": "DS20261126-06",
+  "target_id": "DS20261126-06-P08",
+  "budget_id": "DS20261126-06-P08",
+  "target_kind": "base_page",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "policy_version": "reader-impact-v1",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 15,
+  "image_version": "v015",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-06-P08_次日分镜描述.json#git-blob:75f59a19c9cb49a5b091aae6af7c465a56158159",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-06-P08/v015_拟发全文_未发送.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-06-P08/v015_拟发全文_未发送.txt",
+  "prompt_sha256": "51fa3e2e01ac905523ca9feee25ecc255b41b6c97cbf63690dc1f41a0276b0d4",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+      "role": "identity-reference",
+      "purpose": "未央身份与比例",
+      "do_not_inherit": "白底、三视图排版、参考服装"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/制作素材/20261207_次日原工单/工作原图_待续审/DS20261126-06-P08_v014_模型原图.png",
+      "git_blob": "f21e432a1c87f21e2d5aa6be506003f237c51998",
+      "source_commit": "949254cfa7572c4b885833ccd12fbd7f12cea6a7",
+      "role": "edit-target",
+      "purpose": "v014 唯一完整编辑底图",
+      "do_not_inherit": "本轮实读明确列出的局部问题；其他区域保持原图"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P02_v011_阅读审核.png",
+      "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+      "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+      "role": "continuity-reference",
+      "purpose": "P02 v011 的卡与右页版面",
+      "do_not_inherit": "其他页分格、对白、机位、整体姿态"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-06-P08/v014_formal_审核绑定.json",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261207A",
+  "batch_round_id": "READER-20261201-SEVEN-R30",
+  "review_round": 2,
+  "dependencies_repairing": [],
+  "scope_note": "仅替换第3格右页印刷正文层的版式：图3是同册 P02 G4 的唯一排版参考。保留横向黑洞环图与「黑洞」章节，图片下紧接七至八条细小密排行，文字行不做可辨识大字或新科学句。首尾齐整略自然收短，黑洞图宽与段落宽相近；不要印刷大字号、六行松排、大空带。保留 v014 同一实际夹入两页间的蓝格卡，红圆戳 2019.06.12，右下折角独立于纸张；书页只出现一次铅笔「好看。」和原小勾。原有视角、书本所有权和其余格、逐字对白、包款不重画。",
+  "prompt_change": {
+    "input_version": "v014",
+    "input_sha256": "ee934c3608af4fc9b4667aea2ee68b7f7a56ff25738c2eb566b4f9a354814348",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-06-P08/v014_拟发全文_未发送.txt",
+    "previous_prompt_sha256": "a52a661804d0f97a93d7ed84151c7ad95fde1dc60018d719c6342e4e3aa03f1a",
+    "edits": [
+      {
+        "issue_id": "DOT-1206-DS20261126-06-P08-SAME-CARD",
+        "before": "第3格按P02同册同页比例固定印刷区，不在原四行旁再补几行。镜头略近、贴书脊侧，只框出与P02 G4对应的右页：上方同一「黑洞」标题和横向倾斜黑洞环图，图下立即铺密而短的排印正文，行距字高与图宽的相对比例接近P02；不要独立章节副标题或大空带。保留蓝格、红圆戳和实际2019.06.12的同一卡，右下折角，卡身夹入两纸之间；只出现一处手写「好看。」及既有小勾。不改变其余三格、书的持有者和包款。",
+        "after": "仅替换第3格右页印刷正文层的版式：图3是同册 P02 G4 的唯一排版参考。保留横向黑洞环图与「黑洞」章节，图片下紧接七至八条细小密排行，文字行不做可辨识大字或新科学句。首尾齐整略自然收短，黑洞图宽与段落宽相近；不要印刷大字号、六行松排、大空带。保留 v014 同一实际夹入两页间的蓝格卡，红圆戳 2019.06.12，右下折角独立于纸张；书页只出现一次铅笔「好看。」和原小勾。原有视角、书本所有权和其余格、逐字对白、包款不重画。",
+        "reason": "同为黑洞标题、横线、斜椭圆吸积盘配图，下有正文，主题和粗布局相似。但P02图下是约八行紧密细小排印；P08改成六行显著更大的可读中文正文，行宽、字密度、行分割均改动，并留出下方边注。图也表现为更宽更扁的裁面、带较显眼的连线纹样；无法仅用透视或变焦解释正文换版。",
+        "changed_approach": "仅替换第3格右页印刷正文层的版式：图3是同册 P02 G4 的唯一排版参考。保留横向黑洞环图与「黑洞」章节，图片下紧接七至八条细小密排行，文字行不做可辨识大字或新科学句。首尾齐整略自然收短，黑洞图宽与段落宽相近；不要印刷大字号、六行松排、大空带。保留 v014 同一实际夹入两页间的蓝格卡，红圆戳 2019.06.12，右下折角独立于纸张；书页只出现一次铅笔「好看。」和原小勾。原有视角、书本所有权和其余格、逐字对白、包款不重画。"
+      }
+    ]
+  },
+  "work_order_id": "READER-20261201-SEVEN",
+  "state": "started",
+  "started_at": "2026-12-06T17:53:43.487Z",
+  "preflight_job": "1207-0143-preflight-1",
+  "preflight_commit": "c01b9046d63aa243804e43a4fb33f9e4ab130d74",
+  "model_prompt_exact": "只编辑图2整页漫画，按原宽高和画风输出完整页。图1只锁定未央脸、比例、马尾、星饰，不继承三视版式、白底、服装和背景；图3只作P02 v011 的卡与右页版面，不照搬分格、对白、姿势、背景或构图。\n仅替换第3格右页印刷正文层的版式：图3是同册 P02 G4 的唯一排版参考。保留横向黑洞环图与「黑洞」章节，图片下紧接七至八条细小密排行，文字行不做可辨识大字或新科学句。首尾齐整略自然收短，黑洞图宽与段落宽相近；不要印刷大字号、六行松排、大空带。保留 v014 同一实际夹入两页间的蓝格卡，红圆戳 2019.06.12，右下折角独立于纸张；书页只出现一次铅笔「好看。」和原小勾。原有视角、书本所有权和其余格、逐字对白、包款不重画。\n保持原故事、已读通人物、动作和道具；不改未点名格位，不加新字、标号或图外文字。"
+}
