@@ -1,0 +1,160 @@
+{
+  "image_id": "DS20261126-08-P10",
+  "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10:20261207A",
+  "batch_round_id": "READER-20261201-SEVEN-R29",
+  "round": 2,
+  "review_phase": "batch_rereview",
+  "image_version": "v013",
+  "image_sha256": "b3796282a63929f6bdb367d66f6eb2b82ad3f015a081335d57f6375c15396380",
+  "opened_image": true,
+  "opened_at": "2026-12-06T16:54:42.860104434Z",
+  "reviewed_at": "2026-12-06T16:55:12.451899191Z",
+  "reviewer": "dot",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/dec07_record_v013_formal",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/dec07_record_v013_formal",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-08-P10/v013_formal_创建回执.json",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "identity_outfit": "未央金星高马尾、深发琥珀眼、米色针织；灰紫短发朋友浅蓝上衣灰裤白鞋，蹲在室外紫花盆边。",
+      "anatomy_position": "未央一手把咬过的包子举在嘴边，另一手握机，拇指横压屏内右方消息；朋友低头拿自己的手机。",
+      "exact_text": "右消息看得到「昨天那段我听了」、第二行右侧「真挺好，」、第三行左侧「你以后」；后面的少样笔划被遮，不补读。看不到可确认的「三扁，」。左消息「你先把嘴里的包子咽了再打字。」完整可读。界面为「二人群」。",
+      "balloons_reading": "全为屏内消息，黑发金星头像在右上，紫发头像在左下，先右后左。",
+      "continuity_regression": "早餐木桌、咬过的包子、饮品、玻璃推门、紫花盆和P09同一情境，显示拇指遮挡。"
+    },
+    {
+      "panel": 2,
+      "identity_outfit": "近景仍是金星高马尾；两头像与G1位置和配色相符。",
+      "anatomy_position": "手指退到手机下边框，不挡消息；同色框、同一时间，早餐虚化在后。",
+      "exact_text": "「昨天那段我听了三扁，真挺好，你以后少端着点。」同一右泡连续三行；「扁」而非「扇/遍」。下方仍为「你先把嘴里的包子咽了再打字。」。",
+      "balloons_reading": "同一屏内右上发送、左下回复；文字不越玻璃。",
+      "continuity_regression": "与首格的起首、剩余可见碎片、回复和头像相接。"
+    },
+    {
+      "panel": 3,
+      "identity_outfit": "未央金星高马尾依旧；米色针织内露白尖领红领结，与P09浅色圆领明显不同。",
+      "anatomy_position": "未央笑着用双手拿包子，已离开嘴；手机平放于早餐桌。",
+      "exact_text": "右上「生活感。」（字间有排版空隙），左下「滚。」。",
+      "balloons_reading": "两条文字在同一屏内，头像区分、右上至左下；无屏外对白。",
+      "continuity_regression": "仍见包子、豆浆和相同二人群，聊天换到后续两条。"
+    },
+    {
+      "panel": 4,
+      "identity_outfit": "未央金星高马尾和米色针织，侧面仍见白尖领；短发朋友的浅蓝上衣、灰裤、白鞋连贯。",
+      "anatomy_position": "各自托腮，隔门相望微笑；朋友在落稳的紫花盆旁。",
+      "exact_text": "没有字或聊天亮块，桌上屏幕暗黑带反光。",
+      "balloons_reading": "无对白框，视线来回后落到桌面暗屏。",
+      "continuity_regression": "同一门轨隔开餐桌与阳台，桌上仍有没吃完的包子和豆浆。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否只有起首可读，拇指覆盖全部后段？",
+      "location": "G1右泡",
+      "observation": "起首完整；右侧「真挺好，」与下方「你以后」直接可见。不是只有起首；没有看到能认作「三扁，」的完整关键字串。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "关键错字的延迟揭晓仍成立，但未达到验收的只露起首；夸奖内容先泄露一段。",
+      "issue_id": "DOT-1206-DS20261126-08-P10-G1-REVEAL"
+    },
+    {
+      "question": "首次完整显示究竟是什么？位置和头像是否一致？",
+      "location": "G1→G2",
+      "observation": "G2完整读作「昨天那段我听了三扁，真挺好，你以后少端着点。」；「扁」下有横围内构而无「扇」字下的羽部。两格右黑发星饰，左灰紫短发；回复一致。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "错字包袱可读，发言归属没有倒置。"
+    },
+    {
+      "question": "朋友的回复有缺字或读序倒置吗？",
+      "location": "G1/G2",
+      "observation": "「你先把嘴里的包子咽了再打字。」均可读，位于未央消息下方左侧。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "回复紧接未央，不会读反。"
+    },
+    {
+      "question": "逐字、标点和归属是否正确？",
+      "location": "G3",
+      "observation": "右「生活感。」左「滚。」；头像和屏幕边缘可辨。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "两句接话依次成立。"
+    },
+    {
+      "question": "手机是屏幕暗下来而不是文字出框、手机翻面或空白亮屏吗？",
+      "location": "G4",
+      "observation": "正面朝上的黑屏仅有反光，早饭还在，隔着门轨对望，紫花盆在阳台。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "静默收束成立。"
+    },
+    {
+      "question": "是否换人/换装？",
+      "location": "P09→P10 G1 G3 G4",
+      "observation": "身份对应；朋友前后浅蓝灰裤白鞋；未央P09米白针织内浅色圆领、无领结，P10 G3白尖领加红领结，早餐居家服不连贯。未央下装和鞋袜受取景遮挡，不能确认。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "身份仍稳定，但读者连续翻页会看到同一顿早餐换领口与领结。"
+    },
+    {
+      "question": "手位、道具关系与场景是否断裂？",
+      "location": "G1–G4及P09",
+      "observation": "拇指遮屏再移到边框，包子离嘴、手机到桌面、两人转成隔门对视；花盆与餐桌分隔，未见使动作归属错误的肢体异常。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "可连续读出看手机、回信、相视。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1206-DS20261126-08-P10-G1-REVEAL",
+      "severity": "blocking",
+      "location": "G1右泡",
+      "observation": "起首完整；右侧「真挺好，」与下方「你以后」直接可见。不是只有起首；没有看到能认作「三扁，」的完整关键字串。",
+      "reader_impact": "关键错字的延迟揭晓仍成立，但未达到验收的只露起首；夸奖内容先泄露一段。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1206-DS20261126-08-P10-G1-REVEAL"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "input_manifest": {
+    "target": {
+      "version": "v013",
+      "sha256": "b3796282a63929f6bdb367d66f6eb2b82ad3f015a081335d57f6375c15396380",
+      "git_blob": "86817f9b942504293421fe9ff9ef748b03152283",
+      "bytes": 2342232,
+      "image_id": "DS20261126-08-P10"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-08-P10/v013_formal_原始实读.json"
+  },
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-08-P10/v013_formal_审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-08-P10/v013_formal_原始实读.json",
+  "prompt_issue_results": {
+    "DOT-1206-DS20261126-08-P10-G1-REVEAL": {
+      "location": "G1右泡",
+      "observation": "起首完整；右侧「真挺好，」与下方「你以后」直接可见。不是只有起首；没有看到能认作「三扁，」的完整关键字串。",
+      "result": "still_present"
+    }
+  }
+}

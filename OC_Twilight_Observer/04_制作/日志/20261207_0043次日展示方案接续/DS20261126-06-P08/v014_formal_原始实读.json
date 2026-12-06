@@ -1,0 +1,129 @@
+{
+  "opened_at": "2026-12-06T16:54:33Z",
+  "reviewed_at": "2026-12-06T16:54:43Z",
+  "open_tool_event": {
+    "tool": "functions.exec/tools.view_image",
+    "filename": "target.png",
+    "utc_before": "2026-12-06T16:54:29Z",
+    "utc_after": "2026-12-06T16:54:33Z",
+    "status": "success_native_target_rendered",
+    "timestamp_note": "opened_at记录成功返回后第一次实时时钟；实际打开位于前后实时时钟之间。"
+  },
+  "input_identity": {
+    "version": "v014",
+    "sha256": "ee934c3608af4fc9b4667aea2ee68b7f7a56ff25738c2eb566b4f9a354814348",
+    "git_blob": "f21e432a1c87f21e2d5aa6be506003f237c51998",
+    "bytes": 2432323
+  },
+  "target_opens": 1,
+  "context": {
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": true,
+    "kb_used": false,
+    "notes": "自动继承历史和附带记忆可能含旧审摘要，仅登记；未检索、未作为证据。"
+  },
+  "verified_input_identities": {
+    "identity.png": {
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+    },
+    "neighbor.png": {
+      "bytes": 2395048,
+      "sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+      "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3"
+    }
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "G1": "未央米白开衫叼糖，朋友抱《大众天文学》侧视她。三泡自上到下是未央转述黑洞章、朋友问、未央答。墙窗与树影可见，队尾未入画。",
+    "G2": "朋友回顾并一手开深包、一手送深蓝封面入包；未央留在她后方叼糖。单泡是朋友自问何时嘟囔，队栏、顾客和窗口清楚。",
+    "G3": "暖光、未央黑发和米袖/拇指、蓝硬封开书，蓝格卡从右页后沿突出，红戳2019.06.12，卡边右侧独立三角折痕。右页黑洞标题、黑洞图、六行实印中文、下方铅笔好看。及勾线。",
+    "G4": "回到同一食堂窗口和红色隔带；朋友背包回身催、在队列前，未央叼糖、手中无书迈步追上；袜鞋可见，两泡依尾线分人。"
+  },
+  "challenge_checks": [
+    {
+      "question": "未央和朋友的身份、衣装是否连贯？",
+      "location": "G1,G2,G4；G3边缘；identity/P02",
+      "observation": "未央辨得黑色高马尾、金星、琥珀眼、红领结与米白开衫，左侧浅包、白中筒袜和深低帮鞋；短发朋友灰紫波波头、藏蓝开衫、灰褶裙、灰短袜与白鞋。未央目标深格裙吻合独立身份图，P02深色裙条纹弱或不显；按本篇白袜要求，不以三视图黑袜反判。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "两人一眼可分"
+    },
+    {
+      "question": "持书归属、手部接触、包与走位是否讲清？",
+      "location": "G1,G2,G4",
+      "observation": "朋友抱书、双手分工将同一蓝封书放入自己的深色包，末格包已回背，未央无书且跟上；未见明显多指或肢体错接。末格开合以包口外观判断，未见书露出。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "书没换手，动作链顺畅"
+    },
+    {
+      "question": "台词是否完整、顺序与尾巴归属是否清楚？",
+      "location": "G1,G2,G4",
+      "observation": "G1上大泡未央、右上短泡朋友、下泡未央；G2单泡尾到朋友；G4先朋友催红烧肉、后未央应答，皆可依纵向位置与尾线辨识。G1上泡分行，语义与词序保全。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "对话不串人，阅读顺序自然"
+    },
+    {
+      "question": "G1是否明确接住P07的食堂队尾？",
+      "location": "G1→G2与G4",
+      "observation": "G1只露二人及受日照的窗墙/树影，未绘人物身后的队列方向；G2和G4可明确见排队与窗口，场地回收。没有P07图像，仅按明示接景要求判断。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "第一格单看像在窗边交谈，后一格足以明确食堂"
+    },
+    {
+      "question": "是否是P02 G4的同一实际印刷面？",
+      "location": "G3右页 vs P02 G4右页",
+      "observation": "同为黑洞标题、横线、斜椭圆吸积盘配图，下有正文，主题和粗布局相似。但P02图下是约八行紧密细小排印；P08改成六行显著更大的可读中文正文，行宽、字密度、行分割均改动，并留出下方边注。图也表现为更宽更扁的裁面、带较显眼的连线纹样；无法仅用透视或变焦解释正文换版。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "看得出同一章节，不能认定是先前出现的同一印刷面"
+    },
+    {
+      "question": "红戳和日期可否认作同一卡？",
+      "location": "G3 vs P02 G2/G3/G4",
+      "observation": "两张可读特写均为奶黄蓝格硬卡、红圆戳，日期均读为2019.06.12（P02 G2为清楚对照，P02 G4戳被页边挡住），折角在卡自己的右下。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "同一借书卡有可验证的视觉锚"
+    },
+    {
+      "question": "是否为独立卡折角，且插在章节页间而不是压在插图上？",
+      "location": "G3上缘 vs P02 G4",
+      "observation": "卡在右页上缘后方露出，前方书页边遮住卡下部；右侧三角折痕属于蓝格卡、书页右缘和页片本身没有该折角。P02 G4朋友从页间上缘插入，目标仍呈页间夹持，露出幅面略变。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "折者是卡，不会误解为书页损伤"
+    },
+    {
+      "question": "铅笔边注是否准确、唯一且不是气泡？",
+      "location": "G3右页底部",
+      "observation": "可读为「好看。」一次，有手写线和小勾，在下方随纸面倾斜，无泡、无尾。线实际在边注字下，标题下另有规整横线，未呈明显紧挨标题的手画歪线。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "尾声揭示可读，无需依赖对话；线位与要求略有差别"
+    },
+    {
+      "question": "队伍背景是否有明显的角色类型断裂？",
+      "location": "G2/G4队列",
+      "observation": "几位只见背影，其中白衬衫短发者造型偏中性，近处长发深裙者明确；未把白衬衫角色认成确定男性，也不能逐一确认为P07所述女学生。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "不影响主角和打饭顺序"
+    }
+  ],
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}

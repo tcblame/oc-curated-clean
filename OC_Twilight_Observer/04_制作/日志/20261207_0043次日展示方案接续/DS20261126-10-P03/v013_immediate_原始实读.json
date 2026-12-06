@@ -1,0 +1,144 @@
+{
+  "opened_at": "2026-12-06T16:52:35.383Z",
+  "reviewed_at": "2026-12-06T16:53:28.641Z",
+  "open_tool_event": {
+    "tool": "view_image",
+    "filename": "target.png",
+    "utc_before": "2026-12-06T16:52:35.086Z",
+    "utc_after": "2026-12-06T16:52:35.383Z"
+  },
+  "input_identity": {
+    "version": "v013",
+    "sha256": "eacc61a66ea0e735841b5dcb4c1d5e71207c69c55409ad8d2089cc9ce2471d2e",
+    "git_blob": "4a64f3bce8124f94fc9f2bda03e14341bb570660",
+    "bytes": 2768039
+  },
+  "reference_identities": {
+    "identity.png": {
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718"
+    },
+    "neighbor.png": {
+      "bytes": 2778658,
+      "sha256": "5e787c15a5cb3c132c0abb2dfe75a4529b14f57800827ffc1513014787ef2cd3",
+      "git_blob": "dcca675fe61fd5ca1a54527392f21cec5ede2b56"
+    }
+  },
+  "identity_verification": "三个输入分别实际计算 wc -c、sha256sum 与 git hash-object，均匹配 acceptance.json。",
+  "target_opens": 1,
+  "context": {
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": true,
+    "kb_used": false,
+    "context_note": "启动环境随附历史与记忆摘要，旧审核摘要因此可见；未另行检索，未采作证据。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "location": "左上",
+      "observation": "灰墙侧景，右上未央黑高马尾金星、米白开衫浅灰裤、白袜深鞋，较低的短发朋友穿灰紫外套、深裤、白袜灰鞋，回头看她，两人双手托箱底侧边，各一箱，鞋落不同高差。约5条清楚的梯级前缘，仅截段。第一泡「别晃。」在上左，尾落到短发朋友头顶部上方；第二泡「没晃，底软。」较低偏右，尾到未央脸侧上方空白。"
+    },
+    {
+      "panel": 2,
+      "location": "右上",
+      "observation": "前景两箱各自落在阶脚平地。两人背向镜头空手向上走。完整的阶脚到上端平地，从下往上可辨8条独立立面，不计平台边缘。上端车左侧另有一箱，箱底在地面且与车侧双轮及侧框分开；斗内看不到纸箱。无泡、无绿棚。"
+    },
+    {
+      "panel": 3,
+      "location": "左下",
+      "observation": "未央在前往左下双手托一箱，朋友身后单手拎折起空车，两箱仍在左下阶脚平地；轮子靠近一处踏面，未见滚行。约6条清楚的梯级前缘、另右边缘有一条极短露出；仅侧面截段。两人的发型、衣装、鞋袜相续。无文字。"
+    },
+    {
+      "panel": 4,
+      "location": "右下",
+      "observation": "左侧台阶从车边回升，约8-9条前缘可辨，但上缘被泡/景框遮挡、下缘也被人物遮挡，不当作完整段。右侧独立的平巷到绿棚玻璃门。小车撑开、三箱（前二后一）同在斗内，朋友在左蹲拍前箱上侧/角附近，未见清楚瘪角；未央在右前景举手机，屏幕确见台阶。「我要给导航打差评。」上右、「有用吗？」中左、「没用，解气。」较低居中。泡尾的大方向依次右侧未央、左侧朋友、右侧未央，均非精确到嘴边。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "身份与当篇衣装是否被错换？",
+      "location": "G1–G4、identity.png、P04",
+      "observation": "未央金星黑色高马尾、正侧发型与身份图相符，衣装按当篇米白开衫、浅灰运动裤、白短袜、深底低帮鞋，而非参考三视图制服；短发朋友为灰紫短波波、灰紫外套、深裤、白短袜灰鞋，样貌衣装与P04连续。G4未央腿脚在裁切外；未提供朋友独立三视图，未声称读到它。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "两人各格可辨且不互换。"
+    },
+    {
+      "question": "两趟的起点、落脚和道具是否独立可辨？",
+      "location": "G1–G3",
+      "observation": "G1两人各托一箱且朋友较低；G2两箱先着地两人空手上返；G3未央带一箱、朋友拎空折车下行，阶脚两箱仍可见；动线、箱数守恒。但G2箱车摆放另有硬冲突。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "无需对白也能读到搬两趟。"
+    },
+    {
+      "question": "第三箱是否确实仍在车内，而非车旁？",
+      "location": "G2画幅上端约 x760–896/y131–220（整图示意1024×1536）",
+      "observation": "纸箱约x760–806，车侧框起约x812，中有可见分隔；箱底 y217 与车轮落地点齐平，箱在车斗左侧地面而非斗底。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "两趟仍可读，但明确呈现第三箱已被卸到上端，不符合留在车内的连续状态。"
+    },
+    {
+      "question": "几级真实高差？是否跨页一致？",
+      "location": "G1–G4；P04 G1",
+      "observation": "按立面分割而非反光线数，G2由上至下约y237、273、316、363、410、458、510、566为8级，完整段，满足七八级。G1约5、G3约6+1极短边缘、G4约8–9可辨，均非完整阶段。P04 G1从下端朝同一上巷门槛仰拍，沿人物两侧有超过10道可区分的梯级立面，明显不是完整段8级；不把P04裁段与本页完整段混算。",
+      "result": "fail",
+      "severity": "major",
+      "reader_impact": "本页完整阶段合格，但从本页转到下一页，同一段楼梯的高差被拉长。"
+    },
+    {
+      "question": "绿棚是在上端还是同平巷的远端？手机有无拍错方向？",
+      "location": "G2上平台；G4右后方和屏幕；P04 G1/G3/G4",
+      "observation": "G2上平台无绿棚；G4绿棚在右侧长平巷端，与左边上行阶梯隔开，车在阶脚水平地；屏幕里由下往上拍梯级，非绿棚。P04 G1上端不见绿棚，P04 G3/G4绿色棚固定在平巷侧门且到达时仍是三箱。持机手左右及朋友触碰处是否为瘪角，本取景不能稳确认。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "核心路线、手机镜头与推车方向分开，绿棚不会误读为在楼梯上端。"
+    },
+    {
+      "question": "G4是否真能读出拍的是最下箱瘪角？",
+      "location": "G4朋友手、前左纸箱左上方",
+      "observation": "有拍击线与触箱接触，触点是前箱上缘/角附近；所见角沿相对平直，无法确认它是瘪角。",
+      "result": "uncertain",
+      "severity": "minor",
+      "reader_impact": "拍箱动作可读，特定道具状态不够显形。"
+    },
+    {
+      "question": "有无错字、缺句或添字？",
+      "location": "G1全部、G4全部；G2/G3无泡",
+      "observation": "逐字为「别晃。」「没晃，底软。」「我要给导航打差评。」「有用吗？」「没用，解气。」；无额外可读对白、字幕或页码。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "五句完整。"
+    },
+    {
+      "question": "G1两条泡序及尾可否不用语义确认？",
+      "location": "G1上左及中上",
+      "observation": "顺序由高度清楚。第1条向下指朋友头顶处而不是靠右的嘴，第2条斜下指未央前额/刘海左外，未达嘴边。两人间距大，归属仍清楚。",
+      "result": "fail",
+      "severity": "minor",
+      "reader_impact": "不致换人，但严格嘴边锚点不满足。"
+    },
+    {
+      "question": "G4三个泡分别指谁，是否准确落在嘴边且不抢序？",
+      "location": "G4上右泡、其下左泡、居中下泡；泡尖约(914,1109)/(564,1120)/(893,1151)，整图示意1024×1536",
+      "observation": "第1泡独占最高行，尾细直下落在右侧未央发顶左上方空白；第2泡较低偏左，尾落朋友发顶靠左，而嘴在右脸；第3泡更低，斜向同一右侧未央发束左缘，未央嘴位于其更下方近画面右缘。总体分组仍为未央→朋友→未央，严格的三处嘴边锚点不成立。",
+      "result": "fail",
+      "severity": "major",
+      "reader_impact": "三句读序和对答通常能凭分区/语义认出，不应把这个读者可读性当严格泡尾合格。"
+    }
+  ],
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}
