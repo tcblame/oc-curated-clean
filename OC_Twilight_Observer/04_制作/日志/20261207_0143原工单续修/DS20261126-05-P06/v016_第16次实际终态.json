@@ -1,0 +1,95 @@
+{
+  "preflight_job": "1207-0143-preflight-2",
+  "result": {
+    "task_id": "DS20261126-05",
+    "target_id": "DS20261126-05-P06",
+    "budget_id": "DS20261126-05-P06",
+    "attempt": 16,
+    "target_kind": "base_page",
+    "route": "MODEL_FULL_PAGE",
+    "image_version": "v016",
+    "tool": "OpenAI built-in imagegen",
+    "prompt_use": "repair",
+    "execution": "batch_review_repair",
+    "policy_version": "reader-impact-v1",
+    "source_description": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-05-P06_次日分镜描述.json#git-blob:e27563c05aff1e9f1512aee3353e2695651ed715",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-05-P06/v016_拟发全文_未发送.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-05-P06/v016_拟发全文_未发送.txt",
+    "prompt_sha256": "d044bdb67a462ab98f9ab5c6c277ecc21f8a0664dcbbbc8a435ff73458c0542f",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "identity-reference",
+        "purpose": "未央本人脸、星饰、马尾与身份比例",
+        "do_not_inherit": "三视图版式、白底、站姿、服装",
+        "entryId": "weiyang_identity_v002"
+      },
+      {
+        "index": 2,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261207_次日原工单/工作原图_待续审/DS20261126-05-P06_v015_模型原图.png",
+        "git_blob": "483c3020d1c1576e9dcd849acf844212f0d6b993",
+        "source_commit": "949254cfa7572c4b885833ccd12fbd7f12cea6a7",
+        "role": "edit-target",
+        "purpose": "v015 唯一完整编辑底图",
+        "do_not_inherit": "本轮实读明确列出的局部问题；其他区域保持原图"
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-05-P05_v029_模型原图.png",
+        "git_blob": "87f2129c072658505987624a7f41ae247fda60fa",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "continuity-reference",
+        "purpose": "短发朋友橙软袋和独立长带、袋口、仍留袋中的整橘",
+        "do_not_inherit": "P05的构图、姿势、反光、对白和其他格"
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-05-P06/v015_formal_审核绑定.json",
+    "review_batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261207A",
+    "batch_round_id": "READER-20261206-LAUNDRY-P06-R07",
+    "review_round": 2,
+    "dependencies_repairing": [],
+    "scope_note": "仅第1格第一个泡重新定位：把「看洗衣机啊。」完整泡体向右下移动到短发朋友头侧左上一短尾距离内的净空，单独尾尖确切到她紫灰发缘相邻约一指宽净空，不指窗户、空白或未央。首泡轮廓和尾都绝不能连触第二泡，按原读序。第二泡仍是短发朋友，第三泡未央，全部原句不改。第2格右手从她自己的橘袋取果、把橘放在未央膝上，左手提乳白篮，现有清楚动作与26:42→26:18读数全部保持，其他格、布局、衣装和所有已清楚文字不改。",
+    "prompt_change": {
+      "input_version": "v015",
+      "input_sha256": "b76e03eceb5381a5a39c23a6a7926cf4c5ad3553c896bda7eb79668fcd48211a",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-05-P06/v015_拟发全文_未发送.txt",
+      "previous_prompt_sha256": "78f088dfd4d702eeae58c9d719fe4c626a93627b5978481be28b68636f0755cf",
+      "edits": [
+        {
+          "issue_id": "DOT-1206-DS20261126-05-P06-G1-TAIL",
+          "before": "第1格把短发朋友先说的两泡真正分开，占她脸两边不同的留白。「看洗衣机啊。」独占一个袋形泡，有一条短尾越过净背景指向她左侧脸缘，不能碰第二泡；她的第二句保持另一条独立尾，第三句仍由未央接话；按原顺序布置，轮廓不相连。第2格沿用明确可读的同手取果动作：右手从自己的橘袋取橘放在未央腿上，左手仍提乳白篮。保留全部六句、26:42→26:18原计时、其余格不动。",
+          "after": "仅第1格第一个泡重新定位：把「看洗衣机啊。」完整泡体向右下移动到短发朋友头侧左上一短尾距离内的净空，单独尾尖确切到她紫灰发缘相邻约一指宽净空，不指窗户、空白或未央。首泡轮廓和尾都绝不能连触第二泡，按原读序。第二泡仍是短发朋友，第三泡未央，全部原句不改。第2格右手从她自己的橘袋取果、把橘放在未央膝上，左手提乳白篮，现有清楚动作与26:42→26:18读数全部保持，其他格、布局、衣装和所有已清楚文字不改。",
+          "reason": "三条独立尾皆见。第一尾落左窗亮区，约比朋友头顶高七十个图示像素，非人物头旁；第二尾尖紧邻朋友发顶，第三尾紧邻未央发际。",
+          "changed_approach": "仅第1格第一个泡重新定位：把「看洗衣机啊。」完整泡体向右下移动到短发朋友头侧左上一短尾距离内的净空，单独尾尖确切到她紫灰发缘相邻约一指宽净空，不指窗户、空白或未央。首泡轮廓和尾都绝不能连触第二泡，按原读序。第二泡仍是短发朋友，第三泡未央，全部原句不改。第2格右手从她自己的橘袋取果、把橘放在未央膝上，左手提乳白篮，现有清楚动作与26:42→26:18读数全部保持，其他格、布局、衣装和所有已清楚文字不改。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261206-LAUNDRY-P06",
+    "state": "completed",
+    "started_at": "2026-12-06T17:53:52.415Z",
+    "completed_at": "2026-12-06T17:54:41.931Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-05-P06/v016_第16次实际终态.json",
+    "output_path_or_error": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261207_0143原工单/工作原图_待续审/DS20261126-05-P06_v016_模型原图.png",
+    "sha256": "cae8de404d35c8490ed583af1d6bbd4633725b45ac102cbe6820c45dd2720332",
+    "git_blob": "a2b88e70f47bf30c6009196b23bc2c3bdab0e6aa",
+    "bytes": 2305533,
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "actual_native_tool": {
+    "tool": "image_gen.imagegen",
+    "invoked_at": "2026-12-06T17:53:52.415Z",
+    "returned_at": "2026-12-06T17:54:41.931Z",
+    "result_has_image": true,
+    "output_basename": "exec-05969eef-5a8a-47a2-810b-94dfbd1c4da4.png",
+    "output_hint_present": true,
+    "native_png_data_returned": true
+  },
+  "released": false
+}

@@ -1,0 +1,94 @@
+{
+  "preflight_job": "1207-0143-preflight-1",
+  "result": {
+    "task_id": "DS20261126-08",
+    "target_id": "DS20261126-08-P10",
+    "budget_id": "DS20261126-08-P10",
+    "target_kind": "base_page",
+    "tool": "OpenAI built-in imagegen",
+    "route": "MODEL_FULL_PAGE",
+    "policy_version": "reader-impact-v1",
+    "execution": "batch_review_repair",
+    "prompt_use": "repair",
+    "attempt": 14,
+    "image_version": "v014",
+    "source_description": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-08-P10_次日分镜描述.json#git-blob:eeec24c91825a08af61aa6f6824261cabefe0f9a",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-08-P10/v014_拟发全文_未发送.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-08-P10/v014_拟发全文_未发送.txt",
+    "prompt_sha256": "08538c75e8521a8db07b6fffe01b1f34c83d304b60f62f6abd71c3d76f024d46",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "identity-reference",
+        "purpose": "未央身份与比例",
+        "do_not_inherit": "白底、三视图排版、参考服装"
+      },
+      {
+        "index": 2,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/制作素材/20261207_次日原工单/工作原图_待续审/DS20261126-08-P10_v013_模型原图.png",
+        "git_blob": "86817f9b942504293421fe9ff9ef748b03152283",
+        "source_commit": "949254cfa7572c4b885833ccd12fbd7f12cea6a7",
+        "role": "edit-target",
+        "purpose": "v013 唯一完整编辑底图",
+        "do_not_inherit": "本轮实读明确列出的局部问题；其他区域保持原图"
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/在制/P09/P09_v005.png",
+        "git_blob": "306b2632d20c32be78149caa94798136cbd2db88",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "continuity-reference",
+        "purpose": "P09 v005 的房间和早餐状态，仅作一致性对照",
+        "do_not_inherit": "其他页分格、对白、机位、整体姿态"
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-08-P10/v013_formal_审核绑定.json",
+    "review_batch_id": "READER-20261201-SEVEN:DS20261126-08-P10:20261207A",
+    "batch_round_id": "READER-20261201-SEVEN-R30",
+    "review_round": 2,
+    "dependencies_repairing": [],
+    "scope_note": "第1格改变取景而非仅挡三字：紧贴同一手机略斜拍，未央拇指从右下沿横跨自己的第一泡，指腹和手机斜视的下沿共同遮住第一行以下整块。气泡背景连续、禁止抹除或模糊，唯一可读片段「昨天那段我听了」到此即止；「三扁」「真挺好」「你以后」均不可提前可读。另一侧朋友答句「你先把嘴里的包子咽了再打字。」完整清楚，保持同样头像和两人组。第2格不改内容，同一手机拇指退回边框，全句「昨天那段我听了三扁，真挺好，你以后少端着点。」与原答句逐字可读。第3格「生活感。」「滚。」与第4格暗屏、玻璃轨及花盆、中景保留。",
+    "prompt_change": {
+      "input_version": "v013",
+      "input_sha256": "b3796282a63929f6bdb367d66f6eb2b82ad3f015a081335d57f6375c15396380",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-08-P10/v013_拟发全文_未发送.txt",
+      "previous_prompt_sha256": "7fcdb571029812ad66cc20399d8b96e1e32aeb43ab18d25907d4b8da35a04b67",
+      "edits": [
+        {
+          "issue_id": "DOT-1206-DS20261126-08-P10-G1-REVEAL",
+          "before": "第1格手机改为手掌从下沿托起，右拇指横在第一条长气泡内，物理遮住关键三字的完整字位，拇指后方仍看得到连续气泡底色及未遮段；不使用模糊、暗影、空白框或删字。保留短发朋友的答句可见。第2格仍是同一手机、头像、两人群与消息，只把拇指移到下框外缘，完整露出「昨天那段我听了三扁，真挺好，你以后少端着点。」让读者到此才首次看清「三扁」。第3格「生活感。」「滚。」与第4格暗屏、中景定格保留，不编辑已清楚的字、两条聊天方向、玻璃与盆栽。",
+          "after": "第1格改变取景而非仅挡三字：紧贴同一手机略斜拍，未央拇指从右下沿横跨自己的第一泡，指腹和手机斜视的下沿共同遮住第一行以下整块。气泡背景连续、禁止抹除或模糊，唯一可读片段「昨天那段我听了」到此即止；「三扁」「真挺好」「你以后」均不可提前可读。另一侧朋友答句「你先把嘴里的包子咽了再打字。」完整清楚，保持同样头像和两人组。第2格不改内容，同一手机拇指退回边框，全句「昨天那段我听了三扁，真挺好，你以后少端着点。」与原答句逐字可读。第3格「生活感。」「滚。」与第4格暗屏、玻璃轨及花盆、中景保留。",
+          "reason": "起首完整；右侧「真挺好，」与下方「你以后」直接可见。不是只有起首；没有看到能认作「三扁，」的完整关键字串。",
+          "changed_approach": "第1格改变取景而非仅挡三字：紧贴同一手机略斜拍，未央拇指从右下沿横跨自己的第一泡，指腹和手机斜视的下沿共同遮住第一行以下整块。气泡背景连续、禁止抹除或模糊，唯一可读片段「昨天那段我听了」到此即止；「三扁」「真挺好」「你以后」均不可提前可读。另一侧朋友答句「你先把嘴里的包子咽了再打字。」完整清楚，保持同样头像和两人组。第2格不改内容，同一手机拇指退回边框，全句「昨天那段我听了三扁，真挺好，你以后少端着点。」与原答句逐字可读。第3格「生活感。」「滚。」与第4格暗屏、玻璃轨及花盆、中景保留。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261201-SEVEN",
+    "state": "completed",
+    "started_at": "2026-12-06T17:53:43.486Z",
+    "completed_at": "2026-12-06T17:55:16.056Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-08-P10/v014_第14次实际终态.json",
+    "output_path_or_error": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/制作素材/20261207_0143原工单/工作原图_待续审/DS20261126-08-P10_v014_模型原图.png",
+    "sha256": "af17fe869e1d9cd6465173e4e109e88477a216f5a6d6aa6e518d38fec0a3c67e",
+    "git_blob": "36ed0d4ba5cafcffa653d25a90f3a0777f0670dc",
+    "bytes": 2345581,
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "actual_native_tool": {
+    "tool": "image_gen.imagegen",
+    "invoked_at": "2026-12-06T17:53:43.486Z",
+    "returned_at": "2026-12-06T17:55:16.056Z",
+    "result_has_image": true,
+    "output_basename": "exec-bdf7dc5d-4a05-4e86-89b9-0cf2ec1ddb68.png",
+    "output_hint_present": true,
+    "native_png_data_returned": true
+  },
+  "released": false
+}
