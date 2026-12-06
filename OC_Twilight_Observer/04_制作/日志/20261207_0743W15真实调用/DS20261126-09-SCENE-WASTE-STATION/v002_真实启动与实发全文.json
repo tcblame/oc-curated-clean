@@ -1,0 +1,59 @@
+{
+  "task_id": "DS20261126-09",
+  "budget_id": "DS20261126-09-SCENE-WASTE-STATION",
+  "target_id": "DS20261126-09-SCENE-WASTE-STATION",
+  "target_kind": "reference_asset",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 2,
+  "image_version": "v002",
+  "review_batch_id": "DS20261126-09-SCENE-WASTE-STATION-B01",
+  "review_round": 2,
+  "batch_round_id": "WEIYANG-20261126-W15",
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-09-SCENE-WASTE-STATION/独立实读_审核绑定.json",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-09-SCENE-WASTE-STATION/v002_拟发全文_尚未发送.txt",
+  "source_taskspec": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-09-SCENE-WASTE-STATION/审核验收范围.json",
+  "prompt_sha256": "968bf9848b8b70c595423f093bbd7691a2b436176df7e957a3a28efd3b6c1597",
+  "prompt_change": {
+    "input_version": "v001",
+    "input_sha256": "2d1433dfa1bc9f2f26d010cf9c6dd88a8ddb8ea2ff0c364f5c7d25f9f28b1b32",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/09_黑板右下角/04_操场垃圾站_Prompt.txt",
+    "previous_prompt_sha256": "36f6d946c42ae32b0c29e4349b7db2245bfecde1a191dc55d8e7152ef38664fd",
+    "previous_prompt_source": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_09/04_操场垃圾站_Prompt.txt",
+    "edits": [
+      {
+        "issue_id": "W15-DS20261126-09-SCENE-WASTE-STATION-v001-01",
+        "before": "桶底和路径都处于同一自然高度。",
+        "after": "去近处局部架高水泥座，原两只独立带盖桶直接落在与人行道连续的同一水平铺面。保留右侧归集位置、墙、晚霞、红色球场和可走通的出口，不增加随身小灰桶。",
+        "reason": "沿车道侧和前缘都可看见露出的垂直混凝土面，桶轮及桶底在台顶，无坡道。",
+        "changed_approach": "沿当前人行道砖缝能走到桶旁，不跨台坎；桶底接触阴影贴在路面，不另画下沿立面。"
+      }
+    ]
+  },
+  "ordered_references": [
+    {
+      "index": 1,
+      "role": "edit-target",
+      "purpose": "唯一编辑底图；保留未列区域",
+      "do_not_inherit": "近右两只大桶均在高出人行道、带明显竖边的台座。",
+      "path": "DS20261126-09-SCENE-WASTE-STATION/DS20261126-09-SCENE-WASTE-STATION_v001.png",
+      "git_blob": "393db4a43cff973446353e17fb3a8f0f0ac0d5f0",
+      "sha256": "2d1433dfa1bc9f2f26d010cf9c6dd88a8ddb8ea2ff0c364f5c7d25f9f28b1b32",
+      "bytes": 3035247,
+      "archive_file": "未央_W15_三张v001待返修工作原件.zip",
+      "archive_sha256": "4e651bc94d01504d33c5f84beab74290fe2a16636972cdcd1008572b3fedc910",
+      "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三份Git外输入原件身份.json",
+      "storage": "private_git_external_archive"
+    }
+  ],
+  "dependencies_repairing": [],
+  "preflight_job": "1207-0743-w15-bound-reference-preflight-01",
+  "preflight_commit": "ac57aad28b934b790c1f8f21cd7c228239a41c34",
+  "state": "started",
+  "started_at": "2026-12-06T23:51:50.744Z",
+  "exact_prompt": "只编辑图1这张完整在制参考图。保留原构图及未列出的区域。不输出验收文字，不新增角色、对白或格线。\n\n《黑板右下角》放学后一楼后楼梯到操场垃圾站的无人空景母版。普通中国中学，视点在教学楼后侧沿低矮浅灰水泥矮墙旁的人行路径，远处一边是红色排球场和低栏杆，近景右边是固定垃圾归集点：二至三个大带盖的分开容器，朴素无可读文字、无品牌，去近处局部架高水泥座，原两只独立带盖桶直接落在与人行道连续的同一水平铺面。保留右侧归集位置、墙、晚霞、红色球场和可走通的出口，不增加随身小灰桶。落日从操场侧打出暖斜影，教学楼出口在路径另一端有可辨门框绿色护栏；让之后两人可以经过、停稳普通小灰桶，不在空景先画随身小灰桶、饼干或拖把。背景无学生、无路人、不画字、气泡、分格或多视点。自然空间斜纵深，细腻生活手绘漫画，竖幅。\n\n实际画面验收：沿当前人行道砖缝能走到桶旁，不跨台坎；桶底接触阴影贴在路面，不另画下沿立面。\n",
+  "archive_outside_git": "private Library ZIP; its raw image member matched this call once again",
+  "call_adapter": "image_gen__imagegen"
+}
