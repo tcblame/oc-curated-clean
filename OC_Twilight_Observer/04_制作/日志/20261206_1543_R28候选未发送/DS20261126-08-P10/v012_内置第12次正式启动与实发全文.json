@@ -1,0 +1,80 @@
+{
+  "task_id": "DS20261126-08",
+  "target_id": "DS20261126-08-P10",
+  "budget_id": "DS20261126-08-P10",
+  "target_kind": "base_page",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "policy_version": "reader-impact-v1",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 12,
+  "image_version": "v012",
+  "source_description": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json#git-blob:21aa0f1f486ed013b4346db64ebe601b9520b9b8;page=10",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1543_R28候选未发送/DS20261126-08-P10/v012_拟发全文_未发送.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1543_R28候选未发送/DS20261126-08-P10/v012_拟发全文_未发送.txt",
+  "prompt_sha256": "2606b455e39fc0006e68255e391e72cd078bb2b06c907230e05ff6240f4d479e",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+      "role": "identity-reference",
+      "purpose": "未央身份与比例",
+      "do_not_inherit": "白底、三视图排版、参考服装"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/制作素材/20261206_R27返修/工作原图_待续审/DS20261126-08-P10_v011_模型原图.png",
+      "git_blob": "8dc1b9540adea09d2c22685ffc17cb25431ca84b",
+      "source_commit": "e132ecdfb2b835ab7dd49939d57ff07034eba0a9",
+      "role": "edit-target",
+      "purpose": "唯一完整编辑底图",
+      "do_not_inherit": "本轮明确原画错误，其他区域保持"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/在制/P09/P09_v005.png",
+      "git_blob": "306b2632d20c32be78149caa94798136cbd2db88",
+      "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+      "role": "continuity-reference",
+      "purpose": "P09 v005 的房间和早餐状态，仅作一致性对照",
+      "do_not_inherit": "其他页分格、对白、机位、整体姿态"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1443七页工单续接/DS20261126-08-P10/v011_formal_审核绑定.json",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
+  "batch_round_id": "READER-20261201-SEVEN-R28",
+  "review_round": 8,
+  "dependencies_repairing": [],
+  "scope_note": "只让图2第3格桌上手机的可读区域稍近、近于正视，手机仍平放且同一个桌面和阳光，画面其余元素原位。保持两人群、时间及头像，右栏这一次「生活感。」独占完整宽松消息块，第三字用普通正楷，扩开四字符间距到都完整可辨；「感」上咸右斜钩、内口，下方心含左点卧钩及右点，不得自造字或印出解释。左栏「滚。」逐字不变；第2格主消息「昨天那段我听了三扁，真挺好，你以后少端着点。」一字不换，保留扁。第1、2格重复短发朋友的对答中的完整准确「你先把嘴里的包子咽了再打字。」只校修同一个字位「咽」，口左、因右，不是「啊」，不改群幅、归属、人物和背景。其他图格和第4格暗屏都不动。",
+  "prompt_change": {
+    "input_version": "v011",
+    "input_sha256": "fed18b1732484c0df47d3d3951653ccb7439c806aada5e842b4877fdfde45cfc",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1443七页工单续接/DS20261126-08-P10/v011_拟发全文_未发送.txt",
+    "previous_prompt_sha256": "7ae74dabea09c8f95608b44c8074b80ecebeed61f1b15938c5023c9969f54671",
+    "edits": [
+      {
+        "issue_id": "DOT-1206-DS20261126-08-P10-G3-SHENGHUOGAN",
+        "before": "只改G3左下手机画面偏右上方的右栏消息：「生活感。」。字顺生、活、感、句号；「感」正楷上咸下心，底心左点中钩与右点可读，只显示完整汉字，不显示结构说明。保留同屏对方的「滚。」、双方头像位置和聊天顺序，不新增字或消息，不改衣领或镜头。G2已经准确的整条「昨天那段我听了三扁，真挺好，你以后少端着点。」一字不动，扁仍是户框不带羽，保持一整泡。G1与G4的手机、两人、背景、玻璃与暗屏不动。",
+        "after": "只让图2第3格桌上手机的可读区域稍近、近于正视，手机仍平放且同一个桌面和阳光，画面其余元素原位。保持两人群、时间及头像，右栏这一次「生活感。」独占完整宽松消息块，第三字用普通正楷，扩开四字符间距到都完整可辨；「感」上咸右斜钩、内口，下方心含左点卧钩及右点，不得自造字或印出解释。左栏「滚。」逐字不变；第2格主消息「昨天那段我听了三扁，真挺好，你以后少端着点。」一字不换，保留扁。第1、2格重复短发朋友的对答中的完整准确「你先把嘴里的包子咽了再打字。」只校修同一个字位「咽」，口左、因右，不是「啊」，不改群幅、归属、人物和背景。其他图格和第4格暗屏都不动。",
+        "reason": "R27真实正式独立复审未通过；只按本轮像素实证变更。",
+        "changed_approach": "G3桌上屏略近至正视，扩大有效文字区域，而非原处再补一笔；咽仍复核精确文字。"
+      },
+      {
+        "issue_id": "DOT-1206-DS20261126-08-P10-G1-G2-YAN",
+        "before": "G1与G4的手机、两人、背景、玻璃与暗屏不动。",
+        "after": "第1、2格重复短发朋友的对答中的完整准确「你先把嘴里的包子咽了再打字。」只校修同一个字位「咽」，口左、因右，不是「啊」，不改群幅、归属、人物和背景。",
+        "reason": "两位独立实读者发现相同重复回复字形回退。"
+      }
+    ]
+  },
+  "work_order_id": "READER-20261201-SEVEN",
+  "state": "started",
+  "started_at": "2026-12-06T08:46:33.401Z",
+  "preflight_job": "1206-1543-seven-r28-preflight-01",
+  "preflight_commit": "3d47bc2be8eb62928f04f48a18cb5a5cade2f1ba",
+  "model_prompt_exact": "用图2作唯一完整编辑底图。图1仅为未央姓名角色的身份、比例、星饰与发型，不继承三视图白底、服装、布局与姿态。图3只供P09 v005 的房间和早餐状态，仅作一致性对照；不套用其整页分格、其他姿势、对白或构图。\n只让图2第3格桌上手机的可读区域稍近、近于正视，手机仍平放且同一个桌面和阳光，画面其余元素原位。保持两人群、时间及头像，右栏这一次「生活感。」独占完整宽松消息块，第三字用普通正楷，扩开四字符间距到都完整可辨；「感」上咸右斜钩、内口，下方心含左点卧钩及右点，不得自造字或印出解释。左栏「滚。」逐字不变；第2格主消息「昨天那段我听了三扁，真挺好，你以后少端着点。」一字不换，保留扁。第1、2格重复短发朋友的对答中的完整准确「你先把嘴里的包子咽了再打字。」只校修同一个字位「咽」，口左、因右，不是「啊」，不改群幅、归属、人物和背景。其他图格和第4格暗屏都不动。\n只输出包含原四格的完整同风格漫画页，不新画封面或额外格，原对白未被指定处一律照保留。"
+}
