@@ -1,0 +1,162 @@
+{
+  "opened_at": "2026-12-06T18:14:45.401936525Z",
+  "open_tool_event": {
+    "tool": "view_image",
+    "target": "target.png",
+    "called_after_utc": "2026-12-06T18:14:44.846123457Z",
+    "returned_before_utc": "2026-12-06T18:14:45.401936525Z"
+  },
+  "reference_open_tool_events": [
+    {
+      "tool": "view_image",
+      "target": "neighbor.png",
+      "called_after_utc": "2026-12-06T18:14:47.925382360Z",
+      "returned_before_utc": "2026-12-06T18:14:48.348094864Z"
+    },
+    {
+      "tool": "view_image",
+      "target": "identity.png",
+      "called_after_utc": "2026-12-06T18:14:51.565037014Z",
+      "returned_before_utc": "2026-12-06T18:14:52.200753213Z"
+    }
+  ],
+  "target_opens": 1,
+  "context": {
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": true,
+    "kb_used": false,
+    "notes": "自动继承上下文/记忆含旧版报告摘要；未主动检索，未把旧报告或历史作证，未提供同版原审签文件。KB hints=none。"
+  },
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "identity_outfit": "左前未央黑高马尾、星饰、金棕虹膜，米白针织；远景短灰紫发、浅蓝上衣、灰长裤、浅鞋。",
+      "anatomy_position": "未央左前近口举咬过的包子，前景大拇指横跨屏幕；短发朋友在门外紫花右边蹲看手中手机。",
+      "exact_text": "「二人群」「08:42」「昨天那段我听了」「你先把嘴里的包子咽了再打字。」；首条其余并非可读像素。",
+      "balloons_reading": "没有空中气泡；靠右未央星饰头像的首条先读，靠左灰紫发头像的回复次读；拇指横盖首条下段，没遮回复关键字。",
+      "continuity_regression": "盘内两个外观看似完整的包子；手里一个有露馅缺口。浅盆紫花和其右后边绿叶有对应。"
+    },
+    {
+      "panel": 2,
+      "identity_outfit": "左边未央黑发、星饰及耳朵；画面集中于手和屏，衣领及朋友实体不可确认。",
+      "anatomy_position": "手改托手机下沿，拇指没有压消息；俯拍同类粉金壳、屏顶和底部控件，背景仍有包与杯。",
+      "exact_text": "「昨天那段我听了三扁，真挺好，你以后少端着点。」「你先把嘴里的包子咽了再打字。」「二人群」「08:42」。",
+      "balloons_reading": "右头像旁为单一块三行已发消息，左头像下为同一回复；没有额外气泡或独立「三扁」消息。",
+      "continuity_regression": "与G1开头、双方头像同边、回复及手机界面相接。"
+    },
+    {
+      "panel": 3,
+      "identity_outfit": "未央星饰黑高马尾、米白外针织，白尖领及红蝴蝶结露出，对P09圆领居家内搭不连续。",
+      "anatomy_position": "左边未央在木地板内侧餐桌前双手持包，包离嘴；手机桌面近前；未见朋友实体在室内。",
+      "exact_text": "「生活感。」「滚。」「二人群」「08:42」。第一条字距较松，不构成额外词或错误。",
+      "balloons_reading": "「生活感。」在靠右头像的上一行，「滚。」在靠左头像的下一行；消息在同一屏内。",
+      "continuity_regression": "手里一个有露馅缺口，盘内两个外观看似完整；同一杯豆浆。"
+    },
+    {
+      "panel": 4,
+      "identity_outfit": "黑发星饰、金棕眼未央左内；灰紫短波波、近眼紫、浅蓝卫衣和灰裤浅鞋的朋友在右外；未央侧领露白尖领，结被姿态挡住不可判。",
+      "anatomy_position": "未央托颌向右，朋友门外蹲着托腮望回，双向笑；中间有玻璃竖轨和门槛，近景手机平放。",
+      "exact_text": "无文字；黑屏无群聊内容。",
+      "balloons_reading": "无气泡，人物对视为终拍。",
+      "continuity_regression": "室内桌面盘与豆浆之间的手机屏为黑；紫花浅盆可辨，朋友后方右边缘有绿叶但未露出第二盆盆体；盘内可见完整一只、露馅残块一只，手里无包。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "是不是G1/G2同条原消息？拇指挡了什么？",
+      "location": "G1右消息、G2右消息",
+      "observation": "G1只读「昨天那段我听了」，其后由横在玻璃上的拇指盖住；G2右侧同一形态头像和同开头，整块读「昨天那段我听了三扁，真挺好，你以后少端着点。」。「扁」可辨，不读成「扇」或「遍」。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "两格先遮后揭，错字包袱完整。"
+    },
+    {
+      "question": "回复归谁、有没有被挡？",
+      "location": "G1/G2左消息",
+      "observation": "两格左灰紫发头像同侧，回复完整「你先把嘴里的包子咽了再打字。」；G1拇指在回复上方，未截字。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "无归属歧义，包子与回信接上。"
+    },
+    {
+      "question": "G3两条新消息及室内人物？",
+      "location": "G3桌面屏及左边未央",
+      "observation": "屏上右星饰头像对应「生活感。」，屏下左灰紫发头像对应「滚。」；木地板室内只画未央；朋友此格只以头像出现。没有显式手指滚动，但显示的是两条新消息。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "最新消息顺序和发件方明确，不误读朋友进室内。"
+    },
+    {
+      "question": "G4黑屏及花盆有无变化？",
+      "location": "P09 G1/G2，P10 G1/G4门外与G4桌面",
+      "observation": "黑屏手机在门轨室内侧、盘后和豆浆杯偏左。P09 G2和P10 G1都见朋友左边浅盆团状紫花，右后方独立绿叶植株；P09 G1换相机角度，同类绿叶投影在人物左边，不能仅凭该画面左右判断挪盆。P10 G4紫花和浅盆仍在朋友左侧竖轨旁，可辨轮廓纹样；右边缘仍见一簇相近绿叶，但盆口/盆身被朋友和裁切挡住，不能确认第二盆纹样或绝对位置，也未见它替换紫花盆的证据。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "稳定落地及隔门可读；不能将画外部分报成逐像素相同。"
+    },
+    {
+      "question": "短发朋友近眼实际颜色，可以比哪些图？",
+      "location": "P10 G4、P10 G1、P09 G2、identity",
+      "observation": "P10 G4靠镜头一眼虹膜明显是紫/淡紫高光，较远一眼的窄小可见部分不宜据此断言同色或异色；P10 G1脸小且低头，无可靠近眼读色。P09 G2较近虹膜偏低饱和灰紫、暖光下偏褐灰；与G4较鲜紫并非完全同一表现。identity只画未央，不提供朋友眼色；没有P08。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "同人物仍清楚，色调/饱和度差异可见，不能核对P08或认定改了设定。"
+    },
+    {
+      "question": "包子数量与咬口能追到哪？",
+      "location": "P10 G1手/盘、G3手/盘、G4前景盘",
+      "observation": "G1与G3都可数手里一只有明显露馅缺口，盘上各两只完整外观。G4手托颌，盘可见一只完整、一只露馅的未吃完残块；较前减少一只可见包，总数不等，无法从画面证明哪一只吃掉、拿走或移位，也无法把残块确认为先前手持的那只。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "未吃完早餐明确；按连续数道具能看见一只的差额，但不是消息或末格动作的歧义。"
+    },
+    {
+      "question": "G3领口是否换了？",
+      "location": "P09 G1/G3/G4 vs. P10 G3，兼看P10 G1/G4",
+      "observation": "P09浅色圆领不带结；P10 G3针织外套里面明确有白尖领加红结，与参考校服上身特征同类而非P09的居家内搭；G4侧面亦有白尖领，G1领子仅露局部无法据其确认红结。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "同一分钟早餐连续性出现可见服装漂移，不破坏人物辨认或故事动作。"
+    }
+  ],
+  "outcome": "pass",
+  "outcome_notes": "目标页五类完整核过。阻断项未发现；领口确实漂移、包子可见数量少一、短发朋友眼色呈现差异均记 advisory。本独立审计不代表正式入库。",
+  "input_identity": {
+    "version": "v014",
+    "sha256": "af17fe869e1d9cd6465173e4e109e88477a216f5a6d6aa6e518d38fec0a3c67e",
+    "git_blob": "36ed0d4ba5cafcffa653d25a90f3a0777f0670dc",
+    "bytes": 2345581
+  },
+  "input_verification": {
+    "target.png": {
+      "bytes": 2345581,
+      "sha256": "af17fe869e1d9cd6465173e4e109e88477a216f5a6d6aa6e518d38fec0a3c67e",
+      "git_blob": "36ed0d4ba5cafcffa653d25a90f3a0777f0670dc",
+      "matches_acceptance": true
+    },
+    "identity.png": {
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "matches_acceptance": true
+    },
+    "neighbor.png": {
+      "bytes": 2391288,
+      "sha256": "7d24306d86e176d09d050734caa86862281f66031663871d534d5b9da57b6311",
+      "git_blob": "306b2632d20c32be78149caa94798136cbd2db88",
+      "matches_acceptance": true
+    }
+  },
+  "reviewed_at": "2026-12-06T18:15:30.719655Z"
+}
