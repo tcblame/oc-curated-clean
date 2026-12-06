@@ -1,0 +1,122 @@
+{
+  "version": "v012",
+  "page": "P10",
+  "story": "你先别按删除",
+  "issue_id": "DOT-1206-DS20261126-08-P10-G3-SHENGHUOGAN",
+  "review_tool": "functions.exec → tools.view_image",
+  "target_actual_open_count": 1,
+  "actual_target_open_tool_call": "functions.exec, tools.view_image(target.png), succeeded",
+  "reference_actual_open_counts": {
+    "identity.png": 1,
+    "neighbor.png": 2
+  },
+  "start_utc": "2026-12-06T08:48:42Z",
+  "end_utc": "2026-12-06T08:48:47Z",
+  "timestamp_tool": "clock.curr_time before and after target reading",
+  "input_manifest": [
+    {
+      "file": "target.png",
+      "bytes": 2406383,
+      "git_blob": "93659033ce11808e4953254fa66d3f3ecabbd263",
+      "sha256": "b6ca74487108786a724b700eff128068db9dd678bfe4a38267b3304f74b65f8b"
+    },
+    {
+      "file": "identity.png",
+      "bytes": 4869780,
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c"
+    },
+    {
+      "file": "neighbor.png",
+      "bytes": 2391288,
+      "git_blob": "306b2632d20c32be78149caa94798136cbd2db88",
+      "sha256": "7d24306d86e176d09d050734caa86862281f66031663871d534d5b9da57b6311"
+    },
+    {
+      "file": "acceptance.json",
+      "bytes": 11777,
+      "git_blob": "87d670bd69ab6db8a76b906a6e34e7a283391a91",
+      "sha256": "d4141382adb9b499f1671c7d5fc9b217f1e0525b3f22a99d3b4bd6a4c9c7ce19"
+    }
+  ],
+  "context": {
+    "kb_hints_present": false,
+    "kb_loaded": false,
+    "search_used": false,
+    "long_term_memory_files_read": false,
+    "old_reports_read": false,
+    "other_agent_outputs_read": false,
+    "parent_chat_consulted": false,
+    "project_other_directories_read": false,
+    "generation_prompts_read": false,
+    "automatic_environment_context_received": true,
+    "automatic_environment_context_used_as_evidence": false
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "G1": "近处黑高马尾金星的未央手拿已咬肉包，另手握带屏框手机；远处灰紫短发浅蓝衣朋友蹲在阳台紫花盆旁看自己的手机。右头像未央，左头像朋友。右块实际仍清楚显示「昨天那段我听了三扁，真挺好，你以后少端着点。」；拇指压住右边缘，但没遮住后半字。左回「你先把嘴里的包子咽了再打字。」。",
+    "G2": "同色手机在米色针织袖的两手间，拇指在两边，背景早餐。右栏未央同一块分三行「昨天那段我听了／三扁，真挺好，／你以后少端着点。」；左栏朋友重复「你先把嘴里的／包子咽了再打字。」。",
+    "G3": "未央闭眼笑、两手把咬过的包子离嘴握着，手机在桌上，旁为包子盘和豆浆。手机框内右上「生活感。」字距较宽，左下「滚。」；头像和前两格相同。清楚露出米白针织下的白尖领及红蝴蝶结。",
+    "G4": "未央在室内托下巴，短发朋友在阳台花盆旁托腮蹲着，隔竖门框、下方门轨互看并笑。前景豆浆、未吃完的肉包和屏幕黑且无字的手机，室内外都有斑驳晨光。朋友浅蓝上衣、灰裤、浅色鞋。"
+  },
+  "challenge_checks": [
+    {
+      "question": "G1只让读者看到首句吗？",
+      "location": "G1右栏白消息块及右拇指",
+      "observation": "拇指压的是右边缘，三行从「昨天那段我听了」到「你以后少端着点。」均能读；因此G2没有揭开首条全文的新信息，破坏预设的错字揭晓节拍。",
+      "result": "FAIL"
+    },
+    {
+      "question": "G2「三扁」是扁而不是扇或遍吗，全文是否同一块？",
+      "location": "G2右栏第二行与整块",
+      "observation": "所见为扁，无羽或辶；正文及两逗号、句号完整连在同块。",
+      "result": "PASS"
+    },
+    {
+      "question": "G1/G2朋友回复应完全相同且不改字吗？",
+      "location": "G1/G2左栏",
+      "observation": "两处都读「你先把嘴里的包子咽了再打字。」。",
+      "result": "PASS"
+    },
+    {
+      "question": "G3「生活感。」与「滚。」有没有错偏旁或归错人？",
+      "location": "G3桌上手机右上和左下",
+      "observation": "右上感见上咸下心，字距虽宽仍为一条消息；左下滚及句号可读，头像对应两人。",
+      "result": "PASS"
+    },
+    {
+      "question": "有没有气泡指错人或画外文字？",
+      "location": "G1–G4",
+      "observation": "前三格文字均在玻璃屏内，右未央、左朋友，上下顺序清楚；G4没有气泡及屏中文字。",
+      "result": "PASS"
+    },
+    {
+      "question": "身份、衣装和可见鞋袜可确认到哪里？",
+      "location": "G1/G2/G3/G4人物",
+      "observation": "未央黑高马尾、金星和眼形与参考相符；米白针织可见；G3白尖领红结显出校服式内搭，批准衣装指居家针织，内搭未明订，列为提醒。未央腿脚不入镜，无法证实深灰裤/袜/拖鞋；朋友浅蓝衣灰裤浅鞋一致，袜被挡。",
+      "result": "ADVISORY"
+    },
+    {
+      "question": "解剖、站位及持物是否读通？",
+      "location": "G1两人、G2握机、G3持包子、G4隔门",
+      "observation": "G1两人各自用手机；近处持物可分开，G2双手支机，G3双手持包子，G4手与各自面部不串，两个空间由门轨分隔。未看到足以阻断阅读的解剖问题。",
+      "result": "PASS"
+    },
+    {
+      "question": "房间、早餐和G4暗屏是否连贯？",
+      "location": "P09对P10 G1/G4",
+      "observation": "木餐桌、包子、浅色豆浆、玻璃门、晨光和阳台紫花分区延续；G4手机是暗屏反光而非亮起，花盆落地。只用P09核房间、早餐。",
+      "result": "PASS"
+    }
+  ],
+  "outcome": "FAIL",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}
