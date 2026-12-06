@@ -1354,6 +1354,125 @@ class GateTests(unittest.TestCase):
             with self.subTest(label=label), patch.dict(target, changes):
                 self.assertTrue(self.order_gate("repair")[0])
 
+    def reopened_work_order_slot(self, *, old_pass=True):
+        workflow, order, records = self.incremental_pair()
+        self.data["images"].pop()
+        self.data["stories"][0]["base_image_ids"] = ["page"]
+        workflow.update(planned_image_ids=["page"], initial_generated_image_ids=["page"])
+        order["image_ids"] = ["page"]
+        (self.root / "order.json").write_text(json.dumps({"work_order_id": "reader", "jobs": [{"image_id": "page"}]}))
+        batch = self.image["review_batch"]
+        original = ("v0", "0" * 64)
+        batch.update(start_image_version=original[0], start_image_sha256=original[1], presentation_status="active")
+
+        def timestamp(hour, minute):
+            return f"2026-11-28T{hour:02}:{minute:02}:00+08:00"
+
+        identity = original
+        for n in range(1, 7):
+            rid = f"reader-{n}"
+            opened = timestamp(8 + n, 0)
+            read_at = timestamp(8 + n, 10) if n == 1 else timestamp(7 + n, 45)
+            member = {"batch_id": batch["batch_id"], "round": n,
+                      "image_version": identity[0], "image_sha256": identity[1]}
+            wave = {"round_id": rid, "opened_at": opened, "closed_at": timestamp(8 + n, 55), "members": {"page": member}}
+            order["rounds"].append(wave)
+            review = copy.deepcopy(records["page"][0][0])
+            review.update(member, image_id="page", batch_round_id=f"reader-{max(1, n - 1)}", opened_at=read_at,
+                          reviewed_at=read_at, evidence=f"read-{n}.json", **self.fresh_context(f"old-{n}"))
+            if n > 1:
+                review["review_phase"] = "batch_rereview"
+            if n < 6 or old_pass:
+                self.image["dot_reviews"].append(review)
+            if n == 6:
+                wave["blocked"] = {"page": {"reason": "prior pass awaiting disposition", "resume_when": "review evidence checked",
+                                            "blocked_at": opened, "evidence": "held.json"}}
+                (self.root / "held.json").write_text("{}")
+                break
+            fix = self.no_repair(review)
+            fix["completed_at"] = timestamp(8 + n, 30)
+            if n in (1, 3):
+                review["outcome"] = "fail"
+                identity = ("v1", "1" * 64) if n == 1 else (self.image["version"], self.image["identity"]["sha256"])
+                fix.update(action="repaired", target="image", output_version=identity[0], output_sha256=identity[1],
+                           started_at=timestamp(8 + n, 20), tool="imagegen", tool_receipt=f"attempt-{n}",
+                           prompt_path=f"prompt-{n}.txt", budget_id="page", addressed_issue_ids=[f"issue-{n}"])
+            self.image["dot_repairs"].append(fix)
+        member = dict(member, fresh_review_required=True)
+        if old_pass:
+            member["supersedes_review_evidence"] = review["evidence"]
+        order["rounds"].append({"round_id": "reader-7", "opened_at": timestamp(15, 0), "members": {"page": member}})
+        fresh = copy.deepcopy(review)
+        fresh.update(batch_round_id="reader-7", review_phase="deferred_replacement", outcome="fail",
+                     evidence="new-full-read.json", opened_at=timestamp(15, 1), reviewed_at=timestamp(15, 2),
+                     issues=[{"severity": "blocking", "reader_impact": "关键错字改变最后一页笑点"}],
+                     **self.fresh_context("new"))
+        return member, review, fresh
+
+    def record_reopened_work_order_read(self, read):
+        (self.root / read["evidence"]).write_text(json.dumps(read))
+        self.image["dot_reviews"].append(read)
+
+    def test_slot_six_with_two_or_three_actual_repairs_can_use_real_new_blocking_review(self):
+        member, old, fresh = self.reopened_work_order_slot()
+        snapshot = copy.deepcopy(old)
+        self.assertEqual(self.order_gate("review", "page")[0], [])
+        self.assertTrue(self.order_gate("repair", "page")[0])
+        self.record_reopened_work_order_read(fresh)
+        for prior in (0, 1):
+            with self.subTest(prior=prior), patch.dict(self.image["review_batch"],
+                                                      prior_actual_generation_rounds_in_same_presentation=prior):
+                self.assertEqual(gate.actual_generation_rounds_before(self.image, 6), prior + 2)
+                errors, result = self.order_gate("repair", "page")
+                self.assertEqual(errors, [])
+                self.assertEqual(result["repair_image_ids"], ["page"])
+        self.assertEqual(old, snapshot)
+        self.assertEqual(member["supersedes_review_evidence"], old["evidence"])
+        self.assertTrue(self.order_gate("repair", "second")[0])
+        with patch.dict(self.image["review_batch"], prior_actual_generation_rounds_in_same_presentation=3):
+            self.assertTrue(self.order_gate("repair", "page")[0])
+        with patch.dict(self.image["review_batch"], presentation_status="abandoned"):
+            self.assertTrue(self.order_gate("repair", "page")[0])
+        with patch.dict(self.image, policy_reassessment={}), patch.object(gate, "pixel_reassessment_errors", return_value=[]):
+            self.assertTrue(any("原像素重审" in e for e in self.order_gate("repair", "page")[0]))
+        fix = self.no_repair(fresh)
+        fix.update(action="repaired", target="image", output_version="v3", output_sha256="3" * 64,
+                   started_at="2026-11-28T15:03:00+08:00", completed_at="2026-11-28T15:04:00+08:00",
+                   tool="imagegen", tool_receipt="slot-six-model-receipt", prompt_path="prompt-six.txt",
+                   budget_id="page", addressed_issue_ids=["late-hard-error"])
+        self.image["dot_repairs"].append(fix)
+        errors, result = self.order_gate("rereview", "page")
+        self.assertEqual(errors, [])
+        self.assertEqual(result["pending_rereview_image_ids"], ["page"])
+        self.assertTrue(self.order_gate("submit")[0])
+
+    def test_reopened_slot_rejects_old_wrong_or_narrow_read_and_an_unbound_request(self):
+        member, _, fresh = self.reopened_work_order_slot(old_pass=False)
+        self.assertEqual(self.order_gate("review", "page")[0], [])
+        self.record_reopened_work_order_read(fresh)
+        receipt = self.root / fresh["evidence"]
+        for changes in ({"image_id": "second"}, {"review_scope": "exact_text_only"}, {"outcome": "pass"},
+                        {"context_id": "prior-later-audit"}, {"reviewed_at": "2026-11-28T14:01:00+08:00"}):
+            with self.subTest(receipt_changes=changes):
+                receipt.write_text(json.dumps({**fresh, **changes}))
+                self.assertTrue(self.order_gate("repair", "page")[0])
+        receipt.unlink()
+        self.assertTrue(self.order_gate("repair", "page")[0])
+        receipt.write_text(json.dumps(fresh))
+        with patch.dict(fresh, issues=[{"severity": "advisory", "reader_impact": "minor"}]):
+            receipt.write_text(json.dumps(fresh))
+            self.assertTrue(any("阻断问题" in e for e in self.order_gate("repair", "page")[0]))
+        receipt.write_text(json.dumps(fresh))
+        with patch.dict(member, image_sha256="9" * 64):
+            self.assertTrue(self.order_gate("repair", "page")[0])
+        request = {"target_id": "page", "budget_id": "page", "work_order_id": "reader", "batch_round_id": "reader-7",
+                   "review_batch_id": member["batch_id"], "review_round": 6, "review_evidence": fresh["evidence"],
+                   "prompt_change": {"input_version": member["image_version"], "input_sha256": member["image_sha256"]}}
+        self.assertEqual(self.prompt_cli(request)[0], 0)
+        status, _, archive = self.prompt_cli({**request, "review_evidence": "prior-later-audit.json"})
+        self.assertEqual(status, 1)
+        archive.assert_not_called()
+
     def test_next_day_work_order_batch_restarts_from_last_actual_repair(self):
         self.image_repair_in_round()
         _, order, records = self.incremental_pair()

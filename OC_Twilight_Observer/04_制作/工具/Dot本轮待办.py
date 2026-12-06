@@ -200,6 +200,8 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, work_order, r
         elif stage == "review":
             if not read:
                 row["action"] = "full_review"
+                if member.get("fresh_review_required") is True:
+                    row["review_phase"] = "deferred_replacement"
             else:
                 row.update(action="verify_registered_review", evidence=read.get("evidence"))
         elif fix:

@@ -11,6 +11,7 @@ import socket
 import struct
 import subprocess
 import sys
+from typing import NamedTuple
 
 from 漫画提示词留档 import next_day_description, production_actor_allowed, prompt_archive_gate, text_value
 
@@ -375,6 +376,14 @@ def nonblocking_reassessment_errors(image: dict, review: dict, ordered: list[dic
     return errors
 
 
+class WorkOrderReadStage(NamedTuple):
+    blocked: bool
+    earliest: datetime | None
+    fresh_required: bool = False
+    superseded_evidence: str | None = None
+    batch_id: str | None = None
+
+
 def work_order_read_stages(order, images):
     """从冻结成员和每页绑定的真实处理回执还原各轮正式复审起点。"""
     stages = {}
@@ -385,6 +394,10 @@ def work_order_read_stages(order, images):
         blocked = wave.get("blocked") or {}
         members = {i: m for i, m in wave["members"].items() if i in images and isinstance(m, dict)
                    and type(m.get("round")) is int and m.get("batch_id")}
+        for iid, member in members.items():
+            if member.get("fresh_review_required") is True:
+                stages[(wave.get("round_id"), iid, member["round"])] = WorkOrderReadStage(
+                    iid in blocked, boundary, True, member.get("supersedes_review_evidence"), member["batch_id"])
         for iid, member in members.items():
             if iid in blocked:
                 continue
@@ -399,7 +412,7 @@ def work_order_read_stages(order, images):
                 break
             boundary = max(boundary, end)
         for iid, member in members.items():
-            stages[(wave.get("round_id"), iid, member["round"] + 1)] = (iid in blocked, boundary)
+            stages[(wave.get("round_id"), iid, member["round"] + 1)] = WorkOrderReadStage(iid in blocked, boundary)
     return stages
 
 
@@ -409,32 +422,67 @@ def formal_reviews(image, stages):
     bid = batch.get("batch_id")
     if not batch.get("work_order_id"):
         return [r for r in image.get("dot_reviews", []) if r.get("batch_id") == bid]
+    superseded = {(n, stage.superseded_evidence) for (_, iid, n), stage in stages.items()
+                  if iid == image["image_id"] and stage.batch_id == bid and text_value(stage.superseded_evidence)}
     rows = []
     for read in image.get("dot_reviews", []):
         if read.get("batch_id") != bid or read.get("review_phase") == "immediate":
             continue
+        if (read.get("outcome") == "pass" and text_value(read.get("evidence"))
+                and (read.get("round"), read["evidence"]) in superseded):
+            continue
         stage = stages.get((str(read.get("batch_round_id")), image["image_id"], read["round"])) if type(read.get("round")) is int else None
-        if stage and stage[0]:
+        if stage and stage.blocked:
             # 如借书卡 P08：原轮阻塞后的即时实读不能占后继轮正式位。
             continue
         if read.get("release_eligible") is False:
             # 旧协议的即时失败已在整批阶段真实读出时，保留该次失败处置。
             opened = review_time(read.get("opened_at"))
-            if not (stage and stage[1] and opened and opened >= stage[1]
+            if not (stage and stage.earliest and opened and opened >= stage.earliest
                     and read.get("outcome") in ("fail", "uncertain") and "review_phase" not in read):
                 continue
         rows.append(read)
     return rows
 
 
-def work_order_read_errors(image, stages):
+def fresh_work_order_read_errors(image, review, stage, root):
+    errors = context_errors(review)
+    if review.get("review_phase") != "deferred_replacement" or review.get("release_eligible") is False:
+        errors.append("重开的工单审核槽须登记新完整正式审核")
+    opened = review_time(review.get("opened_at"))
+    if not opened or not stage.earliest or opened < stage.earliest:
+        errors.append("重开的工单审核槽必须在本轮开启后重新读原图")
+    evidence = review.get("evidence")
+    try:
+        if not text_value(evidence) or Path(evidence).is_absolute():
+            raise ValueError
+        path = (root / evidence).resolve()
+        if not path.is_relative_to(root.resolve()):
+            raise ValueError
+        receipt = json.loads(path.read_bytes())
+        if not isinstance(receipt, dict) or receipt.get("image_id") != image["image_id"] or any(
+                k not in receipt or receipt[k] != v for k, v in review.items() if k != "evidence"):
+            raise ValueError
+    except (OSError, ValueError):
+        errors.append("重开的工单审核槽须有仓库内同图位、同轮、同结论的实际独立全图回执")
+    if candidate_read_reuse(image, review, root):
+        errors.append("重开的工单审核槽不可复用候选即时读图凭据")
+    prior = [image.get("main_review"), *(image.get("main_review_history") or []), *image.get("dot_reviews", [])]
+    if any(isinstance(old, dict) and old is not review and any(
+            review.get(key) and review[key] == old.get(key) for key in ("context_id", "context_evidence", "evidence"))
+            for old in prior):
+        errors.append("重开的工单审核槽不可复用已有独立复核的上下文或读图凭据")
+    return errors
+
+
+def work_order_read_errors(image, stages, *, root=ROOT):
     batch = image.get("review_batch") or {}
     if not batch.get("work_order_id"):
         return []
     reads = [r for r in image.get("dot_reviews", []) if r.get("batch_id") == batch.get("batch_id")]
     errors = []
     for r in reads:
-        if "review_phase" in r and r["review_phase"] not in ("immediate", "batch_rereview"):
+        if "review_phase" in r and r["review_phase"] not in ("immediate", "batch_rereview", "deferred_replacement"):
             errors.append("工单审核的 review_phase 无效")
         if "review_phase" in r and (type(r.get("round")) is not int or r["round"] < 2
                 or not r.get("batch_round_id") or context_errors(r, batch_read=True)):
@@ -442,8 +490,12 @@ def work_order_read_errors(image, stages):
         if r.get("review_phase") == "batch_rereview" and r.get("release_eligible") is False:
             errors.append("正式复审不能同时标记为不计数的即时回执")
         stage = stages.get((str(r.get("batch_round_id")), image["image_id"], r["round"])) if type(r.get("round")) is int else None
-        if "review_phase" in r and (not stage or stage[0]):
+        if "review_phase" in r and (not stage or stage.blocked):
             errors.append("即时或正式复审的轮次不属于已登记的可执行成员")
+        if stage and stage.fresh_required:
+            errors += fresh_work_order_read_errors(image, r, stage, root)
+        elif r.get("review_phase") == "deferred_replacement":
+            errors.append("原槽新审核须绑定冻结的重开工单成员")
         if r.get("review_phase") == "immediate" and type(r.get("round")) is int:
             fix = next((f for f in image.get("dot_repairs", []) if f.get("batch_id") == batch.get("batch_id")
                         and f.get("round") == r["round"] - 1 and f.get("action") == "repaired"), {})
@@ -481,7 +533,7 @@ def candidate_read_reuse(image, read, root):
     return any(read.get(k) and read[k] == receipt.get(k) for k in ("reviewer", "context_id", "context_evidence", "evidence"))
 
 
-def review_errors(image: dict, *, stages=None) -> list[str]:
+def review_errors(image: dict, *, stages=None, root=ROOT) -> list[str]:
     batch = image.get("review_batch") or {}
     batch_id = batch.get("batch_id")
     digest = (image.get("identity") or {}).get("sha256")
@@ -496,7 +548,12 @@ def review_errors(image: dict, *, stages=None) -> list[str]:
         return ["审核轮次缺失或重复"]
     ordered.sort(key=lambda r: r["round"])
     reader_policy = batch.get("policy_version") == READER_IMPACT_POLICY
-    errors = policy_version_errors(batch) + presentation_iteration_errors(image) + work_order_read_errors(image, stages or {})
+    errors = policy_version_errors(batch) + presentation_iteration_errors(image) + work_order_read_errors(
+        image, stages or {}, root=root)
+    read_slots = {(str(r.get("batch_round_id")), image["image_id"], r["round"]) for r in ordered}
+    if any(iid == image["image_id"] and stage.batch_id == batch_id and stage.fresh_required and (rid, iid, n) not in read_slots
+           for (rid, iid, n), stage in (stages or {}).items() if not stage.blocked):
+        errors.append("重开的工单审核槽尚缺新完整正式实读")
     if batch.get("presentation_status") == "abandoned" and not (
             requests_pixel_reassessment(image) and not pixel_reassessment_errors(image)):
         errors.append("当前展示方案已废弃，坏图不得提交；等待次日描述迭代")
@@ -536,8 +593,8 @@ def review_errors(image: dict, *, stages=None) -> list[str]:
             errors.append(f"第{n}轮没有审上一轮修复后的图，不能继续审旧版本")
         seen_at = review_time(review.get("reviewed_at"))
         stage = (stages or {}).get((review.get("batch_round_id"), image["image_id"], n))
-        if stage and (not stage[1] or round_read_errors(review, (version, sha), stage[1], {review["batch_round_id"]},
-                                                        policy_version=batch.get("policy_version"))):
+        if stage and (not stage.earliest or round_read_errors(
+                review, (version, sha), stage.earliest, {review["batch_round_id"]}, policy_version=batch.get("policy_version"))):
             errors.append(f"第{n}轮正式复审不符合整批修复后的实读时序、对象或审核要求")
         if seen_at is None or (previous_fix_time is not None and seen_at < previous_fix_time):
             errors.append(f"第{n}轮必须在上一轮修复完成后实际审图")
@@ -553,7 +610,7 @@ def review_errors(image: dict, *, stages=None) -> list[str]:
         output = repair.get("output_version"), repair.get("output_sha256")
         action = repair.get("action")
         if action == "repaired":
-            if n > MAX_REPAIR_ROUND:
+            if repair_limit_reached(image, n):
                 errors.append(f"第{n}轮超出五轮返修上限；只能补确认审核，发现问题须废弃方案等次日迭代")
             if not repair.get("addressed_issue_ids"):
                 errors.append(f"第{n}轮返修未关联本轮问题")
@@ -580,7 +637,7 @@ def review_errors(image: dict, *, stages=None) -> list[str]:
             if not reclassified or reassessment_errors:
                 errors.append(f"第{n}轮修复尚未完成，不能跳过修复进入下一轮")
                 errors += [f"第{n}轮: {e}" for e in reassessment_errors]
-        if (n > MAX_REPAIR_ROUND and review.get("outcome") != "pass"
+        if (repair_limit_reached(image, n) and review.get("outcome") != "pass"
                 and not (action == "blocked" and "blocking_reassessments" in review
                          and output == (version, sha) and not nonblocking_reassessment_errors(image, review, ordered))):
             errors.append(f"第{n}次确认审核仍有问题，当前展示方案必须废弃，不能继续追加返修")
@@ -655,7 +712,7 @@ def image_record_errors(data: dict, image: dict, *, root=ROOT) -> list[str]:
     order = next((o for o in workflow.get("incremental_work_orders", [])
                   if o.get("work_order_id") == batch.get("work_order_id")), {})
     stages = work_order_read_stages(order, {i["image_id"]: i for i in data["images"]}) if order else {}
-    errors = review_errors(image, stages=stages)
+    errors = review_errors(image, stages=stages, root=root)
     if order and any(candidate_read_reuse(image, r, root) for r in formal_reviews(image, stages)):
         errors.append("正式审核复用了候选即时实读，或其独立性无法核对")
     reader_policy = batch.get("policy_version") == READER_IMPACT_POLICY
@@ -969,6 +1026,41 @@ def deferred_work_order_member(image, wave, root, *, opened_at=None):
     return member
 
 
+def frozen_work_order_input(member):
+    return {key: value for key, value in member.items()
+            if key not in ("fresh_review_required", "supersedes_review_evidence")}
+
+
+def resumes_deferred_member(member, image, wave, root, opened_at):
+    deferred = deferred_work_order_member(image, wave, root, opened_at=opened_at)
+    return bool(deferred and frozen_work_order_input(member) == frozen_work_order_input(deferred))
+
+
+def valid_work_order_reopening(image, member, wave, previous_wave, stages):
+    # A previously settled disposition is never replaced. A pending pass can be superseded by a new read.
+    if member.get("fresh_review_required") is not True or image["image_id"] in wave.get("blocked", {}):
+        return False
+    n, bid = member.get("round"), member.get("batch_id")
+    identity = member.get("image_version"), member.get("image_sha256")
+    if type(n) is not int or not bid or not all(identity):
+        return False
+    current = [r for r in formal_reviews(image, stages) if r.get("batch_id") == bid and r.get("round") == n
+               and r.get("batch_round_id") != wave["round_id"]
+               and (read_at := review_time(r.get("reviewed_at"))) is not None
+               and read_at <= review_time(previous_wave["closed_at"])]
+    if not current:
+        return "supersedes_review_evidence" not in member
+    if len(current) != 1 or current[0].get("outcome") != "pass":
+        return False
+    original = current[0]
+    stage = stages.get((str(original.get("batch_round_id")), image["image_id"], n))
+    return bool(text_value(member.get("supersedes_review_evidence"))
+                and member["supersedes_review_evidence"] == original.get("evidence")
+                and stage and not stage.blocked and stage.earliest
+                and not round_read_errors(original, identity, stage.earliest, {original["batch_round_id"]},
+                                          policy_version=READER_IMPACT_POLICY))
+
+
 def latest_work_order_wave(waves, iid):
     return next((wave for wave in reversed(waves) if iid in wave.get("members", {})), {})
 
@@ -1167,8 +1259,12 @@ def work_order_registry(workflow, images, root, *, staged=False):
                     and work_order_presentation_transition(image, prior, batch, root, opened)
                 )
                 opened = review_time(wave.get("opened_at"))
-                resumed = bool(not switched and previous and opened and member == deferred_work_order_member(
-                    image, previous_waves[i], root, opened_at=opened))
+                resumed = bool(isinstance(member, dict) and not switched and previous and opened
+                               and resumes_deferred_member(member, image, previous_waves[i], root, opened))
+                if isinstance(member, dict) and ("fresh_review_required" in member or "supersedes_review_evidence" in member):
+                    if not resumed or not valid_work_order_reopening(
+                            image, member, wave, previous_waves[i], work_order_read_stages({"rounds": waves[:index]}, images)):
+                        errors.append(f"{oid}/{rid}/{i}: 仅可用新完整实读接续同一图位未处置的冻结审核槽，保留旧通过")
                 if (not isinstance(member, dict) or not batch or not valid_switch
                         or type(n) is not int or (not resumed and member.get("round") != n + 1)
                         or "carry_review_evidence" in member
@@ -1202,6 +1298,17 @@ def actual_generation_rounds_before(image, number):
     return prior + sum(r.get("action") == "repaired" and r.get("target") == "image"
                        and r.get("batch_id") == batch.get("batch_id") and type(r.get("round")) is int
                        and r["round"] < number for r in image.get("dot_repairs", []))
+
+
+def repair_limit_reached(image, number):
+    if (image.get("review_batch") or {}).get("work_order_id"):
+        return actual_generation_rounds_before(image, number) >= MAX_REPAIR_ROUND
+    return number > MAX_REPAIR_ROUND
+
+
+def abandoned_work_order_presentation(image):
+    batch = image.get("review_batch") or {}
+    return batch.get("status") == "abandoned" or batch.get("presentation_status") == "abandoned"
 
 
 def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_order=None):
@@ -1323,7 +1430,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         if i in blocked:
             continue
         formal = formal_reviews(image, stages)
-        errors += [f"{i}: {e}" for e in work_order_read_errors(image, stages)]
+        errors += [f"{i}: {e}" for e in work_order_read_errors(image, stages, root=root)]
         def by_round(field):
             rows = formal if field == "dot_reviews" else [r for r in image.get(field, []) if r.get("batch_id") == bid]
             indexed = {r["round"]: r for r in rows if type(r.get("round")) is int}
@@ -1349,8 +1456,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         inputs[i] = (n, r, repairs.get(n), reviews.get(n + 1))
         earliest, allowed_ids = opened, {rid}
         previous_member = (prior_review_wave.get("members") or {}).get(i, {})
-        resume = work_order and m == deferred_work_order_member(
-            image, latest_work_order_wave(rounds[:-1], i), root, opened_at=opened)
+        resume = work_order and resumes_deferred_member(m, image, latest_work_order_wave(rounds[:-1], i), root, opened)
         if resume and not repairs.get(n) and work_order_candidate_identity(image) != identity:
             errors.append(f"{i}: 暂缓轮的冻结输入与当前工作原图不符，须核对后恢复")
         carried = recovered_images and "carry_review_evidence" in m
@@ -1371,9 +1477,9 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
             source_wave = next((candidate for candidate in rounds[:-1] if candidate.get("round_id") == r_wave), {})
             source_closed = review_time(source_wave.get("closed_at"))
             read_at = review_time(r.get("reviewed_at"))
-            if stage and not stage[0] and stage[1] and read_at and source_closed and read_at <= source_closed <= opened:
+            if stage and not stage.blocked and stage.earliest and read_at and source_closed and read_at <= source_closed <= opened:
                 # The existing read retains its old identity and context; only its missing disposition resumes.
-                earliest, allowed_ids = stage[1], {r_wave}
+                earliest, allowed_ids = stage.earliest, {r_wave}
         elif (r and prior_review_wave and not recovered_images and previous_member.get("batch_id") == bid
                 and previous_member.get("round") == n - 1 and r.get("batch_round_id") == prior_review_wave["round_id"]):
             earliest, allowed_ids = review_time(prior_review_wave["opened_at"]), {prior_review_wave["round_id"]}
@@ -1405,9 +1511,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
                 errors.append(f"{i}: 工单只可依据本轮实际读出的阻断问题或阻断疑点返修")
             elif requests_pixel_reassessment(image):
                 errors.append(f"{i}: 原像素重审发现阻断问题，禁止返修；须保留失败并退出只读重审")
-            elif n <= MAX_REPAIR_ROUND and (not work_order or (
-                    image["review_batch"].get("presentation_status") != "abandoned"
-                    and actual_generation_rounds_before(image, n) < MAX_REPAIR_ROUND)):
+            elif not repair_limit_reached(image, n) and (not work_order or not abandoned_work_order_presentation(image)):
                 result["repair_image_ids"].append(i)
     if requested_image and (requested_image not in inputs or (step == "repair" and
             (requested_image not in result["repair_image_ids"] or inputs[requested_image][2]))):
@@ -1428,13 +1532,17 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         action = fix.get("action")
         if action == "repaired":
             start = review_time(fix.get("started_at"))
-            if (r["outcome"] == "pass" or n > MAX_REPAIR_ROUND or not start or start < review_end or end < start
+            if (r["outcome"] == "pass" or not start or start < review_end or end < start
                     or not fix.get("addressed_issue_ids") or not all(fix.get(k) for k in ("output_version", "output_sha256"))):
-                errors.append(f"{i}: 返修越过整批审核边界、超限或缺少输出")
+                errors.append(f"{i}: 返修越过整批审核边界或缺少输出")
+            if repair_limit_reached(images[i], n):
+                errors.append(f"{i}: 本展示方案返修已达上限")
+            if work_order and abandoned_work_order_presentation(images[i]):
+                stopped_at = review_time((images[i].get("presentation_iteration") or {}).get("abandoned_at"))
+                if not stopped_at or end > stopped_at:
+                    errors.append(f"{i}: 当前展示方案已停用，禁止继续返修")
             output = (fix.get("output_version"), fix.get("output_sha256"))
             if fix.get("target") == "image":
-                if work_order and actual_generation_rounds_before(images[i], n) >= MAX_REPAIR_ROUND:
-                    errors.append(f"{i}: 本展示方案累计实际返修已达上限")
                 if (output[0] == source[0] or output[1] == source[1]
                         or not all(fix.get(k) for k in ("tool", "tool_receipt", "prompt_path", "budget_id"))
                         or fix["budget_id"] != images[i]["review_batch"].get("budget_id")):
@@ -1455,8 +1563,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
                     (x.get("image_version"), x.get("image_sha256")) != source or (reader_policy and (
                         x.get("policy_version") != READER_IMPACT_POLICY or critical_review_errors(x))) for x in preceding):
                 result["recheck_image_ids"].append(i)
-        elif (action == "blocked" and r["outcome"] != "pass" and (n > MAX_REPAIR_ROUND
-              or work_order and actual_generation_rounds_before(images[i], n) >= MAX_REPAIR_ROUND)
+        elif (action == "blocked" and r["outcome"] != "pass" and repair_limit_reached(images[i], n)
               and (images[i].get("review_batch") or {}).get("presentation_status") == "abandoned"
               and (images[i].get("presentation_iteration") or {}).get("status") == "pending"):
             continue
@@ -1497,8 +1604,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
             result["recorded_rereview_image_ids"].append(i)
             result["recorded_rereviews"][i] = {k: reread[k] for k in ("outcome", "evidence", "round", "image_version", "image_sha256")}
             last_event = max(last_event, review_time(reread["reviewed_at"]))
-            exhausted = reread["round"] > MAX_REPAIR_ROUND or (work_order and
-                    actual_generation_rounds_before(images[i], reread["round"]) >= MAX_REPAIR_ROUND)
+            exhausted = repair_limit_reached(images[i], reread["round"])
             if step == "submit" and exhausted and reread["outcome"] != "pass" and not (
                     (images[i].get("review_batch") or {}).get("presentation_status") == "abandoned"
                     and (images[i].get("presentation_iteration") or {}).get("status") == "pending"):
@@ -1926,13 +2032,22 @@ def main(argv=None) -> int:
                         batch_errors, _ = batch_gate(data, "repair", args.image, root=ROOT, work_order=order_id)
                         errors.extend(batch_errors)
                         change = request.get("prompt_change") or {}
-                        orders = data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"]
+                        workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+                        orders = workflow.get("incremental_work_orders", [])
                         order = next((o for o in orders if o.get("work_order_id") == order_id), {})
                         current_round = (order.get("rounds") or [{}])[-1]
                         member = current_round.get("members", {}).get(args.image, {})
                         if (not isinstance(change, dict) or (change.get("input_version"), change.get("input_sha256")) !=
                                 (member.get("image_version"), member.get("image_sha256"))):
                             errors.append("工单拟发返修必须针对当前实读版本及文件身份")
+                        if not batch_errors and member.get("fresh_review_required") is True:
+                            rid, bid, n = current_round["round_id"], member["batch_id"], member["round"]
+                            read = next(r for r in image["dot_reviews"] if (r.get("batch_id"), r.get("round"),
+                                        r.get("batch_round_id"), r.get("review_phase")) == (bid, n, rid, "deferred_replacement"))
+                            if tuple(request.get(k) for k in ("target_id", "budget_id", "work_order_id", "batch_round_id",
+                                    "review_batch_id", "review_round", "review_evidence")) != (
+                                    args.image, image["review_batch"]["budget_id"], order_id, rid, bid, n, read["evidence"]):
+                                errors.append("工单拟发返修须绑定同一图位、原预算、当前轮次及新完整读图凭据")
                 if not errors:
                     extra, detail = prompt_archive_gate(ROOT, data, view="work" if args.gate == "prompt-plan" else "remote",
                         image_id=args.image, story_id=args.story, started_at=args.started_at,

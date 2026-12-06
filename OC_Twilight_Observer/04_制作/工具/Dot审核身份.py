@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把像素返修后的审核回执绑定到实际输出，并校验清单回写。"""
+"""把返修后或恢复审核的回执绑定到实际原图，并校验清单回写。"""
 import argparse
 from copy import deepcopy
 import hashlib
@@ -8,8 +8,10 @@ from pathlib import Path
 import re
 
 from Dot本轮待办 import read_facts, repository_file
+from 漫画生产清单 import (READER_IMPACT_POLICY, WorkOrderReadStage, context_errors, fresh_work_order_read_errors,
+                     review_time, round_read_errors)
 
-REVIEW_PHASES = {"immediate", "batch_rereview"}
+REVIEW_PHASES = {"immediate", "batch_rereview", "deferred_replacement"}
 
 
 def require(condition, message):
@@ -19,6 +21,12 @@ def require(condition, message):
 
 def record(root, path):
     return json.loads(repository_file(root, path).read_bytes())
+
+
+def file_identity(root, path):
+    raw = repository_file(root, path).read_bytes()
+    blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+    return hashlib.sha256(raw).hexdigest(), blob, len(raw)
 
 
 def preceding_repair(image, review):
@@ -56,32 +64,77 @@ def actual_output(root, image, fix):
             and (end.get("sha256"), end.get("completed_at"), end.get("tool_receipt")) ==
             (fix["output_sha256"], fix["completed_at"], fix["tool_receipt"]), "返修输出与真实终态不符")
     require(record(root, fix["tool_receipt"]).get("result") == end, "实际终态与原图凭据不符")
-    raw = repository_file(root, end["output_path_or_error"]).read_bytes()
-    blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
-    require((hashlib.sha256(raw).hexdigest(), blob, len(raw)) == (end["sha256"], end["git_blob"], end["bytes"]),
+    require(file_identity(root, end["output_path_or_error"]) == (end["sha256"], end["git_blob"], end["bytes"]),
             "返修原图与实际输出摘要、Git blob 或字节数不符")
     return end
 
 
-def bind_review(root, image, review, evidence, recovered_from=None):
+def current_work_order_wave(manifest, image):
+    iid = image["image_id"]
+    batch = image.get("review_batch") or {}
+    workflow = (manifest or {}).get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+    order = next((o for o in workflow.get("incremental_work_orders", [])
+                  if o.get("work_order_id") == batch.get("work_order_id") and iid in o.get("image_ids", [])), {})
+    return (order.get("rounds") or [{}])[-1]
+
+
+def reopened_input(root, image, review, manifest, input_image):
+    iid = image["image_id"]
+    batch = image.get("review_batch") or {}
+    wave = current_work_order_wave(manifest, image)
+    member = wave.get("members", {}).get(iid, {})
+    identity = member.get("image_version"), member.get("image_sha256")
+    require(member.get("fresh_review_required") is True and iid not in wave.get("blocked", {})
+            and review.get("batch_round_id") == wave.get("round_id")
+            and (review.get("batch_id"), review.get("round")) == (member.get("batch_id"), member.get("round"))
+            and member.get("batch_id") == batch.get("batch_id") and all(identity), "新审核不属于当前冻结工单图位和轮次")
+    opened, closed = review_time(wave.get("opened_at")), review_time(wave.get("closed_at"))
+    ended = review_time(review.get("reviewed_at"))
+    require(opened and ended and (not closed or ended <= closed) and review.get("release_eligible") is not False
+            and not context_errors(review)
+            and not round_read_errors(review, identity, opened, {wave["round_id"]}, policy_version=READER_IMPACT_POLICY),
+            "重开的工单审核须在本轮真实独立完整读图")
+
+    source = input_image or image
+    candidate = source.get("work_order_candidate") or {}
+    if (candidate.get("version"), candidate.get("sha256")) == identity:
+        path, declared = candidate.get("path"), candidate
+    else:
+        declared = source.get("identity") or {}
+        require((source.get("version"), declared.get("sha256")) == identity, "当前工作原图与冻结工单身份不符")
+        path = source.get("path")
+    digest, blob, size = file_identity(root, path)
+    require(digest == identity[1] and size == declared.get("bytes")
+            and (not declared.get("git_blob") or declared["git_blob"] == blob), "冻结工单实际原图、Git blob 或字节数不符")
+    return {"image_version": identity[0], "sha256": digest, "git_blob": blob, "bytes": size}
+
+
+def bind_review(root, image, review, evidence, recovered_from=None, *, manifest=None, input_image=None):
     """版本只来自实际输出；SHA 一旦有冲突即退回，读图结论和原始证据原样保留。"""
     iid = image["image_id"]
     require(review.get("image_id") == iid and review.get("review_phase") in REVIEW_PHASES
-            and review.get("opened_image") is True, "须提供本页修后实际审核")
+            and review.get("opened_image") is True, "须提供本页实际审核")
     require(review.get("outcome") in {"pass", "fail", "uncertain"}, "审核结论无效")
     report = review.get("worker_report") or {}
     if "outcome" in report:
         require(isinstance(report["outcome"], str) and report["outcome"].lower() == review["outcome"],
                 "记录结论与实际审读报告不一致")
-    fix = preceding_repair(image, review)
-    require(fix is not None, "没有同批同轮的实际像素返修")
-    end = actual_output(root, image, fix)
+    reopening = review["review_phase"] == "deferred_replacement"
+    if reopening:
+        require(recovered_from is None and "identity_recovery_source" not in review, "重开的工单须重新实读，不接受旧回执版本补正")
+        end = reopened_input(root, image, review, manifest, input_image)
+    else:
+        fix = preceding_repair(image, review)
+        require(fix is not None, "没有同批同轮的实际像素返修")
+        end = actual_output(root, image, fix)
     inputs = review["input_manifest"]
     target = inputs["target"]
     require(type(inputs.get("target_opens")) is int and inputs["target_opens"] == 1
             and type(target.get("bytes")) is int
             and tuple(target.get(key) for key in ("image_id", "sha256", "git_blob", "bytes")) ==
-            (iid, end["sha256"], end["git_blob"], end["bytes"]), "实读目标与返修原图身份不符")
+            (iid, end["sha256"], end["git_blob"], end["bytes"]), "实读目标与实际原图身份不符")
+    if reopening:
+        require(target.get("version") == end["image_version"], "重开的工单原图实读版本须精确对应冻结输入")
     require(review.get("image_sha256") in (None, end["sha256"]), "审核摘要与实际读图、返修原图不符")
     version = end["image_version"]
     labels = [value for value in (review.get("image_version"), target.get("version"))
@@ -112,24 +165,35 @@ def verify_new_reviews(root, before, after):
     previous = {image["image_id"]: image for image in before["images"]}
     for image in after["images"]:
         iid = image["image_id"]
-        if not (image.get("review_batch") or {}).get("work_order_id"):
-            continue
+        in_order = (image.get("review_batch") or {}).get("work_order_id")
+        wave = current_work_order_wave(after, image) if in_order else {}
+        member = wave.get("members", {}).get(iid, {})
         prior = previous.get(iid, {}).get("dot_reviews", [])
         for row in image.get("dot_reviews", [])[len(prior):]:
+            reopening = row.get("review_phase") == "deferred_replacement"
+            if member.get("fresh_review_required") is True and (row.get("batch_id"), row.get("round")) == (
+                    member.get("batch_id"), member.get("round")):
+                require(reopening, f"{iid}: 冻结的重开审核槽须明确登记新完整正式实读")
+            if not in_order and not reopening:
+                continue
             fix = preceding_repair(image, row)
             require(fix is not None or row.get("review_phase") != "immediate",
                     f"{iid}: 即时实读未绑定同轮实际像素返修")
-            if fix is None:
+            if fix is None and not reopening:
                 continue
             evidence = row["evidence"]
             review = record(root, evidence)
             origin = review.get("identity_recovery_source")
             source = record(root, origin) if origin is not None else review
-            require(bind_review(root, image, source, evidence, origin) == review,
+            require(bind_review(root, image, source, evidence, origin, manifest=after, input_image=previous.get(iid)) == review,
                     f"{iid}: 审核证据与真实输出或原始结论不符")
             require(all(row.get(key) == review[key] for key in ("image_version", "image_sha256", "outcome"))
                     and all(key in review and review[key] == value for key, value in row.items()),
                     f"{iid}: 清单兼容审核记录与审核证据不符")
+            if reopening:
+                stage = WorkOrderReadStage(False, review_time(wave.get("opened_at")), fresh_required=True)
+                errors = fresh_work_order_read_errors(image, row, stage, root)
+                require(not errors, f"{iid}: {'；'.join(errors)}")
 
 
 def main():
@@ -146,7 +210,7 @@ def main():
         image = next((image for image in data["images"] if image["image_id"] == review["image_id"]), None)
         require(image is not None, "审核图位未登记")
         origin = args.review.resolve().relative_to(args.repo_root.resolve()).as_posix() if args.recover_version else None
-        result = bind_review(args.repo_root, image, review, args.evidence, origin)
+        result = bind_review(args.repo_root, image, review, args.evidence, origin, manifest=data)
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         parser.exit(1, f"审核身份核验失败：{exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))

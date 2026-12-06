@@ -8,6 +8,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from Dot审核身份 import bind_review, verify_new_reviews
+from Dot准备清单回写 import prepare
+from 漫画生产清单 import FOCUSES, READER_IMPACT_POLICY
 
 
 class ReviewIdentityTests(unittest.TestCase):
@@ -92,6 +94,69 @@ class ReviewIdentityTests(unittest.TestCase):
         prior = {**self.image, "dot_reviews": [self.raw]}
         updated = {**self.image, "dot_reviews": [{**self.raw, "new_context_note": "supplement"}]}
         verify_new_reviews(self.root, {"images": [prior]}, {"images": [updated]})
+
+    def reopened_review(self):
+        review = deepcopy(self.raw)
+        review.update(image_version="v018", batch_round_id="r26", review_phase="deferred_replacement",
+                      review_scope="full_image", checked_categories=sorted(FOCUSES), policy_version=READER_IMPACT_POLICY,
+                      reviewer="fresh-reader", reviewer_role="independent_reviewer", context_mode="fresh_subagent",
+                      context_id="fresh-slot-six", history_inherited=False, memory_attached=None,
+                      previous_reviews_visible=False, kb_used=False, opened_at="2026-12-06T04:01:00Z",
+                      reviewed_at="2026-12-06T04:02:00Z", observations="fixture: read the whole page",
+                      decision_basis="current_image_and_acceptance", prior_verdict_used_as_evidence=False,
+                      challenge_checks=[{"question": "关键错字是否一致", "location": "G2", "observation": "fixture",
+                          "result": "fail", "severity": "blocking", "reader_impact": "错字改变笑点"}], issues=[])
+        target = review["input_manifest"]["target"]
+        target["version"] = "v018"
+        self.image["review_batch"]["batch_id"] = "batch"
+        self.image["work_order_candidate"] = {"path": "output.png", **target}
+        wave = {"round_id": "r26", "opened_at": "2026-12-06T04:00:00Z", "members": {"page": {
+            "batch_id": "batch", "round": 6, "image_version": "v018", "image_sha256": review["image_sha256"],
+            "fresh_review_required": True}}}
+        order = {"work_order_id": "order", "image_ids": ["page"], "rounds": [wave]}
+        manifest = {"schema_version": 1, "images": [self.image], "schedule": {"dot": {"batch_workflow": {
+            "incremental_work_orders": [order]}}}}
+        return review, manifest
+
+    def test_reopened_review_prepares_and_verifies_worker_readback_without_new_repair(self):
+        raw, before = self.reopened_review()
+        bound = bind_review(self.root, self.image, raw, "bound.json", manifest=before)
+        self.save("bound.json", bound)
+        after = deepcopy(before)
+        after["images"][0]["dot_reviews"] = [bound]
+        self.save("before.json", before)
+        self.save("after.json", after)
+        result = prepare("a" * 40, self.root / "before.json", self.root / "after.json", "reopen-test", self.root)
+        self.assertFalse(result["sent"])
+        verify_new_reviews(self.root, before, after)
+        self.assertEqual(bound["outcome"], "fail")
+
+        changed = after["images"][0]["dot_reviews"][0]
+        del changed["review_phase"]
+        with self.assertRaisesRegex(ValueError, "重开审核槽"):
+            verify_new_reviews(self.root, before, after)
+        changed["review_phase"] = "deferred_replacement"
+        after["images"][0]["main_review"] = {"context_id": changed["context_id"]}
+        with self.assertRaisesRegex(ValueError, "不可复用已有独立复核"):
+            verify_new_reviews(self.root, before, after)
+
+    def test_reopened_review_cannot_reset_version_or_substitute_wrong_slot_or_original(self):
+        raw, manifest = self.reopened_review()
+        with self.assertRaisesRegex(ValueError, "重新实读"):
+            bind_review(self.root, self.image, raw, "bound.json", "old.json", manifest=manifest)
+        for field, value in (("image_id", "second"), ("batch_round_id", "r11"), ("round", 5),
+                             ("review_scope", "exact_text"), ("opened_at", "2026-12-06T03:59:59Z")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                bind_review(self.root, self.image, {**raw, field: value}, "bound.json", manifest=manifest)
+        raw["input_manifest"]["target"]["image_id"] = "second"
+        with self.assertRaisesRegex(ValueError, "实读目标"):
+            bind_review(self.root, self.image, raw, "bound.json", manifest=manifest)
+        raw["input_manifest"]["target"].update(image_id="page", version="v016")
+        with self.assertRaisesRegex(ValueError, "精确对应冻结输入"):
+            bind_review(self.root, self.image, raw, "bound.json", manifest=manifest)
+        (self.root / "output.png").write_bytes(b"different frozen original")
+        with self.assertRaisesRegex(ValueError, "冻结工单实际原图"):
+            bind_review(self.root, self.image, raw, "bound.json", manifest=manifest)
 
 
 if __name__ == "__main__":
