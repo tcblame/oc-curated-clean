@@ -1,0 +1,300 @@
+{
+  "work_order_id": "READER-20261206-LAUNDRY-P06-R01",
+  "image_slot": 2,
+  "image_id": "DS20261126-05-P06",
+  "version": "v012",
+  "reader_context": "/root/laundry_p06_v012_formal_r01",
+  "reader_instance_id": null,
+  "standalone_independent_reader": true,
+  "review_policy": "reader-impact-v1",
+  "decision": "FAIL",
+  "verdict": "FAIL",
+  "blocking": [
+    {
+      "location": "G2 插格 x567–678,y56–182；主图 x554–607,y477–536 / x753–864,y546–629",
+      "observation": "短发朋友从自己橙袋取整橘、放未央膝上、另一手扶奶白篮的叙事可读。但主图排查肩肘视角，短发朋友侧向画右、胸腹尚偏向读者，其画左近侧臂最自然是解剖右臂，连到奶白篮把；画右远侧臂最自然是解剖左臂，连到膝上整橘。插格只见腕手，无肩肘定位，不能独立验证取果手为右手。不能据此确认指定右取右放；主图更支持左放右扶。",
+      "result": "fail",
+      "reader_impact": "blocking",
+      "impact_basis": "正式工单明确指定解剖右手，无法通过；基础故事因果不受阻。"
+    }
+  ],
+  "advisory": [
+    {
+      "location": "G1 第一泡底缘 x120–145,y97–106",
+      "observation": "第一泡不见独立落头长尾，但相邻第二泡明确指朋友，问答不产生实际歧义。",
+      "result": "advisory",
+      "reader_impact": "advisory"
+    },
+    {
+      "location": "G4 整格",
+      "observation": "通栏描述与 2×2 版式冲突；实际右下收束无读序障碍。",
+      "result": "advisory",
+      "reader_impact": "advisory"
+    },
+    {
+      "location": "G3 左下及门口",
+      "observation": "鞋袜局部取景外或远景背光，不能证明全部完全符合独立全身衣装要求，但未见身份错读。",
+      "result": "advisory",
+      "reader_impact": "advisory"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "kb_hints": "none",
+  "access_declaration": "本任务实际只读取 acceptance.json 与四图文件及其文件身份；未读旧回执、旧报告、提示词、KB、记忆工具或父对话。运行时自动背景存在，未将背景当证据。",
+  "automatic_environment_memory": "present_in_runtime_context_not_used_as_evidence",
+  "acceptance_file": {
+    "path": "acceptance.json",
+    "sha256": "36eb08491f618dcb568dd9f2fa08c503aabdebf0934dfdfaa7db1963c77dc00c"
+  },
+  "input_manifest": [
+    {
+      "path": "prev.png",
+      "version": "P05 v029",
+      "role": "props_only",
+      "bytes": 2565691,
+      "git_blob_sha1": "87f2129c072658505987624a7f41ae247fda60fa",
+      "sha256": "d784fd937ae4731886ec1518441f65ef0c5ae9e69b27e0e56eb7432081473bfe",
+      "open_started_utc": "2026-12-06T05:41:37.210Z",
+      "image_returned_utc": "2026-12-06T05:41:37.674Z",
+      "open_completed_utc": "2026-12-06T05:41:37.674Z",
+      "tool": "functions.exec > tools.view_image",
+      "visible_call_evidence": "单独 view_image 的可见返图：P05 啧、扔皮、手机与挎篮；仅用袋与篮。"
+    },
+    {
+      "path": "earlier.png",
+      "version": "P03 v010",
+      "role": "props_only",
+      "bytes": 2595780,
+      "git_blob_sha1": "746fc2dae9590bceb6656936544b71e78f158c04",
+      "sha256": "52ef1a419ff5a7ab0d159c06468b77cbfaa9a6040038c7ef3d03bbf13b9e1147",
+      "open_started_utc": "2026-12-06T05:41:37.674Z",
+      "image_returned_utc": "2026-12-06T05:41:38.010Z",
+      "open_completed_utc": "2026-12-06T05:41:38.010Z",
+      "tool": "functions.exec > tools.view_image",
+      "visible_call_evidence": "单独 view_image 的可见返图：P03 橙袋、两只篮；仅用道具。"
+    },
+    {
+      "path": "identity.png",
+      "version": "BOFT v002",
+      "role": "Weiyang_identity_only",
+      "bytes": 4869780,
+      "git_blob_sha1": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "open_started_utc": "2026-12-06T05:41:40.957Z",
+      "image_returned_utc": "2026-12-06T05:41:41.522Z",
+      "open_completed_utc": "2026-12-06T05:41:41.522Z",
+      "tool": "functions.exec > tools.view_image",
+      "visible_call_evidence": "实际可见 3840×2160 前侧后三视图；首轮该图返图被聚合输出上限丢弃，单独重开并完整可见。"
+    },
+    {
+      "path": "target.png",
+      "version": "DS20261126-05-P06 v012",
+      "role": "sole_target",
+      "bytes": 2352562,
+      "git_blob_sha1": "88434f15d02dcedd180cd6f68468963bf1359f22",
+      "sha256": "ed070d5031981a2fff418ebfd54d252f246defa2b9d894c163c925f502830bbc",
+      "open_started_utc": "2026-12-06T05:41:43.955Z",
+      "image_returned_utc": "2026-12-06T05:41:44.377Z",
+      "open_completed_utc": "2026-12-06T05:41:44.377Z",
+      "tool": "functions.exec > tools.view_image",
+      "visible_call_evidence": "实际可见 1024×1536 RGB 整页：左上26:42，右上递果，左下出门，右下26:18；首轮被聚合输出上限丢弃，单独重开完整可见。"
+    }
+  ],
+  "asset_identity_check": "target 与指定字节、blob、SHA256 完全一致；三个参照通过角色限定、真实内容与本地符号链接文件名/实测内容摘要识别，不冒充另外查过 Git 树。",
+  "visible_tool_ids": "view_image 未暴露单调用 ID；留存实际图像工具名、逐图可见结果和调用前后 UTC。不将 shell chunk 当成 view_image ID。",
+  "panels": {
+    "G1": {
+      "identity_outfit": {
+        "location": "x10–190,y257–763 / x349–506,y383–763",
+        "observation": "灰紫波波头、灰绿偏棕卫衣、深灰裤与未央星饰高马尾、暖米白开衫、藏蓝裤可分辨；两人鞋袜该格未入画。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "anatomy_position": {
+        "location": "x184–209,y441–470 / x351–392,y506–578",
+        "observation": "短发朋友向关门机比划，手更像平展而非伸单一食指，但目标清楚；未央坐靠蓝灰篮抬手回应。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "exact_text": {
+        "location": "x46–499,y31–396",
+        "observation": "依次实读『看洗衣机啊。』『万一有人想动你的桶呢。』『快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。』，句读文字均匹配。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "balloons_reading": {
+        "location": "x120–155,y96–246 / x379–396,y388–422",
+        "observation": "先上方两颗短发朋友语气，再读右下未央。第一泡未见能独立落到头旁的长尾（底部疑短接点，被下泡占位），第二泡长尾明确指左侧朋友，第三泡指右侧未央；第一句归属在此场面明确而形式未全满足。",
+        "result": "advisory",
+        "reader_impact": "advisory"
+      },
+      "continuity_regression": {
+        "location": "x191–367,y396–609 / x257–395,y645–763 / x8–103,y430–634",
+        "observation": "关门滚筒里灰白蓝旋动、26:42；未央靠蓝灰篮，未见篮中堆衣，淡色小形位于篮口并与把位/手邻接；朋友橙肩袋连续，奶白篮未在此镜头明确入画，G2/G3 才有。",
+        "result": "pass",
+        "reader_impact": "none"
+      }
+    },
+    "G2": {
+      "identity_outfit": {
+        "location": "x517–822,y168–761 / x839–1017,y199–683",
+        "observation": "友人灰紫短发、暖灰绿卫衣；未央金星、高马尾、金棕眼及米开衫藏蓝裤；近景裁鞋袜。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "anatomy_position": {
+        "location": "特写 x528–731,y20–220；主图 x554–607,y477–536 与 x753–864,y546–629",
+        "observation": " inset 袖手伸进橙袋并抓同类大圆橘；主图画左/近侧手抓奶白篮把，画右/远侧手压托膝上橘上侧，未央双手承托在下面。按肩肘回溯，主图自然读作朋友右手扶篮、左手放果；取果近景裁掉肩肘，不能从手形单独锁定左右，补充正式工单明确指定右手取并放，故这一条不通过。未央已摸果并不等于她从袋取果。",
+        "result": "fail",
+        "reader_impact": "blocking"
+      },
+      "exact_text": {
+        "location": "x727–1000,y64–155",
+        "observation": "『留着这个。这个最甜。』字句吻合；特写白短线是动作符号非新增对白。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "balloons_reading": {
+        "location": "x727–1000,y64–155 与 x817–843,y151–210",
+        "observation": "唯一气泡自上先读，尾朝短发朋友头的右上侧，未指向未央。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "continuity_regression": {
+        "location": "袋口 x528–707,y109–214 / 主图橙带 x517–668,y283–515；橙果 x621–682,y135–182→x768–828,y564–619",
+        "observation": "触袋袖同为灰绿，肩带及袋口明橙；主图朋友自身肩带连同一侧袋身。圆形、金橙色、高光与小果蒂相容，按插格→主图视为同一果，无竞争果或换手情节。最大是剧情选择，袋中未同框展示多个果的比较，未见反证。篮把由另一手持续扶。",
+        "result": "pass",
+        "reader_impact": "none"
+      }
+    },
+    "G3": {
+      "identity_outfit": {
+        "location": "x19–124,y944–1228 / x199–379,y939–1293 / x364–506,y946–1356",
+        "observation": "左门口波波头和卫衣；周韵粉藕夹克、黑低马尾、灰蓝裤、淡袜黑鞋；未央米开衫藏蓝裤金星。未央脚局部裁，友人远处鞋偏深，受逆光与距离影响，不形成换装。",
+        "result": "advisory",
+        "reader_impact": "advisory"
+      },
+      "anatomy_position": {
+        "location": "x31–115,y1060–1226 / x196–228,y1041–1103 / x298–364,y1265–1315",
+        "observation": "左门内外方向可辨，朋友背离并以手持奶白篮；周韵橘瓣举口朝左看，未央托住膝上圆橘。未央两手同在果旁，右手参与可合理读，画面不强制仅右手。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "exact_text": {
+        "location": "x97–294,y802–887 / x336–480,y851–929",
+        "observation": "『你朋友真好。』『还行吧。』逐字吻合。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "balloons_reading": {
+        "location": "x99–294,y801–944 / x335–481,y850–955",
+        "observation": "左上先读、右上接读；第一尾落周韵头上，第二尾落未央头旁。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "continuity_regression": {
+        "location": "x24–76,y1079–1148 / x91–122,y991–1071 / x298–352,y1268–1310",
+        "observation": "朋友离开带橙袋、奶白篮；橘则留在未央膝上。周韵旁白底红提手袋不是朋友的橙肩袋。",
+        "result": "pass",
+        "reader_impact": "none"
+      }
+    },
+    "G4": {
+      "identity_outfit": {
+        "location": "x518–701,y908–1273 / x521–968,y1152–1530",
+        "observation": "未央星饰高马尾、BOFT 相容的前发与脸眼特征、米色开衫和藏蓝裤；鞋袜取景外。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "anatomy_position": {
+        "location": "x518–966,y902–1531",
+        "observation": "未央坐得稳定，手心抱圆橘，眼睛向着机侧，表情松弛；目光不必像测量线精确对数字以读出她在等。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "exact_text": {
+        "location": "x804–871,y965–997",
+        "observation": "无新增对白/题注，显示实读 26:18。",
+        "result": "pass",
+        "reader_impact": "none"
+      },
+      "balloons_reading": {
+        "location": "x517–1018,y773–1530",
+        "observation": "无泡，右下格独自收尾；2×2 标出了读序，原 shot 名『收尾通栏』与页面 layout_rows [2,2] 存结构冲突，实际选后者，不造成阅读跳序或收束丢失。",
+        "result": "advisory",
+        "reader_impact": "advisory"
+      },
+      "continuity_regression": {
+        "location": "x749–920,y952–1207 / x752–814,y1315–1376",
+        "observation": "闭门机持续转，G1 26:42 到 G4 26:18 降 24 秒；同一完整橘留在未央掌中，前景手/果与后景滚筒同一纵深。",
+        "result": "pass",
+        "reader_impact": "none"
+      }
+    }
+  },
+  "prompt_issue_results": [
+    {
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE",
+      "check": "upstream_prop_owner",
+      "location": "P03 G1 x416–501,y355–591；P03 G2 x688–818,y224–346；P05 G1 x290–343,y345–416",
+      "observation": "P03 橙袋肩带连短发朋友，下一格橙袋上机顶；P05 她站着同时带奶白篮，侧腰橙袋露圆果。周韵另有白红提袋，蓝灰篮也不是果袋。",
+      "result": "resolved",
+      "reader_impact": "none"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE",
+      "check": "local_bag_owner",
+      "location": "P06 G1 x8–109,y377–632；G2 x528–730,y22–220 与 x517–665,y280–522",
+      "observation": "G1 橙肩带和袋身随朋友；G2 插格橙带和灰绿袖与主图短发朋友匹配；不是未央取自自己篮。",
+      "result": "resolved",
+      "reader_impact": "none"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE",
+      "check": "local_pick_and_place_same_fruit",
+      "location": "P06 G2 x617–688,y127–190 → x765–837,y556–622",
+      "observation": "左上插格手抓袋内大圆橘；后续主图灰绿袖手仍在膝上完整橘上面，未央米袖手接托。连接为同一个果而非剥瓣或第二果。",
+      "result": "resolved",
+      "reader_impact": "none"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE",
+      "check": "hand_separation",
+      "location": "P06 G2 x553–612,y477–535 与 x752–836,y541–620",
+      "observation": "短发朋友的两只手分开执行：近侧手在奶白篮把，远侧手在橘。肩肘关系以主图最自然读右扶篮、左放果。",
+      "result": "resolved",
+      "reader_impact": "none"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE",
+      "check": "inset_anatomical_laterality",
+      "location": "P06 G2 插格 x567–678,y56–182",
+      "observation": "近景只有腕手袖口与袋，无法独立锁定左 vs 右。不能确认补充工单所要求的右手取果；主图更自然读左手放果。",
+      "result": "uncertain",
+      "reader_impact": "blocking"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE",
+      "check": "carry_forward",
+      "location": "P06 G3 左门 x24–124,y953–1227；膝上 x298–352,y1268–1310；G4 x752–814,y1315–1376",
+      "observation": "朋友带篮和袋离场，圆橘稳定留于未央并延续到静格。",
+      "result": "resolved",
+      "reader_impact": "none"
+    },
+    {
+      "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE",
+      "check": "specified_right_hand_pick_then_place",
+      "location": "G2 插格 x567–678,y56–182；主图 x554–607,y477–536 / x753–864,y546–629",
+      "observation": "短发朋友从自己橙袋取整橘、放未央膝上、另一手扶奶白篮的叙事可读。但主图排查肩肘视角，短发朋友侧向画右、胸腹尚偏向读者，其画左近侧臂最自然是解剖右臂，连到奶白篮把；画右远侧臂最自然是解剖左臂，连到膝上整橘。插格只见腕手，无肩肘定位，不能独立验证取果手为右手。不能据此确认指定右取右放；主图更支持左放右扶。",
+      "result": "still_present",
+      "reader_impact": "blocking"
+    }
+  ],
+  "review_completed_utc": "2026-12-06T05:42:47.099747+00:00",
+  "supplemental_acceptance": {
+    "source": "任务委派者在初次落回执后提供的正式工单逐字条款，非读者结论",
+    "exact_text": "清楚交代短发朋友的右手从她自己的橙色肩袋中取出一颗整橘，再放到未央膝盖上。另一只手仍扶奶白篮。"
+  },
+  "narrative_reader_impact_verdict": "PASS"
+}
