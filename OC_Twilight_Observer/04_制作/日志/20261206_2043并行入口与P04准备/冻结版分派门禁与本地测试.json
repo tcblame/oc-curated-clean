@@ -1,0 +1,134 @@
+{
+  "tool_commit": "445334f17b66891a724430d6990b120ca21f44fa",
+  "checked_commit": "c0ffdf4560be80585f9a80da8129045fd2136251",
+  "github_run_id": "47651069682",
+  "job_id": "1206-2043-new-dispatch-all-01",
+  "full_scopes_reviewed": [
+    {
+      "work_order": null,
+      "round_id": "WEIYANG-20261126-W14",
+      "stage": "plan"
+    },
+    {
+      "work_order": "READER-20261201-SEVEN",
+      "round_id": "READER-20261201-SEVEN-R28",
+      "stage": "plan"
+    },
+    {
+      "work_order": "READER-20261206-LAUNDRY-P06",
+      "round_id": "READER-20261206-LAUNDRY-P06-R05",
+      "stage": "plan"
+    }
+  ],
+  "real_queue_dispatch": {
+    "scopes": [
+      {
+        "work_order": null,
+        "round_id": "WEIYANG-20261126-W14",
+        "round_preparation": [
+          {
+            "image_id": "DS20261126-01-P07",
+            "action": "prepare_next_round",
+            "batch_id": "DS20261126-01-P07-PRESENTATION-20261201A",
+            "round": 1,
+            "image_version": "v018",
+            "image_sha256": "01229bd4ad6f7f0f2ec81a435e1b73bb250848378b6e80470617fd920c5e500f"
+          },
+          {
+            "image_id": "DS20261126-01-P08",
+            "action": "prepare_next_round",
+            "batch_id": "DS20261126-01-P08-PRESENTATION-20261201A",
+            "round": 2,
+            "image_version": "v017",
+            "image_sha256": "17b3244a34563f966ce0150c4a67553c7d163d87a48a7247e96d953be2231126"
+          },
+          {
+            "image_id": "DS20261126-05-LAUNDRY-ROOM",
+            "action": "prepare_next_round",
+            "batch_id": "DS20261126-05-LAUNDRY-ROOM-MAIN-RETURN-20261128-W01",
+            "round": 2,
+            "image_version": "v003",
+            "image_sha256": "fddf2e48cad1f3ee12aee240ef4d7590dbcf4ed443b280aeffc4820077230f51"
+          }
+        ],
+        "batch_preflight": [],
+        "parallel_review": []
+      },
+      {
+        "work_order": "READER-20261201-SEVEN",
+        "round_id": "READER-20261201-SEVEN-R28",
+        "round_preparation": [
+          {
+            "image_id": "DS20261126-05-P05",
+            "action": "prepare_next_round",
+            "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05:20261206E",
+            "round": 4,
+            "image_version": "v029",
+            "image_sha256": "d784fd937ae4731886ec1518441f65ef0c5ae9e69b27e0e56eb7432081473bfe"
+          }
+        ],
+        "batch_preflight": [],
+        "parallel_review": []
+      }
+    ],
+    "conflicting_image_ids": []
+  },
+  "image_call_starts": 0,
+  "independent_new_full_reads": 0,
+  "actual_preflight_image_count": 0,
+  "release_images": [],
+  "test_run": {
+    "invocation": "python -m unittest discover -s tests -q",
+    "pinned_files": [
+      [
+        "Dot本轮待办.py",
+        "49ff5b821adb8472a2436b559c98ceb702781db2",
+        "49ff5b821adb8472a2436b559c98ceb702781db2"
+      ],
+      [
+        "漫画生产清单.py",
+        "9e6884dc811c9637d731678eff02bafb7eb633a8",
+        "9e6884dc811c9637d731678eff02bafb7eb633a8"
+      ],
+      [
+        "漫画提示词留档.py",
+        "f56824bca92c76def21b9ecf5feeddb524032eca",
+        "f56824bca92c76def21b9ecf5feeddb524032eca"
+      ],
+      [
+        "tests/test_Dot本轮待办.py",
+        "ff939a0972972546b1762704b56a58cd8c9effa8",
+        "ff939a0972972546b1762704b56a58cd8c9effa8"
+      ],
+      [
+        "tests/test_漫画生产清单.py",
+        "86d996116b71cff4a0bf53634cf4e58de4a908af",
+        "86d996116b71cff4a0bf53634cf4e58de4a908af"
+      ]
+    ],
+    "exit_code": 0,
+    "output": "----------------------------------------------------------------------\nRan 116 tests in 0.961s\n\nOK\n"
+  },
+  "classifications": [
+    {
+      "image": "DS20261126-01-P07",
+      "next": "v018 is frozen but v019 last completed; reconcile actual pre-dispatch evidence before final attempt",
+      "budget": "19/20"
+    },
+    {
+      "image": "DS20261126-01-P08",
+      "next": "hold current v017 issues and cross-page outfit dependency on P07",
+      "budget": "17/20"
+    },
+    {
+      "image": "DS20261126-05-LAUNDRY-ROOM",
+      "next": "queue v003 but latest ledger v004 raw unavailable; recover original",
+      "budget": "4/20"
+    },
+    {
+      "image": "DS20261126-05-P05",
+      "next": "current v029 hold, P04 is approved v008 but not in any active repair scope; preserve four-page actual read and former decisions",
+      "budget": "29/40"
+    }
+  ]
+}
