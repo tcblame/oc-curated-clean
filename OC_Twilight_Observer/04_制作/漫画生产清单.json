@@ -5782,7 +5782,8 @@
                     "blocked_at": "2026-12-06T20:06:24.562Z",
                     "resume_when": "同一实际版心与书脊侧夹位须有不同且直接的新方案，并按原工单预检。"
                   }
-                }
+                },
+                "closed_at": "2026-12-06T20:59:05.448Z"
               }
             ]
           },
@@ -5981,7 +5982,8 @@
                     "image_sha256": "5204cb994963dcf9264b27fc4e969f9bf69ae6b5869cbc02d1492a4dbf91eec2"
                   }
                 },
-                "blocked": {}
+                "blocked": {},
+                "closed_at": "2026-12-06T20:59:05.448Z"
               }
             ]
           }
@@ -184783,6 +184785,354 @@
               "result": "still_present"
             }
           }
+        },
+        {
+          "image_id": "DS20261126-10-P03",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03:20261207A",
+          "batch_round_id": "READER-20261201-SEVEN-R38",
+          "round": 4,
+          "review_phase": "immediate",
+          "image_version": "v015",
+          "image_sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+          "opened_image": true,
+          "opened_at": "2026-12-06T20:56:34.377Z",
+          "reviewed_at": "2026-12-06T20:57:25Z",
+          "reviewer": "dot",
+          "reviewer_role": "independent_reviewer",
+          "actual_reader": "/root/dec07_0443_map_v015_immediate",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/dec07_0443_map_v015_immediate",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_创建回执.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": false,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "policy_version": "reader-impact-v1",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            {
+              "panel": 1,
+              "location": "左上",
+              "observation": "短发朋友左下较低、回头；未央右上较高、看向朋友和脚下。两人各双手托一箱，身体、落脚及袜鞋可分；灰墙、斜阶及两个圆气泡。按高度读「别晃。」「没晃，底软。」。两个尾尖大致分别导向朋友和未央，但前者停朋友头顶上方，后者空在刘海左上侧，不是嘴边。"
+            },
+            {
+              "panel": 2,
+              "location": "右上",
+              "observation": "背面空手上行：短发朋友在左、未央在右，双前景箱落于下端水平面，后方顶平台是一箱和展开车，无绿棚、无字。自低向顶有约八条可分的踏步前缘；不把箱边、平台后缘或光斑算进去。顶端去向向墙左侧转开，未有绿棚/门。"
+            },
+            {
+              "panel": 3,
+              "location": "左下",
+              "observation": "未央在左前两手托箱向下，朋友在稍高右后单手握合拢推车把，车空载；画底左两箱仍放在阶脚平地。无文字。折车轮低至朋友所站踏面高度，静帧不能证明轮子悬空，但没有展开车推货下阶的读法。"
+            },
+            {
+              "panel": 4,
+              "location": "右下",
+              "observation": "二人和车都在阶脚外平巷；左边阶梯上升，远处右侧绿色小檐在平巷尽头。车内能分辨后高一箱与前方两个矮箱，朋友手搭车缘，未见明确拍到最下箱瘪角。未央所持手机屏幕确有取景框及阶梯，足以读成拍阶。三句字、标点和高低顺位清楚；尾尖只把图形引向各自的发缘一带。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "三泡绝对顺位及每尾尖是否着落面颊/嘴角？",
+              "location": "P03 G4",
+              "observation": "最高右「我要给导航打差评。」→中间左「有用吗？」→更低中右「没用，解气。」。第1尾沿右侧下探至未央发顶处；第2尾下至朋友头顶发缘；第3尾向下抵未央左上刘海外缘。三人次可按左右大概认领，但逐尾对可见脸后都不能坐实嘴/颊。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "读序不会倒，但尾尖没有明确钉到准确说话部位；验收明示不把头发算作嘴边。",
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-G4-TAIL"
+            },
+            {
+              "question": "G1句子和尾是否准确？",
+              "location": "P03 G1",
+              "observation": "两个句子的字和标点、相对读序准确；尾可分人，但未落在其嘴边。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "能猜谁说；达不到逐泡尾尖至嘴边的明确验收。",
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-G1-TAIL"
+            },
+            {
+              "question": "五句文字/标点与无字格？",
+              "location": "P03 G1–G4",
+              "observation": "G1两句、G4三句逐句比对一致；G2、G3无字。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "台词意思、顺序在文字上无误。"
+            },
+            {
+              "question": "G2是否能读成七八级？",
+              "location": "P03 G2",
+              "observation": "可分别辨认约八级立面，兼容七八级；墙线/光斑不是踏面。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "首趟后两人要爬回上端有可读的实际阶差。"
+            },
+            {
+              "question": "两趟三箱是否守恒、手机对准哪？",
+              "location": "P03 G1–G4",
+              "observation": "G1各抱一箱；G2阶脚二箱、阶顶一箱；G3末箱在未央怀中且原两箱仍在阶脚、车合拢；G4车里三箱。手机取景可见阶纹并不对绿棚，巷底绿棚方向与上梯分离。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "运输过程及末格拍阶目的可读。"
+            },
+            {
+              "question": "动作细节有无额外疑点？",
+              "location": "P03 G3–G4",
+              "observation": "G3轮底与踏面接近，不能用静帧确认轮离地；G4朋友手搭车缘而不是能明确辨出的箱角。",
+              "result": "uncertain",
+              "severity": "advisory",
+              "reader_impact": "不破坏折车搬运和三箱故事；具体拍瘪角动作未可靠画出。"
+            },
+            {
+              "question": "两页同一段楼梯能否辨认、可数阶差是否一致？",
+              "location": "P03 G2/G4 对 P04 G1/G2/G3",
+              "observation": "两页反复出现同一狭长灰墙阶梯、黄叶树影、平地衔接和该对人物的同一三箱车；P03 G4的左侧阶、长平巷和远处绿棚，被P04 G3从绿棚近处回望，远处左侧仍有阶，符合镜头反向。P04 G1从阶脚直望上街的连贯主跑，在右侧及格中央可数至少15个不同高度的横向前缘；局部被人、台词遮挡，不报精确总级数。P04 G2斜拍亦可分别定位至少9层阶面（右侧和人物遮挡，不是总数）。不是把顶平台、墙砖线或上下两个楼梯加在一起。P03 G2的顶台到阶脚约8级，不能和P04 G1同一主跑的保守下限相容。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "能找回同一路线和目的地，但同一楼梯跨页凭空多出一串台阶，P03页内达到七八级不等于跨页通过。",
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-STAIR"
+            },
+            {
+              "question": "跨页人物、三箱和末格手机方向是否互相冲突？",
+              "location": "P03 G4 对 P04 G1–G4",
+              "observation": "P04两人仍为米白外套和浅灰裤的黑马尾星饰未央、灰紫短发紫外套深裤的朋友；P04 G1/G2车内同样一高后箱与前方双矮箱，G3/G4到绿棚仍是三箱。P03 G4手机屏显阶梯，P04 G1未央改抬手指上街，未展示手机仍举着；镜头从向上阶切至向下巷绿棚，无反向拍棚证据。P04 上侧阿姨与下巷门内接收姐姐在不同高度与场景，各有明确辨认点。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "人物、运输道具、路向和手机分镜交接可读；不抵消阶差硬冲突。"
+            },
+            {
+              "question": "人物衣装与身份？",
+              "location": "P03 G1–G4／身份图",
+              "observation": "未央金星、黑高马尾、刘海、眼色和脸型与独立图相符；本篇米白开衫浅灰裤、白短袜深底低帮鞋。朋友灰紫短波波、灰紫外套、深直裤，露白袜深灰低帮鞋。未发现人物互换或额外人物。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "主角和朋友可稳定区别，三视图的裙装并非本篇裤装验收。"
+            }
+          ],
+          "issues": [
+            {
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-G4-TAIL",
+              "severity": "blocking",
+              "location": "P03 G4",
+              "observation": "最高右「我要给导航打差评。」→中间左「有用吗？」→更低中右「没用，解气。」。第1尾沿右侧下探至未央发顶处；第2尾下至朋友头顶发缘；第3尾向下抵未央左上刘海外缘。三人次可按左右大概认领，但逐尾对可见脸后都不能坐实嘴/颊。",
+              "reader_impact": "读序不会倒，但尾尖没有明确钉到准确说话部位；验收明示不把头发算作嘴边。"
+            },
+            {
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-G1-TAIL",
+              "severity": "blocking",
+              "location": "P03 G1",
+              "observation": "两个句子的字和标点、相对读序准确；尾可分人，但未落在其嘴边。",
+              "reader_impact": "能猜谁说；达不到逐泡尾尖至嘴边的明确验收。"
+            },
+            {
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-STAIR",
+              "severity": "blocking",
+              "location": "P03 G2/G4 对 P04 G1/G2/G3",
+              "observation": "两页反复出现同一狭长灰墙阶梯、黄叶树影、平地衔接和该对人物的同一三箱车；P03 G4的左侧阶、长平巷和远处绿棚，被P04 G3从绿棚近处回望，远处左侧仍有阶，符合镜头反向。P04 G1从阶脚直望上街的连贯主跑，在右侧及格中央可数至少15个不同高度的横向前缘；局部被人、台词遮挡，不报精确总级数。P04 G2斜拍亦可分别定位至少9层阶面（右侧和人物遮挡，不是总数）。不是把顶平台、墙砖线或上下两个楼梯加在一起。P03 G2的顶台到阶脚约8级，不能和P04 G1同一主跑的保守下限相容。",
+              "reader_impact": "能找回同一路线和目的地，但同一楼梯跨页凭空多出一串台阶，P03页内达到七八级不等于跨页通过。"
+            }
+          ],
+          "issue_ids": [
+            "DOT-1207-DS20261126-10-P03-v015-G4-TAIL",
+            "DOT-1207-DS20261126-10-P03-v015-G1-TAIL",
+            "DOT-1207-DS20261126-10-P03-v015-STAIR"
+          ],
+          "outcome": "fail",
+          "focus": "continuity_regression",
+          "input_manifest": {
+            "target": {
+              "version": "v015",
+              "bytes": 2550139,
+              "sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+              "git_blob": "91080574cf4c6fbb5e55ff4fdb0ed209bb07b0c6",
+              "image_id": "DS20261126-10-P03"
+            },
+            "target_opens": 1,
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_原始实读.json",
+            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_同版验收输入.json"
+          },
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_审核绑定.json",
+          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_原始实读.json",
+          "prompt_issue_results": {
+            "DOT-1207-DS20261126-10-P03-v014-01": {
+              "location": "P03 G4",
+              "observation": "最高右「我要给导航打差评。」→中间左「有用吗？」→更低中右「没用，解气。」。第1尾沿右侧下探至未央发顶处；第2尾下至朋友头顶发缘；第3尾向下抵未央左上刘海外缘。三人次可按左右大概认领，但逐尾对可见脸后都不能坐实嘴/颊。",
+              "result": "still_present"
+            }
+          },
+          "release_eligible": false
+        },
+        {
+          "image_id": "DS20261126-10-P03",
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03:20261207A",
+          "batch_round_id": "READER-20261201-SEVEN-R38",
+          "round": 4,
+          "review_phase": "batch_rereview",
+          "image_version": "v015",
+          "image_sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+          "opened_image": true,
+          "opened_at": "2026-12-06T20:56:39.973135741Z",
+          "reviewed_at": "2026-12-06T20:57:15.840503782Z",
+          "reviewer": "dot",
+          "reviewer_role": "independent_reviewer",
+          "actual_reader": "/root/dec07_0443_map_v015_formal",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/dec07_0443_map_v015_formal",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_formal_创建回执.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": true,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "policy_version": "reader-impact-v1",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "identity_outfit",
+            "anatomy_position",
+            "exact_text",
+            "balloons_reading",
+            "continuity_regression"
+          ],
+          "observations": [
+            {
+              "panel": "G1",
+              "identity_outfit": "灰紫波波头、紫灰外衣深裤在左；右边未央为金星、深色高马尾、米白针织开衫、浅灰裤；两人短浅袜、深低帮。",
+              "anatomy_position": "两人双手托箱底，朋友低一两级、回头向高处的未央，未央屈膝跨步；箱和手接触清楚。",
+              "exact_text": "别晃。／没晃，底软。",
+              "balloons_reading": "左上先读，右下后读，均各有明显尖尾；第一近朋友的头顶，第二近未央刘海前侧，不精确落到嘴。",
+              "continuity_regression": "同一灰墙/台阶侧面，画面上两人各搬一箱；顶端第三箱在格外，G2补证。"
+            },
+            {
+              "panel": "G2",
+              "identity_outfit": "两人背面发型、衣裤、鞋袜颜色连续。",
+              "anatomy_position": "背影空手上返；前景两箱共同落在平地，上端平地上有车与一箱，第三箱画在车左稍分离，不能证成仍在车里。",
+              "exact_text": "无对白。",
+              "balloons_reading": "无气泡。",
+              "continuity_regression": "下层落地至顶平台可区分八道主要阶棱（不计铺地接缝）；墙窗、转角与树影导向上层；没有绿檐抢占上端。"
+            },
+            {
+              "panel": "G3",
+              "identity_outfit": "未央与朋友髮饰、衣裤、浅袜、深鞋连续。",
+              "anatomy_position": "未央前方两手托箱，朋友高处单手扣竖立折车把；车呈窄束竖提，轮紧贴/疑似落在踏面，未画展开推车。",
+              "exact_text": "无对白。",
+              "balloons_reading": "无气泡。",
+              "continuity_regression": "底部原两箱保留，第三箱在未央手上，朋友运空折车。"
+            },
+            {
+              "panel": "G4",
+              "identity_outfit": "灰紫短发、米白开衫与高马尾星饰可立即区分；两张侧脸和开嘴均可见。",
+              "anatomy_position": "两人蹲在阶脚外，小车四轮落平路，已装回三箱；朋友的可见手扣车沿而不是拍瘪角；未央持手机，屏上是有横梯级的取景。",
+              "exact_text": "我要给导航打差评。／有用吗？／没用，解气。",
+              "balloons_reading": "三独立气泡右上→左中→下中右，字对。第一尾沿右边长下垂到未央头上方，第三尾向下左近未央刘海，第二尾到朋友头顶边；三个都未准确落可见颊/嘴角。",
+              "continuity_regression": "上行梯在左，平巷靠右延至远绿檐，手机不是在取绿门，三箱车停于下端平地。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "三泡绝对读序、字、尖尾是否支持双可见嘴脸？",
+              "location": "G4",
+              "observation": "两侧嘴都见；字及右上①→左中②→下中右③通过；①长尾尽头在未央头顶上方，②指朋友头顶/发上缘，③在未央刘海左上方。均非嘴角/颊端点。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "对话可借上下文认人，但精准归属约束未满足，未央两条均以头发区为指向。",
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-G4-TAIL"
+            },
+            {
+              "question": "G2七八级以及P04同一梯是否等长？",
+              "location": "P03 G2/G4与P04 G1/G3",
+              "observation": "P03 G2正面约八道主要阶棱。P04 G1灰墙间上返，沿左/右缘交替追同一阶棱、不计顶端平巷铺装，可辨至少十五道下方实体梯棱；上沿受透视、气泡影响，不报精确总数。P04 G3远阶与近绿檐隔平巷的构图，接P03 G4同一路线；紧接的两人、棕架黑布三箱车停同类无栏灰墙梯脚，支持同一梯的叙事指认，但窗/墙细节并非自身严格一一吻合。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "页内阶数合格，接页的同一搬运路线却把一次八级阶梯画为显著更长，不是单纯倾斜角度。",
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-STAIR"
+            },
+            {
+              "question": "三箱两趟、折车与手机可读？",
+              "location": "G1–G4",
+              "observation": "2箱下行，2箱留底、俩人空手折返、顶端一箱一车，再一箱和空折车向下，最后三箱装回。G4手机屏上梯棱，绿色雨棚在另一侧平巷远端。",
+              "result": "pass",
+              "severity": "advisory",
+              "reader_impact": "动作主链和拍台阶的笑点可读。"
+            },
+            {
+              "question": "所有规定道具接触是否可见？",
+              "location": "G2/G3/G4",
+              "observation": "第三箱画在车左并不在车内；折车没有展开但轮是否离开台阶未证；末格朋友左侧可见手扣车沿，未见拍箱瘪角。",
+              "result": "fail",
+              "severity": "advisory",
+              "reader_impact": "不阻断搬运主链，但精确动作有回归。"
+            },
+            {
+              "question": "G1两条短尾口位是否精确？",
+              "location": "G1",
+              "observation": "尾归人清楚，第一落短发顶上方，第二在未央刘海前上，不指明确嘴边。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "可认声源，但与逐泡嘴边标准不符。",
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-G1-TAIL"
+            }
+          ],
+          "issues": [
+            {
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-G4-TAIL",
+              "severity": "blocking",
+              "location": "G4",
+              "observation": "两侧嘴都见；字及右上①→左中②→下中右③通过；①长尾尽头在未央头顶上方，②指朋友头顶/发上缘，③在未央刘海左上方。均非嘴角/颊端点。",
+              "reader_impact": "对话可借上下文认人，但精准归属约束未满足，未央两条均以头发区为指向。"
+            },
+            {
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-STAIR",
+              "severity": "blocking",
+              "location": "P03 G2/G4与P04 G1/G3",
+              "observation": "P03 G2正面约八道主要阶棱。P04 G1灰墙间上返，沿左/右缘交替追同一阶棱、不计顶端平巷铺装，可辨至少十五道下方实体梯棱；上沿受透视、气泡影响，不报精确总数。P04 G3远阶与近绿檐隔平巷的构图，接P03 G4同一路线；紧接的两人、棕架黑布三箱车停同类无栏灰墙梯脚，支持同一梯的叙事指认，但窗/墙细节并非自身严格一一吻合。",
+              "reader_impact": "页内阶数合格，接页的同一搬运路线却把一次八级阶梯画为显著更长，不是单纯倾斜角度。"
+            },
+            {
+              "issue_id": "DOT-1207-DS20261126-10-P03-v015-G1-TAIL",
+              "severity": "blocking",
+              "location": "G1",
+              "observation": "尾归人清楚，第一落短发顶上方，第二在未央刘海前上，不指明确嘴边。",
+              "reader_impact": "可认声源，但与逐泡嘴边标准不符。"
+            }
+          ],
+          "issue_ids": [
+            "DOT-1207-DS20261126-10-P03-v015-G4-TAIL",
+            "DOT-1207-DS20261126-10-P03-v015-STAIR",
+            "DOT-1207-DS20261126-10-P03-v015-G1-TAIL"
+          ],
+          "outcome": "fail",
+          "focus": "continuity_regression",
+          "input_manifest": {
+            "target": {
+              "version": "v015",
+              "sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+              "bytes": 2550139,
+              "git_blob": "91080574cf4c6fbb5e55ff4fdb0ed209bb07b0c6",
+              "image_id": "DS20261126-10-P03"
+            },
+            "target_opens": 1,
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_formal_原始实读.json",
+            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_同版验收输入.json"
+          },
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_formal_审核绑定.json",
+          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_formal_原始实读.json",
+          "prompt_issue_results": {
+            "DOT-1207-DS20261126-10-P03-v014-01": {
+              "location": "G4",
+              "observation": "两侧嘴都见；字及右上①→左中②→下中右③通过；①长尾尽头在未央头顶上方，②指朋友头顶/发上缘，③在未央刘海左上方。均非嘴角/颊端点。",
+              "result": "still_present"
+            }
+          },
+          "context_binding_note": "原报告说明自动背景含历史结论；正式字段按明确内容绑定true，原报告描述保留，未查旧报告。"
         }
       ],
       "dot_repairs": [
@@ -185193,9 +185543,32 @@
           "addressed_issue_ids": [
             "DOT-1207-DS20261126-10-P03-2"
           ]
+        },
+        {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03:20261207A",
+          "batch_round_id": "READER-20261201-SEVEN-R38",
+          "round": 3,
+          "image_id": "DS20261126-10-P03",
+          "action": "repaired",
+          "target": "image",
+          "input_version": "v014",
+          "input_sha256": "22bed3c584dc4e794c634c33237cd2f7b17d33b40953a0441d0663df3eb8e6c7",
+          "output_version": "v015",
+          "output_sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+          "started_at": "2026-12-06T20:54:37.200Z",
+          "completed_at": "2026-12-06T20:56:17.028Z",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0343地图合法接续/DS20261126-10-P03/v014_formal_审核绑定.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_第15次实际终态.json",
+          "tool": "image_gen.imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_第15次实际终态.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_拟发全文_未发送.txt",
+          "budget_id": "DS20261126-10-P03",
+          "addressed_issue_ids": [
+            "DOT-1207-DS20261126-10-P03-v014-01"
+          ]
         }
       ],
-      "next_action": "G4；全页视图约1024×1536，泡中心(840,1045)/(609,953)/(768,1162)，尾尖(891,1150)/(564,1120)/(891,1244)，未央可见嘴约(940,1318)，朋友嘴约(622,1183)。：三个气泡的原字及标点均对。问句“有用吗？”位于左上，明显先于偏右偏低的“我要给导航打差评。”进入默认读线，第三泡在下方。打差评泡尾碰近未央头发上缘，离可见侧脸和嘴远；没用泡尾落在头发/手机上端交界附近，也未落在嘴旁。问句尾单独弯到左侧短发朋友头顶左边，未指向未央，严格说也不贴朋友嘴边。；P03 G2完整阶段，阶鼻 y≈235/272/316/361/411/459/512/566；P04 G1完整上下端，G2局部斜拍，G3远端。：G2从顶端推车所在平地到阶脚前景平地，逐一可辨8条阶鼻，不计底端水平接缝。邻页G1从顶口至底部连续且更密，沿人物遮挡外的墙侧错开辨认仍保守至少12条独立的踏步前缘，不能压为8；G2为裁切/遮挡的同类长段，G3远处亦多级，不拿局部做精确等量。。未放行，按原工单决定返修或停用。 P04 v009保持不重画；不把P03拉长。后续针对真实读图问题重定具体修法和原预检，不重发同一指令。",
+      "next_action": "G4：两侧嘴都见；字及右上①→左中②→下中右③通过；①长尾尽头在未央头顶上方，②指朋友头顶/发上缘，③在未央刘海左上方。均非嘴角/颊端点。；P03 G2/G4与P04 G1/G3：P03 G2正面约八道主要阶棱。P04 G1灰墙间上返，沿左/右缘交替追同一阶棱、不计顶端平巷铺装，可辨至少十五道下方实体梯棱；上沿受透视、气泡影响，不报精确总数。P04 G3远阶与近绿檐隔平巷的构图，接P03 G4同一路线；紧接的两人、棕架黑布三箱车停同类无栏灰墙梯脚，支持同一梯的叙事指认，但窗/墙细节并非自身严格一一吻合。；G1：尾归人清楚，第一落短发顶上方，第二在未央刘海前上，不指明确嘴边。。未放行，按原工单决定返修或停用。 G4先后顺序现在读通但尾尖仍反复落发缘；不要再以同一机位贴泡。P04 v009与P03同梯级数冲突，P04保持不重画，P03不加到超过原文七八级。仅在确有不同表达及合法预检入口后占用第16次。",
       "budget_id": "DS20261126-10-P03",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -185734,12 +186107,12 @@
         "presentation_status": "in_progress",
         "start_image_version": "v012",
         "start_image_sha256": "d16210e07b4da022f5211d464aa28c6d5dbf3cf687bce8b874ad02b08ae9b484",
-        "image_version": "v014",
-        "image_sha256": "22bed3c584dc4e794c634c33237cd2f7b17d33b40953a0441d0663df3eb8e6c7",
+        "image_version": "v015",
+        "image_sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-10-P03_次日分镜描述.json#git-blob:380c0e469275885d4402fab18a24538ce56320d2",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-10-P03_次日分镜描述.json",
         "prior_actual_generation_rounds_in_same_presentation": 0,
-        "remaining_actual_presentation_generations": 3
+        "remaining_actual_presentation_generations": 2
       },
       "layout_source_revision": "v002",
       "latest_candidate_handoff": {
@@ -185771,20 +186144,20 @@
         "blocked_until_actual_read": true
       },
       "work_order_candidate": {
-        "version": "v014",
-        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261207_0343原工单/工作原图_待续审/DS20261126-10-P03_v014_模型原图.png",
-        "git_blob": "3e28933eb7a4c5c9701421e30ff031ca6bdf2090",
-        "sha256": "22bed3c584dc4e794c634c33237cd2f7b17d33b40953a0441d0663df3eb8e6c7",
-        "bytes": 2669247,
+        "version": "v015",
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261207_0443原工单/工作原图_待续审/DS20261126-10-P03_v015_模型原图.png",
+        "git_blob": "91080574cf4c6fbb5e55ff4fdb0ed209bb07b0c6",
+        "sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+        "bytes": 2550139,
         "dimensions": [
           1024,
           1536
         ],
-        "review_state": "READER-20261201-SEVEN-R37 正式独立 fail，未放行",
+        "review_state": "READER-20261201-SEVEN-R38 正式独立 fail，未放行",
         "release_eligible": false,
-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0343地图合法接续/DS20261126-10-P03/v014_第14次实际终态.json",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_第15次实际终态.json",
         "independent_first_rereview": {
-          "path": "OC_Twilight_Observer/04_制作/日志/20261207_0343地图合法接续/DS20261126-10-P03/v014_immediate_审核绑定.json",
+          "path": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_审核绑定.json",
           "outcome": "fail",
           "formal_count_applied": false
         }
@@ -394073,6 +394446,69 @@
         "DS20261126-10-P03": {
           "status": "open",
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0343地图合法接续/DS20261126-10-P03/v014_immediate_审核绑定.json"
+        }
+      },
+      "prompt_problem_key": "continuity:G2七八级:1"
+    },
+    {
+      "issue_id": "DOT-1207-DS20261126-10-P03-v015-G4-TAIL",
+      "severity": "blocking",
+      "location": "P03 G4",
+      "observation": "最高右「我要给导航打差评。」→中间左「有用吗？」→更低中右「没用，解气。」。第1尾沿右侧下探至未央发顶处；第2尾下至朋友头顶发缘；第3尾向下抵未央左上刘海外缘。三人次可按左右大概认领，但逐尾对可见脸后都不能坐实嘴/颊。",
+      "reader_impact": "读序不会倒，但尾尖没有明确钉到准确说话部位；验收明示不把头发算作嘴边。",
+      "state": "open",
+      "policy_version": "reader-impact-v1",
+      "version": "v015",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_审核绑定.json",
+      "resolutions": {
+        "DS20261126-10-P03": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_审核绑定.json"
+        }
+      },
+      "prompt_problem_key": "DS20261126-10-P03:G4上方和中部"
+    },
+    {
+      "issue_id": "DOT-1207-DS20261126-10-P03-v015-G1-TAIL",
+      "severity": "blocking",
+      "location": "P03 G1",
+      "observation": "两个句子的字和标点、相对读序准确；尾可分人，但未落在其嘴边。",
+      "reader_impact": "能猜谁说；达不到逐泡尾尖至嘴边的明确验收。",
+      "state": "open",
+      "policy_version": "reader-impact-v1",
+      "version": "v015",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_审核绑定.json",
+      "resolutions": {
+        "DS20261126-10-P03": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_审核绑定.json"
+        }
+      },
+      "prompt_problem_key": "DS20261126-10-P03:G1泡尾"
+    },
+    {
+      "issue_id": "DOT-1207-DS20261126-10-P03-v015-STAIR",
+      "severity": "blocking",
+      "location": "P03 G2/G4 对 P04 G1/G2/G3",
+      "observation": "两页反复出现同一狭长灰墙阶梯、黄叶树影、平地衔接和该对人物的同一三箱车；P03 G4的左侧阶、长平巷和远处绿棚，被P04 G3从绿棚近处回望，远处左侧仍有阶，符合镜头反向。P04 G1从阶脚直望上街的连贯主跑，在右侧及格中央可数至少15个不同高度的横向前缘；局部被人、台词遮挡，不报精确总级数。P04 G2斜拍亦可分别定位至少9层阶面（右侧和人物遮挡，不是总数）。不是把顶平台、墙砖线或上下两个楼梯加在一起。P03 G2的顶台到阶脚约8级，不能和P04 G1同一主跑的保守下限相容。",
+      "reader_impact": "能找回同一路线和目的地，但同一楼梯跨页凭空多出一串台阶，P03页内达到七八级不等于跨页通过。",
+      "state": "open",
+      "policy_version": "reader-impact-v1",
+      "version": "v015",
+      "image_ids": [
+        "DS20261126-10-P03"
+      ],
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_审核绑定.json",
+      "resolutions": {
+        "DS20261126-10-P03": {
+          "status": "open",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_immediate_审核绑定.json"
         }
       },
       "prompt_problem_key": "continuity:G2七八级:1"
