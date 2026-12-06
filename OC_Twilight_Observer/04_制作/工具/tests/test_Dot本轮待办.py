@@ -74,10 +74,36 @@ class WakeQueueTests(unittest.TestCase):
     def test_all_scopes_reports_follow_up_round_without_resending_inflight_page(self):
         self.wave["closed_at"] = "2026-11-28T09:30:00+08:00"
         start = {"budget_id": "page", "attempt": 1, "target_id": "page", "state": "started"}
-        scope = planner.all_queues(self.data, self.root, [start])["scopes"][1]
+        plan = planner.all_queues(self.data, self.root, [start])
+        scope = plan["scopes"][1]
         self.assertEqual(scope["stage"], "plan")
         self.assertEqual([p["action"] for p in scope["pages"]], ["reconcile_inflight", "prepare_next_round"])
         self.assertTrue(all(p["resume_when"] for p in scope["pages"]))
+        [group] = [g for g in plan["dispatch_plan"]["scopes"] if g["work_order"] == "reader"]
+        self.assertEqual([p["image_id"] for p in group["round_preparation"]], [scope["pages"][1]["image_id"]])
+
+    def test_dispatch_groups_same_round_and_conflicts_do_not_block_other_pages(self):
+        def page(iid, action, *, inflight=False):
+            return {"image_id": iid, "action": action, "image_version": "v2", "image_sha256": "a" * 64,
+                    "ledger": {"inflight": [1] if inflight else []}}
+
+        plan = planner.dispatch_plan([
+            {"ok": True, "work_order": "first", "round_id": "round-1", "pages": [
+                page("a", "prepare_batch_preflight"), page("b", "prepare_batch_preflight"),
+                page("conflict", "full_review"), page("inflight", "full_review", inflight=True),
+            ]},
+            {"ok": True, "work_order": "second", "round_id": "round-2", "pages": [
+                page("c", "prepare_batch_preflight"), page("d", "formal_rereview"),
+                page("conflict", "prepare_batch_preflight"),
+            ]},
+            {"ok": False, "work_order": "broken", "round_id": "round-3", "pages": [page("e", "full_review")]},
+        ])
+        first, second = plan["scopes"]
+        self.assertEqual([p["image_id"] for p in first["batch_preflight"]], ["a", "b"])
+        self.assertEqual([p["image_id"] for p in second["batch_preflight"]], ["c"])
+        self.assertFalse(first["parallel_review"])
+        self.assertEqual([(p["image_id"], p["image_version"]) for p in second["parallel_review"]], [("d", "v2")])
+        self.assertEqual(plan["conflicting_image_ids"], ["conflict"])
 
     def test_partial_formal_reads_reuse_and_do_not_finalize(self):
         for image in self.data["images"]:

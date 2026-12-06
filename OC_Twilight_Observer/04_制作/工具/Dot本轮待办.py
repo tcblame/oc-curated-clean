@@ -292,6 +292,41 @@ def active_story_queue(story, owned, blocked, images, ledger_for, published):
     return progress
 
 
+def dispatch_plan(scopes):
+    """从已过当前阶段检查的页提取候选，同页不得同时交给两个工单。"""
+    actions = {
+        "prepare_next_round": "round_preparation",
+        "prepare_batch_preflight": "batch_preflight",
+        "full_review": "parallel_review",
+        "formal_rereview": "parallel_review",
+    }
+    by_image = defaultdict(list)
+    for scope in scopes:
+        if not scope["ok"]:
+            continue
+        for row in scope["pages"]:
+            if (row["action"] in actions and row.get("image_version") and row.get("image_sha256")
+                    and not (row["ledger"].get("error") or row["ledger"]["inflight"])):
+                by_image[row["image_id"]].append((scope, row))
+
+    groups = {}
+    conflicts = []
+    for image_id, entries in by_image.items():
+        if len(entries) > 1:
+            conflicts.append(image_id)
+            continue
+        (scope, row), = entries
+        key = (scope["work_order"], scope["round_id"])
+        group = groups.setdefault(key, {
+            "work_order": key[0], "round_id": key[1],
+            "round_preparation": [], "batch_preflight": [], "parallel_review": [],
+        })
+        fields = ("image_id", "action", "batch_id", "round", "review_round", "image_version", "image_sha256")
+        group[actions[row["action"]]].append({field: row[field] for field in fields if field in row})
+
+    return {"scopes": list(groups.values()), "conflicting_image_ids": sorted(conflicts)}
+
+
 def all_queues(data, root, local_facts=()):
     workflow, orders = validated_workflow(data)
     images = {image["image_id"]: image for image in data["images"]}
@@ -336,7 +371,7 @@ def all_queues(data, root, local_facts=()):
     stories = [active_story_queue(story, owned, blocked, images, ledger_for, published) for story in data["stories"]
                if story.get("cycle_id") == workflow["cycle_id"]]
     return {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"],
-            "scopes": scopes, "active_stories": stories}
+            "scopes": scopes, "active_stories": stories, "dispatch_plan": dispatch_plan(scopes)}
 
 
 def main():
