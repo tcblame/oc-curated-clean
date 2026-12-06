@@ -1,0 +1,169 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 787827e71d481ca816af61da4f19f935b44bcd42..253b4ac5d799ce6b9effee2f88757360bceb0ce0 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -4394,7 +4394,8 @@
+             "scope_note": "接续原全批，完成馄饨铺既有同版审核，其他旧阻塞保留。",
+             "opened_at_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W14R07_任务绑定.json",
+             "source_prior_closed_round": "WEIYANG-20261126-W13",
+-            "state": "awaiting_actual_dot_review"
++            "state": "awaiting_actual_dot_review",
++            "closed_at": "2026-12-06T11:06:33.061Z"
+           }
+         ],
+         "incremental_work_orders": [
+@@ -221934,7 +221935,7 @@
+         "bytes": 2026118,
+         "origin_tool_file": "exec-87fc8e94-085f-4d94-b036-9ee252f777e3.png"
+       },
+-      "state": "dot_repair_output_pending_batch_rereview",
++      "state": "dot_review_passed_reference_archived",
+       "release_eligible": false,
+       "main_review": null,
+       "budget_id": "DS20261126-03-WONTON-SHOP",
+@@ -222912,6 +222913,87 @@
+           },
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W13R06_审核绑定.json",
+           "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W13R06_正式原始实读.json"
++        },
++        {
++          "opened_at": "2026-12-06T11:06:06Z",
++          "reviewed_at": "2026-12-06T11:06:11Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": {
++            "identity_outfit": "空景无人物或穿戴；入门塑料反光为高光和外部斑影，金属反光无明确人形。",
++            "anatomy_position": "无人体动作可核。左门框内相邻灶台的前角和外沿外露；前厅一桌两只红色塑料凳偏右，近侧凳下沿出画但与右凳独立可辨。右后柜台台面空白，下方敞开储物格，旁边闭合白色冰柜沿墙摆放。",
++            "exact_text": "检查入门条帘、墙面、灶体、桌凳、柜台冰柜及后厨，未见字、拟字、二维码、页码；冰柜拉手及底部通风格为结构线。",
++            "balloons_reading": "单幅连续空间，无分格边框、气泡或气泡尾。轮廓和地砖接续可沿左门入内，绕过门边灶台的外沿进入桌左中央走道，再到后厨门洞敞开侧；柜台和冰柜居右，并不构成路障。",
++            "continuity_regression": "外门多条半透塑料帘与后门右侧扎起、由吊环悬挂的有褶布帘清楚可辨；布帘侧边留下开放进路。后厨有带龙头的水池和它右侧独立的金属沥水架；水池左边地面有带盖、桶身独立的圆桶，只识别形状及位置。灶上为与灶台配合的锅具，未见独立剧情盒盖或餐具；不从空景推断动作。"
++          },
++          "challenge_checks": [
++            {
++              "question": "画面里的竖线是否其实将空间分割为漫画格，或有对白气泡？",
++              "location": "左帘、后厨门框、墙地交界及整幅",
++              "observation": "竖线属于条帘、门框和墙面，地面透视跨空间连续，无画格边框或气泡。",
++              "result": "pass"
++            },
++            {
++              "question": "桌凳、冰柜或后帘是否截断由门入内的步行路线？",
++              "location": "左前门槛至灶台前、桌左、后门洞",
++              "observation": "连贯地砖通道从门槛延至桌左再到门洞；右侧家具与扎束布帘不横断通道。",
++              "result": "pass"
++            },
++            {
++              "question": "后门洞是否只剩木门，后厨桶或沥水架是否被其他设备冒充？",
++              "location": "后门洞和水池两侧",
++              "observation": "右侧织物由吊环挂起后绑束，无闭合木门代替；水池龙头和盆体清晰，右侧为另件线架，左下地面圆桶有提钮桶盖与独立桶身。",
++              "result": "pass"
++            },
++            {
++              "question": "反光或器材上是否藏有人形、拟字、餐具或剧情盒盖？",
++              "location": "塑料条帘和金属面、墙、冰柜及各台面",
++              "observation": "门边反射是零散树光；冰柜只有结构线；灶上有带盖锅，没有独立的餐盒盖或餐具。",
++              "result": "pass"
++            }
++          ],
++          "outcome": "pass",
++          "image_id": "DS20261126-03-WONTON-SHOP",
++          "batch_id": "DS20261126-03-WONTON-SHOP-MAIN-RETURN-20261128-W01",
++          "batch_round_id": "WEIYANG-20261126-W14",
++          "round": 7,
++          "image_version": "v002",
++          "image_sha256": "3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/wonton_asset_v002_formal_w14_r07",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/wonton_asset_v002_formal_w14_r07",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W14R07_创建回执.json",
++          "issues": [],
++          "issue_ids": [],
++          "focus": "balloons_reading",
++          "input_manifest": {
++            "target": {
++              "file": "target.png",
++              "bytes": 2026118,
++              "git_blob": "a6a14aad1b936971cbaa07959c0c63ece0c2bddd",
++              "sha256": "3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6",
++              "image_id": "DS20261126-03-WONTON-SHOP",
++              "version": "v002"
++            },
++            "target_opens": 1
++          },
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W14R07_审核绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W14R07_正式原始实读.json"
+         }
+       ],
+       "dot_repairs": [
+@@ -223077,6 +223159,22 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W13R06_实际处置.json",
+           "reason": "完整独立复审通过，保持同一图，不使用新模型调用。",
+           "addressed_issue_ids": []
++        },
++        {
++          "batch_id": "DS20261126-03-WONTON-SHOP-MAIN-RETURN-20261128-W01",
++          "batch_round_id": "WEIYANG-20261126-W14",
++          "round": 7,
++          "image_id": "DS20261126-03-WONTON-SHOP",
++          "action": "no_repair_needed",
++          "input_version": "v002",
++          "input_sha256": "3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6",
++          "output_version": "v002",
++          "output_sha256": "3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6",
++          "completed_at": "2026-12-06T11:06:33.061Z",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W14R07_审核绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1843原批同版确认/馄饨铺v002_W14R07_实际处置.json",
++          "reason": "完整独立复审通过，保持同一图，不使用新模型调用。",
++          "addressed_issue_ids": []
+         }
+       ],
+       "review_batch": {
+@@ -223086,21 +223184,22 @@
+         "description_source_blob": "9e7a0062deb96721bfaf3d89038b649cd8fde5f4",
+         "main_return_evidence": "OC_Twilight_Observer/04_制作/日志/20261128_主Agent逐图复核/DS20261126-03-WONTON-SHOP.json",
+         "execution_mode": "continuous_review_repair",
+-        "status": "in_progress",
++        "status": "completed",
+         "presentation_status": "active",
+         "budget_id": "DS20261126-03-WONTON-SHOP",
+         "start_image_version": "v001",
+         "start_image_sha256": "a246be489bc64a53bd1856a8d00999765a8af24ff1e09937fbd7d87ae3bec80e",
+         "image_version": "v002",
+         "image_sha256": "3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6",
+-        "current_round": 1,
++        "current_round": 7,
+         "IMAGE_READ_REGISTER": [
+           {
+             "round": 1,
+             "reviewer": "小板栗 Dot /root",
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-03-WONTON-SHOP_R01_实际读图.json"
+           }
+-        ]
++        ],
++        "completed_at": "2026-12-06T11:06:33.061Z"
+       },
+       "budget_scope": "image",
+       "review_batch_history": [
+@@ -223238,7 +223337,7 @@
+         },
+         "closed_batch_id": "DS20261126-03-WONTON-SHOP-20261127A"
+       },
+-      "next_action": "同版通过已达到三次，继续原历史批次缺的侧重；不增加模型调用，未发布。",
++      "next_action": "历史批次共 7 轮、当前字节版本连续 6 次完整通过。保留原图与旧版；独立收尾复审及正式参考登记待执行。",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json"
+     },
+     {
