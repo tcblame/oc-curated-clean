@@ -13,10 +13,69 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from 漫画生产清单 import main, staged_gate
 from 漫画提示词留档 import DOT_WORKFLOW_POLICY, FACT_NAME, MANIFEST_PATH, following_review, prompt_archive_gate
+import 漫画提示词留档 as archive
 
 
 def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
+
+
+class RejectedW08TrialTests(unittest.TestCase):
+    def setUp(self):
+        self.image_id, self.started_at = archive.W08_REJECTED_TRIAL_KEY
+        self.start = {
+            "target_id": self.image_id, "started_at": self.started_at, "attempt": 15,
+            "image_version": "v015", "prompt_sha256": archive.W08_REJECTED_TRIAL_PROMPT_SHA256,
+            "execution": "user_authorized_two_page_trial", "prompt_use": "repair", "state": "started",
+        }
+        self.end = dict(self.start, state="completed", bytes=2503140, sha256=archive.W08_REJECTED_TRIAL_SHA256)
+
+    def errors(self, *, verified=True, image=None, start=None, end=None):
+        start = self.start if start is None else start
+        end = self.end if end is None else end
+        key = archive.occurrence_key(start)
+        image = {"image_id": key[0]} if image is None else image
+        return archive.check_receipts(image, {key: (start, "revision")}, {key: {"completed": end}},
+                                      archive.timestamp("2026-11-01T00:00:00+08:00"), True, {}, {}, {},
+                                      rejected_trial_verified=verified)
+
+    def test_only_verified_original_trial_can_be_archived_without_review(self):
+        self.assertEqual(self.errors(), [])
+        self.assertTrue(self.errors(verified=False))
+        for changed in ({"started_at": "2026-12-01T10:13:30+08:00"}, {"image_version": "v017"},
+                        {"target_id": "DS20261126-01-P07"}, {"attempt": 16}, {"prompt_sha256": "x"}):
+            with self.subTest(changed=changed):
+                self.assertTrue(self.errors(start=dict(self.start, **changed), end=dict(self.end, **changed)))
+        self.assertTrue(self.errors(end=dict(self.end, sha256="x")))
+
+    def test_requires_pinned_original_bytes_and_original_rejection(self):
+        pixels = b"x" * self.end["bytes"]
+        sha256 = hashlib.sha256(pixels).hexdigest()
+        original = {archive.W08_REJECTED_TRIAL_OUTPUT: pixels,
+                    archive.W08_REJECTED_TRIAL_DECISION: "两张试修候选均不放行".encode()}
+
+        def pinned(_ref, path):
+            return original[path]
+
+        with patch.object(archive, "W08_REJECTED_TRIAL_SHA256", sha256):
+            end = dict(self.end, sha256=sha256)
+            self.assertEqual(archive.archive_w08_rejected_trial(self.start, end, pinned)["status"],
+                             "rejected_historical_trial")
+            original[archive.W08_REJECTED_TRIAL_OUTPUT] = b"z" * self.end["bytes"]
+            with self.assertRaisesRegex(ValueError, "原图与实际调用输出不符"):
+                archive.archive_w08_rejected_trial(self.start, end, pinned)
+            original[archive.W08_REJECTED_TRIAL_DECISION] = b"no decision"
+            with self.assertRaisesRegex(ValueError, "缺少原始不放行裁决"):
+                archive.archive_w08_rejected_trial(self.start, end, pinned)
+
+    def test_rejected_trial_cannot_be_selected_as_current_or_candidate(self):
+        for binding in ({"version": "v015"},
+                        {"identity": {"sha256": archive.W08_REJECTED_TRIAL_SHA256}},
+                        {"work_order_candidate": {"version": "v015"}},
+                        {"review_batch": {"start_image_version": "v015"}},
+                        {"latest_candidate_handoff": {"path": archive.W08_REJECTED_TRIAL_OUTPUT}}):
+            with self.subTest(binding=binding):
+                self.assertIn("不能登记为当前版本", self.errors(image={"image_id": self.image_id, **binding})[0])
 
 
 class PromptArchiveTests(unittest.TestCase):

@@ -284,6 +284,38 @@ W08_API_TERMINALS = {
     ("DS20261126-01-P08", 15): "4e1de7feb5e9c9a7d77136c6e79e4723667296bb",
     ("DS20261126-01-P07", 18): "741178bc43c6b39fb90acff95099f16479459eb0",
 }
+W08_REJECTED_TRIAL_KEY = ("DS20261126-01-P08", "2026-12-01T10:13:29.234344+08:00")
+W08_REJECTED_TRIAL_VERSION = "v015"
+W08_REJECTED_TRIAL_SHA256 = "e3d7dfdb6b1fb71630a34e6655892ea63c59b37a2d0e1118402fb5c1d709c8b9"
+W08_REJECTED_TRIAL_PROMPT_SHA256 = "00475adb63a5c9b4f93dcc010a1bafd2cbcc4ad68c2720d93ea4e1574d5be8c9"
+W08_REJECTED_TRIAL_OUTPUT = ("OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/"
+                             "制作素材/20261201_两页修正/历史试验_未采纳/DS20261126-01-P08_v015_模型原图.png")
+W08_REJECTED_TRIAL_DECISION = ("OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/"
+                               "用户纠正与缓存复核.md")
+
+
+def w08_rejected_trial_matches(start, end):
+    return (occurrence_key(start) == occurrence_key(end) == W08_REJECTED_TRIAL_KEY
+            and start.get("attempt") == end.get("attempt") == 15
+            and start.get("image_version") == end.get("image_version") == W08_REJECTED_TRIAL_VERSION
+            and start.get("prompt_sha256") == end.get("prompt_sha256") == W08_REJECTED_TRIAL_PROMPT_SHA256
+            and start.get("execution") == end.get("execution") == "user_authorized_two_page_trial"
+            and start.get("prompt_use") == end.get("prompt_use") == "repair"
+            and start.get("state") == "started" and end.get("state") == "completed"
+            and end.get("sha256") == W08_REJECTED_TRIAL_SHA256 and end.get("bytes") == 2503140)
+
+
+def archive_w08_rejected_trial(start, end, pinned):
+    if not w08_rejected_trial_matches(start, end):
+        raise ValueError("W08 拒绝归档的版本、调用时间、实发摘要或原图身份与第15次试修不符")
+    decision = pinned("f9b08acd02fd131f97d1c9629a15eff51d994036", W08_REJECTED_TRIAL_DECISION)
+    if "两张试修候选均不放行".encode() not in decision:
+        raise ValueError("W08 第15次试修缺少原始不放行裁决")
+    raw_output = pinned("fbd1d6bef659815388de6a2ac67bd8ad3f48cf59", W08_REJECTED_TRIAL_OUTPUT)
+    if len(raw_output) != end["bytes"] or hashlib.sha256(raw_output).hexdigest() != end["sha256"]:
+        raise ValueError("W08 第15次拒绝归档的原图与实际调用输出不符")
+    return {"status": "rejected_historical_trial", "decision_evidence": W08_REJECTED_TRIAL_DECISION,
+            "archived_output": W08_REJECTED_TRIAL_OUTPUT, "output_sha256": end["sha256"]}
 
 
 def w08_api_archive(root, tip, source, blob, selected):
@@ -334,12 +366,15 @@ def w08_api_archive(root, tip, source, blob, selected):
                 prompt_digest(raw) != start["prompt_sha256"] or
                 prompt_digest(raw) != comparison["archived_full_prompt"]["sha256"]):
             raise ValueError(f"{iid} 第{attempt}次旧 API 的输入或工具结果与原始调用不符")
-        records[signature(start)] = {"image_id": iid, "attempt": attempt, "image_version": start["image_version"],
-                                     "state": end["state"], "started_at": start["started_at"],
-                                     "prompt_use": start["prompt_use"], "api_action": plan["action"],
-                                     "original_prompt_path": start["prompt_path"], "prompt_path": archived_path,
-                                     "prompt_sha256": start["prompt_sha256"], "prompt_commit": W08_API_ARCHIVE,
-                                     "publication_status": "historical_input_verified"}
+        record = {"image_id": iid, "attempt": attempt, "image_version": start["image_version"],
+                  "state": end["state"], "started_at": start["started_at"],
+                  "prompt_use": start["prompt_use"], "api_action": plan["action"],
+                  "original_prompt_path": start["prompt_path"], "prompt_path": archived_path,
+                  "prompt_sha256": start["prompt_sha256"], "prompt_commit": W08_API_ARCHIVE,
+                  "publication_status": "historical_input_verified"}
+        if (iid, attempt) == (W08_REJECTED_TRIAL_KEY[0], 15):
+            record["historical_disposition"] = archive_w08_rejected_trial(start, end, pinned)
+        records[signature(start)] = record
     return records
 
 
@@ -555,6 +590,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
     w08_archive = w08_native_archive(root, tip, source, blob, selected)
     w08_api = w08_api_archive(root, tip, source, blob, selected)
     w08_api_images = {row["image_id"] for row in w08_api.values()}
+    rejected_trial_verified = any(r.get("historical_disposition") for r in w08_api.values())
     for path in sorted(paths):
         raw = blob(source, path)
         old_bytes = blob(baseline, path) or b""
@@ -743,7 +779,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
         must_read = (require_review is True or (isinstance(require_review, set) and iid in require_review)
                      or (view == "staged" and iid in w08_api_images))
         errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs,
-                                     authorized_reads, official.get(iid)))
+                                     authorized_reads, official.get(iid),
+                                     rejected_trial_verified=rejected_trial_verified))
     if started_at:
         archived = [a for a in archived if a["image_id"] == image_id and a["started_at"] == started_at]
     detail = {"archive_view": view, "prompt_attempt_count": len(archived), "prompt_attempts": archived}
@@ -886,9 +923,25 @@ def repair_summary(image, issues, start, end, authorized_reads=None, formal=None
     return receipt
 
 
-def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs, authorized_reads, formal=None):
+def uses_rejected_w08_trial(image):
+    seen_as_current = (image, image.get("review_batch") or {}, image.get("work_order_candidate") or {},
+                       image.get("latest_candidate_handoff") or {})
+    for item in seen_as_current:
+        if (W08_REJECTED_TRIAL_VERSION in (item.get("version"), item.get("image_version"),
+                                           item.get("start_image_version"))
+                or W08_REJECTED_TRIAL_SHA256 in (item.get("sha256"), item.get("image_sha256"),
+                                                item.get("start_image_sha256"), (item.get("identity") or {}).get("sha256"))
+                or item.get("path") == W08_REJECTED_TRIAL_OUTPUT):
+            return True
+    return False
+
+
+def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs, authorized_reads,
+                   formal=None, *, rejected_trial_verified=False):
     errors = []
     iid = image["image_id"]
+    if rejected_trial_verified and iid == W08_REJECTED_TRIAL_KEY[0] and uses_rejected_w08_trial(image):
+        errors.append(f"{iid} 已拒绝的第15次旧试图不能登记为当前版本、活动方案或候选")
     fixes = {f.get("started_at"): f for f in image.get("dot_repairs", []) if f.get("action") == "repaired"
              and f.get("target") == "image" and timestamp(f.get("started_at")) and timestamp(f["started_at"]) >= cutoff}
     for time, fix in fixes.items():
@@ -936,6 +989,8 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues, hist
         for (target, time), (row, _) in attempts.items():
             result = states[(target, time)].get("completed")
             if target == iid and row.get("prompt_use") == "repair" and result and time not in fixes:
-                if not first_presentation_review(image, row, result):
+                # 旧试图的拒绝归档是历史处置，不生成审图或返修通过记录。
+                rejected = rejected_trial_verified and w08_rejected_trial_matches(row, result)
+                if not rejected and not first_presentation_review(image, row, result):
                     errors.append(f"{iid} {time} 已生成的返修图缺少逐图返修回执或已核证的新方案首审")
     return errors
