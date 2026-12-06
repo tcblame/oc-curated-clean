@@ -1,0 +1,101 @@
+{
+  "preflight_job": "1206-1243-p06-attempt12-preflight-01",
+  "result": {
+    "task_id": "DS20261126-05",
+    "target_id": "DS20261126-05-P06",
+    "budget_id": "DS20261126-05-P06",
+    "attempt": 12,
+    "target_kind": "base_page",
+    "route": "MODEL_FULL_PAGE",
+    "image_version": "v012",
+    "tool": "OpenAI built-in imagegen",
+    "prompt_use": "repair",
+    "execution": "batch_review_repair",
+    "policy_version": "reader-impact-v1",
+    "source_description": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/次日阅读影响定向描述.json",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-05-P06/P06_v012_拟发全文_未发送.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-05-P06/P06_v012_拟发全文_未发送.txt",
+    "prompt_sha256": "6765384e9d0af79a9520415f32cbfa1f89f0eecb1abf09955ee5f54377b8dd3f",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "identity-reference",
+        "purpose": "未央本人脸、星饰、马尾与身份比例",
+        "do_not_inherit": "三视图版式、白底、站姿、服装",
+        "entryId": "weiyang_identity_v002"
+      },
+      {
+        "index": 2,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P06_v011_阅读审核.png",
+        "git_blob": "05d28c6b6224e2911a325df4a429a1c96682c8d1",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "edit-target",
+        "purpose": "唯一P06 v011完整底图，保持G1/G3/G4以及G2中除取果以外的内容",
+        "do_not_inherit": "G2缺失取果的动作省略",
+        "entryId": "ds20261126_05_p06_v011"
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-05-P05_v029_模型原图.png",
+        "git_blob": "87f2129c072658505987624a7f41ae247fda60fa",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "continuity-reference",
+        "purpose": "短发朋友橙软袋和独立长带、袋口、仍留袋中的整橘",
+        "do_not_inherit": "P05的构图、姿势、反光、对白和其他格"
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-05-P06/独立审核绑定_v3.json",
+    "review_batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06",
+    "batch_round_id": "READER-20261206-LAUNDRY-P06-R01",
+    "review_round": 1,
+    "dependencies_repairing": [],
+    "scope_note": "仅G2显示角色自己取果再赠果；不代修P03到P05的袋形连续，不动G1/G3/G4。",
+    "prompt_change": {
+      "input_version": "v011",
+      "input_sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/第2轮整泡重排/DS20261126-05-P06_v011_实发.txt",
+      "previous_prompt_sha256": "6d3abb2fdc9ff637c06821fb212ef33c9fb550a73f619c8cd7e6c38a94374e99",
+      "edits": [
+        {
+          "issue_id": "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE",
+          "before": "只重写这一枚气泡，其他所有气泡、台词、人物脸型、发型、星饰、衣装、动作、手脚、道具、背景、四格布局和原画幅都沿用图2。第一格和第四格的倒计时分别仍是26:42、26:18。不增加角色、标题、旁白、标记或别的字框，不采用图1白底、三视图布局、站姿及参考服装。输出完整编辑后页面。",
+          "after": "只在第2格加一拍无字取果近景：短发朋友右手由可见右袖到自己的橙软肩袋开口，手指正托出一颗整橘；紧接其右手把同一颗放到未央膝上，左手一直扶奶白篮。",
+          "reason": "独立实读G2看到放到膝上的橘和扶篮，没有袋口或同一只手提取。同一角色橙色肩袋可见不是取果证明。",
+          "changed_approach": "G2内用一小段无隔断时间特写交代右袖、袋口和果面实际接触，主画面接同一手在膝盖；其他三格逐字保留。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261206-LAUNDRY-P06",
+    "state": "completed",
+    "started_at": "2026-12-06T04:52:03.316Z",
+    "completed_at": "2026-12-06T04:53:14.576Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-05-P06/P06第12次_实际终态.json",
+    "output_path_or_error": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261206_洗衣P06/工作原图_待续审/DS20261126-05-P06_v012_模型原图.png",
+    "sha256": "ed070d5031981a2fff418ebfd54d252f246defa2b9d894c163c925f502830bbc",
+    "git_blob": "88434f15d02dcedd180cd6f68468963bf1359f22",
+    "bytes": 2352562,
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "actual_native_tool": {
+    "tool": "image_gen.imagegen",
+    "invoked_at": "2026-12-06T04:52:25.858Z",
+    "returned_at": "2026-12-06T04:53:14.576Z",
+    "actual_ordered_files": [
+      "weiyang_v002.png",
+      "P06_v011.png",
+      "P05_v029.png"
+    ],
+    "result_has_image": true,
+    "start_commit": "2f115ed0526a9e36bb5c221a3346b38e681c3be9",
+    "error": null,
+    "receipt_id": "exec-661ef1b0-29a2-4ff5-bea8-7dd5318d6f0d.png"
+  },
+  "released": false
+}
