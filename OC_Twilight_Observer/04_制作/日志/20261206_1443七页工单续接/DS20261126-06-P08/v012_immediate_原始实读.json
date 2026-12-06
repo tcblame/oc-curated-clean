@@ -1,0 +1,171 @@
+{
+  "work_order": "R27",
+  "artifact": "DS20261126-06-P08 v012",
+  "opened_at": "2026-12-06T07:47:30.384Z",
+  "reviewed_at": "2026-12-06T07:48:13.711Z",
+  "tool_events": [
+    {
+      "tool": "view_image",
+      "file": "target.png",
+      "before_utc": "2026-12-06T07:47:30.080Z",
+      "after_utc": "2026-12-06T07:47:30.384Z",
+      "returned_image": true,
+      "open_count": 1
+    },
+    {
+      "tool": "view_image",
+      "file": "neighbor.png",
+      "before_utc": "2026-12-06T07:47:33.069Z",
+      "after_utc": "2026-12-06T07:47:33.368Z",
+      "returned_image": true,
+      "open_count": 1
+    },
+    {
+      "tool": "view_image",
+      "file": "identity.png",
+      "before_utc": "2026-12-06T07:47:35.145Z",
+      "after_utc": "2026-12-06T07:47:35.703Z",
+      "returned_image": true,
+      "open_count": 1
+    }
+  ],
+  "input_manifest": [
+    {
+      "file": "acceptance.json",
+      "bytes": 17084,
+      "git_blob_sha": null,
+      "sha256": "59c2b014d804acf6d5c4b35383e8d8f758560cb087d179a9df12fa66cc4412b0",
+      "purpose": "验收条款"
+    },
+    {
+      "file": "target.png",
+      "bytes": 2430060,
+      "git_blob_sha": "5d6695c0cd5bd1862b1e69986d130d313e0ab618",
+      "sha256": "961c9826e84cbbb9325b50fa629725ada72a07e6b26c28bf2a8e69d590ff9a43",
+      "purpose": "唯一目标，实际开图一次"
+    },
+    {
+      "file": "neighbor.png",
+      "bytes": 2395048,
+      "git_blob_sha": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+      "sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+      "purpose": "仅书卡与书页参照"
+    },
+    {
+      "file": "identity.png",
+      "bytes": 4869780,
+      "git_blob_sha": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "purpose": "仅核未央身份"
+    }
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "first_read": {
+    "recorded_at": "2026-12-06T07:47:33.069Z",
+    "observation": "朋友抱书、把书收进自己的深包、闪回卡和书页手写好看、返回食堂队；折痕看着在卡上，红戳目读2019.06.12，卡在前层页后露出。"
+  },
+  "panels": [
+    {
+      "panel": "G1",
+      "observation": "未央叼糖空手，朋友皱眉抱深蓝《大众天文学》，两包分明。对白依次「你上回课间看书的时候自己嘟囔了一句，说黑洞那章挺好看。我听见了。」「我嘟囔了？」「你嘟囔了。」背景为树影和墙，未独证队尾。"
+    },
+    {
+      "panel": "G2",
+      "observation": "朋友回头，把深蓝书插进自己的深色背包，未央在后叼糖、背浅包；有窗口与队列，字句「我什么时候嘟囔的……」。"
+    },
+    {
+      "panel": "G3",
+      "observation": "左前未央发丝及米白袖，蓝封书打开，带2019.06.12红圆戳的蓝格卡从页背凸出，卡右下见三角折痕；「好看。」一次独立手写，旁有下划线和小勾。章标题与图基本回扣邻页，但第6章、6.1编号和图下版式变动明确。"
+    },
+    {
+      "panel": "G4",
+      "observation": "窗口与挡带复现，朋友回头催、背深包，未央叼糖空手追上、仍背浅包；「你快点，红烧肉快没了。」「来了来了。」书不外露，包拉链闭合不凭拉头近景确认。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "category": "identity_outfit",
+      "question": "人脸、发饰、发型与故事服装有无误认？",
+      "location": "G1、G2、G4",
+      "observation": "未央琥珀眼、斜刘海、金星黑高马尾辨识一致；米白开衫、格裙、浅包、G4白袜黑便鞋。短发朋友灰紫短发、深蓝开衫、灰裙、深背包、G4浅灰袜白鞋。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不会认错人；G4朋友灰袜稍高但不改人物辨识。"
+    },
+    {
+      "category": "anatomy_position",
+      "question": "书是不是交给未央，手或腿有无阻断动作的错接？",
+      "location": "G1、G2、G3、G4",
+      "observation": "G1朋友抱书在胸前；G2一手压书上沿另一手扶自家包口；G3前景拇指扶页；G4朋友回头与未央跟步均成立，未见致误读的关节或手指错接。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "持书人与收书人是同一人。"
+    },
+    {
+      "category": "exact_text",
+      "question": "六条对白与纸上独立边注是否准确？",
+      "location": "G1–G4",
+      "observation": "G1三条、G2一条、G4两条对白与验收相符。G3只有一处纸面铅笔手写「好看。」，其下有线、右有勾，无气泡、无尾线。G1对白中的「挺好看」不是独立的纸面边注。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "末页的书写证据一眼可找到。"
+    },
+    {
+      "category": "balloons_reading",
+      "question": "气泡是否能按验收顺序分给正确的人？",
+      "location": "G1、G2、G4",
+      "observation": "G1上左到上右到下方依次未央→朋友→未央；G2唯一尾巴指朋友；G4先上气泡指朋友，再下左指未央；G3无气泡。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "问答、催促与回应都能自然顺读。"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "卡是否同一张、是否为夹页而非书袋或贴面？",
+      "location": "P08 G3 对 P02 G4（夹页位置）、G2/G3（卡正面）",
+      "observation": "P08奶白卡蓝格、红圆戳读作2019.06.12，P02 G2同读2019.06.12；P02 G4受页遮挡，不能从该格独读完整日期。P08 G3卡露出页顶，前层书页遮住卡下身，右后侧另有页叠及蓝封，卡在前页与后页叠之间；没有P02 G2的矩形纸袋开口，也非压在正面彩图上。右侧近前页遮挡线的三角折痕位于卡自身轮廓内，非书纸折角；卡剩余底边被遮，不强指可见全边。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "能读成用同张卡做书签，且折角不在书页。"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "拉近后是否确实是邻页同一章的同一张纸版式？",
+      "location": "P08 G3 对 P02 G4右页",
+      "observation": "同为标题在上、同风格黑洞图居中、文字在下且书壳深蓝；但P02 G4可见页的标题仅「黑洞」，图下立即为连续小字号正文。P08在标题加「第6章」，又在图和正文之间插入大号独立「6.1 什么是黑洞」；这些在同一纸面的对应位置P02没有，并非仅放大或把边注从隐约变清楚。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "能接成同一章，但不能验证是朋友刚夹着的同一版面。"
+    },
+    {
+      "category": "continuity_regression",
+      "question": "食堂回切和两包、两人位置是否稳定？",
+      "location": "G1、G2、G4",
+      "observation": "浅单肩包和深双肩包分别连续归属两人；书由朋友抱→插入深包→不再外露，G4外观收好但主拉链滑头未特写；G2/G4同窗口队列。G1近镜只见树影墙面，队列与窗口未显。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不妨碍跟读，G1只凭一格不足独证队尾方位。"
+    }
+  ],
+  "blocking": [
+    "G3的黑洞右页同版式未恢复：P02 G4标题仅「黑洞」、图下即正文；P08 G3增「第6章」和独立大字「6.1 什么是黑洞」。"
+  ],
+  "advisory": [
+    "G1未能仅靠画面独证队尾方向；G4主拉链拉头不够清楚，但书已不外露，收书动作足以连续。",
+    "G3闪回靠内容和暖光区别，没有明确窄暖色独立边条。"
+  ],
+  "outcome": "fail",
+  "prompt_issue_results": [
+    {
+      "issue_id": "DOT-1206-DS20261126-06-P08-SAME-CARD",
+      "location": "P08 G3 vs P02 G4；P02 G2/G3仅核卡本身；P08 G1/G2/G4核两包与动作",
+      "observation": "红圆戳2019.06.12、蓝格、卡独立折痕、页间遮挡与一次手写好看均成立，两包和收书动作成立；黑洞页同版式硬门槛仍失败，新增章号和图下6.1小节不能解释为单纯拉近。",
+      "result": "still_present"
+    }
+  ]
+}
