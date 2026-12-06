@@ -1,0 +1,69 @@
+{
+  "task_id": "DS20261126-06",
+  "target_id": "DS20261126-06-P08",
+  "budget_id": "DS20261126-06-P08",
+  "target_kind": "base_page",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "policy_version": "reader-impact-v1",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 16,
+  "image_version": "v016",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-06-P08_次日分镜描述.json#git-blob:75f59a19c9cb49a5b091aae6af7c465a56158159",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0243洗衣续审/DS20261126-06-P08/v016_拟发全文_未发送.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0243洗衣续审/DS20261126-06-P08/v016_拟发全文_未发送.txt",
+  "prompt_sha256": "b65258cf0356d4af23ba30e8dd5903902003f88a0898eea8f4f146bf6c164e9a",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+      "role": "identity-reference",
+      "purpose": "未央身份与比例",
+      "do_not_inherit": "白底、三视图排版、参考服装"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/制作素材/20261207_0143原工单/工作原图_待续审/DS20261126-06-P08_v015_模型原图.png",
+      "git_blob": "3bf0fa83651eea5819cc7226334e29c4fda99b82",
+      "source_commit": "283448005c8edc03b7fb2330a8079c48b81d105a",
+      "role": "edit-target",
+      "purpose": "v015唯一编辑底图，保留第1、2、4格，保留第3格现有折角卡、边注及持书手",
+      "do_not_inherit": "本轮实读明确列出的局部问题；其他区域保持原图"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P02_v011_阅读审核.png",
+      "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+      "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+      "role": "continuity-reference",
+      "purpose": "P02 v011 的卡与右页版面",
+      "do_not_inherit": "其他页分格、对白、机位、整体姿态"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0243洗衣续审/借书卡P08_R34_v015_新有效审核.json",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261207A",
+  "batch_round_id": "READER-20261201-SEVEN-R34",
+  "review_round": 3,
+  "dependencies_repairing": [],
+  "scope_note": "只换P08 G3回想机位：跟随P02 G4同侧书脊及整页版心，把标题、横幅、密纹整体缩放，再让手指与卡和边注主导阅读。",
+  "prompt_change": {
+    "input_version": "v015",
+    "input_sha256": "7365b6dac26e8b9e2ce731a863b931b89566ecbfac8d3236b395570a9b56dc6a",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-06-P08/v015_拟发全文_未发送.txt",
+    "previous_prompt_sha256": "51fa3e2e01ac905523ca9feee25ecc255b41b6c97cbf63690dc1f41a0276b0d4",
+    "edits": [
+      {
+        "issue_id": "DOT-1207-BOOK-P08-v015-R34-01",
+        "before": "图片下紧接七至八条细小密排行，文字行不做可辨识大字或新科学句。",
+        "after": "只编辑图2 P08 的第3格（左下回想格）；图2其他三格及所有原对白、人物、造型、包款和动作不变。图1只锁未央身份比例、马尾与发饰，不采用参考白背景、三视排版或服装。图3是原 P02 页，只临摹其第4格右页的书本物件同侧照应，绝对不要复制该页框线、说话泡、对白、角色、服装、环境，或把P02整格子搬入。\n\n第3格改用P02 G4那次明确相同的印刷页机位回想。给书面整体一个与P02同侧、同斜角的过手俯视，让朝读者的书脊斜线与页外边相呼应：先按图3右页四边、页脊和横幅的相对尺度重画一张统一的同一印刷版心，标题「黑洞」在原同样的细横线正上方，横幅上同方向的暗核白光盘，横幅一下方紧接P02那片近似一整组约十条灰而极细的正文排印线。版心、横幅、字高和行距作为一块，同受书页透视；横幅下正文只成密集小纹理，不臆造醒目汉字或编科学句。无需靠特写放大正文，页边注释才是近处焦点。不要另立章节标、正文大字，不要把旧图粗八行贴回。自然让持书指腹落在现有页边并可遮住少许版心下缘，但不能整面盖住以回避同页判断。\n\n锁图2第3格现有奶白蓝网格借书卡，同一2019.06.12红圆旧戳，卡身从相同页缝夹出而非贴在正文上，卡自己的右下角有独立折尖、纸页边缘保持平直；页边只留原来一次铅笔「好看。」、原下划与小勾，非旁白非气泡。书的归属仍是图2的未央，别将图3手或泡混入。第1、2、4格原来的边框、文字、透视、持书和收书次序、背包/肩包全部不动。输出同尺寸比例完整P08，清晰漫画，无页码或新字。",
+        "reason": "两版都是上标题、中高幅黑洞横图、下左齐正文，图宽在两者皆约为版心大部，不能仅因放大说换页；但P02的横图里亮尾较紧聚，背景主要散点，P08横图有清楚的连线网格、环的亮暗及构图不同。P02的横图下段是细密、细碎的灰字纹，P08为约八条较粗、较疏的黑中文字行，左页的细纹仍在，对照明显；差异在各自版心内，不只是字号一起放大，亦不需要辨认P02的微字。",
+        "changed_approach": "停止在现版正俯大字上改字号：换成P02同侧的过手斜视，整片印刷版面连横幅按同比例缩放，读者焦点移到页边一次手写与夹卡；不只增删行数。"
+      }
+    ]
+  },
+  "work_order_id": "READER-20261201-SEVEN"
+}
