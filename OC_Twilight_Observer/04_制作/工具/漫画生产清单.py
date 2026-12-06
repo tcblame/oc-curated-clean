@@ -416,11 +416,11 @@ def work_order_read_stages(order, images):
     return stages
 
 
-def formal_reviews(image, stages):
-    """即时审与正式复审可在同一单图轮次各自追加，原始数组永久保留。"""
+def formal_reviews(image, stages, *, frozen_work_order_batch_id=None):
+    """正式复审按活动批筛选；回验旧工单轮时使用该轮已冻结的批次。"""
     batch = image.get("review_batch") or {}
-    bid = batch.get("batch_id")
-    if not batch.get("work_order_id"):
+    bid = frozen_work_order_batch_id if frozen_work_order_batch_id is not None else batch.get("batch_id")
+    if frozen_work_order_batch_id is None and not batch.get("work_order_id"):
         return [r for r in image.get("dot_reviews", []) if r.get("batch_id") == bid]
     superseded = {(n, stage.superseded_evidence) for (_, iid, n), stage in stages.items()
                   if iid == image["image_id"] and stage.batch_id == bid and text_value(stage.superseded_evidence)}
@@ -1044,7 +1044,7 @@ def valid_work_order_reopening(image, member, wave, previous_wave, stages):
     identity = member.get("image_version"), member.get("image_sha256")
     if type(n) is not int or not bid or not all(identity):
         return False
-    current = [r for r in formal_reviews(image, stages) if r.get("batch_id") == bid and r.get("round") == n
+    current = [r for r in formal_reviews(image, stages, frozen_work_order_batch_id=bid) if r.get("round") == n
                and r.get("batch_round_id") != wave["round_id"]
                and (read_at := review_time(r.get("reviewed_at"))) is not None
                and read_at <= review_time(previous_wave["closed_at"])]

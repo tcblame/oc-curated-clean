@@ -1446,6 +1446,21 @@ class GateTests(unittest.TestCase):
         self.assertEqual(result["pending_rereview_image_ids"], ["page"])
         self.assertTrue(self.order_gate("submit")[0])
 
+    def test_historical_reopened_pass_uses_frozen_batch_after_next_day_transition(self):
+        member, old, fresh = self.reopened_work_order_slot()
+        order = self.data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"][0]
+        old_waves = order["rounds"]
+        stages = gate.work_order_read_stages({"rounds": old_waves[:-1]}, {"page": self.image})
+        self.assertTrue(gate.valid_work_order_reopening(self.image, member, old_waves[-1], old_waves[-2], stages))
+        self.image["review_batch_history"] = [copy.deepcopy(self.image["review_batch"])]
+        self.image["review_batch"]["batch_id"] = "next-day-presentation"
+        self.image["dot_reviews"].append(dict(old, batch_id="next-day-presentation", evidence="unrelated-pass.json"))
+        self.assertTrue(gate.valid_work_order_reopening(self.image, member, old_waves[-1], old_waves[-2], stages))
+        self.assertFalse(gate.valid_work_order_reopening(
+            self.image, dict(member, supersedes_review_evidence="unrelated-pass.json"), old_waves[-1], old_waves[-2], stages))
+        self.assertFalse(gate.valid_work_order_reopening(
+            self.image, dict(member, supersedes_review_evidence="wrong.json"), old_waves[-1], old_waves[-2], stages))
+
     def test_reopened_slot_rejects_old_wrong_or_narrow_read_and_an_unbound_request(self):
         member, _, fresh = self.reopened_work_order_slot(old_pass=False)
         self.assertEqual(self.order_gate("review", "page")[0], [])
