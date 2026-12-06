@@ -1,0 +1,181 @@
+{
+  "task": "DS20261126-05-P06",
+  "version": "v013",
+  "review_stage": "immediate",
+  "reviewer_context": "/root/laundry_p06_v013_immediate",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "context_scope_note": "运行时附带背景与旧评结论可见；未主动打开旧报告或用它们作为证据。",
+  "kb_used": false,
+  "opened_at": "2026-12-06T06:47:09.989612161Z",
+  "tool_events": [
+    {
+      "tool": "exec_command",
+      "command": "cat acceptance.json && stat -c '%s %n' target.png neighbor.png identity.png && sha256sum target.png neighbor.png identity.png && git hash-object target.png && date -u +%FT%T.%NZ",
+      "result": "exit 0; stdout recorded exact input sizes, SHA256 and target Git blob",
+      "receipt_utc": "2026-12-06T06:47:06.618406369Z"
+    },
+    {
+      "tool": "view_image",
+      "file": "target.png",
+      "before_utc": "2026-12-06T06:47:09.227531429Z",
+      "after_utc": "2026-12-06T06:47:09.989612161Z",
+      "result": "tool returned image and emitted model-visible image"
+    },
+    {
+      "tool": "view_image",
+      "file": "neighbor.png",
+      "before_utc": "2026-12-06T06:47:12.209783443Z",
+      "after_utc": "2026-12-06T06:47:12.805064837Z",
+      "result": "tool returned image and emitted model-visible image"
+    },
+    {
+      "tool": "view_image",
+      "file": "identity.png",
+      "before_utc": "2026-12-06T06:47:13.034377873Z",
+      "after_utc": "2026-12-06T06:47:13.805428735Z",
+      "result": "tool returned image, output limit omitted model-visible image"
+    },
+    {
+      "tool": "view_image",
+      "file": "identity.png",
+      "before_utc": "2026-12-06T06:47:18.469005462Z",
+      "after_utc": "2026-12-06T06:47:19.246878172Z",
+      "result": "tool returned image and emitted model-visible image"
+    }
+  ],
+  "input_manifest": {
+    "acceptance": "acceptance.json",
+    "target": {
+      "file": "target.png",
+      "bytes": 2328321,
+      "sha256": "a69fa32d8324578b82bf7fc27c3648de787e5b8715b44de0bc4b4a8600030c5c",
+      "git_blob": "e0b3926710d6959e0f5a3327c6db6f446b47e079",
+      "view_image_calls": 1,
+      "seen": 1
+    },
+    "neighbor": {
+      "file": "neighbor.png",
+      "use": "P05橙包",
+      "bytes": 2565691,
+      "sha256": "d784fd937ae4731886ec1518441f65ef0c5ae9e69b27e0e56eb7432081473bfe",
+      "view_image_calls": 1,
+      "seen": 1
+    },
+    "identity": {
+      "file": "identity.png",
+      "use": "BOFT v002只比身份",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "view_image_calls": 2,
+      "seen": 1
+    }
+  },
+  "first_read": "四大格顺读：朋友提醒看洗衣机，未央笑称要吃完橘子；朋友俯身送一个最大的橘，拿奶白篮离开；周韵说她好；未央独坐握橘看时间。右上格内的袋口特写是同一动作的插图，不是独立主格。",
+  "panels": [
+    {
+      "panel": "G1",
+      "identity_outfit": "未央星饰、高黑马尾、琥珀眼、分束刘海可对上身份，米白开衫藏蓝裤；朋友灰紫短波波，卫衣较棕橄榄，深灰裤。鞋袜不入画。",
+      "anatomy_position": "朋友向滚筒方向伸空手，手心朝上但仍是示意；未央坐蓝灰篮边一手摆、一手近篮。",
+      "exact_text": [
+        "看洗衣机啊。",
+        "万一有人想动你的桶呢。",
+        "快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。",
+        "26:42"
+      ],
+      "balloons_reading": "先左上两句再右侧大泡。①底沿小突不形成指向朋友头边的独立可跟踪尾巴；②长尾向左下至朋友头旁；③短尾向未央头顶。读者可凭①②同侧连排及同一提醒推为朋友开口，但①不达严格尾巴规则。",
+      "continuity_regression": "滚筒转动，26:42 清楚；未央蓝灰篮，朋友橙包。"
+    },
+    {
+      "panel": "G2",
+      "identity_outfit": "两人身份稳定；朋友灰紫短发、橄榄色卫衣配深灰裤；未央米白开衫深蓝裤。鞋袜未入画。",
+      "anatomy_position": "小插图是近正面斜转，拉绳和胸中线可定位：画左露出的近侧肩与屈肘一路接到压住橘子的腕掌，即角色右臂。主画面朋友向画右前方倾，近侧右肩轮廓延续到斜向下的袖上臂、肘转折、袖口和落在未央膝上圆橘的手，另一腕在其后低处，四指环扣奶白篮提把；两只手没有画成同一只。篮手肩首被遮，但主手的连线没有经过篮把。",
+      "exact_text": [
+        "留着这个。这个最甜。"
+      ],
+      "balloons_reading": "唯一气泡尾端折向朋友头旁、无抢序。",
+      "continuity_regression": "同橘随内嵌特写→主画面上膝；橙色软袋可见敞口、宽同色肩带和接件；P05左上朋友胯侧橙包同形，同色宽带和软口可对。"
+    },
+    {
+      "panel": "G3",
+      "identity_outfit": "朋友背影发型、卫衣、深灰裤正常，但两鞋画得深近黑，非应有浅灰色；周韵低黑马尾、浅藕色外套、灰蓝裤与黑鞋，袜子视觉近白；未央星饰和宿舍装仍一致，脚端裁切。",
+      "anatomy_position": "左门框内朋友背身走出并提篮；周韵侧头向左、拿橘肉在唇边；未央低处双手围橘，右手接触的绝对侧别不像G2那样独立突出。",
+      "exact_text": [
+        "你朋友真好。",
+        "还行吧。"
+      ],
+      "balloons_reading": "左上周韵先，尾到她头顶；次泡右侧，尾到未央头顶。",
+      "continuity_regression": "朋友带橙包及奶白篮离场；未央保留整果，周韵手上是橘瓣，不与整果互换。旁边粉白手提袋不同于橙包。"
+    },
+    {
+      "panel": "G4",
+      "identity_outfit": "同未央高马尾星饰、刘海与侧脸，米白开衫、藏蓝裤，鞋袜离画。",
+      "anatomy_position": "坐稳，双手把橘留在膝上，面朝滚筒显示器，神情松。",
+      "exact_text": [
+        "26:18"
+      ],
+      "balloons_reading": "无泡；右下第四大格。行列为2×2，按左到右、上到下自然可读；不是字面通栏，但符合验收明确的2×2版式。",
+      "continuity_regression": "同椅列、同在转的滚筒、同橘，26:42→26:18；蓝篮没入此镜不等于换篮。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "取橘/落橘是否可能是左手？",
+      "location": "G2 inset [530,25–730,230]；主画 [615,315–801,644]，以呈现1024×1536为坐标",
+      "observation": "插图近正面斜转，胸中线与画左近侧臂连到嵌入袋口的右手；主图右脸朝画右，近侧肩肘腕连到橘，另一手独立握篮；篮手肩处被遮，未见反向接线。",
+      "result": "pass"
+    },
+    {
+      "question": "首泡是否可单靠尾巴认人？",
+      "location": "G1 首泡下缘 [110,95–146,110]，与第二泡上缘重叠",
+      "observation": "只有很短尖突/遮挡，不能延续到朋友头边；可凭同格后句和位置读出说话人，不等于验收要求的独立指尾。",
+      "result": "fail"
+    },
+    {
+      "question": "是否写错字或计时反向？",
+      "location": "全图对白、G1与G4中部机器计时",
+      "observation": "原六句和标点可读；两机器读数依次26:42、26:18。",
+      "result": "pass"
+    },
+    {
+      "question": "G4是额外格、错序或应因非通栏判死？",
+      "location": "中心纵横分隔、右下",
+      "observation": "独立大格恰好2×2，右上小框为嵌入动作特写；末格右下，无泡；满足主版式与读序，分镜shot‘通栏’文字与页级版式存在口径冲突。",
+      "result": "pass"
+    },
+    {
+      "question": "朋友的鞋能否实读为浅灰低帮帆布鞋？",
+      "location": "G3门口背影 [57,1180–101,1227]",
+      "observation": "鞋面和脚跟都深近黑，亮色仅出现在窄边和袜口；与浅灰鞋面的明确衣装要求不一致，画面不足以识别为帆布。",
+      "result": "fail"
+    }
+  ],
+  "reader_impact": {
+    "outcome": "pass",
+    "observation": "本格能推清G1起句归朋友，其他对白、拿橘/放橘、朋友离场、周韵接话及无对白收尾都成立。"
+  },
+  "strict_text": {
+    "outcome": "pass",
+    "observation": "六句逐字逐标点及两处显示数字相符；这一判定不覆盖气泡归属或衣装。"
+  },
+  "blocking": [
+    "G1 第一句‘看洗衣机啊。’无可追至本格短发朋友头旁的独立气泡尾；同格语义可补，但违反明确尾巴规则。",
+    "G3 短发朋友离场背影的鞋面深近黑，不符合明确的浅灰低帮帆布鞋要求。"
+  ],
+  "advisory": [
+    "未央鞋未入画，只在G3下缘见白袜局部，不能确认深灰低帮鞋；周韵袜子接近白而非明确米色；朋友卫衣受暖光显棕橄榄。",
+    "G4 shot 文字称通栏，但实际2×2符合明确版式规则，不作为版式硬伤。"
+  ],
+  "outcome": "fail",
+  "prompt_issue_results": {
+    "READER-20261201-DS20261126-05-P05-R07-ORANGE-SOURCE": {
+      "observation": "P05左上朋友身侧橙袋软口露果、同色肩带；P06 G2插图内相符的软橙包明确有袋口和肩带，朋友右手包住其内一颗完整橘；主图同侧肩肘腕将橘放未央膝上，另一手握奶白篮。",
+      "location": "P05 左上格朋友胯旁；P06 G2 [530,25–730,230]及[615,315–801,644]，坐标对应1024×1536呈现图",
+      "status": "pass"
+    }
+  },
+  "reviewed_at": "2026-12-06T06:47:53.134941886Z"
+}
