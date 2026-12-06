@@ -1,0 +1,127 @@
+{
+  "opened_at": "2026-12-06T16:47:18.529Z",
+  "reviewed_at": "2026-12-06T16:47:49.344Z",
+  "open_tool_event": {
+    "tool": "functions.view_image",
+    "path": "target.png",
+    "status": "success",
+    "before_utc": "2026-12-06T16:47:18.286Z",
+    "after_utc": "2026-12-06T16:47:18.529Z",
+    "result": "原目标整页可见；未二次打开目标。身份图成功可见；相邻图因首次合并输出省略，在单独回传后成功可见。"
+  },
+  "input_identity": {
+    "version": "v012",
+    "sha256": "b6ca74487108786a724b700eff128068db9dd678bfe4a38267b3304f74b65f8b",
+    "git_blob": "93659033ce11808e4953254fa66d3f3ecabbd263",
+    "bytes": 2406383
+  },
+  "target_opens": 1,
+  "context": {
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": true,
+    "kb_used": false,
+    "notes": "运行时自动附带的历史摘要中可见他版审阅结论，不查阅、不作为证据；未见同版旧评；未主动读取任何旧报告或KB。"
+  },
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": "G1",
+      "visual": "左侧未央俯视掌中的手机，另一手拿有缺口的肉包；阳台门后短发朋友在安稳的紫花盆旁蹲着看自己的手机。前景是盘里两个包子和杯。",
+      "identity_outfit": "金星高马尾、米白针织与身份及早餐相符，朋友是紫灰短发、浅蓝长袖、灰裤、浅色鞋；未央领口只露一角，下装袜鞋不入镜。",
+      "anatomy_position": "未央拇指在自己手机屏右部，沿消息块右缘压住部分空白，另一手握包子；朋友自握一机。",
+      "exact_text": "肉眼顺序：二人群；右栏「昨天那段我听了／三扁，真挺好，／你以后少端着点。」；左栏「你先把嘴里的／包子咽了再打字。」。关键连续三字「了三扁」在此已可读，字形没有被拇指挡住。",
+      "balloons_reading": "无画外气泡；文字在玻璃内，右上未央头像，左下紫灰短发头像。",
+      "continuity_regression": "同一早餐桌、阳台门、花盆承接 P09；揭晓已提前发生。"
+    },
+    {
+      "panel": "G2",
+      "visual": "从未央头侧凑近同一手机，双手在手机左右边，后方保留包子和饮料。",
+      "identity_outfit": "仅见黑发、金星和米白针织袖口，均能接上；领、裤、鞋未入镜。",
+      "anatomy_position": "手支撑手机边缘，没有压在消息正文上。",
+      "exact_text": "右栏「昨天那段我听了／三扁，真挺好，／你以后少端着点。」；左栏「你先把嘴里的／包子咽了再打字。」；扁可辨，不是遍。",
+      "balloons_reading": "上右未央，下左短发朋友；二人群标题和框内字清晰。",
+      "continuity_regression": "和 G1 同侧头像、同一原句和同一回复；本格仅放大既有信息，不能成为首次揭晓。"
+    },
+    {
+      "panel": "G3",
+      "visual": "未央笑着把露馅包子拿在胸前，手机在木桌近端，旁有两个包子的盘和豆浆杯。",
+      "identity_outfit": "金星高马尾、琥珀眼识别一致；明显出现白尖领红领结，与 P09 早餐圆领便装不同。",
+      "anatomy_position": "双手捧包子离嘴，手机平放，屏幕玻璃轮廓、盘、杯分开。",
+      "exact_text": "「生活感。」「滚。」清楚；前一条的字间距大但未多字。",
+      "balloons_reading": "先读右上未央，再读左下朋友；没有游离文字。",
+      "continuity_regression": "手机和早餐动作接得上；校服式领部是跨页不连续。"
+    },
+    {
+      "panel": "G4",
+      "visual": "未央托颊抬眼，紫灰短发朋友隔滑门也托颊回望微笑，花盆落地，桌面近景有暗屏手机、豆浆和包子。",
+      "identity_outfit": "两人特征稳定，朋友仍浅蓝上衣灰裤浅色鞋；未央再露白尖领一角，未拍到下装。",
+      "anatomy_position": "两人分居门轨内外，抬眼方向相对；各自托腮，朋友蹲地。",
+      "exact_text": "无字，手机已暗。",
+      "balloons_reading": "无实体气泡或聊天浮层。",
+      "continuity_regression": "紫花盆留在阳台、盘杯留在桌上；咬过的包子落在盘边，能承接 G3。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "首格究竟只见起首、到次格才读到错字吗？",
+      "location": "G1右栏与G2右栏",
+      "observation": "G1肉眼已读出「昨天那段我听了／三扁，真挺好，／你以后少端着点。」；拇指右压但未盖住「三扁」或后句字。G2同样三行，移指并未揭露此前不可见正文。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "先格已泄露包袱，二格放大不再是第一次揭晓。",
+      "problem_label": "primary"
+    },
+    {
+      "question": "两格是不是同一消息、扁字是否写对、回复是否完整？",
+      "location": "G1–G2",
+      "observation": "未央头像居右，朋友头像居左；扁字清楚；两处朋友回复均为「你先把嘴里的包子咽了再打字。」。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "可认出同一次对话，失败原因不是换消息或错字字形。"
+    },
+    {
+      "question": "新回复有没有变成同一发件人或离开屏幕？",
+      "location": "G3",
+      "observation": "右上「生活感。」旁未央头像；左下「滚。」旁朋友头像；全部在玻璃边界内。包子离嘴，旁有杯盘。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "读者能按自嘲、反击的顺序理解。"
+    },
+    {
+      "question": "结尾有没有越过滑门或手机仍亮？",
+      "location": "G4",
+      "observation": "中间灰色滑门轨，门外花盆在地；室内手机黑屏，前景豆浆未饮尽，人物相对看。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "静默收束清楚。"
+    },
+    {
+      "question": "早餐衣装与直接前页同一时刻相符吗？",
+      "location": "P09 G1/G3/G4→P10 G3/G4",
+      "observation": "P09未央浅圆领无领结；P10 G3清楚画成白尖领红领结，G4仍见白尖领角；头部仍可认作同人。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "同场接读会像中途换衣，不影响认人或揭晓的主要判断。"
+    }
+  ],
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_verification": {
+    "sha256_and_bytes_match_all": true,
+    "git_blob_note": "按实际 git hash-object，target 一致于 frozen_identity，但三个文件均不一致于 image_input_bytes 的 git_blob 列；该来源元数据差异单列，不代替画面判断。",
+    "actual_git_blobs": {
+      "target.png": "93659033ce11808e4953254fa66d3f3ecabbd263",
+      "identity.png": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "neighbor.png": "306b2632d20c32be78149caa94798136cbd2db88"
+    }
+  }
+}
