@@ -1,0 +1,85 @@
+{
+  "target": {
+    "version": "v002",
+    "bytes": 2488409,
+    "sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
+    "git_blob": "478e2eeb458a0415c31cc466d2d2d2fffc5ae794"
+  },
+  "target_opens": 1,
+  "opened_at": "2026-12-06T23:52:38.595333871Z",
+  "reviewed_at": "2026-12-06T23:52:55.544141Z",
+  "tool_events": [
+    {
+      "tool": "tools.view_image",
+      "file": "output.png",
+      "before_utc": "2026-12-06T23:52:38.090029342Z",
+      "after_utc": "2026-12-06T23:52:38.595333871Z",
+      "full_image_displayed": true
+    },
+    {
+      "tool": "tools.view_image",
+      "file": "baseline-v001.png",
+      "before_utc": "2026-12-06T23:52:40.874484520Z",
+      "after_utc": "2026-12-06T23:52:41.391714342Z",
+      "purpose": "仅比对稳定机位、材质和门景",
+      "full_image_displayed": true
+    }
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "kb_hints": "none",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "完整画面无人，无角色/服装需核；细竖金属栏疏密可辨，灰米墙、旧水磨石和教学楼门厅清楚。",
+    "anatomy_position": "无人，无人体结构需核。前景宽梯踏面先落进中央方砖平面；沿中央平面可直接到门槛。画面右侧另有窄梯，其踏鼻与前景宽梯近乎平行，近端被右下灰墙顶缘/挡边截断，中段被栏隔开；不构成中央平台转身下行到门口的连续踏面。",
+    "exact_text": "全图无可见文字、校牌、贴字或箭头；验收文本清单为空。",
+    "balloons_reading": "无气泡与分格；门框及夕光视觉导向清楚，但脚下踏面不支持所要求的转向。",
+    "continuity_regression": "只以 v001 核对固定环境：俯视高度与取景、左上梯体、灰墙/水磨石、门框和暖夕光外路保留。目标图右侧窄梯并未接成可从中央平台转身下行的路线；此判据完全来自 v002。"
+  },
+  "challenge_checks": [
+    {
+      "question": "把扶手从视觉判断拿掉，踏面是否仍证明平台后立即转身下行？",
+      "location": "前景宽梯末端—中央平台—画面中右窄梯",
+      "observation": "前景横向踏鼻后接中央平砖；右侧窄梯踏鼻仍近横向，侧边贴墙，中央与它不存在相接的一列横向下行踏面。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者不能依踏面走出指定的折线路径。"
+    },
+    {
+      "question": "是否可以先在平台转身，借靠门处的栏端绕入窄梯，再沿它下到门框？",
+      "location": "门内右侧栏杆末端与右下窄梯近端",
+      "observation": "绕行只能先到近门端；窄梯在门槛旁接平地，而在前景右侧终止于墙顶缘，无法先从中央平台进入另一端，再沿窄梯下到门。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "右窄梯像另一路，不是通门必经的下段。"
+    },
+    {
+      "question": "门本身与出口是否清楚，是否看见禁用字样或角色？",
+      "location": "全图，尤其中上门框、玻璃和门外小路",
+      "observation": "开门门框、门槛、日照与外路一眼可见；无校牌、箭头、字、人物或分格。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "门的位置不含糊，错误出在到门之前的梯段连接。"
+    },
+    {
+      "question": "是否虽有左上梯体，却能据此补出平台转身路线？",
+      "location": "左上斜切梯体至画面左中",
+      "observation": "梯体和栏柱可见，但左缘剪裁与梯侧墙未显示其与中央平台之间的可走连接；不能拿它补出图内未示出的转向。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "沿左上可见踏面同样不能在完整图内追到一条连续的通门折线。"
+    }
+  ],
+  "outcome": "fail"
+}

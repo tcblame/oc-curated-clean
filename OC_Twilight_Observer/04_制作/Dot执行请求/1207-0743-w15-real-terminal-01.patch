@@ -1,0 +1,269 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 69b0d99fc74c050dbbdce6d3892d875be33d0903..44ef4db68f007998db0e70b7a6f01d04c12442e8 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -246911,6 +246911,31 @@
+           "action": "no_repair_needed",
+           "completed_at": "2026-11-28T12:03:38.564Z",
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-09-SCENE-WASTE-STATION_R01_重新实读.json"
++        },
++        {
++          "image_id": "DS20261126-09-SCENE-WASTE-STATION",
++          "batch_id": "DS20261126-09-SCENE-WASTE-STATION-B01",
++          "batch_round_id": "WEIYANG-20261126-W15",
++          "round": 2,
++          "input_version": "v001",
++          "input_sha256": "2d1433dfa1bc9f2f26d010cf9c6dd88a8ddb8ea2ff0c364f5c7d25f9f28b1b32",
++          "output_version": "v002",
++          "output_sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d",
++          "action": "repaired",
++          "target": "image",
++          "started_at": "2026-12-06T23:51:50.744Z",
++          "completed_at": "2026-12-06T23:53:00.074Z",
++          "budget_id": "DS20261126-09-SCENE-WASTE-STATION",
++          "tool": "OpenAI built-in imagegen",
++          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-09-SCENE-WASTE-STATION/v002_实际终态.json",
++          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-09-SCENE-WASTE-STATION/v002_拟发全文_尚未发送.txt",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-09-SCENE-WASTE-STATION/独立实读_审核绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-09-SCENE-WASTE-STATION/v002_实际终态.json",
++          "addressed_issue_ids": [
++            "W15-DS20261126-09-SCENE-WASTE-STATION-v001-01"
++          ],
++          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
++          "immediate_raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-09-SCENE-WASTE-STATION/v002_即时独立原始读图.json"
+         }
+       ],
+       "state": "dot_initial_review_passed_waiting_batch_confirmation",
+@@ -246940,7 +246965,7 @@
+         "budget_id": "DS20261126-09-SCENE-WASTE-STATION",
+         "current_round": 1
+       },
+-      "next_action": "保留W15全图独立裁决；沿车道侧和前缘都可看见露出的垂直混凝土面，桶轮及桶底在台顶，无坡道。；本次未发模型，等真实原件链及整体审修入口。",
++      "next_action": "v002 已实修且即时完整实读通过，正式同版复核另做，原PNG仅私有工作档，未入库。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-09-SCENE-WASTE-STATION",
+@@ -247055,7 +247080,19 @@
+           "normalization_notes": []
+         }
+       ],
+-      "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json"
++      "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用预算.json",
++      "latest_candidate_handoff": {
++        "source": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-09-SCENE-WASTE-STATION/v002_实际终态.json",
++        "image_id": "DS20261126-09-SCENE-WASTE-STATION",
++        "image_version": "v002",
++        "image_sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d",
++        "candidate_state": "native_external_working_output_only_unreleased",
++        "scope": "W15真实完成的工作输出，原图Git外可取；不更换原正式路径，不把即时实读当正式轮末或放行",
++        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
++        "archive_member": "DS20261126-09-SCENE-WASTE-STATION/DS20261126-09-SCENE-WASTE-STATION_v002.png",
++        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-09-SCENE-WASTE-STATION/v002_即时独立原始读图.json",
++        "preview_outcome": "pass"
++      }
+     },
+     {
+       "image_id": "DS20261126-02-SCENE-RAIN-ALLEY",
+@@ -247584,6 +247621,31 @@
+           "action": "no_repair_needed",
+           "completed_at": "2026-11-28T12:03:38.563Z",
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-02-SCENE-HOME-EAVES_R01_重新实读.json"
++        },
++        {
++          "image_id": "DS20261126-02-SCENE-HOME-EAVES",
++          "batch_id": "DS20261126-02-SCENE-HOME-EAVES-B01",
++          "batch_round_id": "WEIYANG-20261126-W15",
++          "round": 2,
++          "input_version": "v001",
++          "input_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
++          "output_version": "v002",
++          "output_sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
++          "action": "repaired",
++          "target": "image",
++          "started_at": "2026-12-06T23:51:50.743Z",
++          "completed_at": "2026-12-06T23:52:41.374Z",
++          "budget_id": "DS20261126-02-SCENE-HOME-EAVES",
++          "tool": "OpenAI built-in imagegen",
++          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/v002_实际终态.json",
++          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-02-SCENE-HOME-EAVES/v002_拟发全文_尚未发送.txt",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-02-SCENE-HOME-EAVES/独立实读_审核绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/v002_实际终态.json",
++          "addressed_issue_ids": [
++            "W15-DS20261126-02-SCENE-HOME-EAVES-v001-03"
++          ],
++          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
++          "immediate_raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/v002_即时独立原始读图.json"
+         }
+       ],
+       "state": "dot_initial_review_passed_waiting_batch_confirmation",
+@@ -247613,7 +247675,7 @@
+         "budget_id": "DS20261126-02-SCENE-HOME-EAVES",
+         "current_round": 1
+       },
+-      "next_action": "保留W15全图独立裁决；檐外唇有明显滴水；门上横窗和门右上暗墙前也叠有多条竖直细雨线，无法明确逐条回接到外唇，也不能排除是更近处雨幕在透视上叠到门面。平台较干，只支持内外湿度差。；本次未发模型，等真实原件链及整体审修入口。",
++      "next_action": "v002 已实修且即时完整实读通过，正式同版复核另做，原PNG仅私有工作档，未入库。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-02-SCENE-HOME-EAVES",
+@@ -247699,7 +247761,19 @@
+           "normalization_notes": []
+         }
+       ],
+-      "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json"
++      "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用预算.json",
++      "latest_candidate_handoff": {
++        "source": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/v002_实际终态.json",
++        "image_id": "DS20261126-02-SCENE-HOME-EAVES",
++        "image_version": "v002",
++        "image_sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
++        "candidate_state": "native_external_working_output_only_unreleased",
++        "scope": "W15真实完成的工作输出，原图Git外可取；不更换原正式路径，不把即时实读当正式轮末或放行",
++        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
++        "archive_member": "DS20261126-02-SCENE-HOME-EAVES/DS20261126-02-SCENE-HOME-EAVES_v002.png",
++        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/v002_即时独立原始读图.json",
++        "preview_outcome": "pass"
++      }
+     },
+     {
+       "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+@@ -247884,6 +247958,31 @@
+           "action": "no_repair_needed",
+           "completed_at": "2026-11-28T12:03:38.564Z",
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261128_Dot整批审修/W01/DS20261126-08-SCENE-SCHOOL-STAIRS_R01_重新实读.json"
++        },
++        {
++          "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++          "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B01",
++          "batch_round_id": "WEIYANG-20261126-W15",
++          "round": 2,
++          "input_version": "v001",
++          "input_sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
++          "output_version": "v002",
++          "output_sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
++          "action": "repaired",
++          "target": "image",
++          "started_at": "2026-12-06T23:51:50.744Z",
++          "completed_at": "2026-12-06T23:52:16.471Z",
++          "budget_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++          "tool": "OpenAI built-in imagegen",
++          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_实际终态.json",
++          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_拟发完整Prompt.txt",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-08-SCENE-SCHOOL-STAIRS/独立实读_审核绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_实际终态.json",
++          "addressed_issue_ids": [
++            "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++          ],
++          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
++          "immediate_raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json"
+         }
+       ],
+       "state": "dot_initial_review_passed_waiting_batch_confirmation",
+@@ -247913,7 +248012,7 @@
+         "budget_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+         "current_round": 1
+       },
+-      "next_action": "保留W15全图独立裁决；前后踏步都横跨同一走道，连续沿同一右墙，平台左右边未引出横向梯段；左栏低点后的扶手折线不能代替踏面改向。；本次未发模型，等真实原件链及整体审修入口。",
++      "next_action": "v002 已实修且即时全图未过；同一楼梯踏面线路连续两版不成立，停止原机位重复调用，换表达后走正式轮；原PNG仅私有工作档。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+@@ -248053,7 +248152,19 @@
+           "normalization_notes": []
+         }
+       ],
+-      "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json"
++      "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
++      "latest_candidate_handoff": {
++        "source": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_实际终态.json",
++        "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++        "image_version": "v002",
++        "image_sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
++        "candidate_state": "native_external_working_output_only_unreleased",
++        "scope": "W15真实完成的工作输出，原图Git外可取；不更换原正式路径，不把即时实读当正式轮末或放行",
++        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
++        "archive_member": "DS20261126-08-SCENE-SCHOOL-STAIRS/DS20261126-08-SCENE-SCHOOL-STAIRS_v002.png",
++        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json",
++        "preview_outcome": "fail"
++      }
+     },
+     {
+       "image_id": "DS20261126-08-SCENE-BREAKFAST-TABLE",
+@@ -396028,6 +396139,78 @@
+         }
+       },
+       "prompt_problem_key": "reference:W15-DS20261126-09-SCENE-WASTE-STATION-v001-01"
++    },
++    {
++      "location": "前景宽梯末端—中央平台—画面中右窄梯",
++      "observation": "前景横向踏鼻后接中央平砖；右侧窄梯踏鼻仍近横向，侧边贴墙，中央与它不存在相接的一列横向下行踏面。",
++      "severity": "blocking",
++      "reader_impact": "读者不能依踏面走出指定的折线路径。",
++      "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-IMMEDIATE-01",
++      "version": "v002",
++      "state": "open",
++      "image_ids": [
++        "DS20261126-08-SCENE-SCHOOL-STAIRS"
++      ],
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json",
++      "policy_version": "reader-impact-v1",
++      "related_issue_ids": [
++        "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++      ],
++      "resolutions": {
++        "DS20261126-08-SCENE-SCHOOL-STAIRS": {
++          "status": "open",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json"
++        }
++      },
++      "prompt_problem_key": "reference:W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++    },
++    {
++      "location": "门内右侧栏杆末端与右下窄梯近端",
++      "observation": "绕行只能先到近门端；窄梯在门槛旁接平地，而在前景右侧终止于墙顶缘，无法先从中央平台进入另一端，再沿窄梯下到门。",
++      "severity": "blocking",
++      "reader_impact": "右窄梯像另一路，不是通门必经的下段。",
++      "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-IMMEDIATE-02",
++      "version": "v002",
++      "state": "open",
++      "image_ids": [
++        "DS20261126-08-SCENE-SCHOOL-STAIRS"
++      ],
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json",
++      "policy_version": "reader-impact-v1",
++      "related_issue_ids": [
++        "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++      ],
++      "resolutions": {
++        "DS20261126-08-SCENE-SCHOOL-STAIRS": {
++          "status": "open",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json"
++        }
++      },
++      "prompt_problem_key": "reference:W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++    },
++    {
++      "location": "左上斜切梯体至画面左中",
++      "observation": "梯体和栏柱可见，但左缘剪裁与梯侧墙未显示其与中央平台之间的可走连接；不能拿它补出图内未示出的转向。",
++      "severity": "blocking",
++      "reader_impact": "沿左上可见踏面同样不能在完整图内追到一条连续的通门折线。",
++      "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-IMMEDIATE-03",
++      "version": "v002",
++      "state": "open",
++      "image_ids": [
++        "DS20261126-08-SCENE-SCHOOL-STAIRS"
++      ],
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json",
++      "policy_version": "reader-impact-v1",
++      "related_issue_ids": [
++        "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++      ],
++      "resolutions": {
++        "DS20261126-08-SCENE-SCHOOL-STAIRS": {
++          "status": "open",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json"
++        }
++      },
++      "prompt_problem_key": "reference:W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
+     }
+   ],
+   "handoffs": [

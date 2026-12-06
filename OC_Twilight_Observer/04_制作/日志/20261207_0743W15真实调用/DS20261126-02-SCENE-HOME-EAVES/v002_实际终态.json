@@ -1,0 +1,88 @@
+{
+  "result": {
+    "task_id": "DS20261126-02",
+    "budget_id": "DS20261126-02-SCENE-HOME-EAVES",
+    "target_id": "DS20261126-02-SCENE-HOME-EAVES",
+    "target_kind": "reference_asset",
+    "tool": "OpenAI built-in imagegen",
+    "route": "MODEL_FULL_PAGE",
+    "execution": "batch_review_repair",
+    "prompt_use": "repair",
+    "attempt": 2,
+    "image_version": "v002",
+    "review_batch_id": "DS20261126-02-SCENE-HOME-EAVES-B01",
+    "review_round": 2,
+    "batch_round_id": "WEIYANG-20261126-W15",
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-02-SCENE-HOME-EAVES/独立实读_审核绑定.json",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-02-SCENE-HOME-EAVES/v002_拟发全文_尚未发送.txt",
+    "source_taskspec": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-02-SCENE-HOME-EAVES/审核验收范围.json",
+    "prompt_sha256": "1f0d29a767373536852d74c550a4b7bc48b9d6df22292c9595e4ee0263729d8a",
+    "prompt_change": {
+      "input_version": "v001",
+      "input_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/02_伞往你那边倒/07_楼下遮雨檐_Prompt.txt",
+      "previous_prompt_sha256": "30e941a0c2f06ac57a07f7ab0ba519475564f0cc838629987c2a665fdb422c8f",
+      "previous_prompt_source": "/workspace/scratch/4456b5005361/comic_queue_sync/ds20261126_02/07_楼下遮雨檐_Prompt.txt",
+      "edits": [
+        {
+          "issue_id": "W15-DS20261126-02-SCENE-HOME-EAVES-v001-03",
+          "before": "檐向前探出，能看清雨滴落在遮雨檐外，檐下地面较干。",
+          "after": "让屋檐前缘在画面中形成清楚的近景横边，檐外滴水只从唇边落到前方湿地，门上横窗和暗墙接门阶只保留干燥表面，无与门窗叠在一起的雨线。保留门阶、单盏壁灯、右侧绕行及室外原雨势。",
+          "reason": "檐外唇有明显滴水；门上横窗和门右上暗墙前也叠有多条竖直细雨线，无法明确逐条回接到外唇，也不能排除是更近处雨幕在透视上叠到门面。平台较干，只支持内外湿度差。",
+          "changed_approach": "顺着檐唇到地面的一道雨幕可以和门阶、门窗分离；檐下两级台阶不出现落点涟漪。"
+        }
+      ]
+    },
+    "ordered_references": [
+      {
+        "index": 1,
+        "role": "edit-target",
+        "purpose": "唯一编辑底图；保留未列区域",
+        "do_not_inherit": "檐唇至门横窗上方、门右暗墙的雨线，原图仅一次实际审核uncertain。",
+        "path": "DS20261126-02-SCENE-HOME-EAVES/DS20261126-02-SCENE-HOME-EAVES_v001.png",
+        "git_blob": "a90b5a84599c02b7f98ea6ef33e36ac87f3a0a20",
+        "sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+        "bytes": 3256482,
+        "archive_file": "未央_W15_三张v001待返修工作原件.zip",
+        "archive_sha256": "4e651bc94d01504d33c5f84beab74290fe2a16636972cdcd1008572b3fedc910",
+        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三份Git外输入原件身份.json",
+        "storage": "private_git_external_archive"
+      }
+    ],
+    "dependencies_repairing": [],
+    "preflight_job": "1207-0743-w15-bound-reference-preflight-01",
+    "preflight_commit": "ac57aad28b934b790c1f8f21cd7c228239a41c34",
+    "state": "completed",
+    "started_at": "2026-12-06T23:51:50.743Z",
+    "completed_at": "2026-12-06T23:52:41.374Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/v002_实际终态.json",
+    "output_path_or_error": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/工作原图_待续审/DS20261126-02-SCENE-HOME-EAVES_v002.png",
+    "sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
+    "git_blob": "f2cdd456f24b6a70981fb28b512e4660ab5c4d24",
+    "bytes": 2998288,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native_output_archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
+    "archive_member": "DS20261126-02-SCENE-HOME-EAVES/DS20261126-02-SCENE-HOME-EAVES_v002.png",
+    "output_git_present": false,
+    "output_path_status": "reserved_repository_work_path_only_not_published",
+    "native_original_storage": "private_git_external_archive"
+  },
+  "builtin_tool_receipt": {
+    "returned_at": "2026-12-06T23:52:41.374Z",
+    "image_present": true,
+    "native_origin_file": "exec-13dc850a-5c5f-4556-bbeb-ed85edad3792.png",
+    "source_save_method": "native-output-path",
+    "real_tool": "image_gen__imagegen",
+    "result_fields": [
+      "image_url",
+      "output_hint"
+    ],
+    "error": null,
+    "definitely_failed": false
+  },
+  "released": false,
+  "input_and_output_archive": "原模型输出完整ZIP已私存，本次提交没有原PNG；output_path_or_error中的项目路径仅为日后审核后可以核对的预留，不是已写入Git。"
+}

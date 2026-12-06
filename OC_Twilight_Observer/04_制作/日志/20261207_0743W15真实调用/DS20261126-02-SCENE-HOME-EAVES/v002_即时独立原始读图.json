@@ -1,0 +1,34 @@
+{
+  "target": {"version":"v002","bytes":2998288,"sha256":"d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894","git_blob":"f2cdd456f24b6a70981fb28b512e4660ab5c4d24"},
+  "target_opens":1,
+  "opened_at":"2026-12-06T23:52:59.864Z",
+  "reviewed_at":"2026-12-06T23:53:18.570Z",
+  "tool_events":[
+    {"tool":"exec_command","action":"file/bytes/SHA256/git hash-object/PIL PNG verify","file":"output.png","result":"PNG RGB 1024×1536，PIL verify 通过；完整字节计算 SHA-256 和 Git blob"},
+    {"tool":"view_image+image()","file":"output.png","scope":"full_image","utc_before":"2026-12-06T23:52:59.565Z","utc_after":"2026-12-06T23:52:59.864Z"},
+    {"tool":"view_image+image()","file":"baseline-v001.png","scope":"reference_only_for_unchanged_scene_and_camera","utc_before":"2026-12-06T23:53:02.454Z","utc_after":"2026-12-06T23:53:02.761Z"}
+  ],
+  "history_inherited":true,
+  "memory_attached":true,
+  "previous_reviews_visible":false,
+  "kb_used":false,
+  "kb_hints":"none",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "review_scope":"full_image",
+  "checked_categories":["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "observations":{
+    "identity_outfit":"全图是无人的住宅外景；左门、两阶和单一外挑檐可辨。无人体、服装或伞。",
+    "anatomy_position":"无人，人体项不适用。左门后退在挑檐后，台阶两道立面清楚，右临花池并绕向巷内。檐唇水线在偏右落下、延续到前路，门框处没有同类连续水柱。",
+    "exact_text":"验收不需文字；门窗、墙体、路面和空调外机未见可读文字或拟字。",
+    "balloons_reading":"无对白框、尾巴或分格。暖壁灯与左门先定位入口，前景雨滴涟漪和右边弯巷随后交代空间；右墙明亮局部是窗，不是第二门。",
+    "continuity_regression":"对照 v001 只核未改机位与场景。左树干与上方叶冠框景、左门和壁灯、两阶、斜向檐缘、右窗与外机/立管及右巷整体保留；台阶右端有轻微轮廓差异，仍为原两级。可见落檐水柱集中于偏右，落到前方湿路。"
+  },
+  "challenge_checks":[
+    {"question":"雨幕是否从檐腹或门框内开始，读成漏进门内？","location":"左门、檐底与偏右斜向檐唇","observation":"成束长线起于外沿白亮滴水线，主要从画面中段偏右下垂；左门玻璃是点状纹理和暖反光，没有从门楣垂向门阶的连续线。","result":"pass","severity":"blocking","reader_impact":"门与外侧水帘是前后两层，不读成门框漏雨。"},
+    {"question":"雨线是否打在两级门阶？","location":"阶梯右部投影视重叠处、阶前湿路","observation":"少数竖线在二维投影上越过台阶右段，但连续越过阶线，末端白色溅点和环纹落于阶沿前方的湿路，而非两道踏面。踏面以哑光暖灰纹理与小点为主，没有落点涟漪。","result":"pass","severity":"blocking","reader_impact":"真实落点可定位在檐外前路，门阶仍读为比湿路干。"},
+    {"question":"右侧是否其实是第二入口，或另有一盏壁灯？","location":"右墙矩形窗及花池、右后弯巷、全图暖色表面","observation":"右侧窗下有连续墙体和成排花池，无门槛或台阶；巷道绕花池通向背景。仅左门旁一盏外露暖壁灯，其余暖色是窗内亮面或路面反光。","result":"pass","severity":"blocking","reader_impact":"入口只在左后，右侧是绕行路线。"},
+    {"question":"保留场景是否被新增标识、人物或分格打断？","location":"全图门窗、建筑、树与路面至远处","observation":"原机位和住宅主要轮廓保持；无人物、伞、文本、文字泡或格线。","result":"pass","severity":"blocking","reader_impact":"仍是一张完整、可直接用作空间参考的场景图。"}
+  ],
+  "outcome":"pass"
+}
