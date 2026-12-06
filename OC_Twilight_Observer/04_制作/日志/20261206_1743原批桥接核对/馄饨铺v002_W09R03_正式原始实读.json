@@ -1,0 +1,40 @@
+{
+  "opened_at": "2026-12-06T09:58:11Z",
+  "reviewed_at": "2026-12-06T09:58:17Z",
+  "tool_events": [
+    {"tool":"exec_command","action":"核对原图字节、Git blob、SHA256并读取两份批准验收输入"},
+    {"tool":"clock.curr_time","at":"2026-12-06T09:58:11Z","action":"打开前实取 UTC"},
+    {"tool":"view_image","file":"target.png","action":"仅打开一次，位于上述开图前时间与下述读完时间之间"},
+    {"tool":"clock.curr_time","at":"2026-12-06T09:58:17Z","action":"完成全幅阅读后实取 UTC"}
+  ],
+  "input_manifest": {
+    "target": {"file":"target.png","bytes":2026118,"git_blob":"a6a14aad1b936971cbaa07959c0c63ece0c2bddd","sha256":"3297733a2b533f76c8f6276a297f9e3fe75815bdbdcff6c02937305fd60e5aa6"},
+    "target_opens":1,
+    "acceptance":{"file":"acceptance.json"},
+    "acceptance_addendum":{"file":"acceptance_addendum.json"}
+  },
+  "history_inherited":true,
+  "memory_attached":true,
+  "previous_reviews_visible":false,
+  "kb_used":false,
+  "review_scope":"full_image",
+  "checked_categories":["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "observations":{
+    "identity_outfit":"空店，未见人物、着装、人形剪影或反射；角色设计不从空景推定。",
+    "anatomy_position":"无人可评肢体；左外门内侧近旁有灶台，中央铺砖过道连通门侧、前厅与后厨，桌凳偏右前，冰柜偏右后。",
+    "exact_text":"全幅未见文字、拟字、二维码或页码；柜台面空白，冰柜无可辨标牌。",
+    "balloons_reading":"单幅空景，无字泡、尾线、正式分格；瓷砖线、门框和地面光影均为场景本身。",
+    "continuity_regression":"左外门独立多条半透明帘；后门洞有右束的布帘，其后可见水池、右侧沥水架及左侧落地带盖桶。一个小桌、两个独立红凳、空柜台台面和开放层架、闭合冰柜均可辨。灶上是配盖的烹饪锅，不见剧情外带盒盖或餐具。"
+  },
+  "challenge_checks":[
+    {"question":"外帘与后厨帘是否为同物，或后门是否以木门替代？","location":"左缘外门及画面后中门洞","observation":"外帘为多条透明长条，边线和底端分离；后门洞是横杆挂环悬起、右束并有织物褶皱的布帘，木条仅构成门框。","result":"pass","severity":"blocking","reader_impact":"能区分进店与进入后厨两道门槛。"},
+    {"question":"灶台及前厅家具是否封住从店门到后厨的路线？","location":"左门槛、左侧灶台前沿、中央地面至后厨","observation":"灶台有露出的前沿与旋钮；灶与右前桌之间留有连续铺砖，两个红凳均在桌前或桌右，冰柜在最右侧。","result":"pass","severity":"blocking","reader_impact":"可沿实际可走的路线理解小店空间，无需穿越家具。"},
+    {"question":"前厅与深处的桌柜冰柜是否混淆或缺件？","location":"右前桌凳及右后柜台","observation":"近景单张木桌，前方凳虽下缘裁入画外仍与右侧凳清楚分离；深处柜台面无物，下面有开放层架；右侧冰柜顶盖闭合，有接缝和底部散热格。","result":"pass","severity":"blocking","reader_impact":"桌、座、储物与冷藏位置可分别指认。"},
+    {"question":"水池、沥水架和泔水桶能否排除误认？","location":"后厨门洞内","observation":"高弯龙头下为独立金属水槽，右边台面有线框沥水架；门洞内左侧地面另立圆筒，盖、提柄和桶身边缘分明，不推定闭盖内容。","result":"pass","severity":"blocking","reader_impact":"可定位洗涤区和桶的相对摆位，不会把前厅灶台或冰柜当成水池。"},
+    {"question":"是否有人形倒影、剧情盒盖或餐具偷渡？","location":"左外帘、地面亮斑、金属灶与锅、冰柜和全景","observation":"亮斑是散射光与环境反光，未形成可辨人形；两只炉上盖分别随大汤锅与带柄小锅，未见可作为外带盒盖或餐具的独立物件。","result":"pass","severity":"blocking","reader_impact":"仍属无人空景，不提前固定实际画格道具或动作。"},
+    {"question":"画面边缘和器具表面有无字样、拟字、码、气泡或页式标记？","location":"全幅，尤其桌柜面、冰柜闭盖与散热格、四缘","observation":"只有木纹、器具结构、墙砖及光影，无可辨字符、拟字、二维码、气泡、页码或正式分格。","result":"pass","severity":"blocking","reader_impact":"可复用为无对白无文字的环境底图。"}
+  ],
+  "outcome":"pass",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false
+}
