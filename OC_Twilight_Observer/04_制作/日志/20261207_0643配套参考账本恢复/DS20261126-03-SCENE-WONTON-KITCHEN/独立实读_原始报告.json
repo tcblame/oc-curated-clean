@@ -1,0 +1,89 @@
+{
+  "target": {
+    "version": "v002",
+    "bytes": 2148838,
+    "sha256": "7e26e1d754fb9566972654033d6097fbb14ccf8629ee2a481180c55388aef30e",
+    "git_blob": "8b14b55c01b51eb06926fb9f413f6c2aed651666"
+  },
+  "target_opens": 1,
+  "opened_at": "2026-12-06T22:45:46.681Z",
+  "reviewed_at": "2026-12-06T22:46:08.670Z",
+  "tool_events": [
+    {
+      "tool": "exec_command",
+      "action": "acceptance.json + stat + sha256sum + git hash-object + file",
+      "result": "PNG 1024x1536 RGB, non-interlaced; bytes and digests recorded in target"
+    },
+    {
+      "tool": "view_image+image()",
+      "target": "target.png",
+      "started_at": "2026-12-06T22:45:46.681Z",
+      "finished_at": "2026-12-06T22:45:46.968Z",
+      "result": "full target displayed once"
+    },
+    {
+      "tool": "view_image+image()",
+      "target": "front_shop.png",
+      "started_at": "2026-12-06T22:45:48.768Z",
+      "finished_at": "2026-12-06T22:45:49.007Z",
+      "result": "separately displayed once, approved doorway/location comparison only"
+    }
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "kb_hints": "none",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "全图为单一无人后厨空景，无人物、衣物或拟人形体。左前浅棕布帘、木门框，背墙及右墙为米色方砖，下段连续木护墙。",
+    "anatomy_position": "左侧木门框和吊环布帘可辨，门槛内侧连向无遮挡的中央地面。右前为有独立支腿的方池和弯龙头，右中后相邻为落地不锈钢台，台面在接合处与池沿高度一致；沥水架的支脚落在工作台台面。池工作区左侧地上只有一个带提手盖的低圆桶。后方双眼灶与上方烟罩、顶部中央吊灯都明确。",
+    "exact_text": "要求无文字。检查布帘、瓷砖、锅盖、灶面与旋钮、桶盖、碗底、龙头及台面，没有可辨文字或标贴。",
+    "balloons_reading": "连续单场景，无气泡、框线或分格；左侧竖边为真实木门框与布边，底部与主体地砖路线相连。",
+    "continuity_regression": "位置对照：前厅参考的透明条帘位于临街外门，后厨入口为前厅深处单独木框；目标用左侧木框布帘和通路区分内门，后灶墙为封闭砖面，没有再画透明店门帘。仅对照入口身份和动线，不把前厅图里透视可见的旧墙架视为目标需保留的部件。"
+  },
+  "challenge_checks": [
+    {
+      "question": "帘子实际上是否是透明门帘，或在灶后藏有第二道门？",
+      "location": "左前全高木框与布帘；背墙排烟罩下至护墙",
+      "observation": "有织物褶、布边与分段吊环，受光但不透出外界轮廓；背墙连续为砖和护墙，不见第二道门或透明条帘。",
+      "result": "pass",
+      "severity": "blocking_if_failed",
+      "reader_impact": "读者能区分可掀的内门帘和前厅临街透明条帘。"
+    },
+    {
+      "question": "架是否挂墙或被多画一套，三碗是否确能数清？",
+      "location": "右中台面、沥水架及其上方墙砖",
+      "observation": "可见架脚接触台面，墙砖上无额外挂架。三只碗的蓝色底圈与倒扣碗身从左后到右前各自可分，不将篮框或把手计作器皿。",
+      "result": "pass",
+      "severity": "blocking_if_failed",
+      "reader_impact": "架、台与水池不混为一体，碗数可独立读出。"
+    },
+    {
+      "question": "水池与工作台是否同高却各自落地，圆桶会不会堵路？",
+      "location": "右前池沿和右中台面相接处、台下到左侧中央地砖",
+      "observation": "池沿与台面在相邻处顺接，前后透视对边缘有轻微错位；两件各自有可见落地腿。单个有盖圆桶收于台左端近灶处，未侵入中央去灶或左门路线。",
+      "result": "pass",
+      "severity": "blocking_if_failed",
+      "reader_impact": "能沿中央通道从门到灶，右侧可操作水池和台面。"
+    },
+    {
+      "question": "竖直框边会不会误读为分格，物件是否带无关文字？",
+      "location": "全图；木门框、金属表面和碗底",
+      "observation": "木门框有厚度且接到同一地面，边界没有独立画框；无文字、标识和气泡。",
+      "result": "pass",
+      "severity": "blocking_if_failed",
+      "reader_impact": "整张稳定读作一张连续的环境参考图。"
+    }
+  ],
+  "outcome": "pass"
+}

@@ -1,0 +1,87 @@
+{
+  "source_report": "raw-review.json",
+  "target_opens": 1,
+  "confirmation_target_opened": false,
+  "confirmation_tool_view_image_calls": 0,
+  "confirmation": "原报告的布尔 true 对应此前实际调用 view_image 并显示完整目标图一次（整数 1）；这次只读取自己的原回执，未打开目标文件、未调用 view_image，也未修改原报告。",
+  "original_report": {
+    "target": {
+      "version": "v001",
+      "bytes": 3256482,
+      "sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+      "git_blob": "a90b5a84599c02b7f98ea6ef33e36ac87f3a0a20"
+    },
+    "target_opens": true,
+    "opened_at": "2026-12-06T22:45:39.482167407Z",
+    "reviewed_at": "2026-12-06T22:45:40.110978744Z",
+    "tool_events": [
+      {
+        "tool": "exec_command",
+        "event": "本地读取验收并计算PNG字节数、SHA256、Git blob；验收未附预期哈希，不声称与远端树核对"
+      },
+      {
+        "tool": "view_image",
+        "event": "仅一次全图显示",
+        "before_utc": "2026-12-06T22:45:39.482167407Z",
+        "after_utc": "2026-12-06T22:45:40.110978744Z"
+      }
+    ],
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": false,
+    "kb_used": false,
+    "kb_hints": "none",
+    "decision_basis": "current_image_and_acceptance",
+    "prior_verdict_used_as_evidence": false,
+    "review_scope": "full_image",
+    "checked_categories": [
+      "identity_outfit",
+      "anatomy_position",
+      "exact_text",
+      "balloons_reading",
+      "continuity_regression"
+    ],
+    "observations": {
+      "identity_outfit": "全景未见人物或伞；树枝、叶片、灌木均为场景物，不存在服装或身份对象。",
+      "anatomy_position": "双扇门共用一个住宅入口，位于画左后；从路面经两级低阶到门前平台；一片连续前探门檐。右侧湿路沿建筑和花池向后转弯，墙上为窗、非第二入口。",
+      "exact_text": "未见需要核对的文字或拟字。墙面纹理、门窗玻璃雨痕和空调机外壳不构成可读字样。",
+      "balloons_reading": "未见气泡、旁白框和分格；全幅空间连续，门檐边缘、台阶和建筑界线不是分格线。",
+      "continuity_regression": "左侧只见一盏实体暖壁灯，其余亮面为灯照或玻璃反光；台阶和门前平台确实比有大片高光与密集涟漪的湿路干。外唇可见明确滴水，但门上横窗及门边上方疑似檐内的区域也与细长竖线重叠，单图不能确认这些线一律位于外唇滴水幕或檐外。"
+    },
+    "challenge_checks": [
+      {
+        "question": "双扇门或右侧通道是否构成第二入口？",
+        "location": "画左门与右侧内弯",
+        "observation": "双扇门在一个门框，右侧路沿花池转入另一巷，未见第二门或门阶。",
+        "result": "pass",
+        "severity": "none",
+        "reader_impact": "入口和绕行路线可清楚区分。"
+      },
+      {
+        "question": "门前是否确实两级，且只有一片前探檐？",
+        "location": "左下门前与其上方",
+        "observation": "路面到下级踏步，再到上方门前平台，有两个可见立面；门上方是一片连贯的伸出雨檐。",
+        "result": "pass",
+        "severity": "none",
+        "reader_impact": "遮蔽和进门落脚位置清楚。"
+      },
+      {
+        "question": "所有雨线能否确认止于檐外？",
+        "location": "檐唇至左侧门上横窗、门右上暗墙",
+        "observation": "檐外唇有明显滴水；门上横窗和门右上暗墙前也叠有多条竖直细雨线，无法明确逐条回接到外唇，也不能排除是更近处雨幕在透视上叠到门面。平台较干，只支持内外湿度差。",
+        "result": "uncertain",
+        "severity": "blocking",
+        "reader_impact": "门前能避雨的设定尚不能从画面无歧义确认。"
+      },
+      {
+        "question": "还有第二暖灯、人物、雨伞或拟字吗？",
+        "location": "左墙灯及整幅门窗/树下/路面",
+        "observation": "只有左侧实体壁灯，窗和湿地可见次生暖光；无人、伞、拟字或漫画分格。",
+        "result": "pass",
+        "severity": "none",
+        "reader_impact": "全幅参考场景无非预期主体。"
+      }
+    ],
+    "outcome": "uncertain"
+  }
+}

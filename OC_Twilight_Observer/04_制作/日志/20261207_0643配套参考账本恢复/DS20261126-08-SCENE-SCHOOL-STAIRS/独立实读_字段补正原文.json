@@ -1,0 +1,91 @@
+{
+  "original_report": "raw-review.json",
+  "original_target_opens": true,
+  "target_opens": 1,
+  "clarification": "原回执 true 表示实际完整工具读图调用一次；此处以整数 1 表达同一次调用。",
+  "confirmed_at": "2026-12-06T22:46:29.619720+00:00",
+  "target_opened_during_confirmation": false,
+  "target_opens_during_confirmation": 0,
+  "original_report_unchanged": true,
+  "original_receipt": {
+    "target": {
+      "version": "v001",
+      "bytes": 2606619,
+      "sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
+      "git_blob": "1570d6987d214a500d7734cb0c7f1ec6a8adb66f"
+    },
+    "target_opens": true,
+    "opened_at": "2026-12-06T22:45:50.672Z",
+    "reviewed_at": "2026-12-06T22:46:04.910Z",
+    "tool_events": [
+      {
+        "tool": "exec_command",
+        "operation": "file, wc -c, sha256sum, git hash-object",
+        "result": "PNG 1024×1536 RGB；本地字节及哈希如 target。验收文件列源提交但未列可比 blob；此处未读取其他文件作远端比对。"
+      },
+      {
+        "tool": "tools.view_image+image()",
+        "started_at": "2026-12-06T22:45:50.672Z",
+        "finished_at": "2026-12-06T22:45:50.916Z",
+        "result": "一次完整原图显示成功"
+      }
+    ],
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": false,
+    "kb_used": false,
+    "kb_hints": "none",
+    "decision_basis": "current_image_and_acceptance",
+    "prior_verdict_used_as_evidence": false,
+    "review_scope": "full_image",
+    "checked_categories": {
+      "identity_outfit": true,
+      "anatomy_position": true,
+      "exact_text": true,
+      "balloons_reading": true,
+      "continuity_regression": true
+    },
+    "observations": {
+      "identity_outfit": "无人物和服装，楼梯间场景主体成立。前景踏面与中央平台是带颗粒的旧水磨石，右墙冷灰调踢墙上覆浅灰米墙，光照处偏暖；下行左侧细金属竖栏连续可辨。",
+      "anatomy_position": "无人体。前景阶梯向画面中央下行，经短矩形平台进入远端短梯再到门口；两段右边都贴同一右墙，踏步横缘与平台横边的透视一致，是同轴直走，不是平台上的折向。左上呈现的是被裁切的另一高处梯段，没有接到中央平台。",
+      "exact_text": "未见可读字、校牌、贴字或箭头，符合 exact_text 空列表。",
+      "balloons_reading": "无气泡、框线或分格；靠台阶、平台、门框和户外光照读动线，能读成一直向下出门。",
+      "continuity_regression": "远端门前落脚面、门槛和外路连续，夕阳在门外并投进楼梯间；主路不见悬空和重复分岔，但指定的平台折向缺失。"
+    },
+    "challenge_checks": [
+      {
+        "question": "中央平台后是否真实改向，而非仅扶手转折？",
+        "location": "前景下梯—画面中下部矩形平台—门框正下方的短梯",
+        "observation": "前后踏步都横跨同一走道，连续沿同一右墙，平台左右边未引出横向梯段；左栏低点后的扶手折线不能代替踏面改向。",
+        "result": "fail",
+        "severity": "blocking",
+        "reader_impact": "读者会直下两段到门口，无法从参考图确认在平台折向。"
+      },
+      {
+        "question": "左上梯段能否反证为平台后的转向出口或重复分岔？",
+        "location": "左上栏杆、斜切的梯侧梁及中下部平台左缘",
+        "observation": "左上踏面在更高标高且出画，中央平台左缘为栏杆，不见开口或踏面相接；读成相邻上层结构，没有从平台进入的第二条路。",
+        "result": "pass",
+        "severity": "none",
+        "reader_impact": "不会误读成平台分岔，但这段也不能建立指定折向。"
+      },
+      {
+        "question": "走到下端是否被门、门槛或断层阻挡？",
+        "location": "中部双开门、短梯底、门外树影路面",
+        "observation": "两门扇分居左右；短梯下有室内平地接门槛，门外砖路向树荫延伸，暖光连续投进。",
+        "result": "pass",
+        "severity": "none",
+        "reader_impact": "出口位置明确，不需要猜测如何走到户外。"
+      },
+      {
+        "question": "墙面、远窗与扶手变线是否产生字标、人形或分格？",
+        "location": "右墙剥落处、门楣横窗、门外窗与树丛",
+        "observation": "仅见材料纹理、窗框、树影，无清楚文字、箭头、人物或漫画分格。",
+        "result": "pass",
+        "severity": "none",
+        "reader_impact": "场景可不借文字独立阅读。"
+      }
+    ],
+    "outcome": "fail"
+  }
+}

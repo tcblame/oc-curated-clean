@@ -1,0 +1,34 @@
+{
+  "target": {"version":"v001","bytes":3548119,"sha256":"af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b","git_blob":"df93a28d079afd220a74223e0d4c906ee4d19d64"},
+  "target_opens":1,
+  "opened_at":"2026-12-06T22:45:33.253253863Z",
+  "reviewed_at":"2026-12-06T22:45:50.080991559Z",
+  "tool_events":[
+    {"tool":"exec_command","at":"2026-12-06T22:45:33.253253863Z","result":"开图前实取UTC；file识别1024x1536 RGB PNG；wc、sha256sum、git hash-object核验；未打开仓库比对。"},
+    {"tool":"tools.view_image + image()","result":"在两条实取UTC之间仅一次显示完整目标图；opened_at是调用前采样，并非浏览器或显示时间。"},
+    {"tool":"exec_command","at":"2026-12-06T22:45:50.080991559Z","result":"完成观察后实取UTC，写回审读。"}
+  ],
+  "history_inherited":true,
+  "memory_attached":true,
+  "previous_reviews_visible":false,
+  "kb_used":false,
+  "kb_hints":"none",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "review_scope":"full_image",
+  "checked_categories":["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "observations":{
+    "identity_outfit":"无人景参考图；从左前墙根、右侧树列到远门及后方楼房均无人，也未出现伞、鞋、包；无角色服装可核对。",
+    "anatomy_position":"左前浅灰旧砖墙连续内收，墙根的窄铺石步带与右侧外露车行面有清楚路缘高差，前景步带可沿墙走至转弯；右侧独立树池与前后树干建立延伸方向，远处中右横梁与双柱框出通行缺口，背后见楼。",
+    "exact_text":"检查顶部树冠与檐口、中段楼窗和远门横梁双柱、下方砖墙与路面，未见文字、街牌或标记；符合exact_text空列表。",
+    "balloons_reading":"无气泡、气泡尾或分格；檐线、路缘和右侧树列导向远门；无文字阅读顺序。",
+    "continuity_regression":"以当轮验收核对而非其他版本：梧桐状斑驳树皮、掌状叶与落叶明显；雨线多接近竖直但可见轻微斜向，树间和外露路面雨痕比紧贴墙根处更明显；檐口仍有滴水，与左侧雨较疏并不冲突。右路倒影、零星水圈和可见路缘读作湿路，不见冲流或漫水。"
+  },
+  "challenge_checks":[
+    {"question":"左窄地是否被墙柱或积水截断，不能贴墙走？","location":"左下墙根沿铺石步带至中段弯处","observation":"墙脚苔藓和落叶没有横断步带，浅湿亮带仍有可辨铺石和连续路缘。","result":"not_confirmed","severity":"none","reader_impact":"可顺着墙边读出近墙通道。"},
+    {"question":"远处开口是否只是无出口的墙面或楼前装饰？","location":"中右透视深处横梁双柱与后方窗楼","observation":"双柱之间有地面延续和植被，后面紧邻住宅式楼体，可辨小区入口。","result":"not_confirmed","severity":"none","reader_impact":"路径的远端有明确目的地。"},
+    {"question":"左边是否和右边一样下雨，或者反光已读成洪水？","location":"左檐和紧贴墙根；右侧外露路面与树间","observation":"左檐可见滴水，墙根处雨线和水圈相对不密；右外露区水圈和细斜线更明显，树池和路缘没有被积水吞没。","result":"not_confirmed","severity":"none","reader_impact":"仍能区分相对遮雨路线与较直接淋雨区域。"},
+    {"question":"远门或近处是否含街名、标记、人物轮廓、伞或对白？","location":"远门梁柱、窗楼及路面树影、左右边缘","observation":"没有可辨文字或街牌，暗轮廓可归入枝叶、墙柱与路面倒影；没有人物、装备或对白框。","result":"not_confirmed","severity":"none","reader_impact":"不引入额外地点名、角色或漫画信息。"}
+  ],
+  "outcome":"pass"
+}

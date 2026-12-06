@@ -1,0 +1,80 @@
+{
+  "target": {
+    "version": "v002",
+    "bytes": 1635777,
+    "sha256": "62e54bf00f5b529774260383a94594ac439111daf5b0f7757fd3a13c2d3436b4",
+    "git_blob": "5f416869326fc801d08eccf93797efb06682aa70"
+  },
+  "target_opens": 1,
+  "opened_at": "2026-12-06T22:45:43.130Z",
+  "reviewed_at": "2026-12-06T22:45:58.309Z",
+  "tool_events": [
+    {
+      "tool": "exec_command",
+      "event": "验收单读取；本地 file/WC/SHA256/git hash-object 核对，PNG 1024×1536 RGB 8 bit non-interlaced"
+    },
+    {
+      "tool": "view_image",
+      "event": "批准参考只显示一次，仅供人物衣装对照"
+    },
+    {
+      "tool": "view_image",
+      "event": "目标全图显示一次",
+      "start_utc": "2026-12-06T22:45:43.130Z",
+      "end_utc": "2026-12-06T22:45:43.330Z"
+    },
+    {
+      "tool": "exec_command",
+      "event": "非显示式像素差比较：两图尺寸相同，人物多处区域含非零差异，不宣称像素逐点相同"
+    }
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "kb_hints": "none",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "单一女性角色，紫灰齐下颌短波波头，分束刘海、眼睛、轮廓及姿态与批准参考相符；藏蓝开衫的四枚扣、袋口和罗纹，白色圆领内衫、灰紫褶裙、灰色罗纹袜及白色系带双鞋均保持，无以新配件替代原装。并非逐点像素一致。",
+    "anatomy_position": "从头顶到双鞋无遮挡截断。双手在身体两侧空垂，手腕与前臂连贯，双腿站姿及脚底投影自洽。两肩带贴肩向下，均见前胸调节扣；包在图右上臂后方，不挡脸、手、衣装核心识别点或脚。",
+    "exact_text": "无规定台词；人物、服饰、包及浅色背景未见可读文字。",
+    "balloons_reading": "无气泡、尾巴、边框或分格，作为一张独立参考图读取。",
+    "continuity_regression": "只有一个布纹包体，图右侧袋和上方提环都连回同一包。图右肩前浅色毛边两端之间数根纵向纤维连续并可见深色衣底，窄颈仍连接；图左带从肩到扣完整。"
+  },
+  "challenge_checks": [
+    {
+      "question": "损伤会否读成完全断开或另外悬浮的线？",
+      "location": "图右肩前至上胸，x≈582–629 y≈292–407",
+      "observation": "上缘磨白、两端呈毛边，纵向细纤维从上端追到下端，中段透见衣底；没有两个互不相接的带头。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "可辨为还未完全断开的局部损伤。"
+    },
+    {
+      "question": "有无第二只包或一侧肩带无承重而悬空？",
+      "location": "x≈385–734 y≈270–625",
+      "observation": "图左完整带与图右受损带分别贴肩向下延伸、各有下拉方向和扣件；图右轮廓为一个包体附侧袋与提环，不见独立包体。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "读作一个包由双肩带佩戴，不像单肩包或手提包。"
+    },
+    {
+      "question": "加包是否同时改变了身份、衣装或手部占用？",
+      "location": "脸发 x≈390–625 y≈26–270；胸腰 y≈277–710；手 y≈738–840；袜鞋 y≈1260–1476",
+      "observation": "批准参考的发型、五官布局、开衫内搭与裙、袜鞋仍同设计；手两侧空垂，包后置没有盖住对应锚点。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "人物仍可与同篇批准衣装对应。"
+    }
+  ],
+  "outcome": "pass"
+}

@@ -1,0 +1,101 @@
+{
+  "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B01",
+  "batch_round_id": "WEIYANG-20261126-W15",
+  "round": 2,
+  "image_version": "v001",
+  "image_sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
+  "opened_image": true,
+  "opened_at": "2026-12-06T22:45:50.672Z",
+  "reviewed_at": "2026-12-06T22:46:04.910Z",
+  "reviewer": "dot",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/dec07_w15_stairs",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/dec07_w15_stairs",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-08-SCENE-SCHOOL-STAIRS/审核上下文_创建回执.json",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "无人物和服装，楼梯间场景主体成立。前景踏面与中央平台是带颗粒的旧水磨石，右墙冷灰调踢墙上覆浅灰米墙，光照处偏暖；下行左侧细金属竖栏连续可辨。",
+    "anatomy_position": "无人体。前景阶梯向画面中央下行，经短矩形平台进入远端短梯再到门口；两段右边都贴同一右墙，踏步横缘与平台横边的透视一致，是同轴直走，不是平台上的折向。左上呈现的是被裁切的另一高处梯段，没有接到中央平台。",
+    "exact_text": "未见可读字、校牌、贴字或箭头，符合 exact_text 空列表。",
+    "balloons_reading": "无气泡、框线或分格；靠台阶、平台、门框和户外光照读动线，能读成一直向下出门。",
+    "continuity_regression": "远端门前落脚面、门槛和外路连续，夕阳在门外并投进楼梯间；主路不见悬空和重复分岔，但指定的平台折向缺失。"
+  },
+  "challenge_checks": [
+    {
+      "question": "中央平台后是否真实改向，而非仅扶手转折？",
+      "location": "前景下梯—画面中下部矩形平台—门框正下方的短梯",
+      "observation": "前后踏步都横跨同一走道，连续沿同一右墙，平台左右边未引出横向梯段；左栏低点后的扶手折线不能代替踏面改向。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者会直下两段到门口，无法从参考图确认在平台折向。",
+      "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
+    },
+    {
+      "question": "左上梯段能否反证为平台后的转向出口或重复分岔？",
+      "location": "左上栏杆、斜切的梯侧梁及中下部平台左缘",
+      "observation": "左上踏面在更高标高且出画，中央平台左缘为栏杆，不见开口或踏面相接；读成相邻上层结构，没有从平台进入的第二条路。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不会误读成平台分岔，但这段也不能建立指定折向。"
+    },
+    {
+      "question": "走到下端是否被门、门槛或断层阻挡？",
+      "location": "中部双开门、短梯底、门外树影路面",
+      "observation": "两门扇分居左右；短梯下有室内平地接门槛，门外砖路向树荫延伸，暖光连续投进。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "出口位置明确，不需要猜测如何走到户外。"
+    },
+    {
+      "question": "墙面、远窗与扶手变线是否产生字标、人形或分格？",
+      "location": "右墙剥落处、门楣横窗、门外窗与树丛",
+      "observation": "仅见材料纹理、窗框、树影，无清楚文字、箭头、人物或漫画分格。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "场景可不借文字独立阅读。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01",
+      "location": "前景下梯—画面中下部矩形平台—门框正下方的短梯",
+      "observation": "前后踏步都横跨同一走道，连续沿同一右墙，平台左右边未引出横向梯段；左栏低点后的扶手折线不能代替踏面改向。",
+      "severity": "blocking",
+      "reader_impact": "读者会直下两段到门口，无法从参考图确认在平台折向。"
+    }
+  ],
+  "issue_ids": [
+    "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+      "version": "v001",
+      "bytes": 2606619,
+      "sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
+      "git_blob": "1570d6987d214a500d7734cb0c7f1ec6a8adb66f"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-08-SCENE-SCHOOL-STAIRS/独立实读_原始报告.json",
+    "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-08-SCENE-SCHOOL-STAIRS/审核验收范围.json"
+  },
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-08-SCENE-SCHOOL-STAIRS/独立实读_审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-08-SCENE-SCHOOL-STAIRS/独立实读_原始报告.json"
+}
