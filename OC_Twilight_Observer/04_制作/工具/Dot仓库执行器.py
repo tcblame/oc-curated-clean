@@ -158,13 +158,19 @@ def run_checks(work, tip, base, checks, results, local):
 
 
 def read_work_queue(work, order, round_id, receipt):
-    cmd = ["python3", WORK_QUEUE, "--work-order", order, "--round-id", round_id]
+    cmd = ["python3", WORK_QUEUE]
+    if order is None:
+        cmd.append("--all")
+    else:
+        cmd.extend(["--work-order", order, "--round-id", round_id])
     proc = subprocess.run(cmd, cwd=work, capture_output=True, timeout=1800)
     require(len(proc.stdout) <= 262144, "本轮待办输出过大，无法返回完整结果")
     result = json.loads(proc.stdout)
     receipt["checks"].append({"command": cmd, "exit_code": proc.returncode, "result": result})
+    scope_matches = (isinstance(result.get("scopes"), list) and isinstance(result.get("active_stories"), list)
+                     if order is None else (result.get("work_order"), result.get("round_id")) == (order, round_id))
     require(proc.returncode == 0 and result.get("ok") is True and result.get("send_authorized") is False
-            and (result.get("work_order"), result.get("round_id")) == (order, round_id), "本轮待办读取失败或身份不符")
+            and scope_matches, "本轮待办读取失败或身份不符")
     return result
 
 
@@ -489,14 +495,15 @@ def job(root, tip, jid, file, local):
         receipt["requested_base"] = base
         require(op in ("gate", "apply_manifest", "publish", "batch_preflight", "work_queue"), "未知操作")
         planning = op in ("batch_preflight", "work_queue")
-        scope_fields = {"work_order", "round_id"} if planning else set()
+        scoped = op == "batch_preflight" or (op == "work_queue" and bool({"work_order", "round_id"} & spec.keys()))
+        scope_fields = {"work_order", "round_id"} if scoped else set()
         if op == "batch_preflight":
             scope_fields.add("pages")
         require(spec.keys() & {"work_order", "round_id", "pages"} == scope_fields, "操作与工单范围字段不符")
         if planning:
             require(checks == [] and "patch" not in spec and not ({"files", "stories"} & spec.keys())
-                    and matches(spec["work_order"], ID) and matches(spec["round_id"], ID), "工单请求字段不合规")
-            receipt.update(operation=op, work_order=spec["work_order"], round_id=spec["round_id"])
+                    and (not scoped or matches(spec["work_order"], ID) and matches(spec["round_id"], ID)), "工单请求字段不合规")
+            receipt.update(operation=op, work_order=spec.get("work_order"), round_id=spec.get("round_id"))
         has_patch = "patch" in spec
         require((op != "gate" or not has_patch) and (op != "apply_manifest" or has_patch)
                 and ({"files", "stories"} & spec.keys()) == ({"files", "stories"} if op == "publish" else set()),
@@ -512,7 +519,7 @@ def job(root, tip, jid, file, local):
                 batch_preflight(work, tip, spec, receipt, local)
                 return receipt
             if op == "work_queue":
-                read_work_queue(work, spec["work_order"], spec["round_id"], receipt)
+                read_work_queue(work, spec.get("work_order"), spec.get("round_id"), receipt)
                 receipt["status"] = "passed"
                 return receipt
             required = []

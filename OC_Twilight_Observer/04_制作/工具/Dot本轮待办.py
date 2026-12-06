@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from 漫画提示词留档 import MANIFEST_PATH, repo_path, rows_from, signature, timestamp
-from 漫画生产清单 import ROOT, batch_gate, check_manifest, formal_reviews, work_order_read_stages
+from 漫画生产清单 import ROOT, batch_gate, check_manifest, formal_reviews, published_versions, work_order_read_stages
 
 
 def repository_file(root, name):
@@ -59,27 +59,16 @@ def page_ledger(image, budget, rows):
             "latest_terminal": last_terminal, "source": budget["request_fact_source"]}, round_calls
 
 
-def queue(data, root, work_order=None, round_id=None, local_facts=()):
+def validated_workflow(data):
     errors = check_manifest(data)
     if errors:
         raise ValueError("；".join(errors))
     workflow = data["schedule"]["dot"]["batch_workflow"]
-    handoff = data.get("github_scheduled_handoff") or {}
     orders = {o["work_order_id"]: o for o in workflow.get("incremental_work_orders", [])}
-    if work_order is None and handoff.get("handoff_id") in orders:
-        work_order = handoff["handoff_id"]
-    if work_order is not None and work_order not in orders:
-        raise ValueError("找不到指定的原工单")
-    order = orders.get(work_order, workflow)
-    waves = order.get("rounds", [])
-    wave = waves[-1] if waves else {}
-    rid = wave.get("round_id")
-    if round_id is not None and round_id != rid:
-        raise ValueError(f"指定轮次已过期或不属于该工单，登记的最新轮为 {rid}")
-    images = {image["image_id"]: image for image in data["images"]}
-    result = {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"], "work_order": work_order,
-              "round_id": rid, "pages": [], "independent": []}
+    return workflow, orders
 
+
+def ledger_reader(root, images, local_facts):
     @lru_cache(maxsize=None)
     def budget_ledger(name):
         budget = json.loads(repository_file(root, name).read_bytes())
@@ -89,22 +78,49 @@ def queue(data, root, work_order=None, round_id=None, local_facts=()):
             rows = list({signature(r): r for r in [*rows, *local_facts]}.values())
         return budget, rows
 
-    def ledger_for(image):
+    @lru_cache(maxsize=None)
+    def ledger_for(iid):
+        image = images[iid]
         try:
             return page_ledger(image, *budget_ledger(image.get("native_budget_source")))
         except (OSError, KeyError, TypeError, ValueError) as exc:
             return {"error": str(exc)}, []
 
+    return ledger_for
+
+
+def queue(data, root, work_order=None, round_id=None, local_facts=()):
+    workflow, orders = validated_workflow(data)
+    handoff = data.get("github_scheduled_handoff") or {}
+    if work_order is None and handoff.get("handoff_id") in orders:
+        work_order = handoff["handoff_id"]
+    if work_order is not None and work_order not in orders:
+        raise ValueError("找不到指定的原工单")
+    images = {image["image_id"]: image for image in data["images"]}
+    return scoped_queue(data, root, workflow, orders, images, ledger_reader(root, images, local_facts),
+                        work_order, round_id, handoff.get("existing_work_image_ids", []))
+
+
+def scoped_queue(data, root, workflow, orders, images, ledger_for, work_order, round_id=None, independent=()):
+    order = orders.get(work_order, workflow)
+    waves = order.get("rounds", [])
+    wave = waves[-1] if waves else {}
+    rid = wave.get("round_id")
+    if round_id is not None and round_id != rid:
+        raise ValueError(f"指定轮次已过期或不属于该工单，登记的最新轮为 {rid}")
+    result = {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"], "work_order": work_order,
+              "round_id": rid, "pages": [], "independent": []}
+
     def gate(step):
         return batch_gate(data, step, root=root, work_order=work_order)
 
     # 清单登记的其他原稿可独立对账；不借本工单批次排它们的调用或重开审核。
-    for iid in handoff.get("existing_work_image_ids", []):
+    for iid in independent:
         if iid in order.get("image_ids", wave.get("members", {})):
             continue
         image = images[iid]
         resume = image.get("scheduled_resume") or {}
-        ledger, _ = ledger_for(image)
+        ledger, _ = ledger_for(iid)
         action = "reconcile_existing_original"
         if ledger.get("error"):
             action = "reconcile_ledger"
@@ -148,7 +164,7 @@ def queue(data, root, work_order=None, round_id=None, local_facts=()):
     for iid in sorted(wave["members"].keys() | blocked.keys()):
         image = images[iid]
         member = wave["members"].get(iid, {})
-        ledger, calls = ledger_for(image)
+        ledger, calls = ledger_for(iid)
         row = {"image_id": iid, "batch_id": member.get("batch_id"), "round": member.get("round"), "ledger": ledger}
         result["pages"].append(row)
         bid, n = member.get("batch_id"), member.get("round")
@@ -209,16 +225,131 @@ def queue(data, root, work_order=None, round_id=None, local_facts=()):
     return result
 
 
+def ledger_wait(ledger):
+    if ledger.get("error"):
+        return {"action": "reconcile_ledger", "resume_when": "按原预算 ID 恢复完整账本并核对启动和终态"}
+    if ledger["inflight"]:
+        return {"action": "reconcile_inflight", "resume_when": "找到原请求对应的真实终态或取回原图并核对身份"}
+    return {}
+
+
+def planned_pages(scope, images, ledger_for):
+    for iid, blocker in scope.get("suggested_blocked", {}).items():
+        yield {"image_id": iid, "action": "blocked", "blocker": blocker, "ledger": ledger_for(iid)[0]}
+    for iid, member in scope.get("suggested_members", {}).items():
+        ledger, _ = ledger_for(iid)
+        row = {"image_id": iid, **(member or {}), "ledger": ledger, "next_action": images[iid].get("next_action")}
+        yield {**row, **(ledger_wait(ledger) or {
+            "action": "prepare_next_round" if member else "restore_page_evidence",
+            "resume_when": ("核对当版、跨页依赖与原裁决，通过原 plan 并冻结后继轮"
+                            if member else "核对原图、处置与真实批次后再登记轮次"),
+        })}
+
+
+def active_story_queue(story, owned, blocked, images, ledger_for, published):
+    rows = []
+    bases = story.get("base_image_ids", [])
+    final = story.get("final_4k_image_ids", [])
+    approved = sum(iid in published and images[iid].get("release_eligible") is True for iid in bases)
+    for iid in [*bases, *final]:
+        if iid in owned:
+            continue
+        image = images.get(iid)
+        if image is None:
+            rows.append({"image_id": iid, "action": "restore_page_evidence", "resume_when": "补齐正式页表及原图记录"})
+            continue
+        ledger, _ = ledger_for(iid)
+        result = ledger_wait(ledger)
+        if not result:
+            if iid in published and image.get("release_eligible") is True:
+                continue
+            if iid in blocked:
+                result = {"action": "blocked", "blocker": blocked[iid],
+                          "resume_when": blocked[iid].get("resume_when") or image.get("next_action")
+                          or "补齐登记的依赖及证据后重查所属工单"}
+            else:
+                latest = ledger["latest_terminal"]
+                candidate = image.get("work_order_candidate") or {}
+                handoff = image.get("latest_candidate_handoff") or {}
+                known_versions = {image.get("version"), candidate.get("version"), handoff.get("image_version")}
+                if latest.get("state") == "completed" and latest.get("image_version") not in known_versions:
+                    result = {"action": "reconcile_actual_call", "resume_when": "取回该终态的原件并登记当版身份"}
+                elif image.get("state") == "dot_review_passed_working_candidate":
+                    result = {"action": "check_base_publication", "resume_when": "核原图及正式审修证据，走原候选发布门禁"}
+                elif (image.get("presentation_iteration") or {}).get("status") == "pending":
+                    result = {"action": "resume_description", "resume_when": "符合原次日条件后提交真实描述迭代凭据"}
+                else:
+                    result = {"action": "restore_page_evidence", "resume_when": "将现有原图和处置与所属正式轮次核对"}
+        rows.append({"image_id": iid, "image_version": image.get("version"), "state": image.get("state"),
+                     "ledger": ledger, "next_action": image.get("next_action"), **result})
+    progress = {"story_id": story["story_id"], "page_count": story.get("page_count"),
+                "base_registered": len(bases), "base_approved_in_git": approved,
+                "registered_4k": len(final), "pending_pages": rows, "next_action": story.get("next_action")}
+    if approved and approved == story.get("page_count"):
+        progress["next_gate"] = {"gate": "final" if len(final) == approved else "4k", "story": story["story_id"]}
+    return progress
+
+
+def all_queues(data, root, local_facts=()):
+    workflow, orders = validated_workflow(data)
+    images = {image["image_id"]: image for image in data["images"]}
+    ledger_for = ledger_reader(root, images, local_facts)
+    scopes = []
+    for work_order in (None, *orders):
+        try:
+            scope = scoped_queue(data, root, workflow, orders, images, ledger_for, work_order)
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            rounds = orders.get(work_order, workflow).get("rounds", [])
+            wave = rounds[-1] if rounds else {}
+            pages = []
+            for iid in sorted(wave.get("members", {}).keys() | wave.get("blocked", {}).keys()):
+                ledger, _ = ledger_for(iid)
+                blocker = wave.get("blocked", {}).get(iid)
+                member = wave.get("members", {}).get(iid, {})
+                pages.append({"image_id": iid, **member, "ledger": ledger, **(ledger_wait(ledger) or {
+                    "action": "blocked" if blocker else "reconcile_scope_gate", "blocker": blocker,
+                    "resume_when": blocker.get("resume_when") if blocker else "补齐本工单门禁指出的证据后复查",
+                })})
+            scopes.append({"ok": False, "work_order": work_order, "round_id": wave.get("round_id"), "pages": pages,
+                           "error": str(exc), "resume_when": "本工单门禁证据有变化后复查"})
+            continue
+        if scope["stage"] == "plan":
+            scope["pages"] = list(planned_pages(scope, images, ledger_for))
+        if "next_gate" in scope:
+            errors, detail = batch_gate(data, "submit", root=root, work_order=work_order)
+            if errors:
+                scope.pop("next_gate")
+                scope["submit_blockers"] = errors
+            else:
+                scope["submit_image_ids"] = detail["submit_image_ids"]
+        for row in scope["pages"]:
+            if row["action"] == "blocked" and "resume_when" not in row:
+                row["resume_when"] = row["blocker"].get("resume_when")
+            elif "resume_when" not in row:
+                row.update({k: v for k, v in ledger_wait(row["ledger"]).items() if k == "resume_when"})
+        scopes.append(scope)
+    owned = {row["image_id"] for scope in scopes for row in scope["pages"]}
+    blocked = {row["image_id"]: row for row in workflow.get("blocked_images", [])}
+    published, _ = published_versions(images, root)
+    stories = [active_story_queue(story, owned, blocked, images, ledger_for, published) for story in data["stories"]
+               if story.get("cycle_id") == workflow["cycle_id"]]
+    return {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"],
+            "scopes": scopes, "active_stories": stories}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-order", help="增量工单 ID，默认沿用清单的现行交接")
     parser.add_argument("--round-id", help="预期的最新冻结轮，已换轮则报错")
+    parser.add_argument("--all", action="store_true", help="列出原活动批、全部原工单与全部活动故事")
     parser.add_argument("--local-facts", type=Path, action="append", default=[], help="合并本机尚未上传的真实调用事实 JSONL")
     args = parser.parse_args()
+    if args.all and (args.work_order or args.round_id):
+        parser.error("--all 不能与 --work-order 或 --round-id 同用")
     try:
         local = [row for path in args.local_facts for row in read_facts(path)]
         data = json.loads((ROOT / MANIFEST_PATH).read_bytes())
-        result = queue(data, ROOT, args.work_order, args.round_id, local)
+        result = all_queues(data, ROOT, local) if args.all else queue(data, ROOT, args.work_order, args.round_id, local)
     except (OSError, TypeError, ValueError, KeyError) as exc:
         result = {"ok": False, "send_authorized": False, "error": str(exc)}
     print(json.dumps(result, ensure_ascii=False, indent=2))

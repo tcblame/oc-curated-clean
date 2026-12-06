@@ -110,7 +110,7 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(self.process(), receipt)
         self.assertEqual(self.sha(worker.RUNTIME), previous)
 
-    def test_work_queue_reports_both_pages_through_local_worker(self):
+    def seed_work_queue(self):
         from test_Dot本轮待办 import WakeQueueTests
 
         fixture = WakeQueueTests()
@@ -121,6 +121,9 @@ class WorkerTests(unittest.TestCase):
             if path.is_file():
                 shutil.copyfile(path, self.root / path.name)
         self.manifest.write_bytes(self.encode(fixture.data))
+
+    def test_work_queue_reports_both_pages_through_local_worker(self):
+        self.seed_work_queue()
         spec = {**self.request([]), "operation": "work_queue", "work_order": "reader", "round_id": "reader-1"}
         self.submit(spec)
         receipt = self.process()
@@ -129,6 +132,27 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual([p["action"] for p in result["pages"]], ["full_review", "full_review"])
         self.assertFalse(result["send_authorized"])
         self.assertIsNone(receipt["production_commit"])
+
+    def test_unscoped_work_queue_reports_all_scopes_through_local_worker(self):
+        self.seed_work_queue()
+        self.submit({**self.request([]), "operation": "work_queue"})
+        receipt = self.process()
+        self.assertEqual(receipt["status"], "passed", receipt)
+        self.assertIsNone(receipt["production_commit"])
+        check = receipt["checks"][0]
+        self.assertEqual(check["exit_code"], 0)
+        result = check["result"]
+        self.assertFalse(result["send_authorized"])
+        main, order = result["scopes"]
+        self.assertEqual((main["work_order"], main["round_id"], main["ok"]), (None, "old-wave", False))
+        self.assertEqual((order["work_order"], order["round_id"]), ("reader", "reader-1"))
+        self.assertEqual([p["action"] for p in order["pages"]], ["full_review", "full_review"])
+
+    def test_work_queue_rejects_partial_scope(self):
+        self.submit({**self.request([]), "operation": "work_queue", "round_id": "reader-1"})
+        receipt = self.process()
+        self.assertEqual(receipt["status"], "failed")
+        self.assertIn("工单范围字段不符", receipt["error"])
 
     def test_new_phase_and_release_eligibility_cannot_reclassify_recorded_read(self):
         old = self.seed_history()

@@ -45,6 +45,40 @@ class WakeQueueTests(unittest.TestCase):
         self.assertEqual([p["action"] for p in plan["pages"]], ["reconcile_inflight", "full_review"])
         self.assertEqual(plan["pages"][0]["ledger"]["inflight"][0]["attempt"], 1)
 
+    def test_all_scopes_keeps_work_order_and_story_queue_after_global_gate_blocks(self):
+        workflow = self.data["schedule"]["dot"]["batch_workflow"]
+        story = self.data["stories"][0]
+        story["base_image_ids"].append("historical")
+        story["page_count"] += 1
+        historical = dict(self.gates.image, image_id="historical", next_action="取回旧请求终态")
+        historical["review_batch"] = {}
+        self.data["images"].append(historical)
+        workflow["planned_image_ids"].append("historical")
+        workflow["initial_generated_image_ids"].append("historical")
+        budget_path = self.root / "budget.json"
+        budget = json.loads(budget_path.read_bytes())
+        budget["images"]["historical"] = {**budget["images"]["page"], "budget_id": "historical"}
+        budget_path.write_text(json.dumps(budget))
+        call = {"budget_id": "historical", "attempt": 1, "target_id": "historical", "state": "started"}
+        plan = planner.all_queues(self.data, self.root, [call])
+        main, order = plan["scopes"]
+        self.assertFalse(main["ok"])
+        self.assertEqual(main["round_id"], "old-wave")
+        self.assertEqual([p["action"] for p in order["pages"]], ["full_review", "full_review"])
+        self.assertFalse(plan["send_authorized"])
+        [page] = plan["active_stories"][0]["pending_pages"]
+        self.assertEqual((page["image_id"], page["action"]), ("historical", "reconcile_inflight"))
+        self.assertEqual(page["ledger"]["inflight"][0]["attempt"], 1)
+        self.assertTrue(page["resume_when"])
+
+    def test_all_scopes_reports_follow_up_round_without_resending_inflight_page(self):
+        self.wave["closed_at"] = "2026-11-28T09:30:00+08:00"
+        start = {"budget_id": "page", "attempt": 1, "target_id": "page", "state": "started"}
+        scope = planner.all_queues(self.data, self.root, [start])["scopes"][1]
+        self.assertEqual(scope["stage"], "plan")
+        self.assertEqual([p["action"] for p in scope["pages"]], ["reconcile_inflight", "prepare_next_round"])
+        self.assertTrue(all(p["resume_when"] for p in scope["pages"]))
+
     def test_partial_formal_reads_reuse_and_do_not_finalize(self):
         for image in self.data["images"]:
             reads, fixes = self.records[image["image_id"]]
