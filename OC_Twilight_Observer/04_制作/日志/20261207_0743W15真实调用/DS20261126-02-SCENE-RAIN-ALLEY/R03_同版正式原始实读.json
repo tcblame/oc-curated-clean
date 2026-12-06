@@ -1,0 +1,77 @@
+{
+  "image_id": "DS20261126-02-SCENE-RAIN-ALLEY",
+  "target": {
+    "version": "v001",
+    "bytes": 3548119,
+    "sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
+    "git_blob": "df93a28d079afd220a74223e0d4c906ee4d19d64"
+  },
+  "target_opens": 1,
+  "opened_at": "2026-12-06T23:57:24.970Z",
+  "reviewed_at": "2026-12-06T23:57:38.387Z",
+  "tool_events": [
+    {
+      "tool": "tools.view_image+image()",
+      "started_at": "2026-12-06T23:57:24.595Z",
+      "completed_at": "2026-12-06T23:57:24.970Z",
+      "result": "full_image_emitted"
+    }
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "kb_hints": "none",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "无人物或装束。灰旧砖墙、冠幅伸到路心的掌裂叶和斑驳树干，足以认出这是一条梧桐巷。",
+    "anatomy_position": "无人体；左侧贴墙铺砖窄带由前景连续延伸到转弯，右侧是开敞的湿路、树池和行道树。两根立柱与顶梁界出远处入口，可见门洞后内路及后方住宅。",
+    "exact_text": "验收无需文字；从前景到入口及住宅未见可辨的街名、文字或标志。",
+    "balloons_reading": "是一张贯通的竖幅场景，不含分格、对话框、气泡或伞鞋包。左墙、路沿和曲线一起把视线导向远处门洞。",
+    "continuity_regression": "画内检查：浅灰旧砖墙、墙脚窄地与右侧湿路空间连续。树冠与开敞背景可见微斜的雨丝；左墙近景主要是檐缘零星滴水，右路有更多雨线与落点水纹；窄地虽湿，铺砖和抬高路缘均露出，未成积洪。"
+  },
+  "challenge_checks": [
+    {
+      "question": "墙脚是否只是不可走的边线？",
+      "location": "左下至弯道",
+      "observation": "多块完整深色铺砖落在墙脚与浅色路缘之间，沿墙连续延伸，尚有单人近墙走的宽度。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "能明确区分贴墙路径与右侧外露路面。"
+    },
+    {
+      "question": "远景是死胡同还是可辨的住宅入口？",
+      "location": "中心偏右的梁柱与住宅底部",
+      "observation": "梁柱围出开口，弯路进入其后，后方窗户、阳台和绿植支持小区语境，无招牌或文字。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "读者能定位巷子通向哪里。"
+    },
+    {
+      "question": "墙边雨是否与右路一样密，或湿路被误读成洪水？",
+      "location": "左侧檐口与右下车道路面",
+      "observation": "左近墙主要见零星檐滴，右侧开敞区与中央枝叶背景可见较密且略斜的雨线，右下散布水圈与反光；路缘、树池、砖缝轮廓清楚，没有淹没迹象。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "仍能读出左侧相对避雨，右侧淋雨，没有暴雨积洪叙事。"
+    },
+    {
+      "question": "檐滴或树叶是否可能读成带字叠层、人物或雨伞？",
+      "location": "顶部树冠与左檐、远处立柱两侧",
+      "observation": "顶端轮廓连续接回枝叶及屋檐；远处立柱与墙体延续，无人体、伞或任何图文叠加。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "画面保持无人、无字的纯场景参考。"
+    }
+  ],
+  "outcome": "pass"
+}
