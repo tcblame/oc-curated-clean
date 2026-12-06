@@ -1,0 +1,126 @@
+{
+  "image_id": "DS20261126-08-P10",
+  "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10:20261207A",
+  "batch_round_id": "READER-20261201-SEVEN-R30",
+  "round": 3,
+  "review_phase": "batch_rereview",
+  "image_version": "v014",
+  "image_sha256": "af17fe869e1d9cd6465173e4e109e88477a216f5a6d6aa6e518d38fec0a3c67e",
+  "opened_image": true,
+  "opened_at": "2026-12-06T17:56:22.957Z",
+  "reviewed_at": "2026-12-06T17:57:01.643Z",
+  "reviewer": "dot",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/dec07_0143_record_formal",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/dec07_0143_record_formal",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-08-P10/v014_formal_创建回执.json",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "identity_outfit": "未央黑发高马尾、金星、浅米针织；门外为灰紫短波波头、浅蓝上衣灰裤白鞋的朋友。",
+      "anatomy_position": "未央近侧手持咬过的包子，握机拇指明绘指甲和侧指缘，横压手机屏中段；朋友在花盆旁蹲着低头看自己的手机。",
+      "exact_text": "上条仅「昨天那段我听了」，无其后露字；下条「你先把嘴里的包子咽了再打字。」；群名「二人群」，状态时间08:42。",
+      "balloons_reading": "上条右端独立金星黑发头像；下条左端独立灰紫短发头像；上后下，均是屏内消息。",
+      "continuity_regression": "早餐和隔门花盆承接邻页；拇指截断的上句与G2展开内容同起首，设备边框与屏内关系清楚。"
+    },
+    {
+      "panel": 2,
+      "identity_outfit": "左侧未央后脑金星与黑发，屏内仍是双方各自原头像。",
+      "anatomy_position": "拇指已经落到手机下方边缘，手从侧、底托住同一玫瑰金手机，早餐虚化在上方。",
+      "exact_text": "上条三行「昨天那段我听了／三扁，真挺好，／你以后少端着点。」；下条两行「你先把嘴里的／包子咽了再打字。」。",
+      "balloons_reading": "完整上句在同一白消息块，右头像在块右、朋友后一句在下并以左头像归属。",
+      "continuity_regression": "群名、时间、手机与首段一致；遮挡解除后才获得错字与句尾。"
+    },
+    {
+      "panel": 3,
+      "identity_outfit": "未央闭眼笑，金星黑发马尾、米色针织身份一致；白尖领红领结与P09居家圆领不一致。",
+      "anatomy_position": "未央坐桌边两手拿离嘴的咬口包子，手机贴桌、玻璃边框可辨，同桌有包子与豆浆。",
+      "exact_text": "「生活感。」「滚。」；仍为「二人群」。",
+      "balloons_reading": "「生活感。」上、右侧金星黑发头像；「滚。」下、左侧灰紫短发头像，没有对白泡竞争。",
+      "continuity_regression": "手机从手上到桌上，后续两条为滚动后同一群。"
+    },
+    {
+      "panel": 4,
+      "identity_outfit": "未央仍为室内黑发星饰与米色袖；朋友在门外仍为灰紫短发、浅蓝上衣、灰裤白鞋。",
+      "anatomy_position": "未央左侧抬眼微笑，短发朋友右侧蹲姿托腮微笑，视线隔着门轨相接；盆稳在阳台。",
+      "exact_text": "无字，桌上手机黑屏，只有弱反光。",
+      "balloons_reading": "无任何消息框、对白泡或字幕；构图由室内抬眼到阳台回望。",
+      "continuity_regression": "室内木桌、豆浆和没吃完的包子延续，花盆与朋友仍位于门外。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "G1 第一条在起首之后有没有露字，是否只是人为断行，双方是否各有正确侧独立头像？",
+      "location": "G1 手机玻璃内两条消息",
+      "observation": "沿第一条下边缘和拇指外侧寻找续字，只见「昨天那段我听了」和右侧圆形头像，无逗号、三字或续句笔画。遮住消息的是有指甲、关节褶皱与投影的实体拇指，叠压白块，并非聊天框单独停在首行。右端头像为金星黑发未央，下条左端另有短紫发朋友头像。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "先只读开头再读朋友整句，不会在G1提前猜到错字，归属不混。"
+    },
+    {
+      "question": "G2 能否逐字确认三扁和咽了？",
+      "location": "G2 上条第二行与下条第二行",
+      "observation": "「三」后字为单一户形上部、下部册状竖格的「扁」，未见上下成对的羽形，非「扇」，后紧接逗号。下条「包子」后是左小口右包围中有大形笔画的「咽」，后字为「了」；换行不断句，两条均直接辨读。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "错字笑点及朋友包子回话均可直接读。"
+    },
+    {
+      "question": "G3 读序、G4 黑屏是否反向或残字？",
+      "location": "G3 后续两条、G4 收尾",
+      "observation": "G3 右上「生活感。」先于左下「滚。」；头像不互换。G4 黑玻璃无亮字，无气泡，室内外视线及盆、门轨清楚。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "吐槽先后明确，静默收尾成立。"
+    },
+    {
+      "question": "P09 与 P10 服装差别是否导致认错人？",
+      "location": "P09 未央领口 vs P10 G3/G4",
+      "observation": "P09 米色针织露浅圆领；P10 G3 露白尖领与红结，同一早餐本不必改领口，但发色、马尾、金星、外层针织、人物位置与晨间道具都支持同人。未央下装不在裁幅中，不能声称确认。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "建议统一居家领口，不妨碍身份或动作。"
+    }
+  ],
+  "issues": [],
+  "issue_ids": [],
+  "outcome": "pass",
+  "focus": "continuity_regression",
+  "input_manifest": {
+    "target": {
+      "version": "v014",
+      "sha256": "af17fe869e1d9cd6465173e4e109e88477a216f5a6d6aa6e518d38fec0a3c67e",
+      "git_blob": "36ed0d4ba5cafcffa653d25a90f3a0777f0670dc",
+      "bytes": 2345581,
+      "image_id": "DS20261126-08-P10"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-08-P10/v014_formal_原始实读.json",
+    "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-08-P10/v014_同版验收输入.json"
+  },
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-08-P10/v014_formal_审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0143原工单续修/DS20261126-08-P10/v014_formal_原始实读.json",
+  "prompt_issue_results": {
+    "DOT-1206-DS20261126-08-P10-G1-REVEAL": {
+      "location": "G1 手机玻璃内两条消息",
+      "observation": "沿第一条下边缘和拇指外侧寻找续字，只见「昨天那段我听了」和右侧圆形头像，无逗号、三字或续句笔画。遮住消息的是有指甲、关节褶皱与投影的实体拇指，叠压白块，并非聊天框单独停在首行。右端头像为金星黑发未央，下条左端另有短紫发朋友头像。",
+      "result": "resolved"
+    }
+  }
+}

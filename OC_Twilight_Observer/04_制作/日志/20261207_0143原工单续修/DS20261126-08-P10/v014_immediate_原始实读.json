@@ -1,0 +1,112 @@
+{
+  "opened_at": "2026-12-06T17:55:31.116Z",
+  "reviewed_at": "2026-12-06T17:56:03.178Z",
+  "open_tool_event": {
+    "tool": "view_image",
+    "target": "target.png",
+    "called_after_utc": "2026-12-06T17:55:31.116Z",
+    "returned_before_utc": "2026-12-06T17:55:31.402Z"
+  },
+  "input_identity": {
+    "version": "v014",
+    "sha256": "af17fe869e1d9cd6465173e4e109e88477a216f5a6d6aa6e518d38fec0a3c67e",
+    "git_blob": "36ed0d4ba5cafcffa653d25a90f3a0777f0670dc",
+    "bytes": 2345581
+  },
+  "input_verification": {
+    "method": "wc -c, sha256sum, git hash-object against acceptance.json",
+    "matches": {
+      "target.png": true,
+      "identity.png": true,
+      "neighbor.png": true
+    },
+    "reference_visibility": "identity rendered; neighbor tool called once but its displayed output was omitted by tool limit; not used as visual evidence"
+  },
+  "target_opens": 1,
+  "context": {
+    "history_inherited": true,
+    "memory_attached": true,
+    "previous_reviews_visible": true,
+    "kb_used": false
+  },
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": "G1",
+      "identity_outfit": "近景黑高马尾金星、浅米针织为未央；阳台灰紫短发、浅蓝上衣、灰长裤及浅色鞋为朋友；未央下装鞋袜不入镜。",
+      "anatomy_position": "近景人物一手举咬过的包子，另一只手从右侧跨屏握机；远处朋友在花盆旁蹲着低头看另一手机。",
+      "exact_text": "08:42／二人群／昨天那段我听了／你先把嘴里的｜包子咽了再打字。；未央首行后没有能辨认的正文。",
+      "balloons_reading": "无场景气泡；屏内右上黑发星饰头像及消息先读，左下短紫发头像及回复后读。",
+      "continuity_regression": "玫瑰金边框、底部接口、群标题、成对头像、早餐、玻璃门和花盆均给后格留锚。"
+    },
+    {
+      "panel": "G2",
+      "identity_outfit": "左缘黑发和部分金星露出；屏内头像仍是黑发金星及灰紫短发；本格衣装主体不可核。",
+      "anatomy_position": "指尖托住左下边，拇指贴下边框，文字区域空出；未见指穿玻璃。",
+      "exact_text": "08:42／二人群／昨天那段我听了｜三扁，真挺好，｜你以后少端着点。／你先把嘴里的｜包子咽了再打字。",
+      "balloons_reading": "右上同一消息块连读三行；左下保留朋友回复；无场景气泡，字不出屏。",
+      "continuity_regression": "同一玫瑰金壳和配对头像，同一起首及回复；包子豆浆在后景。"
+    },
+    {
+      "panel": "G3",
+      "identity_outfit": "未央高马尾金星和浅米针织，与 G1 一致；白尖领加红蝴蝶结清楚可见；朋友仅头像。",
+      "anatomy_position": "未央双手拿咬过的包子离嘴，手机平放桌面前景；桌上包子与豆浆可见。",
+      "exact_text": "08:42／二人群／生 活 感 。／滚。；首句字间宽，美术空距，不是额外字符。",
+      "balloons_reading": "右上星饰头像是未央的生活感，左下短发头像是朋友的滚；无场景气泡。",
+      "continuity_regression": "仍为同群同手机且向下显示新消息；早餐配件保留。"
+    },
+    {
+      "panel": "G4",
+      "identity_outfit": "未央黑发高马尾星饰浅米针织白衣领；朋友灰紫短发、浅蓝上装灰裤及白灰系带鞋；未央鞋裤不见。",
+      "anatomy_position": "未央近桌托腮，朋友在门外蹲着托腮；面对面相视；花盆立于朋友侧，门轨明确。",
+      "exact_text": "无可读字；手机玻璃暗。",
+      "balloons_reading": "无气泡、无屏内对话，以表情作结。",
+      "continuity_regression": "早餐仍未吃完，包子和豆浆、同色手机、门轨及紫花盆支持同地同时间。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "tracked_issue_id": "DOT-1206-DS20261126-08-P10-G1-REVEAL",
+      "question": "完整首行之后有没有露出清楚后文？拇指遮挡是否物理可信？",
+      "location": "G1 屏内右上消息和握机手",
+      "observation": "可逐字识别『昨天那段我听了』；下面是从右侧握机手伸来的实体拇指，经屏面斜跨在该行后侧，左端见指甲，遮挡带位于开头和下方回复之间；没有辨认出『三扁』或其他后文字形；下方『你先把嘴里的包子咽了再打字。』确实可读。镜头透视使拇指显大，但可读首行与回文在遮挡带两侧，并未透过皮肤；没有额外清晰的后文字。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "读者只能先读开头和朋友的回复；错字到 G2 才揭开。"
+    },
+    {
+      "question": "错字和回信的关键字是不是别字？",
+      "location": "G2 屏幕",
+      "observation": "我读到『三扁，』，第二字下部是扁字的内部结构，未见足以读成扇的羽结构；『包子咽了再打字。』咽的口旁与右边因形可辨，紧接了。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "错字包袱和吞包子回信都成立。"
+    },
+    {
+      "question": "衣装是否严格符合次日早晨？",
+      "location": "G3 衣领；G4 袖子与领口",
+      "observation": "米色针织符合家庭主色，但 G3 白尖领红蝴蝶结明显，和身份三视图校服搭配相似，并非卡上写出的居家针织搭法；没有未央下半身证据，也因邻图输出被截而不能断言跨页具体改动。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "视觉偏校服；没有造成角色混淆、早餐时序或关键消息理解障碍。"
+    },
+    {
+      "question": "两人和两部手机是否串位，收尾有无文字残留？",
+      "location": "G1—G4",
+      "observation": "G1 桌内未央持屏框大机，阳台朋友持独立小机；G1—G3 头像边保持，G3 两条回复同屏，G4 只见前景暗屏、早餐、玻璃门与朋友侧花盆。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "发送者归属及最后静默对看明确。"
+    }
+  ],
+  "outcome": "pass"
+}
