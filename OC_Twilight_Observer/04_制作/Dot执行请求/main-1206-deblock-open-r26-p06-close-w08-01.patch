@@ -1,0 +1,198 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index ff400d9c81c1dab4f64442f4e73ce02081dcc196..242642080c9009a9a354c80af383074cd59b59f4 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -638,7 +638,7 @@
+           }
+         ],
+         "policy_confirmed_at": "2026-11-27T14:51:38+08:00",
+-        "next_action": "原W08按P07 v019与P08 v016的既有断点续接。七个通读返修图位按增量工单 READER-20261201-SEVEN 并行推进，原全批已完成页保持原状。",
++        "next_action": "W08 的真实审修保留原结论，本轮正式提交检查无可发布图；回读原全局后继轮。七页 R26 优先对三个冻结成员做新独立全图审核。洗衣 P06 独立工单完成当版阅读后，回到 P05 v029 核验跨页取果。",
+         "plan_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/十篇初稿计划.json",
+         "reused_references": [
+           {
+@@ -3626,7 +3626,8 @@
+             "scope_note": "用户2026-12-01只重新打开P07/P08；其余72个已发布页不进入due，17个非页参考保留原有阻塞。W07已真实闭轮，本轮不是recovery，不改旧轮。",
+             "opened_at_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_Dot来源与审核复核/Dot恢复交接.json",
+             "source_prior_closed_round": "WEIYANG-20261126-W07",
+-            "state": "awaiting_actual_dot_review"
++            "state": "awaiting_actual_dot_review",
++            "closed_at": "2026-12-06T04:25:36Z"
+           }
+         ],
+         "incremental_work_orders": [
+@@ -4609,6 +4610,66 @@
+                   }
+                 },
+                 "closed_at": "2026-12-05T17:25:51.332Z"
++              },
++              {
++                "round_id": "READER-20261201-SEVEN-R26",
++                "opened_at": "2026-12-06T04:24:02Z",
++                "members": {
++                  "DS20261126-06-P08": {
++                    "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
++                    "round": 6,
++                    "image_version": "v010",
++                    "image_sha256": "0847428a901e59c663171e3cac7203db74e817052a654fac573845bd6df777c9",
++                    "fresh_review_required": true,
++                    "supersedes_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-06-P08/第06轮_v010_正式独立复审.json"
++                  },
++                  "DS20261126-10-P03": {
++                    "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
++                    "round": 6,
++                    "image_version": "v010",
++                    "image_sha256": "f6b7c56d948713dcaf51fed616e9b7b486496d3d424e28d64fb0a3f2592e787a",
++                    "fresh_review_required": true,
++                    "supersedes_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-10-P03/第06轮_v010_正式独立复审.json"
++                  },
++                  "DS20261126-08-P10": {
++                    "batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
++                    "round": 6,
++                    "image_version": "v009",
++                    "image_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
++                    "fresh_review_required": true
++                  }
++                },
++                "blocked": {
++                  "DS20261126-05-P05": {
++                    "reason": "P05 v029 已修字，橘子来源须等待洗衣 P06 第2格当版取果画面实读。保留现候选与三次既有结论。",
++                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_0143洗衣跨页承接/跨页果袋_独立于P05修字.json",
++                    "resume_when": "P06 合法原图位完成当版真实处理与独立审核后，跨页核对橘子来源并接续 P05。",
++                    "blocked_at": "2026-12-06T04:24:02Z"
++                  }
++                }
++              }
++            ]
++          },
++          {
++            "work_order_id": "READER-20261206-LAUNDRY-P06",
++            "cycle_id": "WEIYANG-20261126",
++            "source_record": "OC_Twilight_Observer/04_制作/日志/20261206_0643洗衣跨页准备/P06正式返修工单.json",
++            "parent_round_id": "WEIYANG-20261126-W08",
++            "image_ids": [
++              "DS20261126-05-P06"
++            ],
++            "rounds": [
++              {
++                "round_id": "READER-20261206-LAUNDRY-P06-R01",
++                "opened_at": "2026-12-06T04:22:39Z",
++                "members": {
++                  "DS20261126-05-P06": {
++                    "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06",
++                    "round": 1,
++                    "image_version": "v011",
++                    "image_sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e"
++                  }
++                }
+               }
+             ]
+           }
+@@ -152008,7 +152069,7 @@
+           "addressed_issue_ids": []
+         }
+       ],
+-      "next_action": "保持已入库当版；本轮阅读重审通过，4K未启动，不按旧问题重新返修。",
++      "next_action": "同一展示方案累计两次实际返修，原预算已用 11/20。单页正式工单先冻结 v011 实读，再按证据预检 G2 取橘；P05 的第30次不用于代修。",
+       "budget_id": "DS20261126-05-P06",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
+       "budget_scope": "image",
+@@ -152027,27 +152088,30 @@
+         "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/05_洗衣机还剩七分钟/P06_统一初审_R01_原始报告.json"
+       },
+       "review_batch": {
+-        "batch_id": "DS20261126-05-P06-PRESENTATION-20261130A",
++        "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06",
+         "presentation_id": "DS20261126-05-P06-PRESENTATION-20261130A",
+         "image_id": "DS20261126-05-P06",
+         "budget_id": "DS20261126-05-P06",
+         "execution_mode": "batch_review_repair",
+-        "status": "completed",
++        "status": "pending_review",
+         "presentation_status": "active",
+         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/次日阅读影响定向描述.json",
+         "description_source_blob": "55cb34df5b80b26101a31dcabc299f7646aaa74ac1e793a46a800d853314436a",
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/次日阅读影响定向描述.json",
+         "policy_version": "reader-impact-v1",
+-        "start_image_version": "v009",
+-        "start_image_sha256": "98dcf12a67b404a47e678f5d7fb64daa1b7168bd657f44667a49aea1888d4f8c",
++        "start_image_version": "v011",
++        "start_image_sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+         "starting_version": "v009",
+         "starting_sha256": "98dcf12a67b404a47e678f5d7fb64daa1b7168bd657f44667a49aea1888d4f8c",
+         "current_version": "v011",
+         "current_sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+         "image_version": "v011",
+         "image_sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
+-        "current_round": 5,
+-        "completed_at": "2026-11-30T09:51:23.331252+00:00"
++        "current_round": 1,
++        "work_order_id": "READER-20261206-LAUNDRY-P06",
++        "prior_actual_generation_rounds_in_same_presentation": 2,
++        "maximum_total_actual_generation_rounds": 5,
++        "opened_at": "2026-12-06T04:22:39Z"
+       },
+       "legacy_review_evidence_history": [
+         {
+@@ -152241,6 +152305,29 @@
+           "current_round": 1,
+           "image_version": "v002",
+           "image_sha256": "b9fcd451a754571017a8ce992ef82565bbda480081a1daaf1885dbd8cbacb57b"
++        },
++        {
++          "batch_id": "DS20261126-05-P06-PRESENTATION-20261130A",
++          "presentation_id": "DS20261126-05-P06-PRESENTATION-20261130A",
++          "image_id": "DS20261126-05-P06",
++          "budget_id": "DS20261126-05-P06",
++          "execution_mode": "batch_review_repair",
++          "status": "completed",
++          "presentation_status": "active",
++          "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/次日阅读影响定向描述.json",
++          "description_source_blob": "55cb34df5b80b26101a31dcabc299f7646aaa74ac1e793a46a800d853314436a",
++          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/两处硬伤定向编辑/DS20261126-05-P06/次日阅读影响定向描述.json",
++          "policy_version": "reader-impact-v1",
++          "start_image_version": "v009",
++          "start_image_sha256": "98dcf12a67b404a47e678f5d7fb64daa1b7168bd657f44667a49aea1888d4f8c",
++          "starting_version": "v009",
++          "starting_sha256": "98dcf12a67b404a47e678f5d7fb64daa1b7168bd657f44667a49aea1888d4f8c",
++          "current_version": "v011",
++          "current_sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
++          "image_version": "v011",
++          "image_sha256": "4036c306c65d3c71a65c1ce6f6ce4774abae08f2e52b73d2edbaf4cf41a33b1e",
++          "current_round": 5,
++          "completed_at": "2026-11-30T09:51:23.331252+00:00"
+         }
+       ],
+       "presentation_iteration": {
+@@ -202554,7 +202641,7 @@
+       "kind": "comic",
+       "version": "v009",
+       "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/AI同意/P10_v009_阅读审核.png",
+-      "state": "dot_review_passed_committed",
++      "state": "main_review_rework_pending_dot",
+       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
+       "dot_reviews": [
+         {
+@@ -205127,11 +205214,11 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R05/DS20261126-08-P10/第05轮_保留同版不返修.json"
+         }
+       ],
+-      "next_action": "G2正文「三扇」不是规定的「三扁」，关键笑点不合；G3早餐针织层内新增白翻领及红领结。保留当前基础页及旧审核，待合法承接修正。",
++      "next_action": "v009 第2格词语和第3格衣领有真实后置硬伤。R26 先做同版新完整实读，再通过原图位正式预检方可第10次返修。",
+       "budget_id": "DS20261126-08-P10",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用预算.json",
+       "budget_scope": "image",
+-      "release_eligible": true,
++      "release_eligible": false,
+       "width": 1024,
+       "height": 1536,
+       "identity": {
+@@ -205734,7 +205821,7 @@
+         "budget_id": "DS20261126-08-P10",
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+-        "status": "completed",
++        "status": "pending_dot_review",
+         "presentation_status": "active",
+         "start_image_version": "v007",
+         "start_image_sha256": "3dc56302db5c7f1609105dad1357863c1d69645b31e1da1434ebfcb4b2fd3308",
