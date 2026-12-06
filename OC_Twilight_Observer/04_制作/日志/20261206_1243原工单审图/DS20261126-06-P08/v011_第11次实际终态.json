@@ -1,0 +1,99 @@
+{
+  "preflight_job": "main-1206-refresh-seven-r26-after-p06-01",
+  "result": {
+    "task_id": "DS20261126-06",
+    "target_id": "DS20261126-06-P08",
+    "budget_id": "DS20261126-06-P08",
+    "target_kind": "base_page",
+    "tool": "OpenAI built-in imagegen",
+    "route": "MODEL_FULL_PAGE",
+    "policy_version": "reader-impact-v1",
+    "execution": "batch_review_repair",
+    "prompt_use": "repair",
+    "attempt": 11,
+    "image_version": "v011",
+    "source_description": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json#git-blob:0d76d48c8335629078376419c8864ea4fed5abc4;page=8",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-06-P08/拟发全文_未发送.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-06-P08/拟发全文_未发送.txt",
+    "prompt_sha256": "96947b6e06c0ea06aedd3ab207f516f8194fd0b57dce28b8472f8709d32ecc16",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "identity-reference",
+        "purpose": "未央身份与比例",
+        "do_not_inherit": "白底、三视图排版、参考服装"
+      },
+      {
+        "index": 2,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/制作素材/20261201_通读返修/工作原图_待续审/DS20261126-06-P08_v010_模型原图.png",
+        "git_blob": "b9951858b65c89e09a4d17dc178daa3baf285e4e",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "edit-target",
+        "purpose": "唯一完整编辑底图",
+        "do_not_inherit": "仅不继承报告中明确指定的这一处像素错误"
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P02_v011_阅读审核.png",
+        "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "continuity-reference",
+        "purpose": "P02 v011 的卡与右页版面",
+        "do_not_inherit": "其他页分格、对白、机位、整体姿态"
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-06-P08/独立审核绑定_v2.json",
+    "review_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08",
+    "batch_round_id": "READER-20261201-SEVEN-R26",
+    "review_round": 6,
+    "dependencies_repairing": [],
+    "scope_note": "以两页物件图像的可观察特征替代泛泛日期要求，不把卡贴在黑洞图上。纸面保留唯一手写「好看。」和小勾，无气泡；另三格的两包、朋友持书及台词保持。",
+    "prompt_change": {
+      "input_version": "v010",
+      "input_sha256": "0847428a901e59c663171e3cac7203db74e817052a654fac573845bd6df777c9",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R03/DS20261126-06-P08/v010_拟发全文_未发送.txt",
+      "previous_prompt_sha256": "7bd3465fe000c6b61c25d27d1656c937da739c90980df0d3e5906c3cc0ce033f",
+      "edits": [
+        {
+          "issue_id": "DOT-1206-DS20261126-06-P08-SAME-CARD",
+          "before": "左下，沿底图翻开书的近景，把小字和卡放在同一视野。暖色窄框和馆门外的光交代这是早先的一眼，只见未央的米白袖口托着书。平摊的黑洞章节纸面平整，旁边夹着独立的奶白硬借书卡，卡边从书页间探出，可以看到旧日期戳、卡片自身正面右下角的一条斜折痕和翻起的小三角，约指甲盖大。用纸厚、外缘和投影让卡与下方平整的薄书页分开。章节标题下歪歪的铅笔线旁有个小勾，旁边用细灰铅笔在书页上手写「好看。」一次，字比印刷标题明显小，近景中仍可直接读清，笔画和圆句号随纸面透视。移去底图中重复放大这句的白泡及其引线；整格是安静的纸面，页边笔记没有发声者，也没有旁白框。",
+          "after": "只修第三格的借书卡与黑洞章节实物：重现图3的蓝格、红圆旧戳和从页顶夹入的方式，卡自身独立右下折角保留；右边章名在上，大幅黑洞图在章名下、正文在图下。",
+          "reason": "只修第三格的借书卡与黑洞章节实物：重现图3的蓝格、红圆旧戳和从页顶夹入的方式，卡自身独立右下折角保留；右边章名在上，大幅黑洞图在章名下、正文在图下。",
+          "changed_approach": "以两页物件图像的可观察特征替代泛泛日期要求，不把卡贴在黑洞图上。纸面保留唯一手写「好看。」和小勾，无气泡；另三格的两包、朋友持书及台词保持。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261201-SEVEN",
+    "state": "completed",
+    "started_at": "2026-12-06T05:42:32.336Z",
+    "completed_at": "2026-12-06T05:43:19.070Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-06-P08/v011_第11次实际终态.json",
+    "output_path_or_error": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/制作素材/20261206_R26返修/工作原图_待续审/DS20261126-06-P08_v011_模型原图.png",
+    "sha256": "02992851e4b831f01a80dffc1c55e44afcc05589b897637f4ee705b8d45a3c3f",
+    "git_blob": "027c05aea4f619c0a1e17d3c5ebd806381b38621",
+    "bytes": 2391247,
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "actual_native_tool": {
+    "tool": "image_gen.imagegen",
+    "invoked_at": "2026-12-06T05:42:40.815Z",
+    "returned_at": "2026-12-06T05:43:19.070Z",
+    "start_commit": "f5919da19e1869feca495f1e9e2216ab277434fb",
+    "actual_ordered_reference_roles": [
+      "approved_identity",
+      "sole_edit_target",
+      "continuity_reference"
+    ],
+    "receipt_id": "exec-605e043a-6023-49ab-b145-f784a8998183.png",
+    "result_has_image": true,
+    "error": null
+  },
+  "released": false
+}

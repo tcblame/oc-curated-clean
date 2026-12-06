@@ -1,0 +1,99 @@
+{
+  "preflight_job": "main-1206-refresh-seven-r26-after-p06-01",
+  "result": {
+    "task_id": "DS20261126-08",
+    "target_id": "DS20261126-08-P10",
+    "budget_id": "DS20261126-08-P10",
+    "target_kind": "base_page",
+    "tool": "OpenAI built-in imagegen",
+    "route": "MODEL_FULL_PAGE",
+    "policy_version": "reader-impact-v1",
+    "execution": "batch_review_repair",
+    "prompt_use": "repair",
+    "attempt": 10,
+    "image_version": "v010",
+    "source_description": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json#git-blob:21aa0f1f486ed013b4346db64ebe601b9520b9b8;page=10",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-08-P10/拟发全文_未发送.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-08-P10/拟发全文_未发送.txt",
+    "prompt_sha256": "ce976637bcaf3db784589937f3597c82f6b86738181e974fd8a0551a8158446f",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "identity-reference",
+        "purpose": "未央身份与比例",
+        "do_not_inherit": "白底、三视图排版、参考服装"
+      },
+      {
+        "index": 2,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/AI同意/P10_v009_阅读审核.png",
+        "git_blob": "8ca50a7476a21639c83567b97d10e9af885d2a67",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "edit-target",
+        "purpose": "唯一完整编辑底图",
+        "do_not_inherit": "仅不继承报告中明确指定的这一处像素错误"
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/在制/P09/P09_v005.png",
+        "git_blob": "306b2632d20c32be78149caa94798136cbd2db88",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "continuity-reference",
+        "purpose": "P09 v005 的房间和早餐状态，仅作一致性对照",
+        "do_not_inherit": "其他页分格、对白、机位、整体姿态"
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-08-P10/独立审核绑定_v2.json",
+    "review_batch_id": "READER-20261201-SEVEN:DS20261126-08-P10",
+    "batch_round_id": "READER-20261201-SEVEN-R26",
+    "review_round": 6,
+    "dependencies_repairing": [],
+    "scope_note": "将修复范围锁在一个字位，整条消息仍然同一右栏一泡「昨天那段我听了三扁，真挺好，你以后少端着点。」。不重画玻璃门、手指或其余对白；衣领差异记录为非阻断，不扩大改图。",
+    "prompt_change": {
+      "input_version": "v009",
+      "input_sha256": "7c023e385d5a9e01df8d811ee192b636b930b9c7a8d13ab0c51c3d5056d5bd27",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/READER-20261201-SEVEN-R02/DS20261126-08-P10/v009_拟发全文_未发送.txt",
+      "previous_prompt_sha256": "4c2fa3a6c9ae8c652725f5b60d180db1ef3ba87e511ae240aae102c6fa3040f0",
+      "edits": [
+        {
+          "issue_id": "DOT-1204-DS20261126-08-P10-EXACT-01",
+          "before": "右上。未央把拇指移开，俯拍同一部手机的边框与她握住边缘的手，读者跟她一同看清刚才发出去的整条右栏消息。错字落在夸奖中间，她这才发现自己打错。同一条右栏原消息可按屏宽换行，整条相接显示「昨天那段我听了三扁，真挺好，你以后少端着点。」。三扁保留扁字。",
+          "after": "只修G2手机右列消息的这一枚字，擦净「扇」整字旧轮廓，重写印刷「扁」，上为户形、下为扁的内框，不出现「羽」两块。只呈现「三扁」，不要把字形说明印上屏。",
+          "reason": "只修G2手机右列消息的这一枚字，擦净「扇」整字旧轮廓，重写印刷「扁」，上为户形、下为扁的内框，不出现「羽」两块。只呈现「三扁」，不要把字形说明印上屏。",
+          "changed_approach": "将修复范围锁在一个字位，整条消息仍然同一右栏一泡「昨天那段我听了三扁，真挺好，你以后少端着点。」。不重画玻璃门、手指或其余对白；衣领差异记录为非阻断，不扩大改图。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261201-SEVEN",
+    "state": "completed",
+    "started_at": "2026-12-06T05:43:20.248Z",
+    "completed_at": "2026-12-06T05:44:04.094Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-08-P10/v010_第10次实际终态.json",
+    "output_path_or_error": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/制作素材/20261206_R26返修/工作原图_待续审/DS20261126-08-P10_v010_模型原图.png",
+    "sha256": "9cbd55cc7b482c56a27ac22bc8aa2f3a9dfab118a6b33d1d46cad991716fa9bf",
+    "git_blob": "871cc79277a3ab980b814548a5b145b4ef3e51dc",
+    "bytes": 2404554,
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "actual_native_tool": {
+    "tool": "image_gen.imagegen",
+    "invoked_at": "2026-12-06T05:43:28.410Z",
+    "returned_at": "2026-12-06T05:44:04.094Z",
+    "start_commit": "544f671074b15f4ccff32f9a46026cc46eb617af",
+    "actual_ordered_reference_roles": [
+      "approved_identity",
+      "sole_edit_target",
+      "continuity_reference"
+    ],
+    "receipt_id": "exec-59cf2c63-beea-4620-81b8-a6d60c545454.png",
+    "result_has_image": true,
+    "error": null
+  },
+  "released": false
+}
