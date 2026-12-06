@@ -1,0 +1,86 @@
+{
+  "preflight_job": "1207-0443-map-r38-preflight-01",
+  "result": {
+    "task_id": "DS20261126-10",
+    "target_id": "DS20261126-10-P03",
+    "budget_id": "DS20261126-10-P03",
+    "target_kind": "base_page",
+    "tool": "OpenAI built-in imagegen",
+    "route": "MODEL_FULL_PAGE",
+    "policy_version": "reader-impact-v1",
+    "execution": "batch_review_repair",
+    "prompt_use": "repair",
+    "attempt": 15,
+    "image_version": "v015",
+    "source_description": "OC_Twilight_Observer/04_制作/日志/20261207_0043次日展示方案接续/DS20261126-10-P03_次日分镜描述.json#git-blob:380c0e469275885d4402fab18a24538ce56320d2",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_拟发全文_未发送.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_拟发全文_未发送.txt",
+    "prompt_sha256": "31523812e306755bb3e90dd60ac31eafbba73cceb9c135728acc0e7d4eb0c48c",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "identity-reference",
+        "purpose": "未央身份与比例",
+        "do_not_inherit": "白底、三视图排版、参考服装"
+      },
+      {
+        "index": 2,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261207_0343原工单/工作原图_待续审/DS20261126-10-P03_v014_模型原图.png",
+        "git_blob": "3e28933eb7a4c5c9701421e30ff031ca6bdf2090",
+        "source_commit": "9754a514657567127797890e74aa0c0a71771403",
+        "role": "edit-target",
+        "purpose": "v014唯一整页编辑对象，保存前3格、8级台阶、人物与三箱关系",
+        "do_not_inherit": "本轮实读明确列出的局部问题；其他区域保持原图"
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0343地图合法接续/DS20261126-10-P03/v014_formal_审核绑定.json",
+    "review_batch_id": "READER-20261201-SEVEN:DS20261126-10-P03:20261207A",
+    "batch_round_id": "READER-20261201-SEVEN-R38",
+    "review_round": 3,
+    "dependencies_repairing": [],
+    "scope_note": "只改P03 G4机位、侧脸与三层泡位，保P03 G2八级以及全页原文、前3格、三箱两趟，不改P04也不谎称同梯疑点已解。",
+    "prompt_change": {
+      "input_version": "v014",
+      "input_sha256": "22bed3c584dc4e794c634c33237cd2f7b17d33b40953a0441d0663df3eb8e6c7",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261207_0343地图合法接续/DS20261126-10-P03/v014_拟发全文_未发送.txt",
+      "previous_prompt_sha256": "fc67d6ccd9adac12f78cd335c3f2558a951bffaf68ea19bbe0f0d2a6409896d7",
+      "edits": [
+        {
+          "issue_id": "DOT-1207-DS20261126-10-P03-v014-01",
+          "before": "保留她的现有发型、姿势和手机，镜头不挪。重排两只属于未央的白泡来缩短尾巴，而不是像旧稿从高空拖三四百像素的细线。",
+          "after": "漫画局部原生编辑，输出完整四格页。图1只锁未央身份（黑色束状下垂高马尾、金星、脸和身体比例）；不继承白底、参考服装或三视图版式。图2是唯一底图：本篇P03 v014。保留图2前3格原画和全部文字、现有格线与顺序、同样衣装、车与箱。右上格完整梯从下方平地到上方平地仍是相同八级；不要为对齐任何别页增加台阶。禁止更改第1、2、3格，禁止重做相邻页。\n\n只重构右下第4格的视线、脸和气泡动线。旧机位把右侧人物的脸挤到边外，不再沿旧画面贴泡。仍在同一个巷底、楼梯左侧和绿棚在后方同一位置，但右下格采用稍偏正向的两人三分之二侧脸中景，让右侧的未央和左侧的灰紫短发女孩在肩高处都露出清楚可见的鼻尖、面颊、嘴角和下巴。未央仍穿浅色上衣，左手或原有自然握姿竖握原手机，手机摄像头仍对楼梯，读者可见手机内取景是楼梯；未央只略转面颊看朋友，不转手机、不改变站位。把她的脸向画格内侧留出空间，金星和马尾一眼可认。左侧短发朋友仍扶住同一载货推车，视线接向未央。完整画出已到巷底的车里三只不同大小纸箱，保留绿棚、地面关系、光色和同一场景，手机和箱不可被泡盖住。\n\n先建立三个互不并排的白泡层级，然后画短尾。传统中文横排气泡：顶部偏右、全格唯一最高泡是未央的「我要给导航打差评。」；第二层偏左，整体在第一泡下边，唯一一句「有用吗？」归短发朋友；第三层偏右，整体低于第二泡，唯一一句「没用，解气。」归未央。让三泡高低明显相错，顶部左侧宁可留白，不要在左上放问句。每泡各一条短泡尾；首泡尾与末泡尾分别从右侧空白贴近同一张未央可见面颊，问句尾落到短发朋友嘴角邻域。用清楚的泡体与面颊间的空白连接，不穿过头发或手机、不交叉、不指向箱子或路面。可以调整两脸在格内的高度、泡体的宽度以实现可读动线，不改对白字形、原文标点和说话人，禁止添加小字、新标记或边框外注解。读者第一眼必须按“打差评→有用吗→没用，解气”的次序，并由尾部自然辨出右→左→右。其它全部保持图2。",
+          "reason": "三句逐字正确。最高也是最左的『有用吗？』会先读，虽尖落在短发头的上左缘，归属仍清楚。『我要给导航打差评。』尖指近景黑发上外缘而非脸；『没用，解气。』尖终在黑发左外缘、贴近发丝与手机顶部的区域，也不到嘴脸。右两句可推知未央说，但不能用推知替代尾尖验收。",
+          "changed_approach": "不是沿旧后侧近景贴泡，而是先改G4机位为正侧中景、让两人脸均进入画框，再以右高/左中/右低三条独立读层排字，尾尖短接真侧脸。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261201-SEVEN",
+    "state": "completed",
+    "started_at": "2026-12-06T20:54:37.200Z",
+    "completed_at": "2026-12-06T20:56:17.028Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261207_0443地图续修/DS20261126-10-P03/v015_第15次实际终态.json",
+    "output_path_or_error": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261207_0443原工单/工作原图_待续审/DS20261126-10-P03_v015_模型原图.png",
+    "sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+    "git_blob": "91080574cf4c6fbb5e55ff4fdb0ed209bb07b0c6",
+    "bytes": 2550139,
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "actual_native_tool": {
+    "tool": "image_gen.imagegen",
+    "started_at": "2026-12-06T20:54:37.200Z",
+    "returned_at": "2026-12-06T20:56:17.028Z",
+    "output_basename": "exec-bfd14635-10e9-4824-8d7f-dbf96b46b31c.png",
+    "result_has_image": true,
+    "model_returned_data_uri": true,
+    "output_hint_present": true,
+    "error": null
+  },
+  "released": false
+}
