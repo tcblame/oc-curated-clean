@@ -1,0 +1,74 @@
+{
+  "task_id": "DS20261126-10",
+  "target_id": "DS20261126-10-P03",
+  "budget_id": "DS20261126-10-P03",
+  "target_kind": "base_page",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "policy_version": "reader-impact-v1",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 12,
+  "image_version": "v012",
+  "source_description": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json#git-blob:e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0;page=3",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1443七页工单续接/DS20261126-10-P03/v012_拟发全文_未发送.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1443七页工单续接/DS20261126-10-P03/v012_拟发全文_未发送.txt",
+  "prompt_sha256": "c23de154b4f8803f133b1a5d2be6fb38685d1d7488c02929c164cfa209c2ff3d",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+      "role": "identity-reference",
+      "purpose": "未央身份与比例",
+      "do_not_inherit": "白底、三视图排版、参考服装"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261206_R26返修/工作原图_待续审/DS20261126-10-P03_v011_模型原图.png",
+      "git_blob": "fb2968968d090d85686a9f5a46aa993e99c7e9ef",
+      "source_commit": "0303f575bac5aae5c57b2b30ebe2b5f00128f3f2",
+      "role": "edit-target",
+      "purpose": "唯一完整编辑底图",
+      "do_not_inherit": "七次升高由六个中间踏面和终点高平台构成；只有一段，G2可数完、G3不加级。"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P04_v009_阅读审核.png",
+      "git_blob": "dcca675fe61fd5ca1a54527392f21cec5ede2b56",
+      "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+      "role": "continuity-reference",
+      "purpose": "P04 v009 下端平巷门、绿棚位置",
+      "do_not_inherit": "其他页分格、对白、机位、整体姿态"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-10-P03/正式复审_审核绑定.json",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-10-P03",
+  "batch_round_id": "READER-20261201-SEVEN-R27",
+  "review_round": 7,
+  "dependencies_repairing": [],
+  "scope_note": "七次升高由六个中间踏面和终点高平台构成；只有一段，G2可数完、G3不加级。",
+  "prompt_change": {
+    "input_version": "v011",
+    "input_sha256": "5139d585cf0afbd90da826ce840775359c15254d1cc41156c62e1e581ae90fb4",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_1243原工单审图/DS20261126-10-P03/拟发全文_未发送.txt",
+    "previous_prompt_sha256": "42467728edb37062cf4e1d2bab878a5d8c5cfea4b71f4406c4a97a613e5ba5fb",
+    "edits": [
+      {
+        "issue_id": "DOT-1206-DS20261126-10-P03-STEP-COUNT",
+        "before": "第2格把整段梯实画成恰好八道踏步前缘和八块对应立面，从高端平地到低端平地一段可数。压低/缩短梯段的总高差与进深，不靠裁掉末端或用影缝掩盖多画的台阶。",
+        "after": "只约束G2和G3的同一段梯。在G2旁侧方向看全低处平地、高处平台和中间整段阶梯。固定由下至上七次升高：低端平地之后是六个中间平踏面，第七次升高便是高端平平台；平台不是第八级。侧面七道清楚立面，不加砖缝、阴影假边、接续梯段或隐藏第八道。G3可见为同一段台阶的局部，用透视、人物和车做自然遮挡，绝不露出更多级。G2的低端双箱、高端一箱与小车不动，保留两人搬运动作和所有对白。G4下端平巷远处绿棚原样保留，其余格完全不改。",
+        "reason": "七次升高由六个中间踏面和终点高平台构成；只有一段，G2可数完、G3不加级。",
+        "changed_approach": "七次升高由六个中间踏面和终点高平台构成；只有一段，G2可数完、G3不加级。"
+      }
+    ]
+  },
+  "work_order_id": "READER-20261201-SEVEN",
+  "state": "started",
+  "started_at": "2026-12-06T07:47:10.840Z",
+  "preflight_job": "1206-1443-seven-r27-preflight-01",
+  "preflight_commit": "b3314f922f11ffcf11dfa9f24a5bb740d9e8984f",
+  "model_prompt_exact": "编辑一张完整的同版彩色中文四格漫画页。图1只锁未央身份比例、脸与马尾星饰，不继承三视图白底、排版、服装。图2是唯一编辑底图，完整页面其他部分继续以图2为准。图3只供P04 v009 下端平巷门、绿棚位置，不借其他页的分格、机位、姿势或对白。\n只约束G2和G3的同一段梯。在G2旁侧方向看全低处平地、高处平台和中间整段阶梯。固定由下至上七次升高：低端平地之后是六个中间平踏面，第七次升高便是高端平平台；平台不是第八级。侧面七道清楚立面，不加砖缝、阴影假边、接续梯段或隐藏第八道。G3可见为同一段台阶的局部，用透视、人物和车做自然遮挡，绝不露出更多级。G2的低端双箱、高端一箱与小车不动，保留两人搬运动作和所有对白。G4下端平巷远处绿棚原样保留，其余格完全不改。\n保留图2版式、绘法和原图画幅；输出包含原四格的完整页面。"
+}
