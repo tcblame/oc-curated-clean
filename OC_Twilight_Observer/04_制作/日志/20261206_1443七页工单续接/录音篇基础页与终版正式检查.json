@@ -1,0 +1,155 @@
+{
+  "story": "DS20261126-08",
+  "production_commit": "5bd5e13eda4dc8ff14f1bc8d3b4d7f605321b10b",
+  "git_pages": [
+    {
+      "id": "DS20261126-08-P01",
+      "version": "v004",
+      "git_blob": "463d60554f4f4f97385a47278d2a4986999c207e",
+      "bytes": 2188457
+    },
+    {
+      "id": "DS20261126-08-P02",
+      "version": "v015",
+      "git_blob": "7228862f1b7a5644b514d0170c7a9b38938dfa1b",
+      "bytes": 2327278
+    },
+    {
+      "id": "DS20261126-08-P03",
+      "version": "v012",
+      "git_blob": "781e4b2a3ab7d73153605f3b0cebd0456a145db8",
+      "bytes": 2399354
+    },
+    {
+      "id": "DS20261126-08-P04",
+      "version": "v007",
+      "git_blob": "43a68fbe2265baf1a59c6acc981c34d2ba8a6e5d",
+      "bytes": 2311198
+    },
+    {
+      "id": "DS20261126-08-P05",
+      "version": "v009",
+      "git_blob": "184555cfbcab50f4c1705aba1ab381121c974f58",
+      "bytes": 2484631
+    },
+    {
+      "id": "DS20261126-08-P06",
+      "version": "v004",
+      "git_blob": "efcb5bba392e08964986027633bda39ff566eea5",
+      "bytes": 2328503
+    },
+    {
+      "id": "DS20261126-08-P07",
+      "version": "v008",
+      "git_blob": "422dd5be5a08d5fb281ab721f3d63686232cfda7",
+      "bytes": 2607986
+    },
+    {
+      "id": "DS20261126-08-P08",
+      "version": "v007",
+      "git_blob": "14b8e021d7680c3004e1254d87d147f1bf37a8a9",
+      "bytes": 2492205
+    },
+    {
+      "id": "DS20261126-08-P09",
+      "version": "v005",
+      "git_blob": "306b2632d20c32be78149caa94798136cbd2db88",
+      "bytes": 2391288
+    },
+    {
+      "id": "DS20261126-08-P10",
+      "version": "v009",
+      "git_blob": "8ca50a7476a21639c83567b97d10e9af885d2a67",
+      "bytes": 2414903
+    }
+  ],
+  "published_basic_gate_count": 9,
+  "working_candidate": "P10 v010",
+  "work_queue_receipt": "codex/dot-runtime:jobs/1206-1443-full-queue-02.json",
+  "base_gate_receipt": {
+    "schema_version": 1,
+    "job_id": "1206-1443-recording-ten-base-gate-01",
+    "status": "failed",
+    "checked_commit": "5bd5e13eda4dc8ff14f1bc8d3b4d7f605321b10b",
+    "requested_base": "8902ace6904463d800b2d94237432788d686deed",
+    "job_blob": "0006f4c0ab3a098ad52256fa4d4bf920b790cf60",
+    "request_commit": "5bd5e13eda4dc8ff14f1bc8d3b4d7f605321b10b",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "--gate",
+          "4k",
+          "--story",
+          "DS20261126-08"
+        ],
+        "exit_code": 1,
+        "result": {
+          "ok": false,
+          "gate": "4k",
+          "stories": 13,
+          "images": 152,
+          "errors": [
+            "DS20261126-08-P10: 当前审修批次未完成",
+            "DS20261126-08-P10: 每轮必须对应一份实际修复、无需修复或阻塞记录",
+            "DS20261126-08-P10: 审修链最终输出不是当前图片",
+            "DS20261126-08-P10: 最后修改后的当前图尚未实际复核通过，不能凭第五轮返修后直接提交",
+            "DS20261126-08-P10: 最后修改后的同一当前版本须连续三次完整审核通过；旧版通过、局部检查和失败轮次不能累计",
+            "DS20261126-08-P10: DOT-1204-DS20261126-08-P10-EXACT-01: 问题或疑点尚未在当前版本验证解决",
+            "DS20261126-08-P10: DOT-1206-DS20261126-08-P10-G3-SHENGHUOGAN: 问题或疑点尚未在当前版本验证解决",
+            "DS20261126-08-P10: 缺少合规执行方对当前版本的实际独立复核"
+          ],
+          "visual_quality_verified_by_this_tool": false
+        }
+      }
+    ],
+    "production_commit": null,
+    "error": "4k 未通过",
+    "observed_at": "2026-12-06T06:50:52.006957Z",
+    "github_run_id": "47619770372",
+    "github_run_attempt": "1",
+    "github_run_url": "https://github.com/tcblame/oc-curated/actions/runs/47619770372/attempts/1",
+    "completed_at": "2026-12-06T06:51:10.656314Z"
+  },
+  "final_gate_receipt": {
+    "schema_version": 1,
+    "job_id": "1206-1443-recording-final-gate-01",
+    "status": "failed",
+    "checked_commit": "5bd5e13eda4dc8ff14f1bc8d3b4d7f605321b10b",
+    "requested_base": "8902ace6904463d800b2d94237432788d686deed",
+    "job_blob": "576f37523765fb7005858c50c4d8dc653afe990d",
+    "request_commit": "5bd5e13eda4dc8ff14f1bc8d3b4d7f605321b10b",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "--gate",
+          "final",
+          "--story",
+          "DS20261126-08"
+        ],
+        "exit_code": 1,
+        "result": {
+          "ok": false,
+          "gate": "final",
+          "stories": 13,
+          "images": 152,
+          "errors": [
+            "整篇最新页图未齐或页号重复"
+          ],
+          "visual_quality_verified_by_this_tool": false
+        }
+      }
+    ],
+    "production_commit": null,
+    "error": "final 未通过",
+    "observed_at": "2026-12-06T06:50:33.272955Z",
+    "github_run_id": "47619770372",
+    "github_run_attempt": "1",
+    "github_run_url": "https://github.com/tcblame/oc-curated/actions/runs/47619770372/attempts/1",
+    "completed_at": "2026-12-06T06:50:50.143505Z"
+  },
+  "disposition": "10 张基础页均存在；只保留 9 张通过记录；P10正式缺项进入R27，不提前转4K。"
+}
