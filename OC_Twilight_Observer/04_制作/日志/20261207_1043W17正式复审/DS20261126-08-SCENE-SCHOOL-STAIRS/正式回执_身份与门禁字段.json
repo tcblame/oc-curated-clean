@@ -1,0 +1,130 @@
+{
+  "opened_at": "2026-12-07T03:02:58.939Z",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "学校楼梯空景一镜到底，无人物，无服装项；墙裙、磨石地、金属扶手和暖光统一。",
+    "anatomy_position": "近景跑沿平台前接边，门侧跑沿平台远接边；近边由画左约(0,1060)至右扶手内约(640,1260)，远边由中央墙脚约(530,700)至右扶手约(880,750)，两接边不共享角点。右扶手近处转角是栏杆自身转角。",
+    "exact_text": "全幅无校牌、贴字或可读文字，符合空文本。",
+    "balloons_reading": "全幅无气泡、箭头、路线或分格。",
+    "continuity_regression": "可从近梯经平台一路至下跑和唯一出口，但读成同向两段穿越平台；没有要求的相邻边折向。远门暖夕光和少量外路清楚，无重复分岔或悬空视觉。"
+  },
+  "outcome": "fail",
+  "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B01",
+  "batch_round_id": "WEIYANG-20261126-W17",
+  "round": 5,
+  "image_version": "v004",
+  "image_sha256": "0b459982728cfbac380c252cfadab6b8c46b88b83a0165c6d1788fc5e4e068ba",
+  "opened_image": true,
+  "reviewer": "dot",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/w17_r05_stairs",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/w17_r05_stairs",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_1043W17正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/实际创建回执.json",
+  "kb_used": false,
+  "reviewed_at": "2026-12-07T03:03:14.324Z",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_1043W17正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式回执_身份与门禁字段.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_1043W17正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/原始报告.json",
+  "focus": "continuity_regression",
+  "issues": [
+    {
+      "issue_id": "W17-DS20261126-08-SCENE-SCHOOL-STAIRS-v004-R05-01",
+      "location": "近景最后一条踏棱、中央平台前沿、画右上第二跑首踏棱",
+      "observation": "第一跑接边在平台近端横贯画面，第二跑接边在平台远端、由中央墙脚向右扶手延伸，两个接边之间隔着连续平台；用画面右侧扶手拐角反推共享角点也无法和两条踏棱实际接边对应。",
+      "severity": "blocking",
+      "reader_impact": "读者找不到一个可从第一跑踏上平台后绕过、再从相邻边直接踩进第二跑的共同角；沿实际踏棱只能辨认出平台近、远两个入口。"
+    },
+    {
+      "issue_id": "W17-DS20261126-08-SCENE-SCHOOL-STAIRS-v004-R05-02",
+      "location": "画幅下部第一跑与右上门前第二跑",
+      "observation": "两组踏棱都从左上向右下伸展，远跑在透视中更平缓；依踏面和平台砖缝，读成沿同一进深跨近远两边，而没有清晰换轴。",
+      "severity": "blocking",
+      "reader_impact": "读者按踏棱和砖缝会沿同一进深跨过平台，读成一条分两段的直走路线，而不是下到平台后明显换方向。"
+    }
+  ],
+  "issue_ids": [
+    "W17-DS20261126-08-SCENE-SCHOOL-STAIRS-v004-R05-01",
+    "W17-DS20261126-08-SCENE-SCHOOL-STAIRS-v004-R05-02"
+  ],
+  "challenge_checks": [
+    {
+      "question": "两跑与同一平台各有接边，且接边是否共享一个角点？",
+      "location": "近景最后一条踏棱、中央平台前沿、画右上第二跑首踏棱",
+      "observation": "第一跑接边在平台近端横贯画面，第二跑接边在平台远端、由中央墙脚向右扶手延伸，两个接边之间隔着连续平台；用画面右侧扶手拐角反推共享角点也无法和两条踏棱实际接边对应。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者找不到一个可从第一跑踏上平台后绕过、再从相邻边直接踩进第二跑的共同角；沿实际踏棱只能辨认出平台近、远两个入口。",
+      "issue_id": "W17-DS20261126-08-SCENE-SCHOOL-STAIRS-v004-R05-01"
+    },
+    {
+      "question": "两组踏棱是否显著分属不同轴，且需转向才能进入第二跑？",
+      "location": "画幅下部第一跑与右上门前第二跑",
+      "observation": "两组踏棱都从左上向右下伸展，远跑在透视中更平缓；依踏面和平台砖缝，读成沿同一进深跨近远两边，而没有清晰换轴。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者按踏棱和砖缝会沿同一进深跨过平台，读成一条分两段的直走路线，而不是下到平台后明显换方向。",
+      "issue_id": "W17-DS20261126-08-SCENE-SCHOOL-STAIRS-v004-R05-02"
+    },
+    {
+      "question": "是否存在可脚踏的通路、唯一明确的门框及室外夕光？",
+      "location": "平台中央至右上出口",
+      "observation": "无栏杆横挡主要步行路线；可沿阶梯走到清晰门框，门外见少量铺地和暖光；无分岔或悬空。此项不弥补折向不符。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "原始报告本项未另列读者影响；按原结果及具体观察记录，不增补新视觉判断。"
+    },
+    {
+      "question": "是否误添人物、标牌、说明图或叙事叠层？",
+      "location": "全幅，含顶棚、墙、门、地面与前景栏杆",
+      "observation": "无人物、可读字、校牌、气泡、示意色块、路线、箭头或分格，保持单一高位斜俯学校空景。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "原始报告本项未另列读者影响；按原结果及具体观察记录，不增补新视觉判断。"
+    },
+    {
+      "question": "灰绿扶手在夕光下是否依然明确？",
+      "location": "右侧栏杆与扶手",
+      "observation": "受夕光高光与整体暖调影响显偏暖棕灰，杆件暗部较中性，灰绿不强。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "原始报告本项未另列读者影响；按原结果及具体观察记录，不增补新视觉判断。"
+    }
+  ],
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+      "version": "v004",
+      "bytes": 2506571,
+      "sha256": "0b459982728cfbac380c252cfadab6b8c46b88b83a0165c6d1788fc5e4e068ba",
+      "git_blob": "e7535f6715e94b39aa4c40c113e85b52d79041a3"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_1043W17正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/原始报告.json",
+    "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_1043W17正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/验收输入.json"
+  },
+  "review_phase": "batch_rereview",
+  "worker_report": {
+    "outcome": "fail"
+  },
+  "immediate_independent_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_1043楼梯平面方案/W17/DS20261126-08-SCENE-SCHOOL-STAIRS/v004_即时全图原始实读.json",
+  "prompt_issue_results": {
+    "W16-DS20261126-08-SCENE-SCHOOL-STAIRS-v003-R04-01": {
+      "result": "still_present",
+      "location": "近景最后一条踏棱、中央平台前沿、画右上第二跑首踏棱",
+      "observation": "第一跑接边在平台近端横贯画面，第二跑接边在平台远端、由中央墙脚向右扶手延伸，两个接边之间隔着连续平台；用画面右侧扶手拐角反推共享角点也无法和两条踏棱实际接边对应。"
+    }
+  }
+}
