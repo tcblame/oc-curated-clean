@@ -1,0 +1,211 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 3a286843365d4de436fe5ad83f02e8f0e819437f..80987dc7479d3f1629a7493dee9bc8ff5bc6ee9c 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -4989,7 +4989,8 @@
+               }
+             },
+             "opened_at_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/W19_冻结图位和几何对照.json",
+-            "scope_note": "开新日视觉描述后的独立首审，只冻结原图 v005 验收问题；不把原图上传模型、不把此前通过或本次技术构图样图计作审核。"
++            "scope_note": "开新日视觉描述后的独立首审，只冻结原图 v005 验收问题；不把原图上传模型、不把此前通过或本次技术构图样图计作审核。",
++            "closed_at": "2026-12-07T17:07:03.073Z"
+           }
+         ],
+         "incremental_work_orders": [
+@@ -251390,6 +251391,129 @@
+           "history_inherited": null,
+           "memory_attached": null,
+           "previous_reviews_visible": null
++        },
++        {
++          "opened_at": "2026-12-07T17:06:20.098031712Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": [
++            "先看图：整图是暖光斜俯空楼梯。左上水磨石台阶横穿画面，踏棱近竖直；右中有矩形平台，右侧台阶向画面下方走，踏棱近水平。右墙有栏杆，底部一处门洞开向暖色铺路，门框顶与低跑末边重叠。左下大面积素色纹理面不显示台阶至门间的接地路线。坐标为原图像素近似值，左上为原点。",
++            "identity_outfit：PASS。全图为空景，无人、无服装或人物识别问题；绿墙裙、水磨石、栏杆与门均为同一场景。",
++            "anatomy_position：FAIL。无人物解剖项。上跑、折角及低跑各阶可读，但末端画成门楣之上，未画出末阶与门前平地直接相接。",
++            "exact_text：PASS。全图没有应读文字、校牌、贴字、指示箭头或多余字样。",
++            "balloons_reading：PASS。整张单镜头，无分格、对白框或尾巴；无以文字替代空间表达的情况。",
++            "continuity_regression：FAIL，仅基于当前图。第一跑、平台、第二跑成立；第二跑到唯一门的接地连续性未成立。"
++          ],
++          "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++          "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B02-20261208",
++          "batch_round_id": "WEIYANG-20261126-W19",
++          "round": 2,
++          "image_version": "v006",
++          "image_sha256": "006f1b683ef6c73b8f54dc433d5f8efed0dab1329391c704551e5b1967d74c62",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/stairs_w19_v006_formal",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/stairs_w19_v006_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_正式独立创建回执.json",
++          "kb_used": false,
++          "reviewed_at": "2026-12-07T17:06:50.388531Z",
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "policy_version": "reader-impact-v1",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_正式独立审核绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_正式原始实读.json",
++          "issues": [
++            {
++              "issue_id": "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v006-R02-01",
++              "location": "末阶与门顶约 x560–951,y1046–1066；门槛 x648–809,y1216–1225，室内承地延至画底",
++              "observation": "最后踏棱到画面下方直接紧贴门框顶横梁，门玻璃和开口从其下开始。唯一清楚的门前室内地坪在门槛同高，远低于该踏棱的投影位置；看不见接续的底部踏面、落地立面或一段向门走的连续平地。左侧大片纹理面也未给出从最后一级登上它的交界。按画面实读是楼梯止于门洞上方，不能当成已承地。",
++              "severity": "blocking",
++              "reader_impact": "按画面实读是楼梯止于门洞上方，不能当成已承地。"
++            }
++          ],
++          "issue_ids": [
++            "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v006-R02-01"
++          ],
++          "challenge_checks": [
++            {
++              "question": "不看扶手或文字，能否凭实踏棱走完上跑、平台折向、低跑？",
++              "location": "上跑 x70–570,y135–540；平台 x575–911,y245–545；低跑 x584–950,y548–1053",
++              "observation": "上跑多条近竖踏棱之间有实体踏面和立面；向右进入同一平台。平台向下接多道近水平棱，每道有踏面及立面，方向明显不同；两进出口无栏杆或矮墙横断。此项只查两跑及平台，不代替末阶接地。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "本条实读未显示阻断。"
++            },
++            {
++              "question": "平台两条接缝是否共用真正实体角，而非投影看似相交？",
++              "location": "(约584,539)，比较平台左边 x575–585,y245–540 与平台下边 y537–553",
++              "observation": "贴上跑末端的平台左边和贴低跑第一落差的平台下边落到同一块水磨石板的左下角区；下跑金属棱略投出，跟平台的描边不是同一条线，但可见转角两侧都有连续石面，未见缝隙、独立悬边或障碍把转角断开。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "本条实读未显示阻断。"
++            },
++            {
++              "question": "低跑自身是否是连续踏面并且方向一致？",
++              "location": "x590–950,y553–1049",
++              "observation": "连续踏面之间有明确深色立面及近水平踏棱；右栏杆沿边，不横断低跑。最后一条可见踏棱另查承地。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "本条实读未显示阻断。"
++            },
++            {
++              "question": "最后一阶是否清晰踩到实体平地，再穿过门？",
++              "location": "末阶与门顶约 x560–951,y1046–1066；门槛 x648–809,y1216–1225，室内承地延至画底",
++              "observation": "最后踏棱到画面下方直接紧贴门框顶横梁，门玻璃和开口从其下开始。唯一清楚的门前室内地坪在门槛同高，远低于该踏棱的投影位置；看不见接续的底部踏面、落地立面或一段向门走的连续平地。左侧大片纹理面也未给出从最后一级登上它的交界。按画面实读是楼梯止于门洞上方，不能当成已承地。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "按画面实读是楼梯止于门洞上方，不能当成已承地。",
++              "issue_id": "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v006-R02-01"
++            },
++            {
++              "question": "是否只有一个可读的门，且有暖夕光与少量外路？",
++              "location": "x560–954,y1047–1252",
++              "observation": "可见一个完整门洞及一扇开启的带玻璃门扇；外部铺路、少量绿植和入射暖光明确；未见第二门或岔口。独立于末阶接地判定。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "本条实读未显示阻断。"
++            }
++          ],
++          "immediate_independent_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_即时全图原始实读.json",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++              "version": "v006",
++              "bytes": 2350365,
++              "git_blob": "c0dd8c678cb36d9200b39ec9f33dccd340f8202a",
++              "sha256": "006f1b683ef6c73b8f54dc433d5f8efed0dab1329391c704551e5b1967d74c62",
++              "dimensions": [
++                1185,
++                1327
++              ]
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_正式原始实读.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_正式全图验收输入.json"
++          },
++          "prompt_issue_results": {
++            "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v005-R01-01": {
++              "result": "resolved",
++              "location": "(约584,539)，比较平台左边 x575–585,y245–540 与平台下边 y537–553",
++              "observation": "贴上跑末端的平台左边和贴低跑第一落差的平台下边落到同一块水磨石板的左下角区；下跑金属棱略投出，跟平台的描边不是同一条线，但可见转角两侧都有连续石面，未见缝隙、独立悬边或障碍把转角断开。"
++            }
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -251560,17 +251684,17 @@
+         "start_image_sha256": "0c49588cdd3cd9604d0de5a21f2fd8f1d85d5fbdd772c17bf5f1e1c8c558abbb",
+         "starting_version": "v005",
+         "starting_sha256": "0c49588cdd3cd9604d0de5a21f2fd8f1d85d5fbdd772c17bf5f1e1c8c558abbb",
+-        "current_version": "v005",
+-        "current_sha256": "0c49588cdd3cd9604d0de5a21f2fd8f1d85d5fbdd772c17bf5f1e1c8c558abbb",
+-        "current_round": 1,
+-        "image_version": "v005",
+-        "image_sha256": "0c49588cdd3cd9604d0de5a21f2fd8f1d85d5fbdd772c17bf5f1e1c8c558abbb",
++        "current_version": "v006",
++        "current_sha256": "006f1b683ef6c73b8f54dc433d5f8efed0dab1329391c704551e5b1967d74c62",
++        "current_round": 2,
++        "image_version": "v006",
++        "image_sha256": "006f1b683ef6c73b8f54dc433d5f8efed0dab1329391c704551e5b1967d74c62",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "maximum_total_actual_generation_rounds": 5,
+         "remaining_actual_presentation_generations": 5,
+         "policy_version": "reader-impact-v1"
+       },
+-      "next_action": "v006 6/20 实际终态已归档；即时看到转角已成立，但低跑到门前地面未成立。待本次同版正式独立复审，不先发下一次。",
++      "next_action": "同版独立正式复审fail；v006当前6/20、方案实际1次返修，不放行。仅按本次正式定位的未解决问题接续新轮。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+@@ -251721,7 +251845,10 @@
+         "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_Git外工作原图身份.json",
+         "archive_member": "DS20261126-08-SCENE-SCHOOL-STAIRS_v006.png",
+         "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_即时全图原始实读.json",
+-        "preview_outcome": "fail"
++        "preview_outcome": "fail",
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_正式独立审核绑定.json",
++        "formal_rereview_outcome": "fail",
++        "formal_rereview_slot": 2
+       },
+       "candidate_handoff_history": [
+         {
+@@ -400359,6 +400486,30 @@
+       "observation": "连续踏面的最末一条就在门框上沿，横边下方紧接门洞和门扇玻璃而非末阶后的一块落脚平地。门槛确与室外铺砖相连，但室内平面只在楼梯侧面及门底可见，没有承接低跑下行方向的地面；没有显示可替代的底端转向或续阶。",
+       "severity": "blocking",
+       "reader_impact": "读者可辨认唯一门与外路，却无法从末阶步行到门槛；画成了梯段落在门楣，须猜隐藏通路或跨落差，违反明确验收。"
++    },
++    {
++      "issue_id": "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v006-R02-01",
++      "location": "末阶与门顶约 x560–951,y1046–1066；门槛 x648–809,y1216–1225，室内承地延至画底",
++      "observation": "最后踏棱到画面下方直接紧贴门框顶横梁，门玻璃和开口从其下开始。唯一清楚的门前室内地坪在门槛同高，远低于该踏棱的投影位置；看不见接续的底部踏面、落地立面或一段向门走的连续平地。左侧大片纹理面也未给出从最后一级登上它的交界。按画面实读是楼梯止于门洞上方，不能当成已承地。",
++      "severity": "blocking",
++      "reader_impact": "按画面实读是楼梯止于门洞上方，不能当成已承地。",
++      "state": "open",
++      "version": "v006",
++      "image_ids": [
++        "DS20261126-08-SCENE-SCHOOL-STAIRS"
++      ],
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_正式独立审核绑定.json",
++      "policy_version": "reader-impact-v1",
++      "resolutions": {
++        "DS20261126-08-SCENE-SCHOOL-STAIRS": {
++          "status": "open",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/v006_正式独立审核绑定.json"
++        }
++      },
++      "related_issue_ids": [
++        "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v005-R01-01"
++      ],
++      "prompt_problem_key": "reference:school-stairs-bottom-landing-exit"
+     }
+   ],
+   "handoffs": [
