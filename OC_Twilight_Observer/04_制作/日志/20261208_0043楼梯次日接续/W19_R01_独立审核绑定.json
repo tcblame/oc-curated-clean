@@ -1,0 +1,131 @@
+{
+  "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B02-20261208",
+  "batch_round_id": "WEIYANG-20261126-W19",
+  "round": 1,
+  "image_version": "v005",
+  "image_sha256": "0c49588cdd3cd9604d0de5a21f2fd8f1d85d5fbdd772c17bf5f1e1c8c558abbb",
+  "opened_image": true,
+  "opened_at": "2026-12-07T16:54:14.488254445Z",
+  "reviewed_at": "2026-12-07T16:54:44.742596Z",
+  "reviewer": "dot",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/stairs_w19_r1",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/stairs_w19_r1",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/W19_R01_新读者工具回执.json",
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "category": "identity_outfit",
+      "result": "pass",
+      "observation": "明确是无人场景，人物身份和服装不适用。门内外、宽平台及近远两梯均未见人物或人形倒影。"
+    },
+    {
+      "category": "anatomy_position",
+      "result": "pass",
+      "observation": "解剖不适用；近梯、空平台、远梯及出口皆可认出，右侧护栏在路径外缘；无物堵在平台中央。要求的两跑相邻边转向另列为几何失败。"
+    },
+    {
+      "category": "exact_text",
+      "result": "pass",
+      "observation": "全图无可辨文字、数字、校牌、贴字或箭头；逐字对照为空。检查门楣约(925,455)、门扇约(860,565)及墙面。"
+    },
+    {
+      "category": "balloons_reading",
+      "result": "pass",
+      "observation": "无气泡、尾巴、字幕或页格，整体是同一视角；墙棱、门框和栏杆均为景物。"
+    },
+    {
+      "category": "continuity_regression",
+      "result": "fail",
+      "observation": "两跑可辨，但第一跑与平台的接缝约从(0,902)延到(638,1240)，第二跑从(501,802)延到(840,925)。两线在画面上同向落斜，虽非严格平行，未构成共享实体角的相邻接缝；之间隔着整片有连续地砖网和金色反光的走面。近右扶手约(638,1182)的折点并非两条踏棱接合点。远梯尽头有短平地通暖光外门，未见悬空或分叉；只判本图，不判断相对旧图的变化。"
+    }
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/W19_R01_独立审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/W19_R01_原始独立审图.json",
+  "issues": [
+    {
+      "issue_id": "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v005-R01-01",
+      "location": "近边(0,902)→(638,1240)，远边(501,802)→(840,925)；护栏折点约(638,1182)",
+      "observation": "两组踏棱都向 右下 倾斜；斜率有差但不能代替相邻边或共角。近边和远边没有可见交点，远内端是中央墙角脚，近边右端在护栏旁，中间是完整平台。不能据投影差断言两梯实物严格平行，也不能用扶手替代地面接缝。",
+      "severity": "blocking",
+      "reader_impact": "读得出踩上平台再去对面一带，但不是指定的绕共同角，从平台相邻边直接进入第二跑。"
+    }
+  ],
+  "issue_ids": [
+    "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v005-R01-01"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是不是单一高位斜俯视角？",
+      "location": "全图；圆灯(426,101)，平台(430,976)，远门(920,550)",
+      "observation": "踏面和门外路面均在高处俯视下可见，无镜头或画框切换。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "从高处看室内楼梯到室外的关系清楚。"
+    },
+    {
+      "question": "不用栏杆，能否由踏棱辨认两跑从共角相邻边进出，并有明显折向？",
+      "location": "近边(0,902)→(638,1240)，远边(501,802)→(840,925)；护栏折点约(638,1182)",
+      "observation": "两组踏棱都向 右下 倾斜；斜率有差但不能代替相邻边或共角。近边和远边没有可见交点，远内端是中央墙角脚，近边右端在护栏旁，中间是完整平台。不能据投影差断言两梯实物严格平行，也不能用扶手替代地面接缝。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读得出踩上平台再去对面一带，但不是指定的绕共同角，从平台相邻边直接进入第二跑。",
+      "issue_id": "W19-DS20261126-08-SCENE-SCHOOL-STAIRS-v005-R01-01"
+    },
+    {
+      "question": "是否被扶手、矮墙或悬空断开，或有双分岔？",
+      "location": "平台中央约(460,1000)，中央墙脚(500,805)，右缘扶手(740,1060)，远跑(665,776)",
+      "observation": "平台有一条未见实体阻挡的连续铺地可连近梯和右后梯；墙脚及护栏在边沿。没有可辨悬空断踏或重复岔梯。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "基本可走性成立；不因此补足指定折向。"
+    },
+    {
+      "question": "远跑最后一阶能否沿同一短平地穿出唯一门？",
+      "location": "远梯终点约(785,675)，门槛约(925,652)，门外铺地约(934,561)",
+      "observation": "终阶后短片连续面通门槛，门有完整框和可见通口，框外暖光、叶影及铺地形成明确出口。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "出口和外路明确，不需指示文字。"
+    },
+    {
+      "question": "叶影或墙线是否藏有角色、字、对白泡或分格？",
+      "location": "左墙(77,461)、右墙(685,531)、门框(923,455)、平台和前景边缘",
+      "observation": "斑驳光影无可读字形与人影轮廓，门框、墙线均连回建筑，无独立信息层。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "可以作为洁净空景阅读。"
+    }
+  ],
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+      "version": "v005",
+      "bytes": 2496099,
+      "git_blob": "a617f3e3726ab2502ed5a0530eee6fd3c52583f9",
+      "sha256": "0c49588cdd3cd9604d0de5a21f2fd8f1d85d5fbdd772c17bf5f1e1c8c558abbb"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/W19_R01_原始独立审图.json",
+    "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261208_0043楼梯次日接续/W19_R01_验收输入.json"
+  },
+  "review_phase": "batch_first_review",
+  "history_inherited": null,
+  "memory_attached": null,
+  "previous_reviews_visible": null
+}
