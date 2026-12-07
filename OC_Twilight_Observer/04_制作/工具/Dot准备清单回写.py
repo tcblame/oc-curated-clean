@@ -8,7 +8,8 @@ import re
 import subprocess
 import tempfile
 
-from Dot审核身份 import verify_new_reviews
+from Dot审核身份 import preceding_repair, record, verify_new_reviews
+from 漫画提示词留档 import prompt_issue_result_errors, text_value
 
 MANIFEST = "OC_Twilight_Observer/04_制作/漫画生产清单.json"
 REQUESTS = "OC_Twilight_Observer/04_制作/Dot执行请求"
@@ -16,6 +17,79 @@ REQUESTS = "OC_Twilight_Observer/04_制作/Dot执行请求"
 
 def git_blob(raw):
     return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+
+def closed_review_slots(manifest):
+    workflow = manifest.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+    return {
+        (iid, wave.get("round_id"), member.get("batch_id"), member["round"] + 1)
+        for lane in (workflow, *workflow.get("incremental_work_orders", []))
+        for wave in lane.get("rounds", []) if wave.get("closed_at")
+        for iid, member in (wave.get("members") or {}).items()
+        if iid not in (wave.get("blocked") or {}) and type(member.get("round")) is int
+    }
+
+
+def verify_prompt_issue_results(root, before, after):
+    """检查新增或补录的修后实读，以及本次封账所用的正式复审。"""
+    issues = {issue["issue_id"]: issue for issue in after.get("issues", [])}
+    previous = {image["image_id"]: image.get("dot_reviews", []) for image in before["images"]}
+    closed = closed_review_slots(after) - closed_review_slots(before)
+    errors = []
+    for image in after["images"]:
+        iid = image["image_id"]
+        prior = previous.get(iid, [])
+        for index, row in enumerate(image.get("dot_reviews", [])):
+            declared_phase = row.get("review_phase")
+            if declared_phase not in (None, "immediate", "batch_rereview"):
+                continue
+            # 旧主队列的清单条目可省略相位，真实绑定报告仍可登记正式复审相位。
+            phase = declared_phase or ("immediate" if row.get("release_eligible") is False else "batch_rereview")
+            old = prior[index] if index < len(prior) else None
+            closing = phase == "batch_rereview" and (
+                iid, row.get("batch_round_id"), row.get("batch_id"), row.get("round")) in closed
+            if old is not None and old.get("prompt_issue_results") == row.get("prompt_issue_results") and not closing:
+                continue
+            fix = preceding_repair(image, row)
+            if fix is None:
+                continue
+            prefix = f"{iid} 第{row['round']}轮 {phase}"
+            output = fix.get("output_version"), fix.get("output_sha256")
+            if (row.get("opened_image") is not True or row.get("outcome") not in ("pass", "fail", "uncertain")
+                    or not all(map(text_value, output)) or (row.get("image_version"), row.get("image_sha256")) != output):
+                errors.append(f"{prefix}: 须使用真实修后版本的实读和原裁决")
+                continue
+            required = fix.get("addressed_issue_ids")
+            if not isinstance(required, list) or not required or not all(text_value(key) and key in issues for key in required):
+                errors.append(f"{prefix}: 先按本轮真实返修回执补齐或核对 addressed_issue_ids")
+                continue
+            if old is not None and old.get("outcome") != row.get("outcome"):
+                errors.append(f"{prefix}: 补录逐问题证据时须保留原裁决")
+                continue
+            missing = prompt_issue_result_errors(row, set(required), issues)
+            if missing:
+                source = row.get("raw_evidence") or row.get("evidence") or "本轮独立实读原报告"
+                errors.extend(f"{prefix} {key}: {', '.join(fields)}；按 {source} 补录真实观察，保留原裁决"
+                              for key, fields in missing.items())
+                continue
+            evidence = row.get("evidence")
+            try:
+                receipt = record(root, evidence)
+            except (OSError, ValueError) as exc:
+                errors.append(f"{prefix}: 在 --repo-root 按固定提交还原同一实读的绑定回执 {evidence}（{exc}）")
+                continue
+            if (not isinstance(receipt, dict) or receipt.get("image_id") != iid
+                    or receipt.get("review_phase") not in (declared_phase, phase) or any(
+                    receipt.get(key) != row.get(key) for key in (
+                        "batch_id", "batch_round_id", "round", "image_version", "image_sha256", "opened_image", "outcome"))):
+                errors.append(f"{prefix}: 绑定回执 {evidence} 与同一图版、轮次或原裁决不符")
+                continue
+            archived = receipt.get("prompt_issue_results")
+            for key in sorted(set(required)):
+                if not isinstance(archived, dict) or archived.get(key) != row["prompt_issue_results"][key]:
+                    errors.append(f"{prefix} {key}: 绑定回执 {evidence} 的逐问题证据与清单不符")
+    if errors:
+        raise ValueError("修后实读逐问题证据未齐：\n" + "\n".join(errors))
 
 
 def prepare(base_commit, base_file, updated_file, job_id, output_root, checks=None, repo_root=None):
@@ -30,7 +104,9 @@ def prepare(base_commit, base_file, updated_file, job_id, output_root, checks=No
             raise ValueError("输入须为原有生产清单，不能传单个页面或摘要")
     if before == after:
         raise ValueError("清单没有变化，无需创建回写请求")
-    verify_new_reviews(repo_root or output_root, previous, candidate)
+    evidence_root = repo_root or output_root
+    verify_prompt_issue_results(evidence_root, previous, candidate)
+    verify_new_reviews(evidence_root, previous, candidate)
     directory = output_root / REQUESTS
     request_path, patch_path = directory / f"{job_id}.json", directory / f"{job_id}.patch"
     if request_path.exists() or patch_path.exists():
@@ -82,8 +158,12 @@ def main():
     checks = json.loads(args.checks_json.read_bytes()) if args.checks_json else []
     if not isinstance(checks, list):
         parser.error("checks 须为列表")
-    print(json.dumps(prepare(args.base_commit, args.base_file, args.updated_file, args.job_id,
-                             args.output_root, checks), ensure_ascii=False))
+    try:
+        result = prepare(args.base_commit, args.base_file, args.updated_file, args.job_id, args.output_root,
+                         checks, repo_root=args.repo_root)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"回写预检失败：{exc}\n")
+    print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":

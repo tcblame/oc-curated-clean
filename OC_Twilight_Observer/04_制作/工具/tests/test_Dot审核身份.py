@@ -2,6 +2,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -94,6 +95,97 @@ class ReviewIdentityTests(unittest.TestCase):
         prior = {**self.image, "dot_reviews": [self.raw]}
         updated = {**self.image, "dot_reviews": [{**self.raw, "new_context_note": "supplement"}]}
         verify_new_reviews(self.root, {"images": [prior]}, {"images": [updated]})
+
+    def repair_issue_fixture(self):
+        self.image["dot_repairs"][0]["addressed_issue_ids"] = ["old-landing", "old-light"]
+        self.raw.update(image_version="v018", review_phase="batch_rereview", issue_ids=["current-landing"],
+                        raw_evidence="original-reader.json")
+        self.raw["input_manifest"]["target"]["version"] = "v018"
+        issues = [{"issue_id": key, "prompt_problem_key": family} for key, family in (
+            ("old-landing", "landing"), ("current-landing", "landing"), ("old-light", "light"))]
+        repair_results = {"old-landing": {"location": "右梯近端", "observation": "矮墙仍截断踏面", "result": "still_present"},
+                          "old-light": {"location": "窗边", "observation": "灯光未落在窗玻璃上", "result": "resolved"}}
+        before = {"schema_version": 1, "images": [self.image], "issues": issues}
+        return before, repair_results
+
+    def run_prepare(self, before, after, job):
+        self.save("before.json", before)
+        self.save("after.json", after)
+        args = [sys.executable, str(Path(__file__).resolve().parents[1] / "Dot准备清单回写.py"),
+                "--base-commit", "a" * 40, "--base-file", str(self.root / "before.json"),
+                "--updated-file", str(self.root / "after.json"), "--job-id", job,
+                "--output-root", str(self.root / "out"), "--repo-root", str(self.root)]
+        return subprocess.run(args, capture_output=True, text=True)
+
+    def test_prepare_reports_missing_bound_results_before_creating_patch(self):
+        before, results = self.repair_issue_fixture()
+        bound = bind_review(self.root, self.image, self.raw, "bound.json")
+        after = deepcopy(before)
+        after["images"][0]["dot_reviews"] = [bound]
+        result = self.run_prepare(before, after, "missing")
+        self.assertEqual(1, result.returncode, result.stderr)
+        for key in results:
+            self.assertIn(f"{key}: location, observation, result", result.stderr)
+        self.assertIn("original-reader.json", result.stderr)
+        self.assertFalse((self.root / "out").exists())
+
+        bound["prompt_issue_results"] = results
+        self.save("bound.json", {**bound, "prompt_issue_results": {}})
+        result = self.run_prepare(before, after, "archive-differs")
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn("逐问题证据与清单不符", result.stderr)
+        self.assertFalse((self.root / "out").exists())
+
+        self.save("bound.json", bound)
+        result = self.run_prepare(before, after, "complete")
+        self.assertEqual(0, result.returncode, result.stderr)
+        request = json.loads(result.stdout)
+        self.assertFalse(request["sent"])
+        self.assertTrue(Path(request["patch"]).is_file())
+        self.assertEqual("fail", bound["outcome"])
+
+        # W15 老主队列的清单保留无相位格式，绑定报告已有正式相位。
+        legacy = deepcopy(after)
+        del legacy["images"][0]["review_batch"]["work_order_id"]
+        del legacy["images"][0]["dot_reviews"][0]["review_phase"]
+        result = self.run_prepare(before, legacy, "legacy-complete")
+        self.assertEqual(0, result.returncode, result.stderr)
+        del legacy["images"][0]["dot_reviews"][0]["prompt_issue_results"]
+        result = self.run_prepare(before, legacy, "legacy-missing")
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn("old-landing: location, observation, result", result.stderr)
+
+    def test_prepare_checks_formal_results_on_closing_current_wave(self):
+        before, results = self.repair_issue_fixture()
+        before["images"][0]["dot_reviews"] = [self.raw]
+        wave = {"round_id": "r11", "members": {"page": {"batch_id": "batch", "round": 5}}}
+        before["schedule"] = {"dot": {"batch_workflow": {"incremental_work_orders": [
+            {"work_order_id": "order", "rounds": [wave]}]}}}
+        result = self.run_prepare(before, {**before, "unrelated_change": 1}, "unrelated")
+        self.assertEqual(0, result.returncode, result.stderr)
+
+        confirming = deepcopy(before)
+        confirming["images"][0]["dot_reviews"].append({**self.raw, "batch_round_id": "r12", "round": 7,
+                                                        "evidence": "another-independent-read.json"})
+        result = self.run_prepare(before, confirming, "same-version-confirmation")
+        self.assertEqual(0, result.returncode, result.stderr)
+
+        after = deepcopy(before)
+        workflow = after["schedule"]["dot"]["batch_workflow"]
+        workflow["incremental_work_orders"][0]["rounds"][0]["closed_at"] = "2026-12-03T10:00:00Z"
+        result = self.run_prepare(before, after, "closing")
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn("old-landing: location, observation, result", result.stderr)
+
+        row = after["images"][0]["dot_reviews"][0]
+        row.update(prompt_issue_results=results, issue_ids=[])
+        result = self.run_prepare(before, after, "missing-continuing-issue")
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn("issue_ids 缺少本轮仍在或不确定的问题", result.stderr)
+        row["outcome"] = "pass"
+        result = self.run_prepare(before, after, "changed-verdict")
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn("须保留原裁决", result.stderr)
 
     def reopened_review(self):
         review = deepcopy(self.raw)

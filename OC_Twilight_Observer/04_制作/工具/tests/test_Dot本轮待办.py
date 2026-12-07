@@ -126,6 +126,106 @@ class WakeQueueTests(unittest.TestCase):
         self.assertTrue(plan["formal_receipt_errors"])
         self.assertNotIn("next_gate", plan)
 
+    def test_comparison_inputs_are_frozen_in_both_queue_outputs(self):
+        second = self.data["images"][1]
+        issue = {"issue_id": "cross-page", "image_ids": ["page"], "severity": "blocking", "state": "open",
+                 "dependency_image_ids": ["second"], "location": "下一页格一", "reader_impact": "读错同一台机器"}
+        self.data["issues"].append(issue)
+        page, sibling = self.queue()["pages"]
+        self.assertEqual((page["action"], sibling["action"]), ("full_review", "full_review"))
+        [comparison] = page["comparison_inputs"]
+        self.assertEqual(comparison["issue_id"], issue["issue_id"])
+        self.assertEqual(comparison["location"], issue["location"])
+        self.assertIn("再做同版重复确认", page["comparison_instruction"])
+        self.assertEqual(comparison["sources"], [{
+            "image_id": "second", "image_version": second["version"], "image_sha256": second["identity"]["sha256"],
+            "path": second["path"], "status": "ready",
+        }])
+        plan = planner.all_queues(self.data, self.root)
+        [ours] = [scope for scope in plan["dispatch_plan"]["scopes"] if scope["work_order"] == "reader"]
+        self.assertEqual(ours["parallel_review"][0]["comparison_inputs"], page["comparison_inputs"])
+        self.assertFalse(plan["send_authorized"])
+
+    def test_unavailable_comparison_holds_only_the_dependent_review(self):
+        second = self.data["images"][1]
+        self.data["issues"].append({"issue_id": "cross-page", "image_ids": ["second"], "severity": "blocking",
+                                    "state": "open", "dependency_image_ids": ["evidence-page"]})
+        evidence = {**second, "image_id": "evidence-page", "path": "evidence-page.webp",
+                    "review_batch": {}}
+        self.data["images"].append(evidence)
+        workflow = self.data["schedule"]["dot"]["batch_workflow"]
+        workflow["planned_image_ids"].append("evidence-page")
+        workflow["initial_generated_image_ids"].append("evidence-page")
+        budget_path = self.root / "budget.json"
+        budget = json.loads(budget_path.read_bytes())
+        budget["images"]["evidence-page"] = {**budget["images"]["page"], "budget_id": "evidence-page"}
+        budget_path.write_text(json.dumps(budget))
+        for state in ("missing_or_changed_file", "inflight"):
+            with self.subTest(state=state):
+                if state == "inflight":
+                    (self.root / evidence["path"]).write_bytes((self.root / second["path"]).read_bytes())
+                    start = {"budget_id": "evidence-page", "attempt": 1, "target_id": "evidence-page", "state": "started"}
+                    local = [start]
+                else:
+                    local = []
+                plan = self.queue(local_facts=local)
+                page, sibling = plan["pages"]
+                self.assertEqual((page["action"], sibling["action"]), ("full_review", "restore_comparison_evidence"))
+                self.assertEqual(sibling["comparison_inputs"][0]["sources"][0]["status"], state)
+                self.assertFalse(plan["send_authorized"])
+                self.assertNotIn("next_gate", plan)
+                all_plan = planner.all_queues(self.data, self.root, local)
+                [ours] = [scope for scope in all_plan["dispatch_plan"]["scopes"] if scope["work_order"] == "reader"]
+                self.assertEqual([row["image_id"] for row in ours["parallel_review"]], ["page"])
+
+    def test_formal_rereview_waits_for_declared_comparison(self):
+        for image in self.data["images"]:
+            reads, fixes = self.records[image["image_id"]]
+            image.update(dot_reviews=reads[:1], dot_repairs=fixes[:1])
+        self.data["issues"].append({"issue_id": "cross-page", "image_ids": ["page"], "severity": "blocking",
+                                    "status": "open", "dependency_image_ids": ["missing-record"]})
+        plan = self.queue()
+        page, second = plan["pages"]
+        self.assertEqual(plan["stage"], "rereview")
+        self.assertEqual((page["action"], second["action"]), ("restore_comparison_evidence", "formal_rereview"))
+        self.assertEqual(page["comparison_inputs"][0]["sources"][0]["status"], "unresolved_identity")
+        self.assertFalse(plan["send_authorized"])
+        self.assertNotIn("next_gate", plan)
+
+    def test_legacy_issue_uses_bound_neighbor_sha_without_parsing_prose(self):
+        first, second = self.data["images"]
+        self.data["issues"].append({
+            "issue_id": "old-continuity", "image_ids": ["page"], "severity": "blocking", "state": "open",
+            "version": first["version"], "evidence": "proof.json", "prompt_problem_key": "continuity:story",
+            "location": "故意不写比较页编号",
+        })
+        target_sha, second_sha = (image["identity"]["sha256"] for image in (first, second))
+        read = {"image_version": first["version"], "image_sha256": target_sha, "evidence": "proof.json",
+                "input_manifest": {"target": {"image_id": "page", "sha256": target_sha},
+                                   "acceptance_path": "acceptance.json"}}
+        first["dot_reviews"].append(read)
+        (self.root / "acceptance.json").write_text(json.dumps({
+            "frozen_identity": {"version": first["version"], "sha256": target_sha},
+            "image_input_bytes": {"neighbor.png": {"sha256": second_sha},
+                                  "identity.png": {"sha256": "a" * 64}},
+        }))
+        comparison_for = planner.comparison_reader(
+            self.data, self.root, {image["image_id"]: image for image in self.data["images"]},
+            lambda iid: self.fail(f"已固定比较身份不须解释旧调用 {iid}"),
+        )
+        row = {"image_id": "page", "action": "full_review"}
+        comparison_for(row)
+        [item] = row["comparison_inputs"]
+        self.assertEqual(item["source_record"], "acceptance.json")
+        self.assertEqual(item["sources"], [{
+            "image_id": "second", "image_version": second["version"], "image_sha256": second_sha,
+            "path": second["path"], "status": "ready", "input_name": "neighbor.png",
+        }])
+        first["dot_reviews"][0]["input_manifest"]["target"]["sha256"] = "0" * 64
+        row = {"image_id": "page", "action": "full_review"}
+        comparison_for(row)
+        self.assertNotIn("comparison_inputs", row)
+
     def test_registered_disposition_and_unsynced_terminal_never_offer_resend(self):
         for image in self.data["images"]:
             read = self.records[image["image_id"]][0][0]

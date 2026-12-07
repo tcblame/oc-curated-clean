@@ -936,6 +936,29 @@ def uses_rejected_w08_trial(image):
     return False
 
 
+def prompt_issue_result_errors(review, issue_ids, issues, *, cutover_recovered=False):
+    """逐项核对修后实读的位置、观察和结果，以及持续问题与本轮结论的关系。"""
+    results = review.get("prompt_issue_results")
+    results = results if isinstance(results, dict) else {}
+    continuing = {issues.get(key, {}).get("prompt_problem_key") for key in (review.get("issue_ids") or [])}
+    errors = {}
+    for key in sorted(issue_ids):
+        outcome = results.get(key)
+        outcome = outcome if isinstance(outcome, dict) else {}
+        missing = [field for field in ("location", "observation") if not text_value(outcome.get(field))]
+        result = outcome.get("result")
+        if result not in ("resolved", "still_present", "uncertain"):
+            missing.append("result")
+        elif result != "resolved":
+            if review.get("outcome") == "pass":
+                missing.append("result 与本轮 pass 裁决冲突")
+            elif not cutover_recovered and issues.get(key, {}).get("prompt_problem_key") not in continuing:
+                missing.append("issue_ids 缺少本轮仍在或不确定的问题")
+        if missing:
+            errors[key] = missing
+    return errors
+
+
 def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs, authorized_reads,
                    formal=None, *, rejected_trial_verified=False):
     errors = []
@@ -969,22 +992,14 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues, hist
             if require_review and historical_repairs.get(key) != fix:
                 errors.append(f"{iid} {time} 修后问题等待整批实际复审")
             continue
-        results = first.get("prompt_issue_results") or {}
         if (first.get("opened_image") is not True or first.get("image_sha256") != result.get("sha256")
                 or first.get("image_version") != start.get("image_version") or not first.get("evidence")
                 or not timestamp(first.get("reviewed_at")) or not timestamp(result.get("completed_at"))
                 or timestamp(first["reviewed_at"]) < timestamp(result["completed_at"])):
             errors.append(f"{iid} {time} 缺少对实际修后版本的完整复审回执")
             continue
-        continuing = {issues.get(k, {}).get("prompt_problem_key") for k in (first.get("issue_ids") or [])}
-        for key in edits:
-            outcome = results.get(key, {})
-            if (outcome.get("result") not in {"resolved", "still_present", "uncertain"}
-                    or not text_value(outcome.get("location")) or not text_value(outcome.get("observation"))
-                    or (outcome.get("result") != "resolved" and (first.get("outcome") == "pass"
-                        or (not start.get("cutover_recovered")
-                            and issues.get(key, {}).get("prompt_problem_key") not in continuing)))):
-                errors.append(f"{iid} {time} {key} 缺少与整批复审结论一致的问题位置、观察或结果")
+        for key in prompt_issue_result_errors(first, edits, issues, cutover_recovered=start.get("cutover_recovered")):
+            errors.append(f"{iid} {time} {key} 缺少与整批复审结论一致的问题位置、观察或结果")
     if require_review:
         for (target, time), (row, _) in attempts.items():
             result = states[(target, time)].get("completed")

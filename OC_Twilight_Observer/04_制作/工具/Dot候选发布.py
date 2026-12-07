@@ -1,4 +1,5 @@
 """把固定 Git 提交中的模型原件及精选登记精确暂存到隔离发布工作树。"""
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
@@ -282,3 +283,49 @@ def stage_publication(work: Path, tip: str, job_id: str, files: list, stories: l
         index_rows.append(f"100644 {file['source_blob']}\t{path}\0".encode())
     git(work, "update-index", "-z", "--index-info", data=b"".join(index_rows))
     return sorted(staged), sorted(affected)
+
+
+def precheck_manifest(request, previous_raw, candidate_raw):
+    """用与执行器相同的清单迁移检查核对发布请求，不读取或暂存图片。"""
+    from Dot仓库执行器 import protect_manifest_history
+    from Dot准备清单回写 import git_blob
+
+    require(request.get("operation") == "publish", "请提供现有 publish 请求")
+    base_commit = request.get("base_commit")
+    require(isinstance(base_commit, str) and re.fullmatch(SHA1, base_commit), "发布基线须为完整生产提交")
+    files = request.get("files")
+    require(isinstance(files, list) and files, "发布候选为空")
+    targets = {str(path_value(item["target"])) for item in files}
+    require(len(targets) == len(files), "候选目标路径重复")
+    for target in targets:
+        target_kind(PurePosixPath(target))
+    patch = request.get("patch")
+    if patch is not None:
+        require(isinstance(patch, dict) and patch.get("base_manifest_blob") == git_blob(previous_raw),
+                "原清单与发布请求的基线 blob 不一致，请恢复实际已登记候选的生产版本")
+        require(patch.get("result_sha256") == sha256(candidate_raw).hexdigest(),
+                "待发布清单与该请求的补丁目标不一致")
+    else:
+        require(previous_raw == candidate_raw, "发布请求未附清单补丁")
+    stages = protect_manifest_history(json.loads(previous_raw), json.loads(candidate_raw), targets)
+    return {"ok": True, "base_commit": base_commit, "publication_targets": sorted(targets), "transition_checks": stages}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="本地核对候选发布请求的清单迁移")
+    parser.add_argument("--request-file", required=True, type=Path)
+    parser.add_argument("--base-file", required=True, type=Path)
+    parser.add_argument("--updated-file", type=Path, help="补丁生成时的目标清单；原清单未改可省略")
+    args = parser.parse_args()
+    try:
+        previous = args.base_file.read_bytes()
+        result = precheck_manifest(json.loads(args.request_file.read_bytes()), previous,
+                                   args.updated_file.read_bytes() if args.updated_file else previous)
+    except (AttributeError, KeyError, OSError, TypeError, ValueError) as exc:
+        result = {"ok": False, "error": str(exc)}
+    print(json.dumps(result, ensure_ascii=False))
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -5,9 +5,11 @@ from collections import defaultdict
 from functools import lru_cache
 import json
 from pathlib import Path
+import re
 
 from 漫画提示词留档 import MANIFEST_PATH, repo_path, rows_from, signature, timestamp
-from 漫画生产清单 import ROOT, batch_gate, check_manifest, formal_reviews, published_versions, work_order_read_stages
+from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
+                      published_versions, work_order_read_stages)
 
 
 def repository_file(root, name):
@@ -89,6 +91,120 @@ def ledger_reader(root, images, local_facts):
     return ledger_for
 
 
+def comparison_assets(image):
+    current = {**(image.get("identity") or {}), "version": image.get("version"), "path": image.get("path")}
+    candidate = image.get("work_order_candidate")
+    return [candidate, current] if candidate else [current]
+
+
+def recorded_comparison_refs(root, image, issue):
+    """Recover legacy comparison inputs using the issue's actual read and frozen input fingerprints."""
+    if not str(issue.get("prompt_problem_key", "")).startswith("continuity:"):
+        return None, []
+    read = next((r for r in image.get("dot_reviews", []) if r.get("evidence") == issue.get("evidence")
+                 and r.get("image_version") == issue.get("version")), {})
+    inputs = read.get("input_manifest") or {}
+    target = inputs.get("target") or {}
+    path = inputs.get("acceptance_path")
+    if (not path or target.get("image_id") != image["image_id"] or not target.get("sha256")
+            or target.get("sha256") != read.get("image_sha256")):
+        return None, []
+    try:
+        acceptance = json.loads(repository_file(root, path).read_bytes())
+        frozen = acceptance["frozen_identity"]
+        if (frozen["version"], frozen["sha256"]) != (issue["version"], target["sha256"]):
+            return None, []
+        refs = acceptance["image_input_bytes"]
+        return path, [(name, ref["sha256"]) for name, ref in refs.items()
+                      if re.fullmatch(r"neighbor[0-9]*[.]png", name)
+                      and isinstance(ref, dict) and isinstance(ref.get("sha256"), str)
+                      and re.fullmatch(r"[0-9a-f]{64}", ref["sha256"])]
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        return None, []
+
+
+def comparison_reader(data, root, images, ledger_for):
+    issues_by_image = defaultdict(list)
+    story_pages = {story["story_id"]: story.get("base_image_ids", []) for story in data["stories"]}
+    for issue in data["issues"]:
+        if issue.get("severity") != "blocking":
+            continue
+        for iid in issue.get("image_ids", []):
+            resolution = issue.get("resolutions", {}).get(iid, {})
+            status = resolution.get("status") or resolution.get("state") or issue.get("status") or issue.get("state")
+            if status == "open":
+                issues_by_image[iid].append(issue)
+
+    @lru_cache(maxsize=None)
+    def source(iid, digest=None):
+        if iid not in images:
+            return {"image_id": iid, "image_sha256": digest, "status": "unresolved_identity"}
+        image = images[iid]
+        assets = [asset for asset in comparison_assets(image) if digest is None or asset.get("sha256") == digest]
+        asset = assets[0] if assets else {}
+        declared = asset.get("sha256")
+        result = {"image_id": iid, "image_version": asset.get("version"), "image_sha256": declared or digest,
+                  "path": asset.get("path"), "status": "unresolved_identity"}
+        if not digest:
+            ledger, _ = ledger_for(iid)
+            if ledger.get("error"):
+                return {**result, "status": "ledger_error"}
+            if ledger["inflight"]:
+                return {**result, "status": "inflight"}
+            terminal = ledger["latest_terminal"]
+            if (terminal.get("state") == "completed" and terminal.get("image_version")
+                    and terminal["image_version"] not in {a.get("version") for a in assets}):
+                return {**result, "status": "pending_registration"}
+        if result["image_version"] and re.fullmatch(r"[0-9a-f]{64}", declared or ""):
+            # A published copy and the work original may both identify the same pixels.
+            for alternative in assets:
+                if (alternative.get("version"), alternative.get("sha256")) != (result["image_version"], declared):
+                    continue
+                try:
+                    path = repository_file(root, alternative.get("path"))
+                    payload = {"version": alternative["version"], "path": alternative["path"],
+                               "identity": alternative}
+                    if path.is_file() and not identity_errors(payload, root):
+                        return {**result, "path": alternative["path"], "status": "ready"}
+                except (OSError, TypeError, ValueError):
+                    continue
+            result["status"] = "missing_or_changed_file"
+        return result
+
+    def attach(row):
+        image = images[row["image_id"]]
+        comparisons = []
+        for issue in issues_by_image[row["image_id"]]:
+            evidence = issue.get("evidence")
+            dependencies = issue.get("dependency_image_ids")
+            if isinstance(dependencies, list) and dependencies:
+                sources = [source(iid) for iid in dict.fromkeys(dependencies) if isinstance(iid, str)]
+            else:
+                evidence, refs = recorded_comparison_refs(root, image, issue)
+                sources = []
+                for name, digest in refs:
+                    matches = [iid for iid in story_pages.get(image.get("story_id"), [])
+                               if iid != image["image_id"] and iid in images
+                               and any(a.get("sha256") == digest for a in comparison_assets(images[iid]))]
+                    known = source(matches[0], digest) if len(matches) == 1 else {
+                        "image_sha256": digest, "status": "unresolved_identity"}
+                    sources.append({**known, "input_name": name})
+            if sources:
+                comparisons.append({"issue_id": issue["issue_id"], "location": issue.get("location"),
+                                    "reader_impact": issue.get("reader_impact"), "source_record": evidence,
+                                    "sources": sources})
+        if comparisons:
+            row["comparison_inputs"] = comparisons
+            row["comparison_instruction"] = ("先用冻结的比较原件独立核对已登记检查项，再做同版重复确认。仍须完整实读本页。"
+                                             "只向审核员提供检查位置、问题和比较原件，旧裁决不作为证据。")
+            if (row["action"] in ("full_review", "formal_rereview")
+                    and any(entry.get("image_id") and entry["status"] != "ready"
+                            for item in comparisons for entry in item["sources"])):
+                row.update(action="restore_comparison_evidence", resume_when="取回并核对冻结的跨页比较原件，再接续原独立实读")
+
+    return attach
+
+
 def queue(data, root, work_order=None, round_id=None, local_facts=()):
     workflow, orders = validated_workflow(data)
     handoff = data.get("github_scheduled_handoff") or {}
@@ -97,11 +213,14 @@ def queue(data, root, work_order=None, round_id=None, local_facts=()):
     if work_order is not None and work_order not in orders:
         raise ValueError("找不到指定的原工单")
     images = {image["image_id"]: image for image in data["images"]}
-    return scoped_queue(data, root, workflow, orders, images, ledger_reader(root, images, local_facts),
+    ledger_for = ledger_reader(root, images, local_facts)
+    attach_comparisons = comparison_reader(data, root, images, ledger_for)
+    return scoped_queue(data, root, workflow, orders, images, ledger_for, attach_comparisons,
                         work_order, round_id, handoff.get("existing_work_image_ids", []))
 
 
-def scoped_queue(data, root, workflow, orders, images, ledger_for, work_order, round_id=None, independent=()):
+def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_comparisons, work_order,
+                 round_id=None, independent=()):
     order = orders.get(work_order, workflow)
     waves = order.get("rounds", [])
     wave = waves[-1] if waves else {}
@@ -140,6 +259,9 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, work_order, r
         result.update(stage="plan", suggested_members=plan.get("suggested_members", {}))
         if plan.get("suggested_blocked"):
             result["suggested_blocked"] = plan["suggested_blocked"]
+        result["pages"] = list(planned_pages(result, images, ledger_for))
+        for row in result["pages"]:
+            attach_comparisons(row)
         return result
 
     # 优先取最靠后的实际阶段；退回时仍让所有无依赖的同阶段页一起进队。
@@ -220,6 +342,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, work_order, r
                 row.update(action="prepare_batch_preflight", review_evidence=read.get("evidence"))
         else:
             row.update(action="record_disposition", outcome=read.get("outcome"))
+        attach_comparisons(row)
     if (stage == "rereview" and not problems and not detail["pending_rereview_image_ids"]
             and not any(p["ledger"].get("error") or p["ledger"].get("inflight") for p in result["pages"]
                         if p["action"] != "blocked")):
@@ -321,7 +444,8 @@ def dispatch_plan(scopes):
             "work_order": key[0], "round_id": key[1],
             "round_preparation": [], "batch_preflight": [], "parallel_review": [],
         })
-        fields = ("image_id", "action", "batch_id", "round", "review_round", "image_version", "image_sha256")
+        fields = ("image_id", "action", "batch_id", "round", "review_round", "image_version", "image_sha256",
+                  "comparison_inputs", "comparison_instruction")
         group[actions[row["action"]]].append({field: row[field] for field in fields if field in row})
 
     return {"scopes": list(groups.values()), "conflicting_image_ids": sorted(conflicts)}
@@ -331,10 +455,11 @@ def all_queues(data, root, local_facts=()):
     workflow, orders = validated_workflow(data)
     images = {image["image_id"]: image for image in data["images"]}
     ledger_for = ledger_reader(root, images, local_facts)
+    attach_comparisons = comparison_reader(data, root, images, ledger_for)
     scopes = []
     for work_order in (None, *orders):
         try:
-            scope = scoped_queue(data, root, workflow, orders, images, ledger_for, work_order)
+            scope = scoped_queue(data, root, workflow, orders, images, ledger_for, attach_comparisons, work_order)
         except (OSError, KeyError, TypeError, ValueError) as exc:
             rounds = orders.get(work_order, workflow).get("rounds", [])
             wave = rounds[-1] if rounds else {}
@@ -347,11 +472,10 @@ def all_queues(data, root, local_facts=()):
                     "action": "blocked" if blocker else "reconcile_scope_gate", "blocker": blocker,
                     "resume_when": blocker.get("resume_when") if blocker else "补齐本工单门禁指出的证据后复查",
                 })})
+                attach_comparisons(pages[-1])
             scopes.append({"ok": False, "work_order": work_order, "round_id": wave.get("round_id"), "pages": pages,
                            "error": str(exc), "resume_when": "本工单门禁证据有变化后复查"})
             continue
-        if scope["stage"] == "plan":
-            scope["pages"] = list(planned_pages(scope, images, ledger_for))
         if "next_gate" in scope:
             errors, detail = batch_gate(data, "submit", root=root, work_order=work_order)
             if errors:

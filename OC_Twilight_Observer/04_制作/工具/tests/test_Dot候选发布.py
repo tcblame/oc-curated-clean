@@ -12,7 +12,8 @@ import zlib
 import test_漫画生产清单 as production_fixtures
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from Dot候选发布 import AREA, GALLERY, INDEX, MANIFEST, README, RECORDS, STORIES, stage_publication
+from Dot候选发布 import AREA, GALLERY, INDEX, MANIFEST, README, RECORDS, STORIES, precheck_manifest, stage_publication
+from Dot准备清单回写 import git_blob
 
 
 JOB = "publish-fixture"
@@ -126,6 +127,27 @@ class DotPublicationTests(unittest.TestCase):
         self.stage([file])
         self.assertEqual(self.git("show", f":{STORY_TARGET}"), self.raw)
         self.assertEqual((self.root / ORIGINAL).read_bytes(), uncommitted)
+
+    def test_local_precheck_requires_current_candidate_before_formal_publish(self):
+        publication = dict(self.manifest, issues=[])
+        final = json.dumps(publication).encode()
+        pending = copy.deepcopy(publication)
+        pending["images"][0].update(path=ORIGINAL, version="v002")
+        previous = json.dumps(pending).encode()
+        request = {
+            "operation": "publish", "base_commit": self.tip, "files": [self.candidate()],
+            "patch": {"base_manifest_blob": git_blob(previous), "result_sha256": sha256(final).hexdigest()},
+        }
+        with self.assertRaisesRegex(ValueError, "正式发布 P01.version"):
+            precheck_manifest(request, previous, final)
+
+        pending["images"][0]["version"] = "v003"
+        registered = json.dumps(pending).encode()
+        with self.assertRaisesRegex(ValueError, "基线 blob"):
+            precheck_manifest(request, registered, final)
+        request["patch"]["base_manifest_blob"] = git_blob(registered)
+        self.assertTrue(precheck_manifest(request, registered, final)["ok"])
+        self.assertEqual(self.index_changes(), [])
 
     def test_missing_image_wrong_blob_and_path_escape_are_rejected(self):
         file = self.candidate()
