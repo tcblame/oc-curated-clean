@@ -1,0 +1,90 @@
+{
+  "reader": "/root/stairs_w20_v007_formal",
+  "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "version": "v007",
+  "batch_round_id": "WEIYANG-20261126-W20",
+  "round": 3,
+  "sha256": "7696c1680fe7f2a623648e96cd37e832e86b3b4419054751d5d3f54096b1bed8",
+  "git_blob": "0641ee08e73e8fe215e6ec174807a830f15701fe",
+  "bytes": 2281404,
+  "target_opens": 1,
+  "opened_at": "2026-12-07T17:52:11.591Z",
+  "returned_at": "2026-12-07T17:52:12.206Z",
+  "reviewed_at": "2026-12-07T17:52:29.311Z",
+  "raw_open_tool": "functions.exec → tools.view_image",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_hints": "none",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "location": "左上至中上",
+      "observation": "单一高位斜俯镜头。高跑踏棱以画面纵向为主，梯级沿画面向右下接到平台左边；栏杆靠高跑外侧，未横过转向口。"
+    },
+    {
+      "location": "中上矩形平台",
+      "observation": "同一带细缝的磨石平台左边接高跑，下边整宽接低跑；平台左下角是两边的共同角，踏面中间有可实际踩踏的转身空间。"
+    },
+    {
+      "location": "中央偏右至下方",
+      "observation": "低跑踏棱近横向；各级依次向画面下方落下。最末级亮踏棱下可见暗竖踢面，其下有独立、宽于单级踏面的磨石站立区，左边及右边分别由同一底层空间的边界围出。"
+    },
+    {
+      "location": "右下及底部",
+      "observation": "右栏杆和低跑在靠墙门框之前结束。地坪延入门前，到一条薄门槛，无新增踢面、墙隔断或空隙；门框位于低跑旁边且比低跑末端靠画面前方，不压在梯段投影下。门扇看起来合上，有把手；玻璃内确实能看见有拼缝的暖色外侧铺道及植被，不把图读成门已打开。"
+    },
+    {
+      "location": "全图及四周边缘",
+      "observation": "磨石踏面和地坪、低饱和绿墙裙、铜金色边条与斑驳暖光一致。未见人物、衣着、异物、重叠分岔、文字、编号、标牌、箭头、气泡或分格。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "末阶踢面是否真实落到可站地坪，且能在同标高走到唯一门槛？",
+      "location": "低跑底端至右下门框",
+      "observation": "最后一道踏棱下的暗竖带形成清楚踢面，脚下磨石地坪连续延至前景与右侧门脚，仅见薄门槛，途中无台差、悬空、栏杆或墙；门扇是可辨识的正常门而非第二个高处出口。",
+      "result": "pass",
+      "reader_impact": "下完末阶可以在地坪站定后右转走到门，不需要跨空或加一步。",
+      "severity": "advisory"
+    },
+    {
+      "question": "两跑是否借同一平台相邻边转向，而非被栏杆割断或分成两个平台？",
+      "location": "左上高跑与中上平台交界、平台下缘",
+      "observation": "高跑从平台左边进，低跑自平台下边出，共用左下角；平台内缘开敞，栏杆在侧边并未横截两处接缝。",
+      "result": "pass",
+      "reader_impact": "不依赖文字就能认出同一处折向。",
+      "severity": "advisory"
+    },
+    {
+      "question": "门是否在楼梯下，暖路是否只是光斑或反射？",
+      "location": "低跑外侧底端、右下门玻璃及门脚",
+      "observation": "门框和梯身之间有独立的底层地面段；玻璃中可见暖色铺地的拼缝与道旁植被，明显区别于室内磨石地坪的暖光斑。",
+      "result": "pass",
+      "reader_impact": "出口位置清楚，还能看到少量外路；不误称门扇已经开启。",
+      "severity": "advisory"
+    },
+    {
+      "question": "是否有其他新增硬伤，含人、错位、字或分格？",
+      "location": "全图，含上左裁边、墙裙、所有踏面、门与玻璃",
+      "observation": "无人，无文字和气泡，无分格或第二门；地坪接缝和框线属于场景本身。暖光、旧磨石与空景条件成立。",
+      "result": "pass",
+      "reader_impact": "可直接当楼梯空景参考，不会读出额外角色、指示或并行路线。",
+      "severity": "advisory"
+    }
+  ],
+  "addressed_bottom_landing": {
+    "challenge_number": 1,
+    "result": "resolved"
+  },
+  "outcome": "pass"
+}
