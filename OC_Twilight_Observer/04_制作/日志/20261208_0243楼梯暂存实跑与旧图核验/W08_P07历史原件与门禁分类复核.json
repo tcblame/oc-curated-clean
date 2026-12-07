@@ -1,0 +1,108 @@
+{
+  "checked_at_utc": "2026-12-07T19:14:05.407Z",
+  "source_head": "03cb599ed851f0ee1a878d3e4f3091aa1cea5e3c",
+  "staged_reproduction_base": "654de9376522ab58bbc32947e77164567a5fe291",
+  "source_gate_blob": "8c1d7b6c996a1372c28878d5116775242a6d55d8",
+  "source_prompt_validator_blob": "1fcfba4aadf6a97933577160a1dc321013265266",
+  "target_id": "DS20261126-01-P07",
+  "raw_byte_verification": [
+    {
+      "attempt": 17,
+      "version": "v017",
+      "bytes": 2459233,
+      "blob": "7c93e8e8788addcd6de4b7a60741c2dc458ad286",
+      "sha256": "a88871c9b7be34e13f799634a6ac2feab18cc18aa9839ee8032dff04863b9647"
+    },
+    {
+      "attempt": 18,
+      "version": "v018",
+      "bytes": 2585240,
+      "blob": "ad882ed926e9c9014f82691310c65251277e72f8",
+      "sha256": "01229bd4ad6f7f0f2ec81a435e1b73bb250848378b6e80470617fd920c5e500f"
+    }
+  ],
+  "source_pins": [
+    {
+      "pin": "2e2ba038e1997b3a635f66925c58ad9acd1768b2",
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_GitHub原件读取修复/P07_v018_同版确认2.json",
+      "blob": "653c4593fd6861b57ccfee26813180d3d947baa3",
+      "current_match": true
+    },
+    {
+      "pin": "2e2ba038e1997b3a635f66925c58ad9acd1768b2",
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_GitHub原件读取修复/P07_v018_同版确认3.json",
+      "blob": "a6184e98e6046003d3fa9122e9fd8557bb79df3a",
+      "current_match": true
+    },
+    {
+      "pin": "741178bc43c6b39fb90acff95099f16479459eb0",
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_两页修正分镜重绘/DS20261126-01-P07/实发终态.json",
+      "blob": "962342d4b8a71d670599b9a47359083c292e15af",
+      "current_match": true
+    },
+    {
+      "pin": "741178bc43c6b39fb90acff95099f16479459eb0",
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_两页修正分镜重绘/DS20261126-01-P07/独立完整检查.json",
+      "blob": "3226976d9432efcca12d5fe30f38e9362f2096bd",
+      "current_match": true
+    },
+    {
+      "pin": "fc6c215093fcc7dfecb3868e56d1a9c49385c44d",
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/DS20261126-01-P07/AI粗看.json",
+      "blob": "658cc252a4b5793ad55f4dbe3f37a7efc0a54e0e",
+      "current_match": true
+    },
+    {
+      "pin": "fc6c215093fcc7dfecb3868e56d1a9c49385c44d",
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/DS20261126-01-P07/实发终态.json",
+      "blob": "629709eb81c984b08c80268aa47304ebf2cb1fd1",
+      "current_match": true
+    },
+    {
+      "pin": "fbd1d6bef659815388de6a2ac67bd8ad3f48cf59",
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_GitHub归档与原定时续接/用户最新纠正与归档说明.md",
+      "blob": "6e0c37b013a4d8e45155f664dabe96691af335d7",
+      "current_match": true
+    },
+    {
+      "pin": "f9b08acd02fd131f97d1c9629a15eff51d994036",
+      "path": "OC_Twilight_Observer/04_制作/日志/20261201_Responses2.6两页试修/用户纠正与缓存复核.md",
+      "blob": "5ab52eedb52c7bd0163174a8be69d26ac1c14893",
+      "current_match": true,
+      "decision": [
+        "当前只确认了需求调整，尚未改造运行器或编写下一版完整提示词，也未获得本轮之外的新生成执行授权。两张试修候选均不放行；本次否定的是方法，用户尚未逐张指定新图里所有缺陷的位置，不能补造逐图失败证据。"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "attempt": 17,
+      "observed": "同一用户裁决直接否定两张试修候选；P07 v017 仅有父审粗看。现有拒绝归档规则只精确匹配 P08 v015。应按 P07 独立调用时间、原图及原裁决登记为不放行历史；不能填独立审图。",
+      "status": "rejected_not_released"
+    },
+    {
+      "attempt": 18,
+      "observed": "实发 action=generate，为整页重绘，三张输入均为身份或衣装参考；账本原字段仍是 repair、review_round=2、没有 prompt_change。原首读通过但没有可核 open/review UTC；历史同版确认2通过，确认3因第二格先看到回答再看到提问而失败。不能登记成连续三次通过或次日新方案首审。",
+      "original_first_opened_at": null,
+      "original_third_opened_at": null,
+      "historical_outcomes": [
+        "pass",
+        "pass",
+        "fail"
+      ],
+      "status": "reviewed_failed_not_released"
+    }
+  ],
+  "official_gate_reproduced_without_changes": {
+    "gate": "staged",
+    "exit_code": 1,
+    "errors": [
+      "DS20261126-01-P07 2026-12-01T10:11:28.654167+08:00 已生成的返修图缺少逐图返修回执或已核证的新方案首审",
+      "DS20261126-01-P07 2026-12-01T10:40:53.202766+08:00 已生成的返修图缺少逐图返修回执或已核证的新方案首审"
+    ]
+  },
+  "next": "需要正式的非放行历史承接：v017 绑定已撤用裁决；v018 绑定实发 action 与同版原回执，保留缺失时间和失败。不改旧账，不放宽当前图的审修要求。",
+  "new_model_calls": 0,
+  "new_image_reads": 0,
+  "images_submitted": 0
+}
