@@ -1,0 +1,127 @@
+{
+  "production_fixed_at": "aaab82a2c2e8417f53255143b7b2c3d898a39441",
+  "baseline_ledger_tree": "2728265df459901866cb72ed2ead7365308060bc",
+  "baseline_audit_commit": "994c02c32be0a5eae10cb5e6a38156aa570c8205",
+  "ten_story_scope_includes_refs": true,
+  "counts": {
+    "started": 856,
+    "completed": 838,
+    "failed": 12,
+    "unknown_terminal": 6
+  },
+  "per_order": {
+    "READER-20261201-SEVEN": {
+      "rounds_opened": 41,
+      "rounds_closed_remote": 40,
+      "tagged_model_started": 53
+    },
+    "READER-20261206-LAUNDRY-P06": {
+      "rounds_opened": 15,
+      "rounds_closed_remote": 14,
+      "tagged_model_started": 8
+    }
+  },
+  "appended_ledger_files": [
+    {
+      "filename": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用事实.jsonl",
+      "blob": "c6ab801ed5736f35e40c1b78af241a3f145aa41f",
+      "additions": 2,
+      "deletions": 0,
+      "events": [
+        {
+          "target_id": "DS20261126-05-P06",
+          "budget_id": "DS20261126-05-P06",
+          "attempt": 19,
+          "state": "started",
+          "started_at": "2026-12-07T10:04:07.968Z",
+          "batch_round_id": "READER-20261206-LAUNDRY-P06-R15",
+          "image_version": "v019"
+        },
+        {
+          "target_id": "DS20261126-05-P06",
+          "budget_id": "DS20261126-05-P06",
+          "attempt": 19,
+          "state": "completed",
+          "started_at": "2026-12-07T10:04:07.968Z",
+          "completed_at": "2026-12-07T10:04:57.613Z",
+          "batch_round_id": "READER-20261206-LAUNDRY-P06-R15",
+          "image_version": "v019"
+        }
+      ]
+    },
+    {
+      "filename": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用事实.jsonl",
+      "blob": "08c2775b2b0b0e4189e9bde2616d3eb0da4c548d",
+      "additions": 4,
+      "deletions": 0,
+      "events": [
+        {
+          "target_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "budget_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "attempt": 6,
+          "state": "started",
+          "started_at": "2026-12-07T17:01:21.967Z",
+          "batch_round_id": "WEIYANG-20261126-W19",
+          "image_version": "v006"
+        },
+        {
+          "target_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "budget_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "attempt": 6,
+          "state": "completed",
+          "started_at": "2026-12-07T17:01:21.967Z",
+          "completed_at": "2026-12-07T17:02:06.315Z",
+          "batch_round_id": "WEIYANG-20261126-W19",
+          "image_version": "v006"
+        },
+        {
+          "target_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "budget_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "attempt": 7,
+          "state": "started",
+          "started_at": "2026-12-07T17:48:02.839Z",
+          "batch_round_id": "WEIYANG-20261126-W20",
+          "image_version": "v007"
+        },
+        {
+          "target_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "budget_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "attempt": 7,
+          "state": "completed",
+          "started_at": "2026-12-07T17:48:02.839Z",
+          "completed_at": "2026-12-07T17:48:32.679Z",
+          "batch_round_id": "WEIYANG-20261126-W20",
+          "image_version": "v007"
+        }
+      ]
+    },
+    {
+      "filename": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用事实.jsonl",
+      "blob": "6d685389b1d992ece455b5a5690b9903efe95cae",
+      "additions": 2,
+      "deletions": 0,
+      "events": [
+        {
+          "target_id": "DS20261126-10-P04",
+          "budget_id": "DS20261126-10-P04",
+          "attempt": 10,
+          "state": "started",
+          "started_at": "2026-12-07T10:17:44.545Z",
+          "batch_round_id": "READER-20261201-SEVEN-R41",
+          "image_version": "v010"
+        },
+        {
+          "target_id": "DS20261126-10-P04",
+          "budget_id": "DS20261126-10-P04",
+          "attempt": 10,
+          "state": "completed",
+          "started_at": "2026-12-07T10:17:44.545Z",
+          "completed_at": "2026-12-07T10:18:32.141Z",
+          "batch_round_id": "READER-20261201-SEVEN-R41",
+          "image_version": "v010"
+        }
+      ]
+    }
+  ],
+  "rule": "按真实账本 started 与同 budget_id/attempt 终态配对；独立队列读取与本地封账不算模型调用。旧问题当时 32 为会话可见的逐小时回报，不是服务端全历史/界面字段；不要与工单轮次数或实发数相加。"
+}
