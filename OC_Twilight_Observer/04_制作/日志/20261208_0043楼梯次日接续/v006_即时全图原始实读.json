@@ -1,0 +1,34 @@
+{
+  "image_id":"DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "version":"v006",
+  "round":2,
+  "batch_round_id":"WEIYANG-20261126-W19",
+  "review_role":"immediate_independent_reader",
+  "image_identity":{"path":"/workspace/shared/dec06review/dec08-0043/output.png","format":"PNG RGB","width":1185,"height":1327,"bytes":2350365,"sha256":"006f1b683ef6c73b8f54dc433d5f8efed0dab1329391c704551e5b1967d74c62","git_blob":"c0dd8c678cb36d9200b39ec9f33dccd340f8202a","verified":true},
+  "acceptance_path":"/workspace/shared/dec06review/dec08-0043/stair-v006-acceptance.json",
+  "history_inherited":true,
+  "memory_attached":true,
+  "previous_reviews_visible":false,
+  "prior_verdict_used_as_evidence":false,
+  "kb_hints":"none",
+  "decision_basis":"current_image_and_acceptance",
+  "open_receipt":{"tool":"tools.view_image","parameters":{"path":"/workspace/shared/dec06review/dec08-0043/output.png"},"return":"success: image_url rendered as full image; tool wall time 0.3 s","open_count":1,"before_open_utc":"2026-12-07T17:02:26Z","after_return_utc":"2026-12-07T17:02:31Z"},
+  "review_completed_utc":"2026-12-07T17:02:37Z",
+  "review_scope":"full_image",
+  "checked_categories":["identity_outfit","anatomy_position","exact_text","balloons_reading","continuity_regression"],
+  "observations":{
+    "current_image_first":"单一高位斜俯；左上数个长条踏面逐次向右、向画面下方错开，尽头接右上方近方形水磨石平台。平台下边接一列横向踏棱和明显暗色踢面。该列尽头的横构件贴着唯一开门的门框顶部，而门槛与室内下方低地位于其下，门外可见铺砖路和植物，有暖夕光。",
+    "identity_outfit":"PASS：无人、无角色或服装要求，空景符合；暖夕光和校内常见水磨石楼梯场景成立。",
+    "anatomy_position":"FAIL：无人体问题；两跑在平台的转向成立，但低跑末端落点未连接可走低地，末阶正顶在门楣级别。",
+    "exact_text":"PASS：期望为空。全图未见校牌、贴字、箭头或对白。",
+    "balloons_reading":"PASS：没有气泡或画格；单幅眼动顺序左上至平台再向下，末端的空间问题另计。",
+    "continuity_regression":"FAIL：高跑—平台—低跑连贯；低跑—地面—门槛断开。仅对当前图核验，无旧图比对。"
+  },
+  "challenge_checks":[
+    {"question":"遮掉扶手，仅凭踏棱和踢面，还能否从左高跑踏入平台？","location":"左上高跑至平台左边；第一条实际接合带约从(555,226)至平台共同内转角(583,548)。坐标为近似原图像素。","observation":"金属鼻口和相邻窄踢面反复出现，每级近端向右下错开，最后一窄踢面紧贴平台左边，无横杆或墙插入。平台左边装饰性内线不是主要证据。","result":"PASS","severity":"none","reader_impact":"脱离扶手仍能读出左向右下完第一跑并进入平台。"},
+    {"question":"平台两道接合是否真共角、并由相邻边下第二跑？","location":"第二条实际接合边/平台下侧横向鼻口约从(583,548)到(919,555)，与第一条相交于(583,548)附近；平台内描边相交略靠内。","observation":"横鼻口下方紧随第一段可见的暗踢面，然后是重复横向鼻口与踢面；第一跑踏棱近竖向而第二跑近横向。左跑下至平台后，可从邻接下边自然转向下第二跑。","result":"PASS","severity":"none","reader_impact":"转向可从真实踏面和踢面辨认，不必用栏杆或抽象几何补全。"},
+    {"question":"下完低跑能否沿平地走到唯一门、再到室外？","location":"低跑最后可见横边/门楣约(560,1054)至(945,1057)；门口地面过渡位于(649,1221)至(802,1218)附近。","observation":"连续踏面的最末一条就在门框上沿，横边下方紧接门洞和门扇玻璃而非末阶后的一块落脚平地。门槛确与室外铺砖相连，但室内平面只在楼梯侧面及门底可见，没有承接低跑下行方向的地面；没有显示可替代的底端转向或续阶。","result":"FAIL","severity":"blocking","reader_impact":"读者可辨认唯一门与外路，却无法从末阶步行到门槛；画成了梯段落在门楣，须猜隐藏通路或跨落差，违反明确验收。"}
+  ],
+  "outcome":"FAIL",
+  "blocking_issue":"低跑尽头与门楣重合，末阶至门前低地的可走连接没有成立。"
+}
