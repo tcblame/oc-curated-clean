@@ -1,0 +1,91 @@
+{
+  "observed_at": "2026-12-07T20:12:31.402Z",
+  "production_head": "bacec03cdb324b15174eff085ca54c879d619c45",
+  "isolated_detached_git_base": "654de9376522ab58bbc32947e77164567a5fe291",
+  "exact_production_manifest_blob": "758217da220e40965fd179de3c30e163c2445b2a",
+  "executor_blob": "91b93bd01090b4d38793aca419cfff4102dc78c2",
+  "workflow_blob": "d4d41056c445e43d5e14bdb9d5cd5bf1be783850",
+  "identity_gate_blob": "7764ad9ffd4813aea31f45e8c9ba48a6c303c41c",
+  "cases": [
+    {
+      "image_id": "DS20261126-05-P06",
+      "version": "v019",
+      "original_sha256": "940de6dc09b863f043c904c7d970a6ca2d756de8ea27df885aba73911af6a258",
+      "structure_errors": [],
+      "history_required_checks": [
+        {
+          "gate": "batch",
+          "step": "submit",
+          "work_order": "READER-20261206-LAUNDRY-P06"
+        }
+      ],
+      "verify_new_reviews_completed": true,
+      "batch_submit_errors": [],
+      "batch_plan_errors": [],
+      "recorded_rereview_outcome": "fail",
+      "submit_image_ids": [],
+      "next_round_suggested": {},
+      "local_only": true,
+      "remote_closed": false
+    },
+    {
+      "image_id": "DS20261126-10-P04",
+      "version": "v010",
+      "original_sha256": "737d508c23d328de874208400a308207c4f2433c73e41f0b8bbcb49b56e0ab2d",
+      "structure_errors": [],
+      "history_required_checks": [
+        {
+          "gate": "batch",
+          "step": "submit",
+          "work_order": "READER-20261201-SEVEN"
+        }
+      ],
+      "verify_new_reviews_completed": true,
+      "batch_submit_errors": [],
+      "batch_plan_errors": [],
+      "recorded_rereview_outcome": "fail",
+      "submit_image_ids": [],
+      "next_round_suggested": {
+        "DS20261126-05-P05": {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-05-P05:20261206E",
+          "round": 4,
+          "image_version": "v029",
+          "image_sha256": "d784fd937ae4731886ec1518441f65ef0c5ae9e69b27e0e56eb7432081473bfe"
+        },
+        "DS20261126-10-P03": {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03:20261207A",
+          "round": 4,
+          "image_version": "v015",
+          "image_sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5"
+        },
+        "DS20261126-10-P04": {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
+          "round": 7,
+          "image_version": "v010",
+          "image_sha256": "737d508c23d328de874208400a308207c4f2433c73e41f0b8bbcb49b56e0ab2d"
+        }
+      },
+      "local_only": true,
+      "remote_closed": false
+    }
+  ],
+  "actual_map_spawn_parameters_verified": false,
+  "map_provenance_conflicts": [
+    {
+      "context_id": "/root/map_p04_v010_instant",
+      "creation_sidecar_fork_turns": "none",
+      "reader_report": "原审读记录称继承父历史及环境记忆；即时回执自报 fork_turns=all；原工具发起参数待核。保留两份，不用外推原生参数。"
+    },
+    {
+      "context_id": "/root/map_p04_v010_formal",
+      "creation_sidecar_fork_turns": "none",
+      "reader_report": "原审读记录称继承父历史及环境记忆；即时回执自报 fork_turns=all；原工具发起参数待核。保留两份，不用外推原生参数。"
+    }
+  ],
+  "remote_workflow_input_limit": "现行 apply_manifest 在新建 detached worktree 校验真实原图；现行 workflow 没有非 Git 原件注入步骤。旧远端回执不能视为已收尾。",
+  "raw_files_written_to_git": 0,
+  "staged_paths": 0,
+  "new_model_calls": 0,
+  "new_read_calls": 0,
+  "manifest_published": false
+}
