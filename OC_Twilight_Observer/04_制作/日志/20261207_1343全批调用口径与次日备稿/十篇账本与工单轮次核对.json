@@ -1,0 +1,869 @@
+{
+  "pinned_commit": "2728265df459901866cb72ed2ead7365308060bc",
+  "manifest_blob": "c63f5518befbbff5f483e5d44d508e51c4f5e86a",
+  "methodology": "十个固定 Git blob 与本地原账本精确匹配，按额度和序号唯一配对 started 和终态，两侧均有时间则复核实际开始时间相同；只数实际 started 记录，不拿旧账已入库页推算。时间比较统一为UTC；应用显式 work_order_id，不将旧未标注记录追认为同一工单。",
+  "totals": {
+    "started": 852,
+    "completed": 834,
+    "failed": 12,
+    "without_terminal": 6
+  },
+  "hist_tools": {
+    "image_gen.imagegen": 303,
+    "OpenAI Images API": 477,
+    "OpenAI Responses API image_generation": 3,
+    "OpenAI built-in imagegen": 69
+  },
+  "sources": [
+    {
+      "story": "DS20261126-01",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用事实.jsonl",
+      "git_blob": "3efdc803cc07a39377b48aba1c2af9af4bdd8fa6",
+      "bytes": 1445105,
+      "rows": 240,
+      "totals": {
+        "started": 120,
+        "completed": 117,
+        "failed": 3,
+        "without_terminal": 0
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 120
+      }
+    },
+    {
+      "story": "DS20261126-02",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/02_伞往你那边倒/原生调用事实.jsonl",
+      "git_blob": "7fef0243972ddc708ed97ea9af96ea813589d370",
+      "bytes": 951039,
+      "rows": 145,
+      "totals": {
+        "started": 75,
+        "completed": 69,
+        "failed": 1,
+        "without_terminal": 5
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 75
+      }
+    },
+    {
+      "story": "DS20261126-03",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用事实.jsonl",
+      "git_blob": "3083bc70bbf9827fe7f53846cd2f94aece4cec97",
+      "bytes": 1049768,
+      "rows": 174,
+      "totals": {
+        "started": 87,
+        "completed": 86,
+        "failed": 1,
+        "without_terminal": 0
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 87
+      }
+    },
+    {
+      "story": "DS20261126-04",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/04_多出来的取件码/原生调用事实.jsonl",
+      "git_blob": "06206096a4de8e11d801fc68be8e32801eb88a41",
+      "bytes": 951528,
+      "rows": 148,
+      "totals": {
+        "started": 74,
+        "completed": 70,
+        "failed": 4,
+        "without_terminal": 0
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 74
+      }
+    },
+    {
+      "story": "DS20261126-05",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用事实.jsonl",
+      "git_blob": "cc201d6df545a92588598dd0d81d0cdeb00e9143",
+      "bytes": 858588,
+      "rows": 188,
+      "totals": {
+        "started": 94,
+        "completed": 94,
+        "without_terminal": 0
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 63,
+        "READER-20261201-SEVEN": 24,
+        "READER-20261206-LAUNDRY-P06": 7
+      }
+    },
+    {
+      "story": "DS20261126-06",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用事实.jsonl",
+      "git_blob": "0b4b3f504b79c639ddf4cff33d1beb18292d2034",
+      "bytes": 708435,
+      "rows": 164,
+      "totals": {
+        "started": 82,
+        "completed": 81,
+        "failed": 1,
+        "without_terminal": 0
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 72,
+        "READER-20261201-SEVEN": 10
+      }
+    },
+    {
+      "story": "DS20261126-07",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/原生调用事实.jsonl",
+      "git_blob": "d47054ba8d0f6588f30f42d5fe43df71ce672949",
+      "bytes": 488486,
+      "rows": 114,
+      "totals": {
+        "started": 57,
+        "completed": 57,
+        "without_terminal": 0
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 57
+      }
+    },
+    {
+      "story": "DS20261126-08",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/08_你先别按删除/原生调用事实.jsonl",
+      "git_blob": "6262304149c029e4f9fbab3b31d5f8b7a6e3eb12",
+      "bytes": 759831,
+      "rows": 190,
+      "totals": {
+        "started": 95,
+        "completed": 95,
+        "without_terminal": 0
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 87,
+        "READER-20261201-SEVEN": 8
+      }
+    },
+    {
+      "story": "DS20261126-09",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/09_黑板右下角/原生调用事实.jsonl",
+      "git_blob": "b597bb01f68b494e3ec23779fe79e5940278fc83",
+      "bytes": 709136,
+      "rows": 160,
+      "totals": {
+        "started": 80,
+        "completed": 80,
+        "without_terminal": 0
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 80
+      }
+    },
+    {
+      "story": "DS20261126-10",
+      "git_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用事实.jsonl",
+      "git_blob": "9eb1ec76ba24298c4a5c4f3f4b6420d21b005f19",
+      "bytes": 1163938,
+      "rows": 175,
+      "totals": {
+        "started": 88,
+        "completed": 85,
+        "failed": 2,
+        "without_terminal": 1
+      },
+      "starts_by_tag": {
+        "untagged_or_global": 78,
+        "READER-20261201-SEVEN": 10
+      }
+    }
+  ],
+  "cutoffs": {
+    "2026-12-04T08:10:00+08:00": {
+      "READER-20261201-SEVEN": {
+        "rounds_open": 13,
+        "tagged_model_starts": 25
+      },
+      "READER-20261206-LAUNDRY-P06": {
+        "rounds_open": 0,
+        "tagged_model_starts": 0
+      }
+    },
+    "2026-12-04T09:00:00+08:00": {
+      "READER-20261201-SEVEN": {
+        "rounds_open": 13,
+        "tagged_model_starts": 25
+      },
+      "READER-20261206-LAUNDRY-P06": {
+        "rounds_open": 0,
+        "tagged_model_starts": 0
+      }
+    },
+    "2026-12-05T11:11:00+08:00": {
+      "READER-20261201-SEVEN": {
+        "rounds_open": 22,
+        "tagged_model_starts": 33
+      },
+      "READER-20261206-LAUNDRY-P06": {
+        "rounds_open": 0,
+        "tagged_model_starts": 0
+      }
+    },
+    "2026-12-07T13:43:33+08:00": {
+      "READER-20261201-SEVEN": {
+        "rounds_open": 40,
+        "tagged_model_starts": 52
+      },
+      "READER-20261206-LAUNDRY-P06": {
+        "rounds_open": 15,
+        "tagged_model_starts": 7
+      }
+    }
+  },
+  "archived_hourly_reports": {
+    "distinct_event_ids": 43,
+    "first": "2026-11-26T07:43:33+00:00",
+    "last": "2026-11-29T11:43:33+00:00",
+    "body_verified": 1,
+    "actual_delivery_confirmed": 0,
+    "scope": "库内报告索引而非调度服务器全量。索引停在11月29日，不能当成UI的30多次或当前完整唤醒总数。",
+    "event_ids": [
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-26T07:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-27T18:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-27T19:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-27T20:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-27T21:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-27T22:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-27T23:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T00:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T01:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T02:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T03:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T04:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T05:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T06:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T07:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T08:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T09:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T10:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T11:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T12:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T13:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T14:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T15:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T16:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T17:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T18:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T19:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T20:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T21:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T22:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-28T23:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T00:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T01:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T02:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T03:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T04:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T05:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T06:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T07:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T08:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T09:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T10:43:33+00:00",
+      "automation-prompt:6afd0ba7d8a88191b83d92a7b29a86d8:2026-11-29T11:43:33+00:00"
+    ]
+  },
+  "production_rounds": [
+    {
+      "work_order": "READER-20261201-SEVEN",
+      "rounds": 40,
+      "rounds_closed": 40,
+      "round_ids": [
+        "READER-20261201-SEVEN-R01",
+        "READER-20261201-SEVEN-R02",
+        "READER-20261201-SEVEN-R03",
+        "READER-20261201-SEVEN-R04",
+        "READER-20261201-SEVEN-R05",
+        "READER-20261201-SEVEN-R06",
+        "READER-20261201-SEVEN-R07",
+        "READER-20261201-SEVEN-R08",
+        "READER-20261201-SEVEN-R09",
+        "READER-20261201-SEVEN-R10",
+        "READER-20261201-SEVEN-R11",
+        "READER-20261201-SEVEN-R12",
+        "READER-20261201-SEVEN-R13",
+        "READER-20261201-SEVEN-R14",
+        "READER-20261201-SEVEN-R15",
+        "READER-20261201-SEVEN-R16",
+        "READER-20261201-SEVEN-R17",
+        "READER-20261201-SEVEN-R18",
+        "READER-20261201-SEVEN-R19",
+        "READER-20261201-SEVEN-R20",
+        "READER-20261201-SEVEN-R21",
+        "READER-20261201-SEVEN-R22",
+        "READER-20261201-SEVEN-R23",
+        "READER-20261201-SEVEN-R24",
+        "READER-20261201-SEVEN-R25",
+        "READER-20261201-SEVEN-R26",
+        "READER-20261201-SEVEN-R27",
+        "READER-20261201-SEVEN-R28",
+        "READER-20261201-SEVEN-R29",
+        "READER-20261201-SEVEN-R30",
+        "READER-20261201-SEVEN-R31",
+        "READER-20261201-SEVEN-R32",
+        "READER-20261201-SEVEN-R33",
+        "READER-20261201-SEVEN-R34",
+        "READER-20261201-SEVEN-R35",
+        "READER-20261201-SEVEN-R36",
+        "READER-20261201-SEVEN-R37",
+        "READER-20261201-SEVEN-R38",
+        "READER-20261201-SEVEN-R39",
+        "READER-20261201-SEVEN-R40"
+      ],
+      "first_open": "2026-12-01T13:18:32.679Z",
+      "last_open": "2026-12-06T21:50:06.986Z"
+    },
+    {
+      "work_order": "READER-20261206-LAUNDRY-P06",
+      "rounds": 15,
+      "rounds_closed": 14,
+      "round_ids": [
+        "READER-20261206-LAUNDRY-P06-R01",
+        "READER-20261206-LAUNDRY-P06-R02",
+        "READER-20261206-LAUNDRY-P06-R03",
+        "READER-20261206-LAUNDRY-P06-R04",
+        "READER-20261206-LAUNDRY-P06-R05",
+        "READER-20261206-LAUNDRY-P06-R06",
+        "READER-20261206-LAUNDRY-P06-R07",
+        "READER-20261206-LAUNDRY-P06-R08",
+        "READER-20261206-LAUNDRY-P06-R09",
+        "READER-20261206-LAUNDRY-P06-R10",
+        "READER-20261206-LAUNDRY-P06-R11",
+        "READER-20261206-LAUNDRY-P06-R12",
+        "READER-20261206-LAUNDRY-P06-R13",
+        "READER-20261206-LAUNDRY-P06-R14",
+        "READER-20261206-LAUNDRY-P06-R15"
+      ],
+      "first_open": "2026-12-06T04:22:39Z",
+      "last_open": "2026-12-06T21:01:25.651Z"
+    }
+  ],
+  "tagged_model_started": [
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R01",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 9,
+      "started_at": "2026-12-01T13:20:54.970Z",
+      "tool": "image_gen.imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R01",
+      "target_id": "DS20261126-08-P02",
+      "attempt": 15,
+      "started_at": "2026-12-02T02:43:32.528Z",
+      "tool": "image_gen.imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R01",
+      "target_id": "DS20261126-08-P10",
+      "attempt": 8,
+      "started_at": "2026-12-02T06:54:32.021Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R01",
+      "target_id": "DS20261126-05-P03",
+      "attempt": 8,
+      "started_at": "2026-12-02T07:55:37.014Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R01",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 9,
+      "started_at": "2026-12-02T08:05:58.307Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R01",
+      "target_id": "DS20261126-10-P03",
+      "attempt": 8,
+      "started_at": "2026-12-02T08:51:07.630Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R01",
+      "target_id": "DS20261126-10-P04",
+      "attempt": 8,
+      "started_at": "2026-12-02T08:59:03.774Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R02",
+      "target_id": "DS20261126-05-P03",
+      "attempt": 9,
+      "started_at": "2026-12-02T11:04:31.828Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R02",
+      "target_id": "DS20261126-08-P10",
+      "attempt": 9,
+      "started_at": "2026-12-02T11:08:14.603Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R02",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 10,
+      "started_at": "2026-12-02T11:11:55.593Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R02",
+      "target_id": "DS20261126-10-P03",
+      "attempt": 9,
+      "started_at": "2026-12-02T11:15:30.072Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R02",
+      "target_id": "DS20261126-10-P04",
+      "attempt": 9,
+      "started_at": "2026-12-02T11:18:29.360Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R03",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 10,
+      "started_at": "2026-12-02T11:35:42.177Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R03",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 11,
+      "started_at": "2026-12-02T11:37:44.737Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R03",
+      "target_id": "DS20261126-10-P03",
+      "attempt": 10,
+      "started_at": "2026-12-02T11:40:55.530Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R04",
+      "target_id": "DS20261126-05-P03",
+      "attempt": 10,
+      "started_at": "2026-12-02T11:57:50.953Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R04",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 12,
+      "started_at": "2026-12-02T12:01:56.100Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R05",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 13,
+      "started_at": "2026-12-02T12:17:56.209Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R07",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 14,
+      "started_at": "2026-12-03T03:02:43.470Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R08",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 15,
+      "started_at": "2026-12-03T05:54:09.390Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R09",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 16,
+      "started_at": "2026-12-03T06:49:14.325Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R10",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 17,
+      "started_at": "2026-12-03T08:49:13.215Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R11",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 18,
+      "started_at": "2026-12-03T09:49:48.211Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R12",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 19,
+      "started_at": "2026-12-03T17:03:10.380Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R13",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 20,
+      "started_at": "2026-12-03T17:19:19.161Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R15",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 21,
+      "started_at": "2026-12-04T08:22:48.882Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R16",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 22,
+      "started_at": "2026-12-04T09:49:29.748Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R17",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 23,
+      "started_at": "2026-12-04T10:55:24.114Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R18",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 24,
+      "started_at": "2026-12-04T16:49:21.721Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R19",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 25,
+      "started_at": "2026-12-04T17:00:34.309Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R20",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 26,
+      "started_at": "2026-12-04T17:47:39.834Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R21",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 27,
+      "started_at": "2026-12-04T18:01:06.505Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R22",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 28,
+      "started_at": "2026-12-04T18:14:03.039Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R23",
+      "target_id": "DS20261126-05-P05",
+      "attempt": 29,
+      "started_at": "2026-12-05T16:52:53.973Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261206-LAUNDRY-P06",
+      "batch_round_id": "READER-20261206-LAUNDRY-P06-R01",
+      "target_id": "DS20261126-05-P06",
+      "attempt": 12,
+      "started_at": "2026-12-06T04:52:03.316Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R26",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 11,
+      "started_at": "2026-12-06T05:42:32.336Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R26",
+      "target_id": "DS20261126-08-P10",
+      "attempt": 10,
+      "started_at": "2026-12-06T05:43:20.248Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R26",
+      "target_id": "DS20261126-10-P03",
+      "attempt": 11,
+      "started_at": "2026-12-06T05:44:05.478Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261206-LAUNDRY-P06",
+      "batch_round_id": "READER-20261206-LAUNDRY-P06-R02",
+      "target_id": "DS20261126-05-P06",
+      "attempt": 13,
+      "started_at": "2026-12-06T06:45:17.373Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R27",
+      "target_id": "DS20261126-08-P10",
+      "attempt": 11,
+      "started_at": "2026-12-06T07:45:32.960Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R27",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 12,
+      "started_at": "2026-12-06T07:46:19.728Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R27",
+      "target_id": "DS20261126-10-P03",
+      "attempt": 12,
+      "started_at": "2026-12-06T07:47:10.840Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R28",
+      "target_id": "DS20261126-08-P10",
+      "attempt": 12,
+      "started_at": "2026-12-06T08:46:33.401Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R28",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 13,
+      "started_at": "2026-12-06T08:47:03.618Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261206-LAUNDRY-P06",
+      "batch_round_id": "READER-20261206-LAUNDRY-P06-R05",
+      "target_id": "DS20261126-05-P06",
+      "attempt": 14,
+      "started_at": "2026-12-06T08:58:03.454Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R29",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 14,
+      "started_at": "2026-12-06T16:51:18.706Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R29",
+      "target_id": "DS20261126-08-P10",
+      "attempt": 13,
+      "started_at": "2026-12-06T16:51:18.706Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R29",
+      "target_id": "DS20261126-10-P03",
+      "attempt": 13,
+      "started_at": "2026-12-06T16:51:18.706Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261206-LAUNDRY-P06",
+      "batch_round_id": "READER-20261206-LAUNDRY-P06-R06",
+      "target_id": "DS20261126-05-P06",
+      "attempt": 15,
+      "started_at": "2026-12-06T16:51:48.005Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R30",
+      "target_id": "DS20261126-08-P10",
+      "attempt": 14,
+      "started_at": "2026-12-06T17:53:43.486Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R30",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 15,
+      "started_at": "2026-12-06T17:53:43.487Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261206-LAUNDRY-P06",
+      "batch_round_id": "READER-20261206-LAUNDRY-P06-R07",
+      "target_id": "DS20261126-05-P06",
+      "attempt": 16,
+      "started_at": "2026-12-06T17:53:52.415Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261206-LAUNDRY-P06",
+      "batch_round_id": "READER-20261206-LAUNDRY-P06-R09",
+      "target_id": "DS20261126-05-P06",
+      "attempt": 17,
+      "started_at": "2026-12-06T18:11:49.167Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261206-LAUNDRY-P06",
+      "batch_round_id": "READER-20261206-LAUNDRY-P06-R11",
+      "target_id": "DS20261126-05-P06",
+      "attempt": 18,
+      "started_at": "2026-12-06T18:57:54.311Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R34",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 16,
+      "started_at": "2026-12-06T19:04:57.150Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R35",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 17,
+      "started_at": "2026-12-06T19:13:59.046Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R37",
+      "target_id": "DS20261126-10-P03",
+      "attempt": 14,
+      "started_at": "2026-12-06T20:13:18.607Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R38",
+      "target_id": "DS20261126-10-P03",
+      "attempt": 15,
+      "started_at": "2026-12-06T20:54:37.200Z",
+      "tool": "OpenAI built-in imagegen"
+    },
+    {
+      "work_order_id": "READER-20261201-SEVEN",
+      "batch_round_id": "READER-20261201-SEVEN-R40",
+      "target_id": "DS20261126-06-P08",
+      "attempt": 18,
+      "started_at": "2026-12-06T21:53:09.966Z",
+      "tool": "OpenAI built-in imagegen"
+    }
+  ],
+  "unpaired_old_starts": [
+    {
+      "target_id": "DS20261126-02-P05",
+      "attempt": 9,
+      "budget_id": "DS20261126-02-P05",
+      "started_at": "2026-11-30T02:24:01.214+00:00",
+      "tool": "OpenAI Images API"
+    },
+    {
+      "target_id": "DS20261126-02-P06",
+      "attempt": 9,
+      "budget_id": "DS20261126-02-P06",
+      "started_at": "2026-11-30T02:24:19.599+00:00",
+      "tool": "OpenAI Images API"
+    },
+    {
+      "target_id": "DS20261126-02-P02",
+      "attempt": 12,
+      "budget_id": "DS20261126-02-P02",
+      "started_at": "2026-11-30T03:15:01.056+00:00",
+      "tool": "OpenAI Images API"
+    },
+    {
+      "target_id": "DS20261126-02-P04",
+      "attempt": 13,
+      "budget_id": "DS20261126-02-P04",
+      "started_at": "2026-11-30T03:29:01.493+00:00",
+      "tool": "OpenAI Images API"
+    },
+    {
+      "target_id": "DS20261126-02-P03",
+      "attempt": 13,
+      "budget_id": "DS20261126-02-P03",
+      "started_at": "2026-11-30T03:29:16.767+00:00",
+      "tool": "OpenAI Images API"
+    },
+    {
+      "target_id": "DS20261126-10-PROP-FOLDING-CART",
+      "attempt": 3,
+      "budget_id": "DS20261126-10-PROP-FOLDING-CART",
+      "started_at": "2026-11-29T09:50:39.564+00:00",
+      "tool": "OpenAI Images API"
+    }
+  ],
+  "next_downstream": "伞篇5笔／地图折叠车1笔旧started仍无终态；不算当前实际在途、不重派。此审计不改变预算、图状态、正式回执或生产轮次。"
+}
