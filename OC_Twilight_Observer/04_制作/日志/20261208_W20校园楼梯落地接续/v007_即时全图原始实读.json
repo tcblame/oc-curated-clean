@@ -1,0 +1,73 @@
+{
+  "reviewer": "stairs_w20_v007_immediate",
+  "context": {
+    "role": "即时独立全图读者",
+    "KB_hints": "none",
+    "KB_or_history_retrieved": false,
+    "ambient_automatic_memory": "unknown; not used as evidence",
+    "sole_image": "/workspace/shared/dec06review/dec08-0143/output.png"
+  },
+  "image_identity": {
+    "version": "v007",
+    "bytes": 2281404,
+    "sha256": "7696c1680fe7f2a623648e96cd37e832e86b3b4419054751d5d3f54096b1bed8",
+    "git_blob": "0641ee08e73e8fe215e6ec174807a830f15701fe"
+  },
+  "open_receipt": {
+    "tool": "functions.exec → tools.view_image",
+    "open_count": 1,
+    "before_open_utc": "2026-12-07T17:48:51.345508876Z",
+    "after_return_utc": "2026-12-07T17:48:52.234459186Z",
+    "result": "success: returned image_url and emitted the rendered full image (1185×1327 view)"
+  },
+  "review_completed_utc": "2026-12-07T17:49:12.440294+00:00",
+  "review_scope": "full_image",
+  "checked_categories": {
+    "identity_outfit": "适用对无人要求：两跑、平台、墙壁、地坪及门外可见区域均无人，服装不适用。",
+    "anatomy_position": "人体不适用；空间适用。两跑踏面、共用平台、末阶踢面、下层地坪及侧门的连续顺序可读。",
+    "exact_text": "全图无文字、校牌或方向箭头。",
+    "balloons_reading": "全图无气泡、分格；靠实体踏面、平台和地坪读路。",
+    "continuity_regression": "仅按现图验收，不与旧稿比较；暖色斑驳光及磨石材料贯通，未发现断层、悬空或第三跑。"
+  },
+  "observations": [
+    "坐标采用所见图1185×1327，左上原点。上跑在左侧，沿约(150,270)→(540,375)到踏棱后的实体平台(580–900,245–540)，在平台内折向图下方，跨前缘约(750,550)进入低跑。",
+    "下跑末条踏棱约y1052，踢面有实际厚度并在约y1091落地；连续下层磨石地坪延伸至侧门门槛。侧门位于低跑右侧、靠地坪一端，门扇在图中关闭；从玻璃可略见暖色室外铺地。若亲身走，走到地坪后往右开门，不需跨级或钻楼梯下。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "左跑与低跑是否只是交错投影、要靠栏杆猜连通？",
+      "location": "左跑末端 x550–587, y226–541；平台 x583–898, y246–539；前缘 y543–560",
+      "observation": "左跑最后踏面及末缘之后，平台有完整的矩形磨石面；低跑第一踢面直接始于平台相邻边。上跑踏棱在画面近纵向，下跑踏棱近横向。两跑实体落点可连，路线可约90°转向。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "不用看栏杆即可沿两组踏面走通。"
+    },
+    {
+      "question": "末阶是否看似落地、实际被墙遮没或直接落在门槛？",
+      "location": "x625–949, y1047–1100；下层地坪中心约(813,1181)；侧门槛约(1030,1186)→(1094,1293)",
+      "observation": "最后水平金属踏棱下方可见带厚度的磨石踢面，底线接入同质连续地坪；末阶与门槛之间有清楚可站的水平区域，未见夹一级或抬高的门前平台。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "先落到地坪，再横向走到唯一门槛，顺序不含跳步。"
+    },
+    {
+      "question": "门是不是低跑正下方或把踏棱误读为门楣？是否是非出口的墙上窗？",
+      "location": "低跑宽约 x590–950；右侧门框约 x1029–1129, y856–1295；可见暖色外路约 x1059–1119, y980–1143",
+      "observation": "独立门框顶边沿右墙斜投影；与水平踏棱间有侧墙和栏杆区域分开。能见把手、整块下门扇和落地门框，读作可开侧门而非高窗；门玻璃外露出暖色铺地。关闭的门需要正常开启，不构成楼梯路径的空间断点。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "出口有实体位置和可走到的门槛；不会误读为往楼梯下钻。"
+    },
+    {
+      "question": "大块左侧磨石面是否是多出的第三支路？",
+      "location": "x115–625, y405–1327",
+      "observation": "左侧素面无可辨别的第三组踏棱、起步口或门；与低跑左边界有连续界线，主路线不需借用此区域。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "画面主路只有一处转折、一个出口。"
+    }
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "outcome": "pass"
+}
