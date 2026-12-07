@@ -1,0 +1,29 @@
+{
+  "original_target": {
+    "version": "v002",
+    "bytes": 2488409,
+    "sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
+    "git_blob": "478e2eeb458a0415c31cc466d2d2fffc5ae794"
+  },
+  "corrected_target": {
+    "version": "v002",
+    "bytes": 2488409,
+    "sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
+    "git_blob": "478e2eeb458a0415c31cc466d2d2d2fffc5ae794"
+  },
+  "same_original_bytes": true,
+  "target_reopens": 0,
+  "opened_at": "2026-12-07T00:44:21.827Z",
+  "reviewed_at": "2026-12-07T00:44:34.882Z",
+  "outcome": "fail",
+  "basis": {
+    "original_command": "wc -c output.png && sha256sum output.png && git hash-object output.png && file output.png",
+    "original_command_receipt": "521941",
+    "original_git_hash_object_stdout": "478e2eeb458a0415c31cc466d2d2d2fffc5ae794",
+    "verification_receipts": [
+      "51692b",
+      "6b1624"
+    ],
+    "verification": "Byte count and SHA-256 match the first tool result and original review. A fresh git hash-object and independent SHA-1 of Git blob header plus exact bytes both match first git stdout. Only the report's transcribed Git blob is corrected; original report, times, verdict and full-image opening count are unchanged."
+  }
+}

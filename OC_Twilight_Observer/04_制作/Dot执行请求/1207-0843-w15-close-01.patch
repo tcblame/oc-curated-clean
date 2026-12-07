@@ -1,0 +1,435 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index a4b596cb543a905f68295147e2801e7c379aa432..32da368b5acc9673e46f7694c33f5027af95060e 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -4513,7 +4513,8 @@
+               }
+             },
+             "scope_note": "七张独立参考同版复读，不占额度；未终态、原图缺失和版本冲突继续逐项阻塞。",
+-            "opened_at_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/W15冻结与审核输入.json"
++            "opened_at_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/W15冻结与审核输入.json",
++            "closed_at": "2026-12-07T00:46:53.163Z"
+           }
+         ],
+         "incremental_work_orders": [
+@@ -247161,6 +247162,97 @@
+           },
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-09-SCENE-WASTE-STATION/独立实读_审核绑定.json",
+           "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-09-SCENE-WASTE-STATION/独立实读_原始报告.json"
++        },
++        {
++          "opened_at": "2026-12-07T00:44:28.754Z",
++          "reviewed_at": "2026-12-07T00:44:49.678Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": {
++            "identity_outfit": "全图无人、无人影或应核对服装；右侧只见绿、蓝两个体量大的独立带盖桶，蓝桶最右缘被画框裁切但对象可辨。",
++            "anatomy_position": "无人体解剖项。蓝桶前底与水泥地的暗接触边紧贴，绿桶靠路可见底角同样落地；近右柱只在自身脚位有独立小底板，不围成桶台。路中可走到桶侧，无其它堆放。",
++            "exact_text": "要求文字为空；桶身、墙、门窗、球场、地面无可读字或品牌。",
++            "balloons_reading": "全幅单镜头，无气泡、格线、旁白；透视沿走道通向门口，桶站在右侧读得清楚。",
++            "continuity_regression": "仅比对v001未改环境和机位：墙、树、左侧红排球场球网与低绿栏、教学楼绿门框与楼梯绿栏、右棚及夕阳投影均保留。当前走道连续，远端门槛仅在教学楼入口，不在通往桶侧的路线上。无随身小灰桶、饼干或拖把。"
++          },
++          "outcome": "pass",
++          "image_id": "DS20261126-09-SCENE-WASTE-STATION",
++          "batch_id": "DS20261126-09-SCENE-WASTE-STATION-B01",
++          "batch_round_id": "WEIYANG-20261126-W15",
++          "round": 3,
++          "image_version": "v002",
++          "image_sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/dec07_w15_waste_r03_formal",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/dec07_w15_waste_r03_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-09-SCENE-WASTE-STATION/正式创建回执.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-09-SCENE-WASTE-STATION/正式绑定_已核实际原图.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-09-SCENE-WASTE-STATION/正式原始实读.json",
++          "focus": "continuity_regression",
++          "challenge_checks": [
++            {
++              "question": "桶侧边线是否可能就是一道需跨越的台坎？",
++              "location": "近景右侧，从绿桶外侧沿斜线到前景",
++              "observation": "线细且只一条，无连续有宽度的顶面边及下沿立面；和横向砖缝交接处周围同一水泥纹理及光照，读作地面接缝。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "可从主路横向走到桶旁，不读成跨台坎。"
++            },
++            {
++              "question": "桶是否悬空或另坐在高台？",
++              "location": "两个桶的可见下缘和棚柱脚",
++              "observation": "蓝桶前底暗线贴在铺地，绿桶底角顺着地面消失；没有在两桶底前另画长立面。柱脚小金属底座局部凸起但不承托桶，也不横断走路方向。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "推随身桶靠近两只大桶不会被绘成先抬上平台。"
++            },
++            {
++              "question": "是否把远端入口或球场读错导致镜头地点变化？",
++              "location": "画面中后方绿框门及左中红场",
++              "observation": "绿框双门开启且可见内侧楼梯绿栏；左侧球网、红面与近侧低绿栏同时成形，浅灰低墙在路侧。对照v001，机位与可辨环境一致。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "仍能把路线、教学楼出口和球场认成同一场景。"
++            },
++            {
++              "question": "有没有把后来入镜的道具或标识预画进去？",
++              "location": "全幅，特别是棚下、桶面和步道",
++              "observation": "两个带盖大桶之外未见小灰桶、饼干、拖把、人物、字样或品牌。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "场景可直接当作后续事件发生前的空镜。"
++            }
++          ],
++          "issues": [],
++          "issue_ids": [],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-09-SCENE-WASTE-STATION",
++              "version": "v002",
++              "sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d",
++              "git_blob": "499e9274eec3184a81816cc30b4c7705e8b6cdde",
++              "bytes": 2749280
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-09-SCENE-WASTE-STATION/正式原始实读.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-09-SCENE-WASTE-STATION/正式验收输入.json"
++          },
++          "immediate_independent_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-09-SCENE-WASTE-STATION/v002_即时独立原始读图.json"
+         }
+       ],
+       "dot_repairs": [
+@@ -247225,12 +247317,14 @@
+         "description_source_revision": "93ee19e4bbd36bcb0fb4d54ad81e701ed164d20d",
+         "starting_version": "v001",
+         "starting_sha256": "2d1433dfa1bc9f2f26d010cf9c6dd88a8ddb8ea2ff0c364f5c7d25f9f28b1b32",
+-        "current_version": "v001",
+-        "current_sha256": "2d1433dfa1bc9f2f26d010cf9c6dd88a8ddb8ea2ff0c364f5c7d25f9f28b1b32",
++        "current_version": "v002",
++        "current_sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d",
+         "budget_id": "DS20261126-09-SCENE-WASTE-STATION",
+-        "current_round": 1
++        "current_round": 3,
++        "image_version": "v002",
++        "image_sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d"
+       },
+-      "next_action": "v002 已实修且即时完整实读通过，正式同版复核另做，原PNG仅私有工作档，未入库。",
++      "next_action": "v002即时及原批正式复审已实读通过，继续原版后续正式确认；未满足终版所需连续正式通过，原件仍是Git外工作稿。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-09-SCENE-WASTE-STATION",
+@@ -247356,7 +247450,10 @@
+         "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
+         "archive_member": "DS20261126-09-SCENE-WASTE-STATION/DS20261126-09-SCENE-WASTE-STATION_v002.png",
+         "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-09-SCENE-WASTE-STATION/v002_即时独立原始读图.json",
+-        "preview_outcome": "pass"
++        "preview_outcome": "pass",
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-09-SCENE-WASTE-STATION/正式绑定_已核实际原图.json",
++        "formal_rereview_outcome": "pass",
++        "formal_rereview_slot": 3
+       }
+     },
+     {
+@@ -247961,6 +248058,97 @@
+           },
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-02-SCENE-HOME-EAVES/独立实读_审核绑定.json",
+           "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-02-SCENE-HOME-EAVES/独立实读_原始报告.json"
++        },
++        {
++          "opened_at": "2026-12-07T00:44:16.015Z",
++          "reviewed_at": "2026-12-07T00:44:36.211Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": {
++            "identity_outfit": "全场无人、无服装或人形、无伞；树冠、灌木和倒影均为环境。",
++            "anatomy_position": "无人体待验。画左后为单一双扇住宅门，地面上两级低阶；唯一外探檐下可见底面，檐唇在门框前方。右侧湿路绕过植栽通向背景，未充当另一入口。",
++            "exact_text": "验收无指定文字；整图未见可读文字或拟字。",
++            "balloons_reading": "无气泡、对话尾、分格或读序；檐线、台阶边线与连贯路面是场景结构。",
++            "continuity_regression": "对照基线只核对机位与不变空间：门、单灯、外探檐、植栽及右侧转巷关系保持；目标雨幕落在台阶之前的湿路，阶面与湿路材质/反光可分。"
++          },
++          "outcome": "pass",
++          "image_id": "DS20261126-02-SCENE-HOME-EAVES",
++          "batch_id": "DS20261126-02-SCENE-HOME-EAVES-B01",
++          "batch_round_id": "WEIYANG-20261126-W15",
++          "round": 3,
++          "image_version": "v002",
++          "image_sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/dec07_w15_eaves_r03_formal",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/dec07_w15_eaves_r03_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-02-SCENE-HOME-EAVES/正式创建回执.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-02-SCENE-HOME-EAVES/正式绑定_已核实际原图.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-02-SCENE-HOME-EAVES/正式原始实读.json",
++          "focus": "continuity_regression",
++          "challenge_checks": [
++            {
++              "question": "檐下两级踏面是否有雨滴落点或涟漪？",
++              "location": "左下门槛前上层平台与下层踏面，尤其偏右与雨线重叠处",
++              "observation": "踏面边缘清晰，表面有纹理和灯光、未见环圈或溅点。雨线在二维上掠过阶面右部投影，但可往下追至阶脚前独立湿路的溅冠与环圈，不在阶面终止。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "阶面右侧虽被雨线投影掠过，读者仍可沿线追到阶前湿路的落点；不会把两级台阶读成雨直接打湿的位置。"
++            },
++            {
++              "question": "连续雨幕会不会读成檐底漏雨或贴在门框/门玻璃？",
++              "location": "画中段外檐唇、檐底、左后门楣与画中右窗",
++              "observation": "浓且连续的线从突出檐唇亮边下垂，前景投影覆盖一段檐底及右侧窗墙，门框与主要雨幕明显左右分离。门玻璃零散亮点不构成自门框或檐底发源并落到踏面的连续线。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "雨幕的上端锚在外檐唇，门框处在后方；读者能辨出入口遮雨，而不是屋檐底部或门玻璃在漏水。"
++            },
++            {
++              "question": "右侧通道是否被误读为另一门，或出现第二暖灯/第二外探檐？",
++              "location": "右窗、沿右侧弯道的绿篱；左侧门灯",
++              "observation": "右窗高于地面且下方是花台，弯道绕过去而非入室；暖色窗面与积水倒影不构成第二灯具。只看到入口上方一个实质外探檐盖。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "右侧首先读作绕行路线，左侧是唯一的住家入口；右窗和暖色反光不会让读者寻找另一个入口或灯具。"
++            },
++            {
++              "question": "排除只是暖色让台阶误显干燥：有没有可见材质差？",
++              "location": "左下踏面、同为暖色反光的下方路面",
++              "observation": "即便与同色路面并排，踏面是连续哑光纹理，路面有镜面长反光、积水和环形波纹，干湿差不依赖色温。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "同为暖色时，读者仍可依靠哑光踏面与积水反光、涟漪区分干湿，不必把灯光冷暖误当作遮雨边界。"
++            }
++          ],
++          "issues": [],
++          "issue_ids": [],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-02-SCENE-HOME-EAVES",
++              "version": "v002",
++              "sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
++              "git_blob": "f2cdd456f24b6a70981fb28b512e4660ab5c4d24",
++              "bytes": 2998288
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-02-SCENE-HOME-EAVES/正式原始实读.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-02-SCENE-HOME-EAVES/正式验收输入.json"
++          },
++          "immediate_independent_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/v002_即时独立原始读图.json"
+         }
+       ],
+       "dot_repairs": [
+@@ -248025,12 +248213,14 @@
+         "description_source_revision": "85153e71dffe4c1984f4a26df06135131f7bb40f",
+         "starting_version": "v001",
+         "starting_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
+-        "current_version": "v001",
+-        "current_sha256": "3ca73020774f0dac1092086ee77120e084cc57227fcb6807b6273c3afbd91261",
++        "current_version": "v002",
++        "current_sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
+         "budget_id": "DS20261126-02-SCENE-HOME-EAVES",
+-        "current_round": 1
++        "current_round": 3,
++        "image_version": "v002",
++        "image_sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894"
+       },
+-      "next_action": "v002 已实修且即时完整实读通过，正式同版复核另做，原PNG仅私有工作档，未入库。",
++      "next_action": "v002即时及原批正式复审已实读通过，继续原版后续正式确认；未满足终版所需连续正式通过，原件仍是Git外工作稿。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-02-SCENE-HOME-EAVES",
+@@ -248127,7 +248317,10 @@
+         "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
+         "archive_member": "DS20261126-02-SCENE-HOME-EAVES/DS20261126-02-SCENE-HOME-EAVES_v002.png",
+         "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-HOME-EAVES/v002_即时独立原始读图.json",
+-        "preview_outcome": "pass"
++        "preview_outcome": "pass",
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-02-SCENE-HOME-EAVES/正式绑定_已核实际原图.json",
++        "formal_rereview_outcome": "pass",
++        "formal_rereview_slot": 3
+       }
+     },
+     {
+@@ -248298,6 +248491,100 @@
+           },
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-08-SCENE-SCHOOL-STAIRS/独立实读_审核绑定.json",
+           "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0643配套参考账本恢复/DS20261126-08-SCENE-SCHOOL-STAIRS/独立实读_原始报告.json"
++        },
++        {
++          "opened_at": "2026-12-07T00:44:21.827Z",
++          "reviewed_at": "2026-12-07T00:44:34.882Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": {
++            "identity_outfit": "无人、无服装角色；高处斜俯视，陈旧水磨石、灰墙、细金属栏杆与教学楼楼梯场景相符。",
++            "anatomy_position": "无人物解剖适用项。前景宽梯下到中部铺砖平面；该平面向前延伸至门槛。旁边右梯近端被矮实墙收口，沿共享边全程被栏杆隔开，不能直接跨入；最远门前的开口不构成平台折下的入口。",
++            "exact_text": "全图未见校牌、贴字、箭头或其他文字，exact_text 为空。",
++            "balloons_reading": "无气泡、分格或标注；门外暖光易读，但视线会沿中间空地直达门，不能读成踏面折向。",
++            "continuity_regression": "旧石材、墙带、门框与室外暖光连续；前段—同一短平台—折向下段的核心结构未成立。左上还可见独立的踏步边缘，不提供正向接续证据。未用基线替当前图推断。"
++          },
++          "outcome": "fail",
++          "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++          "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B01",
++          "batch_round_id": "WEIYANG-20261126-W15",
++          "round": 3,
++          "image_version": "v002",
++          "image_sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/dec07_w15_stairs_r03_formal",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/dec07_w15_stairs_r03_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式创建回执.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式绑定_已核实际原图.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式原始实读.json",
++          "focus": "continuity_regression",
++          "challenge_checks": [
++            {
++              "question": "不依赖扶手线条，第一段之后是否可踩上同一短平台并折进下段？",
++              "location": "画面下部宽梯末端、中央铺砖面、右侧窄梯近端及共享边",
++              "observation": "宽梯落在中央铺砖面；其可见行走路线直至门口。右梯近端顶着矮实墙，长边被栏杆隔开，只在远端门口附近留出接近区域。没有一段共同可踏的平台在首段后折入右梯。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "读成宽梯直达门前、右侧另有一梯，而非同一路线两段折下。",
++              "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01"
++            },
++            {
++              "question": "门口的材质和外路是否可明确辨认？",
++              "location": "中上开门、门槛、门外路面",
++              "observation": "能辨认出门框和敞开门扇；门外铺路清楚，树影和暖夕光连到室内。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "出口位置清楚；不能据此补完楼梯结构。"
++            },
++            {
++              "question": "是否有角色、文字、箭头或画格替图传达路线？",
++              "location": "四角、两侧墙面、前后扶栏、整幅门内外",
++              "observation": "没有人物、文字、箭头、气泡或画格；仅有场景结构。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "符合干净场景参考图要求。"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01",
++              "location": "画面下部宽梯末端、中央铺砖面、右侧窄梯近端及共享边",
++              "observation": "宽梯落在中央铺砖面；其可见行走路线直至门口。右梯近端顶着矮实墙，长边被栏杆隔开，只在远端门口附近留出接近区域。没有一段共同可踏的平台在首段后折入右梯。",
++              "severity": "blocking",
++              "reader_impact": "读成宽梯直达门前、右侧另有一梯，而非同一路线两段折下。"
++            }
++          ],
++          "issue_ids": [
++            "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01"
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++              "version": "v002",
++              "sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
++              "git_blob": "478e2eeb458a0415c31cc466d2d2d2fffc5ae794",
++              "bytes": 2488409
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式原始实读.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式验收输入.json"
++          },
++          "immediate_independent_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json"
+         }
+       ],
+       "dot_repairs": [
+@@ -248362,12 +248649,14 @@
+         "description_source_revision": "bcf31f8a765948e27ae107181f27e0d7f22be0d9",
+         "starting_version": "v001",
+         "starting_sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
+-        "current_version": "v001",
+-        "current_sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
++        "current_version": "v002",
++        "current_sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
+         "budget_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+-        "current_round": 1
++        "current_round": 3,
++        "image_version": "v002",
++        "image_sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5"
+       },
+-      "next_action": "v002 已实修且即时全图未过；同一楼梯踏面线路连续两版不成立，停止原机位重复调用，换表达后走正式轮；原PNG仅私有工作档。",
++      "next_action": "W15正式读图再次未过：相邻梯段不能经同一平台真实折向，停复用原正视轴。新表达必须换高位斜俯镜头，清楚显示同一落脚平台两个相邻入口接两跑踏棱，且门只连第二跑。原v002与真实回执保留，待后继轮合法预检。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+@@ -248518,7 +248807,10 @@
+         "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/三张模型输出Git外原件身份.json",
+         "archive_member": "DS20261126-08-SCENE-SCHOOL-STAIRS/DS20261126-08-SCENE-SCHOOL-STAIRS_v002.png",
+         "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json",
+-        "preview_outcome": "fail"
++        "preview_outcome": "fail",
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式绑定_已核实际原图.json",
++        "formal_rereview_outcome": "fail",
++        "formal_rereview_slot": 3
+       }
+     },
+     {
+@@ -396566,6 +396858,30 @@
+         }
+       },
+       "prompt_problem_key": "reference:W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++    },
++    {
++      "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01",
++      "location": "画面下部宽梯末端、中央铺砖面、右侧窄梯近端及共享边",
++      "observation": "宽梯落在中央铺砖面；其可见行走路线直至门口。右梯近端顶着矮实墙，长边被栏杆隔开，只在远端门口附近留出接近区域。没有一段共同可踏的平台在首段后折入右梯。",
++      "severity": "blocking",
++      "reader_impact": "读成宽梯直达门前、右侧另有一梯，而非同一路线两段折下。",
++      "state": "open",
++      "version": "v002",
++      "image_ids": [
++        "DS20261126-08-SCENE-SCHOOL-STAIRS"
++      ],
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式绑定_已核实际原图.json",
++      "policy_version": "reader-impact-v1",
++      "resolutions": {
++        "DS20261126-08-SCENE-SCHOOL-STAIRS": {
++          "status": "open",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式绑定_已核实际原图.json"
++        }
++      },
++      "related_issue_ids": [
++        "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++      ],
++      "prompt_problem_key": "reference:W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
+     }
+   ],
+   "handoffs": [

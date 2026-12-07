@@ -1,0 +1,52 @@
+{
+  "source": "r03-formal.json",
+  "target": {
+    "version": "v002",
+    "bytes": 2998288,
+    "sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
+    "git_blob": "f2cdd456f24b6a70981fb28b512e4660ab5c4d24"
+  },
+  "target_reopens": 0,
+  "opened_at": "2026-12-07T00:44:16.015Z",
+  "reviewed_at": "2026-12-07T00:44:36.211Z",
+  "outcome": "pass",
+  "challenge_checks": [
+    {
+      "index": 1,
+      "question": "檐下两级踏面是否有雨滴落点或涟漪？",
+      "location": "左下门槛前上层平台与下层踏面，尤其偏右与雨线重叠处",
+      "observation": "踏面边缘清晰，表面有纹理和灯光、未见环圈或溅点。雨线在二维上掠过阶面右部投影，但可往下追至阶脚前独立湿路的溅冠与环圈，不在阶面终止。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "阶面右侧虽被雨线投影掠过，读者仍可沿线追到阶前湿路的落点；不会把两级台阶读成雨直接打湿的位置。"
+    },
+    {
+      "index": 2,
+      "question": "连续雨幕会不会读成檐底漏雨或贴在门框/门玻璃？",
+      "location": "画中段外檐唇、檐底、左后门楣与画中右窗",
+      "observation": "浓且连续的线从突出檐唇亮边下垂，前景投影覆盖一段檐底及右侧窗墙，门框与主要雨幕明显左右分离。门玻璃零散亮点不构成自门框或檐底发源并落到踏面的连续线。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "雨幕的上端锚在外檐唇，门框处在后方；读者能辨出入口遮雨，而不是屋檐底部或门玻璃在漏水。"
+    },
+    {
+      "index": 3,
+      "question": "右侧通道是否被误读为另一门，或出现第二暖灯/第二外探檐？",
+      "location": "右窗、沿右侧弯道的绿篱；左侧门灯",
+      "observation": "右窗高于地面且下方是花台，弯道绕过去而非入室；暖色窗面与积水倒影不构成第二灯具。只看到入口上方一个实质外探檐盖。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "右侧首先读作绕行路线，左侧是唯一的住家入口；右窗和暖色反光不会让读者寻找另一个入口或灯具。"
+    },
+    {
+      "index": 4,
+      "question": "排除只是暖色让台阶误显干燥：有没有可见材质差？",
+      "location": "左下踏面、同为暖色反光的下方路面",
+      "observation": "即便与同色路面并排，踏面是连续哑光纹理，路面有镜面长反光、积水和环形波纹，干湿差不依赖色温。",
+      "result": "pass",
+      "severity": "reader_impact",
+      "reader_impact": "同为暖色时，读者仍可依靠哑光踏面与积水反光、涟漪区分干湿，不必把灯光冷暖误当作遮雨边界。",
+      "severity_enum_clarification": "advisory：本项检查色温是否干扰干湿判读，是对第1项硬门槛的补充反证；干湿本身作为验收硬要求不变。原 severity 原样保留。"
+    }
+  ]
+}

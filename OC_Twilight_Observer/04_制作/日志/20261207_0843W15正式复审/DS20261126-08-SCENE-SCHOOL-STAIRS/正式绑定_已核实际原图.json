@@ -1,0 +1,98 @@
+{
+  "opened_at": "2026-12-07T00:44:21.827Z",
+  "reviewed_at": "2026-12-07T00:44:34.882Z",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "identity_outfit": "无人、无服装角色；高处斜俯视，陈旧水磨石、灰墙、细金属栏杆与教学楼楼梯场景相符。",
+    "anatomy_position": "无人物解剖适用项。前景宽梯下到中部铺砖平面；该平面向前延伸至门槛。旁边右梯近端被矮实墙收口，沿共享边全程被栏杆隔开，不能直接跨入；最远门前的开口不构成平台折下的入口。",
+    "exact_text": "全图未见校牌、贴字、箭头或其他文字，exact_text 为空。",
+    "balloons_reading": "无气泡、分格或标注；门外暖光易读，但视线会沿中间空地直达门，不能读成踏面折向。",
+    "continuity_regression": "旧石材、墙带、门框与室外暖光连续；前段—同一短平台—折向下段的核心结构未成立。左上还可见独立的踏步边缘，不提供正向接续证据。未用基线替当前图推断。"
+  },
+  "outcome": "fail",
+  "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B01",
+  "batch_round_id": "WEIYANG-20261126-W15",
+  "round": 3,
+  "image_version": "v002",
+  "image_sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
+  "opened_image": true,
+  "reviewer": "dot",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/dec07_w15_stairs_r03_formal",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/dec07_w15_stairs_r03_formal",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式创建回执.json",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式绑定_已核实际原图.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式原始实读.json",
+  "focus": "continuity_regression",
+  "challenge_checks": [
+    {
+      "question": "不依赖扶手线条，第一段之后是否可踩上同一短平台并折进下段？",
+      "location": "画面下部宽梯末端、中央铺砖面、右侧窄梯近端及共享边",
+      "observation": "宽梯落在中央铺砖面；其可见行走路线直至门口。右梯近端顶着矮实墙，长边被栏杆隔开，只在远端门口附近留出接近区域。没有一段共同可踏的平台在首段后折入右梯。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读成宽梯直达门前、右侧另有一梯，而非同一路线两段折下。",
+      "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01"
+    },
+    {
+      "question": "门口的材质和外路是否可明确辨认？",
+      "location": "中上开门、门槛、门外路面",
+      "observation": "能辨认出门框和敞开门扇；门外铺路清楚，树影和暖夕光连到室内。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "出口位置清楚；不能据此补完楼梯结构。"
+    },
+    {
+      "question": "是否有角色、文字、箭头或画格替图传达路线？",
+      "location": "四角、两侧墙面、前后扶栏、整幅门内外",
+      "observation": "没有人物、文字、箭头、气泡或画格；仅有场景结构。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "符合干净场景参考图要求。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01",
+      "location": "画面下部宽梯末端、中央铺砖面、右侧窄梯近端及共享边",
+      "observation": "宽梯落在中央铺砖面；其可见行走路线直至门口。右梯近端顶着矮实墙，长边被栏杆隔开，只在远端门口附近留出接近区域。没有一段共同可踏的平台在首段后折入右梯。",
+      "severity": "blocking",
+      "reader_impact": "读成宽梯直达门前、右侧另有一梯，而非同一路线两段折下。"
+    }
+  ],
+  "issue_ids": [
+    "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01"
+  ],
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+      "version": "v002",
+      "sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
+      "git_blob": "478e2eeb458a0415c31cc466d2d2d2fffc5ae794",
+      "bytes": 2488409
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式原始实读.json",
+    "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0843W15正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式验收输入.json"
+  },
+  "immediate_independent_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-08-SCENE-SCHOOL-STAIRS/v002_即时独立原始读图.json",
+  "review_phase": "batch_rereview",
+  "worker_report": {
+    "outcome": "fail"
+  }
+}
