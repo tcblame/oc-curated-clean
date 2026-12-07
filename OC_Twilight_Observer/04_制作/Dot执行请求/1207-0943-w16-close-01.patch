@@ -1,0 +1,964 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 00d5e24305572a0891a52152210449d0b00bc5d6..61b2f2075908136ba58dfea2c194d1071211bbd7 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -4632,7 +4632,8 @@
+               }
+             },
+             "opened_at_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843楼梯换方案/W16/W16原批续接冻结.json",
+-            "scope_note": "承接已正式复核同一版本七项：六项保留原图；仅楼梯原第3槽未过，进入不同机位方案。不是新故事或重置预算。"
++            "scope_note": "承接已正式复核同一版本七项：六项保留原图；仅楼梯原第3槽未过，进入不同机位方案。不是新故事或重置预算。",
++            "closed_at": "2026-12-07T01:49:23.236Z"
+           }
+         ],
+         "incremental_work_orders": [
+@@ -241494,6 +241495,118 @@
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-03-OUTFIT-FRIEND-A/R03_同版正式原始实读.json",
+             "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-03-OUTFIT-FRIEND-A/R03_同版验收输入.json"
+           }
++        },
++        {
++          "opened_at": "2026-12-07T01:48:08Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": true,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": [
++            "头顶到双鞋完整，单一女性角色；获准衣装参考仅用于看身份和服装，脸、紫灰齐颌波波头、白圆领、藏蓝四棕扣双袋开衫、灰紫百褶裙、灰袜及双白鞋相符。",
++            "画面右侧上胸肩带上端磨毛，下端有不整齐的收窄边，浅色纤维贯接上下两段且绷紧；左侧全宽连续，两肩带均顺着肩面向下拉紧。包体退在画面右侧臂后，双手空，主要人物锚点仍完整可见。",
++            "全图无文字、气泡、分格、第二个人或第二只包。唯一提示：纤维较平行整齐，近看偏示意，但两端都接合且边缘毛糙，不会误读为彻底断开。"
++          ],
++          "outcome": "pass",
++          "image_id": "DS20261126-03-OUTFIT-FRIEND-A",
++          "batch_id": "DS20261126-03-OUTFIT-FRIEND-A-B01",
++          "batch_round_id": "WEIYANG-20261126-W16",
++          "round": 4,
++          "image_version": "v002",
++          "image_sha256": "62e54bf00f5b529774260383a94594ac439111daf5b0f7757fd3a13c2d3436b4",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/w16_r04_outfit",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/w16_r04_outfit",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-OUTFIT-FRIEND-A/实际创建回执.json",
++          "kb_used": false,
++          "reviewed_at": "2026-12-07T01:48:28Z",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-OUTFIT-FRIEND-A/正式回执_身份与门禁字段.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-OUTFIT-FRIEND-A/原始报告.json",
++          "focus": "continuity_regression",
++          "issues": [],
++          "issue_ids": [],
++          "challenge_checks": [
++            {
++              "question": "头脸、衣装、袜鞋是否漂移？",
++              "location": "头部、领口、门襟与裙线、双脚",
++              "observation": "脸型刘海、四棕扣双袋的藏蓝开衫、白内搭和灰紫裙皆与获准服装参考一致；灰袜双白鞋齐全。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "角色与装束可稳定辨认。"
++            },
++            {
++              "question": "两肩带仅搭挂或一侧实际脱开吗？",
++              "location": "双肩及画面右侧上胸，约 x585–615 y311–407",
++              "observation": "左侧从肩头顺胸连续下行；右侧上下带段间有数根浅色纵纤连到底、拉直，无悬空游离端；后方单一包体压在臂后。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "可读为两肩正在背负，右侧将断未断。"
++            },
++            {
++              "question": "右侧损伤是否像完整断开或另接金属件？",
++              "location": "画面右侧上胸浅纤区，约 x588–608 y342–395",
++              "observation": "浅纤跨过磨毛带端，仍连接上下段。纹理略平行整齐，但未见硬质连接件框体，撕窄成立。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "近看稍示意，不改变破损分类。"
++            },
++            {
++              "question": "手中藏物、双足截断或包遮身体锚点？",
++              "location": "左右手腕及指尖、双鞋和包体左缘",
++              "observation": "双手放松空垂，手腕指尖和鞋底完整；包在右后方，不遮脸、手、裙线和鞋。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "全身可用于参考。"
++            },
++            {
++              "question": "是否夹带文字、标签或签名？",
++              "location": "整幅背景、肩带扣、包侧袋和鞋",
++              "observation": "没有可读文字；扣和缝线不构成字。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "无文字干扰。"
++            },
++            {
++              "question": "是否存在气泡、第二格或容易误读的气泡轮廓？",
++              "location": "全幅、肩后环和空白边",
++              "observation": "单幅无框，无气泡；肩后小环连在同一包体，是提手。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "无读序问题。"
++            },
++            {
++              "question": "是否有第二人物、重复背包或新配件破坏对照？",
++              "location": "全幅及右肩后包体、右侧袋",
++              "observation": "仅一人同一布包；右侧弧线、侧袋与顶提手属同一包体。其余衣装无替换。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不会误解为额外人物或第二包。"
++            }
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-03-OUTFIT-FRIEND-A",
++              "version": "v002",
++              "bytes": 1635777,
++              "sha256": "62e54bf00f5b529774260383a94594ac439111daf5b0f7757fd3a13c2d3436b4",
++              "git_blob": "5f416869326fc801d08eccf93797efb06682aa70"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-OUTFIT-FRIEND-A/原始报告.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-OUTFIT-FRIEND-A/验收输入.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -241569,14 +241682,14 @@
+         "description_source_revision": "0bf8a3129a718f522af7b6d2c1a0172b43ea739a",
+         "starting_version": "v001",
+         "starting_sha256": "72134061deb15a65bc79b2140c7f7a8fdf97035ceadd431c4a3162157977fced",
+-        "current_version": "v001",
+-        "current_sha256": "72134061deb15a65bc79b2140c7f7a8fdf97035ceadd431c4a3162157977fced",
++        "current_version": "v002",
++        "current_sha256": "62e54bf00f5b529774260383a94594ac439111daf5b0f7757fd3a13c2d3436b4",
+         "budget_id": "DS20261126-03-OUTFIT-FRIEND-A",
+-        "current_round": 1,
++        "current_round": 4,
+         "image_version": "v002",
+         "image_sha256": "62e54bf00f5b529774260383a94594ac439111daf5b0f7757fd3a13c2d3436b4"
+       },
+-      "next_action": "沿用W16本版实际处理：保留且不调模型，待整轮其余处理完成后继续完整同版确认。",
++      "next_action": "v002 W16 R04 完整正式复审通过，保留原件并继续原流程，仅凭该轮不算新入库。",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/03_最后一份不打包/原生调用预算.json"
+     },
+     {
+@@ -241845,6 +241958,112 @@
+             }
+           ],
+           "scope_note": "验收只用前厅核内外门位置，不对两帧布帘褶皱反打硬性对齐；原始完整反证保留，画外对照疑点不改原裁决。"
++        },
++        {
++          "opened_at": "2026-12-07T01:48:15.422940833Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": {
++            "identity_outfit": "单一馄饨店后厨空景，无人，无服装项；墙面米色砖和下段木护墙，顶面木板，顶中有照明吊灯。",
++            "anatomy_position": "左侧为木边框实体布帘门，布料从顶杆吊环垂挂，帘下可见门槛外地面；入口接中央空地。图右前为水槽，后邻是约同高、有独立台腿的钢台；架四角支脚落在台面上。右壁管接弯颈龙头，灶左后位于烟罩下，池左后工作台边为一只有盖落地圆桶。",
++            "exact_text": "验收 exact_text 为空；扫过帘、砖面、设备、碗及前后地面，无可读文字。",
++            "balloons_reading": "无气泡、框线或分格；门槛、前景地砖到灶脚连续属于同一视点。",
++            "continuity_regression": "目标左侧浅棕织物帘与对照前厅左缘通户外的纵条透明外门帘可区分；目标深处没有第二道透明帘。前厅中央木框后通较暗、铺砖的工作区，前厅图无法独立确认内帘的收束方式。"
++          },
++          "outcome": "pass",
++          "image_id": "DS20261126-03-SCENE-WONTON-KITCHEN",
++          "batch_id": "DS20261126-03-SCENE-WONTON-KITCHEN-B01",
++          "batch_round_id": "WEIYANG-20261126-W16",
++          "round": 4,
++          "image_version": "v002",
++          "image_sha256": "7e26e1d754fb9566972654033d6097fbb14ccf8629ee2a481180c55388aef30e",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/w16_r04_kitchen",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/w16_r04_kitchen",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-SCENE-WONTON-KITCHEN/实际创建回执.json",
++          "kb_used": false,
++          "reviewed_at": "2026-12-07T01:48:44.988998452Z",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-SCENE-WONTON-KITCHEN/正式回执_身份与门禁字段.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-SCENE-WONTON-KITCHEN/原始报告.json",
++          "focus": "continuity_regression",
++          "issues": [],
++          "issue_ids": [],
++          "challenge_checks": [
++            {
++              "question": "是否是单一后厨空景，人物、服装或第二场景会否误入？",
++              "location": "画面全幅，尤查左侧帘缝、右墙反光和后墙",
++              "observation": "无角色或人体轮廓；反光仅是暖色光斑，左侧门外只露邻接地面，非第二分景。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "可以作为无人物的后厨环境参考。"
++            },
++            {
++              "question": "内门是否被误读为不可通过的外门透明塑帘，或后墙另有一道透明帘？",
++              "location": "左边木框、顶杆、宽布片、同色底边、门槛；后墙烟罩及右后墙角",
++              "observation": "内门浅棕帘由吊环固定在杆上；日照透亮但整幅仍读作带底边的实物布，未出现像前厅外门那样的透明竖条。帘与门槛后步行地面连续，深处无第二帘。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读者不会把目标左门当成另一道店外塑料条帘。"
++            },
++            {
++              "question": "工作台会不会被错认成水槽延伸或墙挂架，架上小碗数量是否含混？",
++              "location": "右半台面交界、各自台腿和台面上金属架",
++              "observation": "右前水槽有独立盆腔与台腿，右后独立平面工作台有自己的边梁、落地脚，台面接口在近似同一标高；架有脚落台面，其上左、中、右三只倒扣碗，各有独立足圈，无第四只或重复墙架。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "池、台、架各自可供后续构图定位；数量清楚。"
++            },
++            {
++              "question": "器材是否冒作第二只落地桶或阻断行走路线？",
++              "location": "灶台与水池间地面、前景到左门、中央地砖及上方吊灯",
++              "observation": "中后只见一只带提手盖的圆桶，落在水池左后工作区边缘；灶上有柄锅落在炉头，非第二桶。桶及两处分体台架不压门槛，也未横断中央道；弯颈龙头和吊灯清晰。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "从左门到水槽或后灶均有明确走位空间。"
++            },
++            {
++              "question": "是否有多余字样、对话容器或跨格阅读歧义？",
++              "location": "帘边、砖面、钢制设备表面、顶灯附近及四角前景",
++              "observation": "无文字、气泡、尾巴、分格或第二视点。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "作为单幅环境图无需辨别阅读顺序。"
++            },
++            {
++              "question": "前厅与后厨是否能以木框内门相接，内外入口会否混同？",
++              "location": "front_shop.png 中间木框和最左外门，对照目标左框和帘下地面",
++              "observation": "前厅中间木框通向米色砖后侧工作区，最左透明竖条明确是另一处对街外门。目标左木框门下见邻侧地砖，不与前厅中间内门冲突。对照内门处未能识别同一片浅棕布，仅可确认通道类型，不据此证明两面帘褶或帘位一致。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "内外入口能区分；若制作严格门帘正反视图，不宜拿前厅图断言帘褶或帘位。"
++            }
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-03-SCENE-WONTON-KITCHEN",
++              "version": "v002",
++              "bytes": 2148838,
++              "sha256": "7e26e1d754fb9566972654033d6097fbb14ccf8629ee2a481180c55388aef30e",
++              "git_blob": "8b14b55c01b51eb06926fb9f413f6c2aed651666"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-SCENE-WONTON-KITCHEN/原始报告.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-03-SCENE-WONTON-KITCHEN/验收输入.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -241921,14 +242140,14 @@
+         "description_source_revision": "0bf8a3129a718f522af7b6d2c1a0172b43ea739a",
+         "starting_version": "v001",
+         "starting_sha256": "8ad55c8c449ac66114d8f58ccb8ee32a63d51cad4bdc2c4a622fbc36949e6bbb",
+-        "current_version": "v001",
+-        "current_sha256": "8ad55c8c449ac66114d8f58ccb8ee32a63d51cad4bdc2c4a622fbc36949e6bbb",
++        "current_version": "v002",
++        "current_sha256": "7e26e1d754fb9566972654033d6097fbb14ccf8629ee2a481180c55388aef30e",
+         "budget_id": "DS20261126-03-SCENE-WONTON-KITCHEN",
+-        "current_round": 1,
++        "current_round": 4,
+         "image_version": "v002",
+         "image_sha256": "7e26e1d754fb9566972654033d6097fbb14ccf8629ee2a481180c55388aef30e"
+       },
+-      "next_action": "沿用W16本版实际处理：保留且不调模型，待整轮其余处理完成后继续完整同版确认。",
++      "next_action": "v002 W16 R04 完整正式复审通过，保留原件并继续原流程，仅凭该轮不算新入库。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-03-SCENE-WONTON-KITCHEN",
+@@ -242893,6 +243112,123 @@
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-01-PROP-TIN-SEWING-BOX/R03_同版正式原始实读.json",
+             "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-01-PROP-TIN-SEWING-BOX/R03_同版验收输入.json"
+           }
++        },
++        {
++          "opened_at": "2026-12-07T01:47:57.613343+00:00",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": [
++            {
++              "category": "identity_outfit",
++              "location": "全盒，约 x182–1344/y6–970（像素）",
++              "observation": "单个打开的低边薄金属盒，奶青灰、矩形圆磨角，边沿漆磨损；无人物、衣装、衣料；针垫本身为粗织面。",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "盒型和用途明确。"
++            },
++            {
++              "category": "anatomy_position",
++              "location": "x328–1270/y446–818",
++              "observation": "左立白线卷，中倒卧深线卷；右侧剪刀合刃，尖向盒内偏左；右后五枚分开的针在针垫表面，未与剪刀或线卷互穿。无手及伤痕。",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "各零件位置、落点和朝向可辨。"
++            },
++            {
++              "category": "exact_text",
++              "location": "全画面，重点为盖面、盒外沿、线轮端面、剪刀刃",
++              "observation": "未见文字或可误读为文字的清晰标记，仅材质划痕、线束和木纹。",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "无多余文字。"
++            },
++            {
++              "category": "balloons_reading",
++              "location": "全画面及四周木台背景",
++              "observation": "无气泡、分格、插画窗或第二机位。",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "单视角物件参考，阅读没有歧义。"
++            },
++            {
++              "category": "continuity_regression",
++              "location": "后缘 x350–1050/y394–532、外轮廓及桌面",
++              "observation": "两只铰链沿同一后缘把盖与浅底接成一个打开的盒，桌面没有第二盒。",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "盖、盒、内部件的空间关系足以作参考。"
++            }
++          ],
++          "outcome": "pass",
++          "image_id": "DS20261126-01-PROP-TIN-SEWING-BOX",
++          "batch_id": "DS20261126-01-PROP-TIN-SEWING-BOX-B01",
++          "batch_round_id": "WEIYANG-20261126-W16",
++          "round": 4,
++          "image_version": "v001",
++          "image_sha256": "9bc8c01221a491595f9d19f8fd790f7a9895ff3dff103f4d396239e274f3b13b",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/w16_r04_tin",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/w16_r04_tin",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-01-PROP-TIN-SEWING-BOX/实际创建回执.json",
++          "kb_used": false,
++          "reviewed_at": "2026-12-07T01:48:11.484974+00:00",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-01-PROP-TIN-SEWING-BOX/正式回执_身份与门禁字段.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-01-PROP-TIN-SEWING-BOX/原始报告.json",
++          "focus": "continuity_regression",
++          "issues": [],
++          "issue_ids": [],
++          "challenge_checks": [
++            {
++              "question": "盒盖是否另一个托盘，铰链是否脱离？",
++              "location": "(397,508) 与 (1006,418)",
++              "observation": "两个铰链都跨接盖底边和盒体后沿；共同转轴方向沿后边，背后只有木台。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "只读成一个盒。"
++            },
++            {
++              "question": "剪刀会不会张开、尖向外，或与盒边互穿？",
++              "location": "(761,775) 及右侧 (1200,765)",
++              "observation": "两刃尖收拢，尖位于盒底内且朝左；下环为前盒沿局部遮挡，未穿出盒体。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "用途和指向不混淆。"
++            },
++            {
++              "question": "针是否在针垫之外，针垫是否误读成散衣料？",
++              "location": "x758–1166/y446–660",
++              "observation": "五枚针从针眼到细尖均落在有厚度、圆角、围缝的单一针垫投影内，不碰其他零件；织纹属于针垫本身，不是另放的衣料。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读为针垫收针，不像散针或布片。"
++            }
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-01-PROP-TIN-SEWING-BOX",
++              "version": "v001",
++              "bytes": 2626186,
++              "sha256": "9bc8c01221a491595f9d19f8fd790f7a9895ff3dff103f4d396239e274f3b13b",
++              "git_blob": "7df5398a99768765fa9deecec103928aa2531449"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-01-PROP-TIN-SEWING-BOX/原始报告.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-01-PROP-TIN-SEWING-BOX/验收输入.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -242962,9 +243298,11 @@
+         "current_version": "v001",
+         "current_sha256": "9bc8c01221a491595f9d19f8fd790f7a9895ff3dff103f4d396239e274f3b13b",
+         "budget_id": "DS20261126-01-PROP-TIN-SEWING-BOX",
+-        "current_round": 1
++        "current_round": 4,
++        "image_version": "v001",
++        "image_sha256": "9bc8c01221a491595f9d19f8fd790f7a9895ff3dff103f4d396239e274f3b13b"
+       },
+-      "next_action": "沿用W16本版实际处理：保留且不调模型，待整轮其余处理完成后继续完整同版确认。",
++      "next_action": "v001 W16 R04 完整正式复审通过，保留原件并继续原流程，仅凭该轮不算新入库。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-01-PROP-TIN-SEWING-BOX",
+@@ -247420,6 +247758,96 @@
+               "observation": "线细且只一条，无连续有宽度的顶面边及下沿立面；和横向砖缝交接处周围同一水泥纹理及光照，读作地面接缝。"
+             }
+           }
++        },
++        {
++          "opened_at": "2026-12-07T01:48:32Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": {
++            "identity_outfit": "树下步道、球场、楼门、窗与桶位均无人；没有增添人物或服装。",
++            "anatomy_position": "右侧绿桶与蓝桶是分开的两只大盖桶；桶底紧贴自然路面，无垫高站台；立柱脚锚片不阻碍推桶停靠。",
++            "exact_text": "门、墙、桶身、球场均未见可读文字、品牌；场线不是字样。",
++            "balloons_reading": "同一透视空间，无气泡和分格。",
++            "continuity_regression": "对照基准，左侧低水泥墙、红排球场与低栏、远端绿门框与楼梯绿栏、夕阳暖斜影及右侧棚均保留；未见小灰桶、饼干、拖把。"
++          },
++          "outcome": "pass",
++          "image_id": "DS20261126-09-SCENE-WASTE-STATION",
++          "batch_id": "DS20261126-09-SCENE-WASTE-STATION-B01",
++          "batch_round_id": "WEIYANG-20261126-W16",
++          "round": 4,
++          "image_version": "v002",
++          "image_sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/w16_r04_waste",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/w16_r04_waste",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-09-SCENE-WASTE-STATION/实际创建回执.json",
++          "kb_used": false,
++          "reviewed_at": "2026-12-07T01:48:44Z",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-09-SCENE-WASTE-STATION/正式回执_身份与门禁字段.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-09-SCENE-WASTE-STATION/原始报告.json",
++          "focus": "continuity_regression",
++          "issues": [],
++          "issue_ids": [],
++          "challenge_checks": [
++            {
++              "question": "桶前是否仍有一道需要跨越的台坎？",
++              "location": "右下蓝绿桶底、棚柱脚与中央砖缝",
++              "observation": "砖缝连续延伸到桶旁，只有柱脚局部五金片，桶前没有横向立面；两个桶均有贴地暗影。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "原始报告本项未另列读者影响；按原结果及具体观察记录，不增补新视觉判断。"
++            },
++            {
++              "question": "是否为修桶底而动了背景机位或消掉远景件？",
++              "location": "左球场到远端门洞、右侧窗棚",
++              "observation": "红色球场、球网与绿低栏仍在左侧，人物可走的长路、门框和楼梯绿栏、右棚原机位清晰。门槛在远端楼门，不在桶位。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "原始报告本项未另列读者影响；按原结果及具体观察记录，不增补新视觉判断。"
++            },
++            {
++              "question": "柱遮挡和裁边是否使第二只桶不成立？",
++              "location": "画面右边缘",
++              "observation": "各有独立盖、筒身及贴地边线；蓝桶右侧略超画幅，但两只的相对位置和使用空间均可辨。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "原始报告本项未另列读者影响；按原结果及具体观察记录，不增补新视觉判断。"
++            },
++            {
++              "question": "是否出现人物、字样、气泡、分格或预置道具？",
++              "location": "全画幅，重点门洞、桶身、场地边缘",
++              "observation": "未发现；远处亮形是建筑/设施，前景零散黄形与树下落叶一致。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "原始报告本项未另列读者影响；按原结果及具体观察记录，不增补新视觉判断。"
++            }
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-09-SCENE-WASTE-STATION",
++              "version": "v002",
++              "bytes": 2749280,
++              "sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d",
++              "git_blob": "499e9274eec3184a81816cc30b4c7705e8b6cdde"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-09-SCENE-WASTE-STATION/原始报告.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-09-SCENE-WASTE-STATION/验收输入.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -247501,11 +247929,11 @@
+         "current_version": "v002",
+         "current_sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d",
+         "budget_id": "DS20261126-09-SCENE-WASTE-STATION",
+-        "current_round": 3,
++        "current_round": 4,
+         "image_version": "v002",
+         "image_sha256": "7b9d76a51866020e23d2236f36d9826b33f58e96acebad08160840ed90dde19d"
+       },
+-      "next_action": "沿用W16本版实际处理：保留且不调模型，待整轮其余处理完成后继续完整同版确认。",
++      "next_action": "v002 W16 R04 完整正式复审通过，保留原件并继续原流程，仅凭该轮不算新入库。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-09-SCENE-WASTE-STATION",
+@@ -247884,6 +248312,111 @@
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-RAIN-ALLEY/R03_同版正式原始实读.json",
+             "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0743W15真实调用/DS20261126-02-SCENE-RAIN-ALLEY/R03_同版验收输入.json"
+           }
++        },
++        {
++          "opened_at": "2026-12-07T01:48:00.509709204Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": [
++            {
++              "category": "identity_outfit",
++              "observation": "灰砖巷、成排斑驳树干和掌状梧桐叶；扫描近景、树下及门后均未见人物、服饰、伞、鞋包。"
++            },
++            {
++              "category": "anatomy_position",
++              "observation": "左灰旧砖墙连续向里，墙脚与路缘之间有可行走的狭长铺砖带；右侧更宽的湿路面连到远端。无人，人体解剖不适用。"
++            },
++            {
++              "category": "exact_text",
++              "observation": "墙面、门楣、门柱与楼体未见街名、标志或可读文字；验收要求无文本。"
++            },
++            {
++              "category": "balloons_reading",
++              "observation": "全图单一连续画面，无对话气泡、分格或阅读顺序干扰。"
++            },
++            {
++              "category": "continuity_regression",
++              "observation": "入口视点顺着左墙和路缘曲线抵达后方住宅楼前的横梁门洞；斜雨、檐滴、反光和路面涟漪同在，路缘仍清楚，无洪水。"
++            }
++          ],
++          "outcome": "pass",
++          "image_id": "DS20261126-02-SCENE-RAIN-ALLEY",
++          "batch_id": "DS20261126-02-SCENE-RAIN-ALLEY-B01",
++          "batch_round_id": "WEIYANG-20261126-W16",
++          "round": 4,
++          "image_version": "v001",
++          "image_sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/w16_r04_rain",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/w16_r04_rain",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-RAIN-ALLEY/实际创建回执.json",
++          "kb_used": false,
++          "reviewed_at": "2026-12-07T01:48:16.787270Z",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-RAIN-ALLEY/正式回执_身份与门禁字段.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-RAIN-ALLEY/原始报告.json",
++          "focus": "continuity_regression",
++          "issues": [],
++          "issue_ids": [],
++          "challenge_checks": [
++            {
++              "question": "左墙边会不会被误读为不可通行的沟或积水？",
++              "location": "左下前景至中远景左侧，墙基和连续路缘之间",
++              "observation": "能看到连续横向铺缝及与车行面的高度差；零散湿斑未吞没铺面。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "可辨紧贴墙行走的路线。"
++            },
++            {
++              "question": "贴墙是否与外露路面一样淋雨，雨线是否完全垂直？",
++              "location": "左前景檐下墙脚对照中部树冠前与右半路面",
++              "observation": "檐口有几处明显滴水，左窄带仍湿，但墙面附近整体落线更疏；中部可见与竖向参照不平行的浅斜雨线，局部雨线接近垂直。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "雨势与近墙较疏仍可辨；斜度不强、并非干地。"
++            },
++            {
++              "question": "远处横框会不会只是墙体构件，或出现额外标识？",
++              "location": "中远景略右，住宅阳台下的横梁双柱",
++              "observation": "两柱之间确实开敞，能辨地面继续进入庭院并绕过绿植；门楣和柱无挂牌。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "无须靠文字即可读成小区入口。"
++            },
++            {
++              "question": "大面积亮面会不会像洪水，或是否混入伞、人鞋包、分镜？",
++              "location": "右下反光区、右侧树下、入口深处及四边",
++              "observation": "涟漪仅在铺面低处，路缘、树池及铺缝连续可见；检查未见受禁人物、道具、文字、气泡、分格。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读作湿巷而非淹水，保持纯场景参考图。"
++            }
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-02-SCENE-RAIN-ALLEY",
++              "version": "v001",
++              "bytes": 3548119,
++              "sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
++              "git_blob": "df93a28d079afd220a74223e0d4c906ee4d19d64"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-RAIN-ALLEY/原始报告.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-RAIN-ALLEY/验收输入.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -247953,9 +248486,11 @@
+         "current_version": "v001",
+         "current_sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b",
+         "budget_id": "DS20261126-02-SCENE-RAIN-ALLEY",
+-        "current_round": 1
++        "current_round": 4,
++        "image_version": "v001",
++        "image_sha256": "af953978495eaccc071069215d37ebdff5ea89ac14c5b2ebf34cfe95e1b4e54b"
+       },
+-      "next_action": "沿用W16本版实际处理：保留且不调模型，待整轮其余处理完成后继续完整同版确认。",
++      "next_action": "v001 W16 R04 完整正式复审通过，保留原件并继续原流程，仅凭该轮不算新入库。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-02-SCENE-RAIN-ALLEY",
+@@ -248351,6 +248886,102 @@
+               "observation": "踏面边缘清晰，表面有纹理和灯光、未见环圈或溅点。雨线在二维上掠过阶面右部投影，但可往下追至阶脚前独立湿路的溅冠与环圈，不在阶面终止。"
+             }
+           }
++        },
++        {
++          "opened_at": "2026-12-07T01:48:06.213Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": [
++            "画左后为同一双扇住宅门，单盏暖色壁灯、两级矮阶、单片外探檐。",
++            "檐唇垂落集中水线，主要落点在台阶前方湿路；门扇与台阶踏面未见落点涟漪，右侧窗与水线有少量画面投影重叠，但不构成窗面落雨的空间读法。",
++            "右边湿路沿花坛绕到画面深处；全图无人、无伞、无拟字或分格。基准仅用来核对原场景和机位。"
++          ],
++          "outcome": "pass",
++          "image_id": "DS20261126-02-SCENE-HOME-EAVES",
++          "batch_id": "DS20261126-02-SCENE-HOME-EAVES-B01",
++          "batch_round_id": "WEIYANG-20261126-W16",
++          "round": 4,
++          "image_version": "v002",
++          "image_sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/w16_r04_eaves",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/w16_r04_eaves",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-HOME-EAVES/实际创建回执.json",
++          "kb_used": false,
++          "reviewed_at": "2026-12-07T01:48:20.054Z",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-HOME-EAVES/正式回执_身份与门禁字段.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-HOME-EAVES/原始报告.json",
++          "focus": "continuity_regression",
++          "issues": [],
++          "issue_ids": [],
++          "challenge_checks": [
++            {
++              "question": "右侧是否有第二住宅入口或第二盏暖灯？是否藏人、衣服或伞？",
++              "location": "左门、全立面和右弯巷树丛",
++              "observation": "左门两扇共用一处入口；立面暖色窗玻璃不是可见灯具，右侧只有窗和沿花坛延伸的绕巷；无人物、衣装或伞。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "明确唯一入口和单一暖色壁灯。"
++            },
++            {
++              "question": "檐下两级矮阶是否实际承接雨幕？",
++              "location": "檐口右半至两级阶前湿路",
++              "observation": "集中亮线从向外探出的檐唇起，跨过阶边的二维投影后继续向图面下方；可辨落点与环圈在阶前湿路，阶面没有环圈且明显比道路哑光。仅有雨线与右窗/阶边的投影重叠。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "短暂可能把重叠雨线读成贴窗/贴阶；循檐唇与落点可明确分离前后层。"
++            },
++            {
++              "question": "窗格、空调或路面有无冒出来的文字/拟声？",
++              "location": "全图，尤其门窗、墙面空调、前景水地",
++              "observation": "没有可读标牌、拟字或要求保留的文字项。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "无文字误读。"
++            },
++            {
++              "question": "门窗框、台阶或雨线有没有成为误导分格或气泡？",
++              "location": "门窗、檐下、巷道和图像边缘",
++              "observation": "窗门均属建筑，画面是连续单镜头，无边框、气泡或尾巴。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "连续场景阅读无歧义。"
++            },
++            {
++              "question": "雨幕改动是否牵连机位及既有住宅布局？",
++              "location": "全画场景构图，对照 baseline-v001 的原机位/非改区",
++              "observation": "近景左树、左门灯和双阶、中段窗管与花坛、右侧绕路均保留原构图关系；未发现另加檐或另开户。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "原场景仍可作为同一住宅入口的参考。"
++            }
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-02-SCENE-HOME-EAVES",
++              "version": "v002",
++              "bytes": 2998288,
++              "sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
++              "git_blob": "f2cdd456f24b6a70981fb28b512e4660ab5c4d24"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-HOME-EAVES/原始报告.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-02-SCENE-HOME-EAVES/验收输入.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -248432,11 +249063,11 @@
+         "current_version": "v002",
+         "current_sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
+         "budget_id": "DS20261126-02-SCENE-HOME-EAVES",
+-        "current_round": 3,
++        "current_round": 4,
+         "image_version": "v002",
+         "image_sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894"
+       },
+-      "next_action": "沿用W16本版实际处理：保留且不调模型，待整轮其余处理完成后继续完整同版确认。",
++      "next_action": "v002 W16 R04 完整正式复审通过，保留原件并继续原流程，仅凭该轮不算新入库。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-02-SCENE-HOME-EAVES",
+@@ -248808,6 +249439,123 @@
+               "observation": "宽梯落在中央铺砖面；其可见行走路线直至门口。右梯近端顶着矮实墙，长边被栏杆隔开，只在远端门口附近留出接近区域。没有一段共同可踏的平台在首段后折入右梯。"
+             }
+           }
++        },
++        {
++          "opened_at": "2026-12-07T01:48:19.730Z",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": {
++            "identity_outfit": "无人空景，无角色或衣着要素；水磨石阶面、腰墙、吸顶灯与金属栏杆形成一致的学校楼梯间。",
++            "anatomy_position": "前景可踩到中央平台，平台右后可达门前的短步级；两组踏棱同朝画面右下延伸，只在汇聚斜率上不同，不能据此读成从相邻边折向的两跑。栏杆手持线在画面上折角，不能代替踏步几何。",
++            "exact_text": "全图没有学校牌、贴字、箭头、标识或其他字样；本图也不要求任何文字。",
++            "balloons_reading": "无气泡、无分格，单一高位斜俯构图；前、中、后景图形连续。",
++            "continuity_regression": "右上仅有一处门框，接短步级下端与暖色铺石外路。平台后壁无另开门道，无重复分岔、人物或可见悬空步级。"
++          },
++          "outcome": "fail",
++          "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++          "batch_id": "DS20261126-08-SCENE-SCHOOL-STAIRS-B01",
++          "batch_round_id": "WEIYANG-20261126-W16",
++          "round": 4,
++          "image_version": "v003",
++          "image_sha256": "909caeca71c52176e1f5832a3cdc867fc530fffffcd93ed7d013485e4bcfeb8a",
++          "opened_image": true,
++          "reviewer": "dot",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/w16_r04_stairs",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/w16_r04_stairs",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/实际创建回执.json",
++          "kb_used": false,
++          "reviewed_at": "2026-12-07T01:48:36.479706+00:00",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式回执_身份与门禁字段.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/原始报告.json",
++          "focus": "continuity_regression",
++          "issues": [
++            {
++              "issue_id": "W16-DS20261126-08-SCENE-SCHOOL-STAIRS-v003-R04-01",
++              "location": "前景左下—中央平台—门内前方右上",
++              "observation": "前景大踏棱和门前短步级踏棱都从左上朝右下，后者因距离更平更密；平台呈远近两处近似平行的横边，没有独立的侧向第二段。栏杆在画面中部偏右形成的 V 形，未被踏棱折向证实。",
++              "severity": "blocking",
++              "reader_impact": "可读为略偏右续走并下短阶，但看不出验收所要求的两跑显著折向。"
++            }
++          ],
++          "issue_ids": [
++            "W16-DS20261126-08-SCENE-SCHOOL-STAIRS-v003-R04-01"
++          ],
++          "challenge_checks": [
++            {
++              "question": "不借助栏杆，只看踏棱，是否必须在同一平台改向并由相邻边进入第二跑？",
++              "location": "前景左下—中央平台—门内前方右上",
++              "observation": "前景大踏棱和门前短步级踏棱都从左上朝右下，后者因距离更平更密；平台呈远近两处近似平行的横边，没有独立的侧向第二段。栏杆在画面中部偏右形成的 V 形，未被踏棱折向证实。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "可读为略偏右续走并下短阶，但看不出验收所要求的两跑显著折向。",
++              "issue_id": "W16-DS20261126-08-SCENE-SCHOOL-STAIRS-v003-R04-01"
++            },
++            {
++              "question": "平台到台阶是否被栏杆或矮墙截断，或靠悬空/分叉接门？",
++              "location": "中央平台右后缘与右上门槛之间",
++              "observation": "平台可沿栏杆内侧接近门前短步级；栏杆与矮墙在临空侧，无横断路线的构件；仅一处出口。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读者能跟出一条连续到出口的路线，但并非明确折向。"
++            },
++            {
++              "question": "是否保有仅在下端的门、暖夕光和少量外路？",
++              "location": "右上开门、门前台阶、中央及左侧墙地",
++              "observation": "单门框设在短步级末端之后，外部有铺石路和灌木；平台后壁闭合，夕阳在地面与墙面连续投下暖色斑影。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "出口、室内外关系及光源明确。"
++            },
++            {
++              "question": "有没有人物或服饰破坏学校空景？",
++              "location": "全图，尤其门外与栏杆后",
++              "observation": "室内无人，门外仅路面、植被和光斑。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "空景保持。"
++            },
++            {
++              "question": "有没有校牌、文字、箭头、气泡或伪分格？",
++              "location": "全图，尤其门楣、墙面、楼梯边缘",
++              "observation": "可疑线条分别是墙梁、门框、踏棱、地砖或栏杆，无可见字符、气泡和画格。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "可顺畅读成单场景参考图。"
++            }
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
++              "version": "v003",
++              "bytes": 2590772,
++              "sha256": "909caeca71c52176e1f5832a3cdc867fc530fffffcd93ed7d013485e4bcfeb8a",
++              "git_blob": "f66c3444e5a8858c1842430301c2989cc8d9194a"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/原始报告.json",
++            "acceptance_path": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/验收输入.json"
++          },
++          "immediate_independent_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843楼梯换方案/W16/DS20261126-08-SCENE-SCHOOL-STAIRS/v003_即时全图原始实读.json",
++          "prompt_issue_results": {
++            "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01": {
++              "result": "still_present",
++              "location": "前景左下—中央平台—门内前方右上",
++              "observation": "前景大踏棱和门前短步级踏棱都从左上朝右下，后者因距离更平更密；平台呈远近两处近似平行的横边，没有独立的侧向第二段。栏杆在画面中部偏右形成的 V 形，未被踏棱折向证实。"
++            }
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -248897,14 +249645,14 @@
+         "description_source_revision": "bcf31f8a765948e27ae107181f27e0d7f22be0d9",
+         "starting_version": "v001",
+         "starting_sha256": "64d30373c2935066b7a3e30622f78355f6d3076bd8ae6d4fa1aba0f0e0883e95",
+-        "current_version": "v002",
+-        "current_sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5",
++        "current_version": "v003",
++        "current_sha256": "909caeca71c52176e1f5832a3cdc867fc530fffffcd93ed7d013485e4bcfeb8a",
+         "budget_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+-        "current_round": 3,
+-        "image_version": "v002",
+-        "image_sha256": "03e4d222fc445d544929872b0448443496929572bf88b7aa08ed1e180e1f23b5"
++        "current_round": 4,
++        "image_version": "v003",
++        "image_sha256": "909caeca71c52176e1f5832a3cdc867fc530fffffcd93ed7d013485e4bcfeb8a"
+       },
+-      "next_action": "v003 换机位返修已出并即时实读：未过，保留不同机位的真实问题。不计入库。",
++      "next_action": "v003 正式和即时均不通过：两跑踏棱近似同向。从旧固定镜头改为明确相邻边的平面关系再预检，不重复发第4次。不影响本篇已入库十张基础页。",
+       "legacy_review_evidence_history": [
+         {
+           "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+@@ -249055,7 +249803,10 @@
+         "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843楼梯换方案/W16/DS20261126-08-SCENE-SCHOOL-STAIRS/v003_实际输出Git外原件身份.json",
+         "archive_member": "DS20261126-08-SCENE-SCHOOL-STAIRS_v003.png",
+         "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0843楼梯换方案/W16/DS20261126-08-SCENE-SCHOOL-STAIRS/v003_即时全图原始实读.json",
+-        "preview_outcome": "fail"
++        "preview_outcome": "fail",
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式回执_身份与门禁字段.json",
++        "formal_rereview_outcome": "fail",
++        "formal_rereview_slot": 4
+       },
+       "candidate_handoff_history": [
+         {
+@@ -397168,6 +397919,30 @@
+         }
+       },
+       "prompt_problem_key": "reference:W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
++    },
++    {
++      "issue_id": "W16-DS20261126-08-SCENE-SCHOOL-STAIRS-v003-R04-01",
++      "location": "前景左下—中央平台—门内前方右上",
++      "observation": "前景大踏棱和门前短步级踏棱都从左上朝右下，后者因距离更平更密；平台呈远近两处近似平行的横边，没有独立的侧向第二段。栏杆在画面中部偏右形成的 V 形，未被踏棱折向证实。",
++      "severity": "blocking",
++      "reader_impact": "可读为略偏右续走并下短阶，但看不出验收所要求的两跑显著折向。",
++      "state": "open",
++      "version": "v003",
++      "image_ids": [
++        "DS20261126-08-SCENE-SCHOOL-STAIRS"
++      ],
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式回执_身份与门禁字段.json",
++      "policy_version": "reader-impact-v1",
++      "resolutions": {
++        "DS20261126-08-SCENE-SCHOOL-STAIRS": {
++          "status": "open",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_0943W16正式复审/DS20261126-08-SCENE-SCHOOL-STAIRS/正式回执_身份与门禁字段.json"
++        }
++      },
++      "related_issue_ids": [
++        "W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v002-R03-01"
++      ],
++      "prompt_problem_key": "reference:W15-DS20261126-08-SCENE-SCHOOL-STAIRS-v001-01"
+     }
+   ],
+   "handoffs": [

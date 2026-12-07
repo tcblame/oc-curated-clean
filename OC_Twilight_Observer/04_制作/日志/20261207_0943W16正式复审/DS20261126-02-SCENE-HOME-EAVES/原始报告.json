@@ -1,0 +1,74 @@
+{
+  "image_id": "DS20261126-02-SCENE-HOME-EAVES",
+  "version": "v002",
+  "image_version": "v002",
+  "sha256": "d36594ecf3f9462830478f9db8479c8f561fd5ae791deaedb51ebb3e2e9ed894",
+  "git_blob": "f2cdd456f24b6a70981fb28b512e4660ab5c4d24",
+  "bytes": 2998288,
+  "agent": "/root/w16_r04_eaves",
+  "opened_at": "2026-12-07T01:48:06.213Z",
+  "completed_at": "2026-12-07T01:48:20.054Z",
+  "target_openings": 1,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_hints": [],
+  "observations": [
+    "画左后为同一双扇住宅门，单盏暖色壁灯、两级矮阶、单片外探檐。",
+    "檐唇垂落集中水线，主要落点在台阶前方湿路；门扇与台阶踏面未见落点涟漪，右侧窗与水线有少量画面投影重叠，但不构成窗面落雨的空间读法。",
+    "右边湿路沿花坛绕到画面深处；全图无人、无伞、无拟字或分格。基准仅用来核对原场景和机位。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "右侧是否有第二住宅入口或第二盏暖灯？是否藏人、衣服或伞？",
+      "location": "左门、全立面和右弯巷树丛",
+      "observation": "左门两扇共用一处入口；立面暖色窗玻璃不是可见灯具，右侧只有窗和沿花坛延伸的绕巷；无人物、衣装或伞。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "明确唯一入口和单一暖色壁灯。"
+    },
+    {
+      "question": "檐下两级矮阶是否实际承接雨幕？",
+      "location": "檐口右半至两级阶前湿路",
+      "observation": "集中亮线从向外探出的檐唇起，跨过阶边的二维投影后继续向图面下方；可辨落点与环圈在阶前湿路，阶面没有环圈且明显比道路哑光。仅有雨线与右窗/阶边的投影重叠。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "短暂可能把重叠雨线读成贴窗/贴阶；循檐唇与落点可明确分离前后层。"
+    },
+    {
+      "question": "窗格、空调或路面有无冒出来的文字/拟声？",
+      "location": "全图，尤其门窗、墙面空调、前景水地",
+      "observation": "没有可读标牌、拟字或要求保留的文字项。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "无文字误读。"
+    },
+    {
+      "question": "门窗框、台阶或雨线有没有成为误导分格或气泡？",
+      "location": "门窗、檐下、巷道和图像边缘",
+      "observation": "窗门均属建筑，画面是连续单镜头，无边框、气泡或尾巴。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "连续场景阅读无歧义。"
+    },
+    {
+      "question": "雨幕改动是否牵连机位及既有住宅布局？",
+      "location": "全画场景构图，对照 baseline-v001 的原机位/非改区",
+      "observation": "近景左树、左门灯和双阶、中段窗管与花坛、右侧绕路均保留原构图关系；未发现另加檐或另开户。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "原场景仍可作为同一住宅入口的参考。"
+    }
+  ],
+  "outcome": "pass",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}

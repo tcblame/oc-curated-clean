@@ -1,0 +1,76 @@
+{
+  "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "version": "v003",
+  "image_version": "v003",
+  "sha256": "909caeca71c52176e1f5832a3cdc867fc530fffffcd93ed7d013485e4bcfeb8a",
+  "git_blob": "f66c3444e5a8858c1842430301c2989cc8d9194a",
+  "bytes": 2590772,
+  "agent": "/root/w16_r04_stairs",
+  "opened_at": "2026-12-07T01:48:19.730Z",
+  "completed_at": "2026-12-07T01:48:36.479706+00:00",
+  "target_openings": 1,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_hints": "none",
+  "observations": {
+    "identity_outfit": "无人空景，无角色或衣着要素；水磨石阶面、腰墙、吸顶灯与金属栏杆形成一致的学校楼梯间。",
+    "anatomy_position": "前景可踩到中央平台，平台右后可达门前的短步级；两组踏棱同朝画面右下延伸，只在汇聚斜率上不同，不能据此读成从相邻边折向的两跑。栏杆手持线在画面上折角，不能代替踏步几何。",
+    "exact_text": "全图没有学校牌、贴字、箭头、标识或其他字样；本图也不要求任何文字。",
+    "balloons_reading": "无气泡、无分格，单一高位斜俯构图；前、中、后景图形连续。",
+    "continuity_regression": "右上仅有一处门框，接短步级下端与暖色铺石外路。平台后壁无另开门道，无重复分岔、人物或可见悬空步级。"
+  },
+  "challenge_checks": [
+    {
+      "question": "不借助栏杆，只看踏棱，是否必须在同一平台改向并由相邻边进入第二跑？",
+      "location": "前景左下—中央平台—门内前方右上",
+      "observation": "前景大踏棱和门前短步级踏棱都从左上朝右下，后者因距离更平更密；平台呈远近两处近似平行的横边，没有独立的侧向第二段。栏杆在画面中部偏右形成的 V 形，未被踏棱折向证实。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "可读为略偏右续走并下短阶，但看不出验收所要求的两跑显著折向。"
+    },
+    {
+      "question": "平台到台阶是否被栏杆或矮墙截断，或靠悬空/分叉接门？",
+      "location": "中央平台右后缘与右上门槛之间",
+      "observation": "平台可沿栏杆内侧接近门前短步级；栏杆与矮墙在临空侧，无横断路线的构件；仅一处出口。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "读者能跟出一条连续到出口的路线，但并非明确折向。"
+    },
+    {
+      "question": "是否保有仅在下端的门、暖夕光和少量外路？",
+      "location": "右上开门、门前台阶、中央及左侧墙地",
+      "observation": "单门框设在短步级末端之后，外部有铺石路和灌木；平台后壁闭合，夕阳在地面与墙面连续投下暖色斑影。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "出口、室内外关系及光源明确。"
+    },
+    {
+      "question": "有没有人物或服饰破坏学校空景？",
+      "location": "全图，尤其门外与栏杆后",
+      "observation": "室内无人，门外仅路面、植被和光斑。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "空景保持。"
+    },
+    {
+      "question": "有没有校牌、文字、箭头、气泡或伪分格？",
+      "location": "全图，尤其门楣、墙面、楼梯边缘",
+      "observation": "可疑线条分别是墙梁、门框、踏棱、地砖或栏杆，无可见字符、气泡和画格。",
+      "result": "pass",
+      "severity": "none",
+      "reader_impact": "可顺畅读成单场景参考图。"
+    }
+  ],
+  "outcome": "fail",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false
+}
