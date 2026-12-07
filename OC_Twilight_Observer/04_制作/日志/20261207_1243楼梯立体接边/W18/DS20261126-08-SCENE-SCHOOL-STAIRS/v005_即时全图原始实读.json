@@ -1,0 +1,84 @@
+{
+  "image_id": "DS20261126-08-SCENE-SCHOOL-STAIRS",
+  "image_version": "v005",
+  "sha256": "0c49588cdd3cd9604d0de5a21f2fd8f1d85d5fbdd772c17bf5f1e1c8c558abbb",
+  "git_blob": "a617f3e3726ab2502ed5a0530eee6fd3c52583f9",
+  "bytes": 2496099,
+  "model_terminal_at": "2026-12-07T04:56:56.366Z",
+  "agent": "/root/w18_stairs_v005_immediate",
+  "context_id": "/root/w18_stairs_v005_immediate",
+  "context_id_type": "runtime-supplied canonical agent task path; opaque context ID not exposed",
+  "opened_at": "2026-12-07T04:57:30.525Z",
+  "completed_at": "2026-12-07T04:57:31.042Z",
+  "target_openings": 1,
+  "read_tool_evidence": {
+    "tool": "functions.exec → tools.view_image",
+    "path": "/workspace/shared/dec06review/1243/output.png",
+    "type": "完整原始 PNG 的 image_url 图像回执（1024×1536）",
+    "utc_before_call": "2026-12-07T04:57:30.525Z",
+    "utc_after_call": "2026-12-07T04:57:31.042Z",
+    "timestamp_note": "opened_at/completed_at 为实际读图工具调用前后实时 UTC 界定，不主张是工具内部时间戳。"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_hints": "none",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "坐标为1024×1536 原图近似像素，左上原点。画面从上至下为有圆顶灯的内墙、磨石墙腰与整块平台、两个实体梯段及右侧灰绿护栏。暖色斑驳投影落在墙面、平台和梯面；右上唯一门框通户外有树影的铺地。不见分格、人物、牌子、箭头、字或气泡。",
+    "identity_outfit 和 anatomy_position 均已全图检查，无人物、服饰或人体可核，属不适用；空间踏面与位置关系在 continuity_regression 核对。exact_text、balloons_reading 已确认全图无字无气泡，故无文本校对、归属和阅读顺序可核。",
+    "实际读到的路线是前景踏级抵达平台近边，跨平台基本沿原轴前行，再从远边走向门口。两跑之间看得到大块平地，但不是由实体踏面连出从一条邻边进、另一条邻边出的转折。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "两跑是否各接矩形平台一条相邻边，并有同一实体共角？",
+      "location": "近侧入口边 (0,895)→(约630,1230)，远侧出口边 (500,803)→(约820,923)",
+      "observation": "两道可见踏棱接口分别处于平台近端和远端，右端隔开约190×307像素，二者之间沿右侧是平台的长度，不是共点。无实体共有角坐标。候选 (500,803) 是远侧踏棱的墙脚端，前景踏棱不到这里；栏杆拐弯 (约640,1185) 也不是实体踏面共角。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "不能从实体界面读出在平台换向；读成两跑走同一大方向。"
+    },
+    {
+      "question": "实体踏棱在平台是否换轴？",
+      "location": "左下近跑最高踏棱 (0,895)→(630,1230)；中右远跑首踏棱 (500,803)→(820,923) 及其后连续梯级",
+      "observation": "两组踏棱在画面都由左上斜至右下，斜率近跑约0.53、远跑约0.38；所见证据是两接口像相向的横边、方向变化只是同一投影方向族的斜率差，不是清楚的第二踏棱轴。右侧栏杆拐角不改变实体梯级方向。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "扶手可能先暗示要转弯，但沿实体踏面读不能定位转弯。"
+    },
+    {
+      "question": "近跑入口边和远跑出口边是否能各自从实体踏面识别，栏杆是否另有遮挡？",
+      "location": "前景左缘横过平台近边至右前护栏立柱；远侧由 (500,803) 沿首踏棱到右护栏",
+      "observation": "两边的防滑踏棱均有一段非常清楚的连续亮线与磨石踏面，右端少量被栏杆遮住；但栏杆并未遮住任何可证明相邻接边的实体交角，因为可见两条边本身相隔整个平地。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "读者可以找到各自的入口和出口，但不能据此把它们读成相邻。"
+    },
+    {
+      "question": "下跑是否经低平地连续到唯一门框和暖光外路？",
+      "location": "(约750,660)→(约980,706) 的楼梯尽头，(约845,418)→(1004,669) 门框",
+      "observation": "远跑多级逐步收至一整块低平磨石地，再到门槛；门上玻璃亮，门洞能看清延伸的铺地和树影，左右是墙和栏杆，没有第二门框或支路。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "下跑走到底如何出门清楚。"
+    },
+    {
+      "question": "完整校园空景与材质要求是否保持？",
+      "location": "全图，含顶面、墙根、楼梯前景、门外",
+      "observation": "墙上层浅暖色，下层为连贯的斑点磨石墙腰，地面和梯级有磨石粒质，右侧护栏在暖光下偏灰绿。是连续写实的学校楼梯通道观感，不是裸灰模型；无人物、文字、箭头、分格或悬空不明通道。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "场景和光线辨识清楚，但不能弥补楼梯转向失真。"
+    }
+  ],
+  "outcome": "fail"
+}
