@@ -9,7 +9,7 @@ import re
 
 from 漫画提示词留档 import MANIFEST_PATH, repo_path, rows_from, signature, timestamp
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
-                      published_versions, work_order_read_stages)
+                      published_versions, thresholds_are_advisory, work_order_read_stages)
 
 
 def repository_file(root, name):
@@ -57,8 +57,25 @@ def page_ledger(image, budget, rows):
         raise ValueError("逐图账本与历史预算起点不连续")
     if len(legacy) != previous or not legacy.issubset(calls):
         raise ValueError("旧篇级预算与单图启动凭据不齐")
-    return {"used": previous + len(own), "limit": config["total_authorized_requests"], "inflight": inflight,
-            "latest_terminal": last_terminal, "source": budget["request_fact_source"]}, round_calls
+    summary = {"used": previous + len(own), "limit": config["total_authorized_requests"], "inflight": inflight,
+               "latest_terminal": last_terminal, "source": budget["request_fact_source"]}
+    if thresholds_are_advisory(image):
+        # 原累计额度保留给旧账核对，不是本批基础图的拒发线，也不触发提醒。
+        summary["historical_limit_only"] = True
+    return summary, round_calls
+
+
+def budget_blocks_attempt(ledger):
+    return ledger.get("historical_limit_only") is not True and ledger["used"] >= ledger["limit"]
+
+
+def attempt_preflight_error(ledger, request):
+    """仍要求唯一连续次数和无在途；换画法由正式批次和提示词门禁检查。"""
+    attempt = request.get("attempt")
+    if (ledger.get("error") or ledger["inflight"] or type(attempt) is not int
+            or attempt != ledger["used"] + 1 or budget_blocks_attempt(ledger)):
+        return "拟发次数、预算或在途不符"
+    return None
 
 
 def validated_workflow(data):
@@ -336,7 +353,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
 
             if actual:
                 row.update(action="reconcile_actual_call", attempts=[r["attempt"] for r in actual])
-            elif ledger["used"] >= ledger["limit"]:
+            elif budget_blocks_attempt(ledger):
                 row["action"] = "record_exhausted_budget"
             else:
                 row.update(action="prepare_batch_preflight", review_evidence=read.get("evidence"))

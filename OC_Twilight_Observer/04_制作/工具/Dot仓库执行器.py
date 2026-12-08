@@ -11,6 +11,8 @@ import re
 import subprocess
 import tempfile
 
+from Dot本轮待办 import attempt_preflight_error
+
 PROD = "refs/heads/codex/curated"
 RUNTIME = "refs/heads/codex/dot-runtime"
 AREA = "OC_Twilight_Observer/04_制作"
@@ -212,8 +214,8 @@ def batch_preflight(work, tip, spec, receipt, local):
                 require(ref.get("index") == index and isinstance(ref_path, str) and matches(ref.get("git_blob"), SHA1)
                         and tree_entry(work, tip, ref_path) == ref["git_blob"], f"第 {index} 张拟用参考与生产提交不符")
             attempt = request.get("attempt")
-            require(type(attempt) is int and attempt == ledger["used"] + 1 <= ledger["limit"]
-                    and not ledger["inflight"], "拟发次数、预算或在途不符")
+            attempt_error = attempt_preflight_error(ledger, request)
+            require(attempt_error is None, attempt_error)
             page.update(request_blob=blob, attempt=attempt, image_version=request["image_version"],
                         input_version=row["image_version"], input_sha256=row["image_sha256"],
                         prompt_sha256=request["prompt_sha256"], ledger_path=ledger["source"],
