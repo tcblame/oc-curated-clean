@@ -47,3 +47,28 @@ class LiveBaseQueueTests(unittest.TestCase):
         [page] = ret["pending_pages"]
         self.assertIn("次日", page["resume_when"])
         self.assertNotIn("recorded_next_action", page)
+
+    def test_newer_completed_output_is_a_reconcile_not_new_preparation(self):
+        self.ledger["latest_terminal"] = {"attempt": 19, "state": "completed", "image_version": "v019", "sha256": "a" * 64}
+        [page] = planner.planned_pages({"suggested_members": {self.b: {"image_version": "v018", "image_sha256": "b" * 64}}},
+                                       self.images, self.read_ledger)
+        self.assertEqual(page["action"], "reconcile_actual_call")
+        self.assertEqual(page["image_version"], "v018")
+        self.assertEqual(page["actual_output"]["image_version"], "v019")
+        scope = {"ok": True, "round_id": "existing", "work_order": None, "pages": [page]}
+        self.assertEqual(planner.dispatch_plan([scope])["scopes"], [])
+
+    def test_older_or_failed_completion_does_not_override_frozen_version(self):
+        for version, terminal_state in (("v012", "completed"), ("v018", "completed"), ("v019", "failed")):
+            with self.subTest(version=version, terminal_state=terminal_state):
+                self.ledger["latest_terminal"] = {"attempt": 19, "state": terminal_state, "image_version": version}
+                [page] = planner.planned_pages({"suggested_members": {self.b: {"image_version": "v018"}}},
+                                               self.images, self.read_ledger)
+                self.assertEqual(page["action"], "prepare_next_round")
+
+    def test_unsettled_request_still_has_priority_over_newer_completion(self):
+        self.ledger["inflight"] = [{"attempt": 20}]
+        self.ledger["latest_terminal"] = {"attempt": 19, "state": "completed", "image_version": "v019"}
+        [page] = planner.planned_pages({"suggested_members": {self.b: {"image_version": "v018"}}},
+                                       self.images, self.read_ledger)
+        self.assertEqual(page["action"], "reconcile_inflight")

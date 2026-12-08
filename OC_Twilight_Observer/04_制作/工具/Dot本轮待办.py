@@ -385,13 +385,34 @@ def actionable_text(image, row):
     return row
 
 
+def later_completed_output(image, member, ledger):
+    """已经完成的新版是对账对象，不按比它更早的冻结版排后继生成。"""
+    if not thresholds_are_advisory(image) or not member:
+        return {}
+    terminal = ledger.get("latest_terminal") or {}
+    if terminal.get("state") != "completed":
+        return {}
+
+    def ordinal(value):
+        return int(value[1:]) if isinstance(value, str) and re.fullmatch(r"v[0-9]{1,9}", value) else None
+
+    frozen, actual = ordinal(member.get("image_version")), ordinal(terminal.get("image_version"))
+    if frozen is None or actual is None or actual <= frozen:
+        return {}
+    return {
+        "action": "reconcile_actual_call",
+        "actual_output": terminal,
+        "resume_when": "核对比冻结版更新的已出原件、真实终态及原审核；通过正式绑定后再排后继轮，不重发旧请求",
+    }
+
+
 def planned_pages(scope, images, ledger_for):
     for iid, blocker in scope.get("suggested_blocked", {}).items():
         yield {"image_id": iid, "action": "blocked", "blocker": blocker, "ledger": ledger_for(iid)[0]}
     for iid, member in scope.get("suggested_members", {}).items():
         ledger, _ = ledger_for(iid)
         row = {"image_id": iid, **(member or {}), "ledger": ledger, "next_action": images[iid].get("next_action")}
-        yield actionable_text(images[iid], {**row, **(ledger_wait(ledger) or {
+        yield actionable_text(images[iid], {**row, **(ledger_wait(ledger) or later_completed_output(images[iid], member, ledger) or {
             "action": "prepare_next_round" if member else "restore_page_evidence",
             "resume_when": ("核对当版、跨页依赖与原裁决，通过原 plan 并冻结后继轮"
                             if member else "核对原图、处置与真实批次后再登记轮次"),
