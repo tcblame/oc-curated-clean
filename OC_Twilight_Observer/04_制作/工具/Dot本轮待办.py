@@ -375,24 +375,35 @@ def ledger_wait(ledger):
     return {}
 
 
+def actionable_text(image, row):
+    """历史说明不再替代本批基础页新口径；非基础图仍使用原有说明。"""
+    if thresholds_are_advisory(image) and row.get("resume_when"):
+        old = row.get("next_action")
+        row["next_action"] = row["resume_when"]
+        if old and old != row["next_action"]:
+            row["recorded_next_action"] = old
+    return row
+
+
 def planned_pages(scope, images, ledger_for):
     for iid, blocker in scope.get("suggested_blocked", {}).items():
         yield {"image_id": iid, "action": "blocked", "blocker": blocker, "ledger": ledger_for(iid)[0]}
     for iid, member in scope.get("suggested_members", {}).items():
         ledger, _ = ledger_for(iid)
         row = {"image_id": iid, **(member or {}), "ledger": ledger, "next_action": images[iid].get("next_action")}
-        yield {**row, **(ledger_wait(ledger) or {
+        yield actionable_text(images[iid], {**row, **(ledger_wait(ledger) or {
             "action": "prepare_next_round" if member else "restore_page_evidence",
             "resume_when": ("核对当版、跨页依赖与原裁决，通过原 plan 并冻结后继轮"
                             if member else "核对原图、处置与真实批次后再登记轮次"),
-        })}
+        })})
 
 
 def active_story_queue(story, owned, blocked, images, ledger_for, published):
     rows = []
     bases = story.get("base_image_ids", [])
     final = story.get("final_4k_image_ids", [])
-    approved = sum(iid in published and images[iid].get("release_eligible") is True for iid in bases)
+    unapproved = [iid for iid in bases if iid not in published or images[iid].get("release_eligible") is not True]
+    approved = len(bases) - len(unapproved)
     for iid in [*bases, *final]:
         if iid in owned:
             continue
@@ -407,7 +418,8 @@ def active_story_queue(story, owned, blocked, images, ledger_for, published):
                 continue
             if iid in blocked:
                 result = {"action": "blocked", "blocker": blocked[iid],
-                          "resume_when": blocked[iid].get("resume_when") or image.get("next_action")
+                          "resume_when": blocked[iid].get("resume_when")
+                          or (None if thresholds_are_advisory(image) else image.get("next_action"))
                           or "补齐登记的依赖及证据后重查所属工单"}
             else:
                 latest = ledger["latest_terminal"]
@@ -419,14 +431,22 @@ def active_story_queue(story, owned, blocked, images, ledger_for, published):
                 elif image.get("state") == "dot_review_passed_working_candidate":
                     result = {"action": "check_base_publication", "resume_when": "核原图及正式审修证据，走原候选发布门禁"}
                 elif (image.get("presentation_iteration") or {}).get("status") == "pending":
-                    result = {"action": "resume_description", "resume_when": "符合原次日条件后提交真实描述迭代凭据"}
+                    resume = ("以同画法五张未过图或更早反复问题的独立实读为据，先封旧轮，再绑定新画法和完整提示词进入预检"
+                              if thresholds_are_advisory(image) else "符合原次日条件后提交真实描述迭代凭据")
+                    result = {"action": "resume_description", "resume_when": resume}
                 else:
                     result = {"action": "restore_page_evidence", "resume_when": "将现有原图和处置与所属正式轮次核对"}
-        rows.append({"image_id": iid, "image_version": image.get("version"), "state": image.get("state"),
-                     "ledger": ledger, "next_action": image.get("next_action"), **result})
+        rows.append(actionable_text(image, {"image_id": iid, "image_version": image.get("version"),
+                                            "state": image.get("state"), "ledger": ledger,
+                                            "next_action": image.get("next_action"), **result}))
     progress = {"story_id": story["story_id"], "page_count": story.get("page_count"),
                 "base_registered": len(bases), "base_approved_in_git": approved,
                 "registered_4k": len(final), "pending_pages": rows, "next_action": story.get("next_action")}
+    if any(thresholds_are_advisory(images.get(iid)) for iid in bases):
+        progress["base_unapproved_image_ids"] = unapproved
+        if unapproved or len(bases) != story.get("page_count"):
+            progress["recorded_next_action"] = progress["next_action"]
+            progress["next_action"] = "基础页尚未齐备；按未入库图位及其正式工单处理"
     if approved and approved == story.get("page_count"):
         progress["next_gate"] = {"gate": "final" if len(final) == approved else "4k", "story": story["story_id"]}
     return progress
