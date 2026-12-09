@@ -1,0 +1,97 @@
+{
+  "context_id": "/root/laundry_p04_r04_v012_immediate",
+  "utc_before": "2026-12-09T04:09:18.673Z",
+  "utc_after": "2026-12-09T04:09:19.144Z",
+  "target": {
+    "image_id": "DS20261126-05-P04",
+    "version": "v012",
+    "path": "/workspace/shared/dec06review/1209-tote-r04-live/DS20261126-05-P04_v012_模型原图.png",
+    "bytes": 2532370,
+    "sha256": "ca59ab0cbb1c73d5435f2267a852e12d99b0d7d52bd284bb309f2139decf20ca",
+    "git_blob": "24fb92de495a31fcbe3bbfd0752793283282fd1c",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "actual_view_image_open_count": 1,
+    "identity_match": true
+  },
+  "reference_inputs": [
+    "acceptance.json",
+    "BOFT-v002.png",
+    "P04-v008.png",
+    "P03-v010.png"
+  ],
+  "kb_hints": "none",
+  "active_memory_kb_history_other_reports_parent_chat_or_prompts_read": false,
+  "automatic_memory_injection_visible": true,
+  "automatic_memory_used_as_evidence": false,
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "coordinate_system": "v012原图像素，左上为(0,0)，位置为目测近似",
+  "checked_categories": [
+    "身份衣装",
+    "肢体位置",
+    "逐字",
+    "泡尾读序",
+    "连续性"
+  ],
+  "observations": {
+    "G1": "短灰紫波波头灰绿卫衣，朋友握门扣(x225–292,y526–649)；门仍关、里面有衣；END在机屏(x60–187,y315–396)，嘀嘀在机屏左上拟音泡。原机位与毛巾保留。机顶画内只见毛巾与带红色热饮杯图样的红白纸袋(x167–293,y104–248)，无另一个开口橙托特；纸袋的红柄不计入橙袋短柄。",
+    "G2": "两人衣装、鞋袜和长短发识别稳定；门向画面左开，短发朋友蹲着从机口取衣放入奶白篮(x560–737,y541–712)，未央站右侧等，未央胸口保留弯肘手势但不再有翻盖橙包。单泡「好了，换你的。快洗吧。」泡尾终点约(655,254)，沿短发朋友头部左上落下，归属清楚。",
+    "G3": "未央金星饰高马尾与米白开衫延续；一手触快洗旋钮、一手持瓶；关紧筒门内可见衣物和注水，蓝灰篮前景无衣物可见；27分钟及快洗在机面；红白饮品纸袋仍在左窗机顶，未央肩上无橙带。无对白泡。",
+    "G4": "未央/短发朋友衣装发饰、鞋与前格一致，未央转脸看短发朋友；靠机一手在约(613,1281)伴离手动线，另一手在约(750,1216)仍弯肘抬在胯前，与v008动作线一致，去掉误归未央的包。朋友交臂靠右机，软橙托特挂其肩，袋口与长带和篮分开；托特约x925–1008,y1119–1316。观察到一条显著短拱，重叠轮廓不足以独立确认两条短柄各自的连接点。奶白篮在朋友脚侧(x875–997,y1402–1520)，可见上口未见可辨湿衣，无法确认仍装前格的湿衣。左窗、红白饮品纸袋、圆凳、椅排、左手边运行的洗衣机与 27分钟连续。对白按最高右→第二左→同侧连泡第三→右侧小泡读：第1句「其实你刚才要是真给我掏出来了，我也不生气。」、第2句「我知道你不生气。」、第3句「但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。」、第4句「也是。」第一泡尾约(923,925)与短发朋友头顶约(915,1040)差115px，垂线归属不含混但不贴头；第二、第三左连泡共用趋向未央头旁尾，第四尾在朋友头部左上，读序无逆转。"
+  },
+  "outcomes": [
+    {
+      "category": "身份衣装",
+      "outcome": "PASS",
+      "detail": "P03/P04两人保持可识别；未央以BOFT比脸、发、星饰，以本篇规格比便服；不以零星粉色小差异拦截。"
+    },
+    {
+      "category": "肢体位置",
+      "outcome": "PASS_WITH_LIMIT",
+      "detail": "G4双手关键位置与原动作保留；G1 静帧只能看到 END 与握扣并存，G2 可追读开门，不能额外证明门锁瞬间；G2湿衣转篮可读，单帧未独立展示抹圈动作。"
+    },
+    {
+      "category": "逐字",
+      "outcome": "PASS",
+      "detail": "G1拟音/END、G2一句、G3 27分钟、G4四句与验收字句一致。"
+    },
+    {
+      "category": "泡尾读序",
+      "outcome": "ISSUE",
+      "detail": "G4第一泡尾远离头部，语义与轴向归属可读但不满足头部旁；其余读序无逆转。"
+    },
+    {
+      "category": "连续性",
+      "outcome": "FAIL",
+      "detail": "G1橙托特整个缺失，无法延续P03机顶橙袋。G4归属正确但一处柄重叠、奶白篮湿衣载荷未能确认。"
+    }
+  ],
+  "issue": [
+    {
+      "id": "G1_TOTE_ABSENT",
+      "severity": "blocking",
+      "panel": 1,
+      "location": "机顶上沿 x8–288,y104–272；红白纸袋 x167–293,y104–248",
+      "evidence": "P03-v010 G2机顶独立开口橙托特；现G1只有毛巾和独立红白杯纹纸袋，橙袋及双独立短柄/长肩带缺失。"
+    },
+    {
+      "id": "G4_TAIL_GAP",
+      "severity": "acceptance_issue",
+      "panel": 4,
+      "location": "尾尖(923,925)至短发朋友头顶(915,1040)",
+      "evidence": "第一泡尾朝朋友但明显未落到头部旁；不是读序倒置。"
+    },
+    {
+      "id": "G4_HANDLE_SEPARATION_AND_BASKET_LOAD",
+      "severity": "unconfirmed",
+      "panel": 4,
+      "location": "手柄 x943–995,y1197–1256；篮口 x878–995,y1402–1440",
+      "evidence": "长肩带与开口短柄区可区分，第二短柄落点不可独立验证；篮口未见明确湿衣，不据此断言整个篮空。"
+    }
+  ],
+  "verdict": "FAIL"
+}
