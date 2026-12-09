@@ -1,0 +1,83 @@
+{
+  "task_id": "DS20261126-06",
+  "target_id": "DS20261126-06-P08",
+  "budget_id": "DS20261126-06-P08",
+  "target_kind": "base_page",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "policy_version": "reader-impact-v1",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 31,
+  "image_version": "v031",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt#git-blob:0a5d4befa85a5bb69169483a5309624f566a075f",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/DS20261126-06-P08_v031_候选1_完整拟发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/DS20261126-06-P08_v031_候选1_完整拟发.txt",
+  "prompt_sha256": "b5eb55ff706af2fee49022d44c56b53a79f2ebffe7e55d1798e00fa46b470660",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "identity-reference",
+      "purpose": "只取未央脸、身体比例、星饰、马尾；不取站姿/衣装/白底。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "bytes": 4869780
+    },
+    {
+      "index": 2,
+      "role": "continuity-reference",
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P08_v008_阅读审核.png",
+      "source_commit": "ed9b8c5b339c8aea8646d155367a87c0b34d778e",
+      "git_blob": "099443fb54f2e09759c970dd8cf070331940dbae",
+      "sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+      "bytes": 2461549,
+      "purpose": "仅本篇当场衣装、食堂、书和包连续性。不作编辑底图。",
+      "do_not_inherit": "不继承旧机位、糖棒或气泡排布。"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P02_v011_阅读审核.png",
+      "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "object-reference",
+      "purpose": "只取P02 v011 G2实体硬卡面、G4同书页顶近书脊夹缝和印刷版心，以及窄暖馆门；不取内封袋、手或格线。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+      "bytes": 2395048
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/借书卡P08_v030_正式独立审核绑定.json",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
+  "batch_round_id": "READER-20261201-SEVEN-R54",
+  "review_round": 3,
+  "dependencies_repairing": [],
+  "scope_note": "保持原页位、对照关系和逐字对白，不带旧失败图为编辑对象。",
+  "prompt_change": {
+    "input_version": "v030",
+    "input_sha256": "115a65258399f4b424196ab9622db12bbab7e23ba494c6b850644bf5092f3099",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/借书卡P08_v030_书沟夹位与主链_拟发.txt",
+    "previous_prompt_sha256": "3eb0a02e92b26185c8cc6751306f23ecdc9d095a6cc707fe64ef7325f31e117d",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-R51-BOOK-V030-G3-DATE-SEAL-CONTINUITY",
+        "before": "卡正向横读，红戳仅「2019.06.12」",
+        "after": "卡正向横读；原日期戳必须保留 P02 v011 卡右下附近同一个小圆红章",
+        "reason": "三角翘片在蓝格卡露出部分右端、贴卡右侧边和页口交界；无书页折起的边。P02是奶黄蓝格硬卡，其红色 2019.06.12 在右下的圆章内，与卡角相邻；当前相同日期挪到露出区域上方偏中，以横向圆角矩形框替代圆章。",
+        "changed_approach": "卡正向横读；原日期戳必须保留 P02 v011 卡右下附近同一个小圆红章"
+      },
+      {
+        "issue_id": "DOT-1209-R51-BOOK-V030-G2-G4-OUTER-POCKET",
+        "before": "前袋在包前面明确更低且不画牙链作替代",
+        "after": "保持与G2同一拍摄侧的包正面，不翻包",
+        "reason": "G2米灰主包的朝读者一侧明确是靠上横拉链外袋，银色拉片在画面左；G4朝读者的米灰包面却是宽直盖布/插袋线，无此横拉链，右侧拉片明确属于顶部主口。两格都是大面积展示面，不只是开合或把拉片从一边移到另一边；若假设翻包露背面，图里未交代。",
+        "changed_approach": "保持与G2同一拍摄侧的包正面，不翻包"
+      }
+    ]
+  },
+  "work_order_id": "READER-20261201-SEVEN",
+  "repair_candidate_slot": 1
+}
