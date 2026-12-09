@@ -7586,6 +7586,19 @@
                 },
                 "blocked": {},
                 "closed_at": "2026-12-09T03:58:38.125Z"
+              },
+              {
+                "round_id": "READER-20261206-LAUNDRY-P06-R20",
+                "opened_at": "2026-12-09T04:01:28.050Z",
+                "members": {
+                  "DS20261126-05-P06": {
+                    "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209AXIS",
+                    "round": 5,
+                    "image_version": "v023",
+                    "image_sha256": "df96ed89392aaeff8b3a79c6226a83b9f44876d89089716506444282669ae529"
+                  }
+                },
+                "blocked": {}
               }
             ]
           },
@@ -7639,6 +7652,19 @@
                 },
                 "blocked": {},
                 "closed_at": "2026-12-09T03:56:22.852Z"
+              },
+              {
+                "round_id": "READER-20261209-LAUNDRY-P04-R04",
+                "opened_at": "2026-12-09T04:01:25.084Z",
+                "members": {
+                  "DS20261126-05-P04": {
+                    "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04",
+                    "round": 4,
+                    "image_version": "v011",
+                    "image_sha256": "2ecebc1decfd4e45e235522ce1202d1139ae744e007140448732fd5011f4deeb"
+                  }
+                },
+                "blocked": {}
               }
             ]
           }
@@ -198554,7 +198580,7 @@
           ]
         }
       ],
-      "next_action": "原展示方案达到五张真实失败/不确定，停用这一画法，不下架原正式v009；下一版须重写可完整看到两端的镜位和构图再预检。",
+      "next_action": "旧展示累积五张实图未成功；换完全可见的广横侧视保留旧v009存档，先按新工单轮对v013做新独立首读，原调用次数不清零。",
       "budget_id": "DS20261126-10-P04",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
       "budget_scope": "image",
@@ -198687,6 +198713,29 @@
           "status": "completed",
           "presentation_status": "active",
           "completed_at": "2026-11-30T08:40:43.380969+00:00"
+        },
+        {
+          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
+          "work_order_id": "READER-20261201-SEVEN",
+          "presentation_id": "DS20261126-10-P04-PRESENTATION-20261201-READER",
+          "image_id": "DS20261126-10-P04",
+          "budget_id": "DS20261126-10-P04",
+          "execution_mode": "batch_review_repair",
+          "policy_version": "reader-impact-v1",
+          "status": "abandoned",
+          "presentation_status": "abandoned",
+          "start_image_version": "v007",
+          "start_image_sha256": "dff2c9bfec9712b7db1748a2bdb86f19ffdff84d650070944ba7b300c96dd0bc",
+          "image_version": "v009",
+          "image_sha256": "5e787c15a5cb3c132c0abb2dfe75a4529b14f57800827ffc1513014787ef2cd3",
+          "description_source_revision": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json#git-blob:e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0;page=4",
+          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
+          "opened_at": "2026-12-01T20:54:14+08:00",
+          "prior_actual_generation_rounds_in_same_presentation": 0,
+          "maximum_total_actual_generation_rounds": 5,
+          "remaining_actual_presentation_generations": 5,
+          "completed_at": "2026-12-02T12:12:51Z",
+          "abandoned_at": "2026-12-09T03:20:07Z"
         }
       ],
       "policy_reassessment_lineage": {
@@ -199084,7 +199133,7 @@
         }
       ],
       "presentation_iteration": {
-        "status": "pending",
+        "status": "description_ready",
         "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
         "abandoned_at": "2026-12-09T03:20:07Z",
         "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/地图P04_v013_当前保守审核绑定.json",
@@ -199094,30 +199143,40 @@
           "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS"
         ],
         "trigger": "five_real_failed_outputs",
-        "release_eligible": false
+        "release_eligible": false,
+        "iterated_at": "2026-12-09T04:01:30.948Z",
+        "iterated_by": "dot",
+        "workflow_policy": "dot-independent-v1",
+        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_R44后异构接续/地图P04_v014_广横留带_完整提示词_未发.txt#git-blob:82d93770f7dd808e1ebb097aa8a80b4293a10120",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R44后异构接续/地图P04_v014_五实图后换画法凭据.json",
+        "presentation_shift": {
+          "axis": "camera",
+          "panel": "G1/G2",
+          "before": "背景是从巷子横向直看墙的严格正侧面",
+          "after": "换成更远、略在上方的横侧广角",
+          "expected_read": "上下两地平台和八级全部在人物与泡不遮的空带中同侧可数，G3仍是原来三箱去绿棚。"
+        }
       },
       "review_batch": {
-        "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
         "work_order_id": "READER-20261201-SEVEN",
-        "presentation_id": "DS20261126-10-P04-PRESENTATION-20261201-READER",
         "image_id": "DS20261126-10-P04",
         "budget_id": "DS20261126-10-P04",
         "execution_mode": "batch_review_repair",
         "policy_version": "reader-impact-v1",
-        "status": "abandoned",
-        "presentation_status": "abandoned",
-        "start_image_version": "v007",
-        "start_image_sha256": "dff2c9bfec9712b7db1748a2bdb86f19ffdff84d650070944ba7b300c96dd0bc",
-        "image_version": "v009",
-        "image_sha256": "5e787c15a5cb3c132c0abb2dfe75a4529b14f57800827ffc1513014787ef2cd3",
-        "description_source_revision": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json#git-blob:e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0;page=4",
-        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261201_十篇通读返修/返修工单.json",
-        "opened_at": "2026-12-01T20:54:14+08:00",
-        "prior_actual_generation_rounds_in_same_presentation": 0,
         "maximum_total_actual_generation_rounds": 5,
-        "remaining_actual_presentation_generations": 5,
-        "completed_at": "2026-12-02T12:12:51Z",
-        "abandoned_at": "2026-12-09T03:20:07Z"
+        "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-WIDE",
+        "presentation_id": "DS20261126-10-P04-PRESENTATION-20261209-WIDE",
+        "opened_at": "2026-12-09T04:01:30.948Z",
+        "status": "in_progress",
+        "presentation_status": "in_progress",
+        "start_image_version": "v013",
+        "start_image_sha256": "ba68edfbf0320b7ffa8e0b10d1a754c240d08f872cffb426fa0e43356e318359",
+        "image_version": "v013",
+        "image_sha256": "ba68edfbf0320b7ffa8e0b10d1a754c240d08f872cffb426fa0e43356e318359",
+        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_R44后异构接续/地图P04_v014_广横留带_完整提示词_未发.txt#git-blob:82d93770f7dd808e1ebb097aa8a80b4293a10120",
+        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R44后异构接续/地图P04_v014_五实图后换画法凭据.json",
+        "prior_actual_generation_rounds_in_same_presentation": 0,
+        "remaining_actual_presentation_generations": 5
       },
       "layout_source_revision": "v002",
       "latest_candidate_handoff": {
@@ -199397,6 +199456,19 @@
           "issue_ids": [
             "READER-20261201-DS20261126-10-P04"
           ]
+        },
+        {
+          "status": "pending",
+          "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
+          "abandoned_at": "2026-12-09T03:20:07Z",
+          "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/地图P04_v013_当前保守审核绑定.json",
+          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/地图P04_v013_完整提示词_未发.txt",
+          "source_revision_before": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json#git-blob:e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0;page=4",
+          "issue_ids": [
+            "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS"
+          ],
+          "trigger": "five_real_failed_outputs",
+          "release_eligible": false
         }
       ]
     },
