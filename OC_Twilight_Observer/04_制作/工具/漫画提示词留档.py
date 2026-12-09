@@ -318,6 +318,83 @@ def archive_w08_rejected_trial(start, end, pinned):
             "archived_output": W08_REJECTED_TRIAL_OUTPUT, "output_sha256": end["sha256"]}
 
 
+W08_P07 = "DS20261126-01-P07"
+W08_P07_ARCHIVES = {
+    17: {
+        "started_at": "2026-12-01T10:11:28.654167+08:00",
+        "completed_at": "2026-12-01T10:12:10.543219+08:00",
+        "version": "v017",
+        "action": "edit",
+        "prompt_sha256": "e6f9448a68eba61ae0b492e7a077c02cd85514e1ef15809031859d61ad060036",
+        "sha256": "a88871c9b7be34e13f799634a6ac2feab18cc18aa9839ee8032dff04863b9647",
+        "bytes": 2459233,
+        "asset_commit": "fbd1d6bef659815388de6a2ac67bd8ad3f48cf59",
+        "asset_dir": "历史试验_未采纳",
+    },
+    18: {
+        "started_at": "2026-12-01T10:40:53.202766+08:00",
+        "completed_at": "2026-12-01T10:41:55.533629+08:00",
+        "version": "v018",
+        "action": "generate",
+        "prompt_sha256": "f51cd8e85e6b96b3d41422d4838eb5634b12a1cbb5910a7eb063c92e78dcfe52",
+        "sha256": "01229bd4ad6f7f0f2ec81a435e1b73bb250848378b6e80470617fd920c5e500f",
+        "bytes": 2585240,
+        "asset_commit": "d04271909e65a2575d1ec60ae913d45169858e30",
+        "asset_dir": "工作原图_待续审",
+    },
+}
+
+
+def archive_w08_p07_disposition(start, end, action, pinned):
+    """Verify two historical non-release decisions without granting review credit."""
+    attempt = start["attempt"]
+    evidence = W08_P07_ARCHIVES[attempt]
+    expected = (W08_P07, evidence["started_at"])
+    if (occurrence_key(start) != expected or occurrence_key(end) != expected
+            or end.get("attempt") != attempt or start.get("prompt_use") != "repair"
+            or start.get("execution") != "user_authorized_two_page_trial"
+            or start.get("image_version") != evidence["version"] or end.get("image_version") != evidence["version"]
+            or action != evidence["action"] or start.get("prompt_sha256") != evidence["prompt_sha256"]
+            or end.get("completed_at") != evidence["completed_at"]
+            or (end.get("sha256"), end.get("bytes")) != (evidence["sha256"], evidence["bytes"])):
+        raise ValueError(f"{W08_P07} 第{attempt}次历史处置与原调用不符")
+    base = W08_REJECTED_TRIAL_OUTPUT.rsplit("/", 2)[0]
+    output = f"{base}/{evidence['asset_dir']}/{W08_P07}_{evidence['version']}_模型原图.png"
+    raw_output = pinned(evidence["asset_commit"], output)
+    if len(raw_output) != end["bytes"] or hashlib.sha256(raw_output).hexdigest() != end["sha256"]:
+        raise ValueError(f"{W08_P07} 第{attempt}次历史原件与实发不符")
+
+    if attempt == 17:
+        decision = pinned("f9b08acd02fd131f97d1c9629a15eff51d994036", W08_REJECTED_TRIAL_DECISION)
+        if "两张试修候选均不放行".encode() not in decision:
+            raise ValueError(f"{W08_P07} 第17次缺少原用户拒收裁决")
+        paths = [W08_REJECTED_TRIAL_DECISION]
+        status = "rejected_historical_trial"
+    else:
+        log = "OC_Twilight_Observer/04_制作/日志/"
+        paths = [log + "20261201_两页修正分镜重绘/DS20261126-01-P07/独立完整检查.json",
+                 log + "20261201_GitHub原件读取修复/P07_v018_同版确认2.json",
+                 log + "20261201_GitHub原件读取修复/P07_v018_同版确认3.json"]
+        first = json.loads(pinned(W08_API_TERMINALS[(W08_P07, 18)], paths[0]))
+        second, third = (json.loads(pinned("2e2ba038e1997b3a635f66925c58ad9acd1768b2", path))
+                         for path in paths[1:])
+        valid_identity = all((read.get("image_id"), read.get("image_version"),
+                              read.get("image_sha256") or (read.get("image_identity") or {}).get("sha256"))
+                             == (W08_P07, "v018", end["sha256"]) for read in (first, second, third))
+        if (not valid_identity or (first.get("result"), second.get("outcome"), third.get("outcome"))
+                != ("pass", "pass", "fail")
+                or (second.get("same_version_confirmation_index"), third.get("same_version_confirmation_index"))
+                != (2, 3)
+                or first.get("opened_at") or third.get("opened_at")
+                or not any(issue.get("issue_id") == "DOT-DS20261201-P07-v018-BALLOON-ORDER"
+                           and issue.get("severity") == "blocking" for issue in third.get("issues", []))):
+            raise ValueError(f"{W08_P07} 第18次缺少同版未通过的原审读")
+        status = "reviewed_failed_not_released"
+    return {"status": status, "decision_evidence": paths, "archived_output": output,
+            "image_version": evidence["version"], "attempt": attempt, "prompt_sha256": evidence["prompt_sha256"],
+            "output_sha256": end["sha256"], "output_bytes": end["bytes"], "formal_review_credit": False}
+
+
 def w08_api_archive(root, tip, source, blob, selected):
     if (not any(selected(iid) for iid, _ in W08_API_TERMINALS) or
             git(root, "merge-base", "--is-ancestor", W08_API_ARCHIVE, tip, check=False).returncode):
@@ -374,6 +451,8 @@ def w08_api_archive(root, tip, source, blob, selected):
                   "publication_status": "historical_input_verified"}
         if (iid, attempt) == (W08_REJECTED_TRIAL_KEY[0], 15):
             record["historical_disposition"] = archive_w08_rejected_trial(start, end, pinned)
+        elif iid == W08_P07 and attempt in W08_P07_ARCHIVES:
+            record["historical_disposition"] = archive_w08_p07_disposition(start, end, plan["action"], pinned)
         records[signature(start)] = record
     return records
 
@@ -590,7 +669,12 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
     w08_archive = w08_native_archive(root, tip, source, blob, selected)
     w08_api = w08_api_archive(root, tip, source, blob, selected)
     w08_api_images = {row["image_id"] for row in w08_api.values()}
-    rejected_trial_verified = any(r.get("historical_disposition") for r in w08_api.values())
+    rejected_trial_verified = any(r["image_id"] == W08_REJECTED_TRIAL_KEY[0] and r.get("historical_disposition")
+                                  for r in w08_api.values())
+    w08_p07_dispositions = {
+        (r["image_id"], r["started_at"]): r["historical_disposition"]
+        for r in w08_api.values() if r["image_id"] == W08_P07 and r.get("historical_disposition")
+    }
     for path in sorted(paths):
         raw = blob(source, path)
         old_bytes = blob(baseline, path) or b""
@@ -780,7 +864,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
                      or (view == "staged" and iid in w08_api_images))
         errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs,
                                      authorized_reads, official.get(iid),
-                                     rejected_trial_verified=rejected_trial_verified))
+                                     rejected_trial_verified=rejected_trial_verified,
+                                     w08_p07_dispositions=w08_p07_dispositions))
     if started_at:
         archived = [a for a in archived if a["image_id"] == image_id and a["started_at"] == started_at]
     detail = {"archive_view": view, "prompt_attempt_count": len(archived), "prompt_attempts": archived}
@@ -959,10 +1044,39 @@ def prompt_issue_result_errors(review, issue_ids, issues, *, cutover_recovered=F
     return errors
 
 
+def w08_p07_release_errors(image, dispositions):
+    """Reject promotion of catalogued failed pixels while retaining a historical starting version."""
+    batch = image.get("review_batch") or {}
+    candidate = image.get("work_order_candidate") or {}
+    handoff = image.get("latest_candidate_handoff") or {}
+    rows = (image, batch, candidate, handoff)
+    errors = []
+    for detail in dispositions.values():
+        output = detail["archived_output"]
+        digest = detail["output_sha256"]
+        version = detail["image_version"]
+        rejected = detail["status"] == "rejected_historical_trial"
+        for row in rows:
+            if not rejected and not (row.get("release_eligible") is True
+                                     or row is batch and batch.get("status") == "completed"):
+                continue
+            versions = (row.get("version"), row.get("image_version"))
+            hashes = (row.get("sha256"), row.get("image_sha256"), (row.get("identity") or {}).get("sha256"))
+            if rejected:
+                versions += (row.get("start_image_version"),)
+                hashes += (row.get("start_image_sha256"),)
+            if version in versions or digest in hashes or row.get("path") == output:
+                errors.append(f"{W08_P07} 历史 {version} 已不放行，不能作为{'当前候选' if rejected else '可发布候选'}")
+                break
+    return errors
+
+
 def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs, authorized_reads,
-                   formal=None, *, rejected_trial_verified=False):
+                   formal=None, *, rejected_trial_verified=False, w08_p07_dispositions=None):
     errors = []
     iid = image["image_id"]
+    if iid == W08_P07 and w08_p07_dispositions:
+        errors.extend(w08_p07_release_errors(image, w08_p07_dispositions))
     if rejected_trial_verified and iid == W08_REJECTED_TRIAL_KEY[0] and uses_rejected_w08_trial(image):
         errors.append(f"{iid} 已拒绝的第15次旧试图不能登记为当前版本、活动方案或候选")
     fixes = {f.get("started_at"): f for f in image.get("dot_repairs", []) if f.get("action") == "repaired"
@@ -1006,6 +1120,12 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues, hist
             if target == iid and row.get("prompt_use") == "repair" and result and time not in fixes:
                 # 旧试图的拒绝归档是历史处置，不生成审图或返修通过记录。
                 rejected = rejected_trial_verified and w08_rejected_trial_matches(row, result)
-                if not rejected and not first_presentation_review(image, row, result):
+                disposition = (w08_p07_dispositions or {}).get((target, time))
+                failed_history = bool(disposition and
+                                      (row.get("attempt"), row.get("image_version"), row.get("prompt_sha256"),
+                                       result.get("sha256"), result.get("bytes")) ==
+                                      (disposition["attempt"], disposition["image_version"], disposition["prompt_sha256"],
+                                       disposition["output_sha256"], disposition["output_bytes"]))
+                if not rejected and not failed_history and not first_presentation_review(image, row, result):
                     errors.append(f"{iid} {time} 已生成的返修图缺少逐图返修回执或已核证的新方案首审")
     return errors

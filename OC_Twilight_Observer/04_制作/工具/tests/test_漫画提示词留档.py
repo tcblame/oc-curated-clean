@@ -78,6 +78,57 @@ class RejectedW08TrialTests(unittest.TestCase):
                 self.assertIn("不能登记为当前版本", self.errors(image={"image_id": self.image_id, **binding})[0])
 
 
+class W08P07HistoricalDispositionTests(unittest.TestCase):
+    def setUp(self):
+        self.dispositions = {}
+        self.attempts = {}
+        self.states = {}
+        self.image = {"image_id": archive.W08_P07, "release_eligible": False,
+                      "version": "v018", "review_batch": {"start_image_version": "v018", "image_version": "v019"}}
+        for attempt, case in archive.W08_P07_ARCHIVES.items():
+            key = (archive.W08_P07, case["started_at"])
+            self.dispositions[key] = {
+                "status": "rejected_historical_trial" if attempt == 17 else "reviewed_failed_not_released",
+                "attempt": attempt, "image_version": case["version"], "prompt_sha256": case["prompt_sha256"],
+                "output_sha256": case["sha256"], "output_bytes": case["bytes"], "archived_output": case["version"],
+                "formal_review_credit": False,
+            }
+            self.attempts[key] = ({"attempt": attempt, "image_version": case["version"],
+                                   "prompt_sha256": case["prompt_sha256"], "prompt_use": "repair"}, "revision")
+            self.states[key] = {"completed": {"sha256": case["sha256"], "bytes": case["bytes"]}}
+
+    def errors(self, *, image=None, dispositions=None):
+        return archive.check_receipts(self.image if image is None else image, self.attempts, self.states,
+                                      archive.timestamp("2026-11-01T00:00:00+08:00"), True, {}, {}, {},
+                                      w08_p07_dispositions=self.dispositions if dispositions is None else dispositions)
+
+    def test_exact_dispositions_only_satisfy_historical_receipt_branch(self):
+        self.assertEqual(self.errors(), [])
+        self.assertEqual(len(self.errors(dispositions={})), 2)
+        key = (archive.W08_P07, archive.W08_P07_ARCHIVES[18]["started_at"])
+        self.attempts[key] = (dict(self.attempts[key][0], prompt_sha256="changed"), "revision")
+        self.assertEqual(len(self.errors()), 1)
+        self.assertIn("缺少逐图返修回执", self.errors()[0])
+        del self.attempts[key]
+        del self.states[key]
+        future = (archive.W08_P07, "2026-12-09T11:00:00+08:00")
+        self.attempts[future] = ({"attempt": 20, "image_version": "v020", "prompt_use": "repair"}, "revision")
+        self.states[future] = {"completed": {"sha256": "new", "bytes": 900}}
+        self.assertEqual(len(self.errors()), 1)
+        self.assertIn(future[1], self.errors()[0])
+
+    def test_v017_rejected_and_v018_failed_pixels_cannot_be_released(self):
+        self.assertIn("历史 v017 已不放行", self.errors(image=dict(self.image, version="v017"))[0])
+        self.assertIn("历史 v018 已不放行", self.errors(image=dict(self.image, release_eligible=True))[0])
+        reidentified = {"version": "v099", "sha256": archive.W08_P07_ARCHIVES[18]["sha256"],
+                        "release_eligible": True}
+        self.assertIn("历史 v018 已不放行",
+                      self.errors(image=dict(self.image, work_order_candidate=reidentified))[0])
+        later = dict(self.image, version="v020", release_eligible=True,
+                     review_batch={"start_image_version": "v018", "image_version": "v020", "status": "completed"})
+        self.assertEqual(self.errors(image=later), [])
+
+
 class PromptArchiveTests(unittest.TestCase):
     def test_issue_followup_uses_formal_review_when_both_reviews_share_the_round(self):
         immediate = {"batch_id": "B", "round": 2, "outcome": "pass", "evidence": "immediate-read"}
