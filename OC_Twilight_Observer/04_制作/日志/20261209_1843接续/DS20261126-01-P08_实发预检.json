@@ -1,0 +1,95 @@
+{
+  "task_id": "DS20261126-01",
+  "target_id": "DS20261126-01-P08",
+  "budget_id": "DS20261126-01-P08",
+  "attempt": 27,
+  "target_kind": "base_page",
+  "route": "MODEL_FULL_PAGE",
+  "image_version": "v027",
+  "tool": "OpenAI built-in imagegen",
+  "prompt_use": "repair",
+  "execution": "batch_review_repair",
+  "policy_version": "reader-impact-v1",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P08_新视角_完整提示词_未发.txt#git-blob:2a400006878e6f48dc881c8d2eec97bf3c1c90ac",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/针线P08_v027_驻足与四孔_拟发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/针线P08_v027_驻足与四孔_拟发.txt",
+  "prompt_sha256": "69102d08bb7d5294a8aed7c600215595be00a26a4e674c392cdd5a70095f58ae",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "role": "identity-reference",
+      "purpose": "未央五官、身体比例、星饰、平顺高马尾",
+      "do_not_inherit": "三视图排版、白底、立绘衣装或动作"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "6d9e54f23e9c4a3837bb338c35d2bbed5605bc30",
+      "bytes": 1576468,
+      "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+      "role": "outfit-reference",
+      "purpose": "未央本篇藏蓝金扣翻领、长裤、白袜、黑低帮鞋",
+      "do_not_inherit": "立绘排版、姿势、背景、手持物"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "efbb67cf5b4355f49fe8b46aa559453cfdc0e011",
+      "bytes": 1335887,
+      "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+      "role": "identity-outfit-reference",
+      "purpose": "周荞灰紫短发与校服格裙、鞋袜",
+      "do_not_inherit": "站位、手姿、背景、分格"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_正式独立审核绑定.json",
+  "review_batch_id": "DS20261126-01-P08-20261209-W28-COUNTER",
+  "batch_round_id": "WEIYANG-20261126-W32",
+  "review_round": 5,
+  "dependencies_repairing": [],
+  "scope_note": "逐格按当版真实问题重排首泡和持物镜头，保留已读通分镜、对白与三张原参考，不传旧原图。",
+  "prompt_change": {
+    "input_version": "v026",
+    "input_sha256": "6e7f89657b4f04094e28fcfc974ca5c751915d132a0e30a862049993e819c8de",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/针线P08_v026_袖扣前景实线_拟发.txt",
+    "previous_prompt_sha256": "ceb92fd6bd3283e5634704a358a05cee1d15f29fb0fb8e46f7d522eb18b86af3",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH",
+        "before": "在四孔实扣上以三道能单独看清的短绷线连接对孔，每一段能看到两端折入具体的小孔",
+        "after": "浅色圆扣面只有四个深孔，正方形排列成2行2列。上排两孔用两圈短而平行的细棕线连，两圈共享现有的两个孔口；其余两个深孔仍可独立数见，任何短线都不另起新的黑色点。线最深处也浅于孔，和下面独立钮孔不相接",
+        "reason": "独立钮孔在扣左下，圆扣里另有三条平行短线、各两端有清楚暗点，读成六孔而非四孔；短线存在，但未形成要求的四孔针脚结构。",
+        "changed_approach": "浅色圆扣面只有四个深孔，正方形排列成2行2列。上排两孔用两圈短而平行的细棕线连，两圈共享现有的两个孔口；其余两个深孔仍可独立数见，任何短线都不另起新的黑色点。线最深处也浅于孔，和下面独立钮孔不相接"
+      },
+      {
+        "issue_id": "DOT-1209-W29-P08-v024-FORMAL-G1-BAG",
+        "before": "右拇指与其他四指从两侧合握棕纸袋下端",
+        "after": "未央右拇指与其他四指从两侧独自合握棕纸袋下端，袋底左侧留一指空隙确保左手不碰袋；左手只托白衫折角",
+        "reason": "白衬衫压在未央左臂内侧，纸袋由右手托，但左手也伸到纸袋底边接近/相碰。",
+        "changed_approach": "未央右拇指与其他四指从两侧独自合握棕纸袋下端，袋底左侧留一指空隙确保左手不碰袋；左手只托白衫折角"
+      },
+      {
+        "issue_id": "DOT-1209-W31-P08-V026-G3-NOT-STOPPED",
+        "before": "画右未央背同一书包无手持物",
+        "after": "画右未央背同一书包无手持物，停在右支入口、两脚完整脚底压地、身体正对朋友，不迈步；只有周荞一脚抬起迈入左侧岔道，两人轨迹向相反支道",
+        "reason": "有墙角和两侧出口，但两人仍呈并向纵深的步势，未央近脚可见鞋底且另一腿在前，不能读成在另一条路上站稳。",
+        "changed_approach": "画右未央背同一书包无手持物，停在右支入口、两脚完整脚底压地、身体正对朋友，不迈步；只有周荞一脚抬起迈入左侧岔道，两人轨迹向相反支道"
+      },
+      {
+        "issue_id": "DOT-1209-W29-P08-v024-FORMAL-G4-SLEEVES",
+        "before": "相机贴着袖布边缘向上斜看，捏近镜的右手和扣子在前景放大，两肩和两肘各从画幅的对角延回后层",
+        "after": "从未央斜前上方取整个上身至包底的对角构图，肩—上臂—肘—袖腕—两手均连续落在框内。右手捏袖并把扣子偏向光线，而非相机硬贴布边放大",
+        "reason": "一手捏衬衫，另一手扶包，两边缘截掉前臂路线；单凭手的位置不能补全两条肩袖腕。",
+        "changed_approach": "从未央斜前上方取整个上身至包底的对角构图，肩—上臂—肘—袖腕—两手均连续落在框内。右手捏袖并把扣子偏向光线，而非相机硬贴布边放大"
+      }
+    ]
+  }
+}
