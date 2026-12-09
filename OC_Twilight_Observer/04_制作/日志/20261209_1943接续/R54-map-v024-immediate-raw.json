@@ -1,0 +1,128 @@
+{
+  "context_id": "/root/r54_map_v024_immediate",
+  "image_id": "DS20261126-10-P04",
+  "version": "v024",
+  "bytes": 2740830,
+  "sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
+  "git_blob": "54ee6fa2da666e62a209d08a3ec30bbfc7c43dfd",
+  "opened_at": "2026-12-09T11:06:53.641396111Z",
+  "reviewed_at": "2026-12-09T11:07:06.849606193Z",
+  "target_open_count": 1,
+  "tool_evidence": {
+    "integrity": "exec_command stat -c %s / sha256sum / git hash-object, chunk 722e4c",
+    "open": "functions.exec issued exec_command date -u immediately before single tools.view_image of target; full 1024×1536 display",
+    "initial_post_read": "2026-12-09T11:06:59.067899888Z (exec_command chunk 8894c8)",
+    "post_reference_review": "exec_command UTC chunk 821a9b"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": {
+    "G1": "前景两人三箱，灰梯向上；阿姨坐木门旁，红袋和豆角在手边，未央回头同时抬手指上巷。第二泡归属可识别。",
+    "G2": "下端两人确实对望；上端同衣同道具阿姨侧指，却由坐改站。第二个阿姨泡未见独立尾，靠上泡和句意承接。侧面梯级超数。",
+    "G3": "低端巷道、远梯、同平面推车、绿棚玻璃侧门齐备，三箱未卸；姐姐邀迎、朋友扶把，第一、三泡未落到姐姐嘴侧。",
+    "G4": "同门同罩棚，姐姐招手、朋友继续推，车前植物部分遮挡；左右泡可顺排读，但右泡较高，存在先扫到右泡的可能。"
+  },
+  "five_category_counterchecks": {
+    "identity": "四格星饰、黑高马尾、刘海侧形与授权三视图可对应，奶油上衣与短发朋友紫衣延续；未见错绑或人物串位。",
+    "anatomy_action": "手指、把手、落足与邀请手势可读；G2互望成立；阿姨坐变站是姿态连续性偏差。",
+    "scene_prop_continuity": "三箱、低巷绿棚、上下端分流成立，但两种视角实际升高均超过P03八级，排除亮缝或地面边线仍不符。",
+    "dialogue_reading": "十句逐字；G3姐两尾未贴嘴、G2第二泡无独立尾；G1第二泡可归属但不贴嘴；G4右泡偏高仅提示阅读顺序风险。",
+    "composition_artifact": "四格分明，灰墙与暖光连续，无页码或额外标题；未见破框或妨碍识读的明显生成痕迹。"
+  },
+  "challenge_checks": [
+    {
+      "check_key": "stairs",
+      "question": "是否各有八次真实升高、与P03同梯？",
+      "location": "G1右半踏步；G2斜侧裸露梯棱；P03 G2",
+      "observation": "P03 G2 从下巷铺面到上平台数到8道真实立板。目标G1从最低立板沿右侧向上追到最后一级上平台，约10道（把上平台面本身与铺缝排除后仍超8）；G2沿侧边锯齿至少9道可辨升高，最下端被站立人物部分遮住，不强判总数，少算遮挡处仍超8。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "两镜都比上一页更长，不能当同一八级阶梯。"
+    },
+    {
+      "check_key": "g3-tail",
+      "question": "姐姐的第1/3泡都指向其嘴边？",
+      "location": "G3上方第一泡、右下第三泡",
+      "observation": "第一泡尖落在姐姐头部左上空隙，未对到嘴侧；第三泡自下而上结束在胸腹前，未达口部。第二泡归短发朋友，句意也可推姐姐，但尾尖不支持。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者须靠句意猜第一、三句是谁说的。"
+    },
+    {
+      "check_key": "g1-tail",
+      "question": "第2泡指向未央头侧？",
+      "location": "G1右上第2泡",
+      "observation": "尾尖贴近未央后脑/马尾外侧，按头侧归属可认；未贴到她朝左的嘴边。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "可认出未央作答；与原文较严格的嘴边要求仍有偏差。"
+    },
+    {
+      "check_key": "look",
+      "question": "两名学生在下端短暂互望？",
+      "location": "G2左下两人侧脸",
+      "observation": "短发朋友朝右，未央回头朝左，两张侧脸相对、脚留在下端铺面。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "交代两人原地交换眼神。"
+    },
+    {
+      "check_key": "aunt",
+      "question": "阿姨保持上门槛与红袋豆角并沿巷侧指路？",
+      "location": "G1/G2上端",
+      "observation": "G1坐上端木门口，篮与红袋清楚；G2仍在上门槛，手横指出梯轴，篮与袋保留，但画成站姿而非仍坐。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "空间及指路可明白，镜间姿态少交代。"
+    },
+    {
+      "check_key": "green-awning",
+      "question": "两出口区分，绿棚只在低巷侧门？",
+      "location": "G1/G2上端和G3/G4下巷",
+      "observation": "上端是石灰墙与木门、无棚；下排为相同的绿棚玻璃侧门。G3远梯底沿连续铺面到车轮与门，G4近景接进门。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "不会把活动中心误当成上巷。"
+    },
+    {
+      "check_key": "three-and-three",
+      "question": "每格三人，三箱未卸？",
+      "location": "G1至G4",
+      "observation": "G1/G3/G4各见两学生加一名对应成人；车上同为后方大箱、前方两只箱。G2见三人，窄侧构图把车与箱排出，未画成少箱或已卸。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "主线可追踪，G2不额外宣称能实数箱。"
+    },
+    {
+      "check_key": "dialogue",
+      "question": "十句逐字齐全？",
+      "location": "G1至G4",
+      "observation": "G1「小姑娘，你们从哪儿搬过来的？」「上面那条街。」；G2「那边有坡道啊。」「绕一下，多走五十米。」「……现在知道了。」；G3「来了来了，辛苦。你们走的哪边？」「台阶那边。」「哎呀，那边有坡道，绕一下就行。」；G4「刚知道。」「没事，搬都搬来了。进来喝杯水。」",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "文字齐全，文字检查不代替说话人归属。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "blocking",
+      "location": "G1/G2",
+      "issue": "同梯升高数超8"
+    },
+    {
+      "severity": "blocking",
+      "location": "G3",
+      "issue": "姐姐第1/3泡未指嘴侧"
+    },
+    {
+      "severity": "advisory",
+      "location": "G1/G2/G4",
+      "issue": "G1第二泡未贴嘴；G2阿姨坐改站、第二泡无独立尾；G4右泡略高"
+    }
+  ],
+  "outcome": "FAIL"
+}

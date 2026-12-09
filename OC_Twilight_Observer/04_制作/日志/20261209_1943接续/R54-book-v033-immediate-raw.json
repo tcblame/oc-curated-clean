@@ -1,0 +1,101 @@
+{
+  "agent_name": "/root/r54_book_v033_immediate",
+  "review_kind": "immediate independent full image",
+  "work_order": "R54",
+  "image_id": "DS20261126-06-P08",
+  "version": "v033",
+  "image": "/workspace/shared/dec06review/1209-0643-resume/1043-outputs/v033-DS20261126-06-P08/DS20261126-06-P08_v033_模型原图.png",
+  "identity": {
+    "bytes": 2500569,
+    "sha256": "6c627fa8d2cf2d61e35fcabbca2b21664de6a69e210ff4ebb9f96df744c95990",
+    "git_blob": "623729525f71be00679b8d6be478db73b541b59e"
+  },
+  "fork_settings": {
+    "fork_turns": null,
+    "exposure": {
+      "automatically_inherited_context": true,
+      "prior_target_review_seen": null,
+      "deliberate_external_history_access": false,
+      "inputs_used": "Only taskspec_page, references metadata, P02 v011 reference image, and current v033 original."
+    }
+  },
+  "opened_at": "2026-12-09T11:47:19.589Z",
+  "completed_at": "2026-12-09T11:47:19.930Z",
+  "target_open_count": 1,
+  "tool_receipt": {
+    "opened_at": "2026-12-09T11:47:19.589Z",
+    "completed_at": "2026-12-09T11:47:19.930Z",
+    "target_open_count": 1,
+    "tool": "functions.exec → tools.view_image",
+    "path": "/workspace/shared/dec06review/1209-0643-resume/1043-outputs/v033-DS20261126-06-P08/DS20261126-06-P08_v033_模型原图.png",
+    "observation": "Full portrait image visibly rendered through image(r.image_url) in the tool result; all four panels present; no crop or second target opening."
+  },
+  "command": "jq '{taskspec_page,references}' review-next/DS20261126-06-P08.json; stat -c %s, sha256sum, git hash-object on original; one tools.view_image({path}) on P02 v011 and one on current v033; target UTC captured directly around await",
+  "outcome": "fail",
+  "observations": [
+    {
+      "category": "人物/服装",
+      "observation": "G1/G2/G4：未央的深色高马尾、星饰、米白开衫、红领结、糖棒连续；短发朋友为紫色齐短发和藏蓝开衫。G3是未央米白袖及深发边缘的回想特写，两人物身份没有交叉。"
+    },
+    {
+      "category": "道具/接续",
+      "observation": "G1深蓝书在短发朋友怀里，G2她将同题名深蓝书滑入同一浅色斜挎包主袋，G4书不可见且主袋已合；外前袋拉链可单独追踪。G3实物折角错落在纸页。"
+    },
+    {
+      "category": "场景/叙事",
+      "observation": "G1双人交谈，G2同伴回头与收书，G3带窄暖竖门边的近景回想，G4回到有同样餐牌、窗口和队绳的食堂。G1背景主要为墙/树影/栏杆，排队线索由G2/G4明确；糖棒与跟上动作明确。"
+    },
+    {
+      "category": "对白/标识",
+      "observation": "G1三句、G2一句、G4两句均与验收文本一致，归属与顺序可读；G3「好看。」仅写一次，没有气泡。"
+    },
+    {
+      "category": "构图/动作及画面完整性",
+      "observation": "四格2×2，读序清楚，收书、回头、追赶动作易懂。G3画面让读者首先看到一个醒目的右下折角，但折角落在摊开的章节纸而不是卡；卡的右下本体被遮盖。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "check_key": "physical_card_fold",
+      "question": "折痕究竟在卡还是在书页？",
+      "location": "G3 书右下/卡右下",
+      "observation": "右下三角的底与外斜边接在印刷章节页的底边和右边，三角前方为正文；借书卡在页顶，卡的右下角被前页挡住，卡露出的右上角平整。并非纸页视觉错觉能够解释。",
+      "result": "fail"
+    },
+    {
+      "check_key": "seal",
+      "question": "红戳形状、日期和卡内相对位置能否连到P02？",
+      "location": "G3卡面 / P02 G2",
+      "observation": "同为浅奶黄蓝线卡、淡红近圆形戳、日期2019.06.12；两枚都位于卡面可见区域右下。G3圆戳下沿被前页切掉、无法比对全圆细纹，但可见弧形、位置和日期一致；此项并不证明折角。",
+      "result": "pass"
+    },
+    {
+      "check_key": "bag",
+      "question": "前袋横链左拉头是否能从主袋区分并从G2追到G4？",
+      "location": "G2 / G4",
+      "observation": "浅色包正面同一条横链和左侧垂坠拉头同位；G2书进入它上方另一个主开口，G4上缘另有合拢的主链且拉头靠右。不是把前横链当成主链。",
+      "result": "pass"
+    },
+    {
+      "check_key": "gutter_clip",
+      "question": "能否看出卡夹在同书页顶近书脊的夹缝？",
+      "location": "G3 卡左下与双页沟 / P02 G4",
+      "observation": "卡从右页顶边、靠左侧书沟露出，前页遮住其下部，和P02的页顶夹法相符；实物折角本身未露。",
+      "result": "pass"
+    },
+    {
+      "check_key": "printed_heading_body",
+      "question": "印刷章节题头和正文版心是否承接P02？",
+      "location": "G3 / P02 G4",
+      "observation": "右页上部印刷「黑洞」、中部黑洞配图、下部印刷正文；左页细行。G3左偏标题和P02较居中的观感有差异，正文因P02字号不能逐字比对，但章节与层级连续。",
+      "result": "pass"
+    },
+    {
+      "check_key": "dialogue",
+      "question": "逐格对白、归属、顺序和手写是否易读？",
+      "location": "G1–G4",
+      "observation": "G1从上到下为未央、朋友、未央，第三尾指向未央脸侧；G2尾向朋友；G3歪线及小勾旁一次手写「好看。」；G4上方朋友催、右侧未央回，词与标点符合。",
+      "result": "pass"
+    }
+  ]
+}
