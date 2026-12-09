@@ -1,0 +1,132 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index d16f7734eb369d2cae9a111b085fabdd91fc4515..4905bdb90765ed15a24c2e6a8c8125783e7165a0 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -151962,7 +151962,7 @@
+           ]
+         }
+       ],
+-      "next_action": "R06 原样封账 v014 FAIL、零放行。保留同一草稿原件给后续观察；远柄左脚连接不可辨，P05 依赖不解。",
++      "next_action": "先接收私有 v015 原件并验真；正式冻结后新读三次，先前单页与跨页仅旁证，不计入。",
+       "budget_id": "DS20261126-05-P04",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
+       "budget_scope": "image",
+@@ -151987,20 +151987,22 @@
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+         "maximum_total_actual_generation_rounds": 5,
+-        "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:20261209-TWO-HANDLE-DEPTH",
++        "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:COMPOSITE-v015",
+         "presentation_id": "DS20261126-05-P04-PRESENTATION-20261209-TWO-HANDLE-DEPTH",
+-        "opened_at": "2026-12-09T04:30:36.905Z",
+-        "status": "in_progress",
++        "opened_at": "2026-12-09T06:10:42.722Z",
++        "status": "pending_dot_review",
+         "presentation_status": "in_progress",
+-        "start_image_version": "v012",
+-        "start_image_sha256": "ca59ab0cbb1c73d5435f2267a852e12d99b0d7d52bd284bb309f2139decf20ca",
+-        "image_version": "v014",
+-        "image_sha256": "cacdbfb8c2ce1164367a05648ac0e28d270ca51bd7148bec5a0fb3c222fc97f0",
++        "start_image_version": "v015",
++        "start_image_sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
++        "image_version": "v015",
++        "image_sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
+         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_R05同袋双层开口_完整提示词_未发.txt#git-blob:9030a449e1ec53683207ffc7fbb8e18ba7517c01",
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_反复独立同类_早换证据.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "remaining_actual_presentation_generations": 5,
+-        "current_round": 3
++        "current_round": 0,
++        "deterministic_composition": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/P04_v015_R07_同工单正式冻结材料_待登记.json",
++        "deterministic_composition_blob": "087788b0bb692df3a5453a7f9cd76f62da2f17cd"
+       },
+       "legacy_review_evidence_history": [
+         {
+@@ -152321,6 +152323,28 @@
+           "remaining_actual_presentation_generations": 5,
+           "current_round": 5,
+           "abandoned_at": "2026-12-09T04:28:43.239Z"
++        },
++        {
++          "work_order_id": "READER-20261209-LAUNDRY-P04",
++          "image_id": "DS20261126-05-P04",
++          "budget_id": "DS20261126-05-P04",
++          "execution_mode": "batch_review_repair",
++          "policy_version": "reader-impact-v1",
++          "maximum_total_actual_generation_rounds": 5,
++          "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:20261209-TWO-HANDLE-DEPTH",
++          "presentation_id": "DS20261126-05-P04-PRESENTATION-20261209-TWO-HANDLE-DEPTH",
++          "opened_at": "2026-12-09T04:30:36.905Z",
++          "status": "in_progress",
++          "presentation_status": "in_progress",
++          "start_image_version": "v012",
++          "start_image_sha256": "ca59ab0cbb1c73d5435f2267a852e12d99b0d7d52bd284bb309f2139decf20ca",
++          "image_version": "v014",
++          "image_sha256": "cacdbfb8c2ce1164367a05648ac0e28d270ca51bd7148bec5a0fb3c222fc97f0",
++          "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_R05同袋双层开口_完整提示词_未发.txt#git-blob:9030a449e1ec53683207ffc7fbb8e18ba7517c01",
++          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_反复独立同类_早换证据.json",
++          "prior_actual_generation_rounds_in_same_presentation": 0,
++          "remaining_actual_presentation_generations": 5,
++          "current_round": 3
+         }
+       ],
+       "policy_reassessment_lineage": {
+@@ -152548,24 +152572,18 @@
+         }
+       ],
+       "work_order_candidate": {
+-        "version": "v014",
+-        "path": "DS20261126-05-P04_v014_模型原图.png",
+-        "sha256": "cacdbfb8c2ce1164367a05648ac0e28d270ca51bd7148bec5a0fb3c222fc97f0",
+-        "git_blob": "913284bbb9ffebdd1bd71eb12f55cf5be2b14e63",
+-        "bytes": 2508062,
++        "version": "v015",
++        "bytes": 2341734,
++        "sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
++        "git_blob": "a5ba0e3099e575eae0360883baa8f5e1166dafa8",
+         "dimensions": [
+           1024,
+           1536
+         ],
++        "path": "DS20261126-05-P04_v015_合成原图.png",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/P04_v015_R07_同工单正式冻结材料_待登记.json",
+         "release_eligible": false,
+-        "review_state": "本版不放行；当前完整判定 fail",
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_真实终态.json",
+-        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_原件验真与私存.json",
+-        "independent_first_rereview": {
+-          "path": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_即时审核绑定.json",
+-          "outcome": "fail",
+-          "formal_count_applied": false
+-        }
++        "review_state": "仅登记私有单处合成原件；待原工单 R07 冻结及三次新同版独立实读"
+       },
+       "work_order_candidate_history": [
+         {
+@@ -152667,6 +152685,26 @@
+             "outcome": "fail",
+             "formal_count_applied": false
+           }
++        },
++        {
++          "version": "v014",
++          "path": "DS20261126-05-P04_v014_模型原图.png",
++          "sha256": "cacdbfb8c2ce1164367a05648ac0e28d270ca51bd7148bec5a0fb3c222fc97f0",
++          "git_blob": "913284bbb9ffebdd1bd71eb12f55cf5be2b14e63",
++          "bytes": 2508062,
++          "dimensions": [
++            1024,
++            1536
++          ],
++          "release_eligible": false,
++          "review_state": "本版不放行；当前完整判定 fail",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_真实终态.json",
++          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_原件验真与私存.json",
++          "independent_first_rereview": {
++            "path": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_即时审核绑定.json",
++            "outcome": "fail",
++            "formal_count_applied": false
++          }
+         }
+       ],
+       "presentation_iteration": {
