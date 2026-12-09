@@ -1,0 +1,664 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index ad1fb132c638ecefd93a26a161ebdbf1aec38a85..a3925163cc9e62693348e9c26998e613971cff17 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -75901,6 +75901,157 @@
+             "target_opens": 1,
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R55-Book-v032-formal-same-raw.json"
+           }
++        },
++        {
++          "image_id": "DS20261126-06-P08",
++          "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
++          "batch_round_id": "READER-20261201-SEVEN-R56",
++          "round": 6,
++          "image_version": "v032",
++          "image_sha256": "d24832cfd444943910172a6065d01555d65216e550f81c12b2a2d327dc40da7f",
++          "opened_image": true,
++          "opened_at": "2026-12-09T12:00:42.879679451Z",
++          "reviewed_at": "2026-12-09T12:01:19.933046125Z",
++          "reviewer": "/root/r56_book_v032_formal_same",
++          "actual_reader": "/root/r56_book_v032_formal_same",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r56_book_v032_formal_same",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-创建回执.json",
++          "history_inherited": null,
++          "memory_attached": true,
++          "previous_reviews_visible": null,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": {
++            "identity_and_anatomy": "G1-G2-G4未央深高马尾金星、米白针织红领结与深蓝斜挎包，短发朋友紫短发、深蓝开衫、奶灰斜挎包连续；G3米白袖和扶书手清楚；未见明确的前景人体或持物接触错位。",
++            "dialogue_and_lettering": "G1三句、G2嘀咕、G4催促与答话齐、顺序归属清；G3无气泡，手写仅一次；定位未过，详见note。",
++            "props_and_physical_continuity": "G1抱书、G2收书、G4空手；双拉链、糖、书封、书卡、戳、右下折角与夹缝可读；G3印刷层级与P02同类。",
++            "story_and_layout": "四格2×2，食堂队尾→前移入包→馆门回想书页→食堂窗口队伍，G2及G4转头关系明白、末格动势可读。",
++            "visual_quality": "线条、人物比例和颜色连续；焦点从人物到纸面再回人物，气泡与插图不被切，背景与字体层级清楚。主要阻塞是G3铅笔批注与章标题被整张插图隔开。"
++          },
++          "challenge_checks": [
++            {
++              "check_key": "candy",
++              "question": "糖是否随未央、糖棒贴嘴且无糖头漂浮？",
++              "location": "G1/G2/G4",
++              "observation": "三格均见白棒从未央唇侧伸出；未见独立糖球或游离棒。G2不易在静帧确认转半圈，但在嘴里状态连续。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "糖不易误认成手持物或漂浮物。"
++            },
++            {
++              "check_key": "tail_order",
++              "question": "G1三句顺读且归属正确，G4答话归未央吗？",
++              "location": "G1/G4",
++              "observation": "G1气泡按上左、右中、下中读；首尾朝高马尾侧，中泡尖落在短发近头顶；第三尾和下颌有一段空白但朝左侧未央，并非朝右边短发。G4催促气泡落短发侧，右侧答话气泡接近未央马尾。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "问答无需倒读，第三尾可比现在贴近一点。"
++            },
++            {
++              "check_key": "look",
++              "question": "短发朋友在G2、G4都回头看未央吗？",
++              "location": "G2/G4",
++              "observation": "G2收书时脸和视线向左后方未央；G4短发走在画面左前方，转右后方向未央开口。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "能读清朋友边走边回话与催促。"
++            },
++            {
++              "check_key": "seal",
++              "question": "日期、戳形、卡面位置是否保留P02？",
++              "location": "G3 / P02 G2",
++              "observation": "2019.06.12，红圆戳，处在卡面偏右下、折角左上；P02也是同日期红圆戳在右下区域。露出比例不同未妨碍辨认。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "是同一旧日期借书卡。"
++            },
++            {
++              "check_key": "bag",
++              "question": "同一个包、两条不同拉链及前后状态是否可分？",
++              "location": "G2/G4",
++              "observation": "同一奶灰斜挎包；G2上方主仓开口吞入深蓝《大众天文学》，正面横向拉链独立且闭。G4顶部主拉链齿闭合、拉头停右顶，正面另有横向拉链且拉头在左。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "明确书被收好，不会误把前袋拉链当成主仓。"
++            },
++            {
++              "check_key": "clip_fold",
++              "question": "卡是否夹在页顶近书脊且折痕属于硬卡正面右下角？",
++              "location": "G3 / P02 G2、G4",
++              "observation": "卡从页顶左端近书脊露出；右下三角片带同卡色、连在卡右缘、在白页顶缘之后；书页自己连续平直。卡最底缘被书页遮住，但折片可见。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "可以分出是借书卡折角，不是页面折角或独立纸片。"
++            },
++            {
++              "check_key": "print",
++              "question": "黑洞插图与印刷层级是否能认作P02同版心？",
++              "location": "G3 / P02 G4",
++              "observation": "右页顶「黑洞」、细直横规则、黑色星空斜置发光吸积环和暗中心、图下正文，均与P02层次和画面母题一致；并非要求插画像素一致。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "像同一章节印刷页。"
++            },
++            {
++              "check_key": "note",
++              "question": "歪铅笔线、勾与唯一「好看。」是否位于TaskSpec所指的章节标题下批注位置？",
++              "location": "G3右页",
++              "observation": "手写三件齐、仅一次「好看。」；实际在黑洞插图下缘与正文上缘之间。标题到插图之间只有长直印刷分隔线，不能认成铅笔。插图把标题与手写组隔开。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "单看可读成图下边注，笑点字样也可读；但没有按章节标题下这处明确定位让笔迹紧随标题。若仅把“标题下”理解为任何纵向更低处，则文字仍在同页标题下方。",
++              "issue_id": "DOT-1209-R56-BOOK-V032-READ-08"
++            },
++            {
++              "check_key": "door",
++              "question": "回想是否有窄暖馆门而非只有虚焦光斑？",
++              "location": "G3右上 / P02",
++              "observation": "右上有棕暖竖直木构件和邻接的矩形玻璃边缘，配合户外光，与P02窄暖馆门线索相符；没有馆牌重现且不需馆牌。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "与前后食堂视觉分开，读作短回想。"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-R56-BOOK-V032-READ-08",
++              "location": "G3右页",
++              "observation": "手写三件齐、仅一次「好看。」；实际在黑洞插图下缘与正文上缘之间。标题到插图之间只有长直印刷分隔线，不能认成铅笔。插图把标题与手写组隔开。",
++              "severity": "blocking",
++              "reader_impact": "单看可读成图下边注，笑点字样也可读；但没有按章节标题下这处明确定位让笔迹紧随标题。若仅把“标题下”理解为任何纵向更低处，则文字仍在同页标题下方。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-R56-BOOK-V032-READ-08"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-独立绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-raw.json",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-06-P08",
++              "version": "v032",
++              "bytes": 2491205,
++              "sha256": "d24832cfd444943910172a6065d01555d65216e550f81c12b2a2d327dc40da7f",
++              "git_blob": "af42448ce8a07d03c91a4b3b3df2b82ae1d1ca5e"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-raw.json"
++          },
++          "review_phase": "batch_rereview"
+         }
+       ],
+       "dot_repairs": [
+@@ -77573,7 +77724,7 @@
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_同画法首发全文补记_G4.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "remaining_actual_presentation_generations": 5,
+-        "current_round": 5
++        "current_round": 6
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+@@ -77585,8 +77736,8 @@
+         "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_v032_入选原件验真.json",
+         "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-book-v032-immediate-独立绑定.json",
+         "preview_outcome": "pass",
+-        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R55-Book-v032同版正式审核绑定.json",
+-        "formal_rereview_outcome": "pass",
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-独立绑定.json",
++        "formal_rereview_outcome": "fail",
+         "release_eligible": false
+       },
+       "main_review": {
+@@ -77617,7 +77768,7 @@
+           1536
+         ],
+         "release_eligible": false,
+-        "review_state": "R55 再次同版独立整图 pass，未放行",
++        "review_state": "R56 同版真实正式复审 fail，未放行",
+         "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_v032_真实终态.json",
+         "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_v032_入选原件验真.json",
+         "independent_first_rereview": {
+@@ -213498,6 +213649,353 @@
+               "observation": "Friend’s profile points right; 未央’s profile points back left, with faces directed toward one another."
+             }
+           }
++        },
++        {
++          "image_id": "DS20261126-10-P04",
++          "batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
++          "batch_round_id": "READER-20261201-SEVEN-R56",
++          "round": 1,
++          "image_version": "v024",
++          "image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
++          "opened_image": true,
++          "opened_at": "2026-12-09T12:00:50Z",
++          "reviewed_at": "2026-12-09T12:00:58Z",
++          "reviewer": "/root/r56_map_v024_first",
++          "actual_reader": "/root/r56_map_v024_first",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r56_map_v024_first",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-创建回执.json",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": true,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": [
++            {
++              "check_key": "g1_g4_identity",
++              "location": "G1–G4; display raster approx. 1024×1536",
++              "observation": "未央 consistently has dark high ponytail, gold star and cream top with gray pants; short-haired friend keeps purple top/dark pants. No identity swap across reverse angles.",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "Both leads are recognizable."
++            },
++            {
++              "check_key": "supporting_cast",
++              "location": "G1/G2 upper landing; G3/G4 door",
++              "observation": "Basket, brown top and tied bun identify aunt; dark-jacket receiver remains distinct between G3 and G4.",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "The two adult speakers are distinguishable."
++            },
++            {
++              "check_key": "four_panel_order",
++              "location": "whole page",
++              "observation": "Clear 2×2 arrangement with G1 stair base, G2 side angle, G3 wide side door, and G4 same doorway medium view; no page number visible.",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "Page transitions are easy to locate."
++            },
++            {
++              "check_key": "g2_distinct_look",
++              "location": "G2 x524–689 y403–473",
++              "observation": "Friend looks right with open mouth; 未央 turns left toward her. Both remain below the stairs, in contrast to G1's upward address.",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "Reads as a reaction exchange."
++            },
++            {
++              "check_key": "g1_stair_count",
++              "location": "G1 y≈273, 300, 326, 352, 381, 412, 446, 482, 524, 568 on wall-to-wall step lips",
++              "observation": "Ten distinct successive structural lips/riser fronts remain traceable despite center foreground cover; y≈273 is the upper platform's drop face, not a flat platform seam, and y≈610 is lower floor contact, not an extra step. Even without counting the uppermost transition, nine remain. P03 v015 G2 reads eight physical risers, approx. y236,272,313,363,410,459,511,567, excluding lower floor and mottled shadows.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "The same run reads longer than the approved eight-riser stair."
++            },
++            {
++              "check_key": "g2_stair_count_and_cover",
++              "location": "G2 diagonal y≈323,359,392,428,463,498,543,584,628 at right edge of treads; lower corner behind students",
++              "observation": "There are at least nine distinct structural riser levels including the top landing drop; the leggings/body mask lower tread visibility and the near-floor y≈654 segment is not needed to conclude mismatch. The wall seam near y≈539 and foliage highlights are not counted. Unlike G1, this is a side silhouette, but it still does not support exactly eight against P03.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Second view reinforces the wrong or unconfirmable step count."
++            },
++            {
++              "check_key": "g3_route_g4_door_boxes",
++              "location": "G1 cart x103–282; G3–G4 foreground cart and doorway; G3 left background",
++              "observation": "Three cartons identifiable in G1, G3 and G4; G2 cart and load are outside frame or hidden. G3 links distant stair foot to the near attached green canopy via continuous paving. G4 preserves the green canopy and adjacent glass door, with no clear raised entry step, but bottom/right framing and foliage mask wheels so wheel-to-interior plane cannot be directly verified in G4 alone.",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "The delivery route, three-box load and destination read together."
++            },
++            {
++              "check_key": "g1_pointer",
++              "location": "G1 x322–372 y379–445",
++              "observation": "未央 points upward while angling her face to the left, toward the upper landing conversation; fingertip projects at the stair/right edge rather than depicting a separate literal street.",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "Exchange reads as a reply about where they came from."
++            },
++            {
++              "check_key": "g2_aunt_threshold",
++              "location": "G1 x126–225 y131–274; G2 x820–1010 y116–326",
++              "observation": "G1 aunt appears seated/crouched on left-side doorstep; G2 she is visibly standing on both straight legs atop the landing by the door, basket at waist and red bag on the ground rather than beside seated knees. G2 arm points almost horizontally left, but overlays the downhill side of the staircase; no visible lateral route anchors the indicated direction. The gesture is not simply straight down the stair, but an off-axis detour is weak.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "The panel changes the mandated seated threshold pose and leaves the detour direction less clear."
++            },
++            {
++              "check_key": "g3_g4_motion",
++              "location": "G3 x166–398 y1180–1524; G4 x740–1007 y1230–1519",
++              "observation": "Friend holds cart handle and 未央 follows; receiver gestures at glass door and repeats the inviting motion in G4. Load remains intact and no unloading occurs.",
++              "result": "pass",
++              "severity": "none",
++              "reader_impact": "Arrival and invitation are legible."
++            },
++            {
++              "check_key": "g1_exact_and_tails",
++              "location": "G1 x79–484 y21–374",
++              "observation": "Both lines exact and in order. Aunt tail ends near x167,y155, left of her head and well short of mouth near x205,y158. 未央 tail ends near x326,y374 by her pointing arm/behind ponytail, not toward her left-profile mouth near x229,y423; speakers inferred from sequence.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Visual attribution does not meet the explicit mouth-tail rule."
++            },
++            {
++              "check_key": "g2_exact_and_tails",
++              "location": "G2 x550–856 y36–405",
++              "observation": "All three lines exact and in natural order. First upper tail aims toward aunt's face but stops short; the second aunt oval has no visible tail. Friend tail reaches above her head at x584,y405, not mouth near x587,y449.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Second line has no independent speaker anchor; friend is understood mostly from pose."
++            },
++            {
++              "check_key": "g3_exact_and_tails",
++              "location": "G3 x61–505 y807–1315",
++              "observation": "All lines exact and in order. Receiver's first tail ends at x324,y984 left of her head and not at mouth around x375,y1022. Friend tail x197,y1052 is beside hair rather than aimed at the right-facing mouth near x260,y1084. Final receiver bubble sends tail up to her torso/shoulder around x416,y1084, not mouth.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Speaker turn pattern can be inferred but all three tail placements miss the specified mouth anchors."
++            },
++            {
++              "check_key": "g4_exact_and_tails",
++              "location": "G4 x575–1000 y800–969",
++              "observation": "Both lines exact and readable left then right, though right starts higher. 未央 tail x642,y967 stops above her face; receiver tail x901,y962 sits beside her upper head rather than mouth x938,y1011.",
++              "result": "fail",
++              "severity": "major",
++              "reader_impact": "No ambiguity in context, but neither tail reaches its requested mouth placement."
++            }
++          ],
++          "challenge_checks": [
++            {
++              "check_key": "g1_g4_identity",
++              "location": "G1–G4; display raster approx. 1024×1536",
++              "observation": "未央 consistently has dark high ponytail, gold star and cream top with gray pants; short-haired friend keeps purple top/dark pants. No identity swap across reverse angles.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "Both leads are recognizable.",
++              "question": "当前版能否通过这个全页检查项：g1_g4_identity？"
++            },
++            {
++              "check_key": "supporting_cast",
++              "location": "G1/G2 upper landing; G3/G4 door",
++              "observation": "Basket, brown top and tied bun identify aunt; dark-jacket receiver remains distinct between G3 and G4.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "The two adult speakers are distinguishable.",
++              "question": "当前版能否通过这个全页检查项：supporting_cast？"
++            },
++            {
++              "check_key": "four_panel_order",
++              "location": "whole page",
++              "observation": "Clear 2×2 arrangement with G1 stair base, G2 side angle, G3 wide side door, and G4 same doorway medium view; no page number visible.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "Page transitions are easy to locate.",
++              "question": "当前版能否通过这个全页检查项：four_panel_order？"
++            },
++            {
++              "check_key": "g2_distinct_look",
++              "location": "G2 x524–689 y403–473",
++              "observation": "Friend looks right with open mouth; 未央 turns left toward her. Both remain below the stairs, in contrast to G1's upward address.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "Reads as a reaction exchange.",
++              "question": "当前版能否通过这个全页检查项：g2_distinct_look？"
++            },
++            {
++              "check_key": "g1_stair_count",
++              "location": "G1 y≈273, 300, 326, 352, 381, 412, 446, 482, 524, 568 on wall-to-wall step lips",
++              "observation": "Ten distinct successive structural lips/riser fronts remain traceable despite center foreground cover; y≈273 is the upper platform's drop face, not a flat platform seam, and y≈610 is lower floor contact, not an extra step. Even without counting the uppermost transition, nine remain. P03 v015 G2 reads eight physical risers, approx. y236,272,313,363,410,459,511,567, excluding lower floor and mottled shadows.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "The same run reads longer than the approved eight-riser stair.",
++              "question": "G1 能否确认为与P03同一段完整八级？",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-05"
++            },
++            {
++              "check_key": "g2_stair_count_and_cover",
++              "location": "G2 diagonal y≈323,359,392,428,463,498,543,584,628 at right edge of treads; lower corner behind students",
++              "observation": "There are at least nine distinct structural riser levels including the top landing drop; the leggings/body mask lower tread visibility and the near-floor y≈654 segment is not needed to conclude mismatch. The wall seam near y≈539 and foliage highlights are not counted. Unlike G1, this is a side silhouette, but it still does not support exactly eight against P03.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Second view reinforces the wrong or unconfirmable step count.",
++              "question": "G2 是否无遮挡且能数为八级？",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-06"
++            },
++            {
++              "check_key": "g3_route_g4_door_boxes",
++              "location": "G1 cart x103–282; G3–G4 foreground cart and doorway; G3 left background",
++              "observation": "Three cartons identifiable in G1, G3 and G4; G2 cart and load are outside frame or hidden. G3 links distant stair foot to the near attached green canopy via continuous paving. G4 preserves the green canopy and adjacent glass door, with no clear raised entry step, but bottom/right framing and foliage mask wheels so wheel-to-interior plane cannot be directly verified in G4 alone.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "The delivery route, three-box load and destination read together.",
++              "question": "当前版能否通过这个全页检查项：g3_route_g4_door_boxes？"
++            },
++            {
++              "check_key": "g1_pointer",
++              "location": "G1 x322–372 y379–445",
++              "observation": "未央 points upward while angling her face to the left, toward the upper landing conversation; fingertip projects at the stair/right edge rather than depicting a separate literal street.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "Exchange reads as a reply about where they came from.",
++              "question": "当前版能否通过这个全页检查项：g1_pointer？"
++            },
++            {
++              "check_key": "g2_aunt_threshold",
++              "location": "G1 x126–225 y131–274; G2 x820–1010 y116–326",
++              "observation": "G1 aunt appears seated/crouched on left-side doorstep; G2 she is visibly standing on both straight legs atop the landing by the door, basket at waist and red bag on the ground rather than beside seated knees. G2 arm points almost horizontally left, but overlays the downhill side of the staircase; no visible lateral route anchors the indicated direction. The gesture is not simply straight down the stair, but an off-axis detour is weak.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "The panel changes the mandated seated threshold pose and leaves the detour direction less clear.",
++              "question": "阿姨是否坐在同一门槛、指向绕行？",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-09"
++            },
++            {
++              "check_key": "g3_g4_motion",
++              "location": "G3 x166–398 y1180–1524; G4 x740–1007 y1230–1519",
++              "observation": "Friend holds cart handle and 未央 follows; receiver gestures at glass door and repeats the inviting motion in G4. Load remains intact and no unloading occurs.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "Arrival and invitation are legible.",
++              "question": "当前版能否通过这个全页检查项：g3_g4_motion？"
++            },
++            {
++              "check_key": "g1_exact_and_tails",
++              "location": "G1 x79–484 y21–374",
++              "observation": "Both lines exact and in order. Aunt tail ends near x167,y155, left of her head and well short of mouth near x205,y158. 未央 tail ends near x326,y374 by her pointing arm/behind ponytail, not toward her left-profile mouth near x229,y423; speakers inferred from sequence.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Visual attribution does not meet the explicit mouth-tail rule.",
++              "question": "G1 原对白、顺序、泡尾归属能否读清？",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-11"
++            },
++            {
++              "check_key": "g2_exact_and_tails",
++              "location": "G2 x550–856 y36–405",
++              "observation": "All three lines exact and in natural order. First upper tail aims toward aunt's face but stops short; the second aunt oval has no visible tail. Friend tail reaches above her head at x584,y405, not mouth near x587,y449.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Second line has no independent speaker anchor; friend is understood mostly from pose.",
++              "question": "G2 原对白、顺序、泡尾归属能否读清？",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-12"
++            },
++            {
++              "check_key": "g3_exact_and_tails",
++              "location": "G3 x61–505 y807–1315",
++              "observation": "All lines exact and in order. Receiver's first tail ends at x324,y984 left of her head and not at mouth around x375,y1022. Friend tail x197,y1052 is beside hair rather than aimed at the right-facing mouth near x260,y1084. Final receiver bubble sends tail up to her torso/shoulder around x416,y1084, not mouth.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Speaker turn pattern can be inferred but all three tail placements miss the specified mouth anchors.",
++              "question": "G3 原对白、顺序、泡尾归属能否读清？",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-13"
++            },
++            {
++              "check_key": "g4_exact_and_tails",
++              "location": "G4 x575–1000 y800–969",
++              "observation": "Both lines exact and readable left then right, though right starts higher. 未央 tail x642,y967 stops above her face; receiver tail x901,y962 sits beside her upper head rather than mouth x938,y1011.",
++              "result": "fail",
++              "severity": "advisory",
++              "reader_impact": "Both tails miss the precise mouth anchors, but their respective speakers and the left-then-right order are clear in context. This remains a literal tail-placement discrepancy, not a reader-impact blocking defect on its own; the overall FAIL and its other blockers are unchanged.",
++              "question": "G4 原对白、顺序、泡尾归属能否读清？"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-05",
++              "location": "G1 y≈273, 300, 326, 352, 381, 412, 446, 482, 524, 568 on wall-to-wall step lips",
++              "observation": "Ten distinct successive structural lips/riser fronts remain traceable despite center foreground cover; y≈273 is the upper platform's drop face, not a flat platform seam, and y≈610 is lower floor contact, not an extra step. Even without counting the uppermost transition, nine remain. P03 v015 G2 reads eight physical risers, approx. y236,272,313,363,410,459,511,567, excluding lower floor and mottled shadows.",
++              "severity": "blocking",
++              "reader_impact": "The same run reads longer than the approved eight-riser stair."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-06",
++              "location": "G2 diagonal y≈323,359,392,428,463,498,543,584,628 at right edge of treads; lower corner behind students",
++              "observation": "There are at least nine distinct structural riser levels including the top landing drop; the leggings/body mask lower tread visibility and the near-floor y≈654 segment is not needed to conclude mismatch. The wall seam near y≈539 and foliage highlights are not counted. Unlike G1, this is a side silhouette, but it still does not support exactly eight against P03.",
++              "severity": "blocking",
++              "reader_impact": "Second view reinforces the wrong or unconfirmable step count."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-09",
++              "location": "G1 x126–225 y131–274; G2 x820–1010 y116–326",
++              "observation": "G1 aunt appears seated/crouched on left-side doorstep; G2 she is visibly standing on both straight legs atop the landing by the door, basket at waist and red bag on the ground rather than beside seated knees. G2 arm points almost horizontally left, but overlays the downhill side of the staircase; no visible lateral route anchors the indicated direction. The gesture is not simply straight down the stair, but an off-axis detour is weak.",
++              "severity": "blocking",
++              "reader_impact": "The panel changes the mandated seated threshold pose and leaves the detour direction less clear."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-11",
++              "location": "G1 x79–484 y21–374",
++              "observation": "Both lines exact and in order. Aunt tail ends near x167,y155, left of her head and well short of mouth near x205,y158. 未央 tail ends near x326,y374 by her pointing arm/behind ponytail, not toward her left-profile mouth near x229,y423; speakers inferred from sequence.",
++              "severity": "blocking",
++              "reader_impact": "Visual attribution does not meet the explicit mouth-tail rule."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-12",
++              "location": "G2 x550–856 y36–405",
++              "observation": "All three lines exact and in natural order. First upper tail aims toward aunt's face but stops short; the second aunt oval has no visible tail. Friend tail reaches above her head at x584,y405, not mouth near x587,y449.",
++              "severity": "blocking",
++              "reader_impact": "Second line has no independent speaker anchor; friend is understood mostly from pose."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-13",
++              "location": "G3 x61–505 y807–1315",
++              "observation": "All lines exact and in order. Receiver's first tail ends at x324,y984 left of her head and not at mouth around x375,y1022. Friend tail x197,y1052 is beside hair rather than aimed at the right-facing mouth near x260,y1084. Final receiver bubble sends tail up to her torso/shoulder around x416,y1084, not mouth.",
++              "severity": "blocking",
++              "reader_impact": "Speaker turn pattern can be inferred but all three tail placements miss the specified mouth anchors."
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-R56-MAP-V024-READ-05",
++            "DOT-1209-R56-MAP-V024-READ-06",
++            "DOT-1209-R56-MAP-V024-READ-09",
++            "DOT-1209-R56-MAP-V024-READ-11",
++            "DOT-1209-R56-MAP-V024-READ-12",
++            "DOT-1209-R56-MAP-V024-READ-13"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-独立绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-raw.json",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-10-P04",
++              "version": "v024",
++              "bytes": 2740830,
++              "sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
++              "git_blob": "54ee6fa2da666e62a209d08a3ec30bbfc7c43dfd"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-raw.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -426950,6 +427448,118 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/W33-P08-v027同版正式审核绑定.json",
+       "resolutions": {},
+       "prompt_problem_key": "needle:p08:same-check-14"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V024-READ-05",
++      "location": "G1 y≈273, 300, 326, 352, 381, 412, 446, 482, 524, 568 on wall-to-wall step lips",
++      "observation": "Ten distinct successive structural lips/riser fronts remain traceable despite center foreground cover; y≈273 is the upper platform's drop face, not a flat platform seam, and y≈610 is lower floor contact, not an extra step. Even without counting the uppermost transition, nine remain. P03 v015 G2 reads eight physical risers, approx. y236,272,313,363,410,459,511,567, excluding lower floor and mottled shadows.",
++      "severity": "blocking",
++      "reader_impact": "The same run reads longer than the approved eight-riser stair.",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "version": "v024",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:5"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V024-READ-06",
++      "location": "G2 diagonal y≈323,359,392,428,463,498,543,584,628 at right edge of treads; lower corner behind students",
++      "observation": "There are at least nine distinct structural riser levels including the top landing drop; the leggings/body mask lower tread visibility and the near-floor y≈654 segment is not needed to conclude mismatch. The wall seam near y≈539 and foliage highlights are not counted. Unlike G1, this is a side silhouette, but it still does not support exactly eight against P03.",
++      "severity": "blocking",
++      "reader_impact": "Second view reinforces the wrong or unconfirmable step count.",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "version": "v024",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:6"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V024-READ-09",
++      "location": "G1 x126–225 y131–274; G2 x820–1010 y116–326",
++      "observation": "G1 aunt appears seated/crouched on left-side doorstep; G2 she is visibly standing on both straight legs atop the landing by the door, basket at waist and red bag on the ground rather than beside seated knees. G2 arm points almost horizontally left, but overlays the downhill side of the staircase; no visible lateral route anchors the indicated direction. The gesture is not simply straight down the stair, but an off-axis detour is weak.",
++      "severity": "blocking",
++      "reader_impact": "The panel changes the mandated seated threshold pose and leaves the detour direction less clear.",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "version": "v024",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:9"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V024-READ-11",
++      "location": "G1 x79–484 y21–374",
++      "observation": "Both lines exact and in order. Aunt tail ends near x167,y155, left of her head and well short of mouth near x205,y158. 未央 tail ends near x326,y374 by her pointing arm/behind ponytail, not toward her left-profile mouth near x229,y423; speakers inferred from sequence.",
++      "severity": "blocking",
++      "reader_impact": "Visual attribution does not meet the explicit mouth-tail rule.",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "version": "v024",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:11"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V024-READ-12",
++      "location": "G2 x550–856 y36–405",
++      "observation": "All three lines exact and in natural order. First upper tail aims toward aunt's face but stops short; the second aunt oval has no visible tail. Friend tail reaches above her head at x584,y405, not mouth near x587,y449.",
++      "severity": "blocking",
++      "reader_impact": "Second line has no independent speaker anchor; friend is understood mostly from pose.",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "version": "v024",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:12"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V024-READ-13",
++      "location": "G3 x61–505 y807–1315",
++      "observation": "All lines exact and in order. Receiver's first tail ends at x324,y984 left of her head and not at mouth around x375,y1022. Friend tail x197,y1052 is beside hair rather than aimed at the right-facing mouth near x260,y1084. Final receiver bubble sends tail up to her torso/shoulder around x416,y1084, not mouth.",
++      "severity": "blocking",
++      "reader_impact": "Speaker turn pattern can be inferred but all three tail placements miss the specified mouth anchors.",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "version": "v024",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:13"
++    },
++    {
++      "issue_id": "DOT-1209-R56-BOOK-V032-READ-08",
++      "location": "G3右页",
++      "observation": "手写三件齐、仅一次「好看。」；实际在黑洞插图下缘与正文上缘之间。标题到插图之间只有长直印刷分隔线，不能认成铅笔。插图把标题与手写组隔开。",
++      "severity": "blocking",
++      "reader_impact": "单看可读成图下边注，笑点字样也可读；但没有按章节标题下这处明确定位让笔迹紧随标题。若仅把“标题下”理解为任何纵向更低处，则文字仍在同页标题下方。",
++      "image_ids": [
++        "DS20261126-06-P08"
++      ],
++      "version": "v032",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "book:r56:8"
+     }
+   ],
+   "handoffs": [
