@@ -1,4 +1,5 @@
 """Two private originals: real detached Git worktree, synthetic bytes, no GitHub I/O."""
+import base64
 import hashlib
 import importlib.util
 import json
@@ -361,3 +362,125 @@ class PrivateOriginalsTest(unittest.TestCase):
         page, calls = self.run_edit_preflight(wrong_attachment=True)
         self.assertIn("SHA-256 或 Git blob", page["error"])
         self.assertEqual(calls, ["batch"])
+
+    def stage_request(self, *, raw=None, mismatch_receipt=False, original=None, **fields):
+        iid, version = self.items[0]["image_id"], self.items[0]["version"]
+        if raw is None:
+            raw = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==")
+        self.raw[20] = raw
+        terminal = self.terminals[20]
+        terminal.update(executor.composite.digest(raw), tool="OpenAI built-in imagegen",
+                        tool_receipt=executor.AREA + "/日志/completed.json")
+        self.ledger.write_text(json.dumps(terminal) + "\n", encoding="utf-8")
+        for path, content in ((executor.MANIFEST, self.manifest),
+                              (terminal["tool_receipt"], {"result": {} if mismatch_receipt else terminal})):
+            file = self.main / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(json.dumps(content), encoding="utf-8")
+        name = executor.QUEUE + "/stage.json"
+        file = self.main / name
+        file.parent.mkdir(parents=True)
+        spec = dict(schema_version=1, job_id="stage", base_commit=self.tip, checks=[],
+                    operation="stage_private_original",
+                    original={"image_id": iid, "version": version, "source_blob": terminal["git_blob"], **(original or {})})
+        file.write_text(json.dumps({**spec, **fields}), encoding="utf-8")
+        self.git("add", ".")
+        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "stage")
+        tip = self.git("rev-parse", "HEAD").decode().strip()
+        self.tag = "dot-private-" + terminal["git_blob"]
+        self.mock_repo = executor.STAGING_REPO
+        env = patch.dict(os.environ, {"GITHUB_REPOSITORY": self.mock_repo})
+        env.start()
+        self.addCleanup(env.stop)
+        self.staged_release = {"id": 10, "tag_name": self.tag, "draft": True, "assets": []}
+        self.staged_asset = {"id": 20, "name": f"{iid}_{version}.png", "size": len(raw), "state": "uploaded"}
+        return lambda: executor.job(self.main, tip, "stage", name, False)
+
+    def test_stage_request_verifies_uploaded_asset_and_reuses_after_source_expires(self):
+        job = self.stage_request()
+        release = self.staged_release
+        with patch.object(executor, "staging_api", side_effect=[
+                b"true", b"", self.raw[20], json.dumps(release), json.dumps(self.staged_asset)]) as api:
+            receipt = job()
+        self.assertEqual(receipt["status"], "passed", receipt)
+        self.assertIsNone(receipt["production_commit"])
+        self.assertEqual(receipt["private_original"], {
+            "image_id": "TEST-P04", "version": "v010", "release_id": 10, "asset_id": 20,
+            **executor.composite.digest(self.raw[20]),
+        })
+        self.assertIn("--paginate", api.call_args_list[1].args)
+        self.assertIn("Accept: application/vnd.github.raw+json", api.call_args_list[2].args)
+        self.assertEqual(json.loads(api.call_args_list[3].kwargs["data"]),
+                         {"draft": True, "tag_name": self.tag, "target_commitish": receipt["checked_commit"]})
+        post = api.call_args_list[4]
+        self.assertEqual(post.args[0], "https://uploads.github.com/repos/tcblame/oc-curated/releases/10/assets?name=TEST-P04_v010.png")
+        self.assertIn(f"Content-Length: {len(self.raw[20])}", post.args)
+        self.assertEqual(post.kwargs["data"], self.raw[20])
+        release["assets"] = [self.staged_asset]
+        with patch.object(executor, "staging_api", side_effect=[b"true", b"10", json.dumps(release)]) as api:
+            retry = job()
+        self.assertEqual(retry["private_original"], receipt["private_original"])
+        self.assertEqual(api.call_count, 3)
+        self.assertEqual(self.git("ls-files", "*.png"), b"")
+
+    def test_stage_receipt_remains_valid_when_production_advances_during_upload(self):
+        self.stage_request()
+        tip = executor.oid(self.main, "HEAD")
+        heads = [(tip, None), (tip, None), ("f" * 40, None)]
+        with patch.object(executor, "tips", side_effect=heads), patch.object(executor, "save") as save, \
+                patch.object(executor, "staging_api", side_effect=[
+                    b"true", b"", self.raw[20], json.dumps(self.staged_release), json.dumps(self.staged_asset)]):
+            executor.process(self.main)
+        receipt = save.call_args.args[-1]
+        self.assertEqual(receipt["status"], "passed", receipt)
+        self.assertEqual(receipt["checked_commit"], tip)
+        self.assertEqual(receipt["production_head_at_check_end"], "f" * 40)
+        self.assertIsNone(receipt["production_commit"])
+
+    def test_stage_recovers_empty_starter_in_existing_draft(self):
+        job = self.stage_request()
+        self.staged_release["assets"] = [{**self.staged_asset, "id": 19, "state": "starter", "size": 0}]
+        with patch.object(executor, "staging_api", side_effect=[
+                b"true", b"10", json.dumps(self.staged_release), self.raw[20], b"", json.dumps(self.staged_asset)]) as api:
+            receipt = job()
+        self.assertEqual(receipt["status"], "passed", receipt)
+        self.assertEqual(api.call_args_list[4].args, ("repos/tcblame/oc-curated/releases/assets/19", "--method", "DELETE"))
+
+    def test_stage_rejects_nondraft_or_corrupt_existing_asset(self):
+        job = self.stage_request()
+        self.staged_release.update(draft=False, assets=[self.staged_asset])
+        with patch.object(executor, "staging_api", side_effect=[b"true", b"10", json.dumps(self.staged_release)]):
+            self.assertIn("草稿", job()["error"])
+        self.remote.assert_not_called()
+        self.staged_release["draft"] = True
+        self.raw[20] = b"?" * len(self.raw[20])
+        with patch.object(executor, "staging_api", side_effect=[b"true", b"10", json.dumps(self.staged_release)]):
+            self.assertIn("SHA-256", job()["error"])
+
+    def test_stage_requires_private_repo_and_valid_raw_png(self):
+        job = self.stage_request(raw=b"this is a non-image")
+        with patch.object(executor, "staging_api", side_effect=[b"false"]):
+            self.assertIn("授权", job()["error"])
+        with patch.object(executor, "staging_api", side_effect=[b"true", b"", self.raw[20]]):
+            self.assertIn("PNG", job()["error"])
+        with patch.dict(os.environ, {"GITHUB_REPOSITORY": "somewhere/else"}), patch.object(executor, "staging_api") as api:
+            self.assertIn("授权", job()["error"])
+            api.assert_not_called()
+
+    def test_stage_rejects_another_blob_before_network(self):
+        job = self.stage_request(original={"source_blob": "e" * 40})
+        with patch.object(executor, "staging_api") as api:
+            self.assertIn("源 blob", job()["error"])
+            api.assert_not_called()
+
+    def test_stage_rejects_unbound_terminal_before_network(self):
+        job = self.stage_request(mismatch_receipt=True)
+        with patch.object(executor, "staging_api") as api:
+            self.assertIn("凭据与调用账本不符", job()["error"])
+            api.assert_not_called()
+
+    def test_stage_rejects_unrelated_operation_fields(self):
+        job = self.stage_request(patch={"path": "any"})
+        with patch.object(executor, "staging_api") as api:
+            self.assertIn("字段不合规", job()["error"])
+            api.assert_not_called()

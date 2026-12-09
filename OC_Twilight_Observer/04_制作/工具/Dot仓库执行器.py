@@ -4,6 +4,7 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -27,6 +28,7 @@ ID = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 SHA1 = r"[0-9a-f]{40}"
 SHA256 = r"[0-9a-f]{64}"
 ZERO = "0" * 40
+STAGING_REPO = "tcblame/oc-curated"
 MAX_PRIVATE_ORIGINAL_BYTES = 32 * 1024 * 1024
 GATE_FIELDS = {
     "structure": set(), "batch": {"step", "image", "work_order"},
@@ -548,6 +550,16 @@ def committed_original_ledger(work, tip, manifest, image):
     return (json.loads(line) for line in bounded_blob(work, blob, 32 * 1024 * 1024).splitlines() if line.strip())
 
 
+def verify_terminal_receipt(work, tip, terminal):
+    receipt_path = terminal.get("tool_receipt")
+    require(isinstance(receipt_path, str) and receipt_path.startswith(AREA + "/日志/")
+            and all(part not in {"", ".", ".."} for part in receipt_path.split("/")),
+            "私有底图缺少已登记的真实终态凭据")
+    receipt_blob = tree_entry(work, tip, receipt_path)
+    require(receipt_blob and json.loads(bounded_blob(work, receipt_blob, 16 * 1024 * 1024)).get("result") == terminal,
+            "私有底图的提交终态凭据与调用账本不符")
+
+
 def materialize_private_original(work, tip, raw_input, manifest, required, local, *, wave=None):
     image_id, version, order, release_id, asset_id = private_original_descriptor(raw_input, required, wave)
     image = rows_by_id(manifest["images"], "image_id").get(image_id)
@@ -569,12 +581,17 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
     return {**identity, **scope}
 
 
-def materialize_original_bytes(work, tip, terminal, image_id, version, release_id, asset_id, local, *, filename=None):
-    filename = filename or f"{image_id}_{version}_模型原图.png"
+def private_terminal_identity(terminal, filename):
     size, sha, git_blob = (terminal.get(key) for key in ("bytes", "sha256", "git_blob"))
     require(terminal.get("output_git_present") is False and terminal.get("output_path_or_error") == filename
             and type(size) is int and 0 < size <= MAX_PRIVATE_ORIGINAL_BYTES
             and matches(sha, SHA256) and matches(git_blob, SHA1), "终态不是可核验的 Git 外原图")
+    return size, sha, git_blob
+
+
+def materialize_original_bytes(work, tip, terminal, image_id, version, release_id, asset_id, local, *, filename=None):
+    filename = filename or f"{image_id}_{version}_模型原图.png"
+    size, sha, git_blob = private_terminal_identity(terminal, filename)
     destination = work / filename
     require(tree_entry(work, tip, filename) is None and not destination.exists()
             and not destination.is_symlink(), "原图仅可写入隔离树的空闲未跟踪路径")
@@ -592,6 +609,104 @@ def materialize_original_bytes(work, tip, terminal, image_id, version, release_i
     with destination.open("xb") as output:
         output.write(raw)
     return {"image_id": image_id, "version": version, "bytes": size, "sha256": sha, "git_blob": git_blob}
+
+
+def staging_api(endpoint, *args, data=None):
+    proc = subprocess.run(
+        ["gh", "api", "--hostname", "github.com", "-H", "X-GitHub-Api-Version: 2022-11-28",
+         endpoint, *args], input=data, capture_output=True, timeout=120,
+    )
+    status = re.search(rb"HTTP (\d{3})", proc.stderr)
+    suffix = f" (HTTP {status[1].decode()})" if status else ""
+    require(proc.returncode == 0, f"GitHub 私有原件暂存请求失败：{endpoint}{suffix}")
+    return proc.stdout
+
+
+def existing_staging_release(repo, tag):
+    endpoint = f"repos/{repo}/releases"
+    # Releases-by-tag can omit drafts. Listing with this credential includes them.
+    ids = staging_api(endpoint + "?per_page=100", "--paginate", "--jq",
+                      f'.[] | select(.tag_name == "{tag}") | .id').splitlines()
+    require(len(ids) <= 1, "暂存标签对应多个 Release")
+    if not ids:
+        return None
+    require(ids[0].isdigit(), "暂存草稿 ID 不合规")
+    return json.loads(staging_api(f"{endpoint}/{ids[0].decode()}"))
+
+
+def staging_release_id(release, tag):
+    require(release.get("draft") is True and release.get("tag_name") == tag
+            and type(release.get("id")) is int and release["id"] > 0,
+            "暂存标签未绑定当前私库的唯一草稿")
+    return release["id"]
+
+
+def verify_staging_png(raw, identity):
+    require(composite.digest(raw) == identity, "暂存原件的字节数、SHA-256 或 Git blob 与真实终态不符")
+    try:
+        from PIL import Image
+    except ImportError as exc:
+        raise ValueError("暂存 PNG 文件校验缺少 Pillow") from exc
+    try:
+        with Image.open(BytesIO(raw), formats=["PNG"]) as png:
+            png.verify()
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise ValueError("暂存原件未通过 PNG 文件校验") from exc
+
+
+def stage_private_original(work, tip, request):
+    check_fields(request, ("image_id", "version", "source_blob"))
+    iid, version, source = (request[k] for k in ("image_id", "version", "source_blob"))
+    require(matches(iid, ID) and matches(version, r"v[0-9]{3,6}") and matches(source, SHA1),
+            "暂存图位、版本或源 blob 不合规")
+    manifest = json.loads(git(work, "show", tip + ":" + MANIFEST))
+    image = rows_by_id(manifest["images"], "image_id").get(iid)
+    require(image is not None, "暂存图位不在生产清单")
+    terminals = [entry for entry in committed_original_ledger(work, tip, manifest, image)
+                 if (entry.get("target_id"), entry.get("image_version"), entry.get("state")) ==
+                 (iid, version, "completed")]
+    require(len(terminals) == 1, "暂存需要该图位版本唯一的已提交完成终态")
+    terminal = terminals[0]
+    size, sha, blob = private_terminal_identity(terminal, f"{iid}_{version}_模型原图.png")
+    require(blob == source and terminal.get("tool") in ("OpenAI built-in imagegen", "imagegen"),
+            "源 blob 或生图工具与模型原图终态不符")
+    verify_terminal_receipt(work, tip, terminal)
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    require(repo == STAGING_REPO and staging_api(f"repos/{repo}", "--jq", ".private").strip() == b"true",
+            "暂存仅限授权的 GitHub 私库")
+    identity = {"bytes": size, "sha256": sha, "git_blob": blob}
+    tag = "dot-private-" + source
+    filename = f"{iid}_{version}.png"
+    release = existing_staging_release(repo, tag)
+    asset = None
+    if release is not None:
+        release_id = staging_release_id(release, tag)
+        found = [entry for entry in release["assets"] if entry.get("name") == filename]
+        require(len(found) <= 1, "同名暂存附件不唯一")
+        asset = found[0] if found else None
+    # A GitHub 502 on upload can leave an empty starter that blocks the retry.
+    starter = asset is not None and asset.get("state") == "starter" and asset.get("size") == 0
+    if asset is None or starter:
+        raw = staging_api(f"repos/{repo}/git/blobs/{source}", "-H", "Accept: application/vnd.github.raw+json")
+        verify_staging_png(raw, identity)
+        if release is None:
+            payload = {"tag_name": tag, "target_commitish": tip, "draft": True}
+            release = json.loads(staging_api(f"repos/{repo}/releases", "--method", "POST", "--input", "-",
+                                             data=json.dumps(payload).encode()))
+            release_id = staging_release_id(release, tag)
+        if starter:
+            require(type(asset.get("id")) is int and asset["id"] > 0, "未完成附件 ID 不合规")
+            staging_api(f"repos/{repo}/releases/assets/{asset['id']}", "--method", "DELETE")
+        url = f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={filename}"
+        asset = json.loads(staging_api(url, "--method", "POST", "--input", "-", "-H", "Content-Type: image/png",
+                                       "-H", f"Content-Length: {size}", data=raw))
+    asset_id = asset.get("id")
+    require(type(asset_id) is int and asset_id > 0 and asset.get("name") == filename
+            and asset.get("state") == "uploaded" and asset.get("size") == size,
+            "暂存附件身份、大小或上传状态不符")
+    saved = download_private_original(release_id, asset_id, filename, size)
+    verify_staging_png(saved, identity)
+    return {"image_id": iid, "version": version, "release_id": release_id, "asset_id": asset_id, **identity}
 
 
 def materialize_private_edit_target(work, tip, order, rid, row, request, private, ref, local):
@@ -639,13 +754,7 @@ def materialize_private_edit_target(work, tip, order, rid, row, request, private
     terminal = completed[0]
     require(all(terminal.get(k) == candidate.get(k) for k in ("bytes", "sha256", "git_blob")),
             "私有底图清单与真实终态身份不符")
-    receipt_path = terminal.get("tool_receipt")
-    require(isinstance(receipt_path, str) and receipt_path.startswith(AREA + "/日志/")
-            and all(part not in {"", ".", ".."} for part in receipt_path.split("/")),
-            "私有底图缺少已登记的真实终态凭据")
-    receipt_blob = tree_entry(work, tip, receipt_path)
-    require(receipt_blob and json.loads(bounded_blob(work, receipt_blob, 16 * 1024 * 1024)).get("result") == terminal,
-            "私有底图的提交终态凭据与调用账本不符")
+    verify_terminal_receipt(work, tip, terminal)
     result = materialize_original_bytes(work, tip, terminal, iid, version, release_id, asset_id, local)
     return {**result, "source_round_id": prior["round_id"], "reference_index": ref["index"]}
 
@@ -788,12 +897,17 @@ def job(root, tip, jid, file, local):
         spec = json.loads(bounded_blob(root, blob, 65536))
         check_fields(spec, ("schema_version", "job_id", "operation", "checks", "base_commit"),
                      ("patch", "files", "stories", "work_order", "round_id", "pages",
-                      "private_original", "private_originals", "private_composite"))
+                      "private_original", "private_originals", "private_composite", "original"))
         base, op, checks = spec["base_commit"], spec["operation"], spec["checks"]
         require(type(spec["schema_version"]) is int and spec["schema_version"] == 1 and spec["job_id"] == jid
                 and matches(base, SHA1), "请求版本、ID 或基线错误")
         receipt["requested_base"] = base
-        require(op in ("gate", "apply_manifest", "publish", "batch_preflight", "work_queue"), "未知操作")
+        require(op in ("gate", "apply_manifest", "publish", "batch_preflight", "work_queue", "stage_private_original"),
+                "未知操作")
+        require(("original" in spec) == (op == "stage_private_original"), "暂存操作与 original 字段不符")
+        if op == "stage_private_original":
+            check_fields(spec, ("schema_version", "job_id", "operation", "checks", "base_commit", "original"))
+            require(checks == [] and not local, "暂存请求须通过远端执行器执行且 checks 为空")
         check_private_original_operation(spec, op)
         require("private_composite" not in spec or
                 (op == "apply_manifest" and isinstance(spec["private_composite"], dict)
@@ -821,6 +935,11 @@ def job(root, tip, jid, file, local):
             require(all(isinstance(c, dict) and c.get("gate") != "prompts" for c in checks),
                     "prompts 读取已发布远端，不能用作候选检查")
         git(root, "merge-base", "--is-ancestor", base, source)
+        if op == "stage_private_original":
+            receipt["operation"] = op
+            receipt["private_original"] = stage_private_original(root, tip, spec["original"])
+            receipt["status"] = "passed"
+            return receipt
         with checkout(root, tip) as work:
             if op == "batch_preflight":
                 batch_preflight(work, tip, spec, receipt, local)
@@ -956,6 +1075,9 @@ def process(root, local=False):
                 if receipt.get("operation") == "batch_preflight":
                     # 原结果只属于 tip。发图侧必须在实际最新头逐页复核，失败则合并重检。
                     receipt.update(production_head_at_check_end=head, recheck_required=True)
+                elif receipt.get("operation") == "stage_private_original":
+                    # 已回读的附件绑定不可变的终态提交。后续封账仍须校验届时的清单与凭据。
+                    receipt["production_head_at_check_end"] = head
                 else:
                     receipt.update(status="failed", error="生产分支在检查期间已变化，请以新请求核验最新提交")
         try:
