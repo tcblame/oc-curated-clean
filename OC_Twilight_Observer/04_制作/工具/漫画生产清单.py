@@ -2306,9 +2306,23 @@ def base_expression_prompt_errors(root, image, request):
         proof = json.loads((root / iteration["evidence"]).read_bytes())
     except (OSError, ValueError):
         return ["首发无法核对已登记的新画法完整提示词"]
-    if (request.get("prompt_path"), request.get("prompt_sha256")) != (
-            proof.get("full_prompt_path"), proof.get("full_prompt_sha256")):
-        return ["新画法首发必须使用已实际重写并登记的完整提示词"]
+    slot = request.get("repair_candidate_slot")
+    expected = proof.get("full_prompt_path"), proof.get("full_prompt_sha256")
+    if slot in (2, 3):
+        variants = proof.get("candidate_prompts") or {}
+        variant = variants.get(str(slot), {}) if isinstance(variants, dict) else {}
+        if isinstance(variant, dict) and all(text_value(variant.get(k)) for k in ("path", "sha256")):
+            path = variant["path"]
+            location = (root / path).resolve()
+            shift = iteration["presentation_shift"]["after"]
+            if repo_path(path) and location.is_relative_to(root.resolve()) and location.is_file():
+                try:
+                    if shift in location.read_text(encoding="utf-8"):
+                        expected = path, variant["sha256"]
+                except (OSError, UnicodeError):
+                    pass
+    if (request.get("prompt_path"), request.get("prompt_sha256")) != expected:
+        return ["新画法首发须使用该候选已实际重写并登记的完整提示词"]
     return []
 
 

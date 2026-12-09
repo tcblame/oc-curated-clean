@@ -751,7 +751,8 @@ def materialize_private_edit_target(work, tip, order, rid, row, request, private
             and request.get("prompt_use") == "repair" and request.get("route") == "MODEL_FULL_PAGE",
             "私有底图须精确对应当前工作候选、冻结输入和拟发返修")
     batch = image["review_batch"]
-    is_composite = composite.KEY in batch
+    is_composite = (composite.KEY in batch and identity ==
+                    (batch.get("start_image_version"), batch.get("start_image_sha256")))
     filename = composite.archive_name(version, iid) if is_composite else f"{iid}_{version}_模型原图.png"
     require(candidate.get("path") == ref.get("path") == filename and ref.get("git_blob") == candidate.get("git_blob")
             and ref.get("sha256", sha) == sha and ref.get("bytes", candidate.get("bytes")) == candidate.get("bytes")

@@ -175,7 +175,10 @@ def verify_new_reviews(root, before, after, *, private_batch_originals=()):
         prior = previous.get(iid, {}).get("dot_reviews", [])
         batch = image.get("review_batch") or {}
         for row in image.get("dot_reviews", [])[len(prior):]:
-            if composite.KEY in batch and row.get("batch_id") == batch.get("batch_id"):
+            fix = preceding_repair(image, row)
+            model_output = fix and (row.get("image_version"), row.get("image_sha256")) == (
+                fix.get("output_version"), fix.get("output_sha256"))
+            if composite.KEY in batch and row.get("batch_id") == batch.get("batch_id") and not model_output:
                 composition = composite.read_receipt(root, batch[composite.KEY])
                 proof = composition["output"]
                 require(iid == composition["image_id"] and row.get("opened_image") is True
@@ -222,7 +225,6 @@ def verify_new_reviews(root, before, after, *, private_batch_originals=()):
                 require(reopening, f"{iid}: 冻结的重开审核槽须明确登记新完整正式实读")
             if not in_order and not reopening and not batch_formal:
                 continue
-            fix = preceding_repair(image, row)
             if batch_formal:
                 require(fix is not None, f"{iid}: 全批正式实读未绑定同轮实际像素返修")
             else:

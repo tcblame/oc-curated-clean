@@ -91,6 +91,17 @@ class ReviewIdentityTests(unittest.TestCase):
         self.apply(bound)
         self.assertEqual("v018", bound["image_version"])
 
+    def test_model_repair_of_composite_uses_native_original_identity(self):
+        self.image["review_batch"].update(batch_id="batch", deterministic_composition="composite.json")
+        self.raw.update(image_version="v018")
+        self.raw["input_manifest"]["target"]["version"] = "v018"
+        bound = bind_review(self.root, self.image, self.raw, "bound.json")
+        self.save("bound.json", bound)
+        self.apply(bound)
+        (self.root / "output.png").write_bytes(b"changed output")
+        with self.assertRaisesRegex(ValueError, "返修原图"):
+            self.apply(bound)
+
     def test_historical_review_enrichment_keeps_existing_worker_rules(self):
         prior = {**self.image, "dot_reviews": [self.raw]}
         updated = {**self.image, "dot_reviews": [{**self.raw, "new_context_note": "supplement"}]}

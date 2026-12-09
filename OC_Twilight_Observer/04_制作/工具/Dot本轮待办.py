@@ -359,7 +359,8 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
                 not r.get("batch_round_id") and round_start and timestamp(r.get("started_at"))
                 and timestamp(r["started_at"]) >= round_start)]
 
-            row.update(repair_action(image, ledger, calls, actual, read.get("evidence")))
+            followup = approved_laundry_followup(root, iid, work_order, rid, calls)
+            row.update(repair_action(image, ledger, calls, actual, read.get("evidence"), approved_followup=followup))
         else:
             row.update(action="record_disposition", outcome=read.get("outcome"))
         attach_comparisons(row)
@@ -370,7 +371,24 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
     return result
 
 
-def repair_action(image, ledger, calls, actual, review_evidence):
+def approved_laundry_followup(root, image_id, work_order, round_id, calls):
+    # 用户仅授权追加这一页的一组。原 R07 的候选与在途仍走各自已登记的轮次。
+    original = "READER-20261209-LAUNDRY-P04-R07"
+    if (image_id, work_order) != ("DS20261126-05-P04", "READER-20261209-LAUNDRY-P04") or round_id == original:
+        return False
+    if any(r.get("repair_candidate_slot") and r.get("batch_round_id") != original for r in calls):
+        return False
+    path = "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_左手与后提手_追加三张_用户确认.json"
+    try:
+        approval = json.loads(repository_file(root, path).read_bytes())
+    except (ValueError, OSError):
+        return False
+    return (isinstance(approval, dict) and approval.get("user_confirmed") is True
+            and (approval.get("image_id"), approval.get("work_order_id"), approval.get("after_round_id"),
+                 approval.get("candidate_count")) == (image_id, work_order, original, REPAIR_CANDIDATE_COUNT))
+
+
+def repair_action(image, ledger, calls, actual, review_evidence, *, approved_followup=False):
     repairs = [r for r in image.get("dot_repairs", []) if r.get("target") == "image"
                and r.get("action") == "repaired" and r.get("tool_receipt") and r.get("output_sha256")
                and r.get("input_sha256") != r["output_sha256"]]
@@ -381,7 +399,8 @@ def repair_action(image, ledger, calls, actual, review_evidence):
              and (r.get("terminal") or {}).get("state") == "completed"]
     slots = {r["repair_candidate_slot"] for r in ready}
     group_started = bool(actual) and all(r.get("repair_candidate_slot") for r in actual)
-    needs_candidates = image.get("kind") == "comic" and len(edited_images) >= REPAIR_CANDIDATE_COUNT and not already_used
+    needs_candidates = (image.get("kind") == "comic" and len(edited_images) >= REPAIR_CANDIDATE_COUNT
+                        and (not already_used or approved_followup))
     if actual and (not group_started or len(slots) >= REPAIR_CANDIDATE_COUNT):
         result = {"action": "reconcile_actual_call", "attempts": [r["attempt"] for r in actual]}
         if group_started:

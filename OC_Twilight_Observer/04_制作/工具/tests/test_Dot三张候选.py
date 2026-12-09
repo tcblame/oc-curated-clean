@@ -60,6 +60,14 @@ class RepairCandidateTests(unittest.TestCase):
         self.assertEqual(ledger["latest_terminal"]["image_version"], "v5")
         self.assertNotIn("repair_candidate_slot", repair_action(self.image, ledger, calls, [], "or-next"))
 
+    def test_confirmed_followup_can_start_after_a_prior_group_has_a_selected_repair(self):
+        self.image["dot_repairs"].append({"action": "repaired", "target": "image", "tool_receipt": "call-1",
+                                          "input_sha256": "source", "output_sha256": "output-1",
+                                          "started_at": self.starts[0]["started_at"]})
+        self.assertNotIn("repair_candidate_slot", repair_action(self.image, self.ledger, self.starts, [], "old-review"))
+        self.assertEqual(repair_action(self.image, self.ledger, self.starts, [], "old-review",
+                                       approved_followup=True)["repair_candidate_slot"], 1)
+
     def test_receipts_require_three_different_originals_and_independent_reviews(self):
         attempts, states, reports = {}, {}, {}
         paths = [f"review-{n}.json" for n in range(1, 4)]
