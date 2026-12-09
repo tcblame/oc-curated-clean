@@ -1,0 +1,95 @@
+{
+  "task_id": "DS20261126-01",
+  "target_id": "DS20261126-01-P08",
+  "budget_id": "DS20261126-01-P08",
+  "attempt": 18,
+  "target_kind": "base_page",
+  "route": "MODEL_FULL_PAGE",
+  "image_version": "v018",
+  "tool": "OpenAI built-in imagegen",
+  "prompt_use": "repair",
+  "execution": "batch_review_repair",
+  "policy_version": "reader-impact-v1",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/P08_v018_W23完整提示词_未发.txt",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/P08_v018_W23完整提示词_未发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/P08_v018_W23完整提示词_未发.txt",
+  "prompt_sha256": "84f04b0867d8e710a93f63ad097c7ff91542bed1f26f52eb806251b25eff492e",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "role": "identity-reference",
+      "purpose": "未央五官、身体比例、星饰、平顺高马尾",
+      "do_not_inherit": "三视图排版、白底、立绘衣装或动作"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "6d9e54f23e9c4a3837bb338c35d2bbed5605bc30",
+      "bytes": 1576468,
+      "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+      "role": "outfit-reference",
+      "purpose": "未央本篇藏蓝金扣翻领、长裤、白袜、黑低帮鞋",
+      "do_not_inherit": "立绘排版、姿势、背景、手持物"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "efbb67cf5b4355f49fe8b46aa559453cfdc0e011",
+      "bytes": 1335887,
+      "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+      "role": "identity-outfit-reference",
+      "purpose": "周荞灰紫短发与校服格裙、鞋袜",
+      "do_not_inherit": "站位、手姿、背景、分格"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/P08_v017_W23首读_绑定.json",
+  "review_batch_id": "DS20261126-01-P08-W08-TAKEOVER-20261209-W23",
+  "batch_round_id": "WEIYANG-20261126-W23",
+  "review_round": 1,
+  "dependencies_repairing": [],
+  "scope_note": "同版仅通过真实全图验证才放行；P07/P08同篇衣装仍需相互核对。",
+  "prompt_change": {
+    "input_version": "v017",
+    "input_sha256": "17b3244a34563f966ce0150c4a67553c7d163d87a48a7247e96d953be2231126",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261206_W08_P08承接/P08_v017_拟发全文_未发送.txt",
+    "previous_prompt_sha256": "0a26c6889e7652a2e3aaf7f1ce84a9568b49e439d9516f9974861cbdfad824dc",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-W23-P08-v017-FIRST-01",
+        "before": "泡尾只向各自头部",
+        "after": "第一、第三泡都放在未央同侧的脸周围，各有自己的短尾指她",
+        "reason": "尾尖在上臂/马尾下段高度，未央头区上方相距约百像素。",
+        "changed_approach": "G1/G3让脸和自己的泡形成两列头旁留白；末格仍保留捏袖、扶包和外袋手机，使用与P07拟修一致的批准套装，不继承失败P07衣装。"
+      },
+      {
+        "issue_id": "DOT-1209-W23-P08-v017-FIRST-02",
+        "before": "泡序周荞、未央、周荞、未央。",
+        "after": "周荞两泡的尾尖分别落她左侧头旁",
+        "reason": "尾尖在周荞背部/上臂旁，与头部有明显高度差。",
+        "changed_approach": "G1/G3让脸和自己的泡形成两列头旁留白；末格仍保留捏袖、扶包和外袋手机，使用与P07拟修一致的批准套装，不继承失败P07衣装。"
+      },
+      {
+        "issue_id": "DOT-1209-W23-P08-v017-FIRST-03",
+        "before": "泡序周荞、未央、周荞、未央。",
+        "after": "未央两泡分别落右侧头旁",
+        "reason": "尾尖对未央髋部/裤侧，头在约(410,885)。",
+        "changed_approach": "G1/G3让脸和自己的泡形成两列头旁留白；末格仍保留捏袖、扶包和外袋手机，使用与P07拟修一致的批准套装，不继承失败P07衣装。"
+      },
+      {
+        "issue_id": "DOT-1209-W23-P08-v017-FIRST-04",
+        "before": "不为接上一张旧工作稿而换衣",
+        "after": "未央严格用图1的身份、图2的藏蓝金扣翻领校服和裤装",
+        "reason": "P08藏蓝宽翻领、衣襟圆金扣，P07为直拉链与浅色袖裤条，版型和扣合结构均变。",
+        "changed_approach": "G1/G3让脸和自己的泡形成两列头旁留白；末格仍保留捏袖、扶包和外袋手机，使用与P07拟修一致的批准套装，不继承失败P07衣装。"
+      }
+    ]
+  }
+}
