@@ -1,0 +1,134 @@
+{
+  "review_context": "/root/book_r49_v026_immediate",
+  "round": "R49 immediate",
+  "image_id": "DS20261126-06-P08",
+  "version": "v026",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "kb_hints": "none",
+  "automatic_memory": "运行上下文自动提供；未主动读取、未复述、未用于判断。",
+  "opened_scope": {
+    "target": "/workspace/shared/dec06review/1209-r49-live/DS20261126-06-P08_v026_模型原图.png",
+    "acceptance": "/workspace/shared/dec06review/1209-sev-after-r41/book-refs/acceptance.json",
+    "acceptance_taskspec_blob": "0d76d48c8335629078376419c8864ea4fed5abc4",
+    "reference_images": [
+      "01-BOFT-v002.png",
+      "03-P02-v011.png",
+      "book-P08-v008.png"
+    ]
+  },
+  "image_read_receipt": {
+    "before_utc": "2026-12-09T05:58:11.665Z",
+    "after_utc": "2026-12-09T05:58:11.914Z",
+    "tool": "functions.exec -> tools.view_image",
+    "path": "/workspace/shared/dec06review/1209-r49-live/DS20261126-06-P08_v026_模型原图.png",
+    "actual_target_views": 1,
+    "returned": "full 1024×1536 image emitted, all four panels visually inspected",
+    "image_url_characters": 3297673,
+    "bytes": 2473227,
+    "sha256": "85a0f65f9d8654753b03f6b682c40f8af7c55d9295bf5d10205c72b4b36ce2b9",
+    "git_blob": "1d740b5813189e2f6a4d575d9c3b1a8ebbde5224"
+  },
+  "panels": [
+    {
+      "panel": "G1",
+      "identity_wardrobe": "右为金星黑高马尾/米白针织红领结未央，左为灰紫短发藏蓝开衫友，身份清楚；不见鞋袜。",
+      "story_continuity": "食堂玻璃窗和红栏；短发友胸前抱闭合的深蓝《大众天文学》。",
+      "action_physics": "没看到未央手抓糖或持书，下缘裁掉手掌；唇旁可见细白线接嘴边，但橙糖整个在嘴外，白线两侧同轴，像贯穿橙球的外置串签，叼糖关系易误读。",
+      "dialogue": [
+        "你上回课间看书的时候自己嘟囔了一句，说黑洞那章挺好看。我听见了。",
+        "我嘟囔了？",
+        "你嘟囔了。"
+      ],
+      "visual_layout": "顶部首泡归未央；左侧第二泡尾落朋友额顶；右侧第三泡的黑描边独立尾朝未央刘海头侧，与糖杆分离。第三泡框和文字中心比第二泡高，未遵批准的自上而下次序。"
+    },
+    {
+      "panel": "G2",
+      "identity_wardrobe": "未央左后方米白衣、黑高马尾金星及深色肩包；朋友同藏蓝衣灰裙浅包。",
+      "story_continuity": "红隔栏、窗口、同标书；短发友领先。",
+      "action_physics": "短发友一手捏深蓝书、另一手撑自己的浅包口，书一截仍在包外；未央可见手下垂无书，嘴边见白棒，不把转半圈当成静帧可证。",
+      "dialogue": [
+        "我什么时候嘟囔的……"
+      ],
+      "visual_layout": "唯一气泡尾到短发友头边，动作无遮挡。"
+    },
+    {
+      "panel": "G3",
+      "identity_wardrobe": "米白罗纹袖口与未央相符；只见手、袖，不从此格推断面孔。",
+      "story_continuity": "左侧暖色竖门边和户外暖光，与食堂明显切开，能读作馆门处回忆；深蓝书边和黑洞版心连贯。",
+      "action_physics": "页面平，奶白横格硬卡独立描边、叠压并投影，右下角为带立体明暗的实体三角折角，红章 2019.06.12；卡面露得完整，更像压在摊开的页上，无法从单帧确证已夹进页间。",
+      "dialogue": [
+        "好看。"
+      ],
+      "visual_layout": "黑洞标题正下方的小歪线、小勾、单次手写「好看。」皆可分别辨识；无标注泡、无尾线。"
+    },
+    {
+      "panel": "G4",
+      "identity_wardrobe": "短发友藏蓝灰裙、灰袜白鞋，未央米白衣深裙白袜深色低帮鞋，星与高马尾一致。",
+      "story_continuity": "回同食堂窗口、菜牌与红栏；朋友浅包上闭合拉链可见，无人持书。",
+      "action_physics": "朋友在前、未央前倾迈步跟上，嘴旁有糖；朋友脸朝左行进方，未清楚画出向右后侧回头。",
+      "dialogue": [
+        "你快点，红烧肉快没了。",
+        "来了来了。"
+      ],
+      "visual_layout": "首泡朝短发友头边；第二泡尾上指未央上臂/腋侧，与头部隔着肩颈，语境可辨未央，但不满足指定尾落点；画面没有页码。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "severity": "blocking",
+      "reader_impact": "可能先读回答再读问题",
+      "question": "G1能否按批准自上向下读 1→2→3？",
+      "location": "G1 左中第二泡、右中第三泡",
+      "observation": "第三泡中心及文字高于第二，第二泡虽然在左但无法形成指定上下顺序。",
+      "result": "FAIL"
+    },
+    {
+      "severity": "blocking",
+      "reader_impact": "易读成嘴边外挂串签而非明确空手叼糖",
+      "question": "白棒是否和独立泡尾分开、并给出可靠叼持关系？",
+      "location": "G1 未央唇前",
+      "observation": "泡尾确与白棒分开；白棒至唇边但两侧同轴穿过嘴外完整橙球，较远一截继续向外延伸；两掌裁出，未见手抓，不把未见当成双空手可证。",
+      "result": "FAIL"
+    },
+    {
+      "severity": "blocking",
+      "reader_impact": "语境认得未央，泡尾视觉却把发声点丢在衣服上",
+      "question": "G4 两泡都落各自说话人的头旁吗？",
+      "location": "G4 下方回答泡",
+      "observation": "上泡指短发友头边；下泡尾尖只到未央腋侧/上臂，明显不到头。",
+      "result": "FAIL"
+    },
+    {
+      "severity": "check",
+      "reader_impact": "理解是谁把书收了",
+      "question": "是否可能是未央的书或包？",
+      "location": "G1/G2/G4",
+      "observation": "深蓝书从短发友怀中转入其浅色包；未央肩上始终是另一只深色包。",
+      "result": "PASS"
+    },
+    {
+      "severity": "check",
+      "reader_impact": "读者看清折角的真实载体和两个字",
+      "question": "三角是否可能属于纸页？日期、暖门提示与铅笔三元素是否真实可辨？",
+      "location": "G3 左上及纸面",
+      "observation": "下右三角仅在卡的轮廓内；纸页外缘平直，卡红章可读；左侧暖木竖边可作门边，标题下有手写小线、小勾和单次好看。",
+      "result": "PASS"
+    },
+    {
+      "severity": "minor",
+      "reader_impact": "一眼仍能读出催促，但回头动作弱",
+      "question": "短发友确实回头对身后人说话吗？",
+      "location": "G4 短发友头身",
+      "observation": "短发友脸和行走方向均朝左，未见明显回头。",
+      "result": "WEAK"
+    }
+  ],
+  "issues": [
+    "G1 第三泡高于第二泡，指定顺序不成立。",
+    "G1 叼持构造存在可见穿棒/外挂歧义，双手亦未完全入画。",
+    "G4 第二泡尾不在未央头旁。",
+    "G4 朋友回头动作未确证；G3 卡真实折角通过，但夹于页间的构造未确证。"
+  ],
+  "outcome": "FAIL"
+}

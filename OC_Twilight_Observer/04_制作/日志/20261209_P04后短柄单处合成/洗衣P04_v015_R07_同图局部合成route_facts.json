@@ -1,0 +1,99 @@
+{
+  "image_id": "DS20261126-05-P04",
+  "work_order_id": "READER-20261209-LAUNDRY-P04",
+  "planned_round_id": "READER-20261209-LAUNDRY-P04-R07",
+  "route": "PANEL_COMPOSITE",
+  "approval": {
+    "message_id": "Sentinel_68fba8d51ec881918717556d02d72a0f",
+    "quoted_scope": "允许 P04 只改这一处"
+  },
+  "source": {
+    "version": "v014",
+    "release_id": 474738821,
+    "asset_id": 853942763,
+    "bytes": 2508062,
+    "sha256": "cacdbfb8c2ce1164367a05648ac0e28d270ca51bd7148bec5a0fb3c222fc97f0",
+    "git_blob": "913284bbb9ffebdd1bd71eb12f55cf5be2b14e63",
+    "width": 1024,
+    "height": 1536
+  },
+  "frozen_matte_half_open": [
+    970,
+    1231,
+    976,
+    1238
+  ],
+  "matte_coordinate_system": "原图左上原点；x 向右、y 向下；仅映射列出的点可变；以实际二值掩膜为准",
+  "scope": "只把第4格远短柄左支通过后袋片局部接缝和负空间接实，保护上弧、右脚、近柄和独立长肩带。",
+  "pixel_dependency": "仅 v014 同一 PNG 及其既有远短柄暖色、深边和后袋片颜色。不读或借用他页像素。",
+  "candidate_version": "v015",
+  "record_filename": "洗衣P04_v015_R07远短柄左脚_局部合成事实与差分.json",
+  "model_call_count": 0,
+  "no_legacy_bridge": true,
+  "frozen_at": "2026-12-09T05:57:29.103679426Z",
+  "created_at": "2026-12-09T05:57:34.537305Z",
+  "output": {
+    "version": "v015",
+    "file": "DS20261126-05-P04_v015_PANEL_COMPOSITE.png",
+    "bytes": 2341734,
+    "sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
+    "git_blob": "a5ba0e3099e575eae0360883baa8f5e1166dafa8",
+    "width": 1024,
+    "height": 1536
+  },
+  "mask": {
+    "file": "v015_实际二值掩膜.png",
+    "bytes": 1652,
+    "sha256": "639e72a0daf04bc91f4b8b4cdefc3fd027e7d70c6a2bb87284f8cc680ddf44fe",
+    "git_blob": "dc939922dfbc3a761344e2e923106cf1cb5a289c",
+    "white_values": [
+      0,
+      255
+    ],
+    "nonzero_pixel_count": 23,
+    "bbox_half_open": [
+      970,
+      1231,
+      976,
+      1238
+    ]
+  },
+  "map": {
+    "file": "洗衣P04_v015_R07_同源色值逐点映射.jsonl",
+    "bytes": 1851,
+    "sha256": "2b234f9e1b91e0c53ddaeaf19338b9bf83f136a3e3e46113310d9fe1179920e8",
+    "git_blob": "baeefbbc22fb867dd6cf4b77521450d13d822a50"
+  },
+  "actual_script": {
+    "file": "patch_handle.py",
+    "bytes": 3435,
+    "sha256": "36f459951dbabbc41e56f3f6fdafcb09ac36c2b1ce046dd2f788d2b4d6d3e93c",
+    "git_blob": "5f3c4a6c4c12721dd07196aa41b59502ac2af4ca"
+  },
+  "pixel_diff": {
+    "changed_rgb_pixels": 23,
+    "outside_mask_changes": 0,
+    "outside_half_open_bbox_changes": 0,
+    "unchanged_exact_rgb_pixels": 1572841,
+    "frame_dimensions_unchanged": true
+  },
+  "release_eligible": false,
+  "review_status": "pending_independent_full_image_review",
+  "source_box_half_open": [
+    966,
+    1225,
+    973,
+    1231
+  ],
+  "approved_target_box_half_open": [
+    961,
+    1219,
+    976,
+    1241
+  ],
+  "mapping_method": "same_v014_adaptive_exact_rgb_copy",
+  "mapping_no_rigid_translation_reason": "前短柄右支沿 y1231 到 y1237 逐行向右占位；对源框整块平移或镜像平移会覆盖受保护的近柄。仅逐点从同一图源框复制既有远柄主体与暗缘色值；不是整块移植。",
+  "mapping_is_same_version_not_cross_version": true,
+  "source_pixels_version": "v014",
+  "approval_clarification_message_id": "Sentinel_0e7aff8da8e08191844a5cae991dfaa7"
+}

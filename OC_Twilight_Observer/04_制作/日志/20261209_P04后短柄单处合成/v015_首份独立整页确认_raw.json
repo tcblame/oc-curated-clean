@@ -1,0 +1,76 @@
+{
+  "canonical_context": "/root/laundry_p04_r07_v015_composite_visual",
+  "work_order_id": "READER-20261209-LAUNDRY-P04",
+  "round_id": "READER-20261209-LAUNDRY-P04-R07",
+  "image_id": "DS20261126-05-P04",
+  "version": "v015",
+  "route": "PANEL_COMPOSITE",
+  "scope": "单页限定独立完整实读，非远端正式发布或入库",
+  "target_receipt": {
+    "tool": "functions.view_image",
+    "path": "/workspace/shared/dec06review/1209-r06-live/r07-composite/DS20261126-05-P04_v015_PANEL_COMPOSITE.png",
+    "before": "2026-12-09T05:57:49.784923262Z",
+    "after": "2026-12-09T05:57:50.216625032Z",
+    "returned_keys": [
+      "image_url"
+    ],
+    "image_url_prefix": "data:application/octet-stream;",
+    "image_url_length": 3122349
+  },
+  "native_page_view_count": 1,
+  "raw_receipt_note": "原工具返回字段为 image_url，紧随原工具调用在该上下文原样显示；此 JSON 保留原字段名、URL 类型/长度及前后 UTC，不复制整页 base64。",
+  "identity": {
+    "bytes": 2341734,
+    "sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
+    "git_blob": "a5ba0e3099e575eae0360883baa8f5e1166dafa8",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  "reference": {
+    "version": "v014",
+    "bytes": 2508062,
+    "sha256": "cacdbfb8c2ce1164367a05648ac0e28d270ca51bd7148bec5a0fb3c222fc97f0",
+    "git_blob": "913284bbb9ffebdd1bd71eb12f55cf5be2b14e63"
+  },
+  "pixel_verification": {
+    "channels": "RGB",
+    "mask_mode": "L",
+    "mask_levels": [
+      0,
+      255
+    ],
+    "actual_and_frozen_box_half_open": [
+      970,
+      1231,
+      976,
+      1238
+    ],
+    "changed": 23,
+    "unmasked_equal": 1572841,
+    "changed_outside_mask": 0,
+    "masked_unchanged": 0,
+    "mapping_verified": 23,
+    "mapping_method": "对全幅 RGB 差分和二值掩膜逐像素交集；映射坐标全集与掩膜一致，before 与原件目标点一致、after 与候选目标点及原件 sample 点一致"
+  },
+  "inputs": {
+    "kb_hints": "none",
+    "automatic_memory": "运行上下文自动注入；未使用或复述",
+    "other_pages_or_reports": "未打开",
+    "diagnostic_views": [
+      "/tmp/p04r07-target.png",
+      "/tmp/p04r07-ref.png"
+    ],
+    "diagnostic_derivation": "PIL 从候选整页及同页批准原件各裁 (922,1208,1008,1270)，最近邻 8 倍；额外打开的仅为两张诊断衍生物，不重复打开候选整页，也未打开批准原件整页视图。"
+  },
+  "panels": {
+    "G1": "短发朋友侧身握洗衣机门把；同窗边、毛巾及杯徽纸袋，衣物可见。机响字读「嘀嘀」，屏读「END」。",
+    "G2": "短发朋友蹲在打开的机门前，一手在门口取衣，另一手在浅色篮边，未央立于右后侧；泡归朋友，「好了，换你的。快洗吧。」",
+    "G3": "未央手指按旋钮，另一手持蓝盖瓶，窗边纸袋与毛巾仍在；屏读「27分钟」，旁标「快洗」。",
+    "G4": "较宽机位，未央朝短发朋友说话，一手落在机门旁、另一手收在身前；短发朋友倚在右侧交叉手臂，浅色篮在脚旁。独立长肩带从她的肩到同一橙袋；近短柄拱与双脚完整，远短柄上拱、右脚保留；左支末端的小暖色段沿既有左支的内侧斜向后袋片，端点接到袋片而不是沿袋口横走。文字按朋友「其实你刚才要是真给我掏出来了，我也不生气。」→未央「我知道你不生气。」「但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。」→朋友「也是。」读取。"
+  },
+  "challenge": "整页原倍率触点很小，近柄右缘与远柄左脚投影本来就紧邻，不能声称两脚被完整间隔展示。对照放大确认新暖色不是离开支脚的孤立亮斑：它在既有左支向下且略向内转的路径上，接触后袋片；旁边更水平、更暗的袋沿仍可区分。没有把旧版近远柄重叠几何说成本次变化。近柄外缘、远柄上弧及右脚、肩带和全页其他非目标内容均不在实际差分中。",
+  "verdict": "PASS",
+  "release_authorized": false
+}
