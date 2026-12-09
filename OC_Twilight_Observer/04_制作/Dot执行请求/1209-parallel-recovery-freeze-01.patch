@@ -1,0 +1,202 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index e7ad0a03f0d48758b1dccd6f3dc9df5248168f6c..754ac6d9b5371784c9047edb00f1a6ee0ac3a081 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -7469,6 +7469,38 @@
+                   }
+                 },
+                 "closed_at": "2026-12-09T04:26:46.620Z"
++              },
++              {
++                "round_id": "READER-20261201-SEVEN-R47",
++                "opened_at": "2026-12-09T04:31:51.862Z",
++                "members": {
++                  "DS20261126-10-P04": {
++                    "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-WIDE",
++                    "round": 2,
++                    "image_version": "v014",
++                    "image_sha256": "1b5194a810372351e04378401c59a7ff40d1685df889fa6db84789cad5143f80"
++                  },
++                  "DS20261126-06-P08": {
++                    "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-COUNTER-NEAR",
++                    "round": 1,
++                    "image_version": "v023",
++                    "image_sha256": "336147ff3741ea1f46c5a245655dcfa9653e0fbae2ebf9a7c7a06f6f026406c4"
++                  }
++                },
++                "blocked": {
++                  "DS20261126-05-P05": {
++                    "reason": "P05 v029 的 P03→P05 橘色软袋缺 P04 接续像素；P06 已见取橘动作，仍不能倒推 P04 同一袋。原版、历史实读和预算不改。",
++                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1943四页承接与旧回执/洗衣P03到P06_v014跨页实读_原始.json",
++                    "blocked_at": "2026-12-06T18:06:31.778Z",
++                    "resume_when": "原授权图位有可核实的新同袋接续证据，核对 P03→P06 同版后接续。"
++                  },
++                  "DS20261126-10-P03": {
++                    "reason": "P03 v015八级保留；同梯冲突先由P04局修定版，P03泡尾另按旧授权核对，不在本轮改。",
++                    "blocked_at": "2026-12-07T10:02:25.670Z",
++                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_1800两处跨页修补/用户确认_两处最小修补.json",
++                    "resume_when": "P04实际修后图可按同梯、三箱及巷底走向冻结对照，再按原P03待处理槽和预检接续。"
++                  }
++                }
+               }
+             ]
+           },
+@@ -7753,6 +7785,19 @@
+                 },
+                 "blocked": {},
+                 "closed_at": "2026-12-09T04:21:04.697Z"
++              },
++              {
++                "round_id": "READER-20261206-LAUNDRY-P06-R21",
++                "opened_at": "2026-12-09T04:33:09.706Z",
++                "members": {
++                  "DS20261126-05-P06": {
++                    "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209-LOCAL-DARK",
++                    "round": 1,
++                    "image_version": "v024",
++                    "image_sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad"
++                  }
++                },
++                "blocked": {}
+               }
+             ]
+           },
+@@ -149008,7 +149053,7 @@
+           ]
+         }
+       ],
+-      "next_action": "仅提前停用反复不清的G4短柄摆法；已实读G1不应加袋、G4同袋及恢复手势保留。换实质的袋口前后分层再正式首读；P05不解。",
++      "next_action": "重复证据成立，局部重排G4同袋的近远短柄，不动手势、不加G1机顶袋、原图位次序保留。",
+       "budget_id": "DS20261126-05-P04",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
+       "budget_scope": "image",
+@@ -149027,27 +149072,25 @@
+         "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/05_洗衣机还剩七分钟/P04_统一初审_R01_原始报告.json"
+       },
+       "review_batch": {
+-        "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04",
+         "work_order_id": "READER-20261209-LAUNDRY-P04",
+         "image_id": "DS20261126-05-P04",
+         "budget_id": "DS20261126-05-P04",
+-        "presentation_id": "DS20261126-05-P04-PRESENTATION-20261209-TOTE",
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+-        "status": "abandoned",
+-        "presentation_status": "abandoned",
+-        "opened_at": "2026-12-09T02:21:11.403Z",
+-        "start_image_version": "v008",
+-        "start_image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
++        "maximum_total_actual_generation_rounds": 5,
++        "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:20261209-TWO-HANDLE-DEPTH",
++        "presentation_id": "DS20261126-05-P04-PRESENTATION-20261209-TWO-HANDLE-DEPTH",
++        "opened_at": "2026-12-09T04:30:36.905Z",
++        "status": "in_progress",
++        "presentation_status": "in_progress",
++        "start_image_version": "v012",
++        "start_image_sha256": "ca59ab0cbb1c73d5435f2267a852e12d99b0d7d52bd284bb309f2139decf20ca",
+         "image_version": "v012",
+         "image_sha256": "ca59ab0cbb1c73d5435f2267a852e12d99b0d7d52bd284bb309f2139decf20ca",
+-        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04_同袋_局修拟稿_未发.txt",
+-        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04正式增量工单.json",
++        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_R05同袋双层开口_完整提示词_未发.txt#git-blob:9030a449e1ec53683207ffc7fbb8e18ba7517c01",
++        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_反复独立同类_早换证据.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+-        "maximum_total_actual_generation_rounds": 5,
+-        "remaining_actual_presentation_generations": 5,
+-        "current_round": 5,
+-        "abandoned_at": "2026-12-09T04:28:43.239Z"
++        "remaining_actual_presentation_generations": 5
+       },
+       "legacy_review_evidence_history": [
+         {
+@@ -149345,6 +149388,29 @@
+           "status": "completed",
+           "presentation_status": "active",
+           "completed_at": "2026-11-30T08:31:02.494703+00:00"
++        },
++        {
++          "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04",
++          "work_order_id": "READER-20261209-LAUNDRY-P04",
++          "image_id": "DS20261126-05-P04",
++          "budget_id": "DS20261126-05-P04",
++          "presentation_id": "DS20261126-05-P04-PRESENTATION-20261209-TOTE",
++          "execution_mode": "batch_review_repair",
++          "policy_version": "reader-impact-v1",
++          "status": "abandoned",
++          "presentation_status": "abandoned",
++          "opened_at": "2026-12-09T02:21:11.403Z",
++          "start_image_version": "v008",
++          "start_image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
++          "image_version": "v012",
++          "image_sha256": "ca59ab0cbb1c73d5435f2267a852e12d99b0d7d52bd284bb309f2139decf20ca",
++          "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04_同袋_局修拟稿_未发.txt",
++          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04正式增量工单.json",
++          "prior_actual_generation_rounds_in_same_presentation": 0,
++          "maximum_total_actual_generation_rounds": 5,
++          "remaining_actual_presentation_generations": 5,
++          "current_round": 5,
++          "abandoned_at": "2026-12-09T04:28:43.239Z"
+         }
+       ],
+       "policy_reassessment_lineage": {
+@@ -149545,6 +149611,30 @@
+           "iterated_at": "2026-11-30T13:31:43+08:00",
+           "iterated_by": "main",
+           "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-05-P04_视觉描述.json"
++        },
++        {
++          "status": "pending",
++          "abandoned_batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04",
++          "abandoned_at": "2026-12-09T04:28:43.239Z",
++          "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04双柄局修接续/洗衣P04_v012_正确范围独立补读_原始.json",
++          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04双柄局修接续/洗衣P04_v012_双柄原手势_完整提示词_未发.txt",
++          "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04_同袋_局修拟稿_未发.txt",
++          "issue_ids": [
++            "DOT-1209-DS20261126-05-P04-v008-TOTE"
++          ],
++          "trigger": "repeated_observed_issue",
++          "issue_family": "continuity:laundry-p04-orange-tote",
++          "repeated_issues": [
++            {
++              "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04_v009_当前保守审核绑定.json",
++              "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE"
++            },
++            {
++              "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R44后独立就绪页/洗衣P04_v011_当前保守审核绑定.json",
++              "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE"
++            }
++          ],
++          "release_eligible": false
+         }
+       ],
+       "work_order_candidate": {
+@@ -149630,7 +149720,7 @@
+         }
+       ],
+       "presentation_iteration": {
+-        "status": "pending",
++        "status": "description_ready",
+         "abandoned_batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04",
+         "abandoned_at": "2026-12-09T04:28:43.239Z",
+         "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04双柄局修接续/洗衣P04_v012_正确范围独立补读_原始.json",
+@@ -149651,7 +149741,19 @@
+             "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE"
+           }
+         ],
+-        "release_eligible": false
++        "release_eligible": false,
++        "iterated_at": "2026-12-09T04:30:36.905Z",
++        "iterated_by": "dot",
++        "workflow_policy": "dot-independent-v1",
++        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_R05同袋双层开口_完整提示词_未发.txt#git-blob:9030a449e1ec53683207ffc7fbb8e18ba7517c01",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_反复独立同类_早换证据.json",
++        "presentation_shift": {
++          "axis": "composition",
++          "panel": "G4",
++          "before": "在同一原位置把包口朝向观众再轻轻转约四分之一",
++          "after": "只在同一个包口内换双柄的前后层次",
++          "expected_read": "只在原袋口成立可复验的近远双面，每只柄两脚独立明确，原完整橙袋和弯肘一概保留。"
++        }
+       }
+     },
+     {
