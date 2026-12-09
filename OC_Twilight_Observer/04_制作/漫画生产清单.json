@@ -8756,6 +8756,38 @@
                   }
                 },
                 "closed_at": "2026-12-09T12:09:58.249Z"
+              },
+              {
+                "round_id": "READER-20261201-SEVEN-R57",
+                "opened_at": "2026-12-09T12:13:08.166Z",
+                "members": {
+                  "DS20261126-06-P08": {
+                    "batch_id": "DS20261126-06-P08:20261209-OVER-RIGHT-SHOULDER",
+                    "round": 1,
+                    "image_version": "v032",
+                    "image_sha256": "d24832cfd444943910172a6065d01555d65216e550f81c12b2a2d327dc40da7f"
+                  },
+                  "DS20261126-10-P04": {
+                    "batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
+                    "round": 2,
+                    "image_version": "v025",
+                    "image_sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5"
+                  }
+                },
+                "blocked": {
+                  "DS20261126-05-P05": {
+                    "reason": "P05 v029 的 P03→P05 橘色软袋缺 P04 接续像素；P06 已见取橘动作，仍不能倒推 P04 同一袋。原版、历史实读和预算不改。",
+                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1943四页承接与旧回执/洗衣P03到P06_v014跨页实读_原始.json",
+                    "blocked_at": "2026-12-06T18:06:31.778Z",
+                    "resume_when": "原授权图位有可核实的新同袋接续证据，核对 P03→P06 同版后接续。"
+                  },
+                  "DS20261126-10-P03": {
+                    "reason": "P03 v015八级保留；同梯冲突先由P04局修定版，P03泡尾另按旧授权核对，不在本轮改。",
+                    "blocked_at": "2026-12-07T10:02:25.670Z",
+                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_1800两处跨页修补/用户确认_两处最小修补.json",
+                    "resume_when": "P04实际修后图可按同梯、三箱及巷底走向冻结对照，再按原P03待处理槽和预检接续。"
+                  }
+                }
               }
             ]
           },
@@ -76964,7 +76996,7 @@
           "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56_借书卡P08_v032_同版不改图处置.json"
         }
       ],
-      "next_action": "此前两次正式同版通过原样保留；本次标题下批注未过，同一画法已五张真实未过。停止旧画法，原图位用全新高位右肩外侧镜位再登记和预检。",
+      "next_action": "五张候选全图实际未过，已按原图位改为馆门外高位右肩斜俯；v032 冻结后先真实首读。先核原账本，下一版本跳过落选 v033。",
       "budget_id": "DS20261126-06-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
       "budget_scope": "image",
@@ -77282,6 +77314,29 @@
           "remaining_actual_presentation_generations": 5,
           "current_round": 6,
           "abandoned_at": "2026-12-09T08:09:22.848344646Z"
+        },
+        {
+          "work_order_id": "READER-20261201-SEVEN",
+          "image_id": "DS20261126-06-P08",
+          "budget_id": "DS20261126-06-P08",
+          "execution_mode": "batch_review_repair",
+          "policy_version": "reader-impact-v1",
+          "maximum_total_actual_generation_rounds": 5,
+          "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
+          "presentation_id": "DS20261126-06-P08-PRESENTATION-20261209-BINDING-OBLIQUE",
+          "opened_at": "2026-12-09T08:15:05.948Z",
+          "status": "abandoned",
+          "presentation_status": "abandoned",
+          "start_image_version": "v028",
+          "start_image_sha256": "5685639c022c1676d9bdb5608f626728a6895c16ccec9c401758917fe6938e6e",
+          "image_version": "v032",
+          "image_sha256": "d24832cfd444943910172a6065d01555d65216e550f81c12b2a2d327dc40da7f",
+          "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt#git-blob:0a5d4befa85a5bb69169483a5309624f566a075f",
+          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_同画法首发全文补记_G4.json",
+          "prior_actual_generation_rounds_in_same_presentation": 0,
+          "remaining_actual_presentation_generations": 5,
+          "current_round": 6,
+          "abandoned_at": "2026-12-09T12:01:19.933046125Z"
         }
       ],
       "policy_reassessment_lineage": {
@@ -77684,7 +77739,7 @@
         }
       ],
       "presentation_iteration": {
-        "status": "pending",
+        "status": "description_ready",
         "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
         "abandoned_at": "2026-12-09T12:01:19.933046125Z",
         "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-独立绑定.json",
@@ -77694,7 +77749,19 @@
           "DOT-1209-R56-BOOK-V032-READ-08"
         ],
         "trigger": "five_real_failed_outputs",
-        "release_eligible": false
+        "release_eligible": false,
+        "iterated_at": "2026-12-09T12:13:07.443Z",
+        "iterated_by": "dot",
+        "workflow_policy": "dot-independent-v1",
+        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_R57高位右肩与标题批注_完整新画法_未发.txt#git-blob:f121b40241696036020cd0fc552ee91cce148d63",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_v032_五实图后换为高位右肩镜位凭据.json",
+        "presentation_shift": {
+          "axis": "camera",
+          "panel": "G3",
+          "before": "从夹卡处书脊侧平视微俯",
+          "after": "改从未央右肩外侧高位顺视线斜俯",
+          "expected_read": "从右肩高位沿标题、手写窄带、横图、书沟读，书页上方留白给单组铅笔批注，右下真卡折不被书页遮或误认。保证前三者位置，而不是在旧机位只加文字限制。"
+        }
       },
       "review_batch": {
         "work_order_id": "READER-20261201-SEVEN",
@@ -77703,21 +77770,19 @@
         "execution_mode": "batch_review_repair",
         "policy_version": "reader-impact-v1",
         "maximum_total_actual_generation_rounds": 5,
-        "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
-        "presentation_id": "DS20261126-06-P08-PRESENTATION-20261209-BINDING-OBLIQUE",
-        "opened_at": "2026-12-09T08:15:05.948Z",
-        "status": "abandoned",
-        "presentation_status": "abandoned",
-        "start_image_version": "v028",
-        "start_image_sha256": "5685639c022c1676d9bdb5608f626728a6895c16ccec9c401758917fe6938e6e",
+        "batch_id": "DS20261126-06-P08:20261209-OVER-RIGHT-SHOULDER",
+        "presentation_id": "DS20261126-06-P08-PRESENTATION-20261209-OVER-RIGHT-SHOULDER",
+        "opened_at": "2026-12-09T12:13:07.443Z",
+        "status": "in_progress",
+        "presentation_status": "in_progress",
+        "start_image_version": "v032",
+        "start_image_sha256": "d24832cfd444943910172a6065d01555d65216e550f81c12b2a2d327dc40da7f",
         "image_version": "v032",
         "image_sha256": "d24832cfd444943910172a6065d01555d65216e550f81c12b2a2d327dc40da7f",
-        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt#git-blob:0a5d4befa85a5bb69169483a5309624f566a075f",
-        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_同画法首发全文补记_G4.json",
+        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_R57高位右肩与标题批注_完整新画法_未发.txt#git-blob:f121b40241696036020cd0fc552ee91cce148d63",
+        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_v032_五实图后换为高位右肩镜位凭据.json",
         "prior_actual_generation_rounds_in_same_presentation": 0,
-        "remaining_actual_presentation_generations": 5,
-        "current_round": 6,
-        "abandoned_at": "2026-12-09T12:01:19.933046125Z"
+        "remaining_actual_presentation_generations": 5
       },
       "layout_source_revision": "v002",
       "latest_candidate_handoff": {
@@ -78277,6 +78342,19 @@
           },
           "full_prompt_amended_at": "2026-12-09T08:56:36.218Z",
           "initial_expression_proof": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v029_五实图换构图凭据.json"
+        },
+        {
+          "status": "pending",
+          "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
+          "abandoned_at": "2026-12-09T12:01:19.933046125Z",
+          "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-独立绑定.json",
+          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/DS20261126-06-P08_v032_候选2_完整拟发.txt",
+          "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt#git-blob:0a5d4befa85a5bb69169483a5309624f566a075f",
+          "issue_ids": [
+            "DOT-1209-R56-BOOK-V032-READ-08"
+          ],
+          "trigger": "five_real_failed_outputs",
+          "release_eligible": false
         }
       ],
       "latest_candidate_handoff_history": [
