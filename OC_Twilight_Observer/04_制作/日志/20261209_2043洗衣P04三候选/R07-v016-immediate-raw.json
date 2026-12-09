@@ -1,0 +1,102 @@
+{
+  "context_id": "/root/laundry_r07_v016_immediate",
+  "round": "immediate",
+  "target": "/workspace/shared/dec06review/1209-0643-resume/1243-laundry/v016/DS20261126-05-P04_v016_模型原图.png",
+  "bytes": 2465317,
+  "sha256": "cc4fa5a57f889f36bd600410bac08f8981aadc74c9490b6a3a4d440534c63f99",
+  "git_blob": "cdc6a0d2dd22e964ed03fbf31562f135031d1f14",
+  "opened_at": "2026-12-09T13:05:36.068Z",
+  "reviewed_at": "2026-12-09T13:06:08.231Z",
+  "target_open_count": 1,
+  "actual_tool_receipt": {
+    "tool": "functions.exec/tools.view_image",
+    "path": "/workspace/shared/dec06review/1209-0643-resume/1243-laundry/v016/DS20261126-05-P04_v016_模型原图.png",
+    "returned_keys": [
+      "image_url"
+    ],
+    "elapsed_seconds": 0.3,
+    "full_original_displayed": true,
+    "tool_receipt_id": null,
+    "integrity_exec_chunk_id": "7e9218"
+  },
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "context_visibility_note": "有系统随附的广义项目记忆及对话摘录；本候选先前评审是否存在或可见未验证；没有读取它们作为判断依据。",
+  "kb_used": false,
+  "prior_verdict_used_as_evidence": false,
+  "decision_basis": "current_image_and_acceptance",
+  "observations": {
+    "identity": "G1–G4角色可辨，场次服装延续。",
+    "anatomy_action": "G1握扣、G2收衣、G3按快洗、G4放手转脸。",
+    "text_layout": "2×2，END、27分钟及五条对白可读。",
+    "scene_continuity": "靠窗洗衣机及奶白/蓝灰篮延续；杯标纸袋独立，橙托特接P03。",
+    "prop_integrity": "G4远短柄左脚在另一拱及袋口交叠处不可确认，未见四个独立根。"
+  },
+  "challenge_checks": [
+    {
+      "check_key": "rear_handle",
+      "question": "远短柄两脚是否分别可追到同一袋的后袋壁，尤其左脚？",
+      "location": "G4，整页1024×1536坐标：远柄拱顶约(976,1214)，疑似左侧落点(963–969,1230–1240)，右脚约(985,1236–1244)",
+      "observation": "从远拱右弧可下追到后袋口右侧橙带。沿左弧往下时，它在近拱右半与后沿的交叠处失去独立轮廓；开口里的细横/斜线像袋口或内折线，没有独立可见的左柄脚贴到后壁。不是能确认具体断开的悬空条，也不是第二只袋；图上无法确认左脚确已着壁。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "能读出一个橙色托特，但无法验证远柄作为两端固定的一只短提手。"
+    },
+    {
+      "check_key": "four_roots",
+      "question": "能否分别数到近左、近右、远左、远右四个独立着壁点？",
+      "location": "G4，整页坐标约 x934–989、y1230–1260",
+      "observation": "近拱从约(937,1253)接前壁，右边约(971,1257)接前壁；远右在(985,1240)附近可辨，远左不可独立识别。肩带从友人肩顶沿体侧到袋，不可充当第四脚；未见两只袋体或分开的包底。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "最多辨认三处；不能以肩带、内侧折线或近拱重叠处补数。"
+    },
+    {
+      "check_key": "identity",
+      "question": "人物造型是否延续获准比较稿和角色锚？",
+      "location": "G1短发；G2两人；G3未央；G4两人",
+      "observation": "未央可见的星饰、深色高马尾和刘海保留，奶油开衫、白内搭、深蓝长裤是获准场次装；短发朋友保留紫棕短发、橄榄卫衣和浅色运动鞋。未见非修复范围的可见身份变更。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "各格人物及说话人容易辨认。"
+    },
+    {
+      "check_key": "text_and_balloons",
+      "question": "拟声、显示和五条对白是否完整，顺序及尾巴归属是否可读？",
+      "location": "G1–G4",
+      "observation": "G1拟声和 END 清楚，G2『好了，换你的。快洗吧。』指向短发朋友；G3写27分钟，另有快洗标签；G4从最高右泡读到左侧相连两句再读右侧『也是。』，句中文字与验收一致。G4首泡的长尾止在短发角色头部上方空隙，距离较余泡大；同侧和末泡共同消歧，归属未倒转。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "对白清楚，无新增错读；首泡不是严格贴头的近尾巴。"
+    },
+    {
+      "check_key": "machine_action",
+      "question": "同一靠窗机由结束、开门、快洗到转身是否可读？",
+      "location": "G1–G4",
+      "observation": "G1 END 是机屏，短发朋友手握门扣；G2左铰门展开，朋友蹲取湿衣，未央右侧等待；G3指尖按旋钮、另一手拿洗衣液，关门后衣物进水，27分钟与空蓝灰篮均可读；G4左前窗机仍为27分钟、旋钮和门匹配，未央近机的手张开放开，弧形动作线和转脸共示转向。擦一圈内口与添液动作本身并未在单帧直接展示，与v015相同。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "旧轮结束接新轮启动和转身成立，不把动作推断当成直接看见。"
+    },
+    {
+      "check_key": "baskets_and_continuity",
+      "question": "奶白篮及两种袋能否区分，P03是否能接上？",
+      "location": "G1/G3机器顶；G2/G4奶白篮；G4友人侧面；P03仅橙袋",
+      "observation": "G2奶白篮有衣物；G4同类篮贴友人鞋脚，开口内没有明显衣物，v015亦近似，非该版新增。橙袋为友人侧面松软一体包，颜色和肩带延续P03；杯图标白红纸袋留在窗边机器顶，形状、颜色、位置均不同，不参与提手计数。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "读得出同一橙袋及两个独立道具；G4未强化湿衣留篮。"
+    },
+    {
+      "check_key": "layout_and_regression",
+      "question": "四格阅读、画风以及范围外元素是否有可见退化？",
+      "location": "G1–G4，与v015视觉对照",
+      "observation": "2×2顺序明确，窗、机列、阴影、人物服饰表情及手势、气泡、奶白篮和画风目测一致；没有声称逐像素相同。G4唯一观察到的局部变化集中在袋口/柄根交叠。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "新问题集中在验收指定提手区域，页面整体仍连贯。"
+    }
+  ],
+  "outcome": "fail"
+}

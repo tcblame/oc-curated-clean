@@ -1,0 +1,113 @@
+{
+  "context_id": "/root/laundry_r07_v016_formal",
+  "review_kind": "formal",
+  "target": "v016/DS20261126-05-P04_v016_模型原图.png",
+  "bytes": 2465317,
+  "sha256": "cc4fa5a57f889f36bd600410bac08f8981aadc74c9490b6a3a4d440534c63f99",
+  "git_blob": "cdc6a0d2dd22e964ed03fbf31562f135031d1f14",
+  "opened_at": "2026-12-09T13:07:14.690706743Z",
+  "reviewed_at": "2026-12-09T13:07:57.046183894Z",
+  "target_open_count": 1,
+  "tool_receipt": {
+    "tool": "view_image",
+    "status": "full original PNG successfully returned and visibly inspected, 1024×1536",
+    "functions_exec_output": "bba512",
+    "note": "bba512 is the paired integrity shell chunk in the same invocation; no separate image receipt ID exposed."
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "prior_verdict_used_as_evidence": false,
+  "decision_basis": "current_image_and_acceptance",
+  "observations": {
+    "every_panel": [
+      "G1 END/嘀嘀与短发朋友握扣。",
+      "G2 左开门、取衣入奶白篮、未央在右等候。",
+      "G3 关门进水、蓝灰篮空、快洗27分钟。",
+      "G4 双人接话，未央手离机器，短发靠机器，奶白篮贴脚，橙包后左根未获确认。"
+    ],
+    "five_categories": [
+      "人物身份及着装：保持。",
+      "肢体手势：动作可读。",
+      "道具、拓扑与机器连续性：后柄四根条件未满足。",
+      "文本、阅读顺序与尾巴：字序可读，G4 上右尾未贴头。",
+      "分镜构图与限定修改范围：视觉保留，未作像素等同声明。"
+    ]
+  },
+  "challenge_checks": [
+    {
+      "check_key": "rear_handle",
+      "question": "后短柄左右脚是否分别可追到后袋壁，不借近柄或肩带？",
+      "location": "G4，原图约 x960–991, y1214–1249",
+      "observation": "后拱峰约 (978,1215)，右腿落到右后袋沿约 (991,1244)，与从肩下来的斜长带仍可辨。左下段在约 (965,1228–1235) 与近侧提手右斜线及暗袋口挤在一起；线条可以读成在前拱后被截住，未见它继续到独立的后袋壁接点。不是第二个包、翻盖或影线能补出的根。",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "后柄左脚不能独立验明，不能放行。"
+    },
+    {
+      "check_key": "four_roots",
+      "question": "四个根点是否各自可辨？",
+      "location": "G4，约 x932–993, y1214–1261",
+      "observation": "前柄左脚约 (937,1255)，右脚约 (971,1258)，两脚是落在橙色前壁的独立短条；远右可辨到后沿，远左被前拱交叠遮没或并线，不能数作第4个可见接点。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "只确认三脚，命中明确的四根验收约束。"
+    },
+    {
+      "check_key": "dialogue_tails",
+      "question": "文本、顺序和尾巴归属是否清楚？",
+      "location": "G1 拟音和屏；G2 泡；G3 屏；G4 四泡",
+      "observation": "逐字读：嘀嘀、END、好了，换你的。快洗吧。、27分钟；G4 其实你刚才要是真给我掏出来了，我也不生气。／我知道你不生气。／但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。／也是。四泡按垂直层次可读。G2 指向短发头顶；G4 右上泡细尾向短发一侧，却在约 y925 停住，头顶约 y1038，严格说不在头旁；左两段连成同一说话人组，只有下泡尾落在未央马尾附近，右末尾到短发头附近。上右长间隔和左上共享归属为 v015 可见的未改处。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "文意说话人可推断，但右上泡不满足可见头部旁的明示条件，左上也没有自己贴头的尾。"
+    },
+    {
+      "check_key": "hands_actions",
+      "question": "四格手与动作是否保持原分镜？",
+      "location": "G1–G4",
+      "observation": "G1 短发握门扣；G2 一手从左开的门取湿衣，另一手落在篮口衣物，未央右侧等候（抹内口的整圈不由定格单独证明）；G3 未央一手按控制钮、一手持瓶，门已关有水流衣物、蓝灰篮所见空间空；G4 未央转头且靠机器的手松离，短发抱臂靠右侧机器。未见新增手或手指与物件异常融合。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "动作接续能读出，不把动作全时序当作一格直接证明。"
+    },
+    {
+      "check_key": "cream_basket",
+      "question": "奶白篮是否是同一篮？",
+      "location": "G2 下方；G4 脚边",
+      "observation": "奶白圆角篮、纵向椭圆镂空和宽口沿相符，G2 湿衣清楚；G4 近脚，受视角和高口沿遮挡，内容不如 G2 直观，篮体与蓝灰篮有别。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "同篮可认，不将 G4 篮内细节当成额外证据。"
+    },
+    {
+      "check_key": "washer_display",
+      "question": "窗边同位置洗衣机与屏幕合理？",
+      "location": "G1–G4",
+      "observation": "窗侧灰银机、屏和圆钮的相对布局，窗、毛巾和杯标纸袋提供锚点；G1 END 在机器且非手机，G2 左开，G3 快洗/27分钟，G4 左边同一位置依旧27分钟。右边机器不误当目标。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "从结束到新一轮清楚。"
+    },
+    {
+      "check_key": "tote_continuity",
+      "question": "橙软托特是否可与 P03 对应且不把纸袋当成它？",
+      "location": "P03 G1/G2 对 G4 右；P04 G1/G3/G4 窗侧",
+      "observation": "橙色软塌矩形袋身、口沿、短柄和细长橙肩带对应 P03 肩侧/机顶橙包；G4 身侧是单一外轮廓，远柄下的暗面没有另一包的独立轮廓。红边白面杯标挺纸袋单独留在窗边。袋形归属成立不等同四脚成立。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "能辨认同款同一叙事道具，并区分两个不同物件。"
+    },
+    {
+      "check_key": "scope_fidelity",
+      "question": "非托特部分是否保住 v015 内容和 BOFT 身份？",
+      "location": "G1–G4",
+      "observation": "2×2 编排，原位人物、角色服装与发型、对话、手势、篮、机器、窗和光线均在视觉上与 v015 保持；BOFT 用于核未央金星、黑高马尾、刘海、暖色眼及脸型，家常长裤装按 v015，不强套制服。未作像素比较。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "没看到修包导致的叙事外溢；不豁免原来的气泡落点。"
+    }
+  ],
+  "outcome": "fail"
+}

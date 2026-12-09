@@ -1,0 +1,160 @@
+{
+  "image_id": "DS20261126-05-P04",
+  "batch_round_id": "READER-20261209-LAUNDRY-P04-R07",
+  "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:COMPOSITE-v015",
+  "round": 2,
+  "image_version": "v017",
+  "image_sha256": "33ace045f3a108fcb2177f6143346c34ba5592baa231bf1b668e283b9030a90b",
+  "opened_image": true,
+  "opened_at": "2026-12-09T13:05:35.086236904Z",
+  "reviewed_at": "2026-12-09T13:06:21.002468352Z",
+  "reviewer": "/root/laundry_r07_v017_immediate",
+  "actual_reader": "/root/laundry_r07_v017_immediate",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/laundry_r07_v017_immediate",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v017-immediate-创建回执.json",
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "story_action": "G1 short-haired friend holds latch at END; sequential unlock not independently visible in still. G2 left-swing open door, she takes clothes while Weiyang waits at right; hand by basket reads as sorting rather than independently proving a full rim wipe. G3 shut door with water over clothes, detergent bottle, finger at quick-wash dial, empty blue-gray basket. G4 friend leans at right, arms folded, cream basket at foot; Weiyang turns to friend with hand pulling away from machine.",
+    "identity_art": "G1 and G2 purple bob, olive hoodie, stable friend. G2–G4 Weiyang has black high ponytail, gold star, bangs and profile cognate with BOFT; casual cardigan/trousers match page comparator, not the BOFT uniform. No obvious hand fusion in G1–G4. In G4 the machine-side arm seems to be her anatomical right, not securely established as the scripted left, and hand is beside the door-height edge rather than beside the upper dial; same as comparator by eye.",
+    "dialogue_lettering": "G1 嘀嘀, END. G2 好了，换你的。快洗吧。 G3 27分钟 and 快洗. G4 all four lines textually match in descending order; left middle pair joined with one tail; friend first tail stops high in empty space; last tail near her head.",
+    "space_continuity": "G1/G3 shared window/towels/paper bag, display to dial layout; G2 door opens left on window-side machine and G4 same window-side front unit shows 27分钟. P03 03:00 leads to END then 27分钟; cream basket in G2 loaded, in G4 at foot but opening looks largely bare, clothing persistence not visually confirmed. P03 orange tote matches G4 color, floppy construction and strap, not red/white cup-marked paper bag.",
+    "material_visual_regression": "No clear new off-scope changes by eye relative to v015: figures, faces, hands, baskets, machine/windows, typesetting and setting align across G1 through G4. This is not a pixel-identity assertion. G4 rear-handle attachment still does not read conclusively."
+  },
+  "challenge_checks": [
+    {
+      "check_key": "rear_handle",
+      "question": "Can both far arch feet be followed into the actual far bag wall?",
+      "location": "G4 full-page pixels x960–1000 y1214–1247",
+      "observation": "Rear arch peaks near (979,1216); its right descending edge reaches rear mouth/wall near (993,1238), visually separate from the shoulder strap as it descends diagonally outside. Its left descending leg converges with/vanishes behind the front arch near (963–968,1227–1234). No independently visible left attachment on the far wall; the mouth line is not an independent root. Foreground strap is not used as substitute. One continuous bag body, not two bags; no definite floating strip, but inner overlap could read as merged handles.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "The required rear-left connection must be inferable from actual visible geometry, not inferred from an arch silhouette.",
+      "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION"
+    },
+    {
+      "check_key": "all_four_roots",
+      "question": "Can each of four short-handle roots be identified separately?",
+      "location": "G4 full-page pixels x930–1000 y1214–1263",
+      "observation": "Near left around (937,1256) near right around (972,1259): both rectangular orange feet on front wall; far right near (993,1238) reads as meeting the back rim; far left around (964,1231) is occluded/merged at crossing, no fourth distinct attachment. The long shoulder strap rises toward (947,1124), independent of those legs.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "Two arches can be counted but four individual roots cannot.",
+      "issue_id": "DOT-1209-LAUNDRY-R07-V017-IMMEDIATE-02"
+    },
+    {
+      "check_key": "dialogue_and_tails",
+      "question": "Text, sequence and head-adjacent tails?",
+      "location": "G1–G4; G4 first tail near (923,925), friend head starts near (911,1040)",
+      "observation": "Exact texts and clear descending order. G2 tail reaches near the speaker hair. G4 left replies share a linked body and reach Weiyang-side head; final bubble reads 也是。 and points near friend's head. G4 first friend tail ends around 110 px above head, in background, although right-side alignment supports ownership. Same issue by eye in v015.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "Opening G4 is deducible but does not satisfy explicit visible-head-adjacent tail.",
+      "issue_id": "DOT-1209-LAUNDRY-R07-V017-IMMEDIATE-03"
+    },
+    {
+      "check_key": "machine_and_turn",
+      "question": "Same window-side machine and END/27 plus ready-to-turn action?",
+      "location": "G1–G4; G4 x490–650 y1170–1315",
+      "observation": "Same washer read is supported by controls, window, towel cluster and door staging; display change and water legible. G4 hand pulls away while face turns. Exact hand side and start-control-adjacent tabletop contact not confirmed; current hand is below the dial.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "Machine and transition intelligible; fine gesture is less exact."
+    },
+    {
+      "check_key": "basket_hands",
+      "question": "Are baskets and hand choreography clear?",
+      "location": "G1–G4",
+      "observation": "G1 latch grip; G2 wet clothing into cream basket and Weiyang waits; G3 empty blue-gray basket and closed washer; G4 cream basket at friend's feet. G4 contents not clearly legible, and G2 entire wipe not provable from one still; these are not visibly new changes versus v015.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "Basket ownership and action read without guessing; material persistence G2 to G4 not demonstrated."
+    },
+    {
+      "check_key": "orange_bag_continuation",
+      "question": "Same soft orange tote, not paper package, extra bag, or flap purse?",
+      "location": "P03 G1/G2, P04 G4 shoulder/body and left top of washer",
+      "observation": "P03 soft orange body, long strap and short handles; G4 matching orange slouchy tote at friend's side with a long strap. Separate cream/red cup-logo paper bag sits left at washer in G4 (also G1/G3), not used as evidence. No second orange bag body.",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "Prop identity reads despite failed far handle anatomy."
+    },
+    {
+      "check_key": "off_scope_comparison",
+      "question": "Any obvious new off-scope regressions versus approved v015?",
+      "location": "G1–G4",
+      "observation": "Visual check matched wardrobe, staging, hands, baskets, windows, controls and letter layout. No obvious new off-scope regression; no pixel invariance claim.",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "Local visual change does not read as broader redesign."
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
+      "location": "G4 full-page pixels x960–1000 y1214–1247",
+      "observation": "Rear arch peaks near (979,1216); its right descending edge reaches rear mouth/wall near (993,1238), visually separate from the shoulder strap as it descends diagonally outside. Its left descending leg converges with/vanishes behind the front arch near (963–968,1227–1234). No independently visible left attachment on the far wall; the mouth line is not an independent root. Foreground strap is not used as substitute. One continuous bag body, not two bags; no definite floating strip, but inner overlap could read as merged handles.",
+      "severity": "blocking",
+      "reader_impact": "The required rear-left connection must be inferable from actual visible geometry, not inferred from an arch silhouette."
+    },
+    {
+      "issue_id": "DOT-1209-LAUNDRY-R07-V017-IMMEDIATE-02",
+      "location": "G4 full-page pixels x930–1000 y1214–1263",
+      "observation": "Near left around (937,1256) near right around (972,1259): both rectangular orange feet on front wall; far right near (993,1238) reads as meeting the back rim; far left around (964,1231) is occluded/merged at crossing, no fourth distinct attachment. The long shoulder strap rises toward (947,1124), independent of those legs.",
+      "severity": "blocking",
+      "reader_impact": "Two arches can be counted but four individual roots cannot."
+    },
+    {
+      "issue_id": "DOT-1209-LAUNDRY-R07-V017-IMMEDIATE-03",
+      "location": "G1–G4; G4 first tail near (923,925), friend head starts near (911,1040)",
+      "observation": "Exact texts and clear descending order. G2 tail reaches near the speaker hair. G4 left replies share a linked body and reach Weiyang-side head; final bubble reads 也是。 and points near friend's head. G4 first friend tail ends around 110 px above head, in background, although right-side alignment supports ownership. Same issue by eye in v015.",
+      "severity": "blocking",
+      "reader_impact": "Opening G4 is deducible but does not satisfy explicit visible-head-adjacent tail."
+    }
+  ],
+  "issue_ids": [
+    "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
+    "DOT-1209-LAUNDRY-R07-V017-IMMEDIATE-02",
+    "DOT-1209-LAUNDRY-R07-V017-IMMEDIATE-03"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v017-immediate-独立绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v017-immediate-raw.json",
+  "review_phase": "immediate",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P04",
+      "version": "v017",
+      "bytes": 2468615,
+      "sha256": "33ace045f3a108fcb2177f6143346c34ba5592baa231bf1b668e283b9030a90b",
+      "git_blob": "46bd064e3484e2dc43129fabb00b2942f8c914d1"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v017-immediate-raw.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION": {
+      "result": "still_present",
+      "location": "G4 full-page pixels x960–1000 y1214–1247",
+      "observation": "Rear arch peaks near (979,1216); its right descending edge reaches rear mouth/wall near (993,1238), visually separate from the shoulder strap as it descends diagonally outside. Its left descending leg converges with/vanishes behind the front arch near (963–968,1227–1234). No independently visible left attachment on the far wall; the mouth line is not an independent root. Foreground strap is not used as substitute. One continuous bag body, not two bags; no definite floating strip, but inner overlap could read as merged handles."
+    }
+  },
+  "release_eligible": false,
+  "repair_candidate_slot": 2
+}
