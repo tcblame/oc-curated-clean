@@ -1,0 +1,58 @@
+{
+  "image_id":"DS20261126-10-P04",
+  "version":"v017",
+  "order":"R49",
+  "stage":"batch_rereview",
+  "reviewer_context":"/root/map_r49_v017_formal",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "kb_hints":"none",
+  "context":"本次仅主动读当前图、批准逐字以及三张批准图参考；未检索父历史、长期记忆、KB、旧报告/意见或模型 prompt。运行时自动注入的上下文未作为证据、未复述。批准旧版只作批准画面连续性参考，不采用旧判定。",
+  "inputs":{
+    "target":"/workspace/shared/dec06review/1209-r49-live/DS20261126-10-P04_v017_模型原图.png",
+    "bytes":2761080,
+    "sha256":"4c60a84d45d98d7654e07ec1c4c63435818df4b9cba4caabd6c15dfc18e76d96",
+    "git_blob":"b473d17119b39a967c25239958469a78640ebd0e",
+    "acceptance":"/workspace/shared/dec06review/1209-ready-two-live/map-p04-acceptance.json",
+    "acceptance_commit":"a6b578fee1f5b9479f52d6eb1d8c7563906dc685",
+    "acceptance_blob":"e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0",
+    "references":["01-BOFT-v002.png","02-P04-v009.png","03-P03-v015.png"],
+    "reference_root":"/workspace/shared/dec06review/1209-sev-after-r41/map-refs"
+  },
+  "read_receipt":{
+    "tool":"tools.view_image via functions.exec",
+    "target_open_count":1,
+    "opened_before_utc":null,
+    "opened_after_utc":"2026-12-09T05:59:14.032Z",
+    "output_serialized_utc":"2026-12-09T05:59:14.033Z",
+    "credential_note":"目标实际 view_image 成功，返回整页图；05:59:14.032Z 是 await 返回后的首个真实 UTC，05:59:14.033Z 是 emit 后 UTC。本次没有在 await 前单独采集时间，不能将返回时间冒充开图前。身份命令结果 chunk 378b1a。"
+  },
+  "independent_checks":[
+    {"category":"分镜构图/读序","result":"WARN","observation":"2×2 左右逐排；G1/G2 重复近正面梯轴但角色动作有区分；G3 前中后场完整；G4 右对白泡顶部比左高约45显示像素，形成读序竞争。"},
+    {"category":"文字/说话人与气泡","result":"FAIL","observation":"十条逐字与批准稿一致（不计换行）；多个尾尖停在头顶或墙/躯干；G3 三个均未到对应嘴旁。"},
+    {"category":"身份/衣装/动作","result":"PASS","observation":"四格星饰、高马尾、刘海和短发紫上衣可辨；未央浅针织开衫与便装长裤保持邻页，非 BOFT 校服裙。阿姨择豆角、未央指上方、阿姨横指、两人对看、朋友握把、姐姐招手可辨。"},
+    {"category":"场景/空间/道具连续性","result":"FAIL","observation":"G1/G2 门框、灰墙、梯、车在叙事上是同处，但普通踏级排除平台等边缘后不吻合；G3/G4 绿棚、玻璃侧门及一大两小成立。"},
+    {"category":"画面完成度/物理可信/可读性","result":"WARN","observation":"整体线面、光线、手/车接触、箱体轮廓可读，未见页码或明显生成乱码；重复强光不应当作独立踏面。G4 最靠右小箱和轮被叶挡一部分但不妨碍延续识别。"}
+  ],
+  "panel_observations":[
+    {"panel":1,"observation":"阿姨在左上门槛，豆角、篮及红袋清晰；未央在下端抬手，短发朋友和车同处三箱在位，未露绿棚。对话上阿姨下未央，末端分别到阿姨脸侧外缘和未央头顶/星饰上方，后者未到嘴旁。右侧阶梯从平台后逐级八级。"},
+    {"panel":2,"observation":"左上阿姨横指离开阶轴，红袋和豆角保留；两人下面短距离互看，仍有同车三箱。读序上左、上右、下；阿姨两尾分别止在头顶上方和脸前墙面，短发尾在头的前上方而非嘴旁。灰梯逐级九级。"},
+    {"panel":3,"observation":"远左可见阶脚，左侧巷地连续通向右侧近景绿雨棚侧门；换到迎接姐姐，朋友两手扶车把，未央旁行，车载大箱在后、两小箱并排靠近车头。三个泡高低清晰，尾尖依次到门框、短发头顶、姐姐胸前，三处都未到嘴旁。"},
+    {"panel":4,"observation":"棚下同一玻璃侧门中景，姐姐招手，短发扶车向门，车仍装箱，未发生卸箱；未央在画面左。左泡尾止于未央头部上方，右泡尾止于接收姐姐左上方头侧；右泡高于左泡，左至右仍可形成正确阅读。"}
+  ],
+  "challenge_checks":[
+    {"question":"G1 最顶平台边及最低巷地若排除，是否仍有恰八独立普通级？","location":"G1 右半阶正面，1024×1536 显示画布 x≈415，y由顶到底","observation":"y≈250 后为通上巷的宽平台前缘，不计；其下第1≈279、第2≈311、第3≈346、第4≈385、第5≈428、第6≈473、第7≈522、第8≈575；各有独立水平踏面及其下连续灰竖面。y≈616 的最后级竖面与巷地交界、阿姨门槛、各棱附近成组的斑点亮纹不计。","result":"PASS","severity":"none","reader_impact":"可单独确认八级。"},
+    {"question":"G2 的第九条是否只是一道棱影或平台？","location":"G2 右半阶正面，1024×1536 显示画布 x≈940，y由顶到底","observation":"排除最上通巷宽平台前缘 y≈277 后，第1≈303、第2≈333、第3≈366、第4≈402、第5≈444、第6≈487、第7≈536、第8≈585、第9≈645。在这条取样纵线上每处都能跟到横向连续的独立水平踏面及以下灰色竖面，最下 y≈645 上有一段可见踏面、下有连续竖面直落到 y≈680 附近的巷地；后一个交界不计；门槛与重复树影棱光也不计。","result":"FAIL","severity":"blocking","reader_impact":"同一梯前格八级、后格九级；不能通过把台阶说成影线来消差。"},
+    {"question":"G3 路线和箱数能否不靠文字辨认？","location":"G3 远左台阶/下巷、右上绿棚/侧门、下中车斗","observation":"远梯到车轮的巷面可连续追踪到绿棚侧门前；一大两小的三组封箱带与箱顶可分辨，两只小箱并排。","result":"PASS","severity":"none","reader_impact":"能直接看出车经过下巷抵达收货点。"},
+    {"question":"G3 三条气泡尾尖能否不猜话意就指到嘴边？","location":"G3 上泡右下尾、中泡下尾、右下泡上尾","observation":"上泡尾尖约 x326/y980，落在门框近姐姐头左上，离姐姐嘴明显；中泡尾尖约 x197/y1049，贴近短发头顶且偏左，嘴在右侧；末泡尾尖约 x416/y1086，落姐姐胸前/夹克，不是其嘴。","result":"FAIL","severity":"blocking","reader_impact":"文本语境大致能辨人，但尾尖物理定位不满足三条指定归属。"},
+    {"question":"G4 不靠原文剧情，第一阅读入口是否唯一？","location":"G4 左上、右上两泡","observation":"左泡在左且可先读，右泡顶部约 y801，左泡顶部约 y846；大右泡抢先入眼。原文两句均在，未把右先读判为唯一。","result":"WARN","severity":"nonblocking","reader_impact":"左先可通，右泡较高造成可能倒读。"}
+  ],
+  "issues":[
+    {"id":"R49-v017-STAIRS","severity":"blocking","panels":[1,2],"description":"排除平台和巷地后 G1 8、G2 9，不是同一梯各恰八普通踏级。"},
+    {"id":"R49-v017-G3-TAILS","severity":"blocking","panels":[3],"description":"三个指定尾尖均不实际到嘴旁，分别落门框、短发头顶、姐姐胸前。"},
+    {"id":"R49-v017-OTHER-TAILS","severity":"blocking","panels":[1,2,4],"description":"至少 G1 第二条明确止于星饰/头顶，G2 和 G4 另有离嘴末端，不以文字自动补足。"},
+    {"id":"R49-v017-G4-ORDER","severity":"nonblocking","panels":[4],"description":"右泡较高且更大，左先能读但导视不稳。"}
+  ],
+  "outcome":"FAIL",
+  "same_version_pass_credit":0
+}
