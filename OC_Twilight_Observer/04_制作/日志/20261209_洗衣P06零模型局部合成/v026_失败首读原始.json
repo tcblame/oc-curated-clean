@@ -1,0 +1,27 @@
+{
+  "context_id": "/root/laundry_p06_v026_composite_confirm_one",
+  "utc_before": "2026-12-09T05:02:35.194Z",
+  "utc_after": "2026-12-09T05:02:35.452Z",
+  "target": {"bytes": 2375859, "sha256": "8ee496568738b5aa78d0150dbbabf3b303c46a0644c562ddb08f738c054787c4", "git_blob": "e3955fe8aa76478e26c152484e7bd56d0b4aeb15", "dimensions": [1024,1536], "view_bounds_xy_inclusive": [0,0,1023,1535]},
+  "coordinate_convention": "0-based x,y inclusive",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "kb_hints": "none",
+  "automatic_context_injection_visible": true,
+  "automatic_context_injection_used": false,
+  "checked_categories": ["人物身份与衣鞋", "动作与物件", "对白逐字与气泡读序", "场景机位与跨格连续性", "画面完整性与授权像素范围"],
+  "observations": [
+    "G1 [5,4,508,765]：紫短发朋友指向窗下机器，未央摆手、贴近蓝灰篮；先读朋友两泡「看洗衣机啊。」「万一有人想动你的桶呢。」，后读星饰未央「快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。」；机显26:42。",
+    "G2 [517,4,1018,765]：上方插格取橘，主画面朋友一手把橘搁在未央膝上、一手提奶白篮，视线清楚；朋友泡「留着这个。这个最甜。」。",
+    "G3 [5,773,508,1531]：门口背影短发朋友提奶白篮，周韵粉外套、灰蓝裤、深色鞋，举橘近口；星饰未央托橘。周韵「你朋友真好。」先于未央「还行吧。」。后景一双鞋灰浅、低帮、浅色鞋面和鞋底，符合P04灰帆布的大体色型，尺幅不足以核面料纹理；局部放大有偏深旧轮廓/残色，尤见画面右鞋外侧鞋口小块及鞋底边；原尺寸未见明显矩形底色或地板贴片。",
+    "G4 [517,773,1018,1531]：无对白，未央坐着捧橘看近景滚筒；窗、座椅和圆凳及左显屏/快洗/右旋钮、门把与G1对应，数字26:18，和G1显示顺行，亦吻合P04窗下启动机的摆位。",
+    "与v022解码RGB逐像素比较，变动681点，外包矩形x60–93/y1190–1221，按八邻域为1个连通分量；授权矩形内676点，外5点。G1/G2/G4以及G3前景鞋、人物衣装动作、橘子、六句气泡、门窗和主要地面在差分区域外完全不动。核验参考P04及供鞋v025；没有用其他审核。",
+    "交付验收JSON仍保留较早的G3不调整字段；本轮按派单中明确给出的两鞋面局部授权及硬坐标判定，未将该旧字段扩大为其他修改权限。"
+  ],
+  "issues": [
+    {"severity": "blocking", "panel": "G3", "coordinates_xy_inclusive": [83,1190,87,1190], "detail": "授权要求 y>=1191；y1190 的 x83–87 五点均与 v022 不同，位于右侧后景鞋口顶缘/袜鞋交界，不满足区域外零差分。"},
+    {"severity": "minor", "panel": "G3", "coordinates_xy_inclusive": [60,1191,93,1221], "detail": "拉大后鞋口、右鞋外侧有偏深旧轮廓/残色；全尺寸能读为灰浅低帮鞋，未单独据此作阻断。"}
+  ],
+  "outcome": "FAIL"
+}
