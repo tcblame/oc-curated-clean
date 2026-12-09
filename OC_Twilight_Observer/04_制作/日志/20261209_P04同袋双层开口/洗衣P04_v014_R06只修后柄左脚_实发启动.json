@@ -1,0 +1,116 @@
+{
+  "event": {
+    "task_id": "DS20261126-05",
+    "target_id": "DS20261126-05-P04",
+    "budget_id": "DS20261126-05-P04",
+    "attempt": 14,
+    "target_kind": "base_page",
+    "route": "MODEL_FULL_PAGE",
+    "image_version": "v014",
+    "tool": "OpenAI built-in imagegen",
+    "prompt_use": "repair",
+    "execution": "batch_review_repair",
+    "policy_version": "reader-impact-v1",
+    "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_R06只修后柄左脚_完整提示词_未发.txt",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_R06只修后柄左脚_完整提示词_未发.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_R06只修后柄左脚_完整提示词_未发.txt",
+    "prompt_sha256": "b21b5aacd0a64ad08d5ab65dc8d3b0a019abd6e50c050a6c8ad1e8c3116224e1",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "60cec81aed989be5a1d9979cd239a8e6f90b4b91",
+        "role": "identity-reference",
+        "purpose": "未央身份、脸、马尾和星饰",
+        "do_not_inherit": "三视图版式、服装、白底",
+        "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+        "bytes": 4869780
+      },
+      {
+        "index": 2,
+        "path": "DS20261126-05-P04_v013_模型原图.png",
+        "git_blob": "9cee057cbdde921fdbf9db9297eb2f3773406735",
+        "role": "edit-target",
+        "purpose": "R05 v013唯一底；只让G4现有远柄左脚可追；保其它画面。",
+        "do_not_inherit": "不承接后柄左脚被近柄和袋口叠住的问题。",
+        "sha256": "afdefddaac8099452f9fedef4e3f1ef224af2e01f5e1ce5efdaa914c47baeae7",
+        "bytes": 2557487
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P03_v010_阅读审核.png",
+        "git_blob": "746fc2dae9590bceb6656936544b71e78f158c04",
+        "source_commit": "60cec81aed989be5a1d9979cd239a8e6f90b4b91",
+        "role": "prop-reference",
+        "purpose": "只比同一软橙果袋的完整外形、双短柄、长带；不继承P03机顶位置、机位、人物、文字或动作。",
+        "do_not_inherit": "邻页格局、动作、机位、对白和背景",
+        "sha256": "52ef1a419ff5a7ab0d159c06468b77cbfaa9a6040038c7ef3d03bbf13b9e1147",
+        "bytes": 2595780
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_当前保守审核绑定.json",
+    "review_batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:20261209-TWO-HANDLE-DEPTH",
+    "batch_round_id": "READER-20261209-LAUNDRY-P04-R06",
+    "review_round": 2,
+    "dependencies_repairing": [],
+    "scope_note": "只解开G4原袋远柄左脚叠合，保留前柄及原手势，不动G1与P05。",
+    "prompt_change": {
+      "input_version": "v013",
+      "input_sha256": "afdefddaac8099452f9fedef4e3f1ef224af2e01f5e1ce5efdaa914c47baeae7",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_R05同袋双层开口_完整提示词_未发.txt",
+      "previous_prompt_sha256": "19f511adae1968f99752218679f38baabdd688c878d8347a82949f6ce8523955",
+      "edits": [
+        {
+          "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE",
+          "before": "只在同一个包口内换双柄的前后层次",
+          "after": "只在远柄现有左脚与近柄重叠的一小块开出独立落脚",
+          "reason": "两个短拱与长带可分，后柄左脚压到近柄及袋口，依然不能独立定位四个连接脚。弯肘和奶白篮保留。",
+          "changed_approach": "不旋转/重画整袋，保留两短拱，只有一个脚移向自己的远袋壁，留可逐条确认的空隙。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261209-LAUNDRY-P04",
+    "state": "started",
+    "started_at": "2026-12-09T05:19:07.338Z",
+    "preflight_job": "1209-laundry-p04-r06-preflight-01",
+    "preflight_commit": "0e46a4ae2a76c47a27ae5e61bdbada7c842e6e40"
+  },
+  "tool": "image_gen.imagegen",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "60cec81aed989be5a1d9979cd239a8e6f90b4b91",
+      "role": "identity-reference",
+      "purpose": "未央身份、脸、马尾和星饰",
+      "do_not_inherit": "三视图版式、服装、白底",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "bytes": 4869780
+    },
+    {
+      "index": 2,
+      "path": "DS20261126-05-P04_v013_模型原图.png",
+      "git_blob": "9cee057cbdde921fdbf9db9297eb2f3773406735",
+      "role": "edit-target",
+      "purpose": "R05 v013唯一底；只让G4现有远柄左脚可追；保其它画面。",
+      "do_not_inherit": "不承接后柄左脚被近柄和袋口叠住的问题。",
+      "sha256": "afdefddaac8099452f9fedef4e3f1ef224af2e01f5e1ce5efdaa914c47baeae7",
+      "bytes": 2557487
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P03_v010_阅读审核.png",
+      "git_blob": "746fc2dae9590bceb6656936544b71e78f158c04",
+      "source_commit": "60cec81aed989be5a1d9979cd239a8e6f90b4b91",
+      "role": "prop-reference",
+      "purpose": "只比同一软橙果袋的完整外形、双短柄、长带；不继承P03机顶位置、机位、人物、文字或动作。",
+      "do_not_inherit": "邻页格局、动作、机位、对白和背景",
+      "sha256": "52ef1a419ff5a7ab0d159c06468b77cbfaa9a6040038c7ef3d03bbf13b9e1147",
+      "bytes": 2595780
+    }
+  ],
+  "full_prompt_record": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_R06只修后柄左脚_完整提示词_未发.txt"
+}
