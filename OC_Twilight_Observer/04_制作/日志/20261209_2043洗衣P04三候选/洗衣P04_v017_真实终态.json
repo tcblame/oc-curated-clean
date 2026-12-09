@@ -1,0 +1,101 @@
+{
+  "result": {
+    "task_id": "DS20261126-05",
+    "target_id": "DS20261126-05-P04",
+    "budget_id": "DS20261126-05-P04",
+    "attempt": 16,
+    "target_kind": "base_page",
+    "route": "MODEL_FULL_PAGE",
+    "image_version": "v017",
+    "tool": "OpenAI built-in imagegen",
+    "prompt_use": "repair",
+    "execution": "batch_review_repair",
+    "policy_version": "reader-impact-v1",
+    "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v013_R05同袋双层开口_完整提示词_未发.txt#git-blob:9030a449e1ec53683207ffc7fbb8e18ba7517c01",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_R07_槽2_完整拟发_未发.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_R07_槽2_完整拟发_未发.txt",
+    "prompt_sha256": "cd259d588ae8297d20a1454edfd90281606a415731b5c881eacac3526a2ef319",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "60cec81aed989be5a1d9979cd239a8e6f90b4b91",
+        "role": "identity-reference",
+        "purpose": "未央身份、脸、马尾和星饰",
+        "do_not_inherit": "三视图版式、服装、白底",
+        "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+        "bytes": 4869780
+      },
+      {
+        "index": 2,
+        "path": "DS20261126-05-P04_v015_合成原图.png",
+        "git_blob": "a5ba0e3099e575eae0360883baa8f5e1166dafa8",
+        "role": "edit-target",
+        "purpose": "R07 冻结 v015 原件，仅处理 G4 同一托特双短提手连接",
+        "do_not_inherit": "不继承原后柄左脚与近柄及袋沿相叠的部分",
+        "sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
+        "bytes": 2341734
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P03_v010_阅读审核.png",
+        "git_blob": "746fc2dae9590bceb6656936544b71e78f158c04",
+        "source_commit": "60cec81aed989be5a1d9979cd239a8e6f90b4b91",
+        "role": "prop-reference",
+        "purpose": "只比同一软橙果袋的完整外形、双短柄、长带；不继承P03机顶位置、机位、人物、文字或动作。",
+        "do_not_inherit": "邻页格局、动作、机位、对白和背景",
+        "sha256": "52ef1a419ff5a7ab0d159c06468b77cbfaa9a6040038c7ef3d03bbf13b9e1147",
+        "bytes": 2595780
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/v015_R07_正式槽1_审核绑定.json",
+    "review_batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:COMPOSITE-v015",
+    "batch_round_id": "READER-20261209-LAUNDRY-P04-R07",
+    "review_round": 1,
+    "dependencies_repairing": [],
+    "scope_note": "只动 G4 同一橙袋短提手。当前输入 v015 是零模型合成；前一个实际模型全文来自 v014，不能冒充 v015 有模型终态。",
+    "prompt_change": {
+      "input_version": "v015",
+      "input_sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_P04同袋双层开口/洗衣P04_v014_R06只修后柄左脚_完整提示词_未发.txt",
+      "previous_prompt_sha256": "b21b5aacd0a64ad08d5ab65dc8d3b0a019abd6e50c050a6c8ad1e8c3116224e1",
+      "edits": [
+        {
+          "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
+          "before": "只在远柄现有左脚与近柄重叠的一小块开出独立落脚",
+          "after": "G4 采取布料缝脚：保持两枚短柄总体位置和开口轮廓，用原袋已有缝线语言把后柄左末端做成短的扁布脚，软布贴伏在深一阶的远袋壁上，接缝在布脚末端可辨，不能画扣具或标签",
+          "changed_approach": "用独立扁布脚和实际接缝表示落脚",
+          "reason": "全页可见双拱；局部放大见后拱左侧被近柄遮住，遮挡右下显出一枚黄橙斜端，能和水平袋口线分开，但下端止于紧靠袋口的亮橙横沿一带；未能明确辨认下端是压接到后袋片表面还是一截贴着边沿的短尖。不能确认悬空，也不能确认独立落脚。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261209-LAUNDRY-P04",
+    "repair_candidate_slot": 2,
+    "started_at": "2026-12-09T13:00:15.624Z",
+    "state": "completed",
+    "preflight_job": "dec09-1253-zz-laundry-r07-slot2-preflight-01",
+    "preflight_commit": "cf88f3ae5a61b6b8a5ecdeead88dc85cdf63dbeb",
+    "completed_at": "2026-12-09T13:01:01.330Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_v017_真实终态.json",
+    "output_path_or_error": "DS20261126-05-P04_v017_模型原图.png",
+    "output_git_present": false,
+    "bytes": 2468615,
+    "sha256": "33ace045f3a108fcb2177f6143346c34ba5592baa231bf1b668e283b9030a90b",
+    "git_blob": "46bd064e3484e2dc43129fabb00b2942f8c914d1",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native_output_name": "exec-e18d16cf-b212-4526-8954-7b836f2fefc8.png"
+  },
+  "source_result": {
+    "started_at": "2026-12-09T13:00:15.624Z",
+    "returned_at": "2026-12-09T13:01:01.330Z",
+    "returned_hint": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-e18d16cf-b212-4526-8954-7b836f2fefc8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "returned_image_url": true,
+    "error": null
+  },
+  "release_eligible": false
+}
