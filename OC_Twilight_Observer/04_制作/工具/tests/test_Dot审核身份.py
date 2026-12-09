@@ -96,6 +96,36 @@ class ReviewIdentityTests(unittest.TestCase):
         updated = {**self.image, "dot_reviews": [{**self.raw, "new_context_note": "supplement"}]}
         verify_new_reviews(self.root, {"images": [prior]}, {"images": [updated]})
 
+    def test_private_main_round_requires_a_new_formal_read_of_the_actual_output(self):
+        self.image["review_batch"] = {}
+        self.raw.update(image_version="v018", review_phase="batch_rereview")
+        self.raw["input_manifest"]["target"]["version"] = "v018"
+        original = {"image_id": "page", "round_id": "r11", "batch_id": "batch", "repair_round": 5, "version": "v018",
+                    "sha256": self.raw["image_sha256"]}
+        self.save("old.json", self.raw)
+        before = {"images": [self.image]}
+
+        def verify(row, *, prior=before):
+            after = {"images": [{**self.image, "dot_reviews": [row]}]}
+            verify_new_reviews(self.root, prior, after, private_batch_originals=[original])
+
+        verify(self.raw)
+        for row in ({**self.raw, "review_phase": "immediate"}, {**self.raw, "batch_round_id": "other"}):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "缺少新增正式实读"):
+                verify(row)
+        for row in ({**self.raw, "batch_id": "other"}, {**self.raw, "round": 7}):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "唯一同版正式实读"):
+                verify(row)
+        prior = {"images": [{**self.image, "dot_reviews": [self.raw]}]}
+        with self.assertRaisesRegex(ValueError, "缺少新增正式实读"):
+            verify(self.raw, prior=prior)
+        misleading = deepcopy(self.raw)
+        misleading["input_manifest"]["target"]["git_blob"] = "0" * 40
+        self.save("old.json", misleading)
+        with self.assertRaisesRegex(ValueError, "实读目标"):
+            verify(misleading)
+        verify_new_reviews(self.root, before, {"images": [{**self.image, "dot_reviews": [misleading]}]})
+
     def repair_issue_fixture(self):
         self.image["dot_repairs"][0]["addressed_issue_ids"] = ["old-landing", "old-light"]
         self.raw.update(image_version="v018", review_phase="batch_rereview", issue_ids=["current-landing"],

@@ -105,6 +105,8 @@ python3 OC_Twilight_Observer/04_制作/工具/Dot准备清单回写.py \
 
 同一工单封账需要同时核验两张原件时，使用 `private_originals` 数组。数组允许一至两项，每项填写与单图相同的五个字段。不同项使用不同图位和附件 ID，工单相同。一个请求只用其中一种字段。执行器逐件验真，全部通过后才运行审核身份和正式封账门禁。有任一原件取件或验证失败时，整个请求失败。多图回执的 `private_originals` 按请求顺序列出各图身份，单图仍沿用 `private_original` 回执。
 
+全批轮次封账用 `apply_manifest` 顶层的 `round_id` 和 `private_originals` 数组。每项填 `image_id`、`version`、`release_id`、`asset_id`。附件只能对应当前未封账全批轮次的已冻结、未阻塞成员，并须与该轮该图位的修后终态相符。清单补丁关闭同一轮，每件原件须有新增的同版正式复审绑定，记录实际读图目标的版本、字节数、SHA-256、Git blob 及一次完整读取。执行器校验读图身份后照常执行全批 `batch submit`。回执中的每项原件身份以 `round_id` 标明范围。
+
 ## 正式图片与画廊的候选发布
 
 Dot 先将模型原图以工作稿身份归档，将待发布的索引、画廊、README 和逐篇收录 JSON 存在 `Dot执行请求/候选/<job_id>/`，保持当前正式目录不变。创建 `operation: "publish"` 的小请求，声明 `stories` 与 `files`。每个 files 项为 `{ "source": "已归档源路径", "target": "正式目标路径", "source_blob": "源文件40位Git blob" }`；其他顶层字段仍是 schema_version、job_id、base_commit、checks。

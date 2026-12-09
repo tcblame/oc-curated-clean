@@ -161,8 +161,10 @@ def bind_review(root, image, review, evidence, recovered_from=None, *, manifest=
     return result
 
 
-def verify_new_reviews(root, before, after):
+def verify_new_reviews(root, before, after, *, private_batch_originals=()):
     previous = {image["image_id"]: image for image in before["images"]}
+    private_batch = {item["image_id"]: item for item in private_batch_originals}
+    bound_private = set()
     for image in after["images"]:
         iid = image["image_id"]
         in_order = (image.get("review_batch") or {}).get("work_order_id")
@@ -171,14 +173,25 @@ def verify_new_reviews(root, before, after):
         prior = previous.get(iid, {}).get("dot_reviews", [])
         for row in image.get("dot_reviews", [])[len(prior):]:
             reopening = row.get("review_phase") == "deferred_replacement"
+            original = private_batch.get(iid)
+            batch_formal = (original is not None and row.get("batch_round_id") == original["round_id"]
+                            and row.get("review_phase") == "batch_rereview")
+            if batch_formal:
+                require(iid not in bound_private and
+                        (row.get("batch_id"), row.get("round"), row.get("image_version"), row.get("image_sha256"))
+                        == (original["batch_id"], original["repair_round"] + 1, original["version"], original["sha256"]),
+                        f"{iid}: 全批私有原件须对应唯一同版正式实读")
             if member.get("fresh_review_required") is True and (row.get("batch_id"), row.get("round")) == (
                     member.get("batch_id"), member.get("round")):
                 require(reopening, f"{iid}: 冻结的重开审核槽须明确登记新完整正式实读")
-            if not in_order and not reopening:
+            if not in_order and not reopening and not batch_formal:
                 continue
             fix = preceding_repair(image, row)
-            require(fix is not None or row.get("review_phase") != "immediate",
-                    f"{iid}: 即时实读未绑定同轮实际像素返修")
+            if batch_formal:
+                require(fix is not None, f"{iid}: 全批正式实读未绑定同轮实际像素返修")
+            else:
+                require(fix is not None or row.get("review_phase") != "immediate",
+                        f"{iid}: 即时实读未绑定同轮实际像素返修")
             if fix is None and not reopening:
                 continue
             evidence = row["evidence"]
@@ -190,10 +203,14 @@ def verify_new_reviews(root, before, after):
             require(all(row.get(key) == review[key] for key in ("image_version", "image_sha256", "outcome"))
                     and all(key in review and review[key] == value for key, value in row.items()),
                     f"{iid}: 清单兼容审核记录与审核证据不符")
+            if batch_formal:
+                bound_private.add(iid)
             if reopening:
                 stage = WorkOrderReadStage(False, review_time(wave.get("opened_at")), fresh_required=True)
                 errors = fresh_work_order_read_errors(image, row, stage, root)
                 require(not errors, f"{iid}: {'；'.join(errors)}")
+    require(bound_private == private_batch.keys(),
+            f"全批私有原件缺少新增正式实读：{', '.join(sorted(private_batch.keys() - bound_private))}")
 
 
 def main():

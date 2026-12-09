@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+from copy import deepcopy
 import sys
 import tempfile
 import types
@@ -33,8 +34,8 @@ class PrivateOriginalsTest(unittest.TestCase):
         self.work = self.root / "detached"
         self.git("init", "-q")
         source = "OC_Twilight_Observer/02_故事/test/故事.txt"
-        ledger = (self.main / source).with_name("原生调用事实.jsonl")
-        ledger.parent.mkdir(parents=True)
+        self.ledger = (self.main / source).with_name("原生调用事实.jsonl")
+        self.ledger.parent.mkdir(parents=True)
         self.order = "reader-test"
         self.required = [{"gate": "batch", "step": "submit", "work_order": self.order}]
         self.items = [
@@ -56,7 +57,7 @@ class PrivateOriginalsTest(unittest.TestCase):
                 sha256=hashlib.sha256(raw).hexdigest(),
                 git_blob=self.git("hash-object", "--stdin", data=raw).decode().strip(),
             )
-        ledger.write_text("\n".join(map(json.dumps, self.terminals.values())), encoding="utf-8")
+        self.ledger.write_text("\n".join(map(json.dumps, self.terminals.values())), encoding="utf-8")
         self.git("add", ".")
         self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture")
         self.tip = self.git("rev-parse", "HEAD").decode().strip()
@@ -155,3 +156,88 @@ class PrivateOriginalsTest(unittest.TestCase):
             with self.subTest(operation=operation), self.assertRaisesRegex(ValueError, "仅供清单封账"):
                 executor.check_private_original_operation({"private_originals": self.items}, operation)
         executor.check_private_original_operation({"private_originals": self.items}, "apply_manifest")
+
+    def prepare_batch(self, terminal_overrides=None):
+        round_id = "TEST-W23"
+        self.required = [{"gate": "batch", "step": "submit"}]
+        self.items = [{key: value for key, value in row.items() if key != "work_order"} for row in self.items]
+        wave = {"round_id": round_id, "opened_at": "opened", "blocked": {},
+                "members": {row["image_id"]: {"batch_id": row["image_id"] + "-B1", "round": 1,
+                                              "image_version": "v001"} for row in self.items}}
+        workflow = {"cycle_id": "TEST", "rounds": [wave]}
+        self.manifest["schedule"] = {"dot": {"batch_workflow": workflow}}
+        self.closed = deepcopy(self.manifest)
+        self.closed["schedule"]["dot"]["batch_workflow"]["rounds"][-1]["closed_at"] = "closed"
+        for asset_id, terminal in self.terminals.items():
+            terminal.pop("work_order_id")
+            terminal.update(batch_round_id=round_id, review_batch_id=terminal["target_id"] + "-B1",
+                            review_round=1, prompt_use="repair")
+            terminal.update((terminal_overrides or {}).get(asset_id, {}))
+        self.ledger.write_text("\n".join(map(json.dumps, self.terminals.values())), encoding="utf-8")
+        self.git("add", ".")
+        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "batch ledger")
+        self.tip = self.git("rev-parse", "HEAD").decode().strip()
+        return wave
+
+    def test_batch_materializes_both_frozen_members_without_staging(self):
+        expected = self.prepare_batch()
+        scope = executor.protect_manifest_history(
+            {**self.manifest, "issues": []}, {**self.closed, "issues": []},
+        )
+        self.assertEqual(scope, self.required)
+        wave = executor.private_original_wave(self.manifest, self.closed, "TEST-W23", scope)
+        self.assertEqual(wave, expected)
+        result = executor.materialize_private_originals(
+            self.work, self.tip, self.items, self.manifest, scope, False, wave=wave,
+        )
+        self.assertEqual([(row["image_id"], row["round_id"]) for row in result],
+                         [(row["image_id"], "TEST-W23") for row in self.items])
+        self.assertTrue(all("work_order" not in row for row in result))
+        self.assertEqual(executor.git(self.work, "diff", "--cached", "--name-only"), b"")
+        for item in self.items:
+            name = self.destination_name(item)
+            self.assertEqual((self.work / name).read_bytes(), self.raw[item["asset_id"]])
+            self.assertEqual(executor.git(self.work, "ls-files", "--", name), b"")
+
+    def test_batch_requires_its_real_close_and_unscoped_submit(self):
+        self.prepare_batch()
+        for candidate, round_id, required in (
+            (self.manifest, "TEST-W23", self.required),
+            (self.closed, "TEST-W22", self.required),
+            (self.closed, "TEST-W23", [{**self.required[0], "work_order": self.order}]),
+        ):
+            with self.subTest(round_id=round_id, required=required), self.assertRaisesRegex(ValueError, "关闭"):
+                executor.private_original_wave(self.manifest, candidate, round_id, required)
+        self.remote.assert_not_called()
+
+    def test_batch_rejects_foreign_blocked_and_work_order_entries(self):
+        wave = self.prepare_batch()
+        wave["blocked"][self.items[1]["image_id"]] = {"reason": "blocked"}
+        for extra, message in (
+            ({"image_id": "other"}, "未阻塞成员"), ({}, "未阻塞成员"),
+            ({"work_order": "other"}, "字段不合规"),
+        ):
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, message):
+                executor.materialize_private_originals(
+                    self.work, self.tip, [self.items[0], {**self.items[1], **extra}],
+                    self.manifest, self.required, False, wave=wave,
+                )
+        self.remote.assert_not_called()
+
+    def test_batch_rejects_terminal_bound_to_another_round(self):
+        wave = self.prepare_batch({21: {"batch_round_id": "TEST-W22"}})
+        with self.assertRaisesRegex(ValueError, "全批轮次修后终态"):
+            executor.materialize_private_originals(
+                self.work, self.tip, self.items, self.manifest, self.required, False, wave=wave,
+            )
+        self.assertFalse((self.work / self.destination_name(self.items[1])).exists())
+        self.assertEqual(executor.git(self.work, "diff", "--cached", "--name-only"), b"")
+
+    def test_batch_scope_requires_array(self):
+        with self.assertRaisesRegex(ValueError, "须提供 private_originals"):
+            executor.check_private_original_operation(
+                {"round_id": "TEST-W23", "private_original": self.items[0]}, "apply_manifest",
+            )
+        executor.check_private_original_operation(
+            {"round_id": "TEST-W23", "private_originals": self.items}, "apply_manifest",
+        )

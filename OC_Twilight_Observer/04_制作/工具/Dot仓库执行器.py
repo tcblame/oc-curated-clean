@@ -482,20 +482,42 @@ def download_private_original(release_id, asset_id, filename, size):
     return github_release_response(repo, f"assets/{asset_id}", "application/octet-stream")
 
 
-def private_original_descriptor(raw_input, required):
-    check_fields(raw_input, ("image_id", "version", "work_order", "release_id", "asset_id"))
-    image_id, version, order = (raw_input[key] for key in ("image_id", "version", "work_order"))
+def private_original_descriptor(raw_input, required, wave=None):
+    fields = ("image_id", "version", "release_id", "asset_id")
+    check_fields(raw_input, fields if wave is not None else (*fields, "work_order"))
+    image_id, version = raw_input["image_id"], raw_input["version"]
+    order = raw_input.get("work_order")
     release_id, asset_id = (raw_input[key] for key in ("release_id", "asset_id"))
-    require(matches(image_id, ID) and matches(version, r"v[0-9]{3,6}") and matches(order, ID)
+    require(matches(image_id, ID) and matches(version, r"v[0-9]{3,6}")
             and all(type(value) is int and 0 < value < 2**63 for value in (release_id, asset_id)),
             "封账附件的图位、版本、工单或 GitHub ID 不合规")
-    require({"gate": "batch", "step": "submit", "work_order": order} in required,
-            "封账附件只能用于该工单的正式封账")
+    if wave is None:
+        require(matches(order, ID), "封账附件的图位、版本、工单或 GitHub ID 不合规")
+        require({"gate": "batch", "step": "submit", "work_order": order} in required,
+                "封账附件只能用于该工单的正式封账")
+    else:
+        member = wave["members"].get(image_id)
+        require(member is not None and image_id not in (wave.get("blocked") or {})
+                and version != member.get("image_version"), "封账附件必须是该全批轮次未阻塞成员的修后版本")
     return image_id, version, order, release_id, asset_id
 
 
-def materialize_private_original(work, tip, raw_input, manifest, required, local):
-    image_id, version, order, release_id, asset_id = private_original_descriptor(raw_input, required)
+def private_original_wave(previous, candidate, round_id, required):
+    before = previous["schedule"]["dot"]["batch_workflow"]
+    after = candidate["schedule"]["dot"]["batch_workflow"]
+    prior_rounds, new_rounds = before["rounds"], after["rounds"]
+    require({"gate": "batch", "step": "submit"} in required and before["cycle_id"] == after["cycle_id"]
+            and prior_rounds and len(prior_rounds) == len(new_rounds),
+            "私有原件只能用于本次正式关闭当前全批轮次")
+    wave, closed = prior_rounds[-1], new_rounds[-1]
+    require(wave["round_id"] == closed["round_id"] == round_id and not wave.get("closed_at")
+            and closed.get("closed_at") and wave["members"] == closed["members"],
+            "私有原件只能用于本次正式关闭同一个已冻结全批轮次")
+    return wave
+
+
+def materialize_private_original(work, tip, raw_input, manifest, required, local, *, wave=None):
+    image_id, version, order, release_id, asset_id = private_original_descriptor(raw_input, required, wave)
     image = rows_by_id(manifest["images"], "image_id").get(image_id)
     require(image is not None, "封账附件图位不在生产清单")
     story = rows_by_id(manifest["stories"], "story_id").get(image["story_id"])
@@ -509,8 +531,13 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
     entries = (json.loads(line) for line in bounded_blob(work, blob, 32 * 1024 * 1024).splitlines() if line.strip())
     completed = [entry for entry in entries if entry.get("state") == "completed"
                  and (entry.get("target_id"), entry.get("image_version"), entry.get("work_order_id"))
-                 == (image_id, version, order)]
-    require(len(completed) == 1, "需要唯一、已经完成的该版本工单终态")
+                 == (image_id, version, order)
+                 and (wave is None or (
+                     (entry.get("batch_round_id"), entry.get("review_batch_id"), entry.get("review_round"),
+                      entry.get("prompt_use")) == (wave["round_id"], wave["members"][image_id]["batch_id"],
+                                                   wave["members"][image_id]["round"], "repair")))]
+    require(len(completed) == 1, "需要唯一、已经完成的该版本工单终态" if wave is None
+            else "需要唯一、已经完成的该全批轮次修后终态")
     terminal = completed[0]
     filename = f"{image_id}_{version}_模型原图.png"
     size, sha, git_blob = (terminal.get(key) for key in ("bytes", "sha256", "git_blob"))
@@ -533,26 +560,31 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
             "私有原件的字节数、SHA-256 或 Git blob 与真实终态不符")
     with destination.open("xb") as output:
         output.write(raw)
-    return {"image_id": image_id, "version": version, "work_order": order, "bytes": size,
-            "sha256": sha, "git_blob": git_blob}
+    scope = ({"work_order": order} if wave is None else
+             {"round_id": wave["round_id"], "batch_id": wave["members"][image_id]["batch_id"],
+              "repair_round": wave["members"][image_id]["round"]})
+    return {"image_id": image_id, "version": version, **scope, "bytes": size, "sha256": sha, "git_blob": git_blob}
 
 
 def check_private_original_operation(spec, operation):
     fields = {"private_original", "private_originals"} & spec.keys()
     require(len(fields) <= 1, "私有原件单项与数组不能并用")
     require(not fields or operation == "apply_manifest", "私有原件仅供清单封账回写")
+    if operation == "apply_manifest" and "round_id" in spec:
+        require(fields == {"private_originals"} and matches(spec["round_id"], ID),
+                "全批私有原件须提供 private_originals 数组与有效 round_id")
 
 
-def materialize_private_originals(work, tip, inputs, manifest, required, local):
+def materialize_private_originals(work, tip, inputs, manifest, required, local, *, wave=None):
     require(isinstance(inputs, list) and 1 <= len(inputs) <= 2,
             "私有原件数组须有一至两项")
-    descriptors = [private_original_descriptor(item, required) for item in inputs]
-    require(len({item[2] for item in descriptors}) == 1, "私有原件必须属于同一工单")
+    descriptors = [private_original_descriptor(item, required, wave) for item in inputs]
+    require(wave is not None or len({item[2] for item in descriptors}) == 1, "私有原件必须属于同一工单")
     require(len({item[0].casefold() for item in descriptors}) == len(descriptors), "私有原件图位重复")
     require(len({item[4] for item in descriptors}) == len(descriptors), "私有原件附件重复")
     # The inherited materializer derives each root-level destination from the
     # validated image ID and version. It also rejects existing/tracked paths.
-    return [materialize_private_original(work, tip, item, manifest, required, local)
+    return [materialize_private_original(work, tip, item, manifest, required, local, wave=wave)
             for item in inputs]
 
 
@@ -597,6 +629,8 @@ def job(root, tip, jid, file, local):
         planning = op in ("batch_preflight", "work_queue")
         scoped = op == "batch_preflight" or (op == "work_queue" and bool({"work_order", "round_id"} & spec.keys()))
         scope_fields = {"work_order", "round_id"} if scoped else set()
+        if op == "apply_manifest" and "round_id" in spec:
+            scope_fields.add("round_id")
         if op == "batch_preflight":
             scope_fields.add("pages")
         require(spec.keys() & {"work_order", "round_id", "pages"} == scope_fields, "操作与工单范围字段不符")
@@ -623,6 +657,7 @@ def job(root, tip, jid, file, local):
                 receipt["status"] = "passed"
                 return receipt
             required = []
+            wave = None
             if has_patch:
                 patch_manifest(work, tip, base, source, jid, spec["patch"])
                 run_checks(work, tip, tip, [{"gate": "structure"}], receipt["checks"], local)
@@ -635,11 +670,17 @@ def job(root, tip, jid, file, local):
                         work, tip, spec["private_original"], previous, required, local,
                     )
                 elif "private_originals" in spec:
+                    wave = (private_original_wave(previous, candidate, spec["round_id"], required)
+                            if "round_id" in spec else None)
                     receipt["private_originals"] = materialize_private_originals(
-                        work, tip, spec["private_originals"], previous, required, local,
+                        work, tip, spec["private_originals"], previous, required, local, wave=wave,
                     )
                 from Dot审核身份 import verify_new_reviews
-                verify_new_reviews(work, previous, candidate)
+                if wave is None:
+                    verify_new_reviews(work, previous, candidate)
+                else:
+                    verify_new_reviews(work, previous, candidate,
+                                       private_batch_originals=receipt["private_originals"])
                 receipt["manifest_history_checked_against"] = tip
             if op == "publish":
                 from Dot候选发布 import stage_publication, target_kind
