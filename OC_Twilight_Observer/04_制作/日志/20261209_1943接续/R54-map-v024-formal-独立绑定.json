@@ -1,0 +1,201 @@
+{
+  "image_id": "DS20261126-10-P04",
+  "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-REVERSE-THRESHOLD",
+  "batch_round_id": "READER-20261201-SEVEN-R54",
+  "round": 5,
+  "image_version": "v024",
+  "image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
+  "opened_image": true,
+  "opened_at": "2026-12-09T11:48:23Z",
+  "reviewed_at": "2026-12-09T11:48:29Z",
+  "reviewer": "/root/r54_map_v024_formal",
+  "actual_reader": "/root/r54_map_v024_formal",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/r54_map_v024_formal",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-创建回执.json",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "layout": "Clear 2×2 panel borders, same-row left to right. No stray page number.",
+    "character_and_art": "Ponytail, gold star, cream top and light-gray trousers identify 未央 throughout; short purple bob, mauve hoodie and dark trousers identify friend; consistent linework, shading and autumn setting. Aunt has beans and red bag in G1/G2, but is standing rather than seated in G2; sister is distinct, in a dark jacket at the doorway.",
+    "action_and_staging": "G1 未央 points upward; G2 aunt gestures sideways and students remain at foot facing one another; G3 friend grips wagon and sister greets; G4 friend holds handle and sister gestures inward.",
+    "scene_and_continuity": "Wagon with one large and two smaller boxes seen in G1, G3 and G4; G2 is cropped around two students at foot and cuts wagon out. G3 lower alley and stairs visible beyond; green canopy marks side door in G3 and G4. G3 pavement leads toward side door without visible stairs on that approach; exact wheel-to-threshold plane in G4 not fully visible.",
+    "dialogue_and_readability": "All 10 prescribed lines present, in plausible reading sequence. Some tails miss the designated mouth; see individual observations."
+  },
+  "challenge_checks": [
+    {
+      "check_key": "stairs",
+      "question": "Do G1 and G2 each evidence the same eight physical rises as P03 G2, omitting flat pavement?",
+      "location": "Reference P03 G2 and target G1/G2",
+      "observation": "P03 G2 shows eight rises. Target G1 has ten separate tread edges/riser faces (display y~274,300,325,350,379,411,444,480,523,570); y~274 is the front lip of the upper landing and has a visible riser below it, not an extra stripe on flat landing. Target G2 shows at least nine above the lower pavement (display y~325,359,395,430,468,507,547,588,627); possible lowest edge y~655 is partly hidden and isn't needed for failure. Even dropping each top lip as a conservative check still leaves nine rises in G1.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "The pictured staircase cannot be read as the same eight-level flight in both shots.",
+      "issue_id": "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS"
+    },
+    {
+      "check_key": "g1-tail",
+      "question": "Does the reply tail point to 未央’s mouth?",
+      "location": "G1 second balloon",
+      "observation": "Tail ends in wall/air above and to the right of the ponytail, pointing toward her upper hair silhouette rather than her mouth on the left-facing profile.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "Speaker is inferable by gesture and dialogue, but not by the stipulated mouth-tail linkage.",
+      "issue_id": "DOT-1209-R51-MAP-V021-G1-SECOND-TAIL"
+    },
+    {
+      "check_key": "g3-tail",
+      "question": "Do the first and third tails point to the receiving sister’s mouth?",
+      "location": "G3 first and third balloons",
+      "observation": "First tail ends in the doorway left of the sister’s head rather than at the mouth. Third rises onto the jacket on the sister’s right side as viewed, not toward her mouth.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "Both lines can be inferred to be the sister’s; the image does not meet the requested direct attribution.",
+      "issue_id": "DOT-1209-MAP-R46-V014-MOUTH-TAILS"
+    },
+    {
+      "check_key": "look",
+      "question": "Do the students exchange a look?",
+      "location": "G2 lower left",
+      "observation": "Friend’s profile points right; 未央’s profile points back left, with faces directed toward one another.",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "Their reaction reads as shared.",
+      "issue_id": "DOT-1209-R51-MAP-V021-G2-MUTUAL-LOOK"
+    },
+    {
+      "check_key": "route",
+      "question": "Is the lower alley to green-awning side door clear?",
+      "location": "G3/G4",
+      "observation": "Flat paved alley is visible from stair foot past wagon to recurring green awning; close-up preserves the doorway. G4 lower edge and plants limit direct wheel-to-threshold verification.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "Location change and destination read clearly."
+    },
+    {
+      "check_key": "prop",
+      "question": "Are three boxes maintained at arrival?",
+      "location": "G1/G3/G4",
+      "observation": "Large rear box and two smaller front boxes distinguishable in all wagon views; G2 does not show wagon.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "Load is visibly the same on arrival."
+    },
+    {
+      "check_key": "aunt",
+      "question": "Is aunt consistent with beans and threshold staging?",
+      "location": "G1/G2",
+      "observation": "Same aunt, green beans/basket and red bag; G1 seated, G2 stands at original upper threshold while pointing to side.",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "Her identity and direction are clear, but seated continuity specified for G2 is not preserved."
+    },
+    {
+      "check_key": "outfits",
+      "question": "Do outfits and identifying markers carry through?",
+      "location": "G1–G4",
+      "observation": "Cream top, light gray pants, black ponytail and gold star vs mauve hoodie, dark pants and short purple hair.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "Students stay visually distinct."
+    },
+    {
+      "check_key": "other-tails",
+      "question": "Are all other speaker pointers clear?",
+      "location": "G1 first, G2 all, G3 second, G4 both",
+      "observation": "G1 question goes near aunt’s head rather than mouth; G2 second aunt line has no distinct tail, though immediately grouped below her first; G2 friend’s tail and G3 friend’s tail aim at hair/head area rather than lips; G4 pair distinguishable by side, but tails stop just above/beside heads.",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "Mostly attributable from panel staging and alternating turns, but not every specified tail points to a mouth."
+    },
+    {
+      "check_key": "dialogue",
+      "question": "Do wording and reading sequence track the page specification?",
+      "location": "G1–G4",
+      "observation": "All ten lines match. G4 right balloon is higher, but left balloon is well within same horizontal reading band and left-to-right order remains intelligible.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "Speech sequence is readable."
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS",
+      "location": "Reference P03 G2 and target G1/G2",
+      "observation": "P03 G2 shows eight rises. Target G1 has ten separate tread edges/riser faces (display y~274,300,325,350,379,411,444,480,523,570); y~274 is the front lip of the upper landing and has a visible riser below it, not an extra stripe on flat landing. Target G2 shows at least nine above the lower pavement (display y~325,359,395,430,468,507,547,588,627); possible lowest edge y~655 is partly hidden and isn't needed for failure. Even dropping each top lip as a conservative check still leaves nine rises in G1.",
+      "severity": "blocking",
+      "reader_impact": "The pictured staircase cannot be read as the same eight-level flight in both shots."
+    },
+    {
+      "issue_id": "DOT-1209-R51-MAP-V021-G1-SECOND-TAIL",
+      "location": "G1 second balloon",
+      "observation": "Tail ends in wall/air above and to the right of the ponytail, pointing toward her upper hair silhouette rather than her mouth on the left-facing profile.",
+      "severity": "blocking",
+      "reader_impact": "Speaker is inferable by gesture and dialogue, but not by the stipulated mouth-tail linkage."
+    },
+    {
+      "issue_id": "DOT-1209-MAP-R46-V014-MOUTH-TAILS",
+      "location": "G3 first and third balloons",
+      "observation": "First tail ends in the doorway left of the sister’s head rather than at the mouth. Third rises onto the jacket on the sister’s right side as viewed, not toward her mouth.",
+      "severity": "blocking",
+      "reader_impact": "Both lines can be inferred to be the sister’s; the image does not meet the requested direct attribution."
+    }
+  ],
+  "issue_ids": [
+    "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS",
+    "DOT-1209-R51-MAP-V021-G1-SECOND-TAIL",
+    "DOT-1209-MAP-R46-V014-MOUTH-TAILS"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-独立绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-raw.json",
+  "review_phase": "batch_rereview",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-10-P04",
+      "version": "v024",
+      "bytes": 2740830,
+      "sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
+      "git_blob": "54ee6fa2da666e62a209d08a3ec30bbfc7c43dfd"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-raw.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS": {
+      "result": "still_present",
+      "location": "Reference P03 G2 and target G1/G2",
+      "observation": "P03 G2 shows eight rises. Target G1 has ten separate tread edges/riser faces (display y~274,300,325,350,379,411,444,480,523,570); y~274 is the front lip of the upper landing and has a visible riser below it, not an extra stripe on flat landing. Target G2 shows at least nine above the lower pavement (display y~325,359,395,430,468,507,547,588,627); possible lowest edge y~655 is partly hidden and isn't needed for failure. Even dropping each top lip as a conservative check still leaves nine rises in G1."
+    },
+    "DOT-1209-R51-MAP-V021-G1-SECOND-TAIL": {
+      "result": "still_present",
+      "location": "G1 second balloon",
+      "observation": "Tail ends in wall/air above and to the right of the ponytail, pointing toward her upper hair silhouette rather than her mouth on the left-facing profile."
+    },
+    "DOT-1209-MAP-R46-V014-MOUTH-TAILS": {
+      "result": "still_present",
+      "location": "G3 first and third balloons",
+      "observation": "First tail ends in the doorway left of the sister’s head rather than at the mouth. Third rises onto the jacket on the sister’s right side as viewed, not toward her mouth."
+    },
+    "DOT-1209-R51-MAP-V021-G2-MUTUAL-LOOK": {
+      "result": "resolved",
+      "location": "G2 lower left",
+      "observation": "Friend’s profile points right; 未央’s profile points back left, with faces directed toward one another."
+    }
+  }
+}
