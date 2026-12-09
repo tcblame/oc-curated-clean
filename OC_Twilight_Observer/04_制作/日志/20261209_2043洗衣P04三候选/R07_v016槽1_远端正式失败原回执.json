@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "job_id": "dec09-1243-laundry-r07-v016-slot1-preflight-01",
+  "status": "failed",
+  "checked_commit": "b2ec7ef40ace282cfdffddadfe111e4c02f5d35e",
+  "requested_base": "01c44cf325a2f77501bee2c6e0e1798b46714750",
+  "job_blob": "e8c649d5276c48e1a48cceb30585f8ef129348ce",
+  "request_commit": "b2ec7ef40ace282cfdffddadfe111e4c02f5d35e",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/Dot本轮待办.py",
+        "--work-order",
+        "READER-20261209-LAUNDRY-P04",
+        "--round-id",
+        "READER-20261209-LAUNDRY-P04-R07"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "send_authorized": false,
+        "work_order": "READER-20261209-LAUNDRY-P04",
+        "round_id": "READER-20261209-LAUNDRY-P04-R07",
+        "stage": "repair"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+        "--gate",
+        "batch",
+        "--step",
+        "repair",
+        "--work-order",
+        "READER-20261209-LAUNDRY-P04"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "gate": "batch",
+        "stories": 13,
+        "images": 152,
+        "due_image_ids": [
+          "DS20261126-05-P04"
+        ],
+        "repair_image_ids": [
+          "DS20261126-05-P04"
+        ],
+        "recheck_image_ids": [],
+        "submit_image_ids": [],
+        "work_order_id": "READER-20261209-LAUNDRY-P04",
+        "errors": [],
+        "visual_quality_verified_by_this_tool": false
+      }
+    }
+  ],
+  "production_commit": null,
+  "error": "1 页未通过，详见逐页结果",
+  "observed_at": "2026-12-09T12:45:46.872244Z",
+  "github_run_id": "48304617498",
+  "github_run_attempt": "1",
+  "github_run_url": "https://github.com/tcblame/oc-curated/actions/runs/48304617498/attempts/1",
+  "operation": "batch_preflight",
+  "work_order": "READER-20261209-LAUNDRY-P04",
+  "round_id": "READER-20261209-LAUNDRY-P04-R07",
+  "pages": [
+    {
+      "image": "DS20261126-05-P04",
+      "status": "failed",
+      "checks": [],
+      "request": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/DS20261126-05-P04_v016_R07槽1_实发预检.json",
+      "error": "私有 edit-target 的来源与原件身份不符"
+    }
+  ],
+  "completed_at": "2026-12-09T12:46:30.718376Z"
+}
