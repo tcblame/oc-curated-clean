@@ -1,0 +1,163 @@
+{
+  "image_id": "DS20261126-01-P08",
+  "batch_id": "DS20261126-01-P08:20261209-RAISED-CUFF",
+  "batch_round_id": "WEIYANG-20261126-W34",
+  "round": 2,
+  "image_version": "v030",
+  "image_sha256": "3fca566b2446b52dfa72c56b35d7b4471ef1a1debbf6db9e498355cdae286281",
+  "opened_image": true,
+  "opened_at": "2026-12-09T17:05:58.493649384Z",
+  "reviewed_at": "2026-12-09T17:06:03.640889763Z",
+  "reviewer": "/root/hour_needle_p08_v030",
+  "actual_reader": "/root/hour_needle_p08_v030",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/hour_needle_p08_v030",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/W34-P08-v030-immediate-创建回执.json",
+  "history_inherited": null,
+  "memory_attached": null,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": [
+    "字面完整准确，3-3-4-0 气泡；本页人物数 2-2-2-1；没有擅判跨页。",
+    "G2 第一泡挂在未央发梢前砖墙，和她的脸距离远，第三泡则贴近侧脸。",
+    "G4 浅扣四个深端呈 2×2，另见独立细长袖钮孔。可辨的是上下各有连接样短线，而非上排两孔间单独三根可分辨棕线。",
+    "G1 纸袋右手托底，但左手位置使纸袋独持及左手托衣角未清晰成立。"
+  ],
+  "challenge_checks": [
+    {
+      "check_key": "actual-01",
+      "question": "G1-right-paperbag-left-shirt",
+      "location": "(60–302,455–693)，左手指约 (165,575)",
+      "observation": "本人右手托袋底；白衫垂于左臂；左指贴袋侧，不能确认独持及左手托衫角/左腋夹衫。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "可识别两件物品，但无法无歧义读出规定分工。",
+      "issue_id": "DOT-1210-W34-P08-V030-IMMEDIATE-01"
+    },
+    {
+      "check_key": "actual-02",
+      "question": "G1-balloon-3",
+      "location": "(8–165,284–430)，尾尖约 (162,377)",
+      "observation": "第三泡的尾尖抵近未央画左脸颈侧，并非只指砖墙。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "回嘴明确由未央说出。"
+    },
+    {
+      "check_key": "actual-03",
+      "question": "G2-first-and-third",
+      "location": "首尾约 (587,176)，未央脸约 (685–798,273–407)；第三尾约 (679,401)",
+      "observation": "第1尾落在砖墙空隙、不是她的脸边；第3尾在未央脸/耳颈边。衣服由本人右手入包，左扶沿。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "发色打趣要靠对话推断说话者，不满足两泡均靠脸。",
+      "issue_id": "DOT-1210-W34-P08-V030-IMMEDIATE-03"
+    },
+    {
+      "check_key": "actual-04",
+      "question": "G3-fork-stop",
+      "location": "周荞及未央约 (123–499,922–1495)，转角路面 (20–506,1165–1505)",
+      "observation": "周荞右手挥别、右侧未央双脚落地，包已背，能看见左、右路支分开；第3后第4。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "能读出一人走、一人停的分岔。"
+    },
+    {
+      "check_key": "actual-05",
+      "question": "G4-shoulder-elbow-wrist",
+      "location": "夹袖手 (524–638,1080–1225)，近左分框切去右胳膊一部，扶包手 (830–976,1290–1397)",
+      "observation": "右手夹袖左手扶包可分，右侧身体肩肘腕不全在画面内或被白布遮断。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "能懂动作，不能从画面连续追踪两条手臂。",
+      "issue_id": "DOT-1210-W34-P08-V030-IMMEDIATE-05"
+    },
+    {
+      "check_key": "actual-06",
+      "question": "G4-four-holes-three-stitches-buttonhole",
+      "location": "扣面约 (652–690,1150–1190)，单独深钮孔约 (579–604,1306–1351)",
+      "observation": "四个深端近似 2×2；上排与下排各有横向暗线连孔的视觉，不可辨三根只穿过上排两孔的短棕线。白袖另有单独深色钮孔。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "能看出已缝的扣与另开的钮孔，但无法从图像确认末格专门设计的线迹细节。",
+      "issue_id": "DOT-1210-W34-P08-V030-IMMEDIATE-06"
+    },
+    {
+      "check_key": "actual-07",
+      "question": "white-shallow-v",
+      "location": "G1 (160–199,438–467)，G2 (701–753,435–481)，G4 (902–938,1204–1262)",
+      "observation": "可见处均为正白窄短浅V，无长前襟/领结；G3 侧背仅领侧可见。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本页未央的制服读作同一套。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1210-W34-P08-V030-IMMEDIATE-01",
+      "location": "(60–302,455–693)，左手指约 (165,575)",
+      "observation": "本人右手托袋底；白衫垂于左臂；左指贴袋侧，不能确认独持及左手托衫角/左腋夹衫。",
+      "severity": "blocking",
+      "reader_impact": "可识别两件物品，但无法无歧义读出规定分工。"
+    },
+    {
+      "issue_id": "DOT-1210-W34-P08-V030-IMMEDIATE-03",
+      "location": "首尾约 (587,176)，未央脸约 (685–798,273–407)；第三尾约 (679,401)",
+      "observation": "第1尾落在砖墙空隙、不是她的脸边；第3尾在未央脸/耳颈边。衣服由本人右手入包，左扶沿。",
+      "severity": "blocking",
+      "reader_impact": "发色打趣要靠对话推断说话者，不满足两泡均靠脸。"
+    },
+    {
+      "issue_id": "DOT-1210-W34-P08-V030-IMMEDIATE-05",
+      "location": "夹袖手 (524–638,1080–1225)，近左分框切去右胳膊一部，扶包手 (830–976,1290–1397)",
+      "observation": "右手夹袖左手扶包可分，右侧身体肩肘腕不全在画面内或被白布遮断。",
+      "severity": "blocking",
+      "reader_impact": "能懂动作，不能从画面连续追踪两条手臂。"
+    },
+    {
+      "issue_id": "DOT-1210-W34-P08-V030-IMMEDIATE-06",
+      "location": "扣面约 (652–690,1150–1190)，单独深钮孔约 (579–604,1306–1351)",
+      "observation": "四个深端近似 2×2；上排与下排各有横向暗线连孔的视觉，不可辨三根只穿过上排两孔的短棕线。白袖另有单独深色钮孔。",
+      "severity": "blocking",
+      "reader_impact": "能看出已缝的扣与另开的钮孔，但无法从图像确认末格专门设计的线迹细节。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1210-W34-P08-V030-IMMEDIATE-01",
+    "DOT-1210-W34-P08-V030-IMMEDIATE-03",
+    "DOT-1210-W34-P08-V030-IMMEDIATE-05",
+    "DOT-1210-W34-P08-V030-IMMEDIATE-06"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/W34-P08-v030-immediate-独立绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/W34-P08-v030-immediate-raw.json",
+  "review_phase": "immediate",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-01-P08",
+      "version": "v030",
+      "bytes": 2618607,
+      "sha256": "3fca566b2446b52dfa72c56b35d7b4471ef1a1debbf6db9e498355cdae286281",
+      "git_blob": "8553ecf0bc8eb1721819306acb50fcc0cac04f8b"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/W34-P08-v030-immediate-raw.json",
+    "reader_reported_identifier": "/root/hour_needle_p08_v030"
+  },
+  "prompt_issue_results": {},
+  "repair_candidate_slot": 3,
+  "release_eligible": false
+}
