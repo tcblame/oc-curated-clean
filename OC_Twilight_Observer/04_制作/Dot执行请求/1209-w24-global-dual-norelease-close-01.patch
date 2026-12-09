@@ -1,0 +1,869 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 9466c0f06b889303aa914438957b6626f3decd75..909b1f9f7adeaea6363f85fdb3a27c09d829ade6 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -5587,7 +5587,8 @@
+               }
+             },
+             "source_prior_closed_round": "WEIYANG-20261126-W23",
+-            "policy_version": "reader-impact-v1"
++            "policy_version": "reader-impact-v1",
++            "closed_at": "2026-12-09T03:42:18.418Z"
+           }
+         ],
+         "incremental_work_orders": [
+@@ -35818,6 +35819,285 @@
+               "observation": "外套已为金扣翻领，但两页白内领露出层次不一致，近似衣装轮廓不能等于逐项同版。"
+             }
+           }
++        },
++        {
++          "image_id": "DS20261126-01-P07",
++          "batch_id": "DS20261126-01-P07-W08-TAKEOVER-20261209-W23",
++          "batch_round_id": "WEIYANG-20261126-W24",
++          "round": 3,
++          "image_version": "v021",
++          "image_sha256": "a7eb3910bf116c72a34a18ccbf93e88bba47a424d17b33b791446824f1cb194b",
++          "opened_image": true,
++          "opened_at": "2026-12-09T03:32:45.989Z",
++          "reviewed_at": "2026-12-09T03:32:52.340Z",
++          "reviewer": "/root/stitch_w24_p07_v021_formal",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/stitch_w24_p07_v021_formal",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/stitch_w24_p07_v021_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_正式独立创建凭据.json",
++          "history_inherited": false,
++          "memory_attached": true,
++          "previous_reviews_visible": true,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": {
++            "identity_outfit": {
++              "decision": "PASS",
++              "panels": {
++                "G1": "左黑高马尾、金星、琥珀眼；右灰紫短波波。左翻领裤装、右红蝴蝶结和格裙。",
++                "G2": "两人同脸型、眼发与发饰，各保留同套校装。",
++                "G3": "金扣与翻领、周荞红蝴蝶结/奶白背心/格裙可见。",
++                "G4": "左两金扣与翻领、顺束马尾、金星；右同灰紫短发、红蝴蝶结与背心，构图裁掉裙鞋。"
++              },
++              "limit": "P07构图不展示鞋袜，不能作实证；P08可见相同制服组合。"
++            },
++            "anatomy_position": {
++              "decision": "FAIL",
++              "panels": {
++                "G1": "未央右手捏钞，左手从其躯干右画侧托衬衫，双肩袖线连续；周荞两臂垂下。",
++                "G2": "右手钞和左手托衬衫不换，周荞不抢钞；双手偏身体两侧而未收在身前。",
++                "G3": "两人各一半，周荞持薯袖来自其靠未央一侧，未央左臂托白衬衫；周荞另一手被裁，未见无主手或重复动作。",
++                "G4": "未央右前臂向胸前抬、右手握己半，内侧空左掌向上；周荞右手托另半，前臂自腕约(856,1370)斜向袖弯约(915,1440)，上臂根汇到躯干内侧衣廓，肩到肘并非全程清楚；外侧左手画外。两掌轮廓未碰，中心约(750,1385)与(818,1356)，仍为交接前。白衬衫却在画左外侧约(561,1438)、从持薯右袖/右肘外侧垂下，非空掌一侧左上臂夹持。"
++              }
++            },
++            "exact_text": {
++              "decision": "PASS",
++              "panels": {
++                "G1": [
++                  "吃不吃？",
++                  "你刚才还穷得借针线。",
++                  "借针线又不花钱，何姐说了，缝扣子免费。"
++                ],
++                "G2": [
++                  "那这十块是你私房钱？",
++                  "我妈让我买明天合唱用的白袜子。",
++                  "那你买红薯？",
++                  "袜子能明天早上买，红薯再放就凉了。"
++                ],
++                "G3": [
++                  "其实我本来可以回到中午，把衬衫换一件，就不用这么费劲了。",
++                  "你会时间倒流啊？"
++                ],
++                "G4": [
++                  "不会。我意思是，我中午要是记得检查就好了。",
++                  "哦",
++                  "你刚才那线结没再卡住吧？"
++                ]
++              },
++              "note": "逐气泡对照，12/12；画面断行不作字符差异。钞票面额10不是街景新字。"
++            },
++            "balloons_reading": {
++              "decision": "FAIL",
++              "panels": {
++                "G1": [
++                  "吃不吃？尾止约(122,211)，被第三泡挡在未央头上近百像素，没有落在头旁。",
++                  "你刚才还穷得借针线。尾止约(385,303)，朝周荞但离头顶约36像素，未落在头旁。",
++                  "借针线又不花钱…尾止约(184,371)，贴未央额旁。阅读上下次序成立。"
++                ],
++                "G2": [
++                  "那这十块是你私房钱？尾止约(907,252)，离周荞发顶约89像素，未到头旁。",
++                  "我妈让我买…尾止约(682,307)，贴未央马尾顶附近。",
++                  "那你买红薯？尾止约(885,354)，贴周荞头的左上侧。",
++                  "袜子能明天早上买…尾止约(653,428)，到未央左侧马尾外缘而不是可见脸头附近；上下阅读大体成立。"
++                ],
++                "G3": [
++                  "其实我本来可以…尾止约(137,1053)，近未央发顶右侧。",
++                  "你会时间倒流啊？尾止约(346,1108)，贴周荞发顶左侧。顺序成立。"
++                ],
++                "G4": [
++                  "不会…尾止约(647,1027)，近未央头顶。",
++                  "哦尾至约(909,970)即撞到/被下泡遮住，距说话人的发顶仍约100像素；没有独立落到周荞头旁。",
++                  "你刚才那线结…尾约(896,1119)，近周荞头左上。依高度可读解释→哦→问，但不等于两个周荞泡的尾都合规。"
++                ]
++              }
++            },
++            "continuity_regression": {
++              "decision": "FAIL",
++              "panels": {
++                "G1": "弧街暖窗、缝纫机、只有两位、无招牌文字；推车约(52,662)从左后景入画，对验收指定右后景不符。",
++                "G2": "同窗和推车，同钞、白衬衣仍由左手托持；没有街景新字。",
++                "G3": "同地点、同衣装、付款后各持半份，白衬衫仍在未央左侧；无无主手。",
++                "G4": "两人仍同装，同暖窗且街景无新字；未央右手仍是带纸包/深红皮的原半；周荞所托约(796,1327)为大面积裸金黄、无像另一半那样的连续深红皮带，底缘橙色不单独认定为皮，剥好读法成立。衬衫换到未央右肘侧，和本页前三格及P08 G1左臂携带不一致。"
++              }
++            }
++          },
++          "challenge_checks": [
++            {
++              "issue_id": "DOT-1209-W23-P07-v019-FIRST-01",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G1第3泡约(184,371)",
++              "observation": "第3泡独立贴未央额旁，另两泡短尾是新位置问题。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "尾巴落在躯干，回话角色要靠猜。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P07-v019-FIRST-02",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G2末泡约(653,428)",
++              "observation": "末泡停在左方马尾外缘，没到可见头旁；首泡也有新的距离问题。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "问题和回答可以顺读，但两处无头部定位会模糊角色。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P07-v019-FIRST-04",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G4 (796,1327)",
++              "observation": "周荞递物为裸金黄，未见连续红皮，另一半有皮可区分。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "动作读为递出尚有皮的红薯，不能读出剥好再分享。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P07-v019-FIRST-05",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "P07/P08 白内层领型",
++              "observation": "两页校服主件连续，P07较高白翻领、P08白V，仍须反证同件。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "无换装过渡，同一天同身校服与下一页跳变。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P07-v020-FORMAL-SHOP-SIGN",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G1–G4街边材质",
++              "observation": "未见新店招，原暖窗保持。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "未授权字进入画面，需去字而不改成另一地点。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P07-v020-FORMAL-ARM-CROP",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G4 周荞肩肘与递手",
++              "observation": "一部分递臂被画外裁掉，不能完整追到肩肘。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "交接的手由哪侧施力需靠猜，不能判手臂完整。"
++            },
++            {
++              "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
++              "location": "G1(122,211)/(385,303)，G2(907,252)，G4(909,970)",
++              "observation": "G1首两尾、G2首泡、G4「哦」的尾分别在旧泡边或远背景结束；同一版有多个真实未到头。",
++              "severity": "blocking",
++              "reader_impact": "用户不能靠意思猜谁出声，必须各尾可沿到各人。",
++              "question": "是否出现新回归？",
++              "result": "fail"
++            },
++            {
++              "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
++              "location": "G4 (561,1438)持薯右肘",
++              "observation": "衬衫挂到右肘，前三格和P08 承接左臂夹持。",
++              "severity": "blocking",
++              "reader_impact": "持衣换边无交代，改变已经建立的动作连续性。",
++              "question": "是否出现新回归？",
++              "result": "fail"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-W23-P07-v019-FIRST-02",
++              "location": "G2末泡约(653,428)",
++              "observation": "末泡停在左方马尾外缘，没到可见头旁；首泡也有新的距离问题。",
++              "severity": "blocking",
++              "reader_impact": "问题和回答可以顺读，但两处无头部定位会模糊角色。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P07-v019-FIRST-05",
++              "location": "P07/P08 白内层领型",
++              "observation": "两页校服主件连续，P07较高白翻领、P08白V，仍须反证同件。",
++              "severity": "blocking",
++              "reader_impact": "无换装过渡，同一天同身校服与下一页跳变。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P07-v020-FORMAL-ARM-CROP",
++              "location": "G4 周荞肩肘与递手",
++              "observation": "一部分递臂被画外裁掉，不能完整追到肩肘。",
++              "severity": "blocking",
++              "reader_impact": "交接的手由哪侧施力需靠猜，不能判手臂完整。"
++            },
++            {
++              "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
++              "location": "G1(122,211)/(385,303)，G2(907,252)，G4(909,970)",
++              "observation": "G1首两尾、G2首泡、G4「哦」的尾分别在旧泡边或远背景结束；同一版有多个真实未到头。",
++              "severity": "blocking",
++              "reader_impact": "用户不能靠意思猜谁出声，必须各尾可沿到各人。"
++            },
++            {
++              "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
++              "location": "G4 (561,1438)持薯右肘",
++              "observation": "衬衫挂到右肘，前三格和P08 承接左臂夹持。",
++              "severity": "blocking",
++              "reader_impact": "持衣换边无交代，改变已经建立的动作连续性。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-W23-P07-v019-FIRST-02",
++            "DOT-1209-W23-P07-v019-FIRST-05",
++            "DOT-1209-W23-P07-v020-FORMAL-ARM-CROP",
++            "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
++            "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_正式独立审核绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_正式独立原始审图.json",
++          "review_phase": "batch_rereview",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-01-P07",
++              "version": "v021",
++              "sha256": "a7eb3910bf116c72a34a18ccbf93e88bba47a424d17b33b791446824f1cb194b",
++              "bytes": 2480885,
++              "git_blob": "0967f44c5fb5309a26ecf39ae30d3a4b285a15ec"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_正式独立原始审图.json"
++          },
++          "prompt_issue_results": {
++            "DOT-1209-W23-P07-v019-FIRST-01": {
++              "result": "resolved",
++              "location": "G1第3泡约(184,371)",
++              "observation": "第3泡独立贴未央额旁，另两泡短尾是新位置问题。"
++            },
++            "DOT-1209-W23-P07-v019-FIRST-02": {
++              "result": "still_present",
++              "location": "G2末泡约(653,428)",
++              "observation": "末泡停在左方马尾外缘，没到可见头旁；首泡也有新的距离问题。"
++            },
++            "DOT-1209-W23-P07-v019-FIRST-04": {
++              "result": "resolved",
++              "location": "G4 (796,1327)",
++              "observation": "周荞递物为裸金黄，未见连续红皮，另一半有皮可区分。"
++            },
++            "DOT-1209-W23-P07-v019-FIRST-05": {
++              "result": "uncertain",
++              "location": "P07/P08 白内层领型",
++              "observation": "两页校服主件连续，P07较高白翻领、P08白V，仍须反证同件。"
++            },
++            "DOT-1209-W23-P07-v020-FORMAL-SHOP-SIGN": {
++              "result": "resolved",
++              "location": "G1–G4街边材质",
++              "observation": "未见新店招，原暖窗保持。"
++            },
++            "DOT-1209-W23-P07-v020-FORMAL-ARM-CROP": {
++              "result": "uncertain",
++              "location": "G4 周荞肩肘与递手",
++              "observation": "一部分递臂被画外裁掉，不能完整追到肩肘。"
++            }
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -36211,9 +36491,37 @@
+             "DOT-1209-W23-P07-v019-FIRST-04",
+             "DOT-1209-W23-P07-v019-FIRST-05"
+           ]
++        },
++        {
++          "batch_id": "DS20261126-01-P07-W08-TAKEOVER-20261209-W23",
++          "batch_round_id": "WEIYANG-20261126-W24",
++          "round": 2,
++          "image_id": "DS20261126-01-P07",
++          "action": "repaired",
++          "target": "image",
++          "input_version": "v020",
++          "input_sha256": "857d9235e7956327f8efd6dfefa78ef5541de2a9f4c73059d68db8b9e8c5df24",
++          "output_version": "v021",
++          "output_sha256": "a7eb3910bf116c72a34a18ccbf93e88bba47a424d17b33b791446824f1cb194b",
++          "started_at": "2026-12-09T03:28:12.980Z",
++          "completed_at": "2026-12-09T03:31:16.405Z",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_正式独立审核绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_实际返修处理回执.json",
++          "tool": "OpenAI built-in imagegen",
++          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_真实终态.json",
++          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/P07_v021_完整提示词_未发.txt",
++          "budget_id": "DS20261126-01-P07",
++          "addressed_issue_ids": [
++            "DOT-1209-W23-P07-v019-FIRST-01",
++            "DOT-1209-W23-P07-v019-FIRST-02",
++            "DOT-1209-W23-P07-v019-FIRST-04",
++            "DOT-1209-W23-P07-v019-FIRST-05",
++            "DOT-1209-W23-P07-v020-FORMAL-SHOP-SIGN",
++            "DOT-1209-W23-P07-v020-FORMAL-ARM-CROP"
++          ]
+         }
+       ],
+-      "next_action": "W23真实返修和独立正式全图复审均已留证，当前失败；正式封账远端需作用于原全批私有原件，禁止将失败图入Git。",
++      "next_action": "W24真实返修和独立正式全图复审均已留证，当前失败；正式封账远端需作用于原全批私有原件，禁止将失败图入Git。",
+       "budget_id": "DS20261126-01-P07",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
+       "layout_source_revision": "v003",
+@@ -36258,18 +36566,16 @@
+       },
+       "latest_candidate_handoff": {
+         "image_id": "DS20261126-01-P07",
+-        "image_version": "v020",
+-        "image_sha256": "857d9235e7956327f8efd6dfefa78ef5541de2a9f4c73059d68db8b9e8c5df24",
+-        "bytes": 2456164,
+-        "git_blob": "c6d104b66fee8a4e700099f3fce57a84cb591627",
++        "image_version": "v021",
++        "image_sha256": "a7eb3910bf116c72a34a18ccbf93e88bba47a424d17b33b791446824f1cb194b",
+         "candidate_state": "native_external_working_output_only_unreleased",
+-        "source": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_真实终态.json",
+-        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_原件验真与私存.json",
+-        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_即时独立原始审图.json",
++        "source": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_真实终态.json",
++        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_原件验真与私存.json",
++        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_即时独立原始审图.json",
+         "preview_outcome": "fail",
+-        "release_eligible": false,
+-        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_正式独立审核绑定.json",
+-        "formal_rereview_outcome": "fail"
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_正式独立审核绑定.json",
++        "formal_rereview_outcome": "fail",
++        "release_eligible": false
+       },
+       "review_batch_history": [
+         {
+@@ -36532,6 +36838,21 @@
+           "scope": "unpublished next-day candidate",
+           "review_round": 6,
+           "review_outcome": "fail"
++        },
++        {
++          "image_id": "DS20261126-01-P07",
++          "image_version": "v020",
++          "image_sha256": "857d9235e7956327f8efd6dfefa78ef5541de2a9f4c73059d68db8b9e8c5df24",
++          "bytes": 2456164,
++          "git_blob": "c6d104b66fee8a4e700099f3fce57a84cb591627",
++          "candidate_state": "native_external_working_output_only_unreleased",
++          "source": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_真实终态.json",
++          "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_原件验真与私存.json",
++          "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_即时独立原始审图.json",
++          "preview_outcome": "fail",
++          "release_eligible": false,
++          "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_正式独立审核绑定.json",
++          "formal_rereview_outcome": "fail"
+         }
+       ],
+       "presentation_iteration_history": [
+@@ -37039,21 +37360,21 @@
+         "action": "沿用 v019 断点，19/20。第4格与衣装范围未另获确认前保留末次额度。"
+       },
+       "work_order_candidate": {
+-        "version": "v020",
+-        "path": "DS20261126-01-P07_v020_模型原图.png",
+-        "sha256": "857d9235e7956327f8efd6dfefa78ef5541de2a9f4c73059d68db8b9e8c5df24",
+-        "git_blob": "c6d104b66fee8a4e700099f3fce57a84cb591627",
+-        "bytes": 2456164,
++        "version": "v021",
++        "path": "DS20261126-01-P07_v021_模型原图.png",
++        "sha256": "a7eb3910bf116c72a34a18ccbf93e88bba47a424d17b33b791446824f1cb194b",
++        "git_blob": "0967f44c5fb5309a26ecf39ae30d3a4b285a15ec",
++        "bytes": 2480885,
+         "dimensions": [
+           1024,
+           1536
+         ],
+         "release_eligible": false,
+-        "review_state": "W23全批轮正式独立复审 fail，不放行",
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_真实终态.json",
+-        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_原件验真与私存.json",
++        "review_state": "W24全批轮正式独立复审 fail，不放行",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_真实终态.json",
++        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_原件验真与私存.json",
+         "independent_first_rereview": {
+-          "path": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_即时独立原始审图.json",
++          "path": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_即时独立原始审图.json",
+           "outcome": "fail",
+           "formal_count_applied": false
+         }
+@@ -37074,6 +37395,26 @@
+           "independent_nonformal_review_evidence": [
+             "OC_Twilight_Observer/04_制作/日志/20261208_基础页按画法迭代/W08_P07v019_P08v017_两页独立实读.json#/reviews/p07/raw_report"
+           ]
++        },
++        {
++          "version": "v020",
++          "path": "DS20261126-01-P07_v020_模型原图.png",
++          "sha256": "857d9235e7956327f8efd6dfefa78ef5541de2a9f4c73059d68db8b9e8c5df24",
++          "git_blob": "c6d104b66fee8a4e700099f3fce57a84cb591627",
++          "bytes": 2456164,
++          "dimensions": [
++            1024,
++            1536
++          ],
++          "release_eligible": false,
++          "review_state": "W23全批轮正式独立复审 fail，不放行",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_真实终态.json",
++          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_原件验真与私存.json",
++          "independent_first_rereview": {
++            "path": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P07_v020_即时独立原始审图.json",
++            "outcome": "fail",
++            "formal_count_applied": false
++          }
+         }
+       ]
+     },
+@@ -40047,6 +40388,207 @@
+               "observation": "P07露白内领，P08颈下无白内领，虽同为金扣翻领但层次有变化。"
+             }
+           }
++        },
++        {
++          "image_id": "DS20261126-01-P08",
++          "batch_id": "DS20261126-01-P08-W08-TAKEOVER-20261209-W23",
++          "batch_round_id": "WEIYANG-20261126-W24",
++          "round": 3,
++          "image_version": "v019",
++          "image_sha256": "ce402ee73f2269a66b6cd5950c1881eaddd93c5119ee0d09a5b0a8b766c1a09b",
++          "opened_image": true,
++          "opened_at": "2026-12-09T03:31:46.169669649Z",
++          "reviewed_at": "2026-12-09T03:32:01.603936173Z",
++          "reviewer": "/root/stitch_w24_p08_v019_formal",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/stitch_w24_p08_v019_formal",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/stitch_w24_p08_v019_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_正式独立创建凭据.json",
++          "history_inherited": false,
++          "memory_attached": true,
++          "previous_reviews_visible": null,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": [
++            {
++              "panel": "G1",
++              "identity_outfit": "未央左、周荞右，未央高黑马尾与金星，周荞灰紫波波头；两套藏蓝翻领校服分别配裤装与格裙，周荞的红领结奶色背心清楚。",
++              "anatomy_position": "仅两人；未央自身右手托纸袋下端、左臂夹白衬衫，袖臂接肩，未见额外手；周荞双臂放松。",
++              "exact_text": [
++                "没。就是卡了一下。但一想到扣子缝好了，明天不用在台上捂着袖子唱，就觉得这一趟折腾得值。",
++                "你明天唱的时候可别捂着袖子，我们班站第三排，你捂袖子我跟你说，指挥能拿谱架敲你。",
++                "你们指挥上次拿谱架敲的是她自己的水杯。"
++              ],
++              "balloons_reading": "未央→周荞→未央。1尾约(91,229)，贴近未央马尾根部的左侧；2尾(421,252)，指向周荞头顶；3尾(176,375)，到未央耳颈交界旁。顺序可读。",
++              "continuity_regression": "白衬衫承接上一页，砖墙转移场所合理；本格纸袋在右手、包带未能独立确认。"
++            },
++            {
++              "panel": "G2",
++              "identity_outfit": "两人脸发及外套、内层和周荞格裙与G1一致。",
++              "anatomy_position": "画左自右手约(630,579)，由左侧袖口连到自身右肩，把折衫压入主袋；画右自左手约(735,567)，由右侧袖口连自身左肩，固定拉链口。未见第三只手、拿手机、红薯或纸袋。",
++              "exact_text": [
++                "你今天头发像葡萄味棒棒糖。",
++                "你白衬衫补完像榨菜。",
++                "那也是颗有扣子的榨菜。"
++              ],
++              "balloons_reading": "未央→周荞→未央。1尾(660,177)朝未央马尾上方，2尾(919,207)朝周荞头顶、尾尖与发缘尚隔约二十像素，3尾(732,301)向未央额发右缘。次序清楚，2不如其他尾贴近。",
++              "continuity_regression": "藏蓝包、金色拉链、白衬衫由外到包内；本格不必露出外袋内的手机，单格不能独立核验其位置。"
++            },
++            {
++              "panel": "G3",
++              "identity_outfit": "周荞灰紫短发、格裙、白短袜浅灰帆布鞋；未央在右，高马尾金星、藏蓝长裤、白短袜黑低帮鞋可见。",
++              "anatomy_position": "周荞进左巷、回头用自身右手挥，自身左手垂下；未央站右，两只手自然放下，背包上肩。",
++              "exact_text": [
++                "明天早上记得买袜子。",
++                "忘不了。",
++                "你上次也这么说的，结果穿了两只不一样的来，一只是你妈的。",
++                "那是我妈拿错了。"
++              ],
++              "balloons_reading": "周荞→未央→周荞→未央。1尾约(65,932)落在第三泡左上缘附近，未到周荞头旁；2尾约(397,938)，与未央发顶仍隔约百像素，落在背景。3尾约(103,1078)贴近周荞左上发缘；4尾约(346,1061)在未央头部左上侧。右上短泡可读在左下长泡之前，但前两泡实际归属未达到头旁规则。",
++              "continuity_regression": "砖墙与岔路连续，包由身前回到背上；没有白衬衫或手机在手。"
++            },
++            {
++              "panel": "G4",
++              "identity_outfit": "单人未央，金棕眼、黑刘海、高马尾与金星，藏蓝金扣翻领校服和批准形象相符。",
++              "anatomy_position": "画左自身右手捏包内白袖一角，画右自身左手扶包口；两肩到腕可追，两手不交叉，低头看袖，未出现第三只手。",
++              "exact_text": [],
++              "balloons_reading": "无字、无泡。",
++              "continuity_regression": "包在前打开，外袋手机顶部露出且无人手持。袖口扣子外廓和四个深色孔点可见；与袖缘长缝线可区分，但无法明确辨认扣眼之间或周围的密实短针脚，不能当作针脚已证实。"
++            }
++          ],
++          "challenge_checks": [
++            {
++              "issue_id": "DOT-1209-W23-P08-v017-FIRST-01",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G1第3泡约(176,375)",
++              "observation": "尾到未央耳颈旁，原先肩胸落点不再。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "回话的泡尾位置让说话人要靠对白猜。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P08-v017-FIRST-02",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G3第3泡约(103,1078)",
++              "observation": "尾贴周荞左上发缘，没有落到挥手。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "尾端落至背侧，离周荞脸部明显远。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P08-v017-FIRST-03",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G3第4泡约(346,1061)",
++              "observation": "尾到未央头侧，不落肩背。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "尾落在另一角色髋旁高度，头旁归属不成立。"
++            },
++            {
++              "issue_id": "DOT-1209-W23-P08-v017-FIRST-04",
++              "question": "原绑定位的阻断是否从新图排除？",
++              "location": "G1/G2颈下白内衣",
++              "observation": "主制服匹配，内层领口形态仍不同，不能确认完全同层。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "没有换装交代，金扣翻领与上页拉链冲突。"
++            },
++            {
++              "issue_id": "DOT-1209-W24-P08-v019-FORMAL-G3-FIRST-TWO",
++              "location": "G3 (65,932)/(397,938)",
++              "observation": "第一尾在第三泡邻接，第二尾停远离未央发顶的背景。",
++              "severity": "blocking",
++              "reader_impact": "第一二泡虽可依顺序推断，不能无歧义识别说话人。",
++              "question": "是否出现新回归？",
++              "result": "fail"
++            },
++            {
++              "issue_id": "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH",
++              "location": "G4 (袖扣周围)",
++              "observation": "四孔扣可见，但不能与袖缘普通缝线区分独立密短针脚。",
++              "severity": "blocking",
++              "reader_impact": "这一格是回看「还差一针」的完成物件，短针脚需要独立可辨。",
++              "question": "是否出现新回归？",
++              "result": "fail"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-W23-P08-v017-FIRST-04",
++              "location": "G1/G2颈下白内衣",
++              "observation": "主制服匹配，内层领口形态仍不同，不能确认完全同层。",
++              "severity": "blocking",
++              "reader_impact": "没有换装交代，金扣翻领与上页拉链冲突。"
++            },
++            {
++              "issue_id": "DOT-1209-W24-P08-v019-FORMAL-G3-FIRST-TWO",
++              "location": "G3 (65,932)/(397,938)",
++              "observation": "第一尾在第三泡邻接，第二尾停远离未央发顶的背景。",
++              "severity": "blocking",
++              "reader_impact": "第一二泡虽可依顺序推断，不能无歧义识别说话人。"
++            },
++            {
++              "issue_id": "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH",
++              "location": "G4 (袖扣周围)",
++              "observation": "四孔扣可见，但不能与袖缘普通缝线区分独立密短针脚。",
++              "severity": "blocking",
++              "reader_impact": "这一格是回看「还差一针」的完成物件，短针脚需要独立可辨。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-W23-P08-v017-FIRST-04",
++            "DOT-1209-W24-P08-v019-FORMAL-G3-FIRST-TWO",
++            "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_正式独立审核绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_正式独立原始审图.json",
++          "review_phase": "batch_rereview",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-01-P08",
++              "version": "v019",
++              "sha256": "ce402ee73f2269a66b6cd5950c1881eaddd93c5119ee0d09a5b0a8b766c1a09b",
++              "bytes": 2554287,
++              "git_blob": "4a65510a06d3f85f6fab1bfc74b325fe6dea8070"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_正式独立原始审图.json"
++          },
++          "prompt_issue_results": {
++            "DOT-1209-W23-P08-v017-FIRST-01": {
++              "result": "resolved",
++              "location": "G1第3泡约(176,375)",
++              "observation": "尾到未央耳颈旁，原先肩胸落点不再。"
++            },
++            "DOT-1209-W23-P08-v017-FIRST-02": {
++              "result": "resolved",
++              "location": "G3第3泡约(103,1078)",
++              "observation": "尾贴周荞左上发缘，没有落到挥手。"
++            },
++            "DOT-1209-W23-P08-v017-FIRST-03": {
++              "result": "resolved",
++              "location": "G3第4泡约(346,1061)",
++              "observation": "尾到未央头侧，不落肩背。"
++            },
++            "DOT-1209-W23-P08-v017-FIRST-04": {
++              "result": "uncertain",
++              "location": "G1/G2颈下白内衣",
++              "observation": "主制服匹配，内层领口形态仍不同，不能确认完全同层。"
++            }
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -40453,9 +40995,35 @@
+             "DOT-1209-W23-P08-v017-FIRST-03",
+             "DOT-1209-W23-P08-v017-FIRST-04"
+           ]
++        },
++        {
++          "batch_id": "DS20261126-01-P08-W08-TAKEOVER-20261209-W23",
++          "batch_round_id": "WEIYANG-20261126-W24",
++          "round": 2,
++          "image_id": "DS20261126-01-P08",
++          "action": "repaired",
++          "target": "image",
++          "input_version": "v018",
++          "input_sha256": "4a3766c2b69f20630903d8f1b79506b8fe2f39175bde66d8d82da0b62ac8e626",
++          "output_version": "v019",
++          "output_sha256": "ce402ee73f2269a66b6cd5950c1881eaddd93c5119ee0d09a5b0a8b766c1a09b",
++          "started_at": "2026-12-09T03:28:12.981Z",
++          "completed_at": "2026-12-09T03:28:59.907Z",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_正式独立审核绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_实际返修处理回执.json",
++          "tool": "OpenAI built-in imagegen",
++          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_真实终态.json",
++          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/P08_v019_完整提示词_未发.txt",
++          "budget_id": "DS20261126-01-P08",
++          "addressed_issue_ids": [
++            "DOT-1209-W23-P08-v017-FIRST-01",
++            "DOT-1209-W23-P08-v017-FIRST-02",
++            "DOT-1209-W23-P08-v017-FIRST-03",
++            "DOT-1209-W23-P08-v017-FIRST-04"
++          ]
+         }
+       ],
+-      "next_action": "W23真实返修和独立正式全图复审均已留证，当前失败；正式封账远端需作用于原全批私有原件，禁止将失败图入Git。",
++      "next_action": "W24真实返修和独立正式全图复审均已留证，当前失败；正式封账远端需作用于原全批私有原件，禁止将失败图入Git。",
+       "budget_id": "DS20261126-01-P08",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
+       "layout_source_revision": "v003",
+@@ -40499,18 +41067,16 @@
+       },
+       "latest_candidate_handoff": {
+         "image_id": "DS20261126-01-P08",
+-        "image_version": "v018",
+-        "image_sha256": "4a3766c2b69f20630903d8f1b79506b8fe2f39175bde66d8d82da0b62ac8e626",
+-        "bytes": 2542118,
+-        "git_blob": "7513687a85c1b5fd9dae1d8ced303041310c85ed",
++        "image_version": "v019",
++        "image_sha256": "ce402ee73f2269a66b6cd5950c1881eaddd93c5119ee0d09a5b0a8b766c1a09b",
+         "candidate_state": "native_external_working_output_only_unreleased",
+-        "source": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_真实终态.json",
+-        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_原件验真与私存.json",
+-        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_即时独立原始审图.json",
++        "source": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_真实终态.json",
++        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_原件验真与私存.json",
++        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_即时独立原始审图.json",
+         "preview_outcome": "fail",
+-        "release_eligible": false,
+-        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_正式独立审核绑定.json",
+-        "formal_rereview_outcome": "fail"
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_正式独立审核绑定.json",
++        "formal_rereview_outcome": "fail",
++        "release_eligible": false
+       },
+       "review_batch_history": [
+         {
+@@ -40800,6 +41366,21 @@
+             "OC_Twilight_Observer/04_制作/日志/20261201_Dot提示词优先与主动催办/P08_attempt16/第03轮完整审核.json"
+           ],
+           "recorded_at": "2026-12-01T12:39:24.985877+08:00"
++        },
++        {
++          "image_id": "DS20261126-01-P08",
++          "image_version": "v018",
++          "image_sha256": "4a3766c2b69f20630903d8f1b79506b8fe2f39175bde66d8d82da0b62ac8e626",
++          "bytes": 2542118,
++          "git_blob": "7513687a85c1b5fd9dae1d8ced303041310c85ed",
++          "candidate_state": "native_external_working_output_only_unreleased",
++          "source": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_真实终态.json",
++          "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_原件验真与私存.json",
++          "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_即时独立原始审图.json",
++          "preview_outcome": "fail",
++          "release_eligible": false,
++          "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_正式独立审核绑定.json",
++          "formal_rereview_outcome": "fail"
+         }
+       ],
+       "policy_reassessment_lineage": {
+@@ -41206,21 +41787,21 @@
+         "action": "v016 有同版三确认，16/20。按既有记录补齐当版跨页问题和入库证据，无需额外生图。"
+       },
+       "work_order_candidate": {
+-        "version": "v018",
+-        "path": "DS20261126-01-P08_v018_模型原图.png",
+-        "sha256": "4a3766c2b69f20630903d8f1b79506b8fe2f39175bde66d8d82da0b62ac8e626",
+-        "git_blob": "7513687a85c1b5fd9dae1d8ced303041310c85ed",
+-        "bytes": 2542118,
++        "version": "v019",
++        "path": "DS20261126-01-P08_v019_模型原图.png",
++        "sha256": "ce402ee73f2269a66b6cd5950c1881eaddd93c5119ee0d09a5b0a8b766c1a09b",
++        "git_blob": "4a65510a06d3f85f6fab1bfc74b325fe6dea8070",
++        "bytes": 2554287,
+         "dimensions": [
+           1024,
+           1536
+         ],
+         "release_eligible": false,
+-        "review_state": "W23全批轮正式独立复审 fail，不放行",
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_真实终态.json",
+-        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_原件验真与私存.json",
++        "review_state": "W24全批轮正式独立复审 fail，不放行",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_真实终态.json",
++        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_原件验真与私存.json",
+         "independent_first_rereview": {
+-          "path": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_即时独立原始审图.json",
++          "path": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_即时独立原始审图.json",
+           "outcome": "fail",
+           "formal_count_applied": false
+         }
+@@ -41250,6 +41831,26 @@
+             "outcome": "fail",
+             "reviewed_at": "2026-12-05T19:44:45.831163Z"
+           }
++        },
++        {
++          "version": "v018",
++          "path": "DS20261126-01-P08_v018_模型原图.png",
++          "sha256": "4a3766c2b69f20630903d8f1b79506b8fe2f39175bde66d8d82da0b62ac8e626",
++          "git_blob": "7513687a85c1b5fd9dae1d8ced303041310c85ed",
++          "bytes": 2542118,
++          "dimensions": [
++            1024,
++            1536
++          ],
++          "release_eligible": false,
++          "review_state": "W23全批轮正式独立复审 fail，不放行",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_真实终态.json",
++          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_原件验真与私存.json",
++          "independent_first_rereview": {
++            "path": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_即时独立原始审图.json",
++            "outcome": "fail",
++            "formal_count_applied": false
++          }
+         }
+       ]
+     },
+@@ -408229,6 +408830,70 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/借书卡P08_v021_即时独立原始审图.json",
+       "resolutions": {},
+       "prompt_problem_key": "markup:book-p08-g3-single-pencil-check"
++    },
++    {
++      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
++      "location": "G1(122,211)/(385,303)，G2(907,252)，G4(909,970)",
++      "observation": "G1首两尾、G2首泡、G4「哦」的尾分别在旧泡边或远背景结束；同一版有多个真实未到头。",
++      "severity": "blocking",
++      "reader_impact": "用户不能靠意思猜谁出声，必须各尾可沿到各人。",
++      "image_ids": [
++        "DS20261126-01-P07"
++      ],
++      "version": "v021",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_正式独立审核绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "balloons:head-endpoint-other-lines"
++    },
++    {
++      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
++      "location": "G4 (561,1438)持薯右肘",
++      "observation": "衬衫挂到右肘，前三格和P08 承接左臂夹持。",
++      "severity": "blocking",
++      "reader_impact": "持衣换边无交代，改变已经建立的动作连续性。",
++      "image_ids": [
++        "DS20261126-01-P07"
++      ],
++      "version": "v021",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P07_v021_正式独立审核绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "continuity:stitch-shirt-kept-left-arm"
++    },
++    {
++      "issue_id": "DOT-1209-W24-P08-v019-FORMAL-G3-FIRST-TWO",
++      "location": "G3 (65,932)/(397,938)",
++      "observation": "第一尾在第三泡邻接，第二尾停远离未央发顶的背景。",
++      "severity": "blocking",
++      "reader_impact": "第一二泡虽可依顺序推断，不能无歧义识别说话人。",
++      "image_ids": [
++        "DS20261126-01-P08"
++      ],
++      "version": "v019",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_正式独立审核绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "balloons:p08-g3-first-two"
++    },
++    {
++      "issue_id": "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH",
++      "location": "G4 (袖扣周围)",
++      "observation": "四孔扣可见，但不能与袖缘普通缝线区分独立密短针脚。",
++      "severity": "blocking",
++      "reader_impact": "这一格是回看「还差一针」的完成物件，短针脚需要独立可辨。",
++      "image_ids": [
++        "DS20261126-01-P08"
++      ],
++      "version": "v019",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/还差一针P08_v019_正式独立审核绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "continuity:p08-close-short-stitches"
+     }
+   ],
+   "handoffs": [
