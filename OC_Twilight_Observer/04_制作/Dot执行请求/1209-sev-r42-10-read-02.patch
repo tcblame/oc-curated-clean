@@ -1,0 +1,196 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index c668df6533332b0be3250f205e99d4b2e409c0e7..e76883713c2cd9fe6c61f5b2eb4322d48dd2ad86 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -62655,6 +62655,163 @@
+               "result": "uncertain"
+             }
+           }
++        },
++        {
++          "image_id": "DS20261126-06-P08",
++          "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209LOW",
++          "batch_round_id": "READER-20261201-SEVEN-R42",
++          "round": 1,
++          "image_version": "v018",
++          "image_sha256": "74e7db4a582f05b567a3b7de19fa2e6e9fa0ab789bec0331f13985b073e562f5",
++          "opened_image": true,
++          "opened_at": "2026-12-09T02:17:07.413775374Z",
++          "reviewed_at": "2026-12-09T02:17:52.605091Z",
++          "reviewer": "/root/book_r42_v018_first_read",
++          "reviewer_role": "independent_reviewer",
++          "actual_reader": "/root/book_r42_v018_first_read",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/book_r42_v018_first_read",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R41后双线预检/借书卡P08_R42首读_创建.json",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": true,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "observations": {
++            "G1": "G1 走廊日光，黑发高马尾星饰、浅开衫深格裙的女生左侧，右侧紫发女生双臂抱深蓝《大众天文学》且背黑包；对话为左/右/左，第一尾巴落在头顶附近，第二贴紫发，第三指左女生面部下方；大问号非台词。",
++            "G2": "G2 食堂有排队围栏、菜品和戴口罩的人员。紫发女生持同一本书，书向她正面拉过来的黑包口放入；黑发女生站在左后，浅色单肩包仍在。唯一气泡尾向紫发头附近。",
++            "G3": "G3 整格书本特写；右页同一纸面从上到下见“黑洞”、黑洞图、印刷段落及左下手写“好看。✓”，无气泡。一只浅开衫袖的手从下托书。左上书脊附近露浅黄横线卡，有日期红戳；卡右边缘可辨，但其底缘被右页压住。靠右露出的浅白弯折样斜线在卡、页叠处，不能肯定能看到同一张卡自身的完整右下角。景深暖点和竖线，未辨独立门缘；懂得是切进课间所见，但主要靠上文和书，场景空间非一眼可定。",
++            "G4": "G4 回同食堂。紫发在前回头，黑包背回；黑发提速追上，浅色包在身侧。先紫发“你快点，红烧肉快没了。”后黑发“来了来了。”。背景数位短发排队者不具可辨性别；G4多位深/浅色衣背景人。"
++          },
++          "challenge_checks": [
++            {
++              "question": "同一实体借书卡的卡面能认出吗",
++              "location": "G3左上",
++              "observation": "浅奶黄色独立硬卡、蓝横线、圆形红戳 2019.06.12 均能读出，与P02 G2对应。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "能识别回想中的卡。"
++            },
++            {
++              "question": "右下折角可沿同一张卡的自身实体轮廓定位吗",
++              "location": "G3卡右缘与右页上边遮挡处",
++              "observation": "有靠近红印右下方的浅色斜线/翘起迹象，但书页上沿挡掉了卡的真实底缘，两条卡边没有在可见空间闭合成右下角；不像P02 G2能从卡右缘、三角折和卡下边连续确认。不是断言折的是书页，而是不能排除读成页边或夹缝。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "读者能认卡，却无法无歧义指出这张卡自身折的右下角。",
++              "issue_id": "DOT-1207-DS20261126-06-P08-v018-BOOKMARK"
++            },
++            {
++              "question": "是同一本书、同一构造吗",
++              "location": "G1–G3；P07 G3、P02 G4对照",
++              "observation": "G1/2同一深蓝封面同书名、书脊下端红白标签相承；G3深蓝书壳、夹卡位置近中缝，右页黑洞标题/横线/倾斜星图/下方段落与P02 G4构造相符，左页密排文字亦相符，不靠正文逐字认书。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "看成同一本书的回想近景。"
++            },
++            {
++              "question": "回想从何处切入和切回，暖门线索够吗",
++              "location": "G2→G3→G4；P02 G4对照",
++              "observation": "G2紫发把书收下，G3换成米白袖扶开书，G4回到同一食堂窗与红围栏，凭视点和道具能连出回想。G3背景是暖色离焦光斑和不够具体的竖线，未能找到P02 G4所见能辨作门边的狭窄暖竖面。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "能读出回想发生在G3，但单靠本页背景难落实为馆门外那一眼；未达到指定切换提示。",
++              "issue_id": "DOT-1209-DS20261126-06-P08-R42-G3-DOOR"
++            },
++            {
++              "question": "好看。只出现为一次纸面手写吗",
++              "location": "G3右页左下",
++              "observation": "确见手写『好看。』一次，下方斜线、右边小勾随纸透视，无泡无尾；G1另有规定台词中的『挺好看』，不算重复边注。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "会读作看见笔迹，而非第七句台词。"
++            },
++            {
++              "question": "食堂书、包、动作及道具归属连续吗",
++              "location": "G1/G2/G4；P07 G3",
++              "observation": "参考中紫发抱深蓝书、背黑包，未央背米色单肩包；目标G1抱持、G2一手导书一手扶包口、G4书不外露且黑包上口闭合外观连续。未央叼糖、无书，G4追步。G2糖转半圈是单帧难以独证的微动作，但无矛盾。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不会读成未央在食堂拿走书或朋友换包。"
++            },
++            {
++              "question": "六句与标点逐字一致吗",
++              "location": "G1/G2/G4",
++              "observation": "六句均与验收相同，G2句末为六点省略号。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "无需依赖上下文修补台词。"
++            },
++            {
++              "question": "六泡能按顺序归给正确说话人吗",
++              "location": "G1/G2/G4",
++              "observation": "G1上方大泡尾到未央发顶旁、右上泡贴朋友头顶、第三向左上指未央脸/下颌旁；G2泡尾斜向朋友头顶旁；G4上泡对朋友，下泡对未央。均读成规定的人，G1独立问号是神态符号。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读序G1未央→朋友→未央、G2朋友、G4朋友→未央清楚。"
++            },
++            {
++              "question": "未央身份、剧情衣装和人物解剖是否成立",
++              "location": "G1–G4；BOFT身份锚",
++              "observation": "未央高黑马尾、发束金星、刘海和琥珀眼辨认稳定，米白开衫、红蝴蝶结、深格裙、浅中筒袜、黑便鞋；朋友灰紫短发、藏蓝上衣灰裙、浅袜白鞋；G2两手与书包有明确接点，G3手与书壳相接，G4两人腿与背身动作无明确异常。马尾动态分束比身份锚更明显，未造成认错；排队背影未以发长推定身份。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "人物不会串位，叼糖和追步可读。"
++            },
++            {
++              "question": "G1能直接定位在食堂队尾而非普通走廊吗",
++              "location": "G1→G2",
++              "observation": "G1为裁紧的侧视，墙/玻璃与树影为主；G2才确证食堂队尾。",
++              "result": "uncertain",
++              "severity": "advisory",
++              "reader_impact": "脱离前页不一定马上知道位于食堂入口，但下一格建立位置。"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1207-DS20261126-06-P08-v018-BOOKMARK",
++              "location": "G3卡右缘与右页上边遮挡处",
++              "observation": "有靠近红印右下方的浅色斜线/翘起迹象，但书页上沿挡掉了卡的真实底缘，两条卡边没有在可见空间闭合成右下角；不像P02 G2能从卡右缘、三角折和卡下边连续确认。不是断言折的是书页，而是不能排除读成页边或夹缝。",
++              "severity": "blocking",
++              "reader_impact": "读者能认卡，却无法无歧义指出这张卡自身折的右下角。"
++            },
++            {
++              "issue_id": "DOT-1209-DS20261126-06-P08-R42-G3-DOOR",
++              "location": "G2→G3→G4；P02 G4对照",
++              "observation": "G2紫发把书收下，G3换成米白袖扶开书，G4回到同一食堂窗与红围栏，凭视点和道具能连出回想。G3背景是暖色离焦光斑和不够具体的竖线，未能找到P02 G4所见能辨作门边的狭窄暖竖面。",
++              "severity": "blocking",
++              "reader_impact": "能读出回想发生在G3，但单靠本页背景难落实为馆门外那一眼；未达到指定切换提示。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1207-DS20261126-06-P08-v018-BOOKMARK",
++            "DOT-1209-DS20261126-06-P08-R42-G3-DOOR"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R41后双线预检/借书卡P08_R42首读_审核绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R41后双线预检/借书卡P08_R42首读_原始.json",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-06-P08",
++              "version": "v018",
++              "sha256": "74e7db4a582f05b567a3b7de19fa2e6e9fa0ab789bec0331f13985b073e562f5",
++              "git_blob": "b99db1148e0f7160882437baafa32d7ae5464d5e",
++              "bytes": 2433035
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R41后双线预检/借书卡P08_R42首读_原始.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -402880,6 +403037,27 @@
+         }
+       },
+       "prompt_problem_key": "continuity:DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES"
++    },
++    {
++      "issue_id": "DOT-1209-DS20261126-06-P08-R42-G3-DOOR",
++      "state": "open",
++      "version": "v018",
++      "image_ids": [
++        "DS20261126-06-P08"
++      ],
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R41后双线预检/借书卡P08_R42首读_审核绑定.json",
++      "policy_version": "reader-impact-v1",
++      "resolutions": {
++        "DS20261126-06-P08": {
++          "status": "open",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R41后双线预检/借书卡P08_R42首读_审核绑定.json"
++        }
++      },
++      "prompt_problem_key": "continuity:G3馆门回想暖窄边",
++      "location": "G2→G3→G4；P02 G4对照",
++      "observation": "G2紫发把书收下，G3换成米白袖扶开书，G4回到同一食堂窗与红围栏，凭视点和道具能连出回想。G3背景是暖色离焦光斑和不够具体的竖线，未能找到P02 G4所见能辨作门边的狭窄暖竖面。",
++      "severity": "blocking",
++      "reader_impact": "能读出回想发生在G3，但单靠本页背景难落实为馆门外那一眼；未达到指定切换提示。"
+     }
+   ],
+   "handoffs": [
