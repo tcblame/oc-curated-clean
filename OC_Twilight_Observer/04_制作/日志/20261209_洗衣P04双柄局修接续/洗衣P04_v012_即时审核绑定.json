@@ -1,0 +1,99 @@
+{
+  "image_id": "DS20261126-05-P04",
+  "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04",
+  "batch_round_id": "READER-20261209-LAUNDRY-P04-R04",
+  "round": 5,
+  "image_version": "v012",
+  "image_sha256": "ca59ab0cbb1c73d5435f2267a852e12d99b0d7d52bd284bb309f2139decf20ca",
+  "opened_image": true,
+  "opened_at": "2026-12-09T04:09:18.673Z",
+  "reviewed_at": "2026-12-09T04:09:19.144Z",
+  "reviewer": "/root/laundry_p04_r04_v012_immediate",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/laundry_p04_r04_v012_immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/laundry_p04_r04_v012_immediate",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04双柄局修接续/洗衣P04_v012_即时独立创建凭据.json",
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "G1": "短灰紫波波头灰绿卫衣，朋友握门扣(x225–292,y526–649)；门仍关、里面有衣；END在机屏(x60–187,y315–396)，嘀嘀在机屏左上拟音泡。原机位与毛巾保留。机顶画内只见毛巾与带红色热饮杯图样的红白纸袋(x167–293,y104–248)，无另一个开口橙托特；纸袋的红柄不计入橙袋短柄。",
+    "G2": "两人衣装、鞋袜和长短发识别稳定；门向画面左开，短发朋友蹲着从机口取衣放入奶白篮(x560–737,y541–712)，未央站右侧等，未央胸口保留弯肘手势但不再有翻盖橙包。单泡「好了，换你的。快洗吧。」泡尾终点约(655,254)，沿短发朋友头部左上落下，归属清楚。",
+    "G3": "未央金星饰高马尾与米白开衫延续；一手触快洗旋钮、一手持瓶；关紧筒门内可见衣物和注水，蓝灰篮前景无衣物可见；27分钟及快洗在机面；红白饮品纸袋仍在左窗机顶，未央肩上无橙带。无对白泡。",
+    "G4": "未央/短发朋友衣装发饰、鞋与前格一致，未央转脸看短发朋友；靠机一手在约(613,1281)伴离手动线，另一手在约(750,1216)仍弯肘抬在胯前，与v008动作线一致，去掉误归未央的包。朋友交臂靠右机，软橙托特挂其肩，袋口与长带和篮分开；托特约x925–1008,y1119–1316。观察到一条显著短拱，重叠轮廓不足以独立确认两条短柄各自的连接点。奶白篮在朋友脚侧(x875–997,y1402–1520)，可见上口未见可辨湿衣，无法确认仍装前格的湿衣。左窗、红白饮品纸袋、圆凳、椅排、左手边运行的洗衣机与 27分钟连续。对白按最高右→第二左→同侧连泡第三→右侧小泡读：第1句「其实你刚才要是真给我掏出来了，我也不生气。」、第2句「我知道你不生气。」、第3句「但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。」、第4句「也是。」第一泡尾约(923,925)与短发朋友头顶约(915,1040)差115px，垂线归属不含混但不贴头；第二、第三左连泡共用趋向未央头旁尾，第四尾在朋友头部左上，读序无逆转。"
+  },
+  "challenge_checks": [
+    {
+      "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE",
+      "question": "本次授权修复项是否从图上证实？",
+      "location": "G1窗前机顶 x174–289 y106–246",
+      "observation": "仅红白纸袋和灰毛巾；目标橙软托特整件缺失，两个短柄都无从验证。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "由 P03 接到 P05 的同一果袋无法从 P04 识别，未央的翻盖小包容易造成持有人和道具混读。"
+    },
+    {
+      "issue_id": "DOT-1209-LAUNDRY-P04-R03-G4-HAND",
+      "question": "G4非机器侧恢复原来弯肘了吗？",
+      "location": "G4未央腹侧远机手",
+      "observation": "腹侧收手且屈肘与原v008相符，奶白篮和靠机侧指向保留。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "与原角色原位动作不符；靠近洗衣机的手要保留。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE",
+      "location": "G1窗前机顶 x174–289 y106–246",
+      "observation": "仅红白纸袋和灰毛巾；目标橙软托特整件缺失，两个短柄都无从验证。",
+      "severity": "blocking",
+      "reader_impact": "由 P03 接到 P05 的同一果袋无法从 P04 识别，未央的翻盖小包容易造成持有人和道具混读。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1209-DS20261126-05-P04-v008-TOTE"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04双柄局修接续/洗衣P04_v012_即时审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04双柄局修接续/洗衣P04_v012_即时独立原始审图.json",
+  "review_phase": "immediate",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P04",
+      "version": "v012",
+      "sha256": "ca59ab0cbb1c73d5435f2267a852e12d99b0d7d52bd284bb309f2139decf20ca",
+      "git_blob": "24fb92de495a31fcbe3bbfd0752793283282fd1c",
+      "bytes": 2532370
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04双柄局修接续/洗衣P04_v012_即时独立原始审图.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1209-DS20261126-05-P04-v008-TOTE": {
+      "result": "still_present",
+      "location": "G1窗前机顶 x174–289 y106–246",
+      "observation": "仅红白纸袋和灰毛巾；目标橙软托特整件缺失，两个短柄都无从验证。"
+    },
+    "DOT-1209-LAUNDRY-P04-R03-G4-HAND": {
+      "result": "resolved",
+      "location": "G4未央腹侧远机手",
+      "observation": "腹侧收手且屈肘与原v008相符，奶白篮和靠机侧指向保留。"
+    }
+  },
+  "release_eligible": false
+}
