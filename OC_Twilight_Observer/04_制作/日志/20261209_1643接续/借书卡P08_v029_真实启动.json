@@ -1,0 +1,93 @@
+{
+  "task_id": "DS20261126-06",
+  "target_id": "DS20261126-06-P08",
+  "budget_id": "DS20261126-06-P08",
+  "target_kind": "base_page",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "policy_version": "reader-impact-v1",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 29,
+  "image_version": "v029",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt#git-blob:0a5d4befa85a5bb69169483a5309624f566a075f",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt",
+  "prompt_sha256": "1d8a18496c3242e6b723c16ca91e91837d57e77cc3a75c7186e957c0e86aadaf",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "identity-reference",
+      "purpose": "只取未央脸、身体比例、星饰、马尾；不取站姿/衣装/白底。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "bytes": 4869780
+    },
+    {
+      "index": 2,
+      "role": "continuity-reference",
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P08_v008_阅读审核.png",
+      "source_commit": "ed9b8c5b339c8aea8646d155367a87c0b34d778e",
+      "git_blob": "099443fb54f2e09759c970dd8cf070331940dbae",
+      "sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+      "bytes": 2461549,
+      "purpose": "仅本篇当场衣装、食堂、书和包连续性。不作编辑底图。",
+      "do_not_inherit": "不继承旧机位、糖棒或气泡排布。"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P02_v011_阅读审核.png",
+      "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "object-reference",
+      "purpose": "只取P02 v011 G2实体硬卡面、G4同书页顶近书脊夹缝和印刷版心，以及窄暖馆门；不取内封袋、手或格线。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+      "bytes": 2395048
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/R52-book-v028-first-binding.json",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
+  "batch_round_id": "READER-20261201-SEVEN-R52",
+  "review_round": 1,
+  "dependencies_repairing": [],
+  "scope_note": "保持原页位、对照关系和逐字对白，不带旧失败图为编辑对象。",
+  "prompt_change": {
+    "input_version": "v028",
+    "input_sha256": "5685639c022c1676d9bdb5608f626728a6895c16ccec9c401758917fe6938e6e",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_可见整卡_完整提示词_未发.txt",
+    "previous_prompt_sha256": "012b14136155197ca7a2d9974a7f69a2e974df1000682ee0fe62538b350f16f9",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-R51-BOOK-V028-G3-BOOKMARK",
+        "before": "贴近桌面上方正俯看",
+        "after": "从真实图书馆门的暖木门框侧、书脊上端向下斜看",
+        "reason": "卡四边外轮廓独立，书右外缘与卡左缘间有木面，卡底有落影；靠书脊和页顶均无卡片进入。对比批准P02 v011 G4，那里卡面被内侧页边实压且只从页顶近中缝处突出。",
+        "changed_approach": "从真实图书馆门的暖木门框侧、书脊上端向下斜看"
+      },
+      {
+        "issue_id": "DOT-1209-R51-BOOK-V028-G2-LOOKBACK",
+        "before": "从队列另一端平侧看",
+        "after": "沿朋友左肩后斜拍的双人近中景",
+        "reason": "未央在左后，朋友眼鼻朝右下；正明确将书放进自己的浅包，但没有向左后的视线或转头反证。",
+        "changed_approach": "沿朋友左肩后斜拍的双人近中景"
+      },
+      {
+        "issue_id": "DOT-1209-R52-BOOK-V028-G4-CLOSE-AND-LOOK",
+        "before": "朋友在左前方同一浅色包不露书",
+        "after": "朋友在左前方同一浅色包不露书，包顶闭合的主拉链由拉头拉至尽端；她迈步时脸转向右后方未央，眼白和鼻尖都回向未央",
+        "reason": "朋友朝左，未央在其右后，未画出转向未央；包无书外露，前袋拉链清晰，主拉链收合没有明确形体。",
+        "changed_approach": "朋友在左前方同一浅色包不露书，包顶闭合的主拉链由拉头拉至尽端；她迈步时脸转向右后方未央，眼白和鼻尖都回向未央"
+      }
+    ]
+  },
+  "work_order_id": "READER-20261201-SEVEN",
+  "state": "started",
+  "started_at": "2026-12-09T09:00:28.909Z",
+  "preflight_job": "dec09-0843-book-preflight-02",
+  "preflight_commit": "c5552df4dc018099e669383a716b8616833a867f"
+}
