@@ -1,0 +1,103 @@
+{
+  "task_id": "DS20261126-10",
+  "target_id": "DS20261126-10-P04",
+  "budget_id": "DS20261126-10-P04",
+  "target_kind": "base_page",
+  "route": "MODEL_FULL_PAGE",
+  "tool": "OpenAI built-in imagegen",
+  "prompt_use": "repair",
+  "policy_version": "reader-impact-v1",
+  "work_order_id": "READER-20261201-SEVEN",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-REVERSE-THRESHOLD",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
+  "attempt": 20,
+  "image_version": "v020",
+  "execution": "batch_review_repair",
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_正式独立审核绑定.json",
+  "batch_round_id": "READER-20261201-SEVEN-R52",
+  "review_round": 2,
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/地图P04_v020_同轴四加四_拟发.txt",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/地图P04_v020_同轴四加四_拟发.txt",
+  "prompt_sha256": "0af3853135fdb1033ec99028ae4a1cdb8a89824fe48afbfd6ff6a4ab92e5287a",
+  "ordered_references": [
+    {
+      "index": 1,
+      "entryId": "weiyang_identity_v002",
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "role": "identity-reference",
+      "purpose": "未央发型、五官、身材、星饰",
+      "do_not_inherit": "立绘服装、白底和三视图布局",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "9f031015d84649d9114d8ad564f2a339c1e1253f",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "bytes": 4869780
+    },
+    {
+      "index": 2,
+      "entryId": "ds20261126_10_p04_v009",
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P04_v009_阅读审核.png",
+      "git_blob": "dcca675fe61fd5ca1a54527392f21cec5ede2b56",
+      "source_commit": "1bd001db732e891996fb727b132880670aedcd62",
+      "role": "continuity-reference",
+      "purpose": "沿用P04 v009角色服色、三箱、灰巷与绿棚，不作为编辑底。G4延续原设计。",
+      "do_not_inherit": "不继承原长梯、墙接缝及前三格镜位。",
+      "sha256": "5e787c15a5cb3c132c0abb2dfe75a4529b14f57800827ffc1513014787ef2cd3",
+      "bytes": 2778658
+    },
+    {
+      "index": 3,
+      "entryId": "ds20261126_10_p03_v015",
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/制作素材/20261207_0443原工单/工作原图_待续审/DS20261126-10-P03_v015_模型原图.png",
+      "git_blob": "91080574cf4c6fbb5e55ff4fdb0ed209bb07b0c6",
+      "source_commit": "1bd001db732e891996fb727b132880670aedcd62",
+      "role": "continuity-reference",
+      "purpose": "只锁P03 G2上下端同框的同一截八级窄灰阶背景",
+      "do_not_inherit": "不继承分格、场面机位、人物、对白、动作及道具位置",
+      "sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+      "bytes": 2550139
+    }
+  ],
+  "dependencies_repairing": [],
+  "scope_note": "保持原页位、对照关系和逐字对白，不带旧失败图为编辑对象。",
+  "prompt_change": {
+    "input_version": "v019",
+    "input_sha256": "ad0b15ee1e81701c836de29b9f19e2d00fa20473b6c2c03be833a57a8bbbd110",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_门槛俯看与巷底仰看_完整提示词_未发.txt",
+    "previous_prompt_sha256": "41f75eab9ab543795c82508dfe8941390fb9db0f7e04d753dadfc468e4d4af85",
+    "edits": [
+      {
+        "issue_id": "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS",
+        "before": "亮踏面深立面清楚分开",
+        "after": "楼梯侧墙一道竖直施工缝卡在第四与第五级之间，读作同一不间断八级中的4+4，不画夹层平台；亮踏面深立面清楚分开",
+        "reason": "两格亮鼻口对应重复的独立垂直前面和水平踏面，保守仍超过八；P03右墙沿可辨从底至平台八面，非靠背景一句话确认。G1约12、G2约13，远端交界的一个计数误差不改变反证。",
+        "changed_approach": "楼梯侧墙一道竖直施工缝卡在第四与第五级之间，读作同一不间断八级中的4+4，不画夹层平台；亮踏面深立面清楚分开"
+      },
+      {
+        "issue_id": "DOT-1209-MAP-R46-V014-MOUTH-TAILS",
+        "before": "姐姐第三泡置左下有干净近脸位置",
+        "after": "姐姐第三泡置左下但靠她脸颊近侧，专用三角尖端到唇角外侧一指之内，不垂到衣襟",
+        "reason": "可见只有接收姐姐和短发朋友，未央未入画；三箱明确，连续平路明确；第3尾插向姐姐胸肩，不能确认嘴边。",
+        "changed_approach": "姐姐第三泡置左下但靠她脸颊近侧，专用三角尖端到唇角外侧一指之内，不垂到衣襟"
+      },
+      {
+        "issue_id": "DOT-1209-R51-MAP-V019-G2-THRESHOLD",
+        "before": "G2 反切到低巷脚边的低位斜仰视。",
+        "after": "G2 从G1同墙同侧沿梯帮看，不反打，不用透视把梯压成密纹；第一立面前的砖地和顶后长平台同时留出画框边距。阿姨的两只脚固定站在上门槛旁，豆角和红袋在脚边，绝不和低巷两个学生并排。",
+        "reason": "G1最大体量阿姨在近前、车和学生于远下方；G2阿姨在底侧近景伸臂，顶端画出空平台，且没有豆角红袋。",
+        "changed_approach": "G2 从G1同墙同侧沿梯帮看，不反打，不用透视把梯压成密纹；第一立面前的砖地和顶后长平台同时留出画框边距。阿姨的两只脚固定站在上门槛旁，豆角和红袋在脚边，绝不和低巷两个学生并排。"
+      },
+      {
+        "issue_id": "DOT-1209-R51-MAP-V019-G3-MISSING-WEIYANG",
+        "before": "绿衣姐姐在门框侧，短发朋友停在车把旁",
+        "after": "绿衣姐姐在门框侧，短发朋友停在车把旁，星饰与马尾的未央独立站在车把左边并完整入画，三人必须数得到",
+        "reason": "可见只有接收姐姐和短发朋友，未央未入画；三箱明确，连续平路明确；第3尾插向姐姐胸肩，不能确认嘴边。",
+        "changed_approach": "绿衣姐姐在门框侧，短发朋友停在车把旁，星饰与马尾的未央独立站在车把左边并完整入画，三人必须数得到"
+      }
+    ]
+  },
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_门槛俯看与巷底仰看_完整提示词_未发.txt#git-blob:e342f535c6bb8178c234b9d6bf3a7f445d6797fc",
+  "state": "started",
+  "started_at": "2026-12-09T08:55:21.157Z",
+  "preflight_job": "dec09-0843-sev-preflight-01",
+  "preflight_commit": "fa030d59480a9f7d2063824114b404531a715fca"
+}

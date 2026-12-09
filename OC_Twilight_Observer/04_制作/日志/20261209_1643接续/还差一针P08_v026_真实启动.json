@@ -1,0 +1,78 @@
+{
+  "task_id": "DS20261126-01",
+  "target_id": "DS20261126-01-P08",
+  "budget_id": "DS20261126-01-P08",
+  "attempt": 26,
+  "target_kind": "base_page",
+  "route": "MODEL_FULL_PAGE",
+  "image_version": "v026",
+  "tool": "OpenAI built-in imagegen",
+  "prompt_use": "repair",
+  "execution": "batch_review_repair",
+  "policy_version": "reader-impact-v1",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P08_新视角_完整提示词_未发.txt#git-blob:2a400006878e6f48dc881c8d2eec97bf3c1c90ac",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/针线P08_v026_袖扣前景实线_拟发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/针线P08_v026_袖扣前景实线_拟发.txt",
+  "prompt_sha256": "ceb92fd6bd3283e5634704a358a05cee1d15f29fb0fb8e46f7d522eb18b86af3",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "role": "identity-reference",
+      "purpose": "未央五官、身体比例、星饰、平顺高马尾",
+      "do_not_inherit": "三视图排版、白底、立绘衣装或动作"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "6d9e54f23e9c4a3837bb338c35d2bbed5605bc30",
+      "bytes": 1576468,
+      "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+      "role": "outfit-reference",
+      "purpose": "未央本篇藏蓝金扣翻领、长裤、白袜、黑低帮鞋",
+      "do_not_inherit": "立绘排版、姿势、背景、手持物"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "efbb67cf5b4355f49fe8b46aa559453cfdc0e011",
+      "bytes": 1335887,
+      "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+      "role": "identity-outfit-reference",
+      "purpose": "周荞灰紫短发与校服格裙、鞋袜",
+      "do_not_inherit": "站位、手姿、背景、分格"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/还差一针P08_v025_正式独立审核绑定.json",
+  "review_batch_id": "DS20261126-01-P08-20261209-W28-COUNTER",
+  "batch_round_id": "WEIYANG-20261126-W31",
+  "review_round": 4,
+  "dependencies_repairing": [],
+  "scope_note": "逐格按当版真实问题重排首泡和持物镜头，保留已读通分镜、对白与三张原参考，不传旧原图。",
+  "prompt_change": {
+    "input_version": "v025",
+    "input_sha256": "3e07b820d56534d37d9e22d1b238afbd04f23c6f8d92a047897a8c89615a63fb",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/实发预检_针线P08_v025_全臂入镜_完整提示词_未发.txt",
+    "previous_prompt_sha256": "40a2d57e6fb89051ad15ed809154e1fab47ee45f9de11b56f3999b8ae260e693",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH",
+        "before": "并排两段短绷线都从一孔入到相对孔，线与孔点实接，在柔和近光下比孔浅、比布深，不用浮在扣外的短高光代替",
+        "after": "在四孔实扣上以三道能单独看清的短绷线连接对孔，每一段能看到两端折入具体的小孔，表现真实紧挨的补缝，没有浮在扣外的划痕；让深一些的线在浅色扣面上吃住光，侧光还要能分出线、孔和衣布，不把孔本身数作针脚",
+        "reason": "圆扣四孔和下方深色长条钮孔明确。扣左右有很淡的短线/细小交叉，但没有清楚到可数或读成数针密实的修补；不能用四个扣孔替代针脚证据。",
+        "changed_approach": "在四孔实扣上以三道能单独看清的短绷线连接对孔，每一段能看到两端折入具体的小孔，表现真实紧挨的补缝，没有浮在扣外的划痕；让深一些的线在浅色扣面上吃住光，侧光还要能分出线、孔和衣布，不把孔本身数作针脚"
+      }
+    ]
+  },
+  "state": "started",
+  "started_at": "2026-12-09T08:49:55.786Z",
+  "preflight_job": "dec09-0843-needle-preflight-01",
+  "preflight_commit": "2ccb4db2fddd3c059c153bdcf0b16ab3dc8a5757"
+}
