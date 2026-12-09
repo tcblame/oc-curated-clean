@@ -1,0 +1,168 @@
+{
+  "image_id": "DS20261126-05-P06",
+  "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209AXIS",
+  "batch_round_id": "READER-20261206-LAUNDRY-P06-R16",
+  "round": 2,
+  "image_version": "v020",
+  "image_sha256": "1640317a325073e0304e4338bcaa6436ff7a322b734e4fc4d0a6b540c4a384f0",
+  "opened_image": true,
+  "opened_at": "2026-12-09T02:10:55.565480540Z",
+  "reviewed_at": "2026-12-09T02:11:41.944433Z",
+  "reviewer": "/root/laundry_r16_v020_immediate",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/laundry_r16_v020_immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/laundry_r16_v020_immediate",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P06同机定轴接续/洗衣P06_v020_即时_创建回执.json",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": {
+    "身份与衣装": {
+      "G1": "未央星饰、高马尾、米色开衫、藏蓝裤；短发朋友灰紫波波及带棕暖光的灰绿卫衣。",
+      "G2": "两人身份清楚；短发者斜挎橙袋，未央米开衫，未见鞋。",
+      "G3": "短发朋友背见深色鞋不接 P04 浅灰；周韵低马尾、藕外套、灰蓝裤、浅袜黑鞋与清单相符；未央鞋裁切不可认。",
+      "G4": "未央侧面轮廓、星饰、马尾与BOFT识别要素相符，米开衫和藏蓝裤，鞋不入画。"
+    },
+    "动作与物理": {
+      "G1": "朋友空手指向机，未央招手靠自己的蓝灰篮。",
+      "G2": "插格伸手入橙袋，主格另一手扶篮、橘落未央大腿处。",
+      "G3": "朋友带原篮从门出，周韵举橘到嘴边，未央手围住膝上橘。",
+      "G4": "未央坐稳，手心橘在前景，眼朝机器。"
+    },
+    "对白与阅读": {
+      "G1": "三句自上至下逐字匹配验收；头旁方向为短发、短发、未央。",
+      "G2": "留着这个。这个最甜。逐字匹配，尾向短发者。",
+      "G3": "你朋友真好。/还行吧。逐字匹配，依次周韵、未央。",
+      "G4": "无对白和页码；机器显示26:18及快洗。"
+    },
+    "空间与因果": {
+      "G1": "机位偏左靠后、窗从左侧收束；凳在左前，椅在右。",
+      "G2": "贴窗椅排、挎包到膝上橘的因果清楚，篮同一连续动作。",
+      "G3": "窗光、椅、离场及赠橘延续；短发鞋色跨页不接。",
+      "G4": "机器更大，窗在左，椅在机左、凳在右前、机右侧面可见，与G1道具左右矛盾；不能仅由倒数识别。"
+    },
+    "构图与画面完成度": {
+      "G1": "机器、篮和二人可读，主要文字不压关键动作。",
+      "G2": "插格与大格边界清楚，手、橙袋口和主格橘读得清。",
+      "G3": "门口背影与近景坐姿分层；对白清楚，未央脚底切框。",
+      "G4": "近景尺度明显，机器和橘形成视线关系，无页码；左右关系不支持连续同轴。"
+    }
+  },
+  "challenge_checks": [
+    {
+      "question": "G1与G4固定物能否支持同侧同轴近景？",
+      "location": "G1 135–379,405–710；G4 648–1016,948–1390",
+      "observation": "G1凳圆心约(159,601)，机门约(240,543)，椅靠机右；G4凳约(960,1252)，机门约(852,1145)，椅靠机左、机右侧面可见。G4是明显近景但不是可信的同侧同轴推进。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者无法持续以凳和椅锁定同一台。",
+      "raw_severity": "blocking",
+      "issue_id": "DOT-1207-DS20261126-05-P06-v018-R15-02"
+    },
+    {
+      "question": "能否锁到P04 G3实际启动的窗前机？",
+      "location": "P04 G3 左下及G4左沿；v020 G1/G4机器及顶部",
+      "observation": "P04 G3指按27分钟/快洗的同机顶有灰毛巾及红白袋；G4左侧近景再露同机，机右后方紧邻椅、右侧近有圆凳。v020 共同的快洗键与旋钮加强型号联系，但P04独有锚点未在 v020 连续呈现：G1机顶大部被挡、相对凳位反转；G4可见机顶无袋/毛巾且机左是椅。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "合理猜是同台，不能从空间确认。",
+      "raw_severity": "blocking",
+      "issue_id": "DOT-1207-DS20261126-05-P06-v018-R15-02"
+    },
+    {
+      "question": "读数和衣团是否仅作支持证据？",
+      "location": "G1约(203,435)与G4约(797,992)",
+      "observation": "26:42到26:18，快洗/旋钮、蓝灰衣团相似，只能证明时间与造型延续，不能排除同型号机器。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "提示先后但不替代机位证据。",
+      "raw_severity": "supporting"
+    },
+    {
+      "question": "受保护的短发朋友鞋色还是原样吗，和P04一致吗？",
+      "location": "G3离门背影约(57–98,1181–1226)；P04 G4右下",
+      "observation": "v020和底图目读均为深棕黑鞋，与P04浅灰帆布鞋显著不同。前景周韵的黑鞋是另一位角色，符合她的衣装。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "跨页衣装仍断；不可据此扩大修图授权。",
+      "raw_severity": "known_protected_out_of_scope",
+      "issue_id": "DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES",
+      "scope_note": "用户原授权仅同机与近景，鞋色问题独立保留，不授权改。"
+    },
+    {
+      "question": "原6句、人与盆/橘及授权以外画面是否保留？",
+      "location": "四格，尤其G2 527–1017,23–761及G3 7–507,774–1530",
+      "observation": "G2/G3及人物动作、六句、说话人、篮/橘和机外主要元素目视与底图一致；G1/G4背景机位/锚点有显著变化，不声称逐像素一致。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "主要剧情和人物关系仍清楚。",
+      "raw_severity": "visual_only"
+    },
+    {
+      "question": "是否必须由布局矛盾另判？",
+      "location": "G4右下半幅；验收同时列layout_rows [2,2] 与镜头说明“收尾通栏”",
+      "observation": "底图与目标均为2×2，保留原编排；镜头文字通栏与布局字段矛盾，不据此新增授权或当作本次失败成因。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "读序正常，不妨碍叙事。",
+      "raw_severity": "spec_conflict"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1207-DS20261126-05-P06-v018-R15-02",
+      "location": "G1 135–379,405–710；G4 648–1016,948–1390",
+      "observation": "G1凳圆心约(159,601)，机门约(240,543)，椅靠机右；G4凳约(960,1252)，机门约(852,1145)，椅靠机左、机右侧面可见。G4是明显近景但不是可信的同侧同轴推进。",
+      "severity": "blocking",
+      "reader_impact": "读者无法持续以凳和椅锁定同一台。"
+    },
+    {
+      "issue_id": "DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES",
+      "location": "G3离门背影约(57–98,1181–1226)；P04 G4右下",
+      "observation": "v020和底图目读均为深棕黑鞋，与P04浅灰帆布鞋显著不同。前景周韵的黑鞋是另一位角色，符合她的衣装。",
+      "severity": "advisory",
+      "reader_impact": "跨页衣装仍断；不可据此扩大修图授权。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1207-DS20261126-05-P06-v018-R15-02",
+    "DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P06同机定轴接续/洗衣P06_v020_即时_审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P06同机定轴接续/洗衣P06_v020_即时_原始实读.json",
+  "review_phase": "immediate",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P06",
+      "version": "v020",
+      "sha256": "1640317a325073e0304e4338bcaa6436ff7a322b734e4fc4d0a6b540c4a384f0",
+      "git_blob": "ab07338ad3460bf6502effab286d600598f73896",
+      "bytes": 2422248
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P06同机定轴接续/洗衣P06_v020_即时_原始实读.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1207-DS20261126-05-P06-v018-R15-02": {
+      "result": "still_present",
+      "location": "G1 135–379,405–710；G4 648–1016,948–1390",
+      "observation": "G1凳圆心约(159,601)，机门约(240,543)，椅靠机右；G4凳约(960,1252)，机门约(852,1145)，椅靠机左、机右侧面可见。G4是明显近景但不是可信的同侧同轴推进。"
+    }
+  },
+  "release_eligible": false
+}
