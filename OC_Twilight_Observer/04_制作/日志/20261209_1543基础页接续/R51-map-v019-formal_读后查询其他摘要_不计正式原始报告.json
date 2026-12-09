@@ -1,0 +1,172 @@
+{
+  "context_id": "6b190cdb-fe50-83e9-8a67-5b1afb7bf194",
+  "context_id_source": "CODEX_THREAD_ID",
+  "image_id": "DS20261126-10-P04",
+  "version": "v019",
+  "bytes": 2749973,
+  "sha256": "ad0b15ee1e81701c836de29b9f19e2d00fa20473b6c2c03be833a57a8bbbd110",
+  "git_blob": "ae897369c0d9339c21b8e9cfb365da6aff6ff8f9",
+  "opened_at": "2026-12-09T08:10:14Z",
+  "reviewed_at": "2026-12-09T08:10:21Z",
+  "target_open_count": 1,
+  "target_tool_receipt": "tools.view_image 单次调用成功返回整图",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "previous_reviews_visibility_note": "独立整图检查及形成判断后，误调用状态查询而显示其他复审摘要；未作为依据，不建议计入严格盲审门禁。未查读知识库、长期记忆文件、旧目标、旧审核文件、提示词或生产清单。",
+  "kb_hints": "none",
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "references_displayed": [
+    "BOFT-v002",
+    "P03-v015"
+  ],
+  "references_not_opened": [
+    "P04-v009"
+  ],
+  "outcome": "fail",
+  "categories": {
+    "identity_outfit": "G1/G2/G4未央金星高马尾、奶油衣浅灰裤；短发朋友紫连帽与深裤，和相邻对照可辨。G3未央缺失。",
+    "anatomy_position": "G1/G2人物相对镜头与阿姨位置不合；G3无未央；G4握杆和邀请动作可读。",
+    "exact_text": "10/10逐字匹配, 无额外标题页码。",
+    "balloons_reading": "G3第三泡尖落姐姐襟部，不是嘴；G4纵向顶线有竞争。",
+    "continuity_regression": "两处楼梯实级超八；三箱与绿棚连续、巷底是平路。"
+  },
+  "observations": [
+    {
+      "panel": 1,
+      "text": [
+        "小姑娘，你们从哪儿搬过来的？",
+        "上面那条街。"
+      ],
+      "observation": "灰巷、两学生与底下三箱，棚未出现，未央指路。两泡从左上到右下、朝对应头侧。实梯超过八级；镜头在上端俯拍。"
+    },
+    {
+      "panel": 2,
+      "text": [
+        "那边有坡道啊。",
+        "绕一下，多走五十米。",
+        "……现在知道了。"
+      ],
+      "observation": "前景三箱、两人同车在下，服装连续；阿姨在左侧下段站着指，未见顶端门槛与豇豆红袋。两上泡朝阿姨头侧、第三泡朝短发朋友；台阶实高超过八。"
+    },
+    {
+      "panel": 3,
+      "text": [
+        "来了来了，辛苦。你们走的哪边？",
+        "台阶那边。",
+        "哎呀，那边有坡道，绕一下就行。"
+      ],
+      "observation": "远阶脚经连续平巷直到同高侧门，棚在门楣。三箱（后一大、前二小），朋友双手握杆、姐姐向她打招呼；未央未见。左高→右中→左下，第三尾在姐胸前。"
+    },
+    {
+      "panel": 4,
+      "text": [
+        "刚知道。",
+        "没事，搬都搬来了。进来喝杯水。"
+      ],
+      "observation": "再现同绿棚玻门、姐姐抬手邀请，朋友握杆、未央侧身答，三箱仍在车。两泡各指对应头侧，左泡虽在左但略低。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "排除灰线、阴影和平台后是否同为八级？",
+      "location": "G1/G2、P03 G2",
+      "observation": "G1从贴镜头平台下沿往远端数，至少10个完整有立面的鼻口；G2从前景平地到上平台至少12个完整立面，差值不取顶端细灰线、光斑或平台内缘。P03 G2从下到上可数8个实高。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "同一段短梯被画成明显更长的台阶，不能接P03。"
+    },
+    {
+      "question": "从车旁低端仰看、阿姨在上端的空间是否成立？",
+      "location": "G1/G2",
+      "observation": "G1近处的大比例阿姨视线向下，车和二人在远处下方；镜头在高处。G2阿姨立于左侧下段、与女孩在近处同框；上端空，无门槛上坐姿及膝边红袋和豆角。她伸手方向在画面上还指入阶梯左缘，没有清楚离开楼梯轴线。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "楼梯两端的对话空间及坡道绕行指示不可靠。"
+    },
+    {
+      "question": "随行两人及接收姐姐是否齐备？",
+      "location": "G3",
+      "observation": "能定位接收姐姐与短发朋友，画面上没有未央的身体、发饰或并行位置。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "G2两人到达后突然少一人，G4再出现。"
+    },
+    {
+      "question": "尾尖到说话者嘴边吗？",
+      "location": "G3三泡",
+      "observation": "第一泡尖落至姐姐头侧；第二泡向短发朋友头侧；第三泡从下方反指姐姐胸前衣襟而不是嘴边。读序仍自然。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "第三句能靠上下文归属，但嘴边锚点没对准。"
+    },
+    {
+      "question": "左起答话有无竞争读序？",
+      "location": "G4",
+      "observation": "右侧第二泡的顶线比左侧第一泡高，左泡在左且横向分离；可以先读左，但也可能先扫右。",
+      "result": "concern",
+      "severity": "advisory",
+      "reader_impact": "可能先读到招呼，未证实必然倒读。"
+    },
+    {
+      "question": "三箱是否被搭接线或折边虚增，车是否跨阶？",
+      "location": "G1–G4",
+      "observation": "每格一大、二小箱，G4第三箱被植物部分挡但独立顶面可读；G3远处阶脚到门是平路，G4同绿棚，轮未画出正在爬门槛。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "地点与货物交接关系可辨。"
+    },
+    {
+      "question": "对白逐字与说话顺序有无漏字、重复？",
+      "location": "G1–G4",
+      "observation": "十条逐字吻合；各格可按既定序读，但G4提示见上。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不需改对白。"
+    }
+  ],
+  "issues": [
+    {
+      "question": "排除灰线、阴影和平台后是否同为八级？",
+      "location": "G1/G2、P03 G2",
+      "observation": "G1从贴镜头平台下沿往远端数，至少10个完整有立面的鼻口；G2从前景平地到上平台至少12个完整立面，差值不取顶端细灰线、光斑或平台内缘。P03 G2从下到上可数8个实高。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "同一段短梯被画成明显更长的台阶，不能接P03。"
+    },
+    {
+      "question": "从车旁低端仰看、阿姨在上端的空间是否成立？",
+      "location": "G1/G2",
+      "observation": "G1近处的大比例阿姨视线向下，车和二人在远处下方；镜头在高处。G2阿姨立于左侧下段、与女孩在近处同框；上端空，无门槛上坐姿及膝边红袋和豆角。她伸手方向在画面上还指入阶梯左缘，没有清楚离开楼梯轴线。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "楼梯两端的对话空间及坡道绕行指示不可靠。"
+    },
+    {
+      "question": "随行两人及接收姐姐是否齐备？",
+      "location": "G3",
+      "observation": "能定位接收姐姐与短发朋友，画面上没有未央的身体、发饰或并行位置。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "G2两人到达后突然少一人，G4再出现。"
+    },
+    {
+      "question": "尾尖到说话者嘴边吗？",
+      "location": "G3三泡",
+      "observation": "第一泡尖落至姐姐头侧；第二泡向短发朋友头侧；第三泡从下方反指姐姐胸前衣襟而不是嘴边。读序仍自然。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "第三句能靠上下文归属，但嘴边锚点没对准。"
+    },
+    {
+      "question": "左起答话有无竞争读序？",
+      "location": "G4",
+      "observation": "右侧第二泡的顶线比左侧第一泡高，左泡在左且横向分离；可以先读左，但也可能先扫右。",
+      "result": "concern",
+      "severity": "advisory",
+      "reader_impact": "可能先读到招呼，未证实必然倒读。"
+    }
+  ]
+}
