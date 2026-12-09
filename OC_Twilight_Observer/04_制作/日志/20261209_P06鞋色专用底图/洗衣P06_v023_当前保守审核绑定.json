@@ -1,0 +1,134 @@
+{
+  "image_id": "DS20261126-05-P06",
+  "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209AXIS",
+  "batch_round_id": "READER-20261206-LAUNDRY-P06-R19",
+  "round": 5,
+  "image_version": "v023",
+  "image_sha256": "df96ed89392aaeff8b3a79c6226a83b9f44876d89089716506444282669ae529",
+  "opened_image": true,
+  "opened_at": "2026-12-09T03:48:28Z",
+  "reviewed_at": "2026-12-09T03:48:32Z",
+  "reviewer": "/root/laundry_r19_v023_formal",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/laundry_r19_v023_formal",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/laundry_r19_v023_formal",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋色专用底图/洗衣P06_v023_正式独立创建凭据.json",
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "G1": {
+      "identity_outfit": "未央星饰高马尾、琥珀眼、米白开衫藏蓝裤；短发朋友灰紫波波、卫衣、深灰裤；两篮按画幅可见。",
+      "anatomy_position": "朋友抬手指向洗衣机，未央靠蓝灰篮并举手，肢体可追踪。",
+      "exact_text": [
+        "看洗衣机啊。",
+        "万一有人想动你的桶呢。",
+        "快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。"
+      ],
+      "balloons_reading": "上方两泡依次给短发朋友，第三泡在下且尾靠未央头侧。",
+      "continuity_regression": "沿窗洗衣机、木圆凳及后方塑料椅与底图未见视觉变化；显示 26:42、快洗。"
+    },
+    "G2": {
+      "identity_outfit": "两人脸发衣装与 G1 相续。",
+      "anatomy_position": "插格手从橘袋取橘；主格朋友另一手扶篮，伸手把橘子搁在未央膝上，未央双手位置可辨。",
+      "exact_text": [
+        "留着这个。这个最甜。"
+      ],
+      "balloons_reading": "唯一泡向短发朋友头侧，先后无歧义。",
+      "continuity_regression": "送橘、袋、篮、接触点与底图未见视觉变化。"
+    },
+    "G3": {
+      "identity_outfit": "三人辨识清楚。朋友本人鞋仍深；周韵前景鞋改变；未央星饰高马尾和米白开衫保持。",
+      "anatomy_position": "朋友背影穿过左门框、提篮与橘袋分离；周韵持橘肉临嘴，朝门方向；未央手围膝上整橘。",
+      "exact_text": [
+        "你朋友真好。",
+        "还行吧。"
+      ],
+      "balloons_reading": "上左泡尾对周韵，上右稍低泡尾对未央；说话人与顺序明晰。",
+      "continuity_regression": "送橘结局与篮袋走向保持；实际朋友鞋改色未见且前景周韵鞋发生不应有改动。"
+    },
+    "G4": {
+      "identity_outfit": "未央星饰、琥珀眼、高马尾、米白开衫及深蓝裤仍与前格一致。",
+      "anatomy_position": "未央坐稳双手护橘，脸朝机器；滚筒衣物及座位纵深可见。",
+      "exact_text": [],
+      "balloons_reading": "无气泡，无对白，数显非对白。",
+      "continuity_regression": "26:18、快洗；与 G1 同一窗边机轴、显示左/旋钮右/右侧门把/蓝灰衣物重合，圆凳在机与椅之间，粉椅沿窗后排，近景连续；与 v022 未见视觉变化。P04 先行窗下机与窗侧位置一致。"
+    }
+  },
+  "challenge_checks": [
+    {
+      "issue_id": "DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES",
+      "question": "本次授权修复项是否从图上证实？",
+      "location": "G3 门口短发朋友两只鞋 [57,1184,97,1225]",
+      "observation": "门口短发朋友两鞋仍深，所改浅色是前景周韵，不是目标。窗前机保留。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "不影响角色与离场识读，但严格全页衣装验收不通过。"
+    },
+    {
+      "issue_id": "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES",
+      "location": "G3周韵鞋 [15,1393,124,1519]",
+      "observation": "前景周韵两只鞋较 v022 改浅，非授权修订对象；远景实际朋友鞋仍深。",
+      "severity": "blocking",
+      "reader_impact": "错误角色衣装回归，恢复时不得改变原窗前机。",
+      "question": "复查保护区域，是否仍有明确阻断？",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES",
+      "location": "G3 门口短发朋友两只鞋 [57,1184,97,1225]",
+      "observation": "门口短发朋友两鞋仍深，所改浅色是前景周韵，不是目标。窗前机保留。",
+      "severity": "blocking",
+      "reader_impact": "不影响角色与离场识读，但严格全页衣装验收不通过。"
+    },
+    {
+      "issue_id": "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES",
+      "location": "G3周韵鞋 [15,1393,124,1519]",
+      "observation": "前景周韵两只鞋较 v022 改浅，非授权修订对象；远景实际朋友鞋仍深。",
+      "severity": "blocking",
+      "reader_impact": "错误角色衣装回归，恢复时不得改变原窗前机。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES",
+    "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋色专用底图/洗衣P06_v023_当前保守审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋色专用底图/洗衣P06_v023_正式独立原始审图.json",
+  "review_phase": "batch_rereview",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P06",
+      "version": "v023",
+      "sha256": "df96ed89392aaeff8b3a79c6226a83b9f44876d89089716506444282669ae529",
+      "git_blob": "aa0b8c73100145ee149e454206ff664d7a821d55",
+      "bytes": 2433785
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋色专用底图/洗衣P06_v023_正式独立原始审图.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES": {
+      "result": "still_present",
+      "location": "G3 门口短发朋友两只鞋 [57,1184,97,1225]",
+      "observation": "门口短发朋友两鞋仍深，所改浅色是前景周韵，不是目标。窗前机保留。"
+    }
+  }
+}
