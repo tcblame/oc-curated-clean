@@ -26,6 +26,7 @@ ID = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 SHA1 = r"[0-9a-f]{40}"
 SHA256 = r"[0-9a-f]{64}"
 ZERO = "0" * 40
+MAX_PRIVATE_ORIGINAL_BYTES = 32 * 1024 * 1024
 GATE_FIELDS = {
     "structure": set(), "batch": {"step", "image", "work_order"},
     "prompts": {"story", "image", "started_at"}, "prompt-plan": {"image", "request"},
@@ -460,6 +461,77 @@ def refresh_manifest_bridge(work):
     git(work, "add", "-A", "--", MANIFEST, BRIDGE + "/读取索引.txt", BRIDGE + "/production_manifest")
 
 
+def github_release_response(repo, resource, accept):
+    proc = subprocess.run(
+        ["gh", "api", "-H", f"Accept: {accept}", f"repos/{repo}/releases/{resource}"],
+        capture_output=True, timeout=60,
+    )
+    require(proc.returncode == 0, "未能从当前私库读取封账附件")
+    return proc.stdout
+
+
+def download_private_original(release_id, asset_id, filename, size):
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    require(matches(repo, r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"), "缺少 GitHub 执行器仓库身份")
+    release = json.loads(github_release_response(repo, release_id, "application/vnd.github+json"))
+    require(release.get("id") == release_id and release.get("draft") is True
+            and matches(release.get("tag_name"), rf"dot-private-{ID}"), "原件必须来自当前仓库的私有封账草稿")
+    assets = [asset for asset in release.get("assets", []) if asset.get("id") == asset_id]
+    require(len(assets) == 1 and assets[0].get("name") == filename and assets[0].get("size") == size
+            and assets[0].get("state") == "uploaded", "封账附件文件名、大小或状态与真实终态不符")
+    return github_release_response(repo, f"assets/{asset_id}", "application/octet-stream")
+
+
+def materialize_private_original(work, tip, raw_input, manifest, required, local):
+    check_fields(raw_input, ("image_id", "version", "work_order", "release_id", "asset_id"))
+    image_id, version, order = (raw_input[key] for key in ("image_id", "version", "work_order"))
+    release_id, asset_id = (raw_input[key] for key in ("release_id", "asset_id"))
+    require(matches(image_id, ID) and matches(version, r"v[0-9]{3,6}") and matches(order, ID)
+            and all(type(value) is int and 0 < value < 2**63 for value in (release_id, asset_id)),
+            "封账附件的图位、版本、工单或 GitHub ID 不合规")
+    require({"gate": "batch", "step": "submit", "work_order": order} in required,
+            "封账附件只能用于该工单的正式封账")
+    image = rows_by_id(manifest["images"], "image_id").get(image_id)
+    require(image is not None, "封账附件图位不在生产清单")
+    story = rows_by_id(manifest["stories"], "story_id").get(image["story_id"])
+    source = story.get("source_story") if story else None
+    require(isinstance(source, str) and source.startswith("OC_Twilight_Observer/02_故事/")
+            and all(part not in {"", ".", ".."} for part in source.split("/"))
+            and "\\" not in source, "封账附件图位缺少已登记的故事来源")
+    ledger_path = str(PurePosixPath(source).with_name("原生调用事实.jsonl"))
+    blob = tree_entry(work, tip, ledger_path)
+    require(blob is not None, "缺少当前生产分支的原生调用账本")
+    entries = (json.loads(line) for line in bounded_blob(work, blob, 32 * 1024 * 1024).splitlines() if line.strip())
+    completed = [entry for entry in entries if entry.get("state") == "completed"
+                 and (entry.get("target_id"), entry.get("image_version"), entry.get("work_order_id"))
+                 == (image_id, version, order)]
+    require(len(completed) == 1, "需要唯一、已经完成的该版本工单终态")
+    terminal = completed[0]
+    filename = f"{image_id}_{version}_模型原图.png"
+    size, sha, git_blob = (terminal.get(key) for key in ("bytes", "sha256", "git_blob"))
+    require(terminal.get("output_git_present") is False and terminal.get("output_path_or_error") == filename
+            and type(size) is int and 0 < size <= MAX_PRIVATE_ORIGINAL_BYTES
+            and matches(sha, SHA256) and matches(git_blob, SHA1), "终态不是可核验的 Git 外原图")
+    destination = work / filename
+    require(tree_entry(work, tip, filename) is None and not destination.exists()
+            and not destination.is_symlink(), "原图仅可写入隔离树的空闲未跟踪路径")
+    if local:
+        directory = os.environ.get("DOT_PRIVATE_ORIGINALS_DIR")
+        require(directory, "隔离本地验证需要 DOT_PRIVATE_ORIGINALS_DIR")
+        path = Path(directory) / filename
+        require(path.is_file() and path.stat().st_size == size, "隔离本地原件不存在或大小不符")
+        raw = path.read_bytes()
+    else:
+        raw = download_private_original(release_id, asset_id, f"{image_id}_{version}.png", size)
+    require(len(raw) == size and hashlib.sha256(raw).hexdigest() == sha
+            and git(work, "hash-object", "--stdin", data=raw).decode().strip() == git_blob,
+            "私有原件的字节数、SHA-256 或 Git blob 与真实终态不符")
+    with destination.open("xb") as output:
+        output.write(raw)
+    return {"image_id": image_id, "version": version, "work_order": order, "bytes": size,
+            "sha256": sha, "git_blob": git_blob}
+
+
 def utc_now():
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
@@ -490,12 +562,14 @@ def job(root, tip, jid, file, local):
         receipt["request_commit"] = source
         require(tree_entry(root, source, file) == blob, "已提交的请求内容不可改写，请换用新 ID")
         spec = json.loads(bounded_blob(root, blob, 65536))
-        check_fields(spec, ("schema_version", "job_id", "operation", "checks", "base_commit"), ("patch", "files", "stories", "work_order", "round_id", "pages"))
+        check_fields(spec, ("schema_version", "job_id", "operation", "checks", "base_commit"),
+                     ("patch", "files", "stories", "work_order", "round_id", "pages", "private_original"))
         base, op, checks = spec["base_commit"], spec["operation"], spec["checks"]
         require(type(spec["schema_version"]) is int and spec["schema_version"] == 1 and spec["job_id"] == jid
                 and matches(base, SHA1), "请求版本、ID 或基线错误")
         receipt["requested_base"] = base
         require(op in ("gate", "apply_manifest", "publish", "batch_preflight", "work_queue"), "未知操作")
+        require("private_original" not in spec or op == "apply_manifest", "私有原件仅供清单封账回写")
         planning = op in ("batch_preflight", "work_queue")
         scoped = op == "batch_preflight" or (op == "work_queue" and bool({"work_order", "round_id"} & spec.keys()))
         scope_fields = {"work_order", "round_id"} if scoped else set()
@@ -532,6 +606,10 @@ def job(root, tip, jid, file, local):
                 candidate = json.loads((work / MANIFEST).read_bytes())
                 targets = {item.get("target") for item in spec["files"]} if op == "publish" else set()
                 required.extend(protect_manifest_history(previous, candidate, targets))
+                if "private_original" in spec:
+                    receipt["private_original"] = materialize_private_original(
+                        work, tip, spec["private_original"], previous, required, local,
+                    )
                 from Dot审核身份 import verify_new_reviews
                 verify_new_reviews(work, previous, candidate)
                 receipt["manifest_history_checked_against"] = tip

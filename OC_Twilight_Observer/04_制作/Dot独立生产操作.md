@@ -101,6 +101,8 @@ python3 OC_Twilight_Observer/04_制作/工具/Dot准备清单回写.py \
 4. 读取结果分支回执，`status=passed` 后再核对 production_commit 上的清单与镜像。若其他任务已改变基线，执行器报冲突并保留对方内容；Dot 取新基线按对象合入自己的真实增量，生成新请求，不重复生图、不覆盖旧记录。失败回执不代表清单已保存。
 5. 清单事实保存不等于图片放行。轮末仍运行整轮 submit、逐图 dot-review；正式图片和画廊按下面的候选发布请求执行，不能先向正式目录提交图片再检查。新参考、工作原图和实际调用事实按原规则及时归档，不冒称精选。回写器强制保护旧预算、提示词基线、冻结工单/轮次及旧审核修复，允许补齐缺失字段和追加真实新事实。新封账或完成状态会自动要求相应正式门禁。候选回写不能用只读取旧远端的 `prompts` 作为候选通过证据。
 
+未放行原图已在私有归档且封账门禁需要读取时，逐工单准备单独的 `apply_manifest` 请求。由有仓库权限的操作方将原始 PNG 作为同一私库未发布的 `dot-private-*` Release 草稿附件，附件名为 `<image_id>_<version>.png`。在请求中加 `private_original`，填写 `image_id`、`version`、`work_order`、`release_id` 和 `asset_id`。执行器从已提交账本核对真实终态、字节数、SHA-256 和 Git blob，将原件按账本路径放入隔离工作树供原门禁读取。原件留在 Git 外。回读 `codex/dot-runtime` 的回执和实际生产清单后，清理临时草稿。隔离本地实跑用 `--local-refs` 和 `DOT_PRIVATE_ORIGINALS_DIR`，目录内沿用账本的原图文件名。
+
 ## 正式图片与画廊的候选发布
 
 Dot 先将模型原图以工作稿身份归档，将待发布的索引、画廊、README 和逐篇收录 JSON 存在 `Dot执行请求/候选/<job_id>/`，保持当前正式目录不变。创建 `operation: "publish"` 的小请求，声明 `stories` 与 `files`。每个 files 项为 `{ "source": "已归档源路径", "target": "正式目标路径", "source_blob": "源文件40位Git blob" }`；其他顶层字段仍是 schema_version、job_id、base_commit、checks。

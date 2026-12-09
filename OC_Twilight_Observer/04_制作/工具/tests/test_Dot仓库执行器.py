@@ -388,6 +388,80 @@ class WorkerTests(unittest.TestCase):
         self.assertIn("读取已发布远端", result["error"])
         self.assertIsNone(result["production_commit"])
 
+    def private_original_fixture(self, *, output="page_v010_模型原图.png", state="completed"):
+        raw = b"private original fixture"
+        identity = {
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest(),
+            "bytes": len(raw),
+        }
+        request = {"image_id": "page", "version": "v010", "work_order": "order",
+                   "release_id": 20, "asset_id": 30}
+        submit = {"gate": "batch", "step": "submit", "work_order": "order"}
+        start = {"target_id": "page", "image_version": "v010", "work_order_id": "order", "state": "started"}
+        end = {**start, **identity, "state": state, "output_path_or_error": output, "output_git_present": False}
+        story = Path("OC_Twilight_Observer/02_故事/fixture")
+        manifest = {**self.data,
+                    "stories": [{"story_id": "story", "source_story": (story / "story.md").as_posix()}],
+                    "images": [{"image_id": "page", "story_id": "story"}]}
+        (self.root / story).mkdir(parents=True)
+        (self.root / story / "story.md").write_text("Fixture story\n", encoding="utf-8")
+        (self.root / story / "原生调用事实.jsonl").write_text(
+            "".join(json.dumps(row) + "\n" for row in (start, end)), encoding="utf-8"
+        )
+        self.manifest.write_bytes(self.encode(manifest))
+        self.commit("private original lookup fixture")
+        return raw, identity, request, manifest, [submit]
+
+    def test_private_original_uses_ledger_identity_without_staging_png(self):
+        raw, identity, request, manifest, required = self.private_original_fixture()
+        with patch.object(worker, "download_private_original", return_value=raw) as download:
+            result = worker.materialize_private_original(self.root, self.sha("HEAD"), request,
+                                                         manifest, required, local=False)
+        download.assert_called_once_with(20, 30, "page_v010.png", len(raw))
+        self.assertEqual({key: result[key] for key in identity}, identity)
+        destination = "page_v010_模型原图.png"
+        self.assertEqual((self.root / destination).read_bytes(), raw)
+        self.assertEqual(self.git("status", "--short", "-z").decode(), f"?? {destination}\0")
+
+    def test_private_original_rejects_same_size_content_with_wrong_hash(self):
+        raw, _, request, manifest, required = self.private_original_fixture()
+        with patch.object(worker, "download_private_original", return_value=b"x" * len(raw)) as download:
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                worker.materialize_private_original(self.root, self.sha("HEAD"), request,
+                                                    manifest, required, local=False)
+        download.assert_called_once()
+        self.assertEqual(self.git("status", "--short"), b"")
+
+    def test_private_original_requires_submit_for_its_original_work_order(self):
+        _, _, request, manifest, _ = self.private_original_fixture()
+        wrong_submit = [{"gate": "batch", "step": "submit", "work_order": "another-order"}]
+        with patch.object(worker, "download_private_original") as download:
+            with self.assertRaisesRegex(ValueError, "该工单的正式封账"):
+                worker.materialize_private_original(self.root, self.sha("HEAD"), request,
+                                                    manifest, wrong_submit, local=False)
+        download.assert_not_called()
+        self.assertEqual(self.git("status", "--short"), b"")
+
+    def test_private_original_rejects_ledger_path_outside_checkout(self):
+        _, _, request, manifest, required = self.private_original_fixture(output="../escaped.png")
+        with patch.object(worker, "download_private_original") as download:
+            with self.assertRaisesRegex(ValueError, "终态不是可核验的 Git 外原图"):
+                worker.materialize_private_original(self.root, self.sha("HEAD"), request,
+                                                    manifest, required, local=False)
+        download.assert_not_called()
+        self.assertFalse((self.root.parent / "escaped.png").exists())
+        self.assertEqual(self.git("status", "--short"), b"")
+
+    def test_private_original_rejects_a_failed_ledger_event_as_a_source(self):
+        _, _, request, manifest, required = self.private_original_fixture(state="failed")
+        with patch.object(worker, "download_private_original") as download:
+            with self.assertRaisesRegex(ValueError, "需要唯一、已经完成的该版本工单终态"):
+                worker.materialize_private_original(self.root, self.sha("HEAD"), request,
+                                                    manifest, required, local=False)
+        download.assert_not_called()
+        self.assertEqual(self.git("status", "--short"), b"")
+
     def test_staged_rejects_deletions(self):
         path = self.root / "approved.png"
         path.write_bytes(b"historic fixture")
