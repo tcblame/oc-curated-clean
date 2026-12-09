@@ -1,0 +1,122 @@
+{
+  "image_id": "DS20261126-10-P04",
+  "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04",
+  "batch_round_id": "READER-20261201-SEVEN-R43",
+  "round": 9,
+  "image_version": "v012",
+  "image_sha256": "ef925a17b21f6249a314d575d08f647305c19651cc8f70cde7081e2b18567105",
+  "opened_image": true,
+  "opened_at": "2026-12-09T02:57:07.302638571Z",
+  "reviewed_at": "2026-12-09T02:57:11.766664796Z",
+  "reviewer": "/root/map_r43_v012_formal",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/map_r43_v012_formal",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/map_r43_v012_formal",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R42后双线续修/地图P04_v012_正式独立创建凭据.json",
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "G1": {
+      "identity_outfit": "阿姨棕外套灰裤，左侧红袋与菜篮；短发朋友紫帽衫深裤；未央星饰黑色高马尾、米色开衫及灰裤，保持本故事穿着。",
+      "anatomy_position": "两姑娘位于巷底，阿姨在左门边坐着；未央右手指向上街，左手在车侧，短发朋友靠车；无明确穿插。",
+      "exact_text": [
+        "小姑娘，你们从哪儿搬过来的？",
+        "上面那条街。"
+      ],
+      "balloons_reading": "上左尾指阿姨，下右尾指未央；问答先后明确。",
+      "continuity_regression": "同一巷内灰阶、车内一大两小三箱。排除高处平地边之后可计8个梯级鼻线；与G2计数不一致。"
+    },
+    "G2": {
+      "identity_outfit": "阿姨、朋友、未央各自造型与G1一致，未央侧脸及星饰可辨。",
+      "anatomy_position": "阿姨伸臂右指，另一手持菜，女孩在车两侧对视，无明确位置或实体穿插。",
+      "exact_text": [
+        "那边有坡道啊。",
+        "绕一下，多走五十米。",
+        "……现在知道了。"
+      ],
+      "balloons_reading": "上两泡都指左侧阿姨，第三泡尖端落在短发朋友头轮廓外但朝向她，归属与顺序明确。",
+      "continuity_regression": "车里一大两小仍可见。楼梯轮廓排除顶部平地仍超过8级，故同段阶数连续性未通过。"
+    },
+    "G3": {
+      "identity_outfit": "两姑娘造型延续，收件姐姐黑发深绿外套深色裤，与G4相符。",
+      "anatomy_position": "短发朋友双手握车把，未央在左随行，姐姐在门口面向她们以开放手势招呼。",
+      "exact_text": [
+        "来了来了，辛苦。你们走的哪边？",
+        "台阶那边。",
+        "哎呀，那边有坡道，绕一下就行。"
+      ],
+      "balloons_reading": "上泡尾朝门口姐姐但尖端与头之间留空，中泡向短发朋友，下泡回指开口的姐姐；可顺序正确归属。",
+      "continuity_regression": "左侧阶尾与墙脚连到巷底，右前为同一绿棚门口。车厢里后大前两小，共三箱。"
+    },
+    "G4": {
+      "identity_outfit": "未央米开衫、灰裤与星饰；短发朋友紫衫深裤；姐姐深绿外套，未见换衣。",
+      "anatomy_position": "朋友向门内推车，姐姐摊掌让进，未央跟在左边；车轮和前缘局部被植物/画框遮挡，非增件。",
+      "exact_text": [
+        "刚知道。",
+        "没事，搬都搬来了。进来喝杯水。"
+      ],
+      "balloons_reading": "左泡尾朝未央的头缘而非朋友；右泡尾向姐姐。右泡顶更高可能抢读，左到右并接 G3 依然能读出正确问答，不判已证实倒序。另记，不扩大楼梯修复范围。",
+      "continuity_regression": "同一绿棚门框及三箱，车随朋友由巷底到进门方向。"
+    }
+  },
+  "challenge_checks": [
+    {
+      "issue_id": "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS",
+      "question": "本版本次实修的唯一阻断是否能从当前像素排除？",
+      "location": "G2 阶腰，约 y533→260，排除上下平台",
+      "observation": "即使排除门台交叠及顶平台，可辨灰立面至少九个；G1与P03八级不能证明G2连贯。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "路线故事能懂；按本轮明确交叉验收，P03的短梯和P04长梯不能当作同一阶段。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS",
+      "location": "G2 阶腰，约 y533→260，排除上下平台",
+      "observation": "即使排除门台交叠及顶平台，可辨灰立面至少九个；G1与P03八级不能证明G2连贯。",
+      "severity": "blocking",
+      "reader_impact": "路线故事能懂；按本轮明确交叉验收，P03的短梯和P04长梯不能当作同一阶段。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R42后双线续修/地图P04_v012_当前保守审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R42后双线续修/地图P04_v012_正式独立原始审图.json",
+  "review_phase": "batch_rereview",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-10-P04",
+      "version": "v012",
+      "sha256": "ef925a17b21f6249a314d575d08f647305c19651cc8f70cde7081e2b18567105",
+      "git_blob": "a97c6cf8e4a36936210fffa0d642aeda12343b5a",
+      "bytes": 2657257
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R42后双线续修/地图P04_v012_正式独立原始审图.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS": {
+      "result": "still_present",
+      "location": "G2 阶腰，约 y533→260，排除上下平台",
+      "observation": "即使排除门台交叠及顶平台，可辨灰立面至少九个；G1与P03八级不能证明G2连贯。"
+    }
+  }
+}
