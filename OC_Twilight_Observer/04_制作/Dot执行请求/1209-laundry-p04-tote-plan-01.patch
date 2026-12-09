@@ -1,0 +1,282 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index e76883713c2cd9fe6c61f5b2eb4322d48dd2ad86..b39858c076ad70b01fabde97bf5aed2573ed2206 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -7087,6 +7087,16 @@
+                 "closed_at": "2026-12-09T02:17:15.233Z"
+               }
+             ]
++          },
++          {
++            "work_order_id": "READER-20261209-LAUNDRY-P04",
++            "cycle_id": "WEIYANG-20261126",
++            "parent_round_id": "WEIYANG-20261126-W22",
++            "source_record": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04正式增量工单.json",
++            "image_ids": [
++              "DS20261126-05-P04"
++            ],
++            "rounds": []
+           }
+         ]
+       },
+@@ -142446,7 +142456,7 @@
+           "addressed_issue_ids": []
+         }
+       ],
+-      "next_action": "保持已入库当版；本轮阅读重审通过，4K未启动，不按旧问题重新返修。",
++      "next_action": "P04 v008 保留既有入库像素。单页新增果袋衔接工单，先过 plan 并冻结同版 R01 独立首读。",
+       "budget_id": "DS20261126-05-P04",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
+       "budget_scope": "image",
+@@ -142465,19 +142475,25 @@
+         "public_evidence": "OC_Twilight_Observer/04_制作/日志/20261126_Dot小时执行恢复/20261127_批量初稿/05_洗衣机还剩七分钟/P04_统一初审_R01_原始报告.json"
+       },
+       "review_batch": {
+-        "batch_id": "READERIMPACT-20261130:DS20261126-05-P04",
++        "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04",
++        "work_order_id": "READER-20261209-LAUNDRY-P04",
+         "image_id": "DS20261126-05-P04",
+-        "execution_mode": "continuous_review_repair",
+-        "policy_version": "reader-impact-v1",
+-        "policy_reassessment_source_batch_id": "DS20261126-takeover-review:DS20261126-05-P04",
+         "budget_id": "DS20261126-05-P04",
++        "presentation_id": "DS20261126-05-P04-PRESENTATION-20261209-TOTE",
++        "execution_mode": "batch_review_repair",
++        "policy_version": "reader-impact-v1",
++        "status": "pending_dot_review",
++        "presentation_status": "active",
++        "opened_at": "2026-12-09T02:21:11.403Z",
+         "start_image_version": "v008",
+         "start_image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+         "image_version": "v008",
+         "image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+-        "status": "completed",
+-        "presentation_status": "active",
+-        "completed_at": "2026-11-30T08:31:02.494703+00:00"
++        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04_同袋_局修拟稿_未发.txt",
++        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P04同袋接续/洗衣P04正式增量工单.json",
++        "prior_actual_generation_rounds_in_same_presentation": 0,
++        "maximum_total_actual_generation_rounds": 5,
++        "remaining_actual_presentation_generations": 5
+       },
+       "legacy_review_evidence_history": [
+         {
+@@ -142755,73 +142771,23 @@
+           "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-05-P04_视觉描述.json",
+           "description_source_blob": "cb819e98e963f86d82994fb3c855a9aed4647b027ba6b5eda458507289771647",
+           "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-05-P04_视觉描述.json"
++        },
++        {
++          "batch_id": "READERIMPACT-20261130:DS20261126-05-P04",
++          "image_id": "DS20261126-05-P04",
++          "execution_mode": "continuous_review_repair",
++          "policy_version": "reader-impact-v1",
++          "policy_reassessment_source_batch_id": "DS20261126-takeover-review:DS20261126-05-P04",
++          "budget_id": "DS20261126-05-P04",
++          "start_image_version": "v008",
++          "start_image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
++          "image_version": "v008",
++          "image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
++          "status": "completed",
++          "presentation_status": "active",
++          "completed_at": "2026-11-30T08:31:02.494703+00:00"
+         }
+       ],
+-      "presentation_iteration": {
+-        "status": "description_ready",
+-        "abandoned_batch_id": "DS20261126-takeover-review:DS20261126-05-P04",
+-        "abandoned_at": "2026-11-29T20:50:31+08:00",
+-        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-05-P04_v008_attempt08_实发.txt#sha256:feacb70a252e07bd56ddf4baaf5ba856ebae567d5ccb71c1ecde5529434a1c04",
+-        "issue_ids": [
+-          "DS20261126-05-P04-TAKEOVER-v008-R06-01",
+-          "DS20261126-05-P04-TAKEOVER-v008-R06-02",
+-          "DS20261126-05-P04-TAKEOVER-v008-R06-03",
+-          "DS20261126-05-P04-TAKEOVER-v008-R06-04",
+-          "DS20261126-05-P04-TAKEOVER-v008-R06-05",
+-          "DS20261126-05-P04-TAKEOVER-v008-R06-06"
+-        ],
+-        "issue_evidence": [
+-          {
+-            "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-01",
+-            "location": "G1–4 灰毛巾机、G4 后墙滚筒",
+-            "observation": "END→换洗→27分钟发生在左窗前带灰毛巾的滚筒；后墙深处另一机仍清晰独立。",
+-            "expected": "结束与新一轮都用最里面的同一台；灰毛巾属于靠门机，窗机和深机各守机位。",
+-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
+-          },
+-          {
+-            "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-02",
+-            "location": "G2/G3/G4 未央肩上及侧腰，G4 朋友脚边奶白篮",
+-            "observation": "未央连续背橘色挎包；收衣满篮到了朋友脚边时大体可见空篮内壁。",
+-            "expected": "橘袋由朋友持有；朋友收完的衣物仍随奶白篮。",
+-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
+-          },
+-          {
+-            "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-03",
+-            "location": "G4 未央右肩下方伸向机器的手",
+-            "observation": "呆在画面左侧、从未央自身右肩下伸出的手靠机壳。她自身左手在橘包侧。",
+-            "expected": "未央由左手松开启动钮侧的台沿。",
+-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
+-          },
+-          {
+-            "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-04",
+-            "location": "G3 篮口、闭合筒门与洗液瓶",
+-            "observation": "闭门运转与水、衣物可见；瓶盖尚在，画中只有持瓶按键，不能从图证确认投衣和添液过程。",
+-            "expected": "空筒投衣并加洗液后关门、开始快洗入水。",
+-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
+-          },
+-          {
+-            "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-05",
+-            "location": "G3 未央双臂、洗液瓶及按键",
+-            "observation": "正常两手清楚，一手拿盖住的洗液瓶、一手按快洗，实际加液过程未展示。",
+-            "expected": "只有未央正常两手，按流程装衣、加洗液、启动快洗。",
+-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
+-          },
+-          {
+-            "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-06",
+-            "location": "G3 玻璃门、27分钟和洗液瓶",
+-            "observation": "闭门运转与水、衣物可见；瓶盖尚在，画中只有持瓶按键，不能从图证确认投衣和添液过程。",
+-            "expected": "先把衣物送进空筒、加洗液，启动后闭合滚筒开始进水。",
+-            "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
+-          }
+-        ],
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-05-P04_视觉描述.json",
+-        "read_only_image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-05-P04/模型原图/openai-4k-01.png",
+-        "generation_receipt": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-05-P04_v008_attempt08_原生回执.json",
+-        "next_action": "下一工作日由主Agent按问题坐标和现行分镜拟定新展示描述，绑定真实前后修订及原预算，再决定是否生成。",
+-        "iterated_at": "2026-11-30T13:31:43+08:00",
+-        "iterated_by": "main",
+-        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-05-P04_视觉描述.json"
+-      },
+       "policy_reassessment_lineage": {
+         "source_commit": "b5238d53014f39d3db480da19f796846a0a8ef23",
+         "original_batch_snapshots": [
+@@ -142935,24 +142901,93 @@
+           "later_source_records_preserved": false
+         }
+       },
+-      "policy_reassessment": {
+-        "policy_version": "reader-impact-v1",
+-        "mode": "existing_pixels_only",
+-        "source_batch_id": "DS20261126-takeover-review:DS20261126-05-P04",
+-        "image_version": "v008",
+-        "image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+-        "preserved_budget_id": "DS20261126-05-P04",
+-        "repairs_used_before": 5,
+-        "authorized_at": "2026-11-30T06:10:20.821Z",
+-        "authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/任务与授权.json"
+-      },
+       "reading_approval_archive_source": {
+         "path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-05-P04/模型原图/openai-4k-01.png",
+         "version": "v008",
+         "sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+         "pixels_changed": false
+       },
+-      "reading_approval_git_commit": "60a45e5dcf4db1fd599b79e97997c8da06a4a8c6"
++      "reading_approval_git_commit": "60a45e5dcf4db1fd599b79e97997c8da06a4a8c6",
++      "policy_reassessment_history": [
++        {
++          "policy_version": "reader-impact-v1",
++          "mode": "existing_pixels_only",
++          "source_batch_id": "DS20261126-takeover-review:DS20261126-05-P04",
++          "image_version": "v008",
++          "image_sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
++          "preserved_budget_id": "DS20261126-05-P04",
++          "repairs_used_before": 5,
++          "authorized_at": "2026-11-30T06:10:20.821Z",
++          "authorization_evidence": "OC_Twilight_Observer/04_制作/日志/20261130_阅读影响标准重审/任务与授权.json"
++        }
++      ],
++      "presentation_iteration_history": [
++        {
++          "status": "description_ready",
++          "abandoned_batch_id": "DS20261126-takeover-review:DS20261126-05-P04",
++          "abandoned_at": "2026-11-29T20:50:31+08:00",
++          "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-05-P04_v008_attempt08_实发.txt#sha256:feacb70a252e07bd56ddf4baaf5ba856ebae567d5ccb71c1ecde5529434a1c04",
++          "issue_ids": [
++            "DS20261126-05-P04-TAKEOVER-v008-R06-01",
++            "DS20261126-05-P04-TAKEOVER-v008-R06-02",
++            "DS20261126-05-P04-TAKEOVER-v008-R06-03",
++            "DS20261126-05-P04-TAKEOVER-v008-R06-04",
++            "DS20261126-05-P04-TAKEOVER-v008-R06-05",
++            "DS20261126-05-P04-TAKEOVER-v008-R06-06"
++          ],
++          "issue_evidence": [
++            {
++              "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-01",
++              "location": "G1–4 灰毛巾机、G4 后墙滚筒",
++              "observation": "END→换洗→27分钟发生在左窗前带灰毛巾的滚筒；后墙深处另一机仍清晰独立。",
++              "expected": "结束与新一轮都用最里面的同一台；灰毛巾属于靠门机，窗机和深机各守机位。",
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
++            },
++            {
++              "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-02",
++              "location": "G2/G3/G4 未央肩上及侧腰，G4 朋友脚边奶白篮",
++              "observation": "未央连续背橘色挎包；收衣满篮到了朋友脚边时大体可见空篮内壁。",
++              "expected": "橘袋由朋友持有；朋友收完的衣物仍随奶白篮。",
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
++            },
++            {
++              "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-03",
++              "location": "G4 未央右肩下方伸向机器的手",
++              "observation": "呆在画面左侧、从未央自身右肩下伸出的手靠机壳。她自身左手在橘包侧。",
++              "expected": "未央由左手松开启动钮侧的台沿。",
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
++            },
++            {
++              "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-04",
++              "location": "G3 篮口、闭合筒门与洗液瓶",
++              "observation": "闭门运转与水、衣物可见；瓶盖尚在，画中只有持瓶按键，不能从图证确认投衣和添液过程。",
++              "expected": "空筒投衣并加洗液后关门、开始快洗入水。",
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
++            },
++            {
++              "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-05",
++              "location": "G3 未央双臂、洗液瓶及按键",
++              "observation": "正常两手清楚，一手拿盖住的洗液瓶、一手按快洗，实际加液过程未展示。",
++              "expected": "只有未央正常两手，按流程装衣、加洗液、启动快洗。",
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
++            },
++            {
++              "issue_id": "DS20261126-05-P04-TAKEOVER-v008-R06-06",
++              "location": "G3 玻璃门、27分钟和洗液瓶",
++              "observation": "闭门运转与水、衣物可见；瓶盖尚在，画中只有持瓶按键，不能从图证确认投衣和添液过程。",
++              "expected": "先把衣物送进空筒、加洗液，启动后闭合滚筒开始进水。",
++              "evidence": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第06轮_05_实读.jsonl#DS20261126-05-P04-v008"
++            }
++          ],
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-05-P04_视觉描述.json",
++          "read_only_image_path": "/mnt/c/Users/15875/.codex/visualizations/2026/11/29/01a226a6-99dc-73d1-bb70-97e7370a39ac/第05轮返修/DS20261126-05-P04/模型原图/openai-4k-01.png",
++          "generation_receipt": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-05-P04_v008_attempt08_原生回执.json",
++          "next_action": "下一工作日由主Agent按问题坐标和现行分镜拟定新展示描述，绑定真实前后修订及原预算，再决定是否生成。",
++          "iterated_at": "2026-11-30T13:31:43+08:00",
++          "iterated_by": "main",
++          "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261130_十篇次日迭代/DS20261126-05-P04_视觉描述.json"
++        }
++      ]
+     },
+     {
+       "image_id": "DS20261126-05-P05",
+@@ -403058,6 +403093,23 @@
+       "observation": "G2紫发把书收下，G3换成米白袖扶开书，G4回到同一食堂窗与红围栏，凭视点和道具能连出回想。G3背景是暖色离焦光斑和不够具体的竖线，未能找到P02 G4所见能辨作门边的狭窄暖竖面。",
+       "severity": "blocking",
+       "reader_impact": "能读出回想发生在G3，但单靠本页背景难落实为馆门外那一眼；未达到指定切换提示。"
++    },
++    {
++      "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE",
++      "image_ids": [
++        "DS20261126-05-P04"
++      ],
++      "version": "v008",
++      "policy_version": "reader-impact-v1",
++      "location": "P04 v008 G2–G4 未央肩或腰侧，G4 短发朋友身侧和奶白篮；相邻 P03 v010 G1/G2",
++      "observation": "P03 短发朋友的开口橙软托特有双短柄和长带。P04 未央身上可见橙色翻盖扣小包，仅有长带，持有人和外形不一致；周韵红白纸袋可区分。P04 未给连续同袋的像素锚。",
++      "reader_impact": "由 P03 接到 P05 的同一果袋无法从 P04 识别，未央的翻盖小包容易造成持有人和道具混读。",
++      "severity": "blocking",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261206_1943四页承接与旧回执/洗衣P03到P06_v014跨页实读_原始.json",
++      "resolutions": {},
++      "prompt_problem_key": "continuity:laundry-p04-orange-tote",
++      "next_action": "新工单 R01 对 v008 完整独立首读，核实定位后据实走原预检。"
+     }
+   ],
+   "handoffs": [
