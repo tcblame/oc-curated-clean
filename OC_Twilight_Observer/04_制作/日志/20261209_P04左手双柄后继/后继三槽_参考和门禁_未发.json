@@ -1,0 +1,74 @@
+{
+  "status": "draft_only_no_model_call",
+  "source_commit": "6a595dbf5cd0770281065944426e28eba6a7e2ac",
+  "image_id": "DS20261126-05-P04",
+  "work_order_id": "READER-20261209-LAUNDRY-P04",
+  "prior_round": "READER-20261209-LAUNDRY-P04-R07",
+  "next_round": null,
+  "official_admitted_image_unchanged": "v008",
+  "real_started_count": 0,
+  "prior_group_completed_attempts": [
+    15,
+    16,
+    17
+  ],
+  "prior_round_release_count": 0,
+  "expected_candidates": 3,
+  "planned_ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "60cec81aed989be5a1d9979cd239a8e6f90b4b91",
+      "role": "identity-reference",
+      "purpose": "未央身份、脸、马尾和星饰",
+      "do_not_inherit": "三视图版式、服装、白底",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "bytes": 4869780
+    },
+    {
+      "index": 2,
+      "role": "edit-target-proposed-unfrozen",
+      "path": "DS20261126-05-P04_v016_模型原图.png",
+      "version": "v016",
+      "release_id": 475192791,
+      "asset_id": 855410967,
+      "git_blob": "cdc6a0d2dd22e964ed03fbf31562f135031d1f14",
+      "sha256": "cc4fa5a57f889f36bd600410bac08f8981aadc74c9490b6a3a4d440534c63f99",
+      "bytes": 2465317,
+      "purpose": "前三格及衣装、人物、道具连续性；不照搬G4手势和提手遮挡。命名以正式后继预检为准。"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P03_v010_阅读审核.png",
+      "git_blob": "746fc2dae9590bceb6656936544b71e78f158c04",
+      "source_commit": "60cec81aed989be5a1d9979cd239a8e6f90b4b91",
+      "role": "prop-reference",
+      "purpose": "只比同一软橙果袋的完整外形、双短柄、长带；不继承P03机顶位置、机位、人物、文字或动作。",
+      "do_not_inherit": "邻页格局、动作、机位、对白和背景",
+      "sha256": "52ef1a419ff5a7ab0d159c06468b77cbfaa9a6040038c7ef3d03bbf13b9e1147",
+      "bytes": 2595780
+    }
+  ],
+  "prompt_paths": [
+    "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/洗衣P04_后继槽1_完整拟发_未发.txt",
+    "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/洗衣P04_后继槽2_完整拟发_未发.txt",
+    "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/洗衣P04_后继槽3_完整拟发_未发.txt"
+  ],
+  "evidence": {
+    "user_feedback": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_R07_左右手用户反馈与复核.json",
+    "prior_disposition": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_v016_组选处理回执.json",
+    "patch": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R07_v016_回写候选_未过门禁.patch",
+    "base_manifest_blob": "a9746957d285c65845925983f7c8cb851df9ed3d",
+    "patch_sha256": "9deed8ea366573d29ed234f7428e20a7872c17c3f503ad2ec380d988b0026664",
+    "git_apply_check_exit": 0,
+    "gate_function": "Dot审核身份.py:verify_new_reviews",
+    "gate_git_blob": "e862660862f1e19c620482c4811a7c17544f99fd",
+    "gate_exit": 1,
+    "gate_error": "合成确认须为真实同版独立正式全图实读"
+  },
+  "recovery": [
+    "正式回写入口对同一R07的后继原生版按真实模型终态校验，不将v016误判为v015；完成旧组零放行封账。",
+    "回读原工单的新组三槽授权、冻结版本及工作队列，无在途；按槽逐页预检、绑定真实参考，再启动。"
+  ]
+}

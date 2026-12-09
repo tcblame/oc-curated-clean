@@ -1,0 +1,370 @@
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -158033,6 +158033,332 @@
+             "target_opens": 1,
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/v015_R07_正式槽1_raw_evidence.json"
+           }
++        },
++        {
++          "image_id": "DS20261126-05-P04",
++          "batch_round_id": "READER-20261209-LAUNDRY-P04-R07",
++          "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:COMPOSITE-v015",
++          "round": 2,
++          "image_version": "v016",
++          "image_sha256": "cc4fa5a57f889f36bd600410bac08f8981aadc74c9490b6a3a4d440534c63f99",
++          "opened_image": true,
++          "opened_at": "2026-12-09T13:05:36.068Z",
++          "reviewed_at": "2026-12-09T13:06:08.231Z",
++          "reviewer": "/root/laundry_r07_v016_immediate",
++          "actual_reader": "/root/laundry_r07_v016_immediate",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/laundry_r07_v016_immediate",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-immediate-创建回执.json",
++          "history_inherited": null,
++          "memory_attached": true,
++          "previous_reviews_visible": null,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": {
++            "identity": "G1–G4角色可辨，场次服装延续。",
++            "anatomy_action": "G1握扣、G2收衣、G3按快洗、G4放手转脸。",
++            "text_layout": "2×2，END、27分钟及五条对白可读。",
++            "scene_continuity": "靠窗洗衣机及奶白/蓝灰篮延续；杯标纸袋独立，橙托特接P03。",
++            "prop_integrity": "G4远短柄左脚在另一拱及袋口交叠处不可确认，未见四个独立根。"
++          },
++          "challenge_checks": [
++            {
++              "check_key": "rear_handle",
++              "question": "远短柄两脚是否分别可追到同一袋的后袋壁，尤其左脚？",
++              "location": "G4，整页1024×1536坐标：远柄拱顶约(976,1214)，疑似左侧落点(963–969,1230–1240)，右脚约(985,1236–1244)",
++              "observation": "从远拱右弧可下追到后袋口右侧橙带。沿左弧往下时，它在近拱右半与后沿的交叠处失去独立轮廓；开口里的细横/斜线像袋口或内折线，没有独立可见的左柄脚贴到后壁。不是能确认具体断开的悬空条，也不是第二只袋；图上无法确认左脚确已着壁。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "能读出一个橙色托特，但无法验证远柄作为两端固定的一只短提手。",
++              "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION"
++            },
++            {
++              "check_key": "four_roots",
++              "question": "能否分别数到近左、近右、远左、远右四个独立着壁点？",
++              "location": "G4，整页坐标约 x934–989、y1230–1260",
++              "observation": "近拱从约(937,1253)接前壁，右边约(971,1257)接前壁；远右在(985,1240)附近可辨，远左不可独立识别。肩带从友人肩顶沿体侧到袋，不可充当第四脚；未见两只袋体或分开的包底。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "最多辨认三处；不能以肩带、内侧折线或近拱重叠处补数。",
++              "issue_id": "DOT-1209-LAUNDRY-R07-V016-IMMEDIATE-02"
++            },
++            {
++              "check_key": "identity",
++              "question": "人物造型是否延续获准比较稿和角色锚？",
++              "location": "G1短发；G2两人；G3未央；G4两人",
++              "observation": "未央可见的星饰、深色高马尾和刘海保留，奶油开衫、白内搭、深蓝长裤是获准场次装；短发朋友保留紫棕短发、橄榄卫衣和浅色运动鞋。未见非修复范围的可见身份变更。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "各格人物及说话人容易辨认。"
++            },
++            {
++              "check_key": "text_and_balloons",
++              "question": "拟声、显示和五条对白是否完整，顺序及尾巴归属是否可读？",
++              "location": "G1–G4",
++              "observation": "G1拟声和 END 清楚，G2『好了，换你的。快洗吧。』指向短发朋友；G3写27分钟，另有快洗标签；G4从最高右泡读到左侧相连两句再读右侧『也是。』，句中文字与验收一致。G4首泡的长尾止在短发角色头部上方空隙，距离较余泡大；同侧和末泡共同消歧，归属未倒转。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "对白清楚，无新增错读；首泡不是严格贴头的近尾巴。"
++            },
++            {
++              "check_key": "machine_action",
++              "question": "同一靠窗机由结束、开门、快洗到转身是否可读？",
++              "location": "G1–G4",
++              "observation": "G1 END 是机屏，短发朋友手握门扣；G2左铰门展开，朋友蹲取湿衣，未央右侧等待；G3指尖按旋钮、另一手拿洗衣液，关门后衣物进水，27分钟与空蓝灰篮均可读；G4左前窗机仍为27分钟、旋钮和门匹配，未央近机的手张开放开，弧形动作线和转脸共示转向。擦一圈内口与添液动作本身并未在单帧直接展示，与v015相同。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "旧轮结束接新轮启动和转身成立，不把动作推断当成直接看见。"
++            },
++            {
++              "check_key": "baskets_and_continuity",
++              "question": "奶白篮及两种袋能否区分，P03是否能接上？",
++              "location": "G1/G3机器顶；G2/G4奶白篮；G4友人侧面；P03仅橙袋",
++              "observation": "G2奶白篮有衣物；G4同类篮贴友人鞋脚，开口内没有明显衣物，v015亦近似，非该版新增。橙袋为友人侧面松软一体包，颜色和肩带延续P03；杯图标白红纸袋留在窗边机器顶，形状、颜色、位置均不同，不参与提手计数。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读得出同一橙袋及两个独立道具；G4未强化湿衣留篮。"
++            },
++            {
++              "check_key": "layout_and_regression",
++              "question": "四格阅读、画风以及范围外元素是否有可见退化？",
++              "location": "G1–G4，与v015视觉对照",
++              "observation": "2×2顺序明确，窗、机列、阴影、人物服饰表情及手势、气泡、奶白篮和画风目测一致；没有声称逐像素相同。G4唯一观察到的局部变化集中在袋口/柄根交叠。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "新问题集中在验收指定提手区域，页面整体仍连贯。"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
++              "location": "G4，整页1024×1536坐标：远柄拱顶约(976,1214)，疑似左侧落点(963–969,1230–1240)，右脚约(985,1236–1244)",
++              "observation": "从远拱右弧可下追到后袋口右侧橙带。沿左弧往下时，它在近拱右半与后沿的交叠处失去独立轮廓；开口里的细横/斜线像袋口或内折线，没有独立可见的左柄脚贴到后壁。不是能确认具体断开的悬空条，也不是第二只袋；图上无法确认左脚确已着壁。",
++              "severity": "blocking",
++              "reader_impact": "能读出一个橙色托特，但无法验证远柄作为两端固定的一只短提手。"
++            },
++            {
++              "issue_id": "DOT-1209-LAUNDRY-R07-V016-IMMEDIATE-02",
++              "location": "G4，整页坐标约 x934–989、y1230–1260",
++              "observation": "近拱从约(937,1253)接前壁，右边约(971,1257)接前壁；远右在(985,1240)附近可辨，远左不可独立识别。肩带从友人肩顶沿体侧到袋，不可充当第四脚；未见两只袋体或分开的包底。",
++              "severity": "blocking",
++              "reader_impact": "最多辨认三处；不能以肩带、内侧折线或近拱重叠处补数。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
++            "DOT-1209-LAUNDRY-R07-V016-IMMEDIATE-02"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-immediate-独立绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-immediate-raw.json",
++          "review_phase": "immediate",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-05-P04",
++              "version": "v016",
++              "bytes": 2465317,
++              "sha256": "cc4fa5a57f889f36bd600410bac08f8981aadc74c9490b6a3a4d440534c63f99",
++              "git_blob": "cdc6a0d2dd22e964ed03fbf31562f135031d1f14"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-immediate-raw.json"
++          },
++          "prompt_issue_results": {
++            "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION": {
++              "result": "still_present",
++              "location": "G4，整页1024×1536坐标：远柄拱顶约(976,1214)，疑似左侧落点(963–969,1230–1240)，右脚约(985,1236–1244)",
++              "observation": "从远拱右弧可下追到后袋口右侧橙带。沿左弧往下时，它在近拱右半与后沿的交叠处失去独立轮廓；开口里的细横/斜线像袋口或内折线，没有独立可见的左柄脚贴到后壁。不是能确认具体断开的悬空条，也不是第二只袋；图上无法确认左脚确已着壁。"
++            }
++          },
++          "release_eligible": false,
++          "repair_candidate_slot": 1
++        },
++        {
++          "image_id": "DS20261126-05-P04",
++          "batch_round_id": "READER-20261209-LAUNDRY-P04-R07",
++          "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:COMPOSITE-v015",
++          "round": 2,
++          "image_version": "v016",
++          "image_sha256": "cc4fa5a57f889f36bd600410bac08f8981aadc74c9490b6a3a4d440534c63f99",
++          "opened_image": true,
++          "opened_at": "2026-12-09T13:07:14.690706743Z",
++          "reviewed_at": "2026-12-09T13:07:57.046183894Z",
++          "reviewer": "/root/laundry_r07_v016_formal",
++          "actual_reader": "/root/laundry_r07_v016_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/laundry_r07_v016_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-formal-创建回执.json",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": {
++            "every_panel": [
++              "G1 END/嘀嘀与短发朋友握扣。",
++              "G2 左开门、取衣入奶白篮、未央在右等候。",
++              "G3 关门进水、蓝灰篮空、快洗27分钟。",
++              "G4 双人接话，未央手离机器，短发靠机器，奶白篮贴脚，橙包后左根未获确认。"
++            ],
++            "five_categories": [
++              "人物身份及着装：保持。",
++              "肢体手势：动作可读。",
++              "道具、拓扑与机器连续性：后柄四根条件未满足。",
++              "文本、阅读顺序与尾巴：字序可读，G4 上右尾未贴头。",
++              "分镜构图与限定修改范围：视觉保留，未作像素等同声明。"
++            ]
++          },
++          "challenge_checks": [
++            {
++              "check_key": "rear_handle",
++              "question": "后短柄左右脚是否分别可追到后袋壁，不借近柄或肩带？",
++              "location": "G4，原图约 x960–991, y1214–1249",
++              "observation": "后拱峰约 (978,1215)，右腿落到右后袋沿约 (991,1244)，与从肩下来的斜长带仍可辨。左下段在约 (965,1228–1235) 与近侧提手右斜线及暗袋口挤在一起；线条可以读成在前拱后被截住，未见它继续到独立的后袋壁接点。不是第二个包、翻盖或影线能补出的根。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "后柄左脚不能独立验明，不能放行。",
++              "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION"
++            },
++            {
++              "check_key": "four_roots",
++              "question": "四个根点是否各自可辨？",
++              "location": "G4，约 x932–993, y1214–1261",
++              "observation": "前柄左脚约 (937,1255)，右脚约 (971,1258)，两脚是落在橙色前壁的独立短条；远右可辨到后沿，远左被前拱交叠遮没或并线，不能数作第4个可见接点。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "只确认三脚，命中明确的四根验收约束。",
++              "issue_id": "DOT-1209-LAUNDRY-R07-V016-FORMAL-02"
++            },
++            {
++              "check_key": "dialogue_tails",
++              "question": "文本、顺序和尾巴归属是否清楚？",
++              "location": "G1 拟音和屏；G2 泡；G3 屏；G4 四泡",
++              "observation": "逐字读：嘀嘀、END、好了，换你的。快洗吧。、27分钟；G4 其实你刚才要是真给我掏出来了，我也不生气。／我知道你不生气。／但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。／也是。四泡按垂直层次可读。G2 指向短发头顶；G4 右上泡细尾向短发一侧，却在约 y925 停住，头顶约 y1038，严格说不在头旁；左两段连成同一说话人组，只有下泡尾落在未央马尾附近，右末尾到短发头附近。上右长间隔和左上共享归属为 v015 可见的未改处。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "文意说话人可推断，但右上泡不满足可见头部旁的明示条件，左上也没有自己贴头的尾。",
++              "issue_id": "DOT-1209-LAUNDRY-R07-V016-FORMAL-03"
++            },
++            {
++              "check_key": "hands_actions",
++              "question": "四格手与动作是否保持原分镜？",
++              "location": "G1–G4",
++              "observation": "G1 短发握门扣；G2 一手从左开的门取湿衣，另一手落在篮口衣物，未央右侧等候（抹内口的整圈不由定格单独证明）；G3 未央一手按控制钮、一手持瓶，门已关有水流衣物、蓝灰篮所见空间空；G4 未央转头且靠机器的手松离，短发抱臂靠右侧机器。未见新增手或手指与物件异常融合。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "动作接续能读出，不把动作全时序当作一格直接证明。"
++            },
++            {
++              "check_key": "cream_basket",
++              "question": "奶白篮是否是同一篮？",
++              "location": "G2 下方；G4 脚边",
++              "observation": "奶白圆角篮、纵向椭圆镂空和宽口沿相符，G2 湿衣清楚；G4 近脚，受视角和高口沿遮挡，内容不如 G2 直观，篮体与蓝灰篮有别。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "同篮可认，不将 G4 篮内细节当成额外证据。"
++            },
++            {
++              "check_key": "washer_display",
++              "question": "窗边同位置洗衣机与屏幕合理？",
++              "location": "G1–G4",
++              "observation": "窗侧灰银机、屏和圆钮的相对布局，窗、毛巾和杯标纸袋提供锚点；G1 END 在机器且非手机，G2 左开，G3 快洗/27分钟，G4 左边同一位置依旧27分钟。右边机器不误当目标。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "从结束到新一轮清楚。"
++            },
++            {
++              "check_key": "tote_continuity",
++              "question": "橙软托特是否可与 P03 对应且不把纸袋当成它？",
++              "location": "P03 G1/G2 对 G4 右；P04 G1/G3/G4 窗侧",
++              "observation": "橙色软塌矩形袋身、口沿、短柄和细长橙肩带对应 P03 肩侧/机顶橙包；G4 身侧是单一外轮廓，远柄下的暗面没有另一包的独立轮廓。红边白面杯标挺纸袋单独留在窗边。袋形归属成立不等同四脚成立。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "能辨认同款同一叙事道具，并区分两个不同物件。"
++            },
++            {
++              "check_key": "scope_fidelity",
++              "question": "非托特部分是否保住 v015 内容和 BOFT 身份？",
++              "location": "G1–G4",
++              "observation": "2×2 编排，原位人物、角色服装与发型、对话、手势、篮、机器、窗和光线均在视觉上与 v015 保持；BOFT 用于核未央金星、黑高马尾、刘海、暖色眼及脸型，家常长裤装按 v015，不强套制服。未作像素比较。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "没看到修包导致的叙事外溢；不豁免原来的气泡落点。"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
++              "location": "G4，原图约 x960–991, y1214–1249",
++              "observation": "后拱峰约 (978,1215)，右腿落到右后袋沿约 (991,1244)，与从肩下来的斜长带仍可辨。左下段在约 (965,1228–1235) 与近侧提手右斜线及暗袋口挤在一起；线条可以读成在前拱后被截住，未见它继续到独立的后袋壁接点。不是第二个包、翻盖或影线能补出的根。",
++              "severity": "blocking",
++              "reader_impact": "后柄左脚不能独立验明，不能放行。"
++            },
++            {
++              "issue_id": "DOT-1209-LAUNDRY-R07-V016-FORMAL-02",
++              "location": "G4，约 x932–993, y1214–1261",
++              "observation": "前柄左脚约 (937,1255)，右脚约 (971,1258)，两脚是落在橙色前壁的独立短条；远右可辨到后沿，远左被前拱交叠遮没或并线，不能数作第4个可见接点。",
++              "severity": "blocking",
++              "reader_impact": "只确认三脚，命中明确的四根验收约束。"
++            },
++            {
++              "issue_id": "DOT-1209-LAUNDRY-R07-V016-FORMAL-03",
++              "location": "G1 拟音和屏；G2 泡；G3 屏；G4 四泡",
++              "observation": "逐字读：嘀嘀、END、好了，换你的。快洗吧。、27分钟；G4 其实你刚才要是真给我掏出来了，我也不生气。／我知道你不生气。／但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。／也是。四泡按垂直层次可读。G2 指向短发头顶；G4 右上泡细尾向短发一侧，却在约 y925 停住，头顶约 y1038，严格说不在头旁；左两段连成同一说话人组，只有下泡尾落在未央马尾附近，右末尾到短发头附近。上右长间隔和左上共享归属为 v015 可见的未改处。",
++              "severity": "blocking",
++              "reader_impact": "文意说话人可推断，但右上泡不满足可见头部旁的明示条件，左上也没有自己贴头的尾。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
++            "DOT-1209-LAUNDRY-R07-V016-FORMAL-02",
++            "DOT-1209-LAUNDRY-R07-V016-FORMAL-03"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-formal-独立绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-formal-raw.json",
++          "review_phase": "batch_rereview",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-05-P04",
++              "version": "v016",
++              "bytes": 2465317,
++              "sha256": "cc4fa5a57f889f36bd600410bac08f8981aadc74c9490b6a3a4d440534c63f99",
++              "git_blob": "cdc6a0d2dd22e964ed03fbf31562f135031d1f14"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-formal-raw.json"
++          },
++          "prompt_issue_results": {
++            "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION": {
++              "result": "uncertain",
++              "location": "G4，原图约 x960–991, y1214–1249",
++              "observation": "后拱峰约 (978,1215)，右腿落到右后袋沿约 (991,1244)，与从肩下来的斜长带仍可辨。左下段在约 (965,1228–1235) 与近侧提手右斜线及暗袋口挤在一起；线条可以读成在前拱后被截住，未见它继续到独立的后袋壁接点。不是第二个包、翻盖或影线能补出的根。"
++            }
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -158392,6 +158718,34 @@
+           "addressed_issue_ids": [
+             "DOT-1209-DS20261126-05-P04-v008-TOTE"
+           ]
++        },
++        {
++          "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:COMPOSITE-v015",
++          "batch_round_id": "READER-20261209-LAUNDRY-P04-R07",
++          "round": 1,
++          "image_id": "DS20261126-05-P04",
++          "action": "repaired",
++          "target": "image",
++          "input_version": "v015",
++          "input_sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
++          "output_version": "v016",
++          "output_sha256": "cc4fa5a57f889f36bd600410bac08f8981aadc74c9490b6a3a4d440534c63f99",
++          "started_at": "2026-12-09T12:55:30.906Z",
++          "completed_at": "2026-12-09T12:56:19.444Z",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/v015_R07_正式槽1_审核绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_v016_组选处理回执.json",
++          "tool": "OpenAI built-in imagegen",
++          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_v016_真实终态.json",
++          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_R07_槽1_完整拟发_未发.txt",
++          "budget_id": "DS20261126-05-P04",
++          "addressed_issue_ids": [
++            "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION"
++          ],
++          "candidate_review_paths": [
++            "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v016-immediate-独立绑定.json",
++            "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v017-immediate-独立绑定.json",
++            "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/R07-v018-immediate-独立绑定.json"
++          ]
+         }
+       ],
+       "next_action": "先接收私有 v015 原件并验真；正式冻结后新读三次，先前单页与跨页仅旁证，不计入。",
