@@ -190,7 +190,7 @@ def batch_preflight(work, tip, spec, receipt, local):
     run_checks(work, tip, tip, [{"gate": "batch", "step": "repair", "work_order": order}], receipt["checks"], local)
     for candidate, page in zip(pages, results):
         try:
-            check_fields(candidate, ("image", "request"))
+            check_fields(candidate, ("image", "request"), ("private_edit_target",))
             iid, path = candidate["image"], candidate["request"]
             require(matches(iid, ID) and ids.count(iid) == 1, "本页图位 ID 无效或重复")
             page["request"] = path
@@ -210,19 +210,35 @@ def batch_preflight(work, tip, spec, receipt, local):
             require(request.get("dependencies_repairing") == [], "需先核清本页外部返修依赖")
             references = request.get("ordered_references")
             require(isinstance(references, list) and references, "拟发返修缺少有序参考原件")
+            private = candidate.get("private_edit_target")
+            private_ref = None
+            if "private_edit_target" in candidate:
+                check_fields(private, ("version", "release_id", "asset_id"))
+                targets = [ref for ref in references if ref.get("role") == "edit-target"]
+                require(len(targets) == 1, "私有底图必须是唯一的 edit-target")
+                private_ref = targets[0]
             for index, ref in enumerate(references, 1):
                 ref_path = ref.get("path")
-                require(ref.get("index") == index and isinstance(ref_path, str) and matches(ref.get("git_blob"), SHA1)
-                        and tree_entry(work, tip, ref_path) == ref["git_blob"], f"第 {index} 张拟用参考与生产提交不符")
+                require(type(ref.get("index")) is int and ref["index"] == index and isinstance(ref_path, str)
+                        and matches(ref.get("git_blob"), SHA1)
+                        and (ref is private_ref or tree_entry(work, tip, ref_path) == ref["git_blob"]),
+                        f"第 {index} 张拟用参考与生产提交不符")
             attempt = request.get("attempt")
             attempt_error = attempt_preflight_error(ledger, request)
             require(attempt_error is None, attempt_error)
+            private_identity = None
+            if private_ref is not None:
+                private_identity = materialize_private_edit_target(
+                    work, tip, order, rid, row, request, private, private_ref, local,
+                )
             page.update(request_blob=blob, attempt=attempt, image_version=request["image_version"],
                         input_version=row["image_version"], input_sha256=row["image_sha256"],
                         prompt_sha256=request["prompt_sha256"], ledger_path=ledger["source"],
                         ledger_blob=tree_entry(work, tip, ledger["source"]))
             require(matches(page["ledger_blob"], SHA1), "未取得正式调用账本")
             run_checks(work, tip, tip, [check], page["checks"], local)
+            if private_identity is not None:
+                page["private_edit_target"] = private_identity
             page["status"] = "passed"
         except (ValueError, KeyError, TypeError, OSError, AttributeError, subprocess.TimeoutExpired) as exc:
             page["error"] = str(exc)[:2048]
@@ -516,10 +532,7 @@ def private_original_wave(previous, candidate, round_id, required):
     return wave
 
 
-def materialize_private_original(work, tip, raw_input, manifest, required, local, *, wave=None):
-    image_id, version, order, release_id, asset_id = private_original_descriptor(raw_input, required, wave)
-    image = rows_by_id(manifest["images"], "image_id").get(image_id)
-    require(image is not None, "封账附件图位不在生产清单")
+def committed_original_ledger(work, tip, manifest, image):
     story = rows_by_id(manifest["stories"], "story_id").get(image["story_id"])
     source = story.get("source_story") if story else None
     require(isinstance(source, str) and source.startswith("OC_Twilight_Observer/02_故事/")
@@ -528,8 +541,15 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
     ledger_path = str(PurePosixPath(source).with_name("原生调用事实.jsonl"))
     blob = tree_entry(work, tip, ledger_path)
     require(blob is not None, "缺少当前生产分支的原生调用账本")
-    entries = (json.loads(line) for line in bounded_blob(work, blob, 32 * 1024 * 1024).splitlines() if line.strip())
-    completed = [entry for entry in entries if entry.get("state") == "completed"
+    return (json.loads(line) for line in bounded_blob(work, blob, 32 * 1024 * 1024).splitlines() if line.strip())
+
+
+def materialize_private_original(work, tip, raw_input, manifest, required, local, *, wave=None):
+    image_id, version, order, release_id, asset_id = private_original_descriptor(raw_input, required, wave)
+    image = rows_by_id(manifest["images"], "image_id").get(image_id)
+    require(image is not None, "封账附件图位不在生产清单")
+    completed = [entry for entry in committed_original_ledger(work, tip, manifest, image)
+                 if entry.get("state") == "completed"
                  and (entry.get("target_id"), entry.get("image_version"), entry.get("work_order_id"))
                  == (image_id, version, order)
                  and (wave is None or (
@@ -538,7 +558,14 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
                                                    wave["members"][image_id]["round"], "repair")))]
     require(len(completed) == 1, "需要唯一、已经完成的该版本工单终态" if wave is None
             else "需要唯一、已经完成的该全批轮次修后终态")
-    terminal = completed[0]
+    identity = materialize_original_bytes(work, tip, completed[0], image_id, version, release_id, asset_id, local)
+    scope = ({"work_order": order} if wave is None else
+             {"round_id": wave["round_id"], "batch_id": wave["members"][image_id]["batch_id"],
+              "repair_round": wave["members"][image_id]["round"]})
+    return {**identity, **scope}
+
+
+def materialize_original_bytes(work, tip, terminal, image_id, version, release_id, asset_id, local):
     filename = f"{image_id}_{version}_模型原图.png"
     size, sha, git_blob = (terminal.get(key) for key in ("bytes", "sha256", "git_blob"))
     require(terminal.get("output_git_present") is False and terminal.get("output_path_or_error") == filename
@@ -560,10 +587,63 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
             "私有原件的字节数、SHA-256 或 Git blob 与真实终态不符")
     with destination.open("xb") as output:
         output.write(raw)
-    scope = ({"work_order": order} if wave is None else
-             {"round_id": wave["round_id"], "batch_id": wave["members"][image_id]["batch_id"],
-              "repair_round": wave["members"][image_id]["round"]})
-    return {"image_id": image_id, "version": version, **scope, "bytes": size, "sha256": sha, "git_blob": git_blob}
+    return {"image_id": image_id, "version": version, "bytes": size, "sha256": sha, "git_blob": git_blob}
+
+
+def materialize_private_edit_target(work, tip, order, rid, row, request, private, ref, local):
+    version, release_id, asset_id = (private[k] for k in ("version", "release_id", "asset_id"))
+    require(matches(version, r"v[0-9]{3,6}")
+            and all(type(value) is int and 0 < value < 2**63 for value in (release_id, asset_id)),
+            "私有底图的版本或 GitHub ID 不合规")
+    iid = row["image_id"]
+    manifest = json.loads(git(work, "show", tip + ":" + MANIFEST))
+    workflow = manifest["schedule"]["dot"]["batch_workflow"]
+    lane = rows_by_id(workflow["incremental_work_orders"], "work_order_id").get(order)
+    require(lane and iid in lane["image_ids"] and len(lane["rounds"]) >= 2, "私有底图须沿用原增量工单")
+    prior, current = lane["rounds"][-2:]
+    prior_member = prior["members"].get(iid)
+    member = current["members"].get(iid)
+    require(prior.get("closed_at") and current["round_id"] == rid and not current.get("closed_at")
+            and prior_member and member
+            and all(iid not in (wave.get("blocked") or {}) for wave in (prior, current)),
+            "私有底图须对应本图当前冻结轮及上一已封账轮")
+    image = rows_by_id(manifest["images"], "image_id")[iid]
+    candidate = image.get("work_order_candidate") or {}
+    change = request.get("prompt_change") or {}
+    sha = candidate.get("sha256")
+    identity = version, sha
+    require((image.get("review_batch") or {}).get("work_order_id") == order
+            and candidate.get("release_eligible") is False
+            and candidate.get("version") == version
+            and identity
+            == (member.get("image_version"), member.get("image_sha256"))
+            == (row.get("image_version"), row.get("image_sha256"))
+            == (change.get("input_version"), change.get("input_sha256"))
+            and version != prior_member.get("image_version")
+            and request.get("prompt_use") == "repair" and request.get("route") == "MODEL_FULL_PAGE",
+            "私有底图须精确对应当前工作候选、冻结输入和拟发返修")
+    filename = f"{iid}_{version}_模型原图.png"
+    require(candidate.get("path") == ref.get("path") == filename and ref.get("git_blob") == candidate.get("git_blob")
+            and ref.get("sha256", sha) == sha and ref.get("bytes", candidate.get("bytes")) == candidate.get("bytes")
+            and not ({"entryId", "source_commit"} & ref.keys()), "私有 edit-target 的来源与原件身份不符")
+    expected = (iid, version, order, prior["round_id"], prior_member["batch_id"], prior_member["round"], "repair")
+    completed = [entry for entry in committed_original_ledger(work, tip, manifest, image)
+                 if entry.get("state") == "completed"
+                 and tuple(entry.get(k) for k in ("target_id", "image_version", "work_order_id", "batch_round_id",
+                                                 "review_batch_id", "review_round", "prompt_use")) == expected]
+    require(len(completed) == 1, "需要上一已封账轮唯一的同图位修后完成终态")
+    terminal = completed[0]
+    require(all(terminal.get(k) == candidate.get(k) for k in ("bytes", "sha256", "git_blob")),
+            "私有底图清单与真实终态身份不符")
+    receipt_path = terminal.get("tool_receipt")
+    require(isinstance(receipt_path, str) and receipt_path.startswith(AREA + "/日志/")
+            and all(part not in {"", ".", ".."} for part in receipt_path.split("/")),
+            "私有底图缺少已登记的真实终态凭据")
+    receipt_blob = tree_entry(work, tip, receipt_path)
+    require(receipt_blob and json.loads(bounded_blob(work, receipt_blob, 16 * 1024 * 1024)).get("result") == terminal,
+            "私有底图的提交终态凭据与调用账本不符")
+    result = materialize_original_bytes(work, tip, terminal, iid, version, release_id, asset_id, local)
+    return {**result, "source_round_id": prior["round_id"], "reference_index": ref["index"]}
 
 
 def check_private_original_operation(spec, operation):

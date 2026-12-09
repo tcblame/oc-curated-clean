@@ -241,3 +241,123 @@ class PrivateOriginalsTest(unittest.TestCase):
         executor.check_private_original_operation(
             {"round_id": "TEST-W23", "private_originals": self.items}, "apply_manifest",
         )
+
+    def run_edit_preflight(self, *, wrong_input=None, wrong_role=None, other_terminal=False,
+                           duplicate_path=False, wrong_attachment=False):
+        item = self.items[0]
+        iid, version = item["image_id"], item["version"]
+        rid, source_round = "TEST-R19", "TEST-R18"
+        filename = self.destination_name(item)
+        terminal = self.terminals[item["asset_id"]]
+        terminal.update(batch_round_id="TEST-R17" if other_terminal else source_round, review_batch_id="B1",
+                        review_round=2, prompt_use="repair", tool_receipt=executor.AREA + "/日志/terminal.json")
+        self.ledger.write_text("\n".join(map(json.dumps, self.terminals.values())), encoding="utf-8")
+        identity = {k: terminal[k] for k in ("bytes", "sha256", "git_blob")}
+        image = self.manifest["images"][0]
+        image.update(review_batch={"work_order_id": self.order},
+                     work_order_candidate={**identity, "version": version, "path": filename, "release_eligible": False})
+        member = {"batch_id": "B1", "round": 3, "image_version": version, "image_sha256": identity["sha256"]}
+        prior_member = {**member, "round": 2, "image_version": "v009"}
+        rounds = [{"round_id": source_round, "members": {iid: prior_member}, "closed_at": "closed"},
+                  {"round_id": rid, "members": {iid: member}}]
+        self.manifest["schedule"] = {"dot": {"batch_workflow": {
+            "incremental_work_orders": [{"work_order_id": self.order, "image_ids": [iid], "rounds": rounds}],
+        }}}
+        manifest = self.main / executor.MANIFEST
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(json.dumps(self.manifest), encoding="utf-8")
+        def write_log(path, data):
+            file = self.main / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(json.dumps(data), encoding="utf-8")
+        write_log(terminal["tool_receipt"], {"result": terminal})
+        (self.main / "tracked.png").write_bytes(b"tracked reference bytes")
+        tracked = self.git("hash-object", "tracked.png").decode().strip()
+        ordered = [{"index": 1, "role": "identity", "path": "tracked.png", "git_blob": tracked},
+                   {"index": 2, "role": wrong_role or "edit-target", "path": filename, **identity}]
+        if duplicate_path:
+            ordered.append({**ordered[-1], "role": "continuity", "index": 3})
+        evidence = executor.AREA + "/日志/independent.json"
+        request_path = executor.AREA + "/日志/draft.json"
+        write_log(request_path, {
+            "target_id": iid, "budget_id": iid, "work_order_id": self.order, "batch_round_id": rid,
+            "review_batch_id": "B1", "review_round": 3, "review_evidence": evidence,
+            "dependencies_repairing": [], "ordered_references": ordered, "attempt": 11,
+            "prompt_use": "repair", "route": "MODEL_FULL_PAGE", "image_version": "v011",
+            "prompt_sha256": "0" * 64,
+            "prompt_change": {"input_version": version, "input_sha256": identity["sha256"], **(wrong_input or {})},
+        })
+        self.git("add", ".")
+        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "preflight fixture")
+        tip = self.git("rev-parse", "HEAD").decode().strip()
+        source = self.ledger.relative_to(self.main).as_posix()
+        row = {**member, "image_id": iid, "action": "prepare_batch_preflight", "review_evidence": evidence,
+               "ledger": {"inflight": [], "used": 10, "limit": 20, "source": source}}
+
+        def read_queue(work, order, round_id, receipt):
+            self.assertEqual((order, round_id), (self.order, rid))
+            receipt["checks"].append({"result": {}})
+            return {"ok": True, "send_authorized": False, "work_order": order, "round_id": round_id,
+                    "stage": "repair", "pages": [row]}
+
+        def checks(work, tip, base, checks, results, local):
+            if checks[0]["gate"] == "prompt-plan":
+                self.assertEqual((work / filename).read_bytes(), self.raw[item["asset_id"]])
+            results.append({"result": {"ok": True}})
+
+        spec = {"work_order": self.order, "round_id": rid, "pages": [{
+            "image": iid, "request": request_path,
+            "private_edit_target": {k: item[k] for k in ("version", "release_id", "asset_id")},
+        }]}
+        if wrong_attachment:
+            self.raw[item["asset_id"]] = b"x" * identity["bytes"]
+        receipt = {"checks": []}
+        with executor.checkout(self.main, tip) as work:
+            with patch.object(executor, "read_work_queue", side_effect=read_queue), \
+                    patch.object(executor, "run_checks", side_effect=checks) as run:
+                executor.batch_preflight(work, tip, spec, receipt, False)
+            self.assertEqual(executor.git(work, "ls-files", "--", filename), b"")
+            calls = [call.args[3][0]["gate"] for call in run.call_args_list]
+        return receipt["pages"][0], calls
+
+    def test_preflight_accepts_only_the_true_closed_round_edit_target(self):
+        page, calls = self.run_edit_preflight()
+        self.assertEqual(page["status"], "passed", page)
+        self.assertEqual(page["private_edit_target"]["source_round_id"], "TEST-R18")
+        self.assertEqual(page["private_edit_target"]["reference_index"], 2)
+        self.assertEqual(calls, ["batch", "prompt-plan"])
+
+    def test_preflight_rejects_same_path_in_wrong_role(self):
+        page, calls = self.run_edit_preflight(wrong_role="continuity")
+        self.assertIn("唯一的 edit-target", page["error"])
+        self.assertEqual(calls, ["batch"])
+        self.remote.assert_not_called()
+
+    def test_preflight_still_requires_tracked_non_edit_references(self):
+        page, calls = self.run_edit_preflight(duplicate_path=True)
+        self.assertIn("第 3 张拟用参考与生产提交不符", page["error"])
+        self.assertEqual(calls, ["batch"])
+        self.remote.assert_not_called()
+
+    def test_preflight_requires_prompt_change_version(self):
+        page, calls = self.run_edit_preflight(wrong_input={"input_version": "v009"})
+        self.assertIn("冻结输入和拟发返修", page["error"])
+        self.assertEqual(calls, ["batch"])
+        self.remote.assert_not_called()
+
+    def test_preflight_requires_prompt_change_digest(self):
+        page, calls = self.run_edit_preflight(wrong_input={"input_sha256": "0" * 64})
+        self.assertIn("冻结输入和拟发返修", page["error"])
+        self.assertEqual(calls, ["batch"])
+        self.remote.assert_not_called()
+
+    def test_preflight_rejects_other_round_terminal_for_current_frozen_image(self):
+        page, calls = self.run_edit_preflight(other_terminal=True)
+        self.assertIn("上一已封账轮唯一", page["error"])
+        self.assertEqual(calls, ["batch"])
+        self.remote.assert_not_called()
+
+    def test_preflight_rejects_wrong_private_bytes(self):
+        page, calls = self.run_edit_preflight(wrong_attachment=True)
+        self.assertIn("SHA-256 或 Git blob", page["error"])
+        self.assertEqual(calls, ["batch"])
