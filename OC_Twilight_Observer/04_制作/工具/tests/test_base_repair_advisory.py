@@ -148,6 +148,20 @@ class BaseExpressionTest(unittest.TestCase):
                          "prompt_sha256":proof["previous_full_prompt_sha256"]}))
         self.assertFalse(repair_limit_reached(self.i, 6, root=self.root))  # old outputs remain but never accrue to new scheme
 
+    def test_same_expression_composite_successor_keeps_the_original_dispatch_history(self):
+        for n in range(1, 6):
+            self.output(n)
+        following, _, _ = self.old_to_new()
+        candidate = {"prompt_path": "candidate.txt", "prompt_sha256": sha("candidate")}
+        self.assertTrue(base_expression_prompt_errors(self.root, self.i, candidate))
+        source = {**following, "batch_id": "before-composite"}
+        self.i["review_batch_history"].append(source)
+        self.i["dot_repairs"].append({"batch_id": source["batch_id"], "action": "repaired", "target": "image",
+                                      "tool_receipt": "terminal.json", "completed_at": "2026-12-09T07:00:00Z"})
+        self.assertEqual(base_expression_prompt_errors(self.root, self.i, candidate), [])
+        source["description_source_revision"] = "a-different-description"
+        self.assertTrue(base_expression_prompt_errors(self.root, self.i, candidate))
+
     def test_new_name_same_full_prompt_is_not_new_expression(self):
         for n in range(1,6):
             self.output(n)

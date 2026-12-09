@@ -2293,7 +2293,11 @@ def base_expression_prompt_errors(root, image, request):
         return []
     if not description_change_valid(image, iteration, root):
         return ["缺少换画法的原审核及实际完整提示词证据"]
-    completed = any(r.get("batch_id") == batch.get("batch_id") and r.get("action") == "repaired"
+    # 合成只是同一画法的后继版本。这个画法已实发过时，候选使用针对当版问题的新词。
+    description = batch.get("description_source_revision")
+    same_description = {bid for bid, earlier in _same_presentation_batches(image, batch).items()
+                        if earlier.get("description_source_revision") == description}
+    completed = any(r.get("batch_id") in same_description and r.get("action") == "repaired"
                     and r.get("target") == "image" and r.get("tool_receipt") and r.get("completed_at")
                     for r in image.get("dot_repairs", []))
     if completed:

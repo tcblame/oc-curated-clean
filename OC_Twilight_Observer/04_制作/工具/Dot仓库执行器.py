@@ -750,10 +750,17 @@ def materialize_private_edit_target(work, tip, order, rid, row, request, private
             and version != prior_member.get("image_version")
             and request.get("prompt_use") == "repair" and request.get("route") == "MODEL_FULL_PAGE",
             "私有底图须精确对应当前工作候选、冻结输入和拟发返修")
-    filename = f"{iid}_{version}_模型原图.png"
+    batch = image["review_batch"]
+    is_composite = composite.KEY in batch
+    filename = composite.archive_name(version, iid) if is_composite else f"{iid}_{version}_模型原图.png"
     require(candidate.get("path") == ref.get("path") == filename and ref.get("git_blob") == candidate.get("git_blob")
             and ref.get("sha256", sha) == sha and ref.get("bytes", candidate.get("bytes")) == candidate.get("bytes")
             and not ({"entryId", "source_commit"} & ref.keys()), "私有 edit-target 的来源与原件身份不符")
+    if is_composite:
+        result = private_composite_request(work, tip, manifest, manifest, {
+            "image_id": iid, "output": {"release_id": release_id, "asset_id": asset_id},
+        }, local)
+        return {**result, "reference_index": ref["index"]}
     expected = (iid, version, order, prior["round_id"], prior_member["batch_id"], prior_member["round"], "repair")
     completed = [entry for entry in committed_original_ledger(work, tip, manifest, image)
                  if entry.get("state") == "completed"

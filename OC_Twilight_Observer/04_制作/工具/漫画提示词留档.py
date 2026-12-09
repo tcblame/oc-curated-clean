@@ -777,7 +777,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             raise ValueError("返修调用缺少实发全文摘要")
         proposal = dict(candidate, started_at=datetime.now(timezone.utc).isoformat())
         body = prompt(source, proposal.get("prompt_path"), proposal["prompt_sha256"])
-        check_change(proposal, proposal.get("prompt_change"), body, source, prompt, images[iid], issues, all_outputs, shared_failures)
+        check_change(proposal, proposal.get("prompt_change"), body, source, prompt, images[iid], issues, all_outputs, shared_failures, root=root)
 
     archived = []
     recovered = set()
@@ -846,7 +846,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
                 receipt["prompt_commit"] = revision
             receipt.update(late_audit)
             if kind == "repair":
-                check_change(start, change, body, revision, prompt, images[iid], issues, all_outputs, shared_failures)
+                check_change(start, change, body, revision, prompt, images[iid], issues, all_outputs, shared_failures, root=root)
                 receipt["repair"] = repair_summary(images[iid], issues, start, end, authorized_reads, official.get(iid))
             elif change:
                 raise ValueError("含返修说明的调用须登记为 repair")
@@ -885,11 +885,34 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
     return list(dict.fromkeys(errors)), detail
 
 
-def check_change(start, change, body, revision, prompt, image, issues, outputs, shared_failures):
+def composite_prompt_sources(root, image, input_version, input_sha, outputs):
+    import DotP06合成门禁 as composite
+
+    batches = [image.get("review_batch") or {}, *image.get("review_batch_history", [])]
+    for batch in batches:
+        if ((batch.get("start_image_version"), batch.get("start_image_sha256")) != (input_version, input_sha)
+                or composite.KEY not in batch or composite.batch_errors(root, {**image, "review_batch": batch})):
+            continue
+        proof = composite.read_receipt(root, batch[composite.KEY])
+        original = proof["base"]
+        return [
+            {**r, "completed_at": proof["completed_at"]}
+            for r in outputs.get((image["image_id"], original["sha256"]), ())
+            if r.get("image_version") == original["version"]
+            and timestamp(r.get("completed_at"))
+            and timestamp(r["completed_at"]) <= timestamp(proof["completed_at"])
+        ]
+    return []
+
+
+def check_change(start, change, body, revision, prompt, image, issues, outputs, shared_failures, *, root=None):
     if not isinstance(change, dict):
         raise ValueError("返修缺少 prompt_change")
     old_sha = change.get("input_sha256")
     predecessors = outputs.get((image["image_id"], old_sha), ())
+    if not predecessors and root is not None:
+        # 合成版沿原件证明追溯底图的实发文本，保留零模型事实。
+        predecessors = composite_prompt_sources(root, image, change.get("input_version"), old_sha, outputs)
     old_path = change.get("previous_prompt_path")
     old_digest = change.get("previous_prompt_sha256")
     original_path = change.get("previous_prompt_source") or old_path
