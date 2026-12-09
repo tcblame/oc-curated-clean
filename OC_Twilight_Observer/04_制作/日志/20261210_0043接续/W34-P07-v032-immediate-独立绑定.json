@@ -43,7 +43,8 @@
       "observation": "第3尾尖与脸轮廓相邻同高，并在肩领上方；尝试当肩领标记读，终点不在领线上。",
       "result": "pass",
       "severity": "advisory",
-      "reader_impact": "第三句更自然归未央。"
+      "reader_impact": "第三句更自然归未央。",
+      "issue_id": "DOT-1209-W32-P07-V029-G1-THIRD-TAIL"
     },
     {
       "check_key": "actual-02",
@@ -62,7 +63,7 @@
       "result": "fail",
       "severity": "blocking",
       "reader_impact": "最后一句仅靠交替对话和语义才能可靠归未央。",
-      "issue_id": "DOT-1210-W34-P07-V032-IMMEDIATE-03"
+      "issue_id": "DOT-1209-W31-P07-V028-G2-LOWER-TAILS"
     },
     {
       "check_key": "actual-04",
@@ -72,7 +73,7 @@
       "result": "fail",
       "severity": "blocking",
       "reader_impact": "先后可读，但‘哦’看似附属于问泡，不能靠自己的泡尾识别周荞独立发声。",
-      "issue_id": "DOT-1210-W34-P07-V032-IMMEDIATE-04"
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS"
     },
     {
       "check_key": "actual-05",
@@ -92,19 +93,19 @@
       "result": "uncertain",
       "severity": "blocking",
       "reader_impact": "递薯未落手可读、无皮表意成立，夹衣与持薯的道具层次不够明确。",
-      "issue_id": "DOT-1210-W34-P07-V032-IMMEDIATE-06"
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND"
     }
   ],
   "issues": [
     {
-      "issue_id": "DOT-1210-W34-P07-V032-IMMEDIATE-03",
+      "issue_id": "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
       "location": "G2 (655,432)",
       "observation": "沿第四泡指向回溯只至脸下的空背景，尾尖与未央口面有明显纵向距离；不是邻脸的短尾。G2第一泡尖约(868,164)也落在周荞头一侧的背景，较易推知。",
       "severity": "blocking",
       "reader_impact": "最后一句仅靠交替对话和语义才能可靠归未央。"
     },
     {
-      "issue_id": "DOT-1210-W34-P07-V032-IMMEDIATE-04",
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
       "location": "G4 (912,931)，问泡顶边；问泡尾约(832,1050)",
       "observation": "主动尝试把小泡尾看作直达周荞，但终点就在问泡顶边附近，不到头；问泡自身另有向下尾；‘哦’实际位于问句之上，不能判成颠倒。",
       "severity": "blocking",
@@ -118,7 +119,7 @@
       "reader_impact": "同一件藏蓝外套可信，指定内领样式在末格不能独立读出。"
     },
     {
-      "issue_id": "DOT-1210-W34-P07-V032-IMMEDIATE-06",
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
       "location": "G4 x582–667 y1120–1290；x650–844 y1220–1351",
       "observation": "先沿袖追手，不以画面左右直接当人物左右。未央近侧掌心空，夹衣同侧；远侧握纸套。尝试找连续藏蓝隔带，白衫斜边和纸套在投影间靠拢/相叠。周荞右手金黄半薯与未央掌心仍有间隙，暖棕阴影没有连成独立薯皮外壳。",
       "severity": "blocking",
@@ -126,10 +127,10 @@
     }
   ],
   "issue_ids": [
-    "DOT-1210-W34-P07-V032-IMMEDIATE-03",
-    "DOT-1210-W34-P07-V032-IMMEDIATE-04",
+    "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
+    "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
     "DOT-1210-W34-P07-V032-IMMEDIATE-05",
-    "DOT-1210-W34-P07-V032-IMMEDIATE-06"
+    "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND"
   ],
   "outcome": "fail",
   "focus": "continuity_regression",
@@ -148,7 +149,28 @@
     "evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/W34-P07-v032-immediate-raw.json",
     "reader_reported_identifier": "/root/hour_needle_p07_v032"
   },
-  "prompt_issue_results": {},
+  "prompt_issue_results": {
+    "DOT-1209-W32-P07-V029-G1-THIRD-TAIL": {
+      "result": "resolved",
+      "location": "G1 (184,309)，未央下颌右外",
+      "observation": "第3尾尖与脸轮廓相邻同高，并在肩领上方；尝试当肩领标记读，终点不在领线上。"
+    },
+    "DOT-1209-W31-P07-V028-G2-LOWER-TAILS": {
+      "result": "still_present",
+      "location": "G2 (655,432)",
+      "observation": "沿第四泡指向回溯只至脸下的空背景，尾尖与未央口面有明显纵向距离；不是邻脸的短尾。G2第一泡尖约(868,164)也落在周荞头一侧的背景，较易推知。"
+    },
+    "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS": {
+      "result": "still_present",
+      "location": "G4 (912,931)，问泡顶边；问泡尾约(832,1050)",
+      "observation": "主动尝试把小泡尾看作直达周荞，但终点就在问泡顶边附近，不到头；问泡自身另有向下尾；‘哦’实际位于问句之上，不能判成颠倒。"
+    },
+    "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND": {
+      "result": "uncertain",
+      "location": "G4 x582–667 y1120–1290；x650–844 y1220–1351",
+      "observation": "先沿袖追手，不以画面左右直接当人物左右。未央近侧掌心空，夹衣同侧；远侧握纸套。尝试找连续藏蓝隔带，白衫斜边和纸套在投影间靠拢/相叠。周荞右手金黄半薯与未央掌心仍有间隙，暖棕阴影没有连成独立薯皮外壳。"
+    }
+  },
   "repair_candidate_slot": 3,
   "release_eligible": false
 }

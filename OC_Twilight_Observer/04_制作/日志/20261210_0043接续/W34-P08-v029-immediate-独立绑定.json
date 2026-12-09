@@ -96,9 +96,10 @@
       "question": "这个格位的手、物件或泡尾是否有推翻验收的证据？",
       "location": "[520, 1080, 1004, 1507]",
       "observation": "画左右手两指捏白袖，画右左手扶包沿；手机只露在外袋。",
-      "result": "pass",
+      "result": "uncertain",
       "severity": "advisory",
-      "reader_impact": "物件和动作可分。"
+      "reader_impact": "物件和动作可分。",
+      "issue_id": "DOT-1209-W29-P08-v024-FORMAL-G4-SLEEVES"
     },
     {
       "check_key": "actual-08",
@@ -136,7 +137,8 @@
   "issue_ids": [
     "DOT-1210-W34-P08-V029-IMMEDIATE-02",
     "DOT-1210-W34-P08-V029-IMMEDIATE-03",
-    "DOT-1210-W34-P08-V029-IMMEDIATE-05"
+    "DOT-1210-W34-P08-V029-IMMEDIATE-05",
+    "DOT-1209-W29-P08-v024-FORMAL-G4-SLEEVES"
   ],
   "outcome": "fail",
   "focus": "continuity_regression",
@@ -155,7 +157,13 @@
     "evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/W34-P08-v029-immediate-raw.json",
     "reader_reported_identifier": "/root/hour_needle_p08_v029"
   },
-  "prompt_issue_results": {},
+  "prompt_issue_results": {
+    "DOT-1209-W29-P08-v024-FORMAL-G4-SLEEVES": {
+      "result": "uncertain",
+      "location": "[520, 1080, 1004, 1507]",
+      "observation": "画左右手两指捏白袖，画右左手扶包沿；手机只露在外袋。"
+    }
+  },
   "repair_candidate_slot": 2,
   "release_eligible": false
 }

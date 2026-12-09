@@ -42,7 +42,8 @@
       "observation": "尾尖与未央下颌右外侧/面侧发梢相邻，不落肩领。",
       "result": "pass",
       "severity": "advisory",
-      "reader_impact": "第三句可归未央。"
+      "reader_impact": "第三句可归未央。",
+      "issue_id": "DOT-1209-W32-P07-V029-G1-THIRD-TAIL"
     },
     {
       "check_key": "actual-02",
@@ -61,7 +62,7 @@
       "result": "fail",
       "severity": "blocking",
       "reader_impact": "第四句靠色块位置与上下文才能定位，未满足尾尖要求。",
-      "issue_id": "DOT-1210-W34-P07-V030-IMMEDIATE-03"
+      "issue_id": "DOT-1209-W31-P07-V028-G2-LOWER-TAILS"
     },
     {
       "check_key": "actual-04",
@@ -98,7 +99,7 @@
       "result": "fail",
       "severity": "blocking",
       "reader_impact": "读者看得到接薯姿势，却看不到未央本来已拿着自己半薯的动作。",
-      "issue_id": "DOT-1210-W34-P07-V030-IMMEDIATE-07"
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND"
     },
     {
       "check_key": "actual-08",
@@ -126,7 +127,8 @@
       "observation": "哦泡的框顶、文字均明显高于问泡，细尾向周荞前上方发际；问泡尾在周荞面侧发缘，文字后读。",
       "result": "pass",
       "severity": "advisory",
-      "reader_impact": "先哦后发问且均为周荞。"
+      "reader_impact": "先哦后发问且均为周荞。",
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS"
     },
     {
       "check_key": "actual-11",
@@ -140,14 +142,14 @@
   ],
   "issues": [
     {
-      "issue_id": "DOT-1210-W34-P07-V030-IMMEDIATE-03",
+      "issue_id": "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
       "location": "[648, 465]",
       "observation": "尾尖落两脸之间的浅墙色背景，明显低于未央下颌且有距离；靠近未央一侧仍不足以排除尾落墙。",
       "severity": "blocking",
       "reader_impact": "第四句靠色块位置与上下文才能定位，未满足尾尖要求。"
     },
     {
-      "issue_id": "DOT-1210-W34-P07-V030-IMMEDIATE-07",
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
       "location": "[521, 1040, 808, 1522]",
       "observation": "近处袖从夹衫侧伸至空掌，夹衣可见；反查衣边、袖下、画左及两人手间，均无可辨的另一手或纸套半薯轮廓，不能从画外补画；不存在可验的藏蓝分隔。",
       "severity": "blocking",
@@ -162,8 +164,8 @@
     }
   ],
   "issue_ids": [
-    "DOT-1210-W34-P07-V030-IMMEDIATE-03",
-    "DOT-1210-W34-P07-V030-IMMEDIATE-07",
+    "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
+    "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
     "DOT-1210-W34-P07-V030-IMMEDIATE-08"
   ],
   "outcome": "fail",
@@ -183,7 +185,28 @@
     "evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/W34-P07-v030-immediate-raw.json",
     "reader_reported_identifier": "6b198a4a-e72c-83ea-b151-5a3657dcd0e0"
   },
-  "prompt_issue_results": {},
+  "prompt_issue_results": {
+    "DOT-1209-W32-P07-V029-G1-THIRD-TAIL": {
+      "result": "resolved",
+      "location": "[167, 309]",
+      "observation": "尾尖与未央下颌右外侧/面侧发梢相邻，不落肩领。"
+    },
+    "DOT-1209-W31-P07-V028-G2-LOWER-TAILS": {
+      "result": "still_present",
+      "location": "[648, 465]",
+      "observation": "尾尖落两脸之间的浅墙色背景，明显低于未央下颌且有距离；靠近未央一侧仍不足以排除尾落墙。"
+    },
+    "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND": {
+      "result": "still_present",
+      "location": "[521, 1040, 808, 1522]",
+      "observation": "近处袖从夹衫侧伸至空掌，夹衣可见；反查衣边、袖下、画左及两人手间，均无可辨的另一手或纸套半薯轮廓，不能从画外补画；不存在可验的藏蓝分隔。"
+    },
+    "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS": {
+      "result": "resolved",
+      "location": "[736, 895, 980, 1103]",
+      "observation": "哦泡的框顶、文字均明显高于问泡，细尾向周荞前上方发际；问泡尾在周荞面侧发缘，文字后读。"
+    }
+  },
   "repair_candidate_slot": 1,
   "release_eligible": false
 }
