@@ -1,0 +1,109 @@
+{
+  "result": {
+    "task_id": "DS20261126-05",
+    "target_id": "DS20261126-05-P06",
+    "budget_id": "DS20261126-05-P06",
+    "attempt": 22,
+    "target_kind": "base_page",
+    "route": "MODEL_FULL_PAGE",
+    "image_version": "v022",
+    "tool": "OpenAI built-in imagegen",
+    "prompt_use": "repair",
+    "execution": "batch_review_repair",
+    "policy_version": "reader-impact-v1",
+    "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P06同机定轴接续/洗衣P06_v020_同机定轴_完整提示词_未发.txt#git-blob:1361b9341311ab99ede10aab4cd542e7b24a1bd0",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/洗衣P06_v022_完整提示词_未发.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/洗衣P06_v022_完整提示词_未发.txt",
+    "prompt_sha256": "f4058ef909214256a324c1ac184516fa4f0eb094551752757a23bae35df2b20c",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "4310f473c2940c400645658803e4408918cd136f",
+        "role": "identity-reference",
+        "purpose": "未央本人脸、星饰、马尾与身份比例",
+        "do_not_inherit": "三视图版式、白底、站姿、服装",
+        "entryId": "weiyang_identity_v002",
+        "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+        "bytes": 4869780
+      },
+      {
+        "index": 2,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/制作素材/20261207_0243原工单/工作原图_待续审/DS20261126-05-P06_v018_模型原图.png",
+        "git_blob": "338ab1139749ddca7cc54c733ce45bfaa689f4a4",
+        "source_commit": "775f839c1177fdb0c595716aba7e25f92ac8854f",
+        "role": "edit-target",
+        "purpose": "P06 v018唯一编辑底图：保留人物、原字、全页读序、G2/G3取橘和离场",
+        "do_not_inherit": "仅不继承G1/G4后墙亮屏机错误站位和相邻椅列",
+        "sha256": "5204cb994963dcf9264b27fc4e969f9bf69ae6b5869cbc02d1492a4dbf91eec2",
+        "bytes": 2294614
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/AI同意/P04_v008_阅读审核.png",
+        "git_blob": "38a910dd1bb91d0f5bd46577a75f8ed8aaf843f3",
+        "source_commit": "775f839c1177fdb0c595716aba7e25f92ac8854f",
+        "role": "continuity-reference",
+        "purpose": "冻结P04 G3/G4左窗前排同一快洗机的实形和相邻木凳/窗墙",
+        "do_not_inherit": "P04分格、人物、对白、27分钟数值、机顶的可移动道具",
+        "entryId": "ds20261126_05_p04_v008",
+        "sha256": "be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4",
+        "bytes": 2642290
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P06同机定轴接续/洗衣P06_v021_当前保守审核绑定.json",
+    "review_batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209AXIS",
+    "batch_round_id": "READER-20261206-LAUNDRY-P06-R18",
+    "review_round": 3,
+    "dependencies_repairing": [],
+    "scope_note": "G1/G4固定P04斜右机位，左窗横框直接从机顶背后穿过并保持竖凸把，保留送橘和鞋色。",
+    "prompt_change": {
+      "input_version": "v021",
+      "input_sha256": "5afd47a387e98a7193176d08e6a95fbd04b8cea6b46df1b4c16bd1479b77bfb3",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_洗衣P06同机定轴接续/洗衣P06_v021_四锚定向_完整提示词_未发.txt",
+      "previous_prompt_sha256": "1f0291b091158cab1820b46552a82373f4a03f4933f37c69ef7a8d7fd86332fb",
+      "edits": [
+        {
+          "issue_id": "DOT-1207-DS20261126-05-P06-v018-R15-02",
+          "before": "画面左侧窗竖框紧贴运行机左后边缘，窗线可以从机顶后一直接过来；机门面向读者、允许很浅的同一角度，不露机右侧板。",
+          "after": "镜头贴着图3 P04 G4 的视点、在快洗机近右手一侧斜向左前方：运行机压在两格的画左前景，不沿透视中线摆到后墙。连续的左窗下横框必须直接从该机顶的正后方穿过，透出两条真实窗分格；背后的窗台和机顶紧接，不能用机左边远处仅露的一小段窗当作同机。门把手保留图3同样突出的竖向把手、旋钮和显示窗，不做横向浅槽。",
+          "reason": "同页同侧近景成立，横后墙和P04窗台下启动机不能对齐。",
+          "changed_approach": "G1/G4固定P04斜右机位，左窗横框直接从机顶背后穿过并保持竖凸把，保留送橘和鞋色。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261206-LAUNDRY-P06",
+    "state": "completed",
+    "started_at": "2026-12-09T03:16:33.303Z",
+    "preflight_job": "1209-next-four-40-preflight-01",
+    "preflight_commit": "c190c4186405ef2af1ac63b2471d3f3c7bf33b7c",
+    "completed_at": "2026-12-09T03:19:58.800Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/洗衣P06_v022_真实终态.json",
+    "output_path_or_error": "DS20261126-05-P06_v022_模型原图.png",
+    "output_git_present": false,
+    "bytes": 2449526,
+    "sha256": "4222b7a17fb1c05f99b9ccbb37521b6a669d163e4914cd94fc75c1657782218f",
+    "git_blob": "633b92ed7f11838d37082bdde22bbcc358e7b9a6",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native_output_name": "exec-4d8cfb80-ee5b-4f94-b9d4-9a591354dcdf.png"
+  },
+  "source_result": {
+    "tool": "image_gen.imagegen",
+    "started_at": "2026-12-09T03:16:33.303Z",
+    "returned_at": "2026-12-09T03:19:58.800Z",
+    "returned_image_url": true,
+    "returned_hint": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-4d8cfb80-ee5b-4f94-b9d4-9a591354dcdf.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "result_keys": [
+      "image_url",
+      "output_hint"
+    ],
+    "error": null,
+    "original_path": "/workspace/scratch/4456b5005361/generated_images/exec-4d8cfb80-ee5b-4f94-b9d4-9a591354dcdf.png"
+  },
+  "release_eligible": false
+}
