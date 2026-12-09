@@ -1,0 +1,107 @@
+{
+  "image_id": "DS20261126-05-P06",
+  "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:COMPOSITE-v027",
+  "batch_round_id": "READER-20261206-LAUNDRY-P06-R22",
+  "round": 1,
+  "image_version": "v027",
+  "image_sha256": "d1f59182701bfba2596ee5c10bf1c5e193a6b7961670df51ba45ae051f4019ff",
+  "opened_image": true,
+  "opened_at": "2026-12-09T05:29:47.852527265Z",
+  "reviewed_at": "2026-12-09T05:30:15.103880994Z",
+  "reviewer": "/root/laundry_p06_r22_v027_formal_one",
+  "actual_reader": "/root/laundry_p06_r22_v027_formal_one",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "UUID unavailable; canonical task: /root/laundry_p06_r22_v027_formal_one",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋面局部合成/v027_R22_正式槽1_创建.json",
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "G1": "未央黑高马尾带金星、奶米开衫深蓝裤，短发朋友灰紫波波头、灰棕偏橄榄卫衣、深灰裤与橙色斜挎袋。朋友伸指指向左窗下滚筒，未央抬掌回应，一手仍近蓝灰篮。上左到中到右下顺读：『看洗衣机啊。』『万一有人想动你的桶呢。』『快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。』前两枚尾端同落在朋友头边，长泡尾落在未央头边。快洗26:42。",
+    "G2": "衣发延续，上左嵌框显示朋友从橙袋取橘；主画面一手抓奶白篮提手，一手将橘放在未央膝上，后者看朋友，手在交接处就位；『留着这个。这个最甜。』尾端朝朋友头顶右侧。",
+    "G3": "门口灰紫短发朋友持同一奶白篮，橙色斜挎袋仍在，门口双鞋鞋面为浅灰；近景周韵的黑低马尾、粉藕外套、灰蓝裤、米白短袜和深鞋仍清楚，拿一瓣橘靠嘴。未央右手围住膝橘，另一手在旁扶住。左上『你朋友真好。』尾指周韵头部，右下『还行吧。』尾指未央头部。",
+    "G4": "无对白。未央坐于浅粉椅，金星、黑马尾、开衫、深蓝裤和两手托橘延续；视线向左对正在转的窗侧滚筒，快洗26:18。控制面板、圆旋钮、门把方位、衣物色组，以及窗、浅粉塑料椅、木凳的相邻关系与G1一致。P04可辨同一排窗下原启动机位（窗下机、相邻座椅、其前木凳）；P04刚启动为27分钟，G1/G4递减自然。",
+    "pixel_check": "按RGB逐像素比较v022，共676个改变像素，含端点x60..93、y1191..1221；其余1,572,188像素与v022完全相同。视觉定位恰为G3左门口背影朋友双脚的鞋面，不是下方前景周韵的大双鞋；袜、裤、门地及近处双深鞋没有差分。变化点均值RGB：v027(191.32,171.21,168.81)，v022(101.12,73.70,70.16)，v025同坐标(191.04,170.54,167.81)。v027改动点同坐标仅4个RGB与v025完全相同，不能说逐点直拷；鞋面保留暖光下浅灰布鞋读相，与P04朋友浅灰鞋及周韵深鞋区分。"
+  },
+  "challenge_checks": [
+    {
+      "question": "差分是否超出授权鞋面，或改成了周韵的深鞋？",
+      "location": "G3；x60..93,y1191..1221；下方前景周韵",
+      "observation": "676点只落门口远景朋友两鞋面，v022其余点完全相同，周韵近景深鞋仍黑灰。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "读者能区分离开的人与留下的人，周韵不被误认成短发朋友。"
+    },
+    {
+      "question": "鞋面是否确实恢复浅灰，且没有肉眼破边？",
+      "location": "G3左门口鞋、P04 v008朋友鞋",
+      "observation": "两鞋读为浅灰偏暖，外轮廓、轮廓下暗底和袜口分得开，色相与P04在各自光线下相容；没有斑块割裂或越入地面。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "跨页看到同一双浅灰鞋，不会有换鞋感。"
+    },
+    {
+      "question": "G1/G4是否是P04的窗前机和合理近景？",
+      "location": "G1、G4及P04 v008启动机",
+      "observation": "窗下轴线、邻座、木凳、正脸门把与面板布局吻合，G4更近；快洗26:42→26:18。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "数字递减读成同一轮正在洗，不像换了机或重启。"
+    },
+    {
+      "question": "六句逐字、顺序及尾端各自归属是否正确？",
+      "location": "G1–G4",
+      "observation": "G1朋友两泡先、未央长泡后；G2朋友一泡；G3周韵左上泡先、未央右泡后；G4无字。六句含标点均与验收一致。G2和G3的尾端留有少量空气但明确朝说话人头部。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "不需倒读或猜谁在说话。"
+    },
+    {
+      "question": "篮与橘及人物的出门、静坐动作是否连续？",
+      "location": "G1–G4，含G2嵌框",
+      "observation": "蓝灰篮贴未央，浅奶白篮随朋友由G2至G3离开；橙袋取果→膝上交接→未央持果，周韵拿的是橘瓣。手与提手、果、衣物接触自然可区分。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "读者看得懂送橘动作，也不会把篮、袋或橘瓣归给错人。"
+    },
+    {
+      "question": "身份和连续衣装有无明显跳变？",
+      "location": "G1–G4及P04 v008",
+      "observation": "未央金星黑马尾和米色开衫、深蓝裤保持；朋友紫灰短波波头、偏橄榄卫衣、深裤、橙肩袋及浅鞋保持；周韵低马尾粉藕外套与深鞋独立。图中看得到的特征彼此区分，不把出画的鞋袜当作证据。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "各格无需重新认人，不会被误导成换人或换场。"
+    }
+  ],
+  "issues": [],
+  "issue_ids": [],
+  "outcome": "pass",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋面局部合成/v027_R22_正式槽1_审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋面局部合成/v027_R22_正式槽1_raw_evidence.json",
+  "review_phase": "batch_rereview",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P06",
+      "version": "v027",
+      "bytes": 2375865,
+      "sha256": "d1f59182701bfba2596ee5c10bf1c5e193a6b7961670df51ba45ae051f4019ff",
+      "git_blob": "6d7d6b0333b26ff5fea2d1414c4506911c1d28ec"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋面局部合成/v027_R22_正式槽1_raw_evidence.json"
+  }
+}
