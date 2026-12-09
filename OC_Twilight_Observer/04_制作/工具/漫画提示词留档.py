@@ -18,6 +18,14 @@ DOT_WORKFLOW_POLICY = "dot-independent-v1"
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 
 
+REPAIR_CANDIDATE_COUNT = 3
+
+
+def repair_candidate_group(row):
+    rid, bid, number = (row.get(k) for k in ("batch_round_id", "review_batch_id", "review_round"))
+    return rid if text_value(rid) else None, bid if text_value(bid) else None, number if type(number) is int else None
+
+
 def timestamp(value):
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -865,7 +873,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
         errors.extend(check_receipts(image, attempts, states, cutoff, must_read, issues, historical_repairs,
                                      authorized_reads, official.get(iid),
                                      rejected_trial_verified=rejected_trial_verified,
-                                     w08_p07_dispositions=w08_p07_dispositions))
+                                     w08_p07_dispositions=w08_p07_dispositions,
+                                     read_evidence=lambda path: blob(source, path)))
     if started_at:
         archived = [a for a in archived if a["image_id"] == image_id and a["started_at"] == started_at]
     detail = {"archive_view": view, "prompt_attempt_count": len(archived), "prompt_attempts": archived}
@@ -933,7 +942,10 @@ def following_review(image, fix, formal=None, *, require_formal=False):
         if require_formal or result:
             return result
     following = (r for r in image.get("dot_reviews", []) if r.get("batch_id") == fix.get("batch_id")
-                 and type(r.get("round")) is int and r["round"] > fix.get("round", 0))
+                 and type(r.get("round")) is int and r["round"] > fix.get("round", 0)
+                 and (not r.get("repair_candidate_slot") or
+                      (r.get("image_version"), r.get("image_sha256")) ==
+                      (fix.get("output_version"), fix.get("output_sha256"))))
     return min(following, key=lambda r: r["round"], default=None)
 
 
@@ -1071,8 +1083,115 @@ def w08_p07_release_errors(image, dispositions):
     return errors
 
 
+def candidate_review_records(fix, read_evidence):
+    paths = fix.get("candidate_review_paths")
+    if (read_evidence is None or not isinstance(paths, list) or len(paths) != REPAIR_CANDIDATE_COUNT
+            or not all(map(repo_path, paths))):
+        return []
+    result = []
+    for path in paths:
+        try:
+            review = json.loads(read_evidence(path) or b"null")
+        except (ValueError, OSError):
+            return []
+        if not isinstance(review, dict) or review.get("evidence", path) != path:
+            return []
+        result.append({**review, "evidence": path})
+    return result
+
+
+def repair_candidate_receipts(image, attempts, states, fixes, require_review, issues, read_evidence):
+    """允许已独立审核的落选图留档，正式版本仍沿唯一返修链复审。"""
+    iid = image["image_id"]
+    groups = defaultdict(list)
+    for key, (start, _) in attempts.items():
+        if key[0] == iid and "repair_candidate_slot" in start:
+            groups[repair_candidate_group(start)].append((key, start))
+    alternates, errors = set(), []
+    for (rid, bid, number), calls in groups.items():
+        selected = [(key, start) for key, start in calls if key[1] in fixes]
+        if not require_review and not selected:
+            continue
+        ends = [(key, start, states.get(key, {}).get("completed")) for key, start in calls]
+        completed = [(key, start, end) for key, start, end in ends if end is not None]
+        slots = [start.get("repair_candidate_slot") for _, start, _ in completed]
+        label = f"{iid} {rid} 三张候选"
+        if (not all(text_value(v) for v in (rid, bid)) or type(number) is not int or number < 1
+                or any(type(slot) is not int for slot in slots)
+                or sorted(slots) != list(range(1, REPAIR_CANDIDATE_COUNT + 1))
+                or len(selected) != 1 or any(not distinct_candidate_field(rows, field) for rows, field in (
+                    ([s for _, s, _ in completed], "image_version"), ([s for _, s, _ in completed], "prompt_sha256"),
+                    ([e for _, _, e in completed], "sha256")))):
+            errors.append(f"{label}缺少三个不同的真实请求、提示词、输出或唯一入选版本")
+            continue
+        chosen_key, chosen = selected[0]
+        fix = fixes[chosen_key[1]]
+        input_keys = ("input_version", "input_sha256")
+        binding = tuple(fix.get(k) for k in input_keys)
+        if (bid, number, chosen.get("review_evidence")) != tuple(fix.get(k) for k in (
+                "batch_id", "round", "review_evidence")):
+            errors.append(f"{label}与本轮正式入选的返修及原审核不符")
+            continue
+        reports = candidate_review_records(fix, read_evidence)
+        reads = {}
+        for key, start, end in completed:
+            slot = start["repair_candidate_slot"]
+            change = start.get("prompt_change")
+            change = change if isinstance(change, dict) else {}
+            identity = (bid, number + 1, rid, slot, start["image_version"], end["sha256"])
+            matching = [r for r in reports
+                        if r.get("review_phase") == "immediate" and tuple(r.get(k) for k in (
+                            "batch_id", "round", "batch_round_id", "repair_candidate_slot",
+                            "image_version", "image_sha256")) == identity]
+            read = matching[0] if len(matching) == 1 else {}
+            edits = {edit["issue_id"] for edit in change.get("edits") or []
+                     if isinstance(edit, dict) and text_value(edit.get("issue_id"))}
+            if (start.get("prompt_use") != "repair" or start.get("review_evidence") != fix.get("review_evidence")
+                    or tuple(change.get(k) for k in input_keys) != binding
+                    or start["image_version"] != end.get("image_version")
+                    or not valid_candidate_read(read, end, iid)
+                    or prompt_issue_result_errors(read, edits, issues)):
+                errors.append(f"{label}第 {slot} 张缺少绑定真实原图和原问题的独立完整审核")
+                continue
+            reads[key] = read
+        if len(reads) != REPAIR_CANDIDATE_COUNT:
+            continue
+        if not all(distinct_candidate_field(reads.values(), k) for k in ("context_id", "context_evidence", "evidence")):
+            errors.append(f"{label}须分别使用独立审核上下文和凭据")
+            continue
+        if chosen_key not in reads or (reads[chosen_key]["outcome"] != "pass"
+                and any(r["outcome"] == "pass" for r in reads.values())):
+            errors.append(f"{label}有通过的候选时须选通过的图继续正式复审")
+            continue
+        alternates.update(key[1] for key in reads if key != chosen_key)
+    return alternates, errors
+
+
+def distinct_candidate_field(rows, field):
+    return len({row[field] for row in rows if text_value(row.get(field))}) == REPAIR_CANDIDATE_COUNT
+
+
+def valid_candidate_read(read, end, iid):
+    from 漫画生产清单 import READER_IMPACT_POLICY, round_read_errors
+
+    inputs = read.get("input_manifest") or {}
+    target = inputs.get("target") if isinstance(inputs, dict) else None
+    if not isinstance(target, dict):
+        return False
+    done = timestamp(end.get("completed_at"))
+    version, digest = end.get("image_version"), end["sha256"]
+    return (type(read.get("repair_candidate_slot")) is int and read.get("image_id") == iid
+            and read.get("context_mode") in ("fresh_subagent", "fresh_session")
+            and type(inputs.get("target_opens")) is int and inputs["target_opens"] == 1
+            and type(end.get("bytes")) is int and end["bytes"] > 0 and text_value(end.get("git_blob"))
+            and tuple(target.get(k) for k in ("image_id", "version", "sha256", "git_blob", "bytes"))
+                == (iid, version, digest, end["git_blob"], end["bytes"])
+            and bool(done)
+            and not round_read_errors(read, (version, digest), done, set(), policy_version=READER_IMPACT_POLICY))
+
+
 def check_receipts(image, attempts, states, cutoff, require_review, issues, historical_repairs, authorized_reads,
-                   formal=None, *, rejected_trial_verified=False, w08_p07_dispositions=None):
+                   formal=None, *, rejected_trial_verified=False, w08_p07_dispositions=None, read_evidence=None):
     errors = []
     iid = image["image_id"]
     if iid == W08_P07 and w08_p07_dispositions:
@@ -1081,6 +1200,9 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues, hist
         errors.append(f"{iid} 已拒绝的第15次旧试图不能登记为当前版本、活动方案或候选")
     fixes = {f.get("started_at"): f for f in image.get("dot_repairs", []) if f.get("action") == "repaired"
              and f.get("target") == "image" and timestamp(f.get("started_at")) and timestamp(f["started_at"]) >= cutoff}
+    alternates, candidate_errors = repair_candidate_receipts(
+        image, attempts, states, fixes, require_review, issues, read_evidence)
+    errors.extend(candidate_errors)
     for time, fix in fixes.items():
         key = (iid, time)
         record = attempts.get(key)
@@ -1117,7 +1239,7 @@ def check_receipts(image, attempts, states, cutoff, require_review, issues, hist
     if require_review:
         for (target, time), (row, _) in attempts.items():
             result = states[(target, time)].get("completed")
-            if target == iid and row.get("prompt_use") == "repair" and result and time not in fixes:
+            if target == iid and row.get("prompt_use") == "repair" and result and time not in fixes and time not in alternates:
                 # 旧试图的拒绝归档是历史处置，不生成审图或返修通过记录。
                 rejected = rejected_trial_verified and w08_rejected_trial_matches(row, result)
                 disposition = (w08_p07_dispositions or {}).get((target, time))

@@ -16,7 +16,7 @@ import sys
 from typing import NamedTuple
 import unicodedata
 
-from 漫画提示词留档 import next_day_description, production_actor_allowed, prompt_archive_gate, repo_path, rows_from, text_value
+from 漫画提示词留档 import candidate_review_records, next_day_description, production_actor_allowed, prompt_archive_gate, repo_path, rows_from, text_value
 
 import DotP06合成门禁 as composite
 
@@ -371,6 +371,14 @@ def presentation_failed_outputs(image, *, batch=None, root=ROOT, through_round=N
         if declared not in batches and not recorded_fix:
             continue
         outputs.append((done, attempt, identity))
+    def read_evidence(name):
+        path = (root / name).resolve()
+        return path.read_bytes() if path.is_relative_to(root.resolve()) else None
+
+    reviews = [*image.get("dot_reviews", [])]
+    for fix in image.get("dot_repairs", []):
+        if fix.get("batch_id") in batches:
+            reviews.extend(candidate_review_records(fix, read_evidence))
     rows = []
     seen_versions, seen_hashes = set(), set()
     for done, attempt, (version, sha) in sorted(outputs):
@@ -379,7 +387,7 @@ def presentation_failed_outputs(image, *, batch=None, root=ROOT, through_round=N
         seen_versions.add(version)
         seen_hashes.add(sha)
         valid_reads = []
-        for r in image.get("dot_reviews", []):
+        for r in reviews:
             n = r.get("round")
             when, open_at = review_time(r.get("reviewed_at")), review_time(r.get("opened_at"))
             if (r.get("batch_id") not in batches or (r.get("image_version"), r.get("image_sha256")) != (version, sha)
@@ -387,7 +395,8 @@ def presentation_failed_outputs(image, *, batch=None, root=ROOT, through_round=N
                     or (as_of is not None and when > as_of)
                     or (through_round is not None and r.get("batch_id") == bid
                         and (type(n) is not int or n > through_round))
-                    or r.get("review_phase") == "immediate" or r.get("release_eligible") is False
+                    or ((r.get("review_phase") == "immediate" or r.get("release_eligible") is False)
+                        and not r.get("repair_candidate_slot"))
                     or r.get("review_scope") != "full_image" or r.get("opened_image") is not True
                     or r.get("reviewer_role") != "independent_reviewer"
                     or not text_value(r.get("context_id")) or not text_value(r.get("evidence"))

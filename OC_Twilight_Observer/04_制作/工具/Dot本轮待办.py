@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-from 漫画提示词留档 import MANIFEST_PATH, repo_path, rows_from, signature, timestamp
+from 漫画提示词留档 import MANIFEST_PATH, REPAIR_CANDIDATE_COUNT, repair_candidate_group, repo_path, rows_from, signature, timestamp
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
                       published_versions, thresholds_are_advisory, work_order_read_stages)
 
@@ -32,6 +32,11 @@ def page_ledger(image, budget, rows):
     for row in rows:
         calls[row.get("budget_id"), row.get("attempt")].append(row)
     legacy = {(r["budget_id"], r["attempt"]) for r in config.get("legacy_request_refs", [])}
+    selected = {r.get("started_at") for r in image.get("dot_repairs", [])
+                if r.get("action") == "repaired" and r.get("target") == "image"}
+    selected_groups = {repair_candidate_group(r) for r in rows if r.get("target_id") == iid
+                       and r.get("state") == "started" and r.get("repair_candidate_slot")
+                       and r.get("started_at") in selected}
     own, inflight, last_terminal, round_calls = [], [], {}, []
     for (bid, attempt), events in calls.items():
         if bid != iid and (bid, attempt) not in legacy and not any(r.get("target_id") == iid for r in events):
@@ -47,8 +52,11 @@ def page_ledger(image, budget, rows):
             raise ValueError(f"{bid}/{attempt} 的启动与终态不一致，须核对原账本")
         if bid == iid:
             own.append(attempt)
-            round_calls.append(start[0])
-            if end and attempt > last_terminal.get("attempt", 0):
+            call = start[0]
+            round_calls.append({**call, "terminal": end[0]} if end else call)
+            discarded = (call.get("repair_candidate_slot") and repair_candidate_group(call) in selected_groups
+                         and call.get("started_at") not in selected)
+            if end and not discarded and attempt > last_terminal.get("attempt", 0):
                 last_terminal = {k: end[0][k] for k in ("attempt", "state", "image_version", "sha256") if k in end[0]}
         if not end:
             inflight.append({k: start[0].get(k) for k in ("budget_id", "attempt", "started_at", "image_version")})
@@ -351,12 +359,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
                 not r.get("batch_round_id") and round_start and timestamp(r.get("started_at"))
                 and timestamp(r["started_at"]) >= round_start)]
 
-            if actual:
-                row.update(action="reconcile_actual_call", attempts=[r["attempt"] for r in actual])
-            elif budget_blocks_attempt(ledger):
-                row["action"] = "record_exhausted_budget"
-            else:
-                row.update(action="prepare_batch_preflight", review_evidence=read.get("evidence"))
+            row.update(repair_action(image, ledger, calls, actual, read.get("evidence")))
         else:
             row.update(action="record_disposition", outcome=read.get("outcome"))
         attach_comparisons(row)
@@ -364,6 +367,36 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
             and not any(p["ledger"].get("error") or p["ledger"].get("inflight") for p in result["pages"]
                         if p["action"] != "blocked")):
         result["next_gate"] = {"gate": "batch", "step": "submit", **({"work_order": work_order} if work_order else {})}
+    return result
+
+
+def repair_action(image, ledger, calls, actual, review_evidence):
+    repairs = [r for r in image.get("dot_repairs", []) if r.get("target") == "image"
+               and r.get("action") == "repaired" and r.get("tool_receipt") and r.get("output_sha256")
+               and r.get("input_sha256") != r["output_sha256"]]
+    edited_images = {r["output_sha256"] for r in repairs}
+    selected = {r.get("started_at") for r in repairs}
+    already_used = any(r.get("repair_candidate_slot") and r.get("started_at") in selected for r in calls)
+    ready = [r for r in actual if r.get("repair_candidate_slot")
+             and (r.get("terminal") or {}).get("state") == "completed"]
+    slots = {r["repair_candidate_slot"] for r in ready}
+    group_started = bool(actual) and all(r.get("repair_candidate_slot") for r in actual)
+    needs_candidates = image.get("kind") == "comic" and len(edited_images) >= REPAIR_CANDIDATE_COUNT and not already_used
+    if actual and (not group_started or len(slots) >= REPAIR_CANDIDATE_COUNT):
+        result = {"action": "reconcile_actual_call", "attempts": [r["attempt"] for r in actual]}
+        if group_started:
+            result["repair_candidate_attempts"] = [r["attempt"] for r in ready]
+        return result
+    if budget_blocks_attempt(ledger):
+        return {"action": "record_exhausted_budget"}
+    result = {"action": "prepare_batch_preflight", "review_evidence": review_evidence}
+    if group_started or needs_candidates:
+        remaining = REPAIR_CANDIDATE_COUNT - len(slots)
+        if not ledger.get("historical_limit_only") and ledger["limit"] - ledger["used"] < remaining:
+            return {"action": "record_exhausted_budget", "resume_when": "核对本图可用额度后续做未完成候选"}
+        result["repair_candidate_slot"] = next(n for n in range(1, REPAIR_CANDIDATE_COUNT + 1) if n not in slots)
+        result["prior_candidate_prompts"] = [r["prompt_sha256"] for r in ready]
+        result["prior_candidate_versions"] = [r["image_version"] for r in ready]
     return result
 
 
@@ -503,7 +536,7 @@ def dispatch_plan(scopes):
             "round_preparation": [], "batch_preflight": [], "parallel_review": [],
         })
         fields = ("image_id", "action", "batch_id", "round", "review_round", "image_version", "image_sha256",
-                  "comparison_inputs", "comparison_instruction")
+                  "comparison_inputs", "comparison_instruction", "repair_candidate_slot")
         group[actions[row["action"]]].append({field: row[field] for field in fields if field in row})
 
     return {"scopes": list(groups.values()), "conflicting_image_ids": sorted(conflicts)}

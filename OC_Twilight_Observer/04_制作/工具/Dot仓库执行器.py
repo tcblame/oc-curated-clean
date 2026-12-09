@@ -210,6 +210,13 @@ def batch_preflight(work, tip, spec, receipt, local):
                      request.get("review_evidence")) ==
                     (iid, iid, order, rid, row["batch_id"], row["round"], row["review_evidence"]),
                     "拟发请求与本图、工单、轮次或实读依据不符")
+            slot = request.get("repair_candidate_slot")
+            require(slot == row.get("repair_candidate_slot") and (slot is None or type(slot) is int),
+                    "拟发请求须匹配本页待办的候选序号")
+            if slot is not None:
+                require(request.get("prompt_sha256") not in row["prior_candidate_prompts"]
+                        and request.get("image_version") not in row["prior_candidate_versions"],
+                        "本页候选须使用不同的提示词和版本")
             require(request.get("dependencies_repairing") == [], "需先核清本页外部返修依赖")
             references = request.get("ordered_references")
             require(isinstance(references, list) and references, "拟发返修缺少有序参考原件")
@@ -238,6 +245,8 @@ def batch_preflight(work, tip, spec, receipt, local):
                         input_version=row["image_version"], input_sha256=row["image_sha256"],
                         prompt_sha256=request["prompt_sha256"], ledger_path=ledger["source"],
                         ledger_blob=tree_entry(work, tip, ledger["source"]))
+            if slot is not None:
+                page["repair_candidate_slot"] = slot
             require(matches(page["ledger_blob"], SHA1), "未取得正式调用账本")
             run_checks(work, tip, tip, [check], page["checks"], local)
             if private_identity is not None:
