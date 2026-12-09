@@ -1,0 +1,94 @@
+{
+  "context_id": "/root/laundry_p06_r20_v024_formal",
+  "utc_before": "2026-12-09T04:13:03Z",
+  "utc_after": "2026-12-09T04:13:38Z",
+  "review_stage": "batch_rereview",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "kb_hints": "none",
+  "kb_or_prior_review_tools_used": false,
+  "automatic_context_injection_observed": true,
+  "automatic_context_injection_used_as_evidence": false,
+  "platform_context_uuid": null,
+  "target": {
+    "path": "/workspace/shared/dec06review/1209-r20-live/DS20261126-05-P06_v024_模型原图.png",
+    "bytes": 2432721,
+    "sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
+    "git_blob": "46e0ab2c64c72fa7fb3762572b277693257d5c93",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "actual_full_png_opens": 1
+  },
+  "acceptance": {
+    "source": "1209-laundry-next/refs/acceptance.json",
+    "file_git_blob": "9974c842c3d18642e90890d771bda40458e69ef8",
+    "taskspec_git_blob_declared_by_extract": "3c867b81be1e37069249fcff25369bfdd6ca2626",
+    "scope": "此摘录的旧 G1/G4 维修范围不用于覆盖本次明确指定的 G3 两处；衣装与对白等验收字段适用。未读提示词。"
+  },
+  "checked_categories": [
+    "身份衣装",
+    "身体动作",
+    "逐字对白（与 v023 & 验收摘录）",
+    "气泡归属和读序",
+    "跨格物件及机位"
+  ],
+  "observations": {
+    "coordinates": "左上为原点，像素 [x0,y0,x1,y1] 约数。",
+    "G3_authorized_fixes": {
+      "foreground_zhouyun_original_dark_shoes_restored": {
+        "result": false,
+        "darkened": true,
+        "coords": [
+          15,
+          1399,
+          122,
+          1518
+        ],
+        "detail": "两只鞋的鞋身相对 v023 确已变暗，但没有恢复 v022 的原深鞋。v024 仍为高反差白色包头、白系带及宽亮鞋沿的帆布鞋外形；v022 的两鞋是深色鞋面、深系带和深色厚底，鞋头没有浅色包头。两只都可辨，不是暖光导致，同框的白与深色部件明确。"
+      },
+      "doorway_short_hair_friend_light_gray_canvas_shoes": {
+        "result": true,
+        "coords": [
+          56,
+          1179,
+          97,
+          1225
+        ],
+        "detail": "灰紫短发、灰绿卫衣、奶白篮、橙肩包的背影，两只鞋的后帮、鞋身均读作浅灰，带浅鞋沿，在白袜下可分辨；与 P04 v008 的浅灰低帮帆布鞋可建立连续性。背视不见鞋带，不把看不见的结构列为已核实。"
+      }
+    },
+    "G1": "左上短发朋友右向指窗前机，另一手垂下；未央仍以抬手回应，靠自己的蓝灰篮，星饰与黑色高马尾、米白开衫、藏蓝裤延续。26:42/快洗、右旋钮、蓝灰衣物、圆门和木凳读得清；三尾分别归朋友、朋友、未央。",
+    "G2": "右上无字插图见手入橙包且橙可见；主画面短发朋友一手提奶白篮、一手把橘放到未央膝上，未央回望，衣着与身份稳定。单泡尾落于朋友头侧，未与未央混淆。",
+    "G3": "背影沿左门框离开，篮仍在手、橙包仍在肩；坐左的低马尾周韵吃橘肉看背影，未央在右护膝上的整橘。周韵浅藕色外套和灰蓝裤保留。两泡依左高右低，落向周韵与未央。",
+    "G4": "无对白；窗前机近景依旧，26:18/快洗、旋钮、右侧门把、蓝灰衣物以及机器右侧凳与塑椅均在，读作 G1 同机，位置、立面及环境与 P04 启动的窗前机相符，未见近景被改构图。未央坐稳捧橘。",
+    "identity_reference": "未央的琥珀眼、深发高马尾和金星可与 BOFT 对接；不误把 BOFT 校服当成本篇衣装，按验收允许的宿舍便装。",
+    "verbatim": [
+      "看洗衣机啊。",
+      "万一有人想动你的桶呢。",
+      "快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。",
+      "留着这个。这个最甜。",
+      "你朋友真好。",
+      "还行吧。"
+    ],
+    "text_vs_v023": "六句与 v023、验收摘录均逐字相同，计算时不把换行当字；G4 无对白。四格左至右、上至下。",
+    "pixel_difference_vs_v023": "并非逐像素锁定。以 512×768 四等分计算，G1/G2/G3/G4 平均绝对通道差约 5.61/4.66/5.62/4.33（0-255）；任一通道差大于10的像素约 18.1%/16.0%/17.7%/14.0%。此统计说明全图有差异，不等同于可读内容回归。对读未发现两鞋范围之外的文字、归属、动作、篮橘或窗前机/镜头的实质回归。"
+  },
+  "outcome": "FAIL",
+  "issues": [
+    {
+      "category": "身份衣装",
+      "panel": "G3",
+      "coords": [
+        15,
+        1399,
+        122,
+        1518
+      ],
+      "blocking": true,
+      "detail": "周韵鞋仅暗化鞋面，明显保留与 v022 不同的白包头、白系带和宽亮鞋沿，未恢复 v022 原深色鞋。"
+    }
+  ]
+}

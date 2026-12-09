@@ -1,0 +1,88 @@
+{
+  "task_id": "DS20261126-01",
+  "target_id": "DS20261126-01-P07",
+  "budget_id": "DS20261126-01-P07",
+  "attempt": 23,
+  "target_kind": "base_page",
+  "route": "MODEL_FULL_PAGE",
+  "image_version": "v023",
+  "tool": "OpenAI built-in imagegen",
+  "prompt_use": "repair",
+  "execution": "batch_review_repair",
+  "policy_version": "reader-impact-v1",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_W26针线两页接续/P07_v023_完整提示词_未发.txt",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W26针线两页接续/P07_v023_完整提示词_未发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W26针线两页接续/P07_v023_完整提示词_未发.txt",
+  "prompt_sha256": "ce025b55d2d8e64b9e64db60659a65a725cc8b2a6af84353c64de060fd724ab0",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "role": "identity-reference",
+      "purpose": "未央五官、身体比例、星饰、平顺高马尾",
+      "do_not_inherit": "三视图排版、白底、立绘衣装或动作"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "6d9e54f23e9c4a3837bb338c35d2bbed5605bc30",
+      "bytes": 1576468,
+      "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+      "role": "outfit-reference",
+      "purpose": "未央本篇藏蓝金扣翻领、长裤、白袜、黑低帮鞋",
+      "do_not_inherit": "立绘排版、姿势、背景、手持物"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "efbb67cf5b4355f49fe8b46aa559453cfdc0e011",
+      "bytes": 1335887,
+      "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+      "role": "identity-outfit-reference",
+      "purpose": "周荞灰紫短发与校服格裙、鞋袜",
+      "do_not_inherit": "站位、手姿、背景、分格"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W25针线两页回归/还差一针P07_v022_正式独立审核绑定.json",
+  "review_batch_id": "DS20261126-01-P07-W08-TAKEOVER-20261209-W23",
+  "batch_round_id": "WEIYANG-20261126-W26",
+  "review_round": 4,
+  "dependencies_repairing": [],
+  "scope_note": "同篇衣装维持，G4原对白和已读清的接与递不改；按W23正式报告实证修改。",
+  "prompt_change": {
+    "input_version": "v022",
+    "input_sha256": "68ed706d0d973fba2c6ac17fe1e0a4071bafa93d6c5dabaa7aa24971027f8c9f",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W25针线两页回归/P07_v022_完整提示词_未发.txt",
+    "previous_prompt_sha256": "d8afeb9381104ade4b5d546ab3290144e2baf04a40619ff5f28b1939085f3315",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-W23-P07-v019-FIRST-02",
+        "before": "G2采用稍俯贴近的斜侧双人，周荞的首泡置于她发顶旁一侧，尾不跨人物中线；未央第4泡放在她下半脸旁同高，仍排在前三句后，短尾落到颊边而非马尾尖",
+        "after": "G2 反打过肩，把未央的眼睛与嘴放至右下近景旁的净空，第四泡整体放右下短尾落她颊边；第三泡只走周荞耳旁，不穿过领口；先后仍最高问起、最低句收尾",
+        "reason": "末泡落未央腰胸，不到头旁；第3泡落周荞白领。",
+        "changed_approach": "过肩反打或前后景换轴，独立留泡区；手与袖口位置从新镜位重新建立，不伸长旧尾。"
+      },
+      {
+        "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
+        "before": "先让两张脸在中上半相近但不重叠",
+        "after": "以周荞左肩作画面远侧前景，从未央的近侧脸观察谈话，取景上缘预留两个脸旁独立空区；第三泡贴未央近耳压短，勿从腰前向上找人",
+        "reason": "多个泡尾仍远离头旁，G1落腰胸、G2落白领；G4「哦」读序单独确认。",
+        "changed_approach": "过肩反打或前后景换轴，独立留泡区；手与袖口位置从新镜位重新建立，不伸长旧尾。"
+      },
+      {
+        "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
+        "before": "白衬衫在未央自己的左上臂和肋侧间夹住，以往与下一页皆同一边；左肘屈起接到朝上空掌，翻出袖口可以沿臂追。右肘和持自己半块的右手完全没有白布",
+        "after": "G4取未央身体左侧三分之二近景：画面近处明确左肩贴折白衫、同一左肘弯至托接空掌。右肘和右手退到身体远侧，留皮色红薯只在远侧右手，近左袖与远右袖绝不重叠；周荞右肩至剥皮薯掌仍完整",
+        "reason": "两格皆见白衫夹在持薯右臂，左空掌另在画面右。",
+        "changed_approach": "过肩反打或前后景换轴，独立留泡区；手与袖口位置从新镜位重新建立，不伸长旧尾。"
+      }
+    ]
+  }
+}
