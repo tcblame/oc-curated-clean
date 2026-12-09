@@ -1,0 +1,31 @@
+{
+  "review_id":"READER-20261209-LAUNDRY-P04-R03",
+  "context_id":"/root/laundry_tote_r03_v011_immediate",
+  "reviewer_identity":"独立即时全图审阅子 Agent",
+  "fork":"none",
+  "initial_exposure":"收到当前判审任务及平台自动注入的通用上下文；不采用或转述自动注入内容，不读取父聊天、历史旧报告、Prompt、KB、记忆文件。KB hints=none。",
+  "utc_before":"2026-12-09T03:46:13Z",
+  "utc_after_full_read":"2026-12-09T03:46:27Z",
+  "review_scope":"full_image",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "read_receipts":{
+    "target":{"path":"/workspace/shared/dec06review/1209-ready-two-live/DS20261126-05-P04_v011_模型原图.png","tool":"view_image","visible_reads":1,"bytes":2548579,"sha256":"2ecebc1decfd4e45e235522ce1202d1139ae744e007140448732fd5011f4deeb","blob":"85cd317d1729391c79c8f5501893053b69054ada","integrity_tools":"wc -c; sha256sum; git hash-object"},
+    "references":"acceptance.json 以 cat 实读；P04-v008.png、P03-v010.png、BOFT-v002.png 分别以 view_image 实读；后两张首次工具回传因同批图片数量而被界面截掉，随后各独立调用，完好显示。无 Base64 入账。"
+  },
+  "decision":"FAIL",
+  "issues":{"DOT-1209-DS20261126-05-P04-v008-TOTE":"still_present"},
+  "panels":{
+    "G1":{"identity_outfit":"灰紫短波波与灰绿卫衣，近景其余未入镜。","anatomy_position":"朋友手握门扣，门仍合拢，衣物在筒内。","exact_text":"嘀嘀；END","balloons_reading":"无对白，拟声朝机台，END 在机屏而非手机。","continuity_regression":"窗台、灰毛巾、周韵独立红白杯图纸袋均在，构图与原基线一致。"},
+    "G2":{"identity_outfit":"未央高马尾金星、米白针织开衫藏蓝裤、白短袜深灰鞋；朋友灰绿卫衣、深灰裤和浅灰帆布鞋。","anatomy_position":"机器门左开，朋友蹲姿一手取衣一手碰篮内衣物，未央仍在右等待，手停在胸前。","exact_text":"好了，换你的。快洗吧。","balloons_reading":"唯一气泡尾落向朋友头顶附近，不指未央。","continuity_regression":"近同机、凳位不变，奶白篮有衣；未央肩至髋未见橙包或肩带。"},
+    "G3":{"identity_outfit":"未央侧脸、金星、刘海和高马尾可辨，开衫保持；画面下方裁切。","anatomy_position":"手触机器按钮/旋钮，另一只持洗衣液，关门进水，蓝灰篮已空。","exact_text":"27分钟；快洗（留存机器标识）","balloons_reading":"无气泡。","continuity_regression":"窗、机台、灰毛巾及红白纸袋保留；未央肩背无橙带。"},
+    "G4":{"identity_outfit":"两人发型、金星、上衣、裤鞋角色归属清晰，未央无误包及肩带；橙托特由短发朋友肩挂。","anatomy_position":"朋友仍抱臂靠设备，未央近机手撤离动作保留；但另一手从在胯旁抓原误包变成垂下，手的位置和手型均变。","exact_text":["其实你刚才要是真给我掏出来了，我也不生气。","我知道你不生气。","但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。","也是。"],"balloons_reading":"最高右侧先读，再左侧相连两句，再回右侧小泡；第一泡尾距短发朋友头有明显空档，仍朝其一侧且无另一人物竞争，与原图同布局。","continuity_regression":"同窗侧快洗机仍见27分钟、同窗台红白纸袋、椅排、圆凳及脚边奶白篮，机位未见变化。橙包由P03机顶宽面变成肩挂斜俯角，开口显露且不挡篮；一根长肩带清晰，只有近侧一只短拱柄可明确追到两个入包位置，看不到独立后短柄的两个柄脚。"}
+  },
+  "counterevidence_coordinates_display_1024x1536":[
+    {"panel":"G4","xy":"x922–995,y1214–1265","evidence":"开口暗腔清楚；近侧单一短拱柄约x937–974，黑色后唇没有可分离的第二个短拱柄与成对柄脚。肩带从朋友肩后下降，不可计作短柄。"},
+    {"panel":"G4","xy":"x748–778,y1196–1308","evidence":"v008 此侧肘屈且手抓旧包附近，v011 开衫袖向下伸展，手垂在胯外；另一近机手仍在原位。"},
+    {"panel":"G4","xy":"x877–1000,y1400–1518","evidence":"奶白篮四周轮廓可单独读清，未被橙色托特遮挡；排除篮被袋混读。"},
+    {"panel":"G2/G3","xy":"G2 x899–1005,y178–374；G3 x368–475,y1080–1295","evidence":"衣料纹理连续，无旧橙肩带或翻盖小包；并非未央仍携旧包造成失败。"}
+  ],
+  "blocking_summary":"新托特的开口、肩带、物主和篮子分离均成立，但两只独立短柄未可辨，只能确认一只；G4未央远机手另有明晰变化。"
+}
