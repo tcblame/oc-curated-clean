@@ -1,0 +1,126 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 388331b4f3d9b7d503618cf5eb07a28ac399aae0..cb52b75163564bb3955633acac2ac502c75874a2 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -73403,7 +73403,7 @@
+           ]
+         }
+       ],
+-      "next_action": "五张实图同画法正式未过，终止当前构图，保留新看清的卡右下折，重写图书馆回想中卡与书实际夹入关系。",
++      "next_action": "五张真实失败，弃平桌俯看。改从书脊夹页一端斜读，露卡右下折、左段被同书压住；原图位累计不清零。",
+       "budget_id": "DS20261126-06-P08",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
+       "budget_scope": "image",
+@@ -73698,6 +73698,29 @@
+           "remaining_actual_presentation_generations": 4,
+           "current_round": 6,
+           "abandoned_at": "2026-12-09T04:20:57.494Z"
++        },
++        {
++          "work_order_id": "READER-20261201-SEVEN",
++          "image_id": "DS20261126-06-P08",
++          "budget_id": "DS20261126-06-P08",
++          "execution_mode": "batch_review_repair",
++          "policy_version": "reader-impact-v1",
++          "maximum_total_actual_generation_rounds": 5,
++          "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-COUNTER-NEAR",
++          "presentation_id": "DS20261126-06-P08-PRESENTATION-20261209-COUNTER-NEAR",
++          "opened_at": "2026-12-09T04:28:40.994Z",
++          "status": "abandoned",
++          "presentation_status": "abandoned",
++          "start_image_version": "v023",
++          "start_image_sha256": "336147ff3741ea1f46c5a245655dcfa9653e0fbae2ebf9a7c7a06f6f026406c4",
++          "image_version": "v028",
++          "image_sha256": "5685639c022c1676d9bdb5608f626728a6895c16ccec9c401758917fe6938e6e",
++          "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_R47借书卡改构图/借书卡P08_v024_近肩反打_完整提示词_未发.txt#git-blob:ca791995f8033e4b8e55d5d3093334693744d27f",
++          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R47借书卡改构图/借书卡P08_v024_五实图换构图凭据.json",
++          "prior_actual_generation_rounds_in_same_presentation": 0,
++          "remaining_actual_presentation_generations": 5,
++          "current_round": 6,
++          "abandoned_at": "2026-12-09T08:09:22.848344646Z"
+         }
+       ],
+       "policy_reassessment_lineage": {
+@@ -74100,7 +74123,7 @@
+         }
+       ],
+       "presentation_iteration": {
+-        "status": "pending",
++        "status": "description_ready",
+         "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-COUNTER-NEAR",
+         "abandoned_at": "2026-12-09T08:09:22.848344646Z",
+         "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_正式独立审核绑定.json",
+@@ -74111,7 +74134,19 @@
+           "DOT-1209-R51-BOOK-V028-G3-BOOKMARK"
+         ],
+         "trigger": "five_real_failed_outputs",
+-        "release_eligible": false
++        "release_eligible": false,
++        "iterated_at": "2026-12-09T08:15:05.948Z",
++        "iterated_by": "dot",
++        "workflow_policy": "dot-independent-v1",
++        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v029_书脊斜读与回头_完整提示词_未发.txt#git-blob:39887d14ddba9291bdf8abb04e6435154c5e645e",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v029_五实图换构图凭据.json",
++        "presentation_shift": {
++          "axis": "camera",
++          "panel": "G2/G3",
++          "before": "贴近桌面上方正俯看",
++          "after": "从真实图书馆门的暖木门框侧、书脊上端向下斜看",
++          "expected_read": "借书卡左边压在同一页顶近书脊夹缝、右下实体折清楚露在页边；G2侧肩空间可见朋友边收书边回头。"
++        }
+       },
+       "review_batch": {
+         "work_order_id": "READER-20261201-SEVEN",
+@@ -74120,21 +74155,19 @@
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+         "maximum_total_actual_generation_rounds": 5,
+-        "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-COUNTER-NEAR",
+-        "presentation_id": "DS20261126-06-P08-PRESENTATION-20261209-COUNTER-NEAR",
+-        "opened_at": "2026-12-09T04:28:40.994Z",
+-        "status": "abandoned",
+-        "presentation_status": "abandoned",
+-        "start_image_version": "v023",
+-        "start_image_sha256": "336147ff3741ea1f46c5a245655dcfa9653e0fbae2ebf9a7c7a06f6f026406c4",
++        "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
++        "presentation_id": "DS20261126-06-P08-PRESENTATION-20261209-BINDING-OBLIQUE",
++        "opened_at": "2026-12-09T08:15:05.948Z",
++        "status": "in_progress",
++        "presentation_status": "in_progress",
++        "start_image_version": "v028",
++        "start_image_sha256": "5685639c022c1676d9bdb5608f626728a6895c16ccec9c401758917fe6938e6e",
+         "image_version": "v028",
+         "image_sha256": "5685639c022c1676d9bdb5608f626728a6895c16ccec9c401758917fe6938e6e",
+-        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_R47借书卡改构图/借书卡P08_v024_近肩反打_完整提示词_未发.txt#git-blob:ca791995f8033e4b8e55d5d3093334693744d27f",
+-        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R47借书卡改构图/借书卡P08_v024_五实图换构图凭据.json",
++        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v029_书脊斜读与回头_完整提示词_未发.txt#git-blob:39887d14ddba9291bdf8abb04e6435154c5e645e",
++        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v029_五实图换构图凭据.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+-        "remaining_actual_presentation_generations": 5,
+-        "current_round": 6,
+-        "abandoned_at": "2026-12-09T08:09:22.848344646Z"
++        "remaining_actual_presentation_generations": 5
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+@@ -74566,6 +74599,20 @@
+             "after": "改为沿窗口护栏的近肩过肩反打",
+             "expected_read": "未央近脸旁无窗框与背景人；三气泡高度完全分开，各尾贴实际说话人，卡折角与铅笔痕保留。"
+           }
++        },
++        {
++          "status": "pending",
++          "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-COUNTER-NEAR",
++          "abandoned_at": "2026-12-09T08:09:22.848344646Z",
++          "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_正式独立审核绑定.json",
++          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_可见整卡_完整提示词_未发.txt",
++          "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_R47借书卡改构图/借书卡P08_v024_近肩反打_完整提示词_未发.txt#git-blob:ca791995f8033e4b8e55d5d3093334693744d27f",
++          "issue_ids": [
++            "DOT-1209-R51-BOOK-V028-G2-LOOKBACK",
++            "DOT-1209-R51-BOOK-V028-G3-BOOKMARK"
++          ],
++          "trigger": "five_real_failed_outputs",
++          "release_eligible": false
+         }
+       ],
+       "latest_candidate_handoff_history": [
