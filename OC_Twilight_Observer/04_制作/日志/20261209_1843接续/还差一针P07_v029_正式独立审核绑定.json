@@ -1,0 +1,180 @@
+{
+  "image_id": "DS20261126-01-P07",
+  "batch_id": "DS20261126-01-P07-20261209-W28-COUNTER",
+  "batch_round_id": "WEIYANG-20261126-W32",
+  "round": 6,
+  "image_version": "v029",
+  "image_sha256": "2dab9b014419acd13452d7f7bec88c02d780ce7aee4cc1d8d16dc4b9116b0b0a",
+  "opened_image": true,
+  "opened_at": "2026-12-09T09:48:21Z",
+  "reviewed_at": "2026-12-09T09:48:27Z",
+  "reviewer": "/root/w32_p07_v029_formal",
+  "actual_reader": "/root/w32_p07_v029_formal",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/w32_p07_v029_formal",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_正式独立创建凭据.json",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "identity_style": "左方黑发高马尾、星饰、深蓝金扣外套，右方紫色短发、红蝴蝶结与格裙，暖窗冷深衣色一致。",
+      "action_props": "未央右手捏钞，左腋夹白衫；白衫底端旁可见指节绕托。画中钞样可辨，但面值看不清。周荞未伸手抢。",
+      "dialogue": "三句文字逐项对上；第一第二泡尾在对应头部附近，第三泡尖在未央肩领区域。"
+    },
+    {
+      "panel": 2,
+      "identity_style": "仍未央左、周荞右，星饰与短发等特征连贯。",
+      "action_props": "钞票仍是未央右手，左腋白衫边可见；取景较紧，周荞的手不入画。",
+      "dialogue": "四句文字逐项对上，纵序正确；四泡都有尖尾，下二泡分别右指周荞下颌/发梢邻近、左指未央胸前外沿而非头部。"
+    },
+    {
+      "panel": 3,
+      "identity_style": "人位、发饰、校服与窗内缝纫机连贯。",
+      "action_props": "两人分别用右手持纸套半薯，未央用左臂夹并托白衫，周荞左手自然下垂；两半薯及汽清楚。",
+      "dialogue": "两句对上，上左后右，尾尖分别到两人头部附近。"
+    },
+    {
+      "panel": 4,
+      "identity_style": "两人发型服色和左右站位不变，仍在同一暖色木窗前。",
+      "action_props": "未央右手仍握原纸套，左手掌朝上为空，周荞从自己右边伸手托金黄半薯，有可见等待间隙，周荞左手外垂；白衫却出现在未央画左的持薯右臂一侧。",
+      "dialogue": "三句逐项对上；「哦」在右侧末问上面，但小泡仅由白色短颈接到末问气泡，未见独立近脸尾；末问另有朝周荞的尾。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "G4「哦」是否先于末问且各有独立近脸尾？",
+      "location": "G4右上两个气泡",
+      "observation": "「哦」明显较高，符合先读；小泡下方仅有与末问相连的短白颈，只有末问拥有朝周荞头侧的自由尖尾。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读序改善不等于单独停顿和两条独立近脸尾成立。",
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS"
+    },
+    {
+      "question": "四格白衫是否始终夹在未央左腋？",
+      "location": "G1–G4未央躯干两侧",
+      "observation": "前三格白衫在待接左掌应在的画面右侧；G4白衫换到画左，紧挨从画左肩下来的持纸套右臂，伸空掌的左臂旁无白衫。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "交接时白衫无过程换腋，破坏左臂夹白衫并空掌的指定动作。",
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND"
+    },
+    {
+      "question": "G2是否按规定问答顺序？",
+      "location": "G2第三、第四泡",
+      "observation": "原报告实见纵序一至四明确；第四泡尾仍指衣肩是另项，不将其算作读序问题。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "高低错序已纠正。",
+      "issue_id": "DOT-1209-W31-P07-V028-G2-ORDER"
+    },
+    {
+      "question": "G2是否按四个问答顺序且下两泡都有真实指向？",
+      "location": "G2第三、第四泡",
+      "observation": "纵序一至四明确，第三泡有朝周荞下颌邻近的右尖尾，第四泡虽有真尾，却止在画左未央外套胸肩边，明显低于头。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "可猜到应答人但第四泡的尾未满足近头明确归属。",
+      "issue_id": "DOT-1209-W31-P07-V028-G2-LOWER-TAILS"
+    },
+    {
+      "question": "对话文字及身份在画内是否连续，G1第三尾是否达标？",
+      "location": "G1–G4全图，并查G1左下泡",
+      "observation": "12句逐项相符，星饰马尾/短紫发及校服不漂移；G1第三泡的向上尖尾止于深蓝肩领，离下颌仍有可见距离。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "身份及文字本身成立，G1第三泡的近头门槛未过。",
+      "issue_id": "DOT-1209-W32-P07-V029-G1-THIRD-TAIL"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
+      "location": "G4右上两个气泡",
+      "observation": "「哦」明显较高，符合先读；小泡下方仅有与末问相连的短白颈，只有末问拥有朝周荞头侧的自由尖尾。",
+      "severity": "blocking",
+      "reader_impact": "读序改善不等于单独停顿和两条独立近脸尾成立。"
+    },
+    {
+      "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
+      "location": "G1–G4未央躯干两侧",
+      "observation": "前三格白衫在待接左掌应在的画面右侧；G4白衫换到画左，紧挨从画左肩下来的持纸套右臂，伸空掌的左臂旁无白衫。",
+      "severity": "blocking",
+      "reader_impact": "交接时白衫无过程换腋，破坏左臂夹白衫并空掌的指定动作。"
+    },
+    {
+      "issue_id": "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
+      "location": "G2第三、第四泡",
+      "observation": "纵序一至四明确，第三泡有朝周荞下颌邻近的右尖尾，第四泡虽有真尾，却止在画左未央外套胸肩边，明显低于头。",
+      "severity": "blocking",
+      "reader_impact": "可猜到应答人但第四泡的尾未满足近头明确归属。"
+    },
+    {
+      "issue_id": "DOT-1209-W32-P07-V029-G1-THIRD-TAIL",
+      "location": "G1–G4全图，并查G1左下泡",
+      "observation": "12句逐项相符，星饰马尾/短紫发及校服不漂移；G1第三泡的向上尖尾止于深蓝肩领，离下颌仍有可见距离。",
+      "severity": "blocking",
+      "reader_impact": "身份及文字本身成立，G1第三泡的近头门槛未过。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
+    "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
+    "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
+    "DOT-1209-W32-P07-V029-G1-THIRD-TAIL"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_正式独立审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_W32-P07-v029-formal-raw.json",
+  "review_phase": "batch_rereview",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-01-P07",
+      "version": "v029",
+      "bytes": 2322964,
+      "sha256": "2dab9b014419acd13452d7f7bec88c02d780ce7aee4cc1d8d16dc4b9116b0b0a",
+      "git_blob": "feec37832a2b6bce4afa868135a311184e84adca"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_W32-P07-v029-formal-raw.json",
+    "reader_reported_identifier": "/root/w32_p07_v029_formal"
+  },
+  "prompt_issue_results": {
+    "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS": {
+      "result": "still_present",
+      "location": "G4右上两个气泡",
+      "observation": "「哦」明显较高，符合先读；小泡下方仅有与末问相连的短白颈，只有末问拥有朝周荞头侧的自由尖尾。"
+    },
+    "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND": {
+      "result": "still_present",
+      "location": "G1–G4未央躯干两侧",
+      "observation": "前三格白衫在待接左掌应在的画面右侧；G4白衫换到画左，紧挨从画左肩下来的持纸套右臂，伸空掌的左臂旁无白衫。"
+    },
+    "DOT-1209-W31-P07-V028-G2-ORDER": {
+      "result": "resolved",
+      "location": "G2第三、第四泡",
+      "observation": "原报告实见纵序一至四明确；第四泡尾仍指衣肩是另项，不将其算作读序问题。"
+    },
+    "DOT-1209-W31-P07-V028-G2-LOWER-TAILS": {
+      "result": "still_present",
+      "location": "G2第三、第四泡",
+      "observation": "纵序一至四明确，第三泡有朝周荞下颌邻近的右尖尾，第四泡虽有真尾，却止在画左未央外套胸肩边，明显低于头。"
+    }
+  }
+}
