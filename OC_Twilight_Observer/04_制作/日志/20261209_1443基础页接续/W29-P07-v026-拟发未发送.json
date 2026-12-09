@@ -1,0 +1,95 @@
+{
+  "task_id": "DS20261126-01",
+  "target_id": "DS20261126-01-P07",
+  "budget_id": "DS20261126-01-P07",
+  "attempt": 26,
+  "target_kind": "base_page",
+  "route": "MODEL_FULL_PAGE",
+  "image_version": "v026",
+  "tool": "OpenAI built-in imagegen",
+  "prompt_use": "repair",
+  "execution": "batch_review_repair",
+  "policy_version": "reader-impact-v1",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_新视角_完整提示词_未发.txt#git-blob:976edfe7b0d7c3c54298f5b0e4d26c6a21003063",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1443基础页接续/针线P07_v026_后继完整草案_未发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1443基础页接续/针线P07_v026_后继完整草案_未发.txt",
+  "prompt_sha256": "fed50676cef19a8dfbd63367b236de2becacbfa566585c7cf0b7f03b8cfd479f",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "role": "identity-reference",
+      "purpose": "未央五官、身体比例、星饰、平顺高马尾",
+      "do_not_inherit": "三视图排版、白底、立绘衣装或动作"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "6d9e54f23e9c4a3837bb338c35d2bbed5605bc30",
+      "bytes": 1576468,
+      "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+      "role": "outfit-reference",
+      "purpose": "未央本篇藏蓝金扣翻领、长裤、白袜、黑低帮鞋",
+      "do_not_inherit": "立绘排版、姿势、背景、手持物"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "efbb67cf5b4355f49fe8b46aa559453cfdc0e011",
+      "bytes": 1335887,
+      "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+      "role": "identity-outfit-reference",
+      "purpose": "周荞灰紫短发与校服格裙、鞋袜",
+      "do_not_inherit": "站位、手姿、背景、分格"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/还差一针P07_v025_正式独立审核绑定.json",
+  "review_batch_id": "DS20261126-01-P07-20261209-W28-COUNTER",
+  "batch_round_id": "WEIYANG-20261126-W29",
+  "review_round": 2,
+  "dependencies_repairing": [],
+  "scope_note": "只重排有复核问题的镜位及对话留白，逐字对白、已通过动作和镜头关系不变；不传旧原图。",
+  "prompt_change": {
+    "input_version": "v025",
+    "input_sha256": "981a27bb172e444c0331e2ac6be1ce6cb8077babec24557254f872839954cb01",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_新视角_完整提示词_未发.txt",
+    "previous_prompt_sha256": "965be977ee7af371c2a2899c5a01b7cac5470fa78dcd2773ddba10fe3deaa4f8",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
+        "before": "周荞右侧稍低「那你买红薯？」",
+        "after": "这一椭圆必须单独带可见短尾，落在她脸颊外侧空白",
+        "reason": "G2追问无可见指头尾；G4「哦」尾指附近泡，不落周荞头旁。",
+        "changed_approach": "两泡分别贴各自头侧净空，哦横向错开。"
+      },
+      {
+        "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
+        "before": "未央左侧近肩朝镜头",
+        "after": "未央正面稍转向周荞",
+        "reason": "白衫搭在持薯右臂，与左臂分工矛盾。",
+        "changed_approach": "正面显出左右肘，从袖到腕连续可追且衬衫与薯分居躯干两边。"
+      },
+      {
+        "issue_id": "DOT-1209-W27-P07-v024-FORMAL-SKIN",
+        "before": "朝镜头两面都见均匀金黄",
+        "after": "边缘是蓬松薯瓤不是一层皮",
+        "reason": "半薯仍有明显深红褐皮。",
+        "changed_approach": "正面弧边及底侧改用同调纤维且无深色薄层。"
+      },
+      {
+        "issue_id": "DOT-1209-W28-P07-v025-FORMAL-COIN",
+        "before": "未央右手捏十元",
+        "after": "四条直边、纸张折角与淡灰蓝印墨",
+        "reason": "核见圆币形，缺纸张边缘。",
+        "changed_approach": "每格让同一长方形十元纸币入镜，杜绝圆形。"
+      }
+    ]
+  }
+}
