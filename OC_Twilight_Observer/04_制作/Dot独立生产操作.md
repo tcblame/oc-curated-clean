@@ -103,6 +103,8 @@ python3 OC_Twilight_Observer/04_制作/工具/Dot准备清单回写.py \
 
 未放行原图已在私有归档且封账门禁需要读取时，逐工单准备单独的 `apply_manifest` 请求。由有仓库权限的操作方将原始 PNG 作为同一私库未发布的 `dot-private-*` Release 草稿附件，附件名为 `<image_id>_<version>.png`。在请求中加 `private_original`，填写 `image_id`、`version`、`work_order`、`release_id` 和 `asset_id`。执行器从已提交账本核对真实终态、字节数、SHA-256 和 Git blob，将原件按账本路径放入隔离工作树供原门禁读取。原件留在 Git 外。回读 `codex/dot-runtime` 的回执和实际生产清单后，清理临时草稿。隔离本地实跑用 `--local-refs` 和 `DOT_PRIVATE_ORIGINALS_DIR`，目录内沿用账本的原图文件名。
 
+同一工单封账需要同时核验两张原件时，使用 `private_originals` 数组。数组允许一至两项，每项填写与单图相同的五个字段。不同项使用不同图位和附件 ID，工单相同。一个请求只用其中一种字段。执行器逐件验真，全部通过后才运行审核身份和正式封账门禁。有任一原件取件或验证失败时，整个请求失败。多图回执的 `private_originals` 按请求顺序列出各图身份，单图仍沿用 `private_original` 回执。
+
 ## 正式图片与画廊的候选发布
 
 Dot 先将模型原图以工作稿身份归档，将待发布的索引、画廊、README 和逐篇收录 JSON 存在 `Dot执行请求/候选/<job_id>/`，保持当前正式目录不变。创建 `operation: "publish"` 的小请求，声明 `stories` 与 `files`。每个 files 项为 `{ "source": "已归档源路径", "target": "正式目标路径", "source_blob": "源文件40位Git blob" }`；其他顶层字段仍是 schema_version、job_id、base_commit、checks。
