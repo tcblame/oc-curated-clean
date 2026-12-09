@@ -7916,7 +7916,8 @@
                     "image_sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad"
                   }
                 },
-                "blocked": {}
+                "blocked": {},
+                "closed_at": "2026-12-09T04:55:02.923Z"
               }
             ]
           },
@@ -170654,6 +170655,188 @@
             "target_opens": 1,
             "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_R21_同版冻结后首读_原始.json"
           }
+        },
+        {
+          "image_id": "DS20261126-05-P06",
+          "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209-LOCAL-DARK",
+          "batch_round_id": "READER-20261206-LAUNDRY-P06-R21",
+          "round": 2,
+          "image_version": "v025",
+          "image_sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
+          "opened_image": true,
+          "opened_at": "2026-12-09T04:46:06.614737749Z",
+          "reviewed_at": "2026-12-09T04:46:33.461711981Z",
+          "reviewer": "/root/laundry_p06_r21_v025_immediate",
+          "reviewer_role": "independent_reviewer",
+          "actual_reader": "/root/laundry_p06_r21_v025_immediate",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/laundry_p06_r21_v025_immediate",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_即时独立创建凭据.json",
+          "history_inherited": false,
+          "memory_attached": true,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "policy_version": "reader-impact-v1",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "anatomy_position",
+            "balloons_reading",
+            "continuity_regression",
+            "exact_text",
+            "identity_outfit"
+          ],
+          "observations": {
+            "G1": "朋友左身指窗前机，未央右手摆、另一手靠蓝灰篮；显示 26:42，右有快洗和旋钮、滚筒有蓝白洗物，背后连排椅和圆凳。短发朋友前两泡，未央右下大泡；逐字：看洗衣机啊。→万一有人想动你的桶呢。→快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。",
+            "G2": "左上特写从橙色肩袋取橘，主画面短发朋友一手提篮，另一手将橘放到未央膝部，未央掌手在橘边，不见动作错位。泡尾向短发人物头侧。留着这个。这个最甜。",
+            "G3": "左门口灰紫短发背影，橙肩袋和提篮延续G2，深灰裤→白袜→两只浅灰鞋，原图坐标约 x57–76,y1188–1214 和 x75–95,y1192–1223，仍与P04浅灰鞋类同，且没有回到v022的深色。前景周韵的乌黑低马尾、藕外套与灰蓝交叠裤腿可追至米色袜，再到约x16–116,y1398–1468以及x50–127,y1459–1518的两只深鞋。两鞋鞋头、鞋带、鞋边均从v024白底白缘/亮白带恢复为v022同类暖深灰黑；有局部灰高光但不读成白色，非像素级复原。未央最右在膝上托橘，若见最下缘的两腿/袜口不误判成周韵鞋。泡尾分属周韵、未央，依次你朋友真好。→还行吧。",
+            "G4": "同为窗前机、同一侧近景；左侧窗格在机后，控制面板的快洗/旋钮顺序、门右把手和蓝白衣物对应G1，右侧连排椅及机与未央间的圆凳继续作定位；26:18 比26:42递减，未央坐稳持橘，无新增对白/页号。",
+            "identity": "未央的黑色束发马尾、星饰、神情和米白针织衫保持可认；本篇深蓝长裤与插图服饰对应，未把BOFT校裙误当本篇服装。短发朋友稳定，周韵和未央侧脸/手部可分。",
+            "nonshoe_protection": "直接对读v024，四格结构、窗前机/同侧镜头、两篮归属、橘子交接和人手可见读法、对白未见实质回归。RGB逐像素并不相同，而且像素漂移不只限鞋：按512×768四象限，每格分别有138273、152323、193450、169585像素至少一通道差>8，朋友鞋ROI x53–97,y1177–1226中1298像素差>8。此度量包含边缘位移、明暗和非鞋区漂移，不等同于这些元素出现内容退化；浅灰鞋形色功能保住，并非字节锁定。"
+          },
+          "challenge_checks": [
+            {
+              "issue_id": "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES",
+              "question": "本次授权修复项是否从图上证实？",
+              "location": "G3前景两鞋头/带/沿与门口鞋",
+              "observation": "周韵前景两鞋头带沿复深，门口朋友两只浅灰保护。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "错误角色衣装回归，恢复时不得改变原窗前机。"
+            }
+          ],
+          "issues": [],
+          "issue_ids": [],
+          "outcome": "pass",
+          "focus": "continuity_regression",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_即时审核绑定.json",
+          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_即时独立原始审图.json",
+          "review_phase": "immediate",
+          "input_manifest": {
+            "target": {
+              "image_id": "DS20261126-05-P06",
+              "version": "v025",
+              "sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
+              "git_blob": "7e5b8e09ae1f47d2ac9dee0127bd7603c399e04c",
+              "bytes": 2459326
+            },
+            "target_opens": 1,
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_即时独立原始审图.json"
+          },
+          "prompt_issue_results": {
+            "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES": {
+              "result": "resolved",
+              "location": "G3前景两鞋头/带/沿与门口鞋",
+              "observation": "周韵前景两鞋头带沿复深，门口朋友两只浅灰保护。"
+            }
+          },
+          "release_eligible": false
+        },
+        {
+          "image_id": "DS20261126-05-P06",
+          "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209-LOCAL-DARK",
+          "batch_round_id": "READER-20261206-LAUNDRY-P06-R21",
+          "round": 2,
+          "image_version": "v025",
+          "image_sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
+          "opened_image": true,
+          "opened_at": "2026-12-09T04:46:52Z",
+          "reviewed_at": "2026-12-09T04:47:09Z",
+          "reviewer": "/root/laundry_p06_r21_v025_formal",
+          "reviewer_role": "independent_reviewer",
+          "actual_reader": "/root/laundry_p06_r21_v025_formal",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/laundry_p06_r21_v025_formal",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_正式独立创建凭据.json",
+          "history_inherited": false,
+          "memory_attached": true,
+          "previous_reviews_visible": null,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "policy_version": "reader-impact-v1",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "anatomy_position",
+            "balloons_reading",
+            "continuity_regression",
+            "exact_text",
+            "identity_outfit"
+          ],
+          "observations": {
+            "coordinates": "1024x1536原图，左上为原点，坐标近似",
+            "G1": "朋友灰紫短发、运动卫衣，手指偏向窗下机器 (190,460)；未央马尾带星饰、米色开衫和藏蓝裤，抬手，另一手在蓝灰篮 (322,708)。机器上 26:42、快洗，滚筒中蓝白布料，后有圆木凳及塑料座。相对 v024 未见这些物件结构漂移。",
+            "G2": "左上插格从橙色斜背袋取橘；主体朋友俯身，右侧未央坐，橘搁膝 (779,617)，另一手扶自己的受暖光奶白篮 (583,601)。是两只不同物件，不把斜背袋当篮；关键动作及摆位相对 v024 保留。",
+            "G3": "门框远景朋友背向镜头和提篮离开 (75,1060)，两浅灰鞋 (58–95,1184–1223) 仍与 P04 对照相符，未被涂深。周韵为前景左、浅藕外套低马尾，手拿橘瓣到嘴边；前景两鞋 (15–114,1399–1468；48–121,1462–1516) 鞋头、鞋带、鞋沿从亮白恢复深灰黑，鞋形沿用 v024，深色类别与 v022 一致，袜仍可辨。未央右侧捧整橘 (320,1288)，身份不混。",
+            "G4": "同一窗下机左置，转盘、面板及滚筒配置呼应 G1，26:18 顺减；木凳在机与未央之间、粉座在后，无另换一台的可见证据。与 P04 窗下原启动轴线相符；未央坐稳看机、手有橘，无新增台词。未见机器机门、人物姿势发生实质漂移。",
+            "dialogue": [
+              "看洗衣机啊。",
+              "万一有人想动你的桶呢。",
+              "快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。",
+              "留着这个。这个最甜。",
+              "你朋友真好。",
+              "还行吧。"
+            ],
+            "dialogue_order": "G1 右上泡较首泡更低，前两尾指左侧短发朋友，第三尾至右侧未央头旁；G2 单泡尾指朋友；G3 左上泡至周韵头旁，次泡右侧至未央头旁。逐字、标点、归属和读序与 v024 一致。",
+            "visible_substantive_changes": "除授权鞋色外，比对放大可见 G4 窗外 x≈606–795,y≈804–925 的亮叶斑形状、分合与局部位置重新描画，非统一色阶变化；机位窗框仍锁定，不把叶片重绘误报成换机。G3 地面光块 x≈18–107,y≈1240–1300 的轮廓也有重画，主篮/人物未移动。",
+            "pixel_only_minor_differences": "机器面板、凳椅、篮孔、脸部及泡线等边缘有少量描边/亮暗纹理波动，未见这些关键对象结构/位置或读法改变。但绝非整张非鞋区逐像素冻结。排除两鞋所在宽松矩形后按最大RGB通道差>20统计：G1 50282/392704，G2 52281/392704，G3 64119/377962，G4 58916/392704；计数不是结构变动的单独证据。"
+          },
+          "challenge_checks": [
+            {
+              "issue_id": "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES",
+              "question": "本次授权修复项是否从图上证实？",
+              "location": "G3前景两鞋头/带/沿与门口鞋",
+              "observation": "周韵前景两鞋头带沿复深，门口朋友两只浅灰保护。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "错误角色衣装回归，恢复时不得改变原窗前机。"
+            },
+            {
+              "issue_id": "DOT-1209-LAUNDRY-R21-V025-SCOPE",
+              "location": "G4窗外 x606–795,y804–925; G3地面 x18–107,y1240–1300",
+              "observation": "叶斑分合与光块轮廓实际重绘；并非纯轻微像素漂移。",
+              "severity": "blocking",
+              "reader_impact": "局部授权不包括背景重画，不能只因故事仍读通就放行。",
+              "question": "复查保护区域，是否仍有明确阻断？",
+              "result": "fail"
+            }
+          ],
+          "issues": [
+            {
+              "issue_id": "DOT-1209-LAUNDRY-R21-V025-SCOPE",
+              "location": "G4窗外 x606–795,y804–925; G3地面 x18–107,y1240–1300",
+              "observation": "叶斑分合与光块轮廓实际重绘；并非纯轻微像素漂移。",
+              "severity": "blocking",
+              "reader_impact": "局部授权不包括背景重画，不能只因故事仍读通就放行。"
+            }
+          ],
+          "issue_ids": [
+            "DOT-1209-LAUNDRY-R21-V025-SCOPE"
+          ],
+          "outcome": "fail",
+          "focus": "continuity_regression",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_当前保守审核绑定.json",
+          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_正式独立原始审图.json",
+          "review_phase": "batch_rereview",
+          "input_manifest": {
+            "target": {
+              "image_id": "DS20261126-05-P06",
+              "version": "v025",
+              "sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
+              "git_blob": "7e5b8e09ae1f47d2ac9dee0127bd7603c399e04c",
+              "bytes": 2459326
+            },
+            "target_opens": 1,
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_正式独立原始审图.json"
+          },
+          "prompt_issue_results": {
+            "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES": {
+              "result": "resolved",
+              "location": "G3前景两鞋头/带/沿与门口鞋",
+              "observation": "周韵前景两鞋头带沿复深，门口朋友两只浅灰保护。"
+            }
+          }
         }
       ],
       "dot_repairs": [
@@ -171337,9 +171520,32 @@
             "DOT-1207-DS20261126-05-P06-v019-FORMAL-SHOES",
             "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES"
           ]
+        },
+        {
+          "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209-LOCAL-DARK",
+          "batch_round_id": "READER-20261206-LAUNDRY-P06-R21",
+          "round": 1,
+          "image_id": "DS20261126-05-P06",
+          "action": "repaired",
+          "target": "image",
+          "input_version": "v024",
+          "input_sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
+          "output_version": "v025",
+          "output_sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
+          "started_at": "2026-12-09T04:43:45.797Z",
+          "completed_at": "2026-12-09T04:45:45.101Z",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_R21_原件首读_绑定.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_真实终态.json",
+          "tool": "OpenAI built-in imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_真实终态.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_R21局部深鞋重写_完整提示词_未发.txt",
+          "budget_id": "DS20261126-05-P06",
+          "addressed_issue_ids": [
+            "DOT-1209-LAUNDRY-R19-V023-WRONG-SHOES"
+          ]
         }
       ],
-      "next_action": "旧画法五实图失败；仅在v024前景鞋轮廓内换暗面构成，不改其余，先验证新画法就绪与原件真身份，原调用次数保留。",
+      "next_action": "独立实读已保全，当前不放行；待核私库原图，先按本轮事实正式封账，不重发。",
       "budget_id": "DS20261126-05-P06",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
       "budget_scope": "image",
@@ -171371,12 +171577,13 @@
         "presentation_status": "in_progress",
         "start_image_version": "v024",
         "start_image_sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
-        "image_version": "v024",
-        "image_sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
+        "image_version": "v025",
+        "image_sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_R21局部深鞋重写_完整提示词_未发.txt#git-blob:2272b095284a9527ac1b02999fd2b9e280a18383",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_弃旧五实图证据.json",
         "prior_actual_generation_rounds_in_same_presentation": 0,
-        "remaining_actual_presentation_generations": 5
+        "remaining_actual_presentation_generations": 5,
+        "current_round": 2
       },
       "legacy_review_evidence_history": [
         {
@@ -171548,14 +171755,14 @@
       ],
       "latest_candidate_handoff": {
         "image_id": "DS20261126-05-P06",
-        "image_version": "v024",
-        "image_sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
+        "image_version": "v025",
+        "image_sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
         "candidate_state": "native_external_working_output_only_unreleased",
-        "source": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_真实终态.json",
-        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_原件验真与私存.json",
-        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_即时审核绑定.json",
-        "preview_outcome": "fail",
-        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_当前保守审核绑定.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_真实终态.json",
+        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_原件验真与私存.json",
+        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_即时审核绑定.json",
+        "preview_outcome": "pass",
+        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_当前保守审核绑定.json",
         "formal_rereview_outcome": "fail",
         "release_eligible": false
       },
@@ -171959,22 +172166,22 @@
       },
       "reading_approval_git_commit": "60a45e5dcf4db1fd599b79e97997c8da06a4a8c6",
       "work_order_candidate": {
-        "version": "v024",
-        "path": "DS20261126-05-P06_v024_模型原图.png",
-        "sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
-        "git_blob": "46e0ab2c64c72fa7fb3762572b277693257d5c93",
-        "bytes": 2432721,
+        "version": "v025",
+        "path": "DS20261126-05-P06_v025_模型原图.png",
+        "sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
+        "git_blob": "7e5b8e09ae1f47d2ac9dee0127bd7603c399e04c",
+        "bytes": 2459326,
         "dimensions": [
           1024,
           1536
         ],
         "release_eligible": false,
         "review_state": "本版不放行；当前完整判定 fail",
-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_真实终态.json",
-        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_原件验真与私存.json",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_真实终态.json",
+        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_原件验真与私存.json",
         "independent_first_rereview": {
-          "path": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_即时审核绑定.json",
-          "outcome": "fail",
+          "path": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_即时审核绑定.json",
+          "outcome": "pass",
           "formal_count_applied": false
         }
       },
@@ -172269,6 +172476,26 @@
           "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋色专用底图/洗衣P06_v023_原件验真与私存.json",
           "independent_first_rereview": {
             "path": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋色专用底图/洗衣P06_v023_即时审核绑定.json",
+            "outcome": "fail",
+            "formal_count_applied": false
+          }
+        },
+        {
+          "version": "v024",
+          "path": "DS20261126-05-P06_v024_模型原图.png",
+          "sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
+          "git_blob": "46e0ab2c64c72fa7fb3762572b277693257d5c93",
+          "bytes": 2432721,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "release_eligible": false,
+          "review_state": "本版不放行；当前完整判定 fail",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_真实终态.json",
+          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_原件验真与私存.json",
+          "independent_first_rereview": {
+            "path": "OC_Twilight_Observer/04_制作/日志/20261209_P06两处鞋面恢复/洗衣P06_v024_即时审核绑定.json",
             "outcome": "fail",
             "formal_count_applied": false
           }
@@ -414310,6 +414537,22 @@
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R47地图借书卡正式准备/借书卡P08_v024_即时独立原始审图.json",
       "resolutions": {},
       "prompt_problem_key": "markup:book-p08-heading-annotation"
+    },
+    {
+      "issue_id": "DOT-1209-LAUNDRY-R21-V025-SCOPE",
+      "location": "G4窗外 x606–795,y804–925; G3地面 x18–107,y1240–1300",
+      "observation": "叶斑分合与光块轮廓实际重绘；并非纯轻微像素漂移。",
+      "severity": "blocking",
+      "reader_impact": "局部授权不包括背景重画，不能只因故事仍读通就放行。",
+      "image_ids": [
+        "DS20261126-05-P06"
+      ],
+      "version": "v025",
+      "policy_version": "reader-impact-v1",
+      "state": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_正式独立原始审图.json",
+      "resolutions": {},
+      "prompt_problem_key": "scope:laundry-p06-nonshoe-visual-drift"
     }
   ],
   "handoffs": [
