@@ -482,7 +482,7 @@ def download_private_original(release_id, asset_id, filename, size):
     return github_release_response(repo, f"assets/{asset_id}", "application/octet-stream")
 
 
-def materialize_private_original(work, tip, raw_input, manifest, required, local):
+def private_original_descriptor(raw_input, required):
     check_fields(raw_input, ("image_id", "version", "work_order", "release_id", "asset_id"))
     image_id, version, order = (raw_input[key] for key in ("image_id", "version", "work_order"))
     release_id, asset_id = (raw_input[key] for key in ("release_id", "asset_id"))
@@ -491,6 +491,11 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
             "封账附件的图位、版本、工单或 GitHub ID 不合规")
     require({"gate": "batch", "step": "submit", "work_order": order} in required,
             "封账附件只能用于该工单的正式封账")
+    return image_id, version, order, release_id, asset_id
+
+
+def materialize_private_original(work, tip, raw_input, manifest, required, local):
+    image_id, version, order, release_id, asset_id = private_original_descriptor(raw_input, required)
     image = rows_by_id(manifest["images"], "image_id").get(image_id)
     require(image is not None, "封账附件图位不在生产清单")
     story = rows_by_id(manifest["stories"], "story_id").get(image["story_id"])
@@ -532,6 +537,25 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
             "sha256": sha, "git_blob": git_blob}
 
 
+def check_private_original_operation(spec, operation):
+    fields = {"private_original", "private_originals"} & spec.keys()
+    require(len(fields) <= 1, "私有原件单项与数组不能并用")
+    require(not fields or operation == "apply_manifest", "私有原件仅供清单封账回写")
+
+
+def materialize_private_originals(work, tip, inputs, manifest, required, local):
+    require(isinstance(inputs, list) and 1 <= len(inputs) <= 2,
+            "私有原件数组须有一至两项")
+    descriptors = [private_original_descriptor(item, required) for item in inputs]
+    require(len({item[2] for item in descriptors}) == 1, "私有原件必须属于同一工单")
+    require(len({item[0].casefold() for item in descriptors}) == len(descriptors), "私有原件图位重复")
+    require(len({item[4] for item in descriptors}) == len(descriptors), "私有原件附件重复")
+    # The inherited materializer derives each root-level destination from the
+    # validated image ID and version. It also rejects existing/tracked paths.
+    return [materialize_private_original(work, tip, item, manifest, required, local)
+            for item in inputs]
+
+
 def utc_now():
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
@@ -563,13 +587,13 @@ def job(root, tip, jid, file, local):
         require(tree_entry(root, source, file) == blob, "已提交的请求内容不可改写，请换用新 ID")
         spec = json.loads(bounded_blob(root, blob, 65536))
         check_fields(spec, ("schema_version", "job_id", "operation", "checks", "base_commit"),
-                     ("patch", "files", "stories", "work_order", "round_id", "pages", "private_original"))
+                     ("patch", "files", "stories", "work_order", "round_id", "pages", "private_original", "private_originals"))
         base, op, checks = spec["base_commit"], spec["operation"], spec["checks"]
         require(type(spec["schema_version"]) is int and spec["schema_version"] == 1 and spec["job_id"] == jid
                 and matches(base, SHA1), "请求版本、ID 或基线错误")
         receipt["requested_base"] = base
         require(op in ("gate", "apply_manifest", "publish", "batch_preflight", "work_queue"), "未知操作")
-        require("private_original" not in spec or op == "apply_manifest", "私有原件仅供清单封账回写")
+        check_private_original_operation(spec, op)
         planning = op in ("batch_preflight", "work_queue")
         scoped = op == "batch_preflight" or (op == "work_queue" and bool({"work_order", "round_id"} & spec.keys()))
         scope_fields = {"work_order", "round_id"} if scoped else set()
@@ -609,6 +633,10 @@ def job(root, tip, jid, file, local):
                 if "private_original" in spec:
                     receipt["private_original"] = materialize_private_original(
                         work, tip, spec["private_original"], previous, required, local,
+                    )
+                elif "private_originals" in spec:
+                    receipt["private_originals"] = materialize_private_originals(
+                        work, tip, spec["private_originals"], previous, required, local,
                     )
                 from Dot审核身份 import verify_new_reviews
                 verify_new_reviews(work, previous, candidate)
