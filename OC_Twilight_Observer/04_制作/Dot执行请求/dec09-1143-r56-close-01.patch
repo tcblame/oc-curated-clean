@@ -1,0 +1,953 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index a3925163cc9e62693348e9c26998e613971cff17..9091951f3a3e492db13136f6f5763204e57626b2 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -8747,8 +8747,15 @@
+                     "blocked_at": "2026-12-07T10:02:25.670Z",
+                     "evidence": "OC_Twilight_Observer/04_制作/日志/20261207_1800两处跨页修补/用户确认_两处最小修补.json",
+                     "resume_when": "P04实际修后图可按同梯、三箱及巷底走向冻结对照，再按原P03待处理槽和预检接续。"
++                  },
++                  "DS20261126-06-P08": {
++                    "reason": "本页同版第三实读早于同轮最后返修完成，不计合规整批确认；实际批注位置仍失败。",
++                    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56_借书卡第三实读阶段说明.json",
++                    "blocked_at": "2026-12-09T12:09:58.249Z",
++                    "resume_when": "原图位用实质不同高位右肩镜位登记后另开真实首读；不改写旧实读。"
+                   }
+-                }
++                },
++                "closed_at": "2026-12-09T12:09:58.249Z"
+               }
+             ]
+           },
+@@ -76957,7 +76964,7 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56_借书卡P08_v032_同版不改图处置.json"
+         }
+       ],
+-      "next_action": "同版独立确认已登记，按真实连续通过次数和历史问题核销后续，不提前放行。",
++      "next_action": "此前两次正式同版通过原样保留；本次标题下批注未过，同一画法已五张真实未过。停止旧画法，原图位用全新高位右肩外侧镜位再登记和预检。",
+       "budget_id": "DS20261126-06-P08",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
+       "budget_scope": "image",
+@@ -77677,32 +77684,17 @@
+         }
+       ],
+       "presentation_iteration": {
+-        "status": "description_ready",
+-        "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-COUNTER-NEAR",
+-        "abandoned_at": "2026-12-09T08:09:22.848344646Z",
+-        "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_正式独立审核绑定.json",
+-        "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_可见整卡_完整提示词_未发.txt",
+-        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_R47借书卡改构图/借书卡P08_v024_近肩反打_完整提示词_未发.txt#git-blob:ca791995f8033e4b8e55d5d3093334693744d27f",
++        "status": "pending",
++        "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
++        "abandoned_at": "2026-12-09T12:01:19.933046125Z",
++        "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-独立绑定.json",
++        "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/DS20261126-06-P08_v032_候选2_完整拟发.txt",
++        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt#git-blob:0a5d4befa85a5bb69169483a5309624f566a075f",
+         "issue_ids": [
+-          "DOT-1209-R51-BOOK-V028-G2-LOOKBACK",
+-          "DOT-1209-R51-BOOK-V028-G3-BOOKMARK"
++          "DOT-1209-R56-BOOK-V032-READ-08"
+         ],
+         "trigger": "five_real_failed_outputs",
+-        "release_eligible": false,
+-        "iterated_at": "2026-12-09T08:15:05.948Z",
+-        "iterated_by": "dot",
+-        "workflow_policy": "dot-independent-v1",
+-        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt#git-blob:0a5d4befa85a5bb69169483a5309624f566a075f",
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_同画法首发全文补记_G4.json",
+-        "presentation_shift": {
+-          "axis": "camera",
+-          "panel": "G2/G3",
+-          "before": "贴近桌面上方正俯看",
+-          "after": "从真实图书馆门的暖木门框侧、书脊上端向下斜看",
+-          "expected_read": "借书卡左边压在同一页顶近书脊夹缝、右下实体折清楚露在页边；G2侧肩空间可见朋友边收书边回头。"
+-        },
+-        "full_prompt_amended_at": "2026-12-09T08:56:36.218Z",
+-        "initial_expression_proof": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v029_五实图换构图凭据.json"
++        "release_eligible": false
+       },
+       "review_batch": {
+         "work_order_id": "READER-20261201-SEVEN",
+@@ -77714,8 +77706,8 @@
+         "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
+         "presentation_id": "DS20261126-06-P08-PRESENTATION-20261209-BINDING-OBLIQUE",
+         "opened_at": "2026-12-09T08:15:05.948Z",
+-        "status": "in_progress",
+-        "presentation_status": "in_progress",
++        "status": "abandoned",
++        "presentation_status": "abandoned",
+         "start_image_version": "v028",
+         "start_image_sha256": "5685639c022c1676d9bdb5608f626728a6895c16ccec9c401758917fe6938e6e",
+         "image_version": "v032",
+@@ -77724,7 +77716,8 @@
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_同画法首发全文补记_G4.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "remaining_actual_presentation_generations": 5,
+-        "current_round": 6
++        "current_round": 6,
++        "abandoned_at": "2026-12-09T12:01:19.933046125Z"
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+@@ -78256,6 +78249,34 @@
+             "after": "从真实图书馆门的暖木门框侧、书脊上端向下斜看",
+             "expected_read": "借书卡左边压在同一页顶近书脊夹缝、右下实体折清楚露在页边；G2侧肩空间可见朋友边收书边回头。"
+           }
++        },
++        {
++          "status": "description_ready",
++          "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-COUNTER-NEAR",
++          "abandoned_at": "2026-12-09T08:09:22.848344646Z",
++          "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_正式独立审核绑定.json",
++          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_可见整卡_完整提示词_未发.txt",
++          "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_R47借书卡改构图/借书卡P08_v024_近肩反打_完整提示词_未发.txt#git-blob:ca791995f8033e4b8e55d5d3093334693744d27f",
++          "issue_ids": [
++            "DOT-1209-R51-BOOK-V028-G2-LOOKBACK",
++            "DOT-1209-R51-BOOK-V028-G3-BOOKMARK"
++          ],
++          "trigger": "five_real_failed_outputs",
++          "release_eligible": false,
++          "iterated_at": "2026-12-09T08:15:05.948Z",
++          "iterated_by": "dot",
++          "workflow_policy": "dot-independent-v1",
++          "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_夹页并清楚回望_拟发.txt#git-blob:0a5d4befa85a5bb69169483a5309624f566a075f",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_同画法首发全文补记_G4.json",
++          "presentation_shift": {
++            "axis": "camera",
++            "panel": "G2/G3",
++            "before": "贴近桌面上方正俯看",
++            "after": "从真实图书馆门的暖木门框侧、书脊上端向下斜看",
++            "expected_read": "借书卡左边压在同一页顶近书脊夹缝、右下实体折清楚露在页边；G2侧肩空间可见朋友边收书边回头。"
++          },
++          "full_prompt_amended_at": "2026-12-09T08:56:36.218Z",
++          "initial_expression_proof": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v029_五实图换构图凭据.json"
+         }
+       ],
+       "latest_candidate_handoff_history": [
+@@ -213996,6 +214017,586 @@
+             "target_opens": 1,
+             "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-raw.json"
+           }
++        },
++        {
++          "image_id": "DS20261126-10-P04",
++          "batch_round_id": "READER-20261201-SEVEN-R56",
++          "batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
++          "round": 2,
++          "image_version": "v025",
++          "image_sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
++          "opened_image": true,
++          "opened_at": "2026-12-09T12:06:56.952188561Z",
++          "reviewed_at": "2026-12-09T12:07:02.560023394Z",
++          "reviewer": "/root/r56_map_v025_immediate",
++          "actual_reader": "/root/r56_map_v025_immediate",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r56_map_v025_immediate",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-创建回执.json",
++          "history_inherited": null,
++          "memory_attached": true,
++          "previous_reviews_visible": null,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": [
++            {
++              "category": "分格与剧情动作",
++              "result": "fail",
++              "observation": "两行两列，问路、回应、抵达、邀入均能读；G2 侧向绕路手势不够明确；G3 后景长阶和前两格表现难匹配。"
++            },
++            {
++              "category": "空间、台阶与道具连续",
++              "result": "fail",
++              "observation": "顶部侧影露出八条边，但底端被遮无法证实全段八级；前两格只见两箱，后两格三箱；推车平路和同一绿棚清楚。"
++            },
++            {
++              "category": "人物、身份与衣着",
++              "result": "pass",
++              "observation": "高马尾星饰、米色上衣浅灰裤与短发紫帽衫深裤稳定，前后人物行为连贯；阿姨和接收姐姐可辨。"
++            },
++            {
++              "category": "文本、读序与发言归属",
++              "result": "fail",
++              "observation": "文本逐条符合；多尾尖不到嘴，尤其 G3 第三泡指接收姐姐躯干；G4 右泡视觉上更高，可能先扫到。"
++            },
++            {
++              "category": "绘制完成度与版面",
++              "result": "pass",
++              "observation": "边框、文字可读性、光影和四格辨识良好，无页码；没有把审美通过抵消空间及尾尖问题。"
++            }
++          ],
++          "challenge_checks": [
++            {
++              "check_key": "g1_stair_count",
++              "question": "从下端到门槛是否确为八个独立升阶？",
++              "location": "G1阶梯侧影至车旁平地",
++              "observation": "从最低露出的窄面到阿姨脚边平台外缘，约 y=547、518、490、464、436、409、382、354，八条可单独分辨的前边；未把地墙交线另算。不过第一边到巷地的接口被未央和车挡住，不能证明最低露出踏步就是实际第一级。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "可数出八条露边，但还不能锁定整段实际八级。",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-05"
++            },
++            {
++              "check_key": "g2_stair_count_and_cover",
++              "question": "是否同一截八级且上下全程无遮挡可核？",
++              "location": "G2从未央身侧至阿姨脚边",
++              "observation": "上端至下端露出八条边，与 G1 近重复，同一门框、墙、八边的布局；最下端相接位置又被未央及车挡住。P03 G2 仍可沿侧墙把窄灰阶的底边与平地分开，本格没有同等读图证据。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "未达到无隐藏连接；不能把露边计数替作全程计数。",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-06"
++            },
++            {
++              "check_key": "g2_aunt_threshold",
++              "question": "阿姨是否原门槛坐姿且指向绕道路口？",
++              "location": "G2右上",
++              "observation": "同一深色门框旁坐于顶平台，红袋和豆角都在。食指向左略向下，虽比楼梯斜率浅，却仍投向阶梯下巷一侧；没有独立巷口/转向目标，不足以把指向与下阶区分开。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "坐标锁住，绕行方向要靠台词补。",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-09"
++            },
++            {
++              "check_key": "g1_exact_and_tails",
++              "question": "两句原文、次序、两个嘴边指向？",
++              "location": "G1",
++              "observation": "依次「小姑娘，你们从哪儿搬过来的？」「上面那条街。」原文可读；先右上后左下。第一尾尖在阿姨头脸左上墙面结束，第二尾尖到未央额发附近，均非嘴边。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "角色大致能猜，未达到嘴边标准。",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-11"
++            },
++            {
++              "check_key": "g2_exact_and_tails",
++              "question": "三句原文、次序、三个嘴边指向？",
++              "location": "G2",
++              "observation": "依次「那边有坡道啊。」「绕一下，多走五十米。」「……现在知道了。」上下次序清楚。第一尾在阿姨头部左上、第二尾水平结束于脸左外墙，均未到嘴；第三尾停于短发朋友头顶右侧而非嘴。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "都需要读者自行补足发言归属。",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-12"
++            },
++            {
++              "check_key": "g3_exact_and_tails",
++              "question": "三句原文、次序、三个嘴边指向？",
++              "location": "G3",
++              "observation": "「来了来了，辛苦。你们走的哪边？」「台阶那边。」「哎呀，那边有坡道，绕一下就行。」按左上、左中、右下。第一尾指接收姐姐头部旁的门框，第二指紫发顶部左侧，第三尾尖实际扎向接收姐姐胸侧/上臂方向，不是嘴。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "第三泡虽可按对话推定，图形不支持精确归属。",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-13"
++            },
++            {
++              "check_key": "g4",
++              "question": "原文、次序、邀入动作与同门？",
++              "location": "G4",
++              "observation": "「刚知道。」「没事，搬都搬来了。进来喝杯水。」原文无误。左泡位置与人物顺序支持先读未央，但右泡高出，先扫右风险；左尾近未央发顶，右尾近接收姐姐发顶而非嘴。姐姐摊掌迎进，朋友扶把，未央在门边；门框绿棚承接 G3。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "动作成立，气泡不够精确。",
++              "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-07"
++            },
++            {
++              "check_key": "clothing",
++              "question": "角色穿着及区分是否连续？",
++              "location": "G1–G4及P03 v015",
++              "observation": "两位女孩星饰黑马尾米色浅裤与短紫发深紫外套深裤明确，接收姐姐深绿衣与阿姨棕衣红袋不同。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "角色辨识稳定。"
++            },
++            {
++              "check_key": "same_three_boxes",
++              "question": "同样三箱是否四格均可核？",
++              "location": "G1–G4车内",
++              "observation": "G1/G2 只清楚露出一左高箱与一右矮箱，不能把纸箱贴胶线当第三箱；G3/G4 明见一大两小，未卸。",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "前半无法确认三箱持续留在车内。",
++              "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-09"
++            },
++            {
++              "check_key": "cart_ground",
++              "question": "车轮与巷路和门口是否同平面？",
++              "location": "G1–G4",
++              "observation": "前两格轮着下端平地，第三格四轮处于连续巷面；第四格地面被近景与车遮挡较多，但可见门内外相接，未见台阶或抬车。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "能理解车直接推向门。"
++            },
++            {
++              "check_key": "canopy",
++              "question": "雨棚时机、位置是否连贯？",
++              "location": "G1–G4",
++              "observation": "前两格无雨棚；第三格绿棚固定侧门上，第四格同色同波浪边延续。",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "门口方位能认出。"
++            },
++            {
++              "check_key": "route",
++              "question": "阶脚到侧门来路连续且为同阶？",
++              "location": "G3左后至门与G4",
++              "observation": "G3左后有阶脚及沿灰墙延伸至车轮/侧门的平巷，路线成立；后景梯正面呈明显密于八级的条列，与前两格侧影和 P03 的八级同阶难锁为同一。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "能读懂到达，难确认背景为同一截八级阶。",
++              "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-12"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-05",
++              "location": "G1阶梯侧影至车旁平地",
++              "observation": "从最低露出的窄面到阿姨脚边平台外缘，约 y=547、518、490、464、436、409、382、354，八条可单独分辨的前边；未把地墙交线另算。不过第一边到巷地的接口被未央和车挡住，不能证明最低露出踏步就是实际第一级。",
++              "severity": "blocking",
++              "reader_impact": "可数出八条露边，但还不能锁定整段实际八级。"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-06",
++              "location": "G2从未央身侧至阿姨脚边",
++              "observation": "上端至下端露出八条边，与 G1 近重复，同一门框、墙、八边的布局；最下端相接位置又被未央及车挡住。P03 G2 仍可沿侧墙把窄灰阶的底边与平地分开，本格没有同等读图证据。",
++              "severity": "blocking",
++              "reader_impact": "未达到无隐藏连接；不能把露边计数替作全程计数。"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-09",
++              "location": "G2右上",
++              "observation": "同一深色门框旁坐于顶平台，红袋和豆角都在。食指向左略向下，虽比楼梯斜率浅，却仍投向阶梯下巷一侧；没有独立巷口/转向目标，不足以把指向与下阶区分开。",
++              "severity": "blocking",
++              "reader_impact": "坐标锁住，绕行方向要靠台词补。"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-11",
++              "location": "G1",
++              "observation": "依次「小姑娘，你们从哪儿搬过来的？」「上面那条街。」原文可读；先右上后左下。第一尾尖在阿姨头脸左上墙面结束，第二尾尖到未央额发附近，均非嘴边。",
++              "severity": "blocking",
++              "reader_impact": "角色大致能猜，未达到嘴边标准。"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-12",
++              "location": "G2",
++              "observation": "依次「那边有坡道啊。」「绕一下，多走五十米。」「……现在知道了。」上下次序清楚。第一尾在阿姨头部左上、第二尾水平结束于脸左外墙，均未到嘴；第三尾停于短发朋友头顶右侧而非嘴。",
++              "severity": "blocking",
++              "reader_impact": "都需要读者自行补足发言归属。"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-13",
++              "location": "G3",
++              "observation": "「来了来了，辛苦。你们走的哪边？」「台阶那边。」「哎呀，那边有坡道，绕一下就行。」按左上、左中、右下。第一尾指接收姐姐头部旁的门框，第二指紫发顶部左侧，第三尾尖实际扎向接收姐姐胸侧/上臂方向，不是嘴。",
++              "severity": "blocking",
++              "reader_impact": "第三泡虽可按对话推定，图形不支持精确归属。"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-07",
++              "location": "G4",
++              "observation": "「刚知道。」「没事，搬都搬来了。进来喝杯水。」原文无误。左泡位置与人物顺序支持先读未央，但右泡高出，先扫右风险；左尾近未央发顶，右尾近接收姐姐发顶而非嘴。姐姐摊掌迎进，朋友扶把，未央在门边；门框绿棚承接 G3。",
++              "severity": "blocking",
++              "reader_impact": "动作成立，气泡不够精确。"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-09",
++              "location": "G1–G4车内",
++              "observation": "G1/G2 只清楚露出一左高箱与一右矮箱，不能把纸箱贴胶线当第三箱；G3/G4 明见一大两小，未卸。",
++              "severity": "blocking",
++              "reader_impact": "前半无法确认三箱持续留在车内。"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-12",
++              "location": "G3左后至门与G4",
++              "observation": "G3左后有阶脚及沿灰墙延伸至车轮/侧门的平巷，路线成立；后景梯正面呈明显密于八级的条列，与前两格侧影和 P03 的八级同阶难锁为同一。",
++              "severity": "blocking",
++              "reader_impact": "能读懂到达，难确认背景为同一截八级阶。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-R56-MAP-V024-READ-05",
++            "DOT-1209-R56-MAP-V024-READ-06",
++            "DOT-1209-R56-MAP-V024-READ-09",
++            "DOT-1209-R56-MAP-V024-READ-11",
++            "DOT-1209-R56-MAP-V024-READ-12",
++            "DOT-1209-R56-MAP-V024-READ-13",
++            "DOT-1209-R56-MAP-V025-IMMEDIATE-07",
++            "DOT-1209-R56-MAP-V025-IMMEDIATE-09",
++            "DOT-1209-R56-MAP-V025-IMMEDIATE-12"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-独立绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-raw.json",
++          "review_phase": "immediate",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-10-P04",
++              "version": "v025",
++              "bytes": 2687625,
++              "sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
++              "git_blob": "18f411e6ee054dc3ab15ff820b24fc959014f5ba"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-raw.json"
++          },
++          "prompt_issue_results": {
++            "DOT-1209-R56-MAP-V024-READ-05": {
++              "result": "uncertain",
++              "location": "G1阶梯侧影至车旁平地",
++              "observation": "从最低露出的窄面到阿姨脚边平台外缘，约 y=547、518、490、464、436、409、382、354，八条可单独分辨的前边；未把地墙交线另算。不过第一边到巷地的接口被未央和车挡住，不能证明最低露出踏步就是实际第一级。"
++            },
++            "DOT-1209-R56-MAP-V024-READ-06": {
++              "result": "still_present",
++              "location": "G2从未央身侧至阿姨脚边",
++              "observation": "上端至下端露出八条边，与 G1 近重复，同一门框、墙、八边的布局；最下端相接位置又被未央及车挡住。P03 G2 仍可沿侧墙把窄灰阶的底边与平地分开，本格没有同等读图证据。"
++            },
++            "DOT-1209-R56-MAP-V024-READ-09": {
++              "result": "uncertain",
++              "location": "G2右上",
++              "observation": "同一深色门框旁坐于顶平台，红袋和豆角都在。食指向左略向下，虽比楼梯斜率浅，却仍投向阶梯下巷一侧；没有独立巷口/转向目标，不足以把指向与下阶区分开。"
++            },
++            "DOT-1209-R56-MAP-V024-READ-11": {
++              "result": "still_present",
++              "location": "G1",
++              "observation": "依次「小姑娘，你们从哪儿搬过来的？」「上面那条街。」原文可读；先右上后左下。第一尾尖在阿姨头脸左上墙面结束，第二尾尖到未央额发附近，均非嘴边。"
++            },
++            "DOT-1209-R56-MAP-V024-READ-12": {
++              "result": "still_present",
++              "location": "G2",
++              "observation": "依次「那边有坡道啊。」「绕一下，多走五十米。」「……现在知道了。」上下次序清楚。第一尾在阿姨头部左上、第二尾水平结束于脸左外墙，均未到嘴；第三尾停于短发朋友头顶右侧而非嘴。"
++            },
++            "DOT-1209-R56-MAP-V024-READ-13": {
++              "result": "still_present",
++              "location": "G3",
++              "observation": "「来了来了，辛苦。你们走的哪边？」「台阶那边。」「哎呀，那边有坡道，绕一下就行。」按左上、左中、右下。第一尾指接收姐姐头部旁的门框，第二指紫发顶部左侧，第三尾尖实际扎向接收姐姐胸侧/上臂方向，不是嘴。"
++            }
++          },
++          "release_eligible": false
++        },
++        {
++          "image_id": "DS20261126-10-P04",
++          "batch_round_id": "READER-20261201-SEVEN-R56",
++          "batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
++          "round": 2,
++          "image_version": "v025",
++          "image_sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
++          "opened_image": true,
++          "opened_at": "2026-12-09T12:07:53.403686717Z",
++          "reviewed_at": "2026-12-09T12:08:34.821324570Z",
++          "reviewer": "/root/r56_map_v025_formal",
++          "actual_reader": "/root/r56_map_v025_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r56_map_v025_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-创建回执.json",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": null,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": {
++            "exposure": "Automatic fork exposed standing instructions and a general memory summary including historical Map context, not an earlier v025 verdict in the material I saw. No memory retrieval, KB, prior review/report, old target or production plan was opened. Only approved P03 v015 reference image was read along with current target.",
++            "categories": {
++              "story_action": "Clear conversation at steps and subsequent arrival, with readable character gestures.",
++              "spatial_continuity": "Same gray stair profile and green side door read; exact eight unobscured rises are not certifiable in both top panels.",
++              "character_and_props": "Lead outfits and reception sister consistent; only two verifiable boxes in G1/G2 versus three in G3/G4.",
++              "dialogue": "All ten lines match; mouth-tail failures in all panels and G4 competing vertical order.",
++              "render_layout": "Readable four-panel layout, clean gutters, coherent lighting and no page number."
++            }
++          },
++          "challenge_checks": [
++            {
++              "check_key": "g1_stair_count",
++              "question": "Can eight distinct rises be verified, separating landing surface from a rise?",
++              "location": "G1 stair profile at mid-right",
++              "observation": "I can pick out eight candidate nosing levels including the upper landing lip, not counting the landing surface separately. The lowest candidate at the lower-left end disappears behind Weiyang/cart and I cannot trace its vertical face down to lane grade.",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "Eight complete rises cannot be certified from visible edges alone.",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-05"
++            },
++            {
++              "check_key": "g2_stair_count_and_cover",
++              "question": "Are all eight rises unambiguous and on the same flight?",
++              "location": "G2 stair profile behind Weiyang",
++              "observation": "Wall and upper door align with G1, and eight candidate nosing levels track the same side profile. The lowest candidate disappears behind Weiyang and the cart; its lower edge and connection to lane grade cannot be followed.",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "The same flight reads, but its complete eight-rise count is not independently verifiable.",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-06"
++            },
++            {
++              "check_key": "g2_aunt_threshold",
++              "question": "Is the aunt seated at the same threshold and indicating the detour?",
++              "location": "G2 upper-right doorway",
++              "observation": "Same upper doorway and ledge, same brown cardigan, bean basket and red bag. The hips are mostly obscured, but bent knees and feet forward read as seated at the threshold; she points outward left of the steps on a shallower angle, with ramp dialogue.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "She visibly indicates an alternate route instead of taking the stairs.",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-09"
++            },
++            {
++              "check_key": "g1_exact_and_tails",
++              "question": "Exact text and order, attributed with both tail tips at mouths?",
++              "location": "G1 upper and mid-left balloons",
++              "observation": "Exact and ordered: 小姑娘，你们从哪儿搬过来的？ / 上面那条街。 Reader identifies aunt then Weiyang; upper pointer ends left of aunt's hair/face in wall space, lower pointer ends above and behind Weiyang's face by hair.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Speakers are inferable but pointers fail explicit mouth placement.",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-11"
++            },
++            {
++              "check_key": "g2_exact_and_tails",
++              "question": "Exact text and order, attributed with three tail tips at mouths?",
++              "location": "G2 stacked balloons",
++              "observation": "Exact and ordered: 那边有坡道啊。 / 绕一下，多走五十米。 / ……现在知道了。 The aunt’s upper pointer ends left of her head; her second tip ends well left of her face in bare wall above the arm. The friend’s pointer ends above her hair, not by the mouth.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Text and poses assign speakers by inference; the tail placements do not.",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-12"
++            },
++            {
++              "check_key": "g3_exact_and_tails",
++              "question": "Exact text and order, attributed with three tail tips at mouths?",
++              "location": "G3 from upper-left to lower-right",
++              "observation": "Exact and ordered: 来了来了，辛苦。你们走的哪边？ / 台阶那边。 / 哎呀，那边有坡道，绕一下就行。 First tail falls short of the sister’s head; second ends to the left of the friend's face by the hair. Last tail visibly lands on the sister's jacket/torso below her face.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "The final balloon plainly points at a body rather than its speaker’s mouth.",
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-13"
++            },
++            {
++              "check_key": "g4_exact_and_tails",
++              "question": "Does G4 preserve exact text, order, mouth attribution and the invitation?",
++              "location": "G4 two balloons and near side door",
++              "observation": "Exact: 刚知道。 / 没事，搬都搬来了。进来喝杯水。 Left-to-right speaker attribution is understandable; the second sits higher, competing with the left-first cue. Left pointer ends above Weiyang's hair rather than her mouth, right pointer falls short above/left of sister’s face. Sister beckons and friend holds pushbar.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "Invitation reads, but mouth anchors fail and layout invites competing order.",
++              "issue_id": "DOT-1209-R56-MAP-V025-FORMAL-07"
++            },
++            {
++              "check_key": "clothing_identity",
++              "question": "Do the two leads and receiving sister retain consistent recognizable looks?",
++              "location": "G1–G4 versus P03 v015",
++              "observation": "Weiyang retains dark ponytail, gold star, cream top, gray trousers and dark shoes where visible; friend retains mauve short hair and hoodie, charcoal trousers, gray sneakers. Sister keeps dark green jacket and white undershirt across G3–G4.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "No apparent clothing or identity swap."
++            },
++            {
++              "check_key": "three_boxes",
++              "question": "Can three separate boxes be counted in the cart throughout?",
++              "location": "G1–G4 cart loads",
++              "observation": "G1 and G2 only show two distinguishable boxes: taller left and shorter right, with no verifiable third beyond the visible surfaces. G3 and G4 each show a broad rear box and two distinct front boxes, with G4 rightmost partly occluded by leaves.",
++              "result": "fail",
++              "severity": "blocking",
++              "reader_impact": "A reader sees the load apparently change from two to three.",
++              "issue_id": "DOT-1209-R56-MAP-V025-FORMAL-09"
++            },
++            {
++              "check_key": "cart_ground",
++              "question": "Does the cart stay on continuous grade and reach the entrance?",
++              "location": "G1–G4 wheel footprints and threshold",
++              "observation": "G1/G2 wheels contact flat alley; G3 shows cart on the flat approach, front and rear wheels on paving. G4 continuation shows no raised step in the available door approach, though most wheel contact points are cropped/foliage-covered.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "The cart is not put on the steps; no elevation break is shown at arrival."
++            },
++            {
++              "check_key": "canopy_route",
++              "question": "Does the stair foot connect to the correct same side door under a green canopy?",
++              "location": "G1/G2 upper lane; G3 long view; G4 near view",
++              "observation": "Upper door is plain and canopy-free; G3 shows distant stair against a side wall, wide flat connecting alley, adjacent green canopy fixed to the reception entrance; G4 retains teal/green canopy, glass framing and warm room.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "The detour conversation and subsequent arrival read as distinct locations along the alley."
++            },
++            {
++              "check_key": "g1_g2_actions",
++              "question": "Are blocking, gaze and gestures clear?",
++              "location": "G1 and G2 leads and aunt",
++              "observation": "G1 Weiyang raises her gaze and points up along the route as friend holds the cart and aunt looks down. G2 the leads turn toward each other by the stationary cart while aunt points out from threshold.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "Core action remains easy to follow."
++            },
++            {
++              "check_key": "page_legibility",
++              "question": "Does the page retain clean panel geometry, usable legibility and no extraneous pagination?",
++              "location": "All four panels",
++              "observation": "Two-by-two frame structure with clean gutters, no page number, visual contrast and Chinese dialogue legible. No obvious extra person; environment register and warm tree shadows hold together.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "The visual narrative is readable even though formal blockers remain."
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-05",
++              "location": "G1 stair profile at mid-right",
++              "observation": "I can pick out eight candidate nosing levels including the upper landing lip, not counting the landing surface separately. The lowest candidate at the lower-left end disappears behind Weiyang/cart and I cannot trace its vertical face down to lane grade.",
++              "severity": "blocking",
++              "reader_impact": "Eight complete rises cannot be certified from visible edges alone."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-06",
++              "location": "G2 stair profile behind Weiyang",
++              "observation": "Wall and upper door align with G1, and eight candidate nosing levels track the same side profile. The lowest candidate disappears behind Weiyang and the cart; its lower edge and connection to lane grade cannot be followed.",
++              "severity": "blocking",
++              "reader_impact": "The same flight reads, but its complete eight-rise count is not independently verifiable."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-11",
++              "location": "G1 upper and mid-left balloons",
++              "observation": "Exact and ordered: 小姑娘，你们从哪儿搬过来的？ / 上面那条街。 Reader identifies aunt then Weiyang; upper pointer ends left of aunt's hair/face in wall space, lower pointer ends above and behind Weiyang's face by hair.",
++              "severity": "blocking",
++              "reader_impact": "Speakers are inferable but pointers fail explicit mouth placement."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-12",
++              "location": "G2 stacked balloons",
++              "observation": "Exact and ordered: 那边有坡道啊。 / 绕一下，多走五十米。 / ……现在知道了。 The aunt’s upper pointer ends left of her head; her second tip ends well left of her face in bare wall above the arm. The friend’s pointer ends above her hair, not by the mouth.",
++              "severity": "blocking",
++              "reader_impact": "Text and poses assign speakers by inference; the tail placements do not."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-13",
++              "location": "G3 from upper-left to lower-right",
++              "observation": "Exact and ordered: 来了来了，辛苦。你们走的哪边？ / 台阶那边。 / 哎呀，那边有坡道，绕一下就行。 First tail falls short of the sister’s head; second ends to the left of the friend's face by the hair. Last tail visibly lands on the sister's jacket/torso below her face.",
++              "severity": "blocking",
++              "reader_impact": "The final balloon plainly points at a body rather than its speaker’s mouth."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V025-FORMAL-07",
++              "location": "G4 two balloons and near side door",
++              "observation": "Exact: 刚知道。 / 没事，搬都搬来了。进来喝杯水。 Left-to-right speaker attribution is understandable; the second sits higher, competing with the left-first cue. Left pointer ends above Weiyang's hair rather than her mouth, right pointer falls short above/left of sister’s face. Sister beckons and friend holds pushbar.",
++              "severity": "blocking",
++              "reader_impact": "Invitation reads, but mouth anchors fail and layout invites competing order."
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V025-FORMAL-09",
++              "location": "G1–G4 cart loads",
++              "observation": "G1 and G2 only show two distinguishable boxes: taller left and shorter right, with no verifiable third beyond the visible surfaces. G3 and G4 each show a broad rear box and two distinct front boxes, with G4 rightmost partly occluded by leaves.",
++              "severity": "blocking",
++              "reader_impact": "A reader sees the load apparently change from two to three."
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-R56-MAP-V024-READ-05",
++            "DOT-1209-R56-MAP-V024-READ-06",
++            "DOT-1209-R56-MAP-V024-READ-11",
++            "DOT-1209-R56-MAP-V024-READ-12",
++            "DOT-1209-R56-MAP-V024-READ-13",
++            "DOT-1209-R56-MAP-V025-FORMAL-07",
++            "DOT-1209-R56-MAP-V025-FORMAL-09"
++          ],
++          "outcome": "fail",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-独立绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-raw.json",
++          "review_phase": "batch_rereview",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-10-P04",
++              "version": "v025",
++              "bytes": 2687625,
++              "sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
++              "git_blob": "18f411e6ee054dc3ab15ff820b24fc959014f5ba"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-raw.json"
++          },
++          "prompt_issue_results": {
++            "DOT-1209-R56-MAP-V024-READ-05": {
++              "result": "uncertain",
++              "location": "G1 stair profile at mid-right",
++              "observation": "I can pick out eight candidate nosing levels including the upper landing lip, not counting the landing surface separately. The lowest candidate at the lower-left end disappears behind Weiyang/cart and I cannot trace its vertical face down to lane grade."
++            },
++            "DOT-1209-R56-MAP-V024-READ-06": {
++              "result": "uncertain",
++              "location": "G2 stair profile behind Weiyang",
++              "observation": "Wall and upper door align with G1, and eight candidate nosing levels track the same side profile. The lowest candidate disappears behind Weiyang and the cart; its lower edge and connection to lane grade cannot be followed."
++            },
++            "DOT-1209-R56-MAP-V024-READ-09": {
++              "result": "resolved",
++              "location": "G2 upper-right doorway",
++              "observation": "Same upper doorway and ledge, same brown cardigan, bean basket and red bag. The hips are mostly obscured, but bent knees and feet forward read as seated at the threshold; she points outward left of the steps on a shallower angle, with ramp dialogue."
++            },
++            "DOT-1209-R56-MAP-V024-READ-11": {
++              "result": "still_present",
++              "location": "G1 upper and mid-left balloons",
++              "observation": "Exact and ordered: 小姑娘，你们从哪儿搬过来的？ / 上面那条街。 Reader identifies aunt then Weiyang; upper pointer ends left of aunt's hair/face in wall space, lower pointer ends above and behind Weiyang's face by hair."
++            },
++            "DOT-1209-R56-MAP-V024-READ-12": {
++              "result": "still_present",
++              "location": "G2 stacked balloons",
++              "observation": "Exact and ordered: 那边有坡道啊。 / 绕一下，多走五十米。 / ……现在知道了。 The aunt’s upper pointer ends left of her head; her second tip ends well left of her face in bare wall above the arm. The friend’s pointer ends above her hair, not by the mouth."
++            },
++            "DOT-1209-R56-MAP-V024-READ-13": {
++              "result": "still_present",
++              "location": "G3 from upper-left to lower-right",
++              "observation": "Exact and ordered: 来了来了，辛苦。你们走的哪边？ / 台阶那边。 / 哎呀，那边有坡道，绕一下就行。 First tail falls short of the sister’s head; second ends to the left of the friend's face by the hair. Last tail visibly lands on the sister's jacket/torso below her face."
++            }
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -214606,9 +215207,37 @@
+             "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v023-immediate-独立绑定.json",
+             "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-immediate-独立绑定.json"
+           ]
++        },
++        {
++          "batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
++          "batch_round_id": "READER-20261201-SEVEN-R56",
++          "round": 1,
++          "image_id": "DS20261126-10-P04",
++          "action": "repaired",
++          "target": "image",
++          "input_version": "v024",
++          "input_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
++          "output_version": "v025",
++          "output_sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
++          "started_at": "2026-12-09T12:05:27.216Z",
++          "completed_at": "2026-12-09T12:06:36.477Z",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v024-first-独立绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v025_实际返修处理回执.json",
++          "tool": "OpenAI built-in imagegen",
++          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v025_真实终态.json",
++          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_R55_隔巷长焦固定镜位_完整草案_未发.txt",
++          "budget_id": "DS20261126-10-P04",
++          "addressed_issue_ids": [
++            "DOT-1209-R56-MAP-V024-READ-05",
++            "DOT-1209-R56-MAP-V024-READ-06",
++            "DOT-1209-R56-MAP-V024-READ-09",
++            "DOT-1209-R56-MAP-V024-READ-11",
++            "DOT-1209-R56-MAP-V024-READ-12",
++            "DOT-1209-R56-MAP-V024-READ-13"
++          ]
+         }
+       ],
+-      "next_action": "五张或以上真实未过，已按原图位改为隔巷长焦固定镜位；v024 冻结后先全页独立首读，核实预检再发，保留原累计。",
++      "next_action": "保留新视角第一次真实结果；按正式复审和问题核销决定同版续审或返修，未达三次正式通过不入库。",
+       "budget_id": "DS20261126-10-P04",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
+       "budget_scope": "image",
+@@ -215247,24 +215876,25 @@
+         "presentation_status": "in_progress",
+         "start_image_version": "v024",
+         "start_image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
+-        "image_version": "v024",
+-        "image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
++        "image_version": "v025",
++        "image_sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
+         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_R55_隔巷长焦固定镜位_完整草案_未发.txt#git-blob:3f41e8a5942636042d02b125e87a34e5399bf15c",
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_五实图后换为隔巷固定镜位凭据.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+-        "remaining_actual_presentation_generations": 5
++        "remaining_actual_presentation_generations": 5,
++        "current_round": 2
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+         "image_id": "DS20261126-10-P04",
+-        "image_version": "v024",
+-        "image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
++        "image_version": "v025",
++        "image_sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
+         "candidate_state": "native_external_working_output_only_unreleased",
+-        "source": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_真实终态.json",
+-        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_入选原件验真.json",
+-        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-immediate-独立绑定.json",
++        "source": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v025_真实终态.json",
++        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v025_原件验真与私存.json",
++        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-独立绑定.json",
+         "preview_outcome": "fail",
+-        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-独立绑定.json",
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-独立绑定.json",
+         "formal_rereview_outcome": "fail",
+         "release_eligible": false
+       },
+@@ -215377,21 +216007,21 @@
+         "blocked_until_actual_read": true
+       },
+       "work_order_candidate": {
+-        "version": "v024",
+-        "path": "DS20261126-10-P04_v024_模型原图.png",
+-        "sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
+-        "git_blob": "54ee6fa2da666e62a209d08a3ec30bbfc7c43dfd",
+-        "bytes": 2740830,
++        "version": "v025",
++        "path": "DS20261126-10-P04_v025_模型原图.png",
++        "sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
++        "git_blob": "18f411e6ee054dc3ab15ff820b24fc959014f5ba",
++        "bytes": 2687625,
+         "dimensions": [
+           1024,
+           1536
+         ],
+         "release_eligible": false,
+-        "review_state": "三图入选后的正式复审 fail，未放行",
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_真实终态.json",
+-        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_入选原件验真.json",
++        "review_state": "R56 正式独立 fail，未放行",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v025_真实终态.json",
++        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v025_原件验真与私存.json",
+         "independent_first_rereview": {
+-          "path": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-immediate-独立绑定.json",
++          "path": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-独立绑定.json",
+           "outcome": "fail",
+           "formal_count_applied": false
+         }
+@@ -215676,6 +216306,26 @@
+             "outcome": "fail",
+             "formal_count_applied": false
+           }
++        },
++        {
++          "version": "v024",
++          "path": "DS20261126-10-P04_v024_模型原图.png",
++          "sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
++          "git_blob": "54ee6fa2da666e62a209d08a3ec30bbfc7c43dfd",
++          "bytes": 2740830,
++          "dimensions": [
++            1024,
++            1536
++          ],
++          "release_eligible": false,
++          "review_state": "三图入选后的正式复审 fail，未放行",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_真实终态.json",
++          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_入选原件验真.json",
++          "independent_first_rereview": {
++            "path": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-immediate-独立绑定.json",
++            "outcome": "fail",
++            "formal_count_applied": false
++          }
+         }
+       ],
+       "prior_manifest_identity_history": [
+@@ -215859,6 +216509,19 @@
+           "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/地图P04_v021_正式独立审核绑定.json",
+           "formal_rereview_outcome": "fail",
+           "release_eligible": false
++        },
++        {
++          "image_id": "DS20261126-10-P04",
++          "image_version": "v024",
++          "image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
++          "candidate_state": "native_external_working_output_only_unreleased",
++          "source": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_真实终态.json",
++          "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_入选原件验真.json",
++          "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-immediate-独立绑定.json",
++          "preview_outcome": "fail",
++          "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-独立绑定.json",
++          "formal_rereview_outcome": "fail",
++          "release_eligible": false
+         }
+       ]
+     },
+@@ -427560,6 +428223,86 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Book-v032-formal-same-独立绑定.json",
+       "resolutions": {},
+       "prompt_problem_key": "book:r56:8"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-07",
++      "location": "G4",
++      "observation": "「刚知道。」「没事，搬都搬来了。进来喝杯水。」原文无误。左泡位置与人物顺序支持先读未央，但右泡高出，先扫右风险；左尾近未央发顶，右尾近接收姐姐发顶而非嘴。姐姐摊掌迎进，朋友扶把，未央在门边；门框绿棚承接 G3。",
++      "severity": "blocking",
++      "reader_impact": "动作成立，气泡不够精确。",
++      "version": "v025",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:immediate:7"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-09",
++      "location": "G1–G4车内",
++      "observation": "G1/G2 只清楚露出一左高箱与一右矮箱，不能把纸箱贴胶线当第三箱；G3/G4 明见一大两小，未卸。",
++      "severity": "blocking",
++      "reader_impact": "前半无法确认三箱持续留在车内。",
++      "version": "v025",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:immediate:9"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V025-IMMEDIATE-12",
++      "location": "G3左后至门与G4",
++      "observation": "G3左后有阶脚及沿灰墙延伸至车轮/侧门的平巷，路线成立；后景梯正面呈明显密于八级的条列，与前两格侧影和 P03 的八级同阶难锁为同一。",
++      "severity": "blocking",
++      "reader_impact": "能读懂到达，难确认背景为同一截八级阶。",
++      "version": "v025",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-immediate-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:immediate:12"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V025-FORMAL-07",
++      "location": "G4 two balloons and near side door",
++      "observation": "Exact: 刚知道。 / 没事，搬都搬来了。进来喝杯水。 Left-to-right speaker attribution is understandable; the second sits higher, competing with the left-first cue. Left pointer ends above Weiyang's hair rather than her mouth, right pointer falls short above/left of sister’s face. Sister beckons and friend holds pushbar.",
++      "severity": "blocking",
++      "reader_impact": "Invitation reads, but mouth anchors fail and layout invites competing order.",
++      "version": "v025",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:formal:7"
++    },
++    {
++      "issue_id": "DOT-1209-R56-MAP-V025-FORMAL-09",
++      "location": "G1–G4 cart loads",
++      "observation": "G1 and G2 only show two distinguishable boxes: taller left and shorter right, with no verifiable third beyond the visible surfaces. G3 and G4 each show a broad rear box and two distinct front boxes, with G4 rightmost partly occluded by leaves.",
++      "severity": "blocking",
++      "reader_impact": "A reader sees the load apparently change from two to three.",
++      "version": "v025",
++      "image_ids": [
++        "DS20261126-10-P04"
++      ],
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-独立绑定.json",
++      "resolutions": {},
++      "prompt_problem_key": "map:r56:formal:9"
+     }
+   ],
+   "handoffs": [

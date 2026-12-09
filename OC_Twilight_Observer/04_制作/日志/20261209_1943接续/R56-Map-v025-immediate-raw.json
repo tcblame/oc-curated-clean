@@ -1,0 +1,169 @@
+{
+  "context_id": "/root/r56_map_v025_immediate",
+  "image_id": "DS20261126-10-P04",
+  "version": "v025",
+  "round": "R56",
+  "review_type": "immediate",
+  "target_path": "1043-outputs/v025-DS20261126-10-P04/DS20261126-10-P04_v025_模型原图.png",
+  "bytes": 2687625,
+  "sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
+  "git_blob": "18f411e6ee054dc3ab15ff820b24fc959014f5ba",
+  "opened_at": "2026-12-09T12:06:56.952188561Z",
+  "reviewed_at": "2026-12-09T12:07:02.560023394Z",
+  "target_open_count": 1,
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "exposure_note": "自动提供的广泛项目记忆可见，包含旧版本记录；未检索、打开或采用旧目标、复核报告或结论。另见当前任务明确指定的作业验收与 P03 v015 全页参考。",
+  "kb_used": false,
+  "prior_verdict_used_as_evidence": false,
+  "decision_basis": "current_image_and_acceptance",
+  "outcome": "fail",
+  "tool_evidence": {
+    "integrity_exec_chunk": "699c6e",
+    "integrity_commands": [
+      "wc -c",
+      "sha256sum",
+      "git hash-object"
+    ],
+    "reference_view": "view_image 全图 03-P03-v015.png",
+    "target_view": "date -u 之后实际一次 view_image 单张未裁全页 PNG，目测四格；判定后单独 date -u"
+  },
+  "observations": [
+    {
+      "category": "分格与剧情动作",
+      "result": "fail",
+      "observation": "两行两列，问路、回应、抵达、邀入均能读；G2 侧向绕路手势不够明确；G3 后景长阶和前两格表现难匹配。"
+    },
+    {
+      "category": "空间、台阶与道具连续",
+      "result": "fail",
+      "observation": "顶部侧影露出八条边，但底端被遮无法证实全段八级；前两格只见两箱，后两格三箱；推车平路和同一绿棚清楚。"
+    },
+    {
+      "category": "人物、身份与衣着",
+      "result": "pass",
+      "observation": "高马尾星饰、米色上衣浅灰裤与短发紫帽衫深裤稳定，前后人物行为连贯；阿姨和接收姐姐可辨。"
+    },
+    {
+      "category": "文本、读序与发言归属",
+      "result": "fail",
+      "observation": "文本逐条符合；多尾尖不到嘴，尤其 G3 第三泡指接收姐姐躯干；G4 右泡视觉上更高，可能先扫到。"
+    },
+    {
+      "category": "绘制完成度与版面",
+      "result": "pass",
+      "observation": "边框、文字可读性、光影和四格辨识良好，无页码；没有把审美通过抵消空间及尾尖问题。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "check_key": "g1_stair_count",
+      "question": "从下端到门槛是否确为八个独立升阶？",
+      "location": "G1阶梯侧影至车旁平地",
+      "observation": "从最低露出的窄面到阿姨脚边平台外缘，约 y=547、518、490、464、436、409、382、354，八条可单独分辨的前边；未把地墙交线另算。不过第一边到巷地的接口被未央和车挡住，不能证明最低露出踏步就是实际第一级。",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "可数出八条露边，但还不能锁定整段实际八级。"
+    },
+    {
+      "check_key": "g2_stair_count_and_cover",
+      "question": "是否同一截八级且上下全程无遮挡可核？",
+      "location": "G2从未央身侧至阿姨脚边",
+      "observation": "上端至下端露出八条边，与 G1 近重复，同一门框、墙、八边的布局；最下端相接位置又被未央及车挡住。P03 G2 仍可沿侧墙把窄灰阶的底边与平地分开，本格没有同等读图证据。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "未达到无隐藏连接；不能把露边计数替作全程计数。"
+    },
+    {
+      "check_key": "g2_aunt_threshold",
+      "question": "阿姨是否原门槛坐姿且指向绕道路口？",
+      "location": "G2右上",
+      "observation": "同一深色门框旁坐于顶平台，红袋和豆角都在。食指向左略向下，虽比楼梯斜率浅，却仍投向阶梯下巷一侧；没有独立巷口/转向目标，不足以把指向与下阶区分开。",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "坐标锁住，绕行方向要靠台词补。"
+    },
+    {
+      "check_key": "g1_exact_and_tails",
+      "question": "两句原文、次序、两个嘴边指向？",
+      "location": "G1",
+      "observation": "依次「小姑娘，你们从哪儿搬过来的？」「上面那条街。」原文可读；先右上后左下。第一尾尖在阿姨头脸左上墙面结束，第二尾尖到未央额发附近，均非嘴边。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "角色大致能猜，未达到嘴边标准。"
+    },
+    {
+      "check_key": "g2_exact_and_tails",
+      "question": "三句原文、次序、三个嘴边指向？",
+      "location": "G2",
+      "observation": "依次「那边有坡道啊。」「绕一下，多走五十米。」「……现在知道了。」上下次序清楚。第一尾在阿姨头部左上、第二尾水平结束于脸左外墙，均未到嘴；第三尾停于短发朋友头顶右侧而非嘴。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "都需要读者自行补足发言归属。"
+    },
+    {
+      "check_key": "g3_exact_and_tails",
+      "question": "三句原文、次序、三个嘴边指向？",
+      "location": "G3",
+      "observation": "「来了来了，辛苦。你们走的哪边？」「台阶那边。」「哎呀，那边有坡道，绕一下就行。」按左上、左中、右下。第一尾指接收姐姐头部旁的门框，第二指紫发顶部左侧，第三尾尖实际扎向接收姐姐胸侧/上臂方向，不是嘴。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "第三泡虽可按对话推定，图形不支持精确归属。"
+    },
+    {
+      "check_key": "g4",
+      "question": "原文、次序、邀入动作与同门？",
+      "location": "G4",
+      "observation": "「刚知道。」「没事，搬都搬来了。进来喝杯水。」原文无误。左泡位置与人物顺序支持先读未央，但右泡高出，先扫右风险；左尾近未央发顶，右尾近接收姐姐发顶而非嘴。姐姐摊掌迎进，朋友扶把，未央在门边；门框绿棚承接 G3。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "动作成立，气泡不够精确。"
+    },
+    {
+      "check_key": "clothing",
+      "question": "角色穿着及区分是否连续？",
+      "location": "G1–G4及P03 v015",
+      "observation": "两位女孩星饰黑马尾米色浅裤与短紫发深紫外套深裤明确，接收姐姐深绿衣与阿姨棕衣红袋不同。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "角色辨识稳定。"
+    },
+    {
+      "check_key": "same_three_boxes",
+      "question": "同样三箱是否四格均可核？",
+      "location": "G1–G4车内",
+      "observation": "G1/G2 只清楚露出一左高箱与一右矮箱，不能把纸箱贴胶线当第三箱；G3/G4 明见一大两小，未卸。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "前半无法确认三箱持续留在车内。"
+    },
+    {
+      "check_key": "cart_ground",
+      "question": "车轮与巷路和门口是否同平面？",
+      "location": "G1–G4",
+      "observation": "前两格轮着下端平地，第三格四轮处于连续巷面；第四格地面被近景与车遮挡较多，但可见门内外相接，未见台阶或抬车。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "能理解车直接推向门。"
+    },
+    {
+      "check_key": "canopy",
+      "question": "雨棚时机、位置是否连贯？",
+      "location": "G1–G4",
+      "observation": "前两格无雨棚；第三格绿棚固定侧门上，第四格同色同波浪边延续。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "门口方位能认出。"
+    },
+    {
+      "check_key": "route",
+      "question": "阶脚到侧门来路连续且为同阶？",
+      "location": "G3左后至门与G4",
+      "observation": "G3左后有阶脚及沿灰墙延伸至车轮/侧门的平巷，路线成立；后景梯正面呈明显密于八级的条列，与前两格侧影和 P03 的八级同阶难锁为同一。",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "能读懂到达，难确认背景为同一截八级阶。"
+    }
+  ]
+}

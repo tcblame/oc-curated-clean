@@ -1,0 +1,155 @@
+{
+  "context_id": "/root/r56_map_v025_formal",
+  "image_id": "DS20261126-10-P04",
+  "version": "v025",
+  "round": "R56",
+  "review_type": "formal",
+  "bytes": 2687625,
+  "sha256": "237a6e6c0e60842c89792bd58a77f02375995d168c55c84c0e4d6d8d704fa1e5",
+  "git_blob": "18f411e6ee054dc3ab15ff820b24fc959014f5ba",
+  "opened_at": "2026-12-09T12:07:53.403686717Z",
+  "reviewed_at": "2026-12-09T12:08:34.821324570Z",
+  "target_open_count": 1,
+  "tool_receipt": {
+    "tool": "functions.view_image",
+    "path": "/workspace/shared/dec06review/1209-0643-resume/1043-outputs/v025-DS20261126-10-P04/DS20261126-10-P04_v025_模型原图.png",
+    "returned_image": true,
+    "media_type": "application/octet-stream"
+  },
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "prior_verdict_used_as_evidence": false,
+  "decision_basis": "current_image_and_acceptance",
+  "outcome": "fail",
+  "observations": {
+    "exposure": "Automatic fork exposed standing instructions and a general memory summary including historical Map context, not an earlier v025 verdict in the material I saw. No memory retrieval, KB, prior review/report, old target or production plan was opened. Only approved P03 v015 reference image was read along with current target.",
+    "categories": {
+      "story_action": "Clear conversation at steps and subsequent arrival, with readable character gestures.",
+      "spatial_continuity": "Same gray stair profile and green side door read; exact eight unobscured rises are not certifiable in both top panels.",
+      "character_and_props": "Lead outfits and reception sister consistent; only two verifiable boxes in G1/G2 versus three in G3/G4.",
+      "dialogue": "All ten lines match; mouth-tail failures in all panels and G4 competing vertical order.",
+      "render_layout": "Readable four-panel layout, clean gutters, coherent lighting and no page number."
+    }
+  },
+  "challenge_checks": [
+    {
+      "check_key": "g1_stair_count",
+      "question": "Can eight distinct rises be verified, separating landing surface from a rise?",
+      "location": "G1 stair profile at mid-right",
+      "observation": "I can pick out eight candidate nosing levels including the upper landing lip, not counting the landing surface separately. The lowest candidate at the lower-left end disappears behind Weiyang/cart and I cannot trace its vertical face down to lane grade.",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "Eight complete rises cannot be certified from visible edges alone."
+    },
+    {
+      "check_key": "g2_stair_count_and_cover",
+      "question": "Are all eight rises unambiguous and on the same flight?",
+      "location": "G2 stair profile behind Weiyang",
+      "observation": "Wall and upper door align with G1, and eight candidate nosing levels track the same side profile. The lowest candidate disappears behind Weiyang and the cart; its lower edge and connection to lane grade cannot be followed.",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "The same flight reads, but its complete eight-rise count is not independently verifiable."
+    },
+    {
+      "check_key": "g2_aunt_threshold",
+      "question": "Is the aunt seated at the same threshold and indicating the detour?",
+      "location": "G2 upper-right doorway",
+      "observation": "Same upper doorway and ledge, same brown cardigan, bean basket and red bag. The hips are mostly obscured, but bent knees and feet forward read as seated at the threshold; she points outward left of the steps on a shallower angle, with ramp dialogue.",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "She visibly indicates an alternate route instead of taking the stairs."
+    },
+    {
+      "check_key": "g1_exact_and_tails",
+      "question": "Exact text and order, attributed with both tail tips at mouths?",
+      "location": "G1 upper and mid-left balloons",
+      "observation": "Exact and ordered: 小姑娘，你们从哪儿搬过来的？ / 上面那条街。 Reader identifies aunt then Weiyang; upper pointer ends left of aunt's hair/face in wall space, lower pointer ends above and behind Weiyang's face by hair.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "Speakers are inferable but pointers fail explicit mouth placement."
+    },
+    {
+      "check_key": "g2_exact_and_tails",
+      "question": "Exact text and order, attributed with three tail tips at mouths?",
+      "location": "G2 stacked balloons",
+      "observation": "Exact and ordered: 那边有坡道啊。 / 绕一下，多走五十米。 / ……现在知道了。 The aunt’s upper pointer ends left of her head; her second tip ends well left of her face in bare wall above the arm. The friend’s pointer ends above her hair, not by the mouth.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "Text and poses assign speakers by inference; the tail placements do not."
+    },
+    {
+      "check_key": "g3_exact_and_tails",
+      "question": "Exact text and order, attributed with three tail tips at mouths?",
+      "location": "G3 from upper-left to lower-right",
+      "observation": "Exact and ordered: 来了来了，辛苦。你们走的哪边？ / 台阶那边。 / 哎呀，那边有坡道，绕一下就行。 First tail falls short of the sister’s head; second ends to the left of the friend's face by the hair. Last tail visibly lands on the sister's jacket/torso below her face.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "The final balloon plainly points at a body rather than its speaker’s mouth."
+    },
+    {
+      "check_key": "g4_exact_and_tails",
+      "question": "Does G4 preserve exact text, order, mouth attribution and the invitation?",
+      "location": "G4 two balloons and near side door",
+      "observation": "Exact: 刚知道。 / 没事，搬都搬来了。进来喝杯水。 Left-to-right speaker attribution is understandable; the second sits higher, competing with the left-first cue. Left pointer ends above Weiyang's hair rather than her mouth, right pointer falls short above/left of sister’s face. Sister beckons and friend holds pushbar.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "Invitation reads, but mouth anchors fail and layout invites competing order."
+    },
+    {
+      "check_key": "clothing_identity",
+      "question": "Do the two leads and receiving sister retain consistent recognizable looks?",
+      "location": "G1–G4 versus P03 v015",
+      "observation": "Weiyang retains dark ponytail, gold star, cream top, gray trousers and dark shoes where visible; friend retains mauve short hair and hoodie, charcoal trousers, gray sneakers. Sister keeps dark green jacket and white undershirt across G3–G4.",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "No apparent clothing or identity swap."
+    },
+    {
+      "check_key": "three_boxes",
+      "question": "Can three separate boxes be counted in the cart throughout?",
+      "location": "G1–G4 cart loads",
+      "observation": "G1 and G2 only show two distinguishable boxes: taller left and shorter right, with no verifiable third beyond the visible surfaces. G3 and G4 each show a broad rear box and two distinct front boxes, with G4 rightmost partly occluded by leaves.",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "A reader sees the load apparently change from two to three."
+    },
+    {
+      "check_key": "cart_ground",
+      "question": "Does the cart stay on continuous grade and reach the entrance?",
+      "location": "G1–G4 wheel footprints and threshold",
+      "observation": "G1/G2 wheels contact flat alley; G3 shows cart on the flat approach, front and rear wheels on paving. G4 continuation shows no raised step in the available door approach, though most wheel contact points are cropped/foliage-covered.",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "The cart is not put on the steps; no elevation break is shown at arrival."
+    },
+    {
+      "check_key": "canopy_route",
+      "question": "Does the stair foot connect to the correct same side door under a green canopy?",
+      "location": "G1/G2 upper lane; G3 long view; G4 near view",
+      "observation": "Upper door is plain and canopy-free; G3 shows distant stair against a side wall, wide flat connecting alley, adjacent green canopy fixed to the reception entrance; G4 retains teal/green canopy, glass framing and warm room.",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "The detour conversation and subsequent arrival read as distinct locations along the alley."
+    },
+    {
+      "check_key": "g1_g2_actions",
+      "question": "Are blocking, gaze and gestures clear?",
+      "location": "G1 and G2 leads and aunt",
+      "observation": "G1 Weiyang raises her gaze and points up along the route as friend holds the cart and aunt looks down. G2 the leads turn toward each other by the stationary cart while aunt points out from threshold.",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "Core action remains easy to follow."
+    },
+    {
+      "check_key": "page_legibility",
+      "question": "Does the page retain clean panel geometry, usable legibility and no extraneous pagination?",
+      "location": "All four panels",
+      "observation": "Two-by-two frame structure with clean gutters, no page number, visual contrast and Chinese dialogue legible. No obvious extra person; environment register and warm tree shadows hold together.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "The visual narrative is readable even though formal blockers remain."
+    }
+  ]
+}
