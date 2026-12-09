@@ -1,0 +1,60 @@
+{
+  "batch":"WEIYANG-20261126-W23",
+  "review_kind":"batch_rereview",
+  "context_id":"/root/stitch_w23_p07_v020_formal",
+  "fork_turns":"none",
+  "initial_context":"后台新建独立子 Agent；仅任务指令与自动注入平台背景。不主动打开父历史、旧审图、即时结论、KB、记忆文件或生图提示词。",
+  "automatically_injected_memory_contains_historical_verdicts":true,
+  "kb_hints":"none",
+  "review_scope":"full_image",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "target":{
+    "image_id":"DS20261126-01-P07",
+    "version":"v020",
+    "path":"/workspace/shared/dec06review/1209-post-r42-live/DS20261126-01-P07_v020_模型原图.png",
+    "bytes":2456164,
+    "sha256":"857d9235e7956327f8efd6dfefa78ef5541de2a9f4c73059d68db8b9e8c5df24",
+    "git_blob":"c6d104b66fee8a4e700099f3fce57a84cb591627",
+    "pre_open_utc":"2026-12-09T03:10:48Z",
+    "post_read_utc":"2026-12-09T03:10:56Z",
+    "tool_receipt":{"tool":"tools.view_image","actual_target_calls":1,"tool_return_keys":["image_url"],"rendered":true,"tool_wall_time_s":0.2,"binary_verification_shell_chunk_id":"75b4a1","base64_saved":false}
+  },
+  "references_actually_read":[
+    {"path":"/workspace/shared/dec06review/1209-w08-continuation/refs/P07-acceptance.json","tool":"exec_command cat","receipt":"75b4a1","acceptance_taskspec_git_blob":"8bd43c9dbc2315fdf19aa25d75c0924a1f33497f"},
+    {"path":"/workspace/shared/dec06review/1209-w08-continuation/refs/01-BOFT-v002.png","tool":"tools.view_image","rendered":true,"scope":"未央脸、刘海、马尾、星饰"},
+    {"path":"/workspace/shared/dec06review/1209-w08-continuation/refs/02-Weiyang-school.png","tool":"tools.view_image","rendered":true,"scope":"未央本篇校服"},
+    {"path":"/workspace/shared/dec06review/1209-w08-continuation/refs/03-Zhouqiao-school.png","tool":"tools.view_image","rendered":true,"scope":"周荞身份与本篇校服"},
+    {"path":"/workspace/shared/dec06review/1209-post-r42-live/DS20261126-01-P08_v018_模型原图.png","tool":"tools.view_image","rendered":true,"scope":"仅校服及白衬衫持物连续性；不是P08审核"}
+  ],
+  "coordinate_basis":"原图返回画面约1024×1536，左上为(0,0)，目测像素约数",
+  "verdict":"FAIL",
+  "categories":{
+    "identity_outfit":{"verdict":"PASS","G1":"未央左，黑色高马尾、金星、斜刘海、琥珀眼；穿藏蓝翻领金扣裤装，非运动服。周荞右，灰紫短波波、红领结、米背心、藏蓝外套与格裙。","G2":"两人同款无互换。","G3":"两人衣装与发型承接，未央仍裤装、周荞格裙。","G4":"特写仍可见身份与同款翻领、领结；鞋袜不在四格画幅内，未以不可见项目计通过。"},
+    "anatomy_position":{"verdict":"FAIL","G1":"未央左、周荞右；未央右手捏钞可追至袖口；白衬衫在左臂侧，托衣角的左手被衣物和气泡遮挡；周荞未抢钱。","G2":"未央左、周荞右，视线相交；未央右手只捏钞、左侧仍夹衬衫；周荞双臂落在身体两侧而不是身前下方，未抢钱。","G3":"未央右手、周荞右手各握半红薯；周荞左手自然下垂，未央衬衫在左侧。未见额外手，也未见验收要求的纸包。","G4":"未央左侧的右手握半薯，另一只空左掌向上；周荞托薯手从右缘进画，手腕与袖子连接，但右肘至肩完整走向及另一侧左手未见，不能把右手归属和完整两臂视为证实。两只交接掌不相碰，托薯手约(823,1384)，下面空掌约(756,1420)，最近外缘相隔约一指，仍属于交接前。被递半薯保留连片深栗色皮，不是剥好。"},
+    "exact_text":{"verdict":"FAIL","G1":"3句逐字匹配，另有未授权门牌。","G2":"4句逐字匹配，另有未授权门牌。","G3":"2句逐字匹配，另有未授权门牌。","G4":"3句逐字匹配，另有未授权门牌。","dialogue_only_match_count":12,"unauthorized_environment_text":"四格重复牌匾『裁缝铺』；验收 signs=[]，环境不印文字。"},
+    "balloons_reading":{"verdict":"FAIL","G1":"上至下读序正确，个别尖尾靠脸或近头。","G2":"周荞问私房钱→未央解释白袜子→周荞问红薯→未央回应；末泡尾指向未央胸口附近，离可见头部太远。","G3":"未央长解释→周荞追问，尾尖均靠对应头缘。","G4":"解释→『哦』→追问，三个泡按纵向自然读到，尾尖均接近对应头缘。"},
+    "continuity_regression":{"verdict":"FAIL","G1":"十元钞与白衬衫状态建立；两人顺序固定，店铺暖光连续，但牌匾有可读文字。","G2":"同人同侧，钞票及衬衫保留，未越时到购买后。","G3":"钞票退出，出现已掰开的热薯和蒸汽，白衬衫仍在，未见时间倒流或重复动作；未见纸包。","G4":"同一衬衫和黄瓤半薯、周荞递之前停在空掌上方；被递薯未剥净破坏动作信息。相邻P08延续未央同类藏蓝翻领金扣裤装、周荞同类上衣格裙与白衬衫；P07未央可见白叠领，P08翻领处无外露白领，有局部内领差别，不据此称整套更换。"}
+  },
+  "dialogue":[
+    {"panel":1,"order":1,"speaker":"未央","text":"吃不吃？","exact":true,"tail_xy":[173,203],"tail":"未央额发上缘旁"},
+    {"panel":1,"order":2,"speaker":"周荞","text":"你刚才还穷得借针线。","exact":true,"tail_xy":[326,255],"tail":"周荞左上发缘旁"},
+    {"panel":1,"order":3,"speaker":"未央","text":"借针线又不花钱，何姐说了，缝扣子免费。","exact":true,"tail_xy":[168,319],"tail":"未央下颌右侧旁"},
+    {"panel":2,"order":1,"speaker":"周荞","text":"那这十块是你私房钱？","exact":true,"tail_xy":[884,216],"tail":"周荞头顶左侧旁"},
+    {"panel":2,"order":2,"speaker":"未央","text":"我妈让我买明天合唱用的白袜子。","exact":true,"tail_xy":[682,306],"tail":"邻接未央脸缘"},
+    {"panel":2,"order":3,"speaker":"周荞","text":"那你买红薯？","exact":true,"tail_xy":[875,340],"tail":"邻接周荞脸及短发左缘"},
+    {"panel":2,"order":4,"speaker":"未央","text":"袜子能明天早上买，红薯再放就凉了。","exact":true,"tail_xy":[685,423],"tail":"离头明显远，落在胸前水平，FAIL"},
+    {"panel":3,"order":1,"speaker":"未央","text":"其实我本来可以回到中午，把衬衫换一件，就不用这么费劲了。","exact":true,"tail_xy":[175,980],"tail":"未央头发右缘附近"},
+    {"panel":3,"order":2,"speaker":"周荞","text":"你会时间倒流啊？","exact":true,"tail_xy":[349,1083],"tail":"周荞左脸／发缘旁"},
+    {"panel":4,"order":1,"speaker":"未央","text":"不会。我意思是，我中午要是记得检查就好了。","exact":true,"tail_xy":[696,977],"tail":"未央头发右上缘旁"},
+    {"panel":4,"order":2,"speaker":"周荞","text":"哦","exact":true,"tail_xy":[865,1048],"tail":"周荞短发轮廓左侧旁"},
+    {"panel":4,"order":3,"speaker":"周荞","text":"你刚才那线结没再卡住吧？","exact":true,"tail_xy":[917,1131],"tail":"周荞脸／短发左缘旁"}
+  ],
+  "counterevidence":[
+    {"panel":"G1/G2/G3/G4","xy":[[47,74],[559,74],[46,840],[556,836]],"observation":"『裁缝铺』竖排招牌可读，非匿名纹样；G4下部被遮挡但前两字清楚，前3格完整。"},
+    {"panel":"G2","xy":[685,423],"observation":"末泡尾尖在胸高，未央可见下颌约(656,314)，即使两人相对位置能推断说话人，尾巴不满足落头旁。"},
+    {"panel":"G4","xy":[802,1381],"observation":"周荞右侧伸出的手托住的红薯外面有成片棕紫皮；不是反光，也不只是远处红薯或自己的那半个。"},
+    {"panel":"G4","xy":[1018,1412],"observation":"递薯袖出右边框，不能跟到完整肘、肩；没有据此误报额外手。"},
+    {"panel":"G3","xy":[[163,1162],[319,1186]],"observation":"手指碰到红薯深皮而非辨得出的纸包。"}
+  ]
+}

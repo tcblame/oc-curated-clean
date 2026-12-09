@@ -1,0 +1,75 @@
+{
+  "task_id": "DS20261126-06",
+  "target_id": "DS20261126-06-P08",
+  "budget_id": "DS20261126-06-P08",
+  "target_kind": "base_page",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "policy_version": "reader-impact-v1",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 21,
+  "image_version": "v021",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_R41后双线预检/借书卡P08_v019_低位_完整提示词_未发.txt#git-blob:02fbae27784ce9b4c250552332a999691fe853c4",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/借书卡P08_v021_完整提示词_未发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_四页封账后接续/借书卡P08_v021_完整提示词_未发.txt",
+  "prompt_sha256": "aab88f955aed9f0ab26c170b5f0f3bf386cf827dabfe8d6758f0916c2abf0b51",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "identity-reference",
+      "purpose": "只取未央脸、身体比例、星饰、马尾；不取站姿/衣装/白底。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "bytes": 4869780
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P07_v007_阅读审核.png",
+      "git_blob": "8b962609faf8645a003c1c33f39e658574d6ee04",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "continuity-reference",
+      "purpose": "只按P07 v007 G3食堂入口/队列方向和两人持书持包身份，不抄G1/G2左右、不取分格或对白。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "245d775fb278a5ed73c24b5ab3623e622dbefdc894664c71d72181aa9596f5f5",
+      "bytes": 2544834
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P02_v011_阅读审核.png",
+      "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "object-reference",
+      "purpose": "只取P02 v011 G2实体硬卡面、G4同书页顶近书脊夹缝和印刷版心，以及窄暖馆门；不取内封袋、手或格线。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+      "bytes": 2395048
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R42后双线续修/借书卡P08_v020_当前保守审核绑定.json",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209LOW",
+  "batch_round_id": "READER-20261201-SEVEN-R44",
+  "review_round": 3,
+  "dependencies_repairing": [],
+  "scope_note": "仅用靠发际的独立短尾避开糖棒，暂不改其他已读清的像素。",
+  "prompt_change": {
+    "input_version": "v020",
+    "input_sha256": "1faadcf4392e9045583fb96403a0adf659275796ae7c2cd2ccfa956037f7d190",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_R42后双线续修/借书卡P08_v020_完整提示词_未发.txt",
+    "previous_prompt_sha256": "23aed485ecb3ab9336e382142435a31f8e841b9d55a98e1ff06c824b84147e48",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-DS20261126-06-P08-v019-G1-TAIL3",
+        "before": "把泡体留在未央侧脸的发际留白，摆到与她脸颊同一高度，短尾横向伸出并停在她颊边一小段干净空白，不会向下指到领口、开衫或手臂，也不擦过短发朋友。",
+        "after": "第三泡尾不是糖棒的斜线：保持泡体作为末读，下缘仍低于第二泡；仅把第三泡的独立短尾从下颌/糖棒一侧改为向上接未央的太阳穴前方干净留白。尾尖朝她额侧的发际，路径在眼角水平线以上；糖棒在嘴边斜向下，两者之间露出清楚的整段背景，不能共线、相切或重叠。不得经过短发朋友或落领口。",
+        "reason": "可见一段侧尖向未央；后续确认发现尖与糖棒斜线重叠，未能无歧义追出独立尾尖。",
+        "changed_approach": "仅用靠发际的独立短尾避开糖棒，暂不改其他已读清的像素。"
+      }
+    ]
+  },
+  "work_order_id": "READER-20261201-SEVEN"
+}
