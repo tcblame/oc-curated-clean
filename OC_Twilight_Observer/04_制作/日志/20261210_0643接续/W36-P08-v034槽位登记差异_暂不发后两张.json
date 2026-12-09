@@ -1,0 +1,32 @@
+{
+  "image_id": "DS20261126-01-P08",
+  "round_id": "WEIYANG-20261126-W36",
+  "attempt": 34,
+  "version": "v034",
+  "status": "hold_extra_dispatch",
+  "before_dispatch_queue": "dec10-0643-zz-w36-pre-slot1-queue-01",
+  "actual_before_dispatch": {
+    "action": "prepare_batch_preflight",
+    "repair_candidate_slot": null,
+    "inflight": []
+  },
+  "model_preflight": "dec10-0643-w36-p08-v034-slot1-gate-01",
+  "preflight_status": "passed",
+  "classification_discrepancy": "拟发 JSON 和真实启动带 repair_candidate_slot=1，但正式前队列只给下一实际调用，没有发三候选槽位；我把单次出图误标为新三候选组第1槽。视觉生成及真实终态有效，保留已发生记录。后队列因为已有带槽行才列 slot2，不能把这个当作图位新增三候选组的独立授权。",
+  "actual_output_terminal": "1ec0b8a2b8277e80ee08b5a1ee9e7475a99ee64a",
+  "actual_review": "69d7a9bc4c7d97031d5f6e0ea4662b850fae9c9e",
+  "official_private_original": {
+    "image_id": "DS20261126-01-P08",
+    "version": "v034",
+    "release_id": 475935412,
+    "asset_id": 857645517,
+    "bytes": 2540598,
+    "sha256": "560b1050ebfaf744101fe398a3b63ca9a10f5511ffe87734324018eda35fbb63",
+    "git_blob": "d5f71706e663e0258cfde8ab54e1bd10088d81e0"
+  },
+  "after_dispatch_queue": "dec10-0643-zz-w36-post-slot1-queue-01",
+  "after_dispatch_queue_slot": 2,
+  "current_inflight": [],
+  "recommended_action": "保留真实调用/终态及本次独立 FAIL，暂停后两槽。优先校正单次标签/按现有正式流程零放行收束；有用户额外授权才按既有槽位预检补发。",
+  "new_image_released": false
+}
