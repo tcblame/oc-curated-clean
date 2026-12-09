@@ -1,0 +1,44 @@
+{
+  "image_id": "DS20261126-05-P06",
+  "work_order_id": "READER-20261206-LAUNDRY-P06",
+  "source_version": "v027",
+  "review_kind": "pre_execution_geometry_not_new_version_review",
+  "reader": "/root/p06_g1_map_geometry_read",
+  "fork_turns": "none",
+  "opened_at": "2026-12-09T19:48:18Z",
+  "reviewed_at": "2026-12-09T19:48:43Z",
+  "observed_tools": "view_image actual full PNG; nearest-neighbor enlargement in memory of same source; Pillow per-pixel matching",
+  "input": {
+    "bytes": 2375865,
+    "sha256": "d1f59182701bfba2596ee5c10bf1c5e193a6b7961670df51ba45ae051f4019ff",
+    "blob": "6d7d6b0333b26ff5fea2d1414c4506911c1d28ec",
+    "mapping_bytes": 29058,
+    "mapping_sha256": "25a301bdf53290b49fbe577aa42489dea44cc25e40e4cd1881682cf1de66cb94",
+    "mapping_blob": "4de1d2b10a4e1258da44ae98d4938b6e79d25df4"
+  },
+  "contexts": {
+    "automatic_upstream_context_present": true,
+    "old_verdict_used": false,
+    "kb_hints": "none",
+    "kb_used": false
+  },
+  "verdict": "FAIL",
+  "mechanical_checks": {
+    "unique_targets": 371,
+    "unique_donors": 96,
+    "rgb_match_count": 371,
+    "protected_anchor_count": 10,
+    "source_target_overlap": false
+  },
+  "reviewer_findings_verbatim": [
+    "y675 的 x293–295 / x297–300 被重涂、单跳过 x296；(294,675) 贴前唇的混合过渡 (182,173,177)→(90,94,123)，(295,675)→(87,93,120) 与 (297,675)→(84,90,117) 会夹着未改 (296,675) (174,159,155)，切断过渡并留孤点；y674 的 (290,674) (188,170,170)→(87,92,122) 同在前唇与褶团交接带。",
+    "可见原图蓝灰前内壁在褶团右下连续，(308,670) (153,147,168)、(309,670) (142,138,164) 属其浅过渡却被压成 (89,96,124)、(80,80,105)，邻接未改 (310,670) (139,136,164)，会制造硬断层。",
+    "y660–669 右缘还选入肉眼呈蓝灰原内壁且毫无去褶需求的 (314,660)、(315,661)、(317,668)；(309,659) 源点略偏暖灰、紧贴亮褶上缘，不能验证为干净同层内壁，以致 (309,670) 引入不对应的暗色。",
+    "漏边 UNCERTAIN：左侧 (281,671) (241,240,240) 与 (281,672) (184,175,182) 未选，正是亮唇和褶团相接处，不能当作确定漏布就补涂；右侧 y670 x310–316 肉眼更像内壁渐变，不应扩大去除。"
+  ],
+  "preserved": "上方亮后沿、手腕、衣袖、鞋和其他格不在目标范围内。",
+  "decision": "拒绝执行这份371点映射。重新沿前唇整段标注保护带，保持右侧蓝灰实形；供色避开褶团邻缘并贴合原壁明度。候选重做后再新读者独立核，不发布此版。",
+  "model_call_count": 0,
+  "png_write_count": 0,
+  "formal_same_version_pass_increment": 0
+}
