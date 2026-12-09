@@ -1,0 +1,100 @@
+{
+  "result": {
+    "task_id": "DS20261126-06",
+    "target_id": "DS20261126-06-P08",
+    "budget_id": "DS20261126-06-P08",
+    "target_kind": "base_page",
+    "tool": "OpenAI built-in imagegen",
+    "route": "MODEL_FULL_PAGE",
+    "policy_version": "reader-impact-v1",
+    "execution": "batch_review_repair",
+    "prompt_use": "repair",
+    "attempt": 23,
+    "image_version": "v023",
+    "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_R46地图与借书卡接续/借书卡P08_v023_首泡贴头_完整提示词_未发.txt",
+    "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+    "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_R46地图与借书卡接续/借书卡P08_v023_首泡贴头_完整提示词_未发.txt",
+    "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_R46地图与借书卡接续/借书卡P08_v023_首泡贴头_完整提示词_未发.txt",
+    "prompt_sha256": "b276c9d991f2f02184e04d3c3af678d803db658396bf1869b79439e26b3846c4",
+    "ordered_references": [
+      {
+        "index": 1,
+        "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+        "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+        "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+        "role": "identity-reference",
+        "purpose": "只取未央脸、身体比例、星饰、马尾；不取站姿/衣装/白底。",
+        "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+        "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+        "bytes": 4869780
+      },
+      {
+        "index": 2,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P07_v007_阅读审核.png",
+        "git_blob": "8b962609faf8645a003c1c33f39e658574d6ee04",
+        "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+        "role": "continuity-reference",
+        "purpose": "只按P07 v007 G3食堂入口/队列方向和两人持书持包身份，不抄G1/G2左右、不取分格或对白。",
+        "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+        "sha256": "245d775fb278a5ed73c24b5ab3623e622dbefdc894664c71d72181aa9596f5f5",
+        "bytes": 2544834
+      },
+      {
+        "index": 3,
+        "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P02_v011_阅读审核.png",
+        "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+        "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+        "role": "object-reference",
+        "purpose": "只取P02 v011 G2实体硬卡面、G4同书页顶近书脊夹缝和印刷版心，以及窄暖馆门；不取内封袋、手或格线。",
+        "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+        "sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+        "bytes": 2395048
+      }
+    ],
+    "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R44后独立就绪页/借书卡P08_v022_当前保守审核绑定.json",
+    "review_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209LOW",
+    "batch_round_id": "READER-20261201-SEVEN-R46",
+    "review_round": 5,
+    "dependencies_repairing": [],
+    "scope_note": "只让 G1 第一泡明确到未央头旁，不跟背景人头竞争；保留修好的G1第三泡与G3小勾、实体硬卡角。",
+    "prompt_change": {
+      "input_version": "v022",
+      "input_sha256": "d62122bebea751ee7f0f4b8395a5f1630be8b9e6ed361a2d7a1befd5035ecf63",
+      "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_R44后独立就绪页/借书卡P08_v022_完整提示词_未发.txt",
+      "previous_prompt_sha256": "cb75edad4e10a90da2aa00409a15db0562fb5c675933e1d214d6970a3f564cd2",
+      "edits": [
+        {
+          "issue_id": "DOT-1209-BOOK-R45-V022-G1-FIRST-TAIL",
+          "before": "第一与第三不可合并。",
+          "after": "第一与第三不可合并。第一泡移到未央额发左上侧，与人脸处于同一最近平面，尾尖落在未央这一侧发际，不落在背景中任何等候者的头旁。头后相应的一小块背景留通透的食堂玻璃窗，不在尾尖近处加排队人头。第三泡的发际短尾和与糖棒的留白完全保留。",
+          "reason": "泡尾实际末端在背景学生头缘，不能沿图唯一确认是未央发旁；第三尾已清楚，不重复修第三尾。",
+          "changed_approach": "用玻璃背景隔开未央与队伍，第一泡尾放到同一角色头旁。"
+        }
+      ]
+    },
+    "work_order_id": "READER-20261201-SEVEN",
+    "state": "completed",
+    "started_at": "2026-12-09T04:17:33.260Z",
+    "preflight_job": "1209-r46-20-map-book-preflight-01",
+    "preflight_commit": "b659a2677852f636ade678068e0a71219ce67a96",
+    "completed_at": "2026-12-09T04:19:44.867Z",
+    "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_R46地图与借书卡接续/借书卡P08_v023_真实终态.json",
+    "output_path_or_error": "DS20261126-06-P08_v023_模型原图.png",
+    "output_git_present": false,
+    "bytes": 2501906,
+    "sha256": "336147ff3741ea1f46c5a245655dcfa9653e0fbae2ebf9a7c7a06f6f026406c4",
+    "git_blob": "26cb6b04417be2f080e62bc8ca5932458c950f4a",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native_output_name": "exec-67214527-700d-4dec-b827-eb07d5aeba9c.png"
+  },
+  "source_result": {
+    "started_at": "2026-12-09T04:17:33.260Z",
+    "returned_at": "2026-12-09T04:19:44.867Z",
+    "returned_hint": "Generated images are saved to /workspace/scratch/4456b5005361/generated_images as /workspace/scratch/4456b5005361/generated_images/exec-67214527-700d-4dec-b827-eb07d5aeba9c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "returned_image_url": true
+  },
+  "release_eligible": false
+}
