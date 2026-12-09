@@ -1,0 +1,178 @@
+{
+  "work_order": "W28",
+  "image_id": "DS20261126-01-P07_v025",
+  "round": "batch_rereview",
+  "reviewer_context_id": "/root/stitch_w28_p07_v025_formal",
+  "context_id_kind": "runtime canonical agent context; opaque UUID not exposed in this context",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "kb_hints": "none",
+  "kb_or_automatically_injected_memory_used": false,
+  "source": {
+    "path": "/workspace/shared/dec06review/1209-w28-live/DS20261126-01-P07_v025_模型原图.png",
+    "bytes": 2403122,
+    "sha256": "981a27bb172e444c0331e2ac6be1ce6cb8077babec24557254f872839954cb01",
+    "git_blob": "ab754d0fe7547d6d6022643253dde46824b8b5df",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mime": "image/png"
+  },
+  "read_image_receipt": {
+    "tool": "functions.exec -> tools.view_image",
+    "tool_result": "returned and rendered whole target PNG",
+    "target_open_count": 1,
+    "before_utc": "2026-12-09T05:54:48.650Z",
+    "after_utc": "2026-12-09T05:54:48.893Z"
+  },
+  "references_read": [
+    "P07-acceptance.json",
+    "01-BOFT-v002.png",
+    "02-Weiyang-school.png",
+    "03-Zhouqiao-school.png"
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "observations": {
+        "identity_wardrobe": "未央黑高马尾、金星、琥珀眼，藏蓝翻领与白短领边；周荞灰紫短发、红结、米白V领、格裙上缘。",
+        "verbatim_dialogue": "吃不吃？／你刚才还穷得借针线。／借针线又不花钱，何姐说了，缝扣子免费。",
+        "balloon_order_ownership": "左上→右上→中下；尾尖方向依次为未央、周荞、未央。",
+        "anatomy_action_props": "未央右手捏标10圆硬币，非纸钞，另手扶折叠白衫；周荞未抢钱。",
+        "scene_continuity_composition": "未央左、周荞右；暖橱窗内有缝纫机和无头衣模，仅两人；秋叶/凉暮色不是这格的视觉重点，前景木边截断下肢。"
+      }
+    },
+    {
+      "panel": 2,
+      "observations": {
+        "identity_wardrobe": "同一左右位、发型和两套制服不变。",
+        "verbatim_dialogue": "那这十块是你私房钱？／我妈让我买明天合唱用的白袜子。／那你买红薯？／袜子能明天早上买，红薯再放就凉了。",
+        "balloon_order_ownership": "第一问在最高的右上，左上答句随后，右侧追问再到中下回句；右侧红薯问句无可见尾，其余尾尖可归属。",
+        "anatomy_action_props": "未央继续右手拿同一圆硬币，另一手扶同一折白衫；周荞双臂下放未抢钱，手部有裁切。",
+        "scene_continuity_composition": "暖色裁缝窗连贯，右后补足薯摊车，二人浅笑相对。"
+      }
+    },
+    {
+      "panel": 3,
+      "observations": {
+        "identity_wardrobe": "未央可见金扣与同色裤，周荞格裙和内搭清楚；发型身份保持。",
+        "verbatim_dialogue": "其实我本来可以回到中午，把衬衫换一件，就不用这么费劲了。／你会时间倒流啊？",
+        "balloon_order_ownership": "左上长句先，右泡后；右泡尾尖指向周荞发缘。",
+        "anatomy_action_props": "已购后两人各持一份纸包半薯，右手归属可辨，未多画手；白衫在未央持薯外侧袖旁，而非下垂左臂夹，金瓤可见，热气以右后摊位处较显。",
+        "scene_continuity_composition": "仍为双人、店外旧位置，未画重复动作或时间倒流。"
+      }
+    },
+    {
+      "panel": 4,
+      "observations": {
+        "identity_wardrobe": "藏蓝翻领、浅白领边、金扣、裤装与周荞格裙继续；未见鞋袜、不得据此验证。",
+        "verbatim_dialogue": "不会。我意思是，我中午要是记得检查就好了。／哦／你刚才那线结没再卡住吧？",
+        "balloon_order_ownership": "左上长句→右上哦→右下问句；小泡尾尖朝问泡上缘，未落在周荞头旁；问泡尾尖朝她发际。",
+        "anatomy_action_props": "纸包仍在未央右手，左空掌张开且未接触；周荞右手托半薯，皮仍大片可见；白衫依然留在未央持薯侧。未见多手，周荞外侧左手不在取景内。",
+        "scene_continuity_composition": "两人半身位置稳定，人物向内看，窗和裁缝陈设延续；四格整页无页码。"
+      }
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "十元物是否真是纸钞而非圆形硬币？",
+      "location": "G1/G2 未央抬起的右手",
+      "observation": "两格都是银灰圆片，有双圈边缘，中央为10，背后没有伸出的纸张角或折边。",
+      "result": "FAIL",
+      "severity": "blocking",
+      "reader_impact": "仍读得出十元，但实物与两格明确的纸钞要求不同。"
+    },
+    {
+      "question": "G2 提问、回应、追问及说明是否自然顺读，周荞追问是否有指向？",
+      "location": "G2 四泡",
+      "observation": "右上私房钱→左上白袜子→右侧红薯问句→中部下方答句是合理对话顺序；左右头部上下稍重叠但第一泡顶边最高。右侧『那你买红薯？』为完整椭圆，和周荞发顶有明显缝，没有可见尾尖。",
+      "result": "FAIL",
+      "severity": "blocking",
+      "reader_impact": "靠列位及问答仍可推断说话者，但未达到明确指向；单看泡形不能判归属。"
+    },
+    {
+      "question": "G3/G4 衬衫是否真由不拿红薯的左侧固定？",
+      "location": "G3/G4 未央的外侧与中间",
+      "observation": "G3 纸包由画面左前臂持握，白衫搭在同一外侧袖/肘，另一条袖在身体画面右侧下垂；G4 同一外侧袖通向持薯手，白衫仍在这条臂处，另一袖则通向下方空掌，左上臂与躯干间没有白衫。",
+      "result": "FAIL",
+      "severity": "blocking",
+      "reader_impact": "读到右手持薯，但白衫被放到了持物一侧，不能读成左肩肘夹。"
+    },
+    {
+      "question": "G4 半薯是剥皮还是仅露出金瓤？",
+      "location": "G4 周荞右掌食物",
+      "observation": "正上面是金黄瓤，圆弧外侧和下面有连续大片紫褐外层，类似 G3 的带皮边缘，不只是零星皮屑。",
+      "result": "FAIL",
+      "severity": "blocking",
+      "reader_impact": "读成把带皮半薯递出，不是递已剥皮的半薯。"
+    },
+    {
+      "question": "G4 是左掌等待还是已完成、或冒出第三只手？",
+      "location": "G4 中下方两掌",
+      "observation": "周荞的内侧右袖连到托薯右手；未央画面右侧袖连朝上的空左掌，两手和薯之间存在清晰小距离。未央另外一手拿着纸包；未见多余手臂。",
+      "result": "PASS",
+      "severity": "none",
+      "reader_impact": "能清楚读出尚未交接。"
+    },
+    {
+      "question": "G4 实际先读哦还是问句，且『哦』是否直接指到头旁？",
+      "location": "G4 左上长泡、右上小泡、右下问泡",
+      "observation": "长句从左上开始，『哦』独立位于问句上方，问句在下并靠近周荞头部。『哦』尾尖抵向问泡上缘，未到头旁，归属经同一区成组可推断。",
+      "result": "PASS_ORDER_FAIL_TAIL",
+      "severity": "blocking",
+      "reader_impact": "对话先后清楚，短泡的归属依赖问泡而非自己的尾巴。"
+    },
+    {
+      "question": "G1/G3 是否还有尾巴不能稳落在对应人物头旁？",
+      "location": "G1 第3泡、G3 第二泡",
+      "observation": "G1 第3泡向左下的尾尖落在未央面颊右下的间隙，G3 第二泡尾尖斜向周荞右上发缘，两处未贴到头但有方向，尚能辨识；没有将距离单独判成额外阻断。",
+      "result": "PASS",
+      "severity": "none",
+      "reader_impact": "读者能靠尾尖走向分辨归属。"
+    },
+    {
+      "question": "是否把未央画成运动服、或把周荞格裙画为纯色？",
+      "location": "G1–G4",
+      "observation": "未央为藏蓝翻领、短浅白领边，无遮挡处有金扣及同色裤装；未见拉链或运动条。周荞为灰紫波波头、藏蓝带金扣上衣、红结、米白V领和格裙。",
+      "result": "PASS",
+      "severity": "none",
+      "reader_impact": "两人轮廓、发型与校服可区分；鞋袜均在画外，不据此推断。"
+    },
+    {
+      "question": "是否有多画人物、页码或会打断读序的环境字？",
+      "location": "G1–G4 整页与背景",
+      "observation": "每格只有同两人，橱窗另有裁缝用无头模特，非活人；右侧有车轮/薯堆。无页码或环境牌匾文字，10 是币面。",
+      "result": "PASS",
+      "severity": "none",
+      "reader_impact": "四格顺读，橱窗陈设能够提示场景。"
+    }
+  ],
+  "issues": [
+    {
+      "id": "P07-V025-01",
+      "location": "G1/G2",
+      "severity": "blocking",
+      "description": "两格都是银灰圆片，有双圈边缘，中央为10，背后没有伸出的纸张角或折边。"
+    },
+    {
+      "id": "P07-V025-02",
+      "location": "G2 追问泡、G4 独立『哦』泡",
+      "severity": "blocking",
+      "description": "G2追问没尾；G4『哦』指到问泡，不直接到说话人头旁。G4读序达标。"
+    },
+    {
+      "id": "P07-V025-03",
+      "location": "G3/G4",
+      "severity": "blocking",
+      "description": "G3 纸包由画面左前臂持握，白衫搭在同一外侧袖/肘，另一条袖在身体画面右侧下垂；G4 同一外侧袖通向持薯手，白衫仍在这条臂处，另一袖则通向下方空掌，左上臂与躯干间没有白衫。"
+    },
+    {
+      "id": "P07-V025-04",
+      "location": "G4",
+      "severity": "blocking",
+      "description": "正上面是金黄瓤，圆弧外侧和下面有连续大片紫褐外层，类似 G3 的带皮边缘，不只是零星皮屑。"
+    }
+  ],
+  "outcome": "FAIL"
+}
