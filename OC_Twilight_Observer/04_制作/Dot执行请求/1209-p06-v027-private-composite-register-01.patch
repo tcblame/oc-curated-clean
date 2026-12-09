@@ -1,0 +1,132 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 7fb070e91c86e175e673114b51b4cb6d48cc45a9..bcda921c52bcd31f5377f3b5db5bfa60bf40694c 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -172610,7 +172610,7 @@
+           ]
+         }
+       ],
+-      "next_action": "独立实读已保全，当前不放行；待核私库原图，先按本轮事实正式封账，不重发。",
++      "next_action": "合成候选验真后在原工单冻结首槽，执行新同版独立正式确认。",
+       "budget_id": "DS20261126-05-P06",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/05_洗衣机还剩七分钟/原生调用预算.json",
+       "budget_scope": "image",
+@@ -172635,20 +172635,22 @@
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+         "maximum_total_actual_generation_rounds": 5,
+-        "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209-LOCAL-DARK",
++        "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:COMPOSITE-v027",
+         "presentation_id": "DS20261126-05-P06-PRESENTATION-20261209-LOCAL-DARK",
+-        "opened_at": "2026-12-09T04:28:57.474Z",
+-        "status": "in_progress",
++        "opened_at": "2026-12-09T05:25:24.697Z",
++        "status": "pending_dot_review",
+         "presentation_status": "in_progress",
+-        "start_image_version": "v024",
+-        "start_image_sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
+-        "image_version": "v025",
+-        "image_sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
++        "start_image_version": "v027",
++        "start_image_sha256": "d1f59182701bfba2596ee5c10bf1c5e193a6b7961670df51ba45ae051f4019ff",
++        "image_version": "v027",
++        "image_sha256": "d1f59182701bfba2596ee5c10bf1c5e193a6b7961670df51ba45ae051f4019ff",
+         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_R21局部深鞋重写_完整提示词_未发.txt#git-blob:2272b095284a9527ac1b02999fd2b9e280a18383",
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_弃旧五实图证据.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "remaining_actual_presentation_generations": 5,
+-        "current_round": 2
++        "current_round": 0,
++        "deterministic_composition": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋面局部合成/P06_v027_同工单正式冻结材料_未执行.json",
++        "deterministic_composition_blob": "ee69ccf3bb2c236bc577c03a08cebe3d1ef21752"
+       },
+       "legacy_review_evidence_history": [
+         {
+@@ -172945,6 +172947,28 @@
+           "remaining_actual_presentation_generations": 4,
+           "current_round": 6,
+           "abandoned_at": "2026-12-09T04:13:38Z"
++        },
++        {
++          "work_order_id": "READER-20261206-LAUNDRY-P06",
++          "image_id": "DS20261126-05-P06",
++          "budget_id": "DS20261126-05-P06",
++          "execution_mode": "batch_review_repair",
++          "policy_version": "reader-impact-v1",
++          "maximum_total_actual_generation_rounds": 5,
++          "batch_id": "READER-20261206-LAUNDRY-P06:DS20261126-05-P06:20261209-LOCAL-DARK",
++          "presentation_id": "DS20261126-05-P06-PRESENTATION-20261209-LOCAL-DARK",
++          "opened_at": "2026-12-09T04:28:57.474Z",
++          "status": "in_progress",
++          "presentation_status": "in_progress",
++          "start_image_version": "v024",
++          "start_image_sha256": "b7ac3865ca951a4a36ea42ff5f30f1678510486942d968b6427f8b21275a3fad",
++          "image_version": "v025",
++          "image_sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
++          "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_R21局部深鞋重写_完整提示词_未发.txt#git-blob:2272b095284a9527ac1b02999fd2b9e280a18383",
++          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_弃旧五实图证据.json",
++          "prior_actual_generation_rounds_in_same_presentation": 0,
++          "remaining_actual_presentation_generations": 5,
++          "current_round": 2
+         }
+       ],
+       "presentation_iteration": {
+@@ -173231,24 +173255,18 @@
+       },
+       "reading_approval_git_commit": "60a45e5dcf4db1fd599b79e97997c8da06a4a8c6",
+       "work_order_candidate": {
+-        "version": "v025",
+-        "path": "DS20261126-05-P06_v025_模型原图.png",
+-        "sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
+-        "git_blob": "7e5b8e09ae1f47d2ac9dee0127bd7603c399e04c",
+-        "bytes": 2459326,
++        "version": "v027",
++        "bytes": 2375865,
++        "sha256": "d1f59182701bfba2596ee5c10bf1c5e193a6b7961670df51ba45ae051f4019ff",
++        "git_blob": "6d7d6b0333b26ff5fea2d1414c4506911c1d28ec",
+         "dimensions": [
+           1024,
+           1536
+         ],
++        "path": "DS20261126-05-P06_v027_合成原图.png",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06鞋面局部合成/P06_v027_同工单正式冻结材料_未执行.json",
+         "release_eligible": false,
+-        "review_state": "本版不放行；当前完整判定 fail",
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_真实终态.json",
+-        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_原件验真与私存.json",
+-        "independent_first_rereview": {
+-          "path": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_即时审核绑定.json",
+-          "outcome": "pass",
+-          "formal_count_applied": false
+-        }
++        "review_state": "确定性合成原件待原工单正式冻结与新同版独立确认；冻结前的旁证不计入正式审核。"
+       },
+       "work_order_candidate_history": [
+         {
+@@ -173564,6 +173582,26 @@
+             "outcome": "fail",
+             "formal_count_applied": false
+           }
++        },
++        {
++          "version": "v025",
++          "path": "DS20261126-05-P06_v025_模型原图.png",
++          "sha256": "00fe4c4612afccfac0b31b5ca6e4491ea994620d0ce38567e22deaf206f649e3",
++          "git_blob": "7e5b8e09ae1f47d2ac9dee0127bd7603c399e04c",
++          "bytes": 2459326,
++          "dimensions": [
++            1024,
++            1536
++          ],
++          "release_eligible": false,
++          "review_state": "本版不放行；当前完整判定 fail",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_真实终态.json",
++          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_原件验真与私存.json",
++          "independent_first_rereview": {
++            "path": "OC_Twilight_Observer/04_制作/日志/20261209_P06三处深鞋新表达/洗衣P06_v025_即时审核绑定.json",
++            "outcome": "pass",
++            "formal_count_applied": false
++          }
+         }
+       ]
+     },
