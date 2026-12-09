@@ -1,0 +1,134 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 5bb85aeedb34f0a4f23572ade9a52a5b46ce66f8..372fa9dfb8c1e0c088d28625b3ee84f6ffb8e117 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -152115,6 +152115,106 @@
+               "observation": "远短柄上拱仍在；左支与近柄、后袋沿在交界处合在一起，不能验明远短柄左脚接回同一袋体。原手势与奶白篮保留。"
+             }
+           }
++        },
++        {
++          "image_id": "DS20261126-05-P04",
++          "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:COMPOSITE-v015",
++          "batch_round_id": "READER-20261209-LAUNDRY-P04-R07",
++          "round": 1,
++          "image_version": "v015",
++          "image_sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
++          "opened_image": true,
++          "opened_at": "2026-12-09T06:14:54.448482759Z",
++          "reviewed_at": "2026-12-09T06:14:59.713974704Z",
++          "reviewer": "/root/laundry_p04_r07_v015_formal_one",
++          "actual_reader": "/root/laundry_p04_r07_v015_formal_one",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/laundry_p04_r07_v015_formal_one",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/v015_R07_正式槽1_创建.json",
++          "history_inherited": false,
++          "memory_attached": true,
++          "previous_reviews_visible": null,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": {
++            "G1": "紫短发朋友、橄榄色连帽衫，手握洗衣机门柄；END 与嘀嘀可见，拟声尾朝机器，窗边有毛巾和杯标纸袋。",
++            "G2": "短发朋友蹲在开门洗衣机前，一手拿衣物一手放在浅色篮上；未央马尾、星饰、米色开衫、深裤，站右侧；『好了，换你的。快洗吧。』尾在朋友头顶方向。",
++            "G3": "未央星饰马尾、米色开衫一致，一手触旋钮、一手持瓶，另一只蓝灰篮在前景；『27分钟』明确，另有『快洗』，窗台毛巾杯标袋与G1一致。",
++            "G4": "未央衣着发饰一致，面对朋友，一手临近前景机门一手收在身前；朋友橄榄色帽衫、深裤、浅色鞋，交臂，浅色篮在其脚旁；窗边前景机仍有27分钟，带杯标纸袋不是肩背橙托特。右上朋友句『其实你刚才要是真给我掏出来了，我也不生气。』→左边相连的未央两句『我知道你不生气。』『但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。』→右侧朋友『也是。』。"
++          },
++          "challenge_checks": [
++            {
++              "question": "后短柄左脚是否从后拱独立接回后袋片？",
++              "location": "G4 右下橙托特，近柄上弧右侧与后袋口交界",
++              "observation": "全页可见双拱；局部放大见后拱左侧被近柄遮住，遮挡右下显出一枚黄橙斜端，能和水平袋口线分开，但下端止于紧靠袋口的亮橙横沿一带；未能明确辨认下端是压接到后袋片表面还是一截贴着边沿的短尖。不能确认悬空，也不能确认独立落脚。",
++              "result": "uncertain",
++              "severity": "blocking",
++              "reader_impact": "读者仍能看出橙托特由短发朋友肩背，不会因此误判持袋人或动作；阻断点是工单指定的后短柄左脚物证不能确认独立接回后袋片。",
++              "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION"
++            },
++            {
++              "question": "近柄、后拱上弧、右脚、长带及人物篮机位有无误改？",
++              "location": "全页及G4托特",
++              "observation": "现图近柄完整、后拱上弧与右脚可见、肩长带在位。批准对照仅用于回归定位：RGB 比较仅23像素不同，范围 x970–975/y1231–1237，其余像素一致；无上述误改证据。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "近柄、后拱上弧、右脚及肩长带仍组成同一个橙托特，人物、篮和机位未变，读者不会因修补把它读成换袋或换位。"
++            },
++            {
++              "question": "文字及气泡人物、阅读次序是否明确？",
++              "location": "G1–G4",
++              "observation": "指定字句齐全；G4最高的右上为朋友主句，左边同组两句指未央，右侧小泡指朋友，无遮挡影响阅读。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读者能顺着右上朋友开口、左侧未央连答、右侧朋友附和读完，不必回读猜说话人。"
++            },
++            {
++              "question": "全页人物造型、手势篮与洗衣机动作是否有阻断？",
++              "location": "G1–G4",
++              "observation": "两人造型稳定，开门取衣、选择27分钟、最后对话可连续阅读；浅色篮与蓝灰篮外形颜色明确不同。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读者能从朋友开门取衣接到未央设置27分钟，再接到末格拌嘴；浅色篮与蓝灰篮不会被读成同一篮。"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
++              "location": "G4 右下橙托特，近柄上弧右侧与后袋口交界",
++              "observation": "全页可见双拱；局部放大见后拱左侧被近柄遮住，遮挡右下显出一枚黄橙斜端，能和水平袋口线分开，但下端止于紧靠袋口的亮橙横沿一带；未能明确辨认下端是压接到后袋片表面还是一截贴着边沿的短尖。不能确认悬空，也不能确认独立落脚。",
++              "severity": "blocking",
++              "reader_impact": "读者仍能看出橙托特由短发朋友肩背，不会因此误判持袋人或动作；阻断点是工单指定的后短柄左脚物证不能确认独立接回后袋片。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION"
++          ],
++          "outcome": "uncertain",
++          "focus": "continuity_regression",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/v015_R07_正式槽1_审核绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/v015_R07_正式槽1_raw_evidence.json",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-05-P04",
++              "version": "v015",
++              "bytes": 2341734,
++              "sha256": "7ee53b258224a37ee555106802f321006f99338b8862f9a8012910adac5e0c0f",
++              "git_blob": "a5ba0e3099e575eae0360883baa8f5e1166dafa8"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/v015_R07_正式槽1_raw_evidence.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -418910,6 +419010,22 @@
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/还差一针P08_v023_正式独立审核绑定.json",
+       "resolutions": {},
+       "prompt_problem_key": "balloons:stitch-p08-g3-third"
++    },
++    {
++      "issue_id": "DOT-1209-P04-R07-V015-REAR-HANDLE-CONNECTION",
++      "location": "G4 右下橙托特，近柄上弧右侧与后袋口交界",
++      "observation": "全页可见双拱；局部放大见后拱左侧被近柄遮住，遮挡右下显出一枚黄橙斜端，能和水平袋口线分开，但下端止于紧靠袋口的亮橙横沿一带；未能明确辨认下端是压接到后袋片表面还是一截贴着边沿的短尖。不能确认悬空，也不能确认独立落脚。",
++      "severity": "blocking",
++      "reader_impact": "读者仍能看出橙托特由短发朋友肩背，不会因此误判持袋人或动作；阻断点是工单指定的后短柄左脚物证不能确认独立接回后袋片。",
++      "image_ids": [
++        "DS20261126-05-P04"
++      ],
++      "version": "v015",
++      "policy_version": "reader-impact-v1",
++      "state": "open",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04后短柄单处合成/v015_R07_正式槽1_raw_evidence.json",
++      "resolutions": {},
++      "prompt_problem_key": "physical:p04-rear-handle-left-foot"
+     }
+   ],
+   "handoffs": [
