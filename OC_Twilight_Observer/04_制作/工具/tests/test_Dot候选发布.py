@@ -236,7 +236,7 @@ class DotPublicationTests(unittest.TestCase):
         self.manifest.update(schema_version=1, issues=[])
         self.manifest["images"].append(base)
         tools = Path(__file__).resolve().parents[1]
-        for name in ("漫画生产清单.py", "漫画提示词留档.py"):
+        for name in ("漫画生产清单.py", "漫画提示词留档.py", "DotP06合成门禁.py"):
             self.write(f"{AREA}/工具/{name}", (tools / name).read_bytes())
         files = self.register_gallery()
         self.story["base_image_ids"] = ["BASE"]

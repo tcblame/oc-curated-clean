@@ -18,6 +18,8 @@ import unicodedata
 
 from 漫画提示词留档 import next_day_description, production_actor_allowed, prompt_archive_gate, repo_path, rows_from, text_value
 
+import DotP06合成门禁 as composite
+
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
 FOCUSES = {"identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"}
@@ -496,6 +498,8 @@ def description_change_valid(image, iteration, root, prior=None):
 
 
 def presentation_iteration_errors(image: dict, *, root=ROOT) -> list[str]:
+    if composite.KEY in (image.get("review_batch") or {}):
+        return composite.batch_errors(root, image)
     if requests_pixel_reassessment(image):
         return pixel_reassessment_errors(image)
     iteration = image.get("presentation_iteration")
@@ -1201,7 +1205,9 @@ def recovered_historical_repairs(data, root):
 
 
 def work_order_presentation_transition(image, prior, following, root, opened_at=None):
-    """只识别有真实次日迭代凭据的已停用方案到后继方案；不继承审核积分。"""
+    """只识别有真实凭据的后继方案，不继承审核积分。"""
+    if following and composite.KEY in following:
+        return composite.valid_transition(root, image, prior, following, opened_at)
     if (not prior or not following or prior.get("batch_id") == following.get("batch_id")
             or prior.get("status") != "abandoned" or prior.get("presentation_status") != "abandoned"
             or not prior.get("abandoned_at") or not prior.get("description_source_revision")
@@ -1966,8 +1972,27 @@ def staged_working_originals(data, root, paths, orders):
         materials = source.parent / "制作素材"
         for path in paths:
             target = Path(path)
-            if (not target.is_relative_to(materials) or not target.parent.name.startswith("工作原图_待")
-                    or target.name != f"{iid}_{version}_模型原图.png"):
+            if not target.is_relative_to(materials) or not target.parent.name.startswith("工作原图_待"):
+                continue
+            if composite.KEY in batch and iid == composite.IMAGE and target.name == composite.archive_name(version):
+                try:
+                    proof = composite.read_receipt(root, batch[composite.KEY])
+                    out = proof["output"]
+                    if any(candidate.get(k) != out[k] for k in composite.IDENTITY):
+                        raise ValueError("合成工作图与回执不符")
+                    raw = staged_bytes(path)
+                    if any(out[k] != v for k, v in composite.digest(raw).items()):
+                        raise ValueError("暂存合成原件身份与回执不符")
+                    current = {**image, "version": version, "identity": {"sha256": out["sha256"], "bytes": out["bytes"]}}
+                    stages = work_order_read_stages(order, {i["image_id"]: i for i in data["images"]})
+                    failures = review_errors(current, stages=stages, root=root)
+                    if failures:
+                        raise ValueError("；".join(failures))
+                    owners[path] = iid
+                except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                    errors.append(f"{path}: 合成工作原图归档失败：{exc}")
+                continue
+            if target.name != f"{iid}_{version}_模型原图.png":
                 continue
             evidence = candidate.get("evidence")
             try:

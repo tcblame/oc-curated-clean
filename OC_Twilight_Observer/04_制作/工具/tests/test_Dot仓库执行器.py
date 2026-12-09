@@ -29,7 +29,7 @@ class WorkerTests(unittest.TestCase):
         self.manifest.parent.mkdir(parents=True)
         self.data = {"schema_version": 1, "stories": [], "images": [], "issues": []}
         self.manifest.write_bytes(self.encode(self.data))
-        for name in ("漫画生产清单.py", "漫画提示词留档.py", "GitHub原件读取桥接.py"):
+        for name in ("漫画生产清单.py", "漫画提示词留档.py", "GitHub原件读取桥接.py", "DotP06合成门禁.py"):
             dest = self.root / worker.AREA / "工具" / name
             dest.parent.mkdir(exist_ok=True)
             shutil.copyfile(TOOLS / name, dest)

@@ -14,6 +14,8 @@ from 漫画生产清单 import (READER_IMPACT_POLICY, WorkOrderReadStage, contex
 REVIEW_PHASES = {"immediate", "batch_rereview", "deferred_replacement"}
 
 
+import DotP06合成门禁 as composite
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -171,7 +173,41 @@ def verify_new_reviews(root, before, after, *, private_batch_originals=()):
         wave = current_work_order_wave(after, image) if in_order else {}
         member = wave.get("members", {}).get(iid, {})
         prior = previous.get(iid, {}).get("dot_reviews", [])
+        batch = image.get("review_batch") or {}
         for row in image.get("dot_reviews", [])[len(prior):]:
+            if composite.KEY in batch and row.get("batch_id") == batch.get("batch_id"):
+                composition = composite.read_receipt(root, batch[composite.KEY])
+                proof = composition["output"]
+                require(iid == composite.IMAGE and row.get("opened_image") is True
+                        and (row.get("image_version"), row.get("image_sha256")) == (proof["version"], proof["sha256"])
+                        and row.get("review_phase") != "immediate", "合成确认须为真实同版独立正式全图实读")
+                evidence = record(root, row["evidence"])
+                require(all(k in evidence and evidence[k] == value for k, value in row.items()),
+                        "清单合成实读与绑定凭据不符")
+                raw_path = evidence["raw_evidence"]
+                historical = composition["evidence"].get("prior_reads") or []
+                require(all(row["context_id"] != old.get("context_id")
+                            and old.get("path") not in (row["evidence"], raw_path) for old in historical),
+                        "冻结前的合成审核仅作旁证")
+                raw = record(root, raw_path)
+                raw_target = raw.get("target") or raw.get("input_manifest", {}).get("target") or {}
+                require(raw.get("context_id") == row["context_id"]
+                        and str(raw.get("outcome")).lower() == row["outcome"]
+                        and all(raw_target.get(k) == proof[k] for k in ("sha256", "bytes", "git_blob"))
+                        and (review_time(raw.get("opened_at") or raw.get("utc_before")),
+                             review_time(raw.get("reviewed_at") or raw.get("utc_after")))
+                        == (review_time(row["opened_at"]), review_time(row["reviewed_at"]))
+                        and review_time(row["opened_at"]) is not None and review_time(row["reviewed_at"]) is not None,
+                        "合成正式实读须与原始观察的目标、上下文、裁决及时间相符")
+                inputs = evidence["input_manifest"]
+                target = inputs["target"]
+                require(type(inputs.get("target_opens")) is int and inputs["target_opens"] == 1
+                        and target.get("image_id") == iid and all(target.get(k) == proof[k] for k in composite.IDENTITY),
+                        "合成实读目标与真实原件身份不符")
+                original = (image.get("work_order_candidate") or {}).get("path") or image.get("path")
+                require(file_identity(root, original) == (proof["sha256"], proof["git_blob"], proof["bytes"]),
+                        "合成实读缺少可验证的同版工作原件")
+                continue
             reopening = row.get("review_phase") == "deferred_replacement"
             original = private_batch.get(iid)
             batch_formal = (original is not None and row.get("batch_round_id") == original["round_id"]

@@ -5,6 +5,7 @@ on:
     paths:
       - 'OC_Twilight_Observer/04_制作/Dot执行请求/**'
       - 'OC_Twilight_Observer/04_制作/工具/Dot仓库执行器.py'
+      - 'OC_Twilight_Observer/04_制作/工具/DotP06合成门禁.py'
       - 'OC_Twilight_Observer/04_制作/工具/Dot候选发布.py'
       - 'OC_Twilight_Observer/04_制作/工具/漫画生产清单.py'
       - 'OC_Twilight_Observer/04_制作/工具/漫画提示词留档.py'
@@ -29,6 +30,11 @@ jobs:
         with:
           ref: codex/curated
           fetch-depth: 0
+      - name: Install the pixel verification dependency
+        continue-on-error: true
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/dot-composite" 'Pillow==11.3.0'
+          echo "PYTHONPATH=$RUNNER_TEMP/dot-composite" >> "$GITHUB_ENV"
       - name: Process pending requests
         env:
           GH_TOKEN: ${{ github.token }}
