@@ -1,0 +1,95 @@
+{
+  "task_id": "DS20261126-01",
+  "target_id": "DS20261126-01-P08",
+  "budget_id": "DS20261126-01-P08",
+  "attempt": 19,
+  "target_kind": "base_page",
+  "route": "MODEL_FULL_PAGE",
+  "image_version": "v019",
+  "tool": "OpenAI built-in imagegen",
+  "prompt_use": "repair",
+  "execution": "batch_review_repair",
+  "policy_version": "reader-impact-v1",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/P08_v019_完整提示词_未发.txt",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/P08_v019_完整提示词_未发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W24针线两页回归/P08_v019_完整提示词_未发.txt",
+  "prompt_sha256": "8b0b20f2e6afa4b47b665fe9710be77c58342ceada97d2b5dd95c1751d58d996",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "role": "identity-reference",
+      "purpose": "未央五官、身体比例、星饰、平顺高马尾",
+      "do_not_inherit": "三视图排版、白底、立绘衣装或动作"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "6d9e54f23e9c4a3837bb338c35d2bbed5605bc30",
+      "bytes": 1576468,
+      "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+      "role": "outfit-reference",
+      "purpose": "未央本篇藏蓝金扣翻领、长裤、白袜、黑低帮鞋",
+      "do_not_inherit": "立绘排版、姿势、背景、手持物"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "efbb67cf5b4355f49fe8b46aa559453cfdc0e011",
+      "bytes": 1335887,
+      "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+      "role": "identity-outfit-reference",
+      "purpose": "周荞灰紫短发与校服格裙、鞋袜",
+      "do_not_inherit": "站位、手姿、背景、分格"
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/还差一针P08_v018_正式独立审核绑定.json",
+  "review_batch_id": "DS20261126-01-P08-W08-TAKEOVER-20261209-W23",
+  "batch_round_id": "WEIYANG-20261126-W24",
+  "review_round": 2,
+  "dependencies_repairing": [],
+  "scope_note": "同篇衣装维持，G4原对白和已读清的接与递不改；按W23正式报告实证修改。",
+  "prompt_change": {
+    "input_version": "v018",
+    "input_sha256": "4a3766c2b69f20630903d8f1b79506b8fe2f39175bde66d8d82da0b62ac8e626",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_W08真实终态接管/P08_v018_W23完整提示词_未发.txt",
+    "previous_prompt_sha256": "84f04b0867d8e710a93f63ad097c7ff91542bed1f26f52eb806251b25eff492e",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-W23-P08-v017-FIRST-01",
+        "before": "各有自己的短尾指她；第二泡",
+        "after": "各自让短尾落在未央鬓角边无衣领无肩线的留白；第3气泡整体抬到她头侧且位于第二之后，从未央左脸平行伸入鬓边，而非让尾巴斜下到肩；第二泡",
+        "reason": "第3尾尖停肩胸，离下颌明显远。",
+        "changed_approach": "保持已核对的原对白与动作；采用有明确可辨的新构图和物件边界，不沿用失败图作底图。"
+      },
+      {
+        "issue_id": "DOT-1209-W23-P08-v017-FIRST-02",
+        "before": "周荞两泡的尾尖分别落她左侧头旁",
+        "after": "第1与第3泡在周荞身侧头部以上及脸旁小留白，第三泡短尾从脸同高往耳边伸，挥手放在腰部附近不与尾线相交",
+        "reason": "第3尾尖停挥手指尖，周荞头在左上。",
+        "changed_approach": "保持已核对的原对白与动作；采用有明确可辨的新构图和物件边界，不沿用失败图作底图。"
+      },
+      {
+        "issue_id": "DOT-1209-W23-P08-v017-FIRST-03",
+        "before": "未央两泡分别落右侧头旁",
+        "after": "第2与第4泡在未央较高的发缘旁一列，第四泡尾尖只沿接近水平的短边到她颊旁空白，不延出到肩背",
+        "reason": "第4尾朝未央肩背，没到侧脸。",
+        "changed_approach": "保持已核对的原对白与动作；采用有明确可辨的新构图和物件边界，不沿用失败图作底图。"
+      },
+      {
+        "issue_id": "DOT-1209-W23-P08-v017-FIRST-04",
+        "before": "图2的藏蓝金扣翻领校服和裤装，在所有格保持同一身衣装",
+        "after": "图2的藏蓝金扣翻领校服和裤装，翻领之间露的细白内衬短领大小与P07一致，在所有格保持同一身衣装",
+        "reason": "P07露白内领，P08颈下无白内领，虽同为金扣翻领但层次有变化。",
+        "changed_approach": "保持已核对的原对白与动作；采用有明确可辨的新构图和物件边界，不沿用失败图作底图。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "context_id": "/root/laundry_r18_v022_immediate",
+  "reviewer_identity": "/root/laundry_r18_v022_immediate",
+  "review_id": "READER-20261206-LAUNDRY-P06-R18",
+  "review_phase": "immediate",
+  "fork": "none",
+  "initial_exposure": "独立 fresh fork none；仍自动提供运行上下文及历史摘要，知道其存在但未阅读任何以前审核件、未引用、未复述、未作为证据。只有委派给出的本轮验收目标和三个许可参考用于审查。",
+  "kb_hints": "none",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "verdict": "PASS",
+  "verdict_scope": "四格五类即时审查，授权修复项通过；保留指定不扩修的G3鞋色差异。只是一轮，不代表正式放行。",
+  "target": {
+    "path": "/workspace/shared/dec06review/1209-next-four-live/DS20261126-05-P06_v022_模型原图.png",
+    "bytes": 2449526,
+    "sha256": "4222b7a17fb1c05f99b9ccbb37521b6a669d163e4914cd94fc75c1657782218f",
+    "git_blob": "633b92ed7f11838d37082bdde22bbcc358e7b9a6",
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "tools": {
+    "verification": "exec_command wc -c, sha256sum, git hash-object, file；均与清单一致；cat 仅验收 JSON。",
+    "target_image_tool": "view_image",
+    "target_image_calls": 1,
+    "target_image_returned": true,
+    "target_view_before_utc": "2026-12-09T03:20:23.013Z",
+    "target_tool_return_utc": "2026-12-09T03:20:23.275Z",
+    "all_panels_read_after_utc": "2026-12-09T03:20:28.644Z",
+    "references": [
+      "acceptance.json",
+      "01-BOFT-v002.png",
+      "03-P04-v008.png"
+    ],
+    "reference_view_note": "BOFT 与 P04 均单独 view_image 调用；首次同一批工具转发只显示 BOFT、丢弃 P04 显示，遂在独立工具调用中显示完整 P04；未保存 base64。"
+  },
+  "coordinates": "整页原点左上；坐标是人工估读的像素范围，非工具测量。",
+  "panels": {
+    "G1": {
+      "identity_outfit": "左短灰紫波波头、灰绿偏棕卫衣及橘挎包；右未央金星、黑色高马尾、米白开衫与藏蓝裤，蓝灰篮在膝前；鞋不在格内。",
+      "anatomy_position": "左人物向洗衣机出指，右人物举开放手掌，另一手近篮；手属于各自人物，空间完整。",
+      "exact_text": [
+        "看洗衣机啊。",
+        "万一有人想动你的桶呢。",
+        "快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。"
+      ],
+      "balloons_reading": "顶部先读两个短发朋友的气泡，尾落她头顶两侧；第三尾落右侧未央头缘，顺序、说话人可读。",
+      "continuity_regression": "26:42；窗框沿机器顶部背后；左侧窗前机轮廓含门右端凸起长把；机右木圆凳，背后粉白塑料椅。"
+    },
+    "G2": {
+      "identity_outfit": "两人面部与服装延续G1，发饰仍在未央马尾根；奶白篮归朋友。",
+      "anatomy_position": "内嵌镜头可见从挎袋挑橘，主格朋友弯身，握篮与搁橘分手，橘子与未央裤膝有接触。",
+      "exact_text": [
+        "留着这个。这个最甜。"
+      ],
+      "balloons_reading": "唯一尾尖朝画面左侧短发朋友头旁，不朝右侧未央；内嵌与主格是同一朋友。",
+      "continuity_regression": "袋→手→膝动作和橘子归属明确，衣着、篮子和椅排延续。"
+    },
+    "G3": {
+      "identity_outfit": "周韵黑低马尾、藕粉外套和灰蓝裤；未央金星、高马尾与米白开衫；短发朋友背影同一橘色挎袋和白篮，鞋面偏深，非P04浅灰鞋。",
+      "anatomy_position": "左景门框内短发朋友提篮离去，周韵侧望并把橘瓣送到嘴边；未央双手近膝，托住整橘。",
+      "exact_text": [
+        "你朋友真好。",
+        "还行吧。"
+      ],
+      "balloons_reading": "较高左泡指向周韵，较低右泡指向未央，顺序无分歧。",
+      "continuity_regression": "整橘与周韵橘瓣不混淆。朋友鞋色只记不扩大修复。"
+    },
+    "G4": {
+      "identity_outfit": "同一未央的金星、黑色高马尾、米白开衫、深蓝裤清楚。",
+      "anatomy_position": "未央坐稳并安静望着左侧洗衣机；两手托同一整橘，姿态与近景空间可信。",
+      "exact_text": [],
+      "balloons_reading": "无对白或气泡，右下无额外页码；26:18、快洗属于机器面板。",
+      "continuity_regression": "同侧收近；窗、机顶、显示窗→快洗→圆钮、门右长把、木圆凳、椅排保持同一相对顺序。滚筒蓝白衣料相符。"
+    }
+  },
+  "issues": {
+    "DOT-1207-DS20261126-05-P06-v018-R15-02": {
+      "status": "resolved",
+      "basis": "G1/G4与P04窗前首机有形状与空间共同锚点，不依赖时间数字。P04显示初始27分钟为冷白，当前黄字不单独证明同一台；可见框位、把手与凳椅关系的组合才是判断依据。"
+    },
+    "G3_shoe_color": {
+      "status": "still_present",
+      "blocking_for_authorized_scope": false,
+      "details": "G3背影 x58–97 y1185–1225 两只鞋呈深棕灰，P04 G2 x750–818 y594–665可见鞋面为明显浅灰，差异实存；不扩修。"
+    }
+  },
+  "counterchecks": [
+    {
+      "hypothesis": "G4换成后墙或对面机器，计时只是复用",
+      "evidence": "G1约x143–305/y387–413及G4约x521–739/y902–977均见左排下窗横框直接贴近并从机顶背后过；P04 G3 x8–277/y860–982同样是窗台压在原27分钟机顶后方，非P04 G4后墙独立机。"
+    },
+    {
+      "hypothesis": "是另一台同款，右把或控制面板在换边",
+      "evidence": "G1右门缘 x262–290/y516–593与G4右门缘 x684–721/y1152–1288同为单枚竖向突出把；P04 G1 x216–268/y526–666在同一门缘被握，P04 G4 x565–587/y1301–1377同样可见。G1/G4显示、快洗、圆钮从左到右，与P04 G3顺序吻合。"
+    },
+    {
+      "hypothesis": "G4只是摆了另一台机子的近镜，凳椅关系对不上",
+      "evidence": "G1 x291–383/y443–668和G4 x725–898/y1031–1335都是机右紧邻低木圆凳、其后同排浅色塑椅；P04 G4 x568–659/y1121–1460在窗机右侧保留木圆凳与浅椅顺序。"
+    },
+    {
+      "hypothesis": "修机顺带改变了送橘或对白归属",
+      "evidence": "G2 x594–675/y159–214展示取橘，x743–811/y581–640展示同一朋友搁膝，x559–604/y489–538是另一手握篮；G3 x292–358/y1269–1316与G4 x773–854/y1325–1380整橘可追踪。六句与验收全对。"
+    }
+  ]
+}

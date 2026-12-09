@@ -1,0 +1,43 @@
+{
+  "review_id":"READER-20261206-LAUNDRY-P06-R18",
+  "review_type":"batch_rereview",
+  "stage":"formal_independent",
+  "context_id":"/root/laundry_r18_v022_formal",
+  "fork":"none",
+  "initial_exposure":"收到独立任务清单、目标路径、预期摘要与核验范围；平台自动注入环境/会话上下文，未用作证据、不复述。未主动读取父历史、提示词、其他评审、KB或记忆文件。",
+  "kb_hints":"none",
+  "identity":"DS20261126-05-P06 v022 / 洗衣机还剩七分钟 P06",
+  "opened_utc_before":"2026-12-09T03:21:18.649239517Z",
+  "full_read_completed_utc_after":"2026-12-09T03:21:23.533528653Z",
+  "input_manifest":{
+    "target":"/workspace/shared/dec06review/1209-next-four-live/DS20261126-05-P06_v022_模型原图.png",
+    "bytes":2449526,
+    "sha256":"4222b7a17fb1c05f99b9ccbb37521b6a669d163e4914cd94fc75c1657782218f",
+    "git_blob":"633b92ed7f11838d37082bdde22bbcc358e7b9a6",
+    "references":["/workspace/shared/dec06review/1209-laundry-next/refs/acceptance.json","/workspace/shared/dec06review/1209-laundry-next/refs/01-BOFT-v002.png","/workspace/shared/dec06review/1209-laundry-next/refs/03-P04-v008.png"],
+    "acceptance_task_spec_git_blob_declared":"3c867b81be1e37069249fcff25369bfdd6ca2626"
+  },
+  "tool_receipts":{"identity_and_acceptance":"exec_command cat/stat/sha256sum/git hash-object, exit 0, chunk 8b52b6","target":"view_image 原图实开一次，1024×1536，可见整页；未保存 Base64","references":"BOFT、P04 分别 view_image。初次组合调用 BOFT 为可见输出，P04 项被输出限额丢弃，后续独立重开 P04 并实际可见。","time":"exec_command date -u：目标打开前同工具调用取值，整页读完后下一调用取值"},
+  "review_scope":"full_image",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "coordinate_convention":"每幅原图左上原点，x/y近似像素；P04 与本页均分别从自身原点计",
+  "panels":{
+    "G1":{"identity_outfit":"灰紫波波头、灰橄榄卫衣/深裤的短发朋友；未央黑发高马尾、金星、米白开衫、藏蓝裤，配蓝灰篮。鞋未入格。","anatomy_position":"朋友一手指机，另一手下垂为空；未央举掌、另一手在蓝灰篮边，坐姿朝朋友。","exact_text":["看洗衣机啊。","万一有人想动你的桶呢。","快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。"],"balloons_reading":"约(78,267)与(137,253)分别指朋友头上方/右上；第三尾(392,420)贴未央发侧。自上至下三句顺畅。","continuity_regression":"26:42、快洗、旋钮、右侧竖门把、滚筒衣物；机器在横窗窗台前，木凳与一排塑料椅在机右。"},
+    "G2":{"identity_outfit":"灰紫短发朋友卫衣、橙斜挎袋、奶白篮；未央金星高马尾、米白开衫和深裤。鞋未入格。","anatomy_position":"插格取自己的橙袋中橘；主格朋友一手扶篮、一手把橘放在未央膝上，两人手接触位置可辨。橙袋不属未央。","exact_text":["留着这个。这个最甜。"],"balloons_reading":"单泡尾(820,207)在朋友头的右上侧，非指右侧未央。","continuity_regression":"朋友仍带橙袋和奶白篮，水果实际交接明确。"},
+    "G3":{"identity_outfit":"周韵低马尾、浅藕外套、灰蓝裤与深鞋；未央金星高马尾、米白开衫、藏蓝裤；离门的短发朋友深灰裤、白袜、深色鞋面（对较浅的P04构成鞋色连续性问题，记录但不扩修）。","anatomy_position":"朋友在左门离场，持篮；周韵坐近、把橘瓣送嘴边并看向门；未央双手在膝上围住整橘。","exact_text":["你朋友真好。","还行吧。"],"balloons_reading":"左上周韵尾约(223,939)，右下未央尾约(412,944)；对答顺序清楚。","continuity_regression":"朋友带走自己的橙袋与篮；留下的整橘由未央掌握，和周韵的剥开橘瓣不是同一件；鞋色如上。"},
+    "G4":{"identity_outfit":"未央侧面仍为高马尾、金星、米白开衫和藏蓝裤；鞋裁出画。","anatomy_position":"未央坐稳、朝机器侧目看，双手捧住膝上整橘。机器比G1显著近，门环贴近前景左缘，橘与滚筒同格形成纵深。","exact_text":[],"balloons_reading":"无泡无旁白；26:18、快洗属设备显示。","continuity_regression":"延续G1同一排窗前机器、同方向的窗框/机顶，右拉门把、同机衣物、右木凳与后右塑料椅。"}
+  },
+  "counterfactual_checks":[
+    {"challenge":"是不是只换了倒计时，换成一台视觉相似的机？","evidence":"G1显示和控制区约(205,437)/(249,437)/(286,436)，G4约(584,1006)/(663,1008)/(716,1009)：显示、快洗、凸旋钮同序。G1门把(277,555)与G4(700,1225)都在门环右缘，门内蓝灰衣物与机右凳椅组合共同延续。计时26:42→26:18只是附加证据。"},
+    {"challenge":"横窗是否只是背景侧边，机器并未处于P04启动的窗下？","evidence":"G4窗下沿(520,904)→(749,966)贴着同斜率的机顶边，且横窗向机右后继续到(836,997)；不是机器隔过道对面。G1横窗在机顶后，约(140,390)至(300,402)。P04启动特写(25,874)→(274,843)窗台直接在机器后，远景同机在左窗下(486,1151)，木凳及塑料椅在右。色温、裁切和格内透视角略不同，不构成位置反证。"},
+    {"challenge":"凸条是不是机器侧面、凳椅是否跑到左边？","evidence":"G4(699,1223)凸条与滚筒右侧门框相接、有独立阴影和上下固定端；P04开门前(244,567)由朋友握的是相同侧的竖把，末格(580,1330)亦同侧。G1圆木凳(322,565)、椅约(344,470)；G4圆木凳(780,1236)、椅约(796,1100)，均在机器右。"},
+    {"challenge":"G4是否把同一机位换成反向镜头，或并非真正近景？","evidence":"G1及G4都看见正面和略向右收束的机顶与窗序，并保持机左、人右、木凳/椅右。G1滚筒门可见外环约宽135像素，G4约宽195–205像素且在格左裁切；不是原尺寸抄倒计时。仅能验证叙事机轴一致，不能测实际摄影机坐标。"},
+    {"challenge":"短发朋友鞋是否只是误认成周韵的鞋？","evidence":"G3门框内背影脚约(79,1212)为短发朋友，鞋面深灰近黑；此处不是前景周韵脚(61,1487)。P04短发朋友脚约(849,1485)与蹲姿脚(777,628)均可辨浅灰帆布鞋；阴影可加深，但本图同一处白袜和暖光环境中仍明确读成深鞋。"}
+  ],
+  "issue_evidence_ids":{"DOT-1207-DS20261126-05-P06-v018-R15-02":{"status":"resolved","scope":"G1/G4同一台P04原启动的窗前机器、同轴近景","reason":"横窗直接在机后、控制布局、实际门把与机右凳椅共同成立，G4拉近；不是单靠时间。仍有鞋色另项，不混入该机器问题。"}},
+  "categories":{"identity_outfit":"FAIL：G3短发朋友鞋色连续性，按要求仅记录；其余可见身份服装通过。","anatomy_position":"PASS","exact_text":"PASS，六句原字与标点完整","balloons_reading":"PASS","continuity_regression":"机器/机轴/近景 PASS；衣装连续性另见已记录的G3鞋色。"},
+  "authorized_repair_scope_result":"PASS",
+  "decision":"FAIL",
+  "decision_reason":"全图正式审查保留可见客观服装失配，不把它写成全图无瑕。授权的机位/同机修复已通过；单独记录鞋色，不授权改鞋、不扩大修改范围。"
+}

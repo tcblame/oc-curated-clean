@@ -1,0 +1,133 @@
+{
+  "context_id": "/root/book_r44_v021_formal",
+  "fork": "none",
+  "fork_turns": "none",
+  "role": "独立正式全图复审子 Agent",
+  "review_stage": "batch_rereview",
+  "work_order": "READER-20261201-SEVEN-R44",
+  "image_id": "DS20261126-06-P08",
+  "version": "v021",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "kb_hints": "none",
+  "initial_exposure": "fork none；初始任务消息给了目标标识、锚点、验收重点和待复测问题 ID；运行环境自动注入上下文不采用、不复述；未主动打开历史、旧/即时报告、生成提示词、KB或记忆文件。",
+  "source": {
+    "path": "/workspace/shared/dec06review/1209-next-four-live/DS20261126-06-P08_v021_模型原图.png",
+    "bytes": 2468123,
+    "sha256": "c2858026d13c6bee7b7d648b3e7f939be0c6cba388953c02ba7ed7215061b593",
+    "git_blob": "98445e4b625872e47b37ed7ec9c108721df381cc",
+    "format": "PNG RGB 1024×1536"
+  },
+  "references": {
+    "folder": "/workspace/shared/dec06review/1209-sev-after-r41/book-refs",
+    "files": [
+      "acceptance.json",
+      "01-BOFT-v002.png",
+      "02-P07-v007.png",
+      "03-P02-v011.png"
+    ],
+    "roles": "验收文本、身份三视图、前页衣装/食堂/书、早期借书卡与黑洞版心"
+  },
+  "image_read_receipt": {
+    "tool": "functions.exec → tools.view_image",
+    "target_actual_open_count": 1,
+    "opened_after_utc": "2026-12-09T03:20:47.985153652Z",
+    "completed_full_five_category_read_utc": "2026-12-09T03:20:54.736465935Z",
+    "return_evidence": "工具显示成功、0.5 s，返回整张1024×1536四格图；不存Base64。stat/sha256sum/git hash-object/file 成功。参考用独立工具调用显示；初次多图输出截断的两张参考另各单独显示。"
+  },
+  "coordinate_system": "原图左上 (0,0)，像素坐标为视觉估计",
+  "verdict": "FAIL",
+  "summary": "G3 缺验收要求的独立手写小勾；卡角、六句和G1第三泡尾可确认。G2画的是手指触糖，不能证明糖在嘴里转半圈；G1未央目视与朝向不明显形成同朋友互相对看的双人侧拍，但不据此另判。",
+  "panel_audits": [
+    {
+      "panel": "G1",
+      "identity_outfit": "未央金星高马尾、金瞳米白开衫、红领结白衬衫深裙、米白肩包；短发朋友灰紫波波头藏蓝针织，鞋袜裁出。",
+      "anatomy_position": "短发朋友皱眉仰看，手臂抱书；未央侧面叼糖，画面内未见她接书。未央视线朝画面右，不与友人直接对视。",
+      "exact_text": [
+        "你上回课间看书的时候自己嘟囔了一句，说黑洞那章挺好看。我听见了。",
+        "我嘟囔了？",
+        "你嘟囔了。"
+      ],
+      "balloons_reading": "从上而下1、2、3。第1尾指未央髻侧，第2尾指短发友头顶附近；第3尾明确落在未央耳上方发区。",
+      "continuity_regression": "食堂背景沿前页，短发友独抱同深蓝硬壳书《大众天文学》，未央肩包和糖延续。"
+    },
+    {
+      "panel": "G2",
+      "identity_outfit": "短发朋友灰紫发藏蓝开衫、灰裙黑背包；未央金星高马尾、米白开衫深裙米白包；鞋袜裁出。",
+      "anatomy_position": "朋友回头，手压着书，书底沿清晰入黑包；未央在其后，手指触及靠近嘴边的糖 x826–869,y345–385，无法确认在口内转半圈，也不凭单帧认定旋转。",
+      "exact_text": [
+        "我什么时候嘟囔的……"
+      ],
+      "balloons_reading": "单泡尾朝短发友头顶，清楚。",
+      "continuity_regression": "与G1同食堂、同蓝书、黑包与米白包各归原人。"
+    },
+    {
+      "panel": "G3",
+      "identity_outfit": "只有米白针织袖口，正合验收回想里未央扶书；不以袖口判脸发。",
+      "anatomy_position": "拇指及掌从左下扶打开的书，卡与纸页分层。",
+      "exact_text": [
+        "黑洞",
+        "2019.06.12",
+        "好看。"
+      ],
+      "balloons_reading": "无泡；「好看。」仅一次，字随纸面倾斜。",
+      "continuity_regression": "黑洞标题、星盘图与排版、蓝封边、同日期章和蓝格卡面均对应P02；暖边有木构件直边及右边框轮廓，不只是散景；卡右下实体折角明确，邻页平顺。字下只有一条斜线，标题下为一根长细线，未见独立小勾，FAIL。"
+    },
+    {
+      "panel": "G4",
+      "identity_outfit": "两人衣色发型包型不跳；裙摆和膝附近可见，鞋袜不完整。",
+      "anatomy_position": "朋友已拉好包回头，未央叼糖前倾跟上，手里没有书。",
+      "exact_text": [
+        "你快点，红烧肉快没了。",
+        "来了来了。"
+      ],
+      "balloons_reading": "左泡更高先读，尾指短发友，右泡随后指未央头侧。",
+      "continuity_regression": "同窗口菜单、排队护栏与队列回接G2；朋友包顶部闭合，未见外露书。"
+    }
+  ],
+  "active_falsification": [
+    {
+      "hypothesis": "G1第三尾悬空或把细棒当泡尾",
+      "region": "尾 x319–373,y297–325；糖棒 x475–498,y354–373",
+      "finding": "白尾的连续轮廓进入未央耳上发区；细棒从唇向右下、两者不交叠。"
+    },
+    {
+      "hypothesis": "G3三角折角属于书页",
+      "region": "x203–249,y1245–1301",
+      "finding": "三角沿卡右斜边和卡下斜边闭合，有卡层投影；右下书页边另在 x404–500,y1375–1414，平整不折。"
+    },
+    {
+      "hypothesis": "G3存在独立小勾，只是标题下或边注附近误读",
+      "region": "标题下 x112–389,y899–943；边注 x367–475,y1288–1356",
+      "finding": "标题下是单根长细线；边注旁见末尾句点、字自身收笔和一根连续下划线，没有可与字或线分离的独立小勾。"
+    },
+    {
+      "hypothesis": "食堂段书交到未央手上",
+      "region": "G1 x120–229,y500–638；G2 x539–637,y421–564；G4 x530–675,y1150–1322",
+      "finding": "前两格握书与入包都由藏蓝袖和短发者完成；G4她自己的黑包闭合，未央仍空手。G3米白袖是另有暖廊背景的回想。"
+    },
+    {
+      "hypothesis": "暖色只是餐厅漫反射，没做空间切换",
+      "region": "G3 x455–505,y776–1028；对照G2/G4上部窗口",
+      "finding": "G3最右有笔直木色窄立边、内外框线，与两格食堂金属分隔窗形状不同；没有图书室牌，单像素不能证明具名地点，仅确认有门边式暖色场景提示。"
+    }
+  ],
+  "issue_rechecks": {
+    "DOT-1209-DS20261126-06-P08-v019-G1-TAIL3": {
+      "status": "resolved",
+      "current_image_evidence": "白尾终点在未央耳上深发内，约 (372,297)，和唇边糖棒相离。"
+    }
+  },
+  "blocking_findings": [
+    {
+      "panel": "G3",
+      "category": "continuity_regression",
+      "finding": "验收任务明确要求歪铅笔线、小勾、极小「好看。」；图中可检见字及线，无独立小勾。"
+    }
+  ],
+  "not_verified": [
+    "G2糖在口中转半圈，画面只直接证实手到嘴边触糖",
+    "鞋袜及完整包带左右在所有格并非完整入画，不能逐项确认"
+  ]
+}
