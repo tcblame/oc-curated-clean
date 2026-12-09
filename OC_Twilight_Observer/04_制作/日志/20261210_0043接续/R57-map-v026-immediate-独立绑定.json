@@ -1,0 +1,205 @@
+{
+  "image_id": "DS20261126-10-P04",
+  "batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
+  "batch_round_id": "READER-20261201-SEVEN-R57",
+  "round": 3,
+  "image_version": "v026",
+  "image_sha256": "58adb8d52bb48ffc73190fbb7943a9fbc49cbefd462e454c5f3b45a70361f665",
+  "opened_image": true,
+  "opened_at": "2026-12-09T17:06:53.931Z",
+  "reviewed_at": "2026-12-09T17:06:54.359Z",
+  "reviewer": "/root/hour_r57_map_v026",
+  "actual_reader": "/root/hour_r57_map_v026",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/hour_r57_map_v026",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-immediate-创建回执.json",
+  "history_inherited": true,
+  "memory_attached": null,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "observation": "G1 未央一手明确向上指，同伴握车，长辈持菜篮；手、轮着地可读。"
+    },
+    {
+      "panel": 2,
+      "observation": "G2 长辈手向左指出路线，同伴双手扶车，未央回头；车轮接地可见。"
+    },
+    {
+      "panel": 3,
+      "observation": "G3 同伴双手平握车把，绿衣女性伸掌迎接，门槛与车行方向可读。"
+    },
+    {
+      "panel": 4,
+      "observation": "G4 同伴可见右手握把，绿衣女性向门内作邀请手势；右下车轮部分出框，未将遮挡当缺肢。"
+    },
+    {
+      "spec_alignment": "按当前TaskSpec校准：G3三句、G4两句位置正确",
+      "supplement": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-immediate-spec-clarification.json",
+      "not_a_new_read": true
+    }
+  ],
+  "challenge_checks": [
+    {
+      "check_key": "g1_stair_count",
+      "question": "逐项判断 g1_stair_count 处是否有能推翻验收的画面证据？",
+      "location": "G1 x≈195–506, y≈340–623; 阶鼻由低至高 y≈587,555,523,491,461,431,402,373,345",
+      "observation": "九条各带独立立面的阶鼻；最低阶鼻下灰竖面伸至 y≈620，接巷地。y≈316 平台边未计；墙脚/地面接缝也未计。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "排除平台仍至少九级，不能与八级原梯相认。",
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-05"
+    },
+    {
+      "check_key": "g2_stair_count",
+      "question": "逐项判断 g2_stair_count 处是否有能推翻验收的画面证据？",
+      "location": "G2 x≈709–1016, y≈341–623; 阶鼻由低至高 y≈587,555,523,491,461,431,402,373,345",
+      "observation": "单独沿右格台阶剖面目数九条对应立面；最低阶鼻下灰竖面在 x≈730,y≈607，底边接平巷。未计 y≈316 平台沿与墙脚接缝。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "G2独立数到九级，不能用G1代数。",
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-06"
+    },
+    {
+      "check_key": "g1_tails",
+      "question": "逐项判断 g1_tails 处是否有能推翻验收的画面证据？",
+      "location": "G1 两条头侧泡尾",
+      "observation": "G1「小姑娘，你们从哪儿搬过来的？」长辈，「上面那条街。」未央抬手指向上方，两尾方向清楚。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "画面物证支持此处读法。",
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-11"
+    },
+    {
+      "check_key": "g2_tails",
+      "question": "逐项判断 g2_tails 处是否有能推翻验收的画面证据？",
+      "location": "x≈615–825 y≈119–224",
+      "observation": "中泡外缘为完整椭圆轮廓，无明确接向说话人的短尾；只能靠长辈指路动作和语义推断。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "第二句角色归属未由实际泡尾确认",
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-12"
+    },
+    {
+      "check_key": "g3_tails",
+      "question": "逐项判断 g3_tails 处是否有能推翻验收的画面证据？",
+      "location": "G3 第三个泡尖",
+      "observation": "问句尾向姐姐，答句尾向朋友；第三泡的尖尾向上落在姐姐绿衣躯干部位，并非落在头部。由几何方向和上下文可明确归给姐姐，未见归错或明显串读；若另有明确的必须落头短尾要求，这是尾端形式问题而非归属问题，不单独判阻断。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "第三尾不贴头，但归属清楚，不是错格。",
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-13"
+    },
+    {
+      "check_key": "g4_order",
+      "question": "逐项判断 g4_order 处是否有能推翻验收的画面证据？",
+      "location": "G4 左、右泡上沿",
+      "observation": "两尾分别朝对应头部；右泡顶较左泡高约 44 像素，并且更大，可能让循高度或先扫右侧的人先看到邀请。横向左到右及应答语义支持左先右后。不把这一潜在抢读风险写成已经倒序、角色错归或单独阻断。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "右泡过高可能抢读，未断言实际倒序。",
+      "issue_id": "DOT-1209-R56-MAP-V025-FORMAL-07"
+    },
+    {
+      "check_key": "three_boxes",
+      "question": "逐项判断 three_boxes 处是否有能推翻验收的画面证据？",
+      "location": "G1 x≈60–212 y≈586–658；G2 x≈575–724 y≈586–658；G3 x≈193–374 y≈1288–1387；G4 x≈764–963 y≈1312–1411",
+      "observation": "各格后大箱及前并排两个有独立边缘和胶带的小箱，彼此不合成两箱。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "画面物证支持此处读法。",
+      "issue_id": "DOT-1209-R56-MAP-V025-FORMAL-09"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-05",
+      "location": "G1 x≈195–506, y≈340–623; 阶鼻由低至高 y≈587,555,523,491,461,431,402,373,345",
+      "observation": "九条各带独立立面的阶鼻；最低阶鼻下灰竖面伸至 y≈620，接巷地。y≈316 平台边未计；墙脚/地面接缝也未计。",
+      "severity": "blocking",
+      "reader_impact": "排除平台仍至少九级，不能与八级原梯相认。"
+    },
+    {
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-06",
+      "location": "G2 x≈709–1016, y≈341–623; 阶鼻由低至高 y≈587,555,523,491,461,431,402,373,345",
+      "observation": "单独沿右格台阶剖面目数九条对应立面；最低阶鼻下灰竖面在 x≈730,y≈607，底边接平巷。未计 y≈316 平台沿与墙脚接缝。",
+      "severity": "blocking",
+      "reader_impact": "G2独立数到九级，不能用G1代数。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1209-R56-MAP-V024-READ-05",
+    "DOT-1209-R56-MAP-V024-READ-06",
+    "DOT-1209-R56-MAP-V024-READ-12",
+    "DOT-1209-R56-MAP-V024-READ-13",
+    "DOT-1209-R56-MAP-V025-FORMAL-07"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-immediate-独立绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-immediate-raw.json",
+  "review_phase": "immediate",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-10-P04",
+      "version": "v026",
+      "bytes": 2709943,
+      "sha256": "58adb8d52bb48ffc73190fbb7943a9fbc49cbefd462e454c5f3b45a70361f665",
+      "git_blob": "72c68e88ec1120044db4f8abf89ca57915046aff"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-immediate-raw.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1209-R56-MAP-V024-READ-05": {
+      "result": "still_present",
+      "location": "G1 x≈195–506, y≈340–623; 阶鼻由低至高 y≈587,555,523,491,461,431,402,373,345",
+      "observation": "九条各带独立立面的阶鼻；最低阶鼻下灰竖面伸至 y≈620，接巷地。y≈316 平台边未计；墙脚/地面接缝也未计。"
+    },
+    "DOT-1209-R56-MAP-V024-READ-06": {
+      "result": "still_present",
+      "location": "G2 x≈709–1016, y≈341–623; 阶鼻由低至高 y≈587,555,523,491,461,431,402,373,345",
+      "observation": "单独沿右格台阶剖面目数九条对应立面；最低阶鼻下灰竖面在 x≈730,y≈607，底边接平巷。未计 y≈316 平台沿与墙脚接缝。"
+    },
+    "DOT-1209-R56-MAP-V024-READ-11": {
+      "result": "resolved",
+      "location": "G1 两条头侧泡尾",
+      "observation": "G1「小姑娘，你们从哪儿搬过来的？」长辈，「上面那条街。」未央抬手指向上方，两尾方向清楚。"
+    },
+    "DOT-1209-R56-MAP-V024-READ-12": {
+      "result": "uncertain",
+      "location": "x≈615–825 y≈119–224",
+      "observation": "中泡外缘为完整椭圆轮廓，无明确接向说话人的短尾；只能靠长辈指路动作和语义推断。"
+    },
+    "DOT-1209-R56-MAP-V024-READ-13": {
+      "result": "still_present",
+      "location": "G3 第三个泡尖",
+      "observation": "问句尾向姐姐，答句尾向朋友；第三泡的尖尾向上落在姐姐绿衣躯干部位，并非落在头部。由几何方向和上下文可明确归给姐姐，未见归错或明显串读；若另有明确的必须落头短尾要求，这是尾端形式问题而非归属问题，不单独判阻断。"
+    },
+    "DOT-1209-R56-MAP-V025-FORMAL-07": {
+      "result": "uncertain",
+      "location": "G4 左、右泡上沿",
+      "observation": "两尾分别朝对应头部；右泡顶较左泡高约 44 像素，并且更大，可能让循高度或先扫右侧的人先看到邀请。横向左到右及应答语义支持左先右后。不把这一潜在抢读风险写成已经倒序、角色错归或单独阻断。"
+    },
+    "DOT-1209-R56-MAP-V025-FORMAL-09": {
+      "result": "resolved",
+      "location": "G1 x≈60–212 y≈586–658；G2 x≈575–724 y≈586–658；G3 x≈193–374 y≈1288–1387；G4 x≈764–963 y≈1312–1411",
+      "observation": "各格后大箱及前并排两个有独立边缘和胶带的小箱，彼此不合成两箱。"
+    }
+  },
+  "release_eligible": false,
+  "spec_clarification_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-immediate-spec-clarification.json"
+}
