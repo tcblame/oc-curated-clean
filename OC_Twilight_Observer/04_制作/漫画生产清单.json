@@ -6539,7 +6539,8 @@
               }
             },
             "source_prior_closed_round": "WEIYANG-20261126-W31",
-            "policy_version": "reader-impact-v1"
+            "policy_version": "reader-impact-v1",
+            "closed_at": "2026-12-09T09:52:38.629Z"
           }
         ],
         "incremental_work_orders": [
@@ -39043,6 +39044,186 @@
               "observation": "原始实读指出上方两泡尾皆近各自头旁；下方两泡尾不合是另项，且首问读序仍未过。"
             }
           }
+        },
+        {
+          "image_id": "DS20261126-01-P07",
+          "batch_id": "DS20261126-01-P07-20261209-W28-COUNTER",
+          "batch_round_id": "WEIYANG-20261126-W32",
+          "round": 6,
+          "image_version": "v029",
+          "image_sha256": "2dab9b014419acd13452d7f7bec88c02d780ce7aee4cc1d8d16dc4b9116b0b0a",
+          "opened_image": true,
+          "opened_at": "2026-12-09T09:48:21Z",
+          "reviewed_at": "2026-12-09T09:48:27Z",
+          "reviewer": "/root/w32_p07_v029_formal",
+          "actual_reader": "/root/w32_p07_v029_formal",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/w32_p07_v029_formal",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_正式独立创建凭据.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": true,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "policy_version": "reader-impact-v1",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "anatomy_position",
+            "balloons_reading",
+            "continuity_regression",
+            "exact_text",
+            "identity_outfit"
+          ],
+          "observations": [
+            {
+              "panel": 1,
+              "identity_style": "左方黑发高马尾、星饰、深蓝金扣外套，右方紫色短发、红蝴蝶结与格裙，暖窗冷深衣色一致。",
+              "action_props": "未央右手捏钞，左腋夹白衫；白衫底端旁可见指节绕托。画中钞样可辨，但面值看不清。周荞未伸手抢。",
+              "dialogue": "三句文字逐项对上；第一第二泡尾在对应头部附近，第三泡尖在未央肩领区域。"
+            },
+            {
+              "panel": 2,
+              "identity_style": "仍未央左、周荞右，星饰与短发等特征连贯。",
+              "action_props": "钞票仍是未央右手，左腋白衫边可见；取景较紧，周荞的手不入画。",
+              "dialogue": "四句文字逐项对上，纵序正确；四泡都有尖尾，下二泡分别右指周荞下颌/发梢邻近、左指未央胸前外沿而非头部。"
+            },
+            {
+              "panel": 3,
+              "identity_style": "人位、发饰、校服与窗内缝纫机连贯。",
+              "action_props": "两人分别用右手持纸套半薯，未央用左臂夹并托白衫，周荞左手自然下垂；两半薯及汽清楚。",
+              "dialogue": "两句对上，上左后右，尾尖分别到两人头部附近。"
+            },
+            {
+              "panel": 4,
+              "identity_style": "两人发型服色和左右站位不变，仍在同一暖色木窗前。",
+              "action_props": "未央右手仍握原纸套，左手掌朝上为空，周荞从自己右边伸手托金黄半薯，有可见等待间隙，周荞左手外垂；白衫却出现在未央画左的持薯右臂一侧。",
+              "dialogue": "三句逐项对上；「哦」在右侧末问上面，但小泡仅由白色短颈接到末问气泡，未见独立近脸尾；末问另有朝周荞的尾。"
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "G4「哦」是否先于末问且各有独立近脸尾？",
+              "location": "G4右上两个气泡",
+              "observation": "「哦」明显较高，符合先读；小泡下方仅有与末问相连的短白颈，只有末问拥有朝周荞头侧的自由尖尾。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "读序改善不等于单独停顿和两条独立近脸尾成立。",
+              "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS"
+            },
+            {
+              "question": "四格白衫是否始终夹在未央左腋？",
+              "location": "G1–G4未央躯干两侧",
+              "observation": "前三格白衫在待接左掌应在的画面右侧；G4白衫换到画左，紧挨从画左肩下来的持纸套右臂，伸空掌的左臂旁无白衫。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "交接时白衫无过程换腋，破坏左臂夹白衫并空掌的指定动作。",
+              "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND"
+            },
+            {
+              "question": "G2是否按规定问答顺序？",
+              "location": "G2第三、第四泡",
+              "observation": "原报告实见纵序一至四明确；第四泡尾仍指衣肩是另项，不将其算作读序问题。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "高低错序已纠正。",
+              "issue_id": "DOT-1209-W31-P07-V028-G2-ORDER"
+            },
+            {
+              "question": "G2是否按四个问答顺序且下两泡都有真实指向？",
+              "location": "G2第三、第四泡",
+              "observation": "纵序一至四明确，第三泡有朝周荞下颌邻近的右尖尾，第四泡虽有真尾，却止在画左未央外套胸肩边，明显低于头。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "可猜到应答人但第四泡的尾未满足近头明确归属。",
+              "issue_id": "DOT-1209-W31-P07-V028-G2-LOWER-TAILS"
+            },
+            {
+              "question": "对话文字及身份在画内是否连续，G1第三尾是否达标？",
+              "location": "G1–G4全图，并查G1左下泡",
+              "observation": "12句逐项相符，星饰马尾/短紫发及校服不漂移；G1第三泡的向上尖尾止于深蓝肩领，离下颌仍有可见距离。",
+              "result": "fail",
+              "severity": "blocking",
+              "reader_impact": "身份及文字本身成立，G1第三泡的近头门槛未过。",
+              "issue_id": "DOT-1209-W32-P07-V029-G1-THIRD-TAIL"
+            }
+          ],
+          "issues": [
+            {
+              "issue_id": "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
+              "location": "G4右上两个气泡",
+              "observation": "「哦」明显较高，符合先读；小泡下方仅有与末问相连的短白颈，只有末问拥有朝周荞头侧的自由尖尾。",
+              "severity": "blocking",
+              "reader_impact": "读序改善不等于单独停顿和两条独立近脸尾成立。"
+            },
+            {
+              "issue_id": "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
+              "location": "G1–G4未央躯干两侧",
+              "observation": "前三格白衫在待接左掌应在的画面右侧；G4白衫换到画左，紧挨从画左肩下来的持纸套右臂，伸空掌的左臂旁无白衫。",
+              "severity": "blocking",
+              "reader_impact": "交接时白衫无过程换腋，破坏左臂夹白衫并空掌的指定动作。"
+            },
+            {
+              "issue_id": "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
+              "location": "G2第三、第四泡",
+              "observation": "纵序一至四明确，第三泡有朝周荞下颌邻近的右尖尾，第四泡虽有真尾，却止在画左未央外套胸肩边，明显低于头。",
+              "severity": "blocking",
+              "reader_impact": "可猜到应答人但第四泡的尾未满足近头明确归属。"
+            },
+            {
+              "issue_id": "DOT-1209-W32-P07-V029-G1-THIRD-TAIL",
+              "location": "G1–G4全图，并查G1左下泡",
+              "observation": "12句逐项相符，星饰马尾/短紫发及校服不漂移；G1第三泡的向上尖尾止于深蓝肩领，离下颌仍有可见距离。",
+              "severity": "blocking",
+              "reader_impact": "身份及文字本身成立，G1第三泡的近头门槛未过。"
+            }
+          ],
+          "issue_ids": [
+            "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
+            "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
+            "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
+            "DOT-1209-W32-P07-V029-G1-THIRD-TAIL"
+          ],
+          "outcome": "fail",
+          "focus": "continuity_regression",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_正式独立审核绑定.json",
+          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_W32-P07-v029-formal-raw.json",
+          "review_phase": "batch_rereview",
+          "input_manifest": {
+            "target": {
+              "image_id": "DS20261126-01-P07",
+              "version": "v029",
+              "bytes": 2322964,
+              "sha256": "2dab9b014419acd13452d7f7bec88c02d780ce7aee4cc1d8d16dc4b9116b0b0a",
+              "git_blob": "feec37832a2b6bce4afa868135a311184e84adca"
+            },
+            "target_opens": 1,
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_W32-P07-v029-formal-raw.json",
+            "reader_reported_identifier": "/root/w32_p07_v029_formal"
+          },
+          "prompt_issue_results": {
+            "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS": {
+              "result": "still_present",
+              "location": "G4右上两个气泡",
+              "observation": "「哦」明显较高，符合先读；小泡下方仅有与末问相连的短白颈，只有末问拥有朝周荞头侧的自由尖尾。"
+            },
+            "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND": {
+              "result": "still_present",
+              "location": "G1–G4未央躯干两侧",
+              "observation": "前三格白衫在待接左掌应在的画面右侧；G4白衫换到画左，紧挨从画左肩下来的持纸套右臂，伸空掌的左臂旁无白衫。"
+            },
+            "DOT-1209-W31-P07-V028-G2-ORDER": {
+              "result": "resolved",
+              "location": "G2第三、第四泡",
+              "observation": "原报告实见纵序一至四明确；第四泡尾仍指衣肩是另项，不将其算作读序问题。"
+            },
+            "DOT-1209-W31-P07-V028-G2-LOWER-TAILS": {
+              "result": "still_present",
+              "location": "G2第三、第四泡",
+              "observation": "纵序一至四明确，第三泡有朝周荞下颌邻近的右尖尾，第四泡虽有真尾，却止在画左未央外套胸肩边，明显低于头。"
+            }
+          }
         }
       ],
       "dot_repairs": [
@@ -39647,9 +39828,35 @@
             "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
             "DOT-1209-W29-P07-v026-FORMAL-G2-B1"
           ]
+        },
+        {
+          "batch_id": "DS20261126-01-P07-20261209-W28-COUNTER",
+          "batch_round_id": "WEIYANG-20261126-W32",
+          "round": 5,
+          "image_id": "DS20261126-01-P07",
+          "action": "repaired",
+          "target": "image",
+          "input_version": "v028",
+          "input_sha256": "acc094dd7805f665d8cdccb16429d680d6d43f3af79521b1c2f9cbf1e7a1fc78",
+          "output_version": "v029",
+          "output_sha256": "2dab9b014419acd13452d7f7bec88c02d780ce7aee4cc1d8d16dc4b9116b0b0a",
+          "started_at": "2026-12-09T09:45:30.794Z",
+          "completed_at": "2026-12-09T09:46:39.644Z",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_正式独立审核绑定.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_实际返修处理回执.json",
+          "tool": "OpenAI built-in imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_真实终态.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/针线P07_v029_中轴纵序_拟发.txt",
+          "budget_id": "DS20261126-01-P07",
+          "addressed_issue_ids": [
+            "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
+            "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
+            "DOT-1209-W31-P07-V028-G2-ORDER",
+            "DOT-1209-W31-P07-V028-G2-LOWER-TAILS"
+          ]
         }
       ],
-      "next_action": "W31 原件已验真，保留真实独立裁决和同版确认门槛，沿原图位续作。",
+      "next_action": "同一方案五份实际未过，从新镜位重写全文，原图位累计不重置。",
       "budget_id": "DS20261126-01-P07",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v003",
@@ -39675,28 +39882,29 @@
         "batch_id": "DS20261126-01-P07-20261209-W28-COUNTER",
         "presentation_id": "DS20261126-01-P07-PRESENTATION-20261209-W28-COUNTER",
         "opened_at": "2026-12-09T05:12:36.555Z",
-        "status": "in_progress",
-        "presentation_status": "in_progress",
+        "status": "abandoned",
+        "presentation_status": "abandoned",
         "start_image_version": "v024",
         "start_image_sha256": "0660e927daa3d3d2c2d47d558da2da3aa58109272d9ee7fdbef420b0880ce2ed",
-        "image_version": "v028",
-        "image_sha256": "acc094dd7805f665d8cdccb16429d680d6d43f3af79521b1c2f9cbf1e7a1fc78",
+        "image_version": "v029",
+        "image_sha256": "2dab9b014419acd13452d7f7bec88c02d780ce7aee4cc1d8d16dc4b9116b0b0a",
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_新视角_完整提示词_未发.txt#git-blob:976edfe7b0d7c3c54298f5b0e4d26c6a21003063",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_五实图换画法证据.json",
         "prior_actual_generation_rounds_in_same_presentation": 0,
         "remaining_actual_presentation_generations": 5,
-        "current_round": 5
+        "current_round": 6,
+        "abandoned_at": "2026-12-09T09:48:27Z"
       },
       "latest_candidate_handoff": {
         "image_id": "DS20261126-01-P07",
-        "image_version": "v028",
-        "image_sha256": "acc094dd7805f665d8cdccb16429d680d6d43f3af79521b1c2f9cbf1e7a1fc78",
+        "image_version": "v029",
+        "image_sha256": "2dab9b014419acd13452d7f7bec88c02d780ce7aee4cc1d8d16dc4b9116b0b0a",
         "candidate_state": "native_external_working_output_only_unreleased",
-        "source": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_真实终态.json",
-        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_原件验真与私存.json",
-        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_即时独立审核绑定.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_真实终态.json",
+        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_原件验真与私存.json",
+        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_即时独立审核绑定.json",
         "preview_outcome": "fail",
-        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_正式独立审核绑定.json",
+        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_正式独立审核绑定.json",
         "formal_rereview_outcome": "fail",
         "release_eligible": false
       },
@@ -39804,32 +40012,20 @@
         }
       ],
       "presentation_iteration": {
-        "status": "description_ready",
-        "abandoned_batch_id": "DS20261126-01-P07-W08-TAKEOVER-20261209-W23",
-        "abandoned_at": "2026-12-09T04:49:12.096000687Z",
-        "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W27针线第三构图/还差一针P07_v024_正式独立审核绑定.json",
-        "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_W27针线第三构图/P07_v024_完整提示词_未发.txt",
-        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_W27针线第三构图/P07_v024_完整提示词_未发.txt",
+        "status": "pending",
+        "abandoned_batch_id": "DS20261126-01-P07-20261209-W28-COUNTER",
+        "abandoned_at": "2026-12-09T09:48:27Z",
+        "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_正式独立审核绑定.json",
+        "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/针线P07_v029_中轴纵序_拟发.txt",
+        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_新视角_完整提示词_未发.txt#git-blob:976edfe7b0d7c3c54298f5b0e4d26c6a21003063",
         "issue_ids": [
           "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
           "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
-          "DOT-1209-W26-P07-v023-FORMAL-G3-FREE-ARM",
-          "DOT-1209-W27-P07-v024-FORMAL-SKIN"
+          "DOT-1209-W31-P07-V028-G2-LOWER-TAILS",
+          "DOT-1209-W32-P07-V029-G1-THIRD-TAIL"
         ],
         "trigger": "five_real_failed_outputs",
-        "release_eligible": false,
-        "iterated_at": "2026-12-09T05:12:36.555Z",
-        "iterated_by": "dot",
-        "workflow_policy": "dot-independent-v1",
-        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_新视角_完整提示词_未发.txt#git-blob:976edfe7b0d7c3c54298f5b0e4d26c6a21003063",
-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_五实图换画法证据.json",
-        "presentation_shift": {
-          "axis": "camera",
-          "panel": "G1/G2/G4",
-          "before": "改取桌沿同轴偏高的正面双肩中景",
-          "after": "柜内近景取门口两人的上半和琥珀窗光",
-          "expected_read": "柜沿隔开气泡与手的两层，左右不越轴；G4近侧左肘空掌与远处右袖薯退开。"
-        }
+        "release_eligible": false
       },
       "candidate_handoff_history": [
         {
@@ -40174,6 +40370,34 @@
           ],
           "trigger": "five_real_failed_outputs",
           "release_eligible": false
+        },
+        {
+          "status": "description_ready",
+          "abandoned_batch_id": "DS20261126-01-P07-W08-TAKEOVER-20261209-W23",
+          "abandoned_at": "2026-12-09T04:49:12.096000687Z",
+          "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W27针线第三构图/还差一针P07_v024_正式独立审核绑定.json",
+          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_W27针线第三构图/P07_v024_完整提示词_未发.txt",
+          "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_W27针线第三构图/P07_v024_完整提示词_未发.txt",
+          "issue_ids": [
+            "DOT-1209-W24-P07-v021-FORMAL-NEW-TAILS",
+            "DOT-1209-W24-P07-v021-FORMAL-SHIRT-HAND",
+            "DOT-1209-W26-P07-v023-FORMAL-G3-FREE-ARM",
+            "DOT-1209-W27-P07-v024-FORMAL-SKIN"
+          ],
+          "trigger": "five_real_failed_outputs",
+          "release_eligible": false,
+          "iterated_at": "2026-12-09T05:12:36.555Z",
+          "iterated_by": "dot",
+          "workflow_policy": "dot-independent-v1",
+          "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_新视角_完整提示词_未发.txt#git-blob:976edfe7b0d7c3c54298f5b0e4d26c6a21003063",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P07_五实图换画法证据.json",
+          "presentation_shift": {
+            "axis": "camera",
+            "panel": "G1/G2/G4",
+            "before": "改取桌沿同轴偏高的正面双肩中景",
+            "after": "柜内近景取门口两人的上半和琥珀窗光",
+            "expected_read": "柜沿隔开气泡与手的两层，左右不越轴；G4近侧左肘空掌与远处右袖薯退开。"
+          }
         }
       ],
       "policy_reassessment_lineage": {
@@ -40606,21 +40830,21 @@
         "action": "沿用 v019 断点，19/20。第4格与衣装范围未另获确认前保留末次额度。"
       },
       "work_order_candidate": {
-        "version": "v028",
-        "path": "DS20261126-01-P07_v028_模型原图.png",
-        "bytes": 2409339,
-        "sha256": "acc094dd7805f665d8cdccb16429d680d6d43f3af79521b1c2f9cbf1e7a1fc78",
-        "git_blob": "38552f9121dedce471b960e4bc14f8f7ec23785b",
+        "version": "v029",
+        "path": "DS20261126-01-P07_v029_模型原图.png",
+        "bytes": 2322964,
+        "sha256": "2dab9b014419acd13452d7f7bec88c02d780ce7aee4cc1d8d16dc4b9116b0b0a",
+        "git_blob": "feec37832a2b6bce4afa868135a311184e84adca",
         "dimensions": [
           1024,
           1536
         ],
         "release_eligible": false,
-        "review_state": "W31 正式独立 fail，未放行",
-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_真实终态.json",
-        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_原件验真与私存.json",
+        "review_state": "W32 正式独立 fail，未放行",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_真实终态.json",
+        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_原件验真与私存.json",
         "independent_first_rereview": {
-          "path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_即时独立审核绑定.json",
+          "path": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_即时独立审核绑定.json",
           "outcome": "fail",
           "formal_count_applied": false
         }
@@ -40801,6 +41025,26 @@
             "outcome": "fail",
             "formal_count_applied": false
           }
+        },
+        {
+          "version": "v028",
+          "path": "DS20261126-01-P07_v028_模型原图.png",
+          "bytes": 2409339,
+          "sha256": "acc094dd7805f665d8cdccb16429d680d6d43f3af79521b1c2f9cbf1e7a1fc78",
+          "git_blob": "38552f9121dedce471b960e4bc14f8f7ec23785b",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "release_eligible": false,
+          "review_state": "W31 正式独立 fail，未放行",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_真实终态.json",
+          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_原件验真与私存.json",
+          "independent_first_rereview": {
+            "path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_即时独立审核绑定.json",
+            "outcome": "fail",
+            "formal_count_applied": false
+          }
         }
       ],
       "latest_candidate_handoff_history": [
@@ -40840,6 +41084,19 @@
           "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/还差一针P07_v027_即时独立审核绑定.json",
           "preview_outcome": "fail",
           "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/还差一针P07_v027_正式独立审核绑定.json",
+          "formal_rereview_outcome": "fail",
+          "release_eligible": false
+        },
+        {
+          "image_id": "DS20261126-01-P07",
+          "image_version": "v028",
+          "image_sha256": "acc094dd7805f665d8cdccb16429d680d6d43f3af79521b1c2f9cbf1e7a1fc78",
+          "candidate_state": "native_external_working_output_only_unreleased",
+          "source": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_真实终态.json",
+          "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_原件验真与私存.json",
+          "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_即时独立审核绑定.json",
+          "preview_outcome": "fail",
+          "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P07_v028_正式独立审核绑定.json",
           "formal_rereview_outcome": "fail",
           "release_eligible": false
         }
@@ -45486,6 +45743,152 @@
               "observation": "独立钮孔在扣左下，圆扣里另有三条平行短线、各两端有清楚暗点，读成六孔而非四孔；短线存在，但未形成要求的四孔针脚结构。"
             }
           }
+        },
+        {
+          "image_id": "DS20261126-01-P08",
+          "batch_id": "DS20261126-01-P08-20261209-W28-COUNTER",
+          "batch_round_id": "WEIYANG-20261126-W32",
+          "round": 6,
+          "image_version": "v027",
+          "image_sha256": "9d42636660fa5ddb770ab41996f8e9ee5866a6a47aaf64b6ca7707be459809d3",
+          "opened_image": true,
+          "opened_at": "2026-12-09T09:49:01.605Z",
+          "reviewed_at": "2026-12-09T09:49:39.720Z",
+          "reviewer": "/root/w32_p08_v027_formal",
+          "actual_reader": "/root/w32_p08_v027_formal",
+          "reviewer_role": "independent_reviewer",
+          "context_mode": "fresh_subagent",
+          "context_id": "/root/w32_p08_v027_formal",
+          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_正式独立创建凭据.json",
+          "history_inherited": true,
+          "memory_attached": true,
+          "previous_reviews_visible": true,
+          "kb_used": false,
+          "decision_basis": "current_image_and_acceptance",
+          "prior_verdict_used_as_evidence": false,
+          "policy_version": "reader-impact-v1",
+          "review_scope": "full_image",
+          "checked_categories": [
+            "anatomy_position",
+            "balloons_reading",
+            "continuity_regression",
+            "exact_text",
+            "identity_outfit"
+          ],
+          "observations": [
+            {
+              "panel": 1,
+              "observation": "砖墙前双人笑看；未央在左，画面右侧的未央左臂托夹折叠白衣，画面左侧的未央右手托握牛皮纸袋下缘。右侧周荞自然垂臂。没有第三人。",
+              "dialogue": [
+                "没。就是卡了一下。但一想到扣子缝好了，明天不用在台上捂着袖子唱，就觉得这一趟折腾得值。",
+                "你明天唱的时候可别捂着袖子，我们班站第三排，你捂袖子我跟你说，指挥能拿谱架敲你。",
+                "你们指挥上次拿谱架敲的是她自己的水杯。"
+              ]
+            },
+            {
+              "panel": 2,
+              "observation": "未央把包移到身前，画面左手即她右手按白衬衫入包，画面右手即她左手撑住拉链边。两袖各连回肩膀。周荞从画面右缘回望；不见另持纸袋、手机或红薯的手。",
+              "dialogue": [
+                "你今天头发像葡萄味棒棒糖。",
+                "你白衬衫补完像榨菜。",
+                "那也是颗有扣子的榨菜。"
+              ]
+            },
+            {
+              "panel": 3,
+              "observation": "砖墙拐角及墙根植栽形成实体分隔，左边窄巷深入，右边也有连续延伸的铺砖。左边周荞转背迈向左巷、露后抬起的鞋底、头回望，右手挥别而左手垂下；未央靠右站定背好包，不持物。",
+              "dialogue": [
+                "明天早上记得买袜子。",
+                "忘不了。",
+                "你上次也这么说的，结果穿了两只不一样的来，一只是你妈的。",
+                "那是我妈拿错了。"
+              ]
+            },
+            {
+              "panel": 4,
+              "observation": "单人无字。低头看的未央画面左侧右手轻捏白袖口，画面右侧左手轻扶包边；两只袖腕各向对应肩延展，未交叉。浅色圆扣上四枚可辨深色孔以两排短棕线相连，袖口左下另有独立细长钮孔。手机在正面外袋，仅露顶部/边框，无人持握。",
+              "dialogue": []
+            }
+          ],
+          "challenge_checks": [
+            {
+              "question": "短针脚是否横过扣面且入孔，钮孔会否被误读成针脚？",
+              "location": "G4",
+              "observation": "两道短棕色实线头分别落在左右圆孔，另有袖口左下方包边细长开口，相距明显。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "不妨碍识别或动作阅读",
+              "issue_id": "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH"
+            },
+            {
+              "question": "白衬衫与纸袋是否反手或多手？",
+              "location": "G1",
+              "observation": "她左臂夹白衣，对侧右手在纸袋底；同一躯干袖线，可以区分。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "不妨碍识别或动作阅读",
+              "issue_id": "DOT-1209-W29-P08-v024-FORMAL-G1-BAG"
+            },
+            {
+              "question": "离开步态、挥手与站定是否清楚？",
+              "location": "G3",
+              "observation": "周荞左巷方向一脚已离地，回身见右手挥别，未央双鞋平落；单幅能确认步态而不能逐步计数。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "不妨碍识别或动作阅读",
+              "issue_id": "DOT-1209-W31-P08-V026-G3-NOT-STOPPED"
+            },
+            {
+              "question": "两手能否分别回溯到两肩；手机有无被第三手握着？",
+              "location": "G4",
+              "observation": "左部右手沿袖回到左画面肩部，右部左手同理经右画面袖腕相连；手机顶边固定在外袋，两手均不接触。",
+              "result": "pass",
+              "severity": "blocking",
+              "reader_impact": "不妨碍识别或动作阅读",
+              "issue_id": "DOT-1209-W29-P08-v024-FORMAL-G4-SLEEVES"
+            }
+          ],
+          "issues": [],
+          "issue_ids": [],
+          "outcome": "pass",
+          "focus": "continuity_regression",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_正式独立审核绑定.json",
+          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_W32-P08-v027-formal-raw.json",
+          "review_phase": "batch_rereview",
+          "input_manifest": {
+            "target": {
+              "image_id": "DS20261126-01-P08",
+              "version": "v027",
+              "bytes": 2554268,
+              "sha256": "9d42636660fa5ddb770ab41996f8e9ee5866a6a47aaf64b6ca7707be459809d3",
+              "git_blob": "64310456cd8630f1b74879824091b03706310f2b"
+            },
+            "target_opens": 1,
+            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_W32-P08-v027-formal-raw.json",
+            "reader_reported_identifier": "/root/w32_p08_v027_formal"
+          },
+          "prompt_issue_results": {
+            "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH": {
+              "result": "resolved",
+              "location": "G4",
+              "observation": "两道短棕色实线头分别落在左右圆孔，另有袖口左下方包边细长开口，相距明显。"
+            },
+            "DOT-1209-W29-P08-v024-FORMAL-G1-BAG": {
+              "result": "resolved",
+              "location": "G1",
+              "observation": "她左臂夹白衣，对侧右手在纸袋底；同一躯干袖线，可以区分。"
+            },
+            "DOT-1209-W31-P08-V026-G3-NOT-STOPPED": {
+              "result": "resolved",
+              "location": "G3",
+              "observation": "周荞左巷方向一脚已离地，回身见右手挥别，未央双鞋平落；单幅能确认步态而不能逐步计数。"
+            },
+            "DOT-1209-W29-P08-v024-FORMAL-G4-SLEEVES": {
+              "result": "resolved",
+              "location": "G4",
+              "observation": "左部右手沿袖回到左画面肩部，右部左手同理经右画面袖腕相连；手机顶边固定在外袋，两手均不接触。"
+            }
+          }
         }
       ],
       "dot_repairs": [
@@ -46092,9 +46495,35 @@
           "addressed_issue_ids": [
             "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH"
           ]
+        },
+        {
+          "batch_id": "DS20261126-01-P08-20261209-W28-COUNTER",
+          "batch_round_id": "WEIYANG-20261126-W32",
+          "round": 5,
+          "image_id": "DS20261126-01-P08",
+          "action": "repaired",
+          "target": "image",
+          "input_version": "v026",
+          "input_sha256": "6e7f89657b4f04094e28fcfc974ca5c751915d132a0e30a862049993e819c8de",
+          "output_version": "v027",
+          "output_sha256": "9d42636660fa5ddb770ab41996f8e9ee5866a6a47aaf64b6ca7707be459809d3",
+          "started_at": "2026-12-09T09:45:30.815Z",
+          "completed_at": "2026-12-09T09:47:43.601Z",
+          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_正式独立审核绑定.json",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_实际返修处理回执.json",
+          "tool": "OpenAI built-in imagegen",
+          "tool_receipt": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_真实终态.json",
+          "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/针线P08_v027_驻足与四孔_拟发.txt",
+          "budget_id": "DS20261126-01-P08",
+          "addressed_issue_ids": [
+            "DOT-1209-W24-P08-v019-FORMAL-SHORT-STITCH",
+            "DOT-1209-W29-P08-v024-FORMAL-G1-BAG",
+            "DOT-1209-W31-P08-V026-G3-NOT-STOPPED",
+            "DOT-1209-W29-P08-v024-FORMAL-G4-SLEEVES"
+          ]
         }
       ],
-      "next_action": "W31 原件已验真，保留真实独立裁决和同版确认门槛，沿原图位续作。",
+      "next_action": "W32 原件已验真，沿原图位继续。",
       "budget_id": "DS20261126-01-P08",
       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用预算.json",
       "layout_source_revision": "v003",
@@ -46124,25 +46553,25 @@
         "presentation_status": "in_progress",
         "start_image_version": "v022",
         "start_image_sha256": "956be3d8a958fefb59398c9092f7863606a03489716e5b90de2c5b05a8b655ed",
-        "image_version": "v026",
-        "image_sha256": "6e7f89657b4f04094e28fcfc974ca5c751915d132a0e30a862049993e819c8de",
+        "image_version": "v027",
+        "image_sha256": "9d42636660fa5ddb770ab41996f8e9ee5866a6a47aaf64b6ca7707be459809d3",
         "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P08_新视角_完整提示词_未发.txt#git-blob:2a400006878e6f48dc881c8d2eec97bf3c1c90ac",
         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_W28针线两页换画法/P08_五实图换画法证据.json",
         "prior_actual_generation_rounds_in_same_presentation": 0,
         "remaining_actual_presentation_generations": 5,
-        "current_round": 5
+        "current_round": 6
       },
       "latest_candidate_handoff": {
         "image_id": "DS20261126-01-P08",
-        "image_version": "v026",
-        "image_sha256": "6e7f89657b4f04094e28fcfc974ca5c751915d132a0e30a862049993e819c8de",
+        "image_version": "v027",
+        "image_sha256": "9d42636660fa5ddb770ab41996f8e9ee5866a6a47aaf64b6ca7707be459809d3",
         "candidate_state": "native_external_working_output_only_unreleased",
-        "source": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_真实终态.json",
-        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_原件验真与私存.json",
-        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_即时独立审核绑定.json",
+        "source": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_真实终态.json",
+        "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_原件验真与私存.json",
+        "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_即时独立审核绑定.json",
         "preview_outcome": "fail",
-        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_正式独立审核绑定.json",
-        "formal_rereview_outcome": "fail",
+        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_正式独立审核绑定.json",
+        "formal_rereview_outcome": "pass",
         "release_eligible": false
       },
       "review_batch_history": [
@@ -46918,21 +47347,21 @@
         "action": "v016 有同版三确认，16/20。按既有记录补齐当版跨页问题和入库证据，无需额外生图。"
       },
       "work_order_candidate": {
-        "version": "v026",
-        "path": "DS20261126-01-P08_v026_模型原图.png",
-        "bytes": 2563071,
-        "sha256": "6e7f89657b4f04094e28fcfc974ca5c751915d132a0e30a862049993e819c8de",
-        "git_blob": "203e62ea6c04a8379dd4a0c47b6c1a79da8f1021",
+        "version": "v027",
+        "path": "DS20261126-01-P08_v027_模型原图.png",
+        "bytes": 2554268,
+        "sha256": "9d42636660fa5ddb770ab41996f8e9ee5866a6a47aaf64b6ca7707be459809d3",
+        "git_blob": "64310456cd8630f1b74879824091b03706310f2b",
         "dimensions": [
           1024,
           1536
         ],
         "release_eligible": false,
-        "review_state": "W31 正式独立 fail，未放行",
-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_真实终态.json",
-        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_原件验真与私存.json",
+        "review_state": "W32 正式独立 pass，未放行",
+        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_真实终态.json",
+        "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_原件验真与私存.json",
         "independent_first_rereview": {
-          "path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_即时独立审核绑定.json",
+          "path": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P08_v027_即时独立审核绑定.json",
           "outcome": "fail",
           "formal_count_applied": false
         }
@@ -47122,6 +47551,26 @@
             "outcome": "fail",
             "formal_count_applied": false
           }
+        },
+        {
+          "version": "v026",
+          "path": "DS20261126-01-P08_v026_模型原图.png",
+          "bytes": 2563071,
+          "sha256": "6e7f89657b4f04094e28fcfc974ca5c751915d132a0e30a862049993e819c8de",
+          "git_blob": "203e62ea6c04a8379dd4a0c47b6c1a79da8f1021",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "release_eligible": false,
+          "review_state": "W31 正式独立 fail，未放行",
+          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_真实终态.json",
+          "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_原件验真与私存.json",
+          "independent_first_rereview": {
+            "path": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_即时独立审核绑定.json",
+            "outcome": "fail",
+            "formal_count_applied": false
+          }
         }
       ],
       "presentation_iteration_history": [
@@ -47219,6 +47668,19 @@
           "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/还差一针P08_v025_即时独立审核绑定.json",
           "preview_outcome": "fail",
           "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/还差一针P08_v025_正式独立审核绑定.json",
+          "formal_rereview_outcome": "fail",
+          "release_eligible": false
+        },
+        {
+          "image_id": "DS20261126-01-P08",
+          "image_version": "v026",
+          "image_sha256": "6e7f89657b4f04094e28fcfc974ca5c751915d132a0e30a862049993e819c8de",
+          "candidate_state": "native_external_working_output_only_unreleased",
+          "source": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_真实终态.json",
+          "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_原件验真与私存.json",
+          "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_即时独立审核绑定.json",
+          "preview_outcome": "fail",
+          "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/还差一针P08_v026_正式独立审核绑定.json",
           "formal_rereview_outcome": "fail",
           "release_eligible": false
         }
@@ -423746,6 +424208,22 @@
       "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/地图P04_v020_正式独立审核绑定.json",
       "resolutions": {},
       "prompt_problem_key": "map:r51:g1-g2-green-door"
+    },
+    {
+      "issue_id": "DOT-1209-W32-P07-V029-G1-THIRD-TAIL",
+      "location": "G1–G4全图，并查G1左下泡",
+      "observation": "12句逐项相符，星饰马尾/短紫发及校服不漂移；G1第三泡的向上尖尾止于深蓝肩领，离下颌仍有可见距离。",
+      "severity": "blocking",
+      "reader_impact": "身份及文字本身成立，G1第三泡的近头门槛未过。",
+      "image_ids": [
+        "DS20261126-01-P07"
+      ],
+      "version": "v029",
+      "policy_version": "reader-impact-v1",
+      "state": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1843接续/还差一针P07_v029_正式独立审核绑定.json",
+      "resolutions": {},
+      "prompt_problem_key": "needle:p07:g1-third-tail"
     }
   ],
   "handoffs": [
