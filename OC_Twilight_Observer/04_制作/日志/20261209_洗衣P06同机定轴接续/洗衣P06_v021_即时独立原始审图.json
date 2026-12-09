@@ -1,0 +1,46 @@
+{
+  "review_id":"READER-20261206-LAUNDRY-P06-R17",
+  "stage":"immediate",
+  "image_id":"DS20261126-05-P06",
+  "version":"v021",
+  "reviewer_identity":"independent review agent /root/laundry_r17_v021_immediate",
+  "context_id":"/root/laundry_r17_v021_immediate",
+  "fork_turns":"none",
+  "kb_hints":"none",
+  "ambient_memory_handling":"Runtime automatically attached unrelated memory; not used or reproduced. No prior verdict, generation prompt, old review or additional image opened.",
+  "opened_at_utc":"2026-12-09T02:54:52Z",
+  "read_complete_at_utc":"2026-12-09T02:55:04Z",
+  "timestamp_method":"clock.curr_time bracket immediately before primary view and after all visual reads",
+  "input_manifest":[
+    {"role":"model_original","path":"/workspace/shared/dec06review/1209-r43-r17-live/DS20261126-05-P06_v021_模型原图.png","bytes":2365109,"sha256":"5afd47a387e98a7193176d08e6a95fbd04b8cea6b46df1b4c16bd1479b77bfb3","git_blob":"8951d5a7fda9c1af3ba429c2f6d8dfc0dbff64fb"},
+    {"role":"acceptance","path":"/workspace/shared/dec06review/1209-laundry-next/refs/acceptance.json","bytes":6201,"sha256":"51eabce19074780ce084ecc8ca7a8ba7c7223422d5f7f1dca67a12ebff50ccd8"},
+    {"role":"identity","path":"/workspace/shared/dec06review/1209-laundry-next/refs/01-BOFT-v002.png","bytes":4869780,"sha256":"5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c"},
+    {"role":"cross_page_anchor","path":"/workspace/shared/dec06review/1209-laundry-next/refs/03-P04-v008.png","bytes":2642290,"sha256":"be8ae1d7981a67bf9cf1062604f47a2daa09ec24c68a49ef581cd0b99847f5d4"}
+  ],
+  "tool_receipts":[
+    {"tool":"exec_command","operation":"sha256sum, wc -c, git hash-object, cat acceptance","chunk_id":"a19c9a","exit_code":0},
+    {"tool":"view_image","input":"model_original","output":"full original rendered and visually read","wrapper_wall_time_seconds":0.3,"call_count":1},
+    {"tool":"view_image","input":"identity","output":"independent image rendered and visually read","wrapper_wall_time_seconds":0.5,"call_count":1},
+    {"tool":"view_image","input":"cross_page_anchor","output":"independent image rendered and visually read","wrapper_wall_time_seconds":0.4,"call_count":1}
+  ],
+  "review_scope":"full_image",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "panel_coordinates":{"convention":"approximate inclusive pixel xyxy on 1024×1536 visual display","G1":[5,4,509,765],"G2":[516,4,1019,765],"G3":[5,772,509,1532],"G4":[516,772,1019,1532]},
+  "panel_checks":{
+    "G1":{"identity_outfit":"星饰、高束黑马尾、黑刘海、米色开衫和藏蓝裤；朋友灰紫短发、橄榄褐受光连帽衫、深灰裤。","anatomy_position":"左侧朋友伸食指，右侧未央坐着挥手，另一手靠蓝灰篮；未见明显手部畸形。","exact_text":["看洗衣机啊。","万一有人想动你的桶呢。","快去快回。我衣服洗完你要是还没回来，我就把你的橘子全吃了。"],"balloons_reading":"由左上往中上再到中右的大泡，前两尾靠短发头顶、末尾靠未央头顶；无倒序。","continuity_regression":"左墙窗带、中央靠实后墙滚筒、右前圆凳、右后粉排椅；显示26:42。与G4的组合相符，但不能对应P04启动机位。"},
+    "G2":{"identity_outfit":"短发朋友和未央可由头发、星饰、衣装分辨，橙肩袋仍随朋友。","anatomy_position":"左上插格先示袋中取果；主体朋友一手提奶白篮、一手将橘压搁未央膝上，两人眼神相接。","exact_text":["留着这个。这个最甜。"],"balloons_reading":"单泡在右上，尾向中间偏左的短发朋友头侧，不指未央；插格为动作预备。","continuity_regression":"膝上橘去向明确，椅边及窗光延续。"},
+    "G3":{"identity_outfit":"周韵黑低马尾、浅藕粉外套、灰蓝裤，未央穿米色开衫与藏蓝裤；左门内朋友背影鞋为深棕灰，明显比P04浅灰鞋暗。未央白短袜局部可见，鞋在页框外不能确认。","anatomy_position":"短发朋友提奶白篮从左门离开；周韵抬手送橘肉到嘴边，未央双手圈着膝上整橘，右手参与；近处鞋属周韵，不与门口友人混同。","exact_text":["你朋友真好。","还行吧。"],"balloons_reading":"左高右低；左尾至周韵头旁，右尾至未央发顶一侧。","continuity_regression":"朋友带篮及肩袋离开，未央留下整橘。鞋不符如实记录，非当前授权修补目标。"},
+    "G4":{"identity_outfit":"未央左侧半身近景，黑刘海、高马尾、金星饰、米色开衫及藏蓝裤，符合BOFT身份及故事衣装。","anatomy_position":"她坐在最前，双手自然握住同颗橘，面向滚筒，神态松弛。P06人物左右在两格变化不等于整图镜像。","exact_text":[],"balloons_reading":"无对白；自然停在橘、运转滚筒与时间。","continuity_regression":"显示26:18；圆门、白蓝衣物、显示旁小方键与右旋钮均呼应G1，左后窗、右前凳、右后椅未因推近消失；P04专属窗前位置未复现。"}
+  },
+  "challenge_checks":[
+    {"question":"去掉数字，G1与G4是否变成不同机器或反面？","location":"G1 中央机 [165,408,332,648]；G4 中右机 [693,953,947,1318]","observation":"两格正向均见显示右侧小矩形键和右旋钮、门把在门右、白蓝衣物；窗在左、椅在右后、圆凳在门右前，没有镜像。未央由右侧挥手转为左前景侧坐，不改变环境轴的同侧判读。","result":"pass","severity":"blocking_if_failed","reader_impact":"页内读者可不靠26:42→26:18识别同一台。"},
+    {"question":"近景有没有删除用于对齐机位的锚点？","location":"G4 左后 [520,775,700,965]，右中后 [949,1044,1015,1252]，右前 [900,1245,1016,1495]","observation":"门的画宽由约137增至215像素，仍见左后窗、右后椅一个椅背及椅腿、右前木圆凳；从页内广到近成立。","result":"pass","severity":"blocking_if_failed","reader_impact":"不是一张失去环境的泛用滚筒特写。"},
+    {"question":"P04开始快洗的那台，能从位置和结构唯一定位到P06吗？","location":"P04 G3 左近窗下27分钟机、P04 G4 左前窗机与中央后墙的另一机；P06 G1和G4窗墙交接处、中央机器","observation":"P04 G3窗格横向占机器上方，机器贴窗，机顶有灰毛巾及杯标袋，按钮清楚标快洗；G4的27分钟机器在左近窗边且另有正面靠后实墙的机器。P06两格的机器沿实后墙居中正面，窗仅沿机器左侧墙列，机顶空，方键不能读出快洗，仍像P04后墙机器而非其窗前机。单独凳椅和倒计时不足以推翻墙面关系。","result":"fail","severity":"blocking","reader_impact":"跨页读者可能理解成换到后墙机，未达同一窗前快洗机验收。"},
+    {"question":"G2/G3送橘是否被误画成换人、手中水果传不起来或篮走错？","location":"G2左上取橘插格、中下交接；G3左门和中右膝","observation":"朋友从身侧橙袋取整橘，主格放上未央膝，另一手提篮；随后友人从门出，篮仍随她，未央膝上有整橘，周韵吃橘瓣，动作不串。","result":"pass","severity":"blocking_if_failed","reader_impact":"保留本页人情转折。"},
+    {"question":"G3门口友人鞋是否能读成P04同一浅灰鞋？","location":"P06 G3约 [55,1175,102,1226]；P04 G4右下浅灰鞋","observation":"门口鞋读为深棕灰；P04近处是明显浅灰帆布鞋，与白短袜和浅鞋底对比不同。不是G3前景周韵本就应较深的鞋。","result":"fail","severity":"known_out_of_scope","reader_impact":"轻度跨页衣装差异，记录但不扩修。"}
+  ],
+  "old_issue_reconciliation":[{"issue_id":"DOT-1207-DS20261126-05-P06-v018-R15-02","status":"still_present","observation":"页内同机、同观察侧及近景锚点已成立；P04原窗前快洗机无法与P06后墙正面布置对应，跨页锚点仍未解决。"}],
+  "outcome":"FAIL",
+  "release_authorized":false
+}
