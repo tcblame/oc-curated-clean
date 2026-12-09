@@ -101,7 +101,7 @@ python3 OC_Twilight_Observer/04_制作/工具/Dot准备清单回写.py \
 4. 读取结果分支回执，`status=passed` 后再核对 production_commit 上的清单与镜像。若其他任务已改变基线，执行器报冲突并保留对方内容；Dot 取新基线按对象合入自己的真实增量，生成新请求，不重复生图、不覆盖旧记录。失败回执不代表清单已保存。
 5. 清单事实保存不等于图片放行。轮末仍运行整轮 submit、逐图 dot-review；正式图片和画廊按下面的候选发布请求执行，不能先向正式目录提交图片再检查。新参考、工作原图和实际调用事实按原规则及时归档，不冒称精选。回写器强制保护旧预算、提示词基线、冻结工单/轮次及旧审核修复，允许补齐缺失字段和追加真实新事实。新封账或完成状态会自动要求相应正式门禁。候选回写不能用只读取旧远端的 `prompts` 作为候选通过证据。
 
-未放行原图已在私有归档且封账门禁需要读取时，逐工单准备单独的 `apply_manifest` 请求。由有仓库权限的操作方将原始 PNG 作为同一私库未发布的 `dot-private-*` Release 草稿附件，附件名为 `<image_id>_<version>.png`。在请求中加 `private_original`，填写 `image_id`、`version`、`work_order`、`release_id` 和 `asset_id`。执行器从已提交账本核对真实终态、字节数、SHA-256 和 Git blob，将原件按账本路径放入隔离工作树供原门禁读取。原件留在 Git 外。回读 `codex/dot-runtime` 的回执和实际生产清单后，清理临时草稿。隔离本地实跑用 `--local-refs` 和 `DOT_PRIVATE_ORIGINALS_DIR`，目录内沿用账本的原图文件名。
+未放行原图已在私有归档且封账门禁需要读取时，逐工单准备单独的 `apply_manifest` 请求。由有仓库权限的操作方将原始 PNG 作为同一私库未发布的 `dot-private-*` Release 草稿附件，附件名为 `<image_id>_<version>.png`。在请求中加 `private_original`，填写 `image_id`、`version`、`work_order`、`release_id` 和 `asset_id`。执行器从已提交账本核对真实终态、字节数、SHA-256 和 Git blob，将原件按账本路径放入隔离工作树供原门禁读取。原件留在 Git 外。回读 `codex/dot-runtime` 的回执和实际生产清单，核对当前工作候选及后继拟发所需原件。草稿原件仍用于编辑底图或恢复对照时，保留到依赖动作完成并取得回执。确认原件已无在途取件或续用后，清理临时草稿。隔离本地实跑用 `--local-refs` 和 `DOT_PRIVATE_ORIGINALS_DIR`，目录内沿用账本的原图文件名。
 
 同一工单封账需要同时核验两张原件时，使用 `private_originals` 数组。数组允许一至两项，每项填写与单图相同的五个字段。不同项使用不同图位和附件 ID，工单相同。一个请求只用其中一种字段。执行器逐件验真，全部通过后才运行审核身份和正式封账门禁。有任一原件取件或验证失败时，整个请求失败。多图回执的 `private_originals` 按请求顺序列出各图身份，单图仍沿用 `private_original` 回执。
 
