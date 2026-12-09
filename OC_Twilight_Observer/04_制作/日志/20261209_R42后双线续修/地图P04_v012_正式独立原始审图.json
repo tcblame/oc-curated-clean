@@ -1,0 +1,72 @@
+{
+  "review_type":"formal_independent",
+  "work_order":"READER-20261201-SEVEN-R43",
+  "image_id":"DS20261126-10-P04",
+  "version":"v012",
+  "context_id":"/root/map_r43_v012_formal",
+  "fork_turns":"none",
+  "initial_exposure":{"task":"parent assignment and current acceptance criteria","explicit_parent_history_opened":false,"actual_spawn_fork_metadata":"not exposed to reviewer; fork_turns none as declared in assignment","automatic_injection_present":true,"automatic_injection_used_as_evidence":false,"old_reports_read":false,"prompt_read":false,"KB_hints":"none"},
+  "review_scope":"full_image",
+  "decision_basis":"current_image_and_acceptance",
+  "prior_verdict_used_as_evidence":false,
+  "image_read_receipt":{
+    "actor":"/root/map_r43_v012_formal",
+    "tool":"functions.exec -> tools.view_image",
+    "target_view_count":1,
+    "path":"/workspace/shared/dec06review/1209-r43-r17-live/DS20261126-10-P04_v012_模型原图.png",
+    "bytes":2657257,"sha256":"ef925a17b21f6249a314d575d08f647305c19651cc8f70cde7081e2b18567105","git_blob":"a97c6cf8e4a36936210fffa0d642aeda12343b5a",
+    "width":1024,"height":1536,
+    "opened_after_utc":"2026-12-09T02:57:07.302638571Z",
+    "complete_read_by_utc":"2026-12-09T02:57:11.766664796Z",
+    "clock_tool":"exec_command date -u",
+    "references_seen":["01-BOFT-v002.png","02-P04-v009.png","03-P03-v015.png"]
+  },
+  "panels":{
+    "G1":{
+      "identity_outfit":"阿姨棕外套灰裤，左侧红袋与菜篮；短发朋友紫帽衫深裤；未央星饰黑色高马尾、米色开衫及灰裤，保持本故事穿着。",
+      "anatomy_position":"两姑娘位于巷底，阿姨在左门边坐着；未央右手指向上街，左手在车侧，短发朋友靠车；无明确穿插。",
+      "exact_text":["小姑娘，你们从哪儿搬过来的？","上面那条街。"],
+      "balloons_reading":"上左尾指阿姨，下右尾指未央；问答先后明确。",
+      "continuity_regression":"同一巷内灰阶、车内一大两小三箱。排除高处平地边之后可计8个梯级鼻线；与G2计数不一致。"
+    },
+    "G2":{
+      "identity_outfit":"阿姨、朋友、未央各自造型与G1一致，未央侧脸及星饰可辨。",
+      "anatomy_position":"阿姨伸臂右指，另一手持菜，女孩在车两侧对视，无明确位置或实体穿插。",
+      "exact_text":["那边有坡道啊。","绕一下，多走五十米。","……现在知道了。"],
+      "balloons_reading":"上两泡都指左侧阿姨，第三泡尖端落在短发朋友头轮廓外但朝向她，归属与顺序明确。",
+      "continuity_regression":"车里一大两小仍可见。楼梯轮廓排除顶部平地仍超过8级，故同段阶数连续性未通过。"
+    },
+    "G3":{
+      "identity_outfit":"两姑娘造型延续，收件姐姐黑发深绿外套深色裤，与G4相符。",
+      "anatomy_position":"短发朋友双手握车把，未央在左随行，姐姐在门口面向她们以开放手势招呼。",
+      "exact_text":["来了来了，辛苦。你们走的哪边？","台阶那边。","哎呀，那边有坡道，绕一下就行。"],
+      "balloons_reading":"上泡尾朝门口姐姐但尖端与头之间留空，中泡向短发朋友，下泡回指开口的姐姐；可顺序正确归属。",
+      "continuity_regression":"左侧阶尾与墙脚连到巷底，右前为同一绿棚门口。车厢里后大前两小，共三箱。"
+    },
+    "G4":{
+      "identity_outfit":"未央米开衫、灰裤与星饰；短发朋友紫衫深裤；姐姐深绿外套，未见换衣。",
+      "anatomy_position":"朋友向门内推车，姐姐摊掌让进，未央跟在左边；车轮和前缘局部被植物/画框遮挡，非增件。",
+      "exact_text":["刚知道。","没事，搬都搬来了。进来喝杯水。"],
+      "balloons_reading":"左泡尾朝未央的头缘而非朋友；右泡尾向姐姐。右泡顶更高可能抢读，左到右并接 G3 依然能读出正确问答，不判已证实倒序。另记，不扩大楼梯修复范围。",
+      "continuity_regression":"同一绿棚门框及三箱，车随朋友由巷底到进门方向。"
+    }
+  },
+  "stairs_analysis":{
+    "coordinate_basis":"1024x1536 全图像素，以下为每道鼻线的近似中心，从下往上,逐道对应其下灰色竖面",
+    "G1_noses_xy":[[75,462],[111,431],[149,401],[188,371],[224,344],[255,319],[283,296],[312,274]],
+    "G1_excluded":"约(347,250)为顶部平地边；底部巷底、左门槛/座台和影纹不算。",
+    "G2_noses_xy":[[553,533],[594,499],[636,464],[676,431],[716,397],[754,368],[789,341],[824,313],[857,286],[888,260]],
+    "G2_excluded":"约(945,235)为顶部平地边；左侧阿姨的座台、底部巷底、墙面阴影不算。即便将靠座台的(716,397)保守并入平台，其余仍有9道，不是8。"
+  },
+  "falsification_checks":[
+    "G1约(312,274)下方有真实灰色竖面；更高约(347,250)是纵深平地的边，不拿该边凑数。",
+    "G2约(553,533)是从巷底立起的有顶有立面的一级，不是巷底接缝；约(888,260)在顶部平地边下方，也单独有竖面。",
+    "G2约(716,397)紧邻阿姨座台，试剔除这一疑似平台级后，仍至少9，FAIL不依赖把座台算入。",
+    "G3约(10–54,1023–1091)尚见左后阶尾及墙脚，约(220–335,1274–1357)可分出车内三个独立箱顶。",
+    "G4左泡尖约(638,963)在未央头缘上方，朋友头部远在右侧；右泡整体更高，保留抢读疑点。"
+  ],
+  "issues":[{"id":"DOT-1207-DS20261126-10-P04-v009-R41-STAIRS","status":"still_present","blocking":true,"evidence":"G1可辨8级；G2有10个灰色竖面，最保守排除可疑一级也仍有9级。"}],
+  "decision":"FAIL",
+  "git_modified":false,
+  "image_modified":false
+}
