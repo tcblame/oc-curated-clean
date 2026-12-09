@@ -1,0 +1,135 @@
+{
+  "work_order": "WEIYANG-20261126-W25",
+  "image_id": "DS20261126-01-P08",
+  "version": "v020",
+  "review_type": "batch_rereview",
+  "context_id": "/root/stitch_w25_p08_v020_formal",
+  "fork_turns": "none",
+  "fork_attestation": "按指派以 none 隔离复读；无法自行核验父侧 spawn 参数。启动界面自动带有环境、规则及记忆摘要；未主动查询父历史/旧结果/模型提示词/KB，自动历史不采用、不摘录。",
+  "reviewer_identity": "本轮独立子代理 /root/stitch_w25_p08_v020_formal；工具未返回其他模型或运行 ID，不推断。",
+  "initial_exposure": "指派、目标路径与预期摘要值、验收检查项目、环境及自动启动背景；没有主动读任何旧/即时判定。",
+  "kb_hints": "none",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "verdict": "FAIL",
+  "target_read": {
+    "path": "/workspace/shared/dec06review/1209-w25-live/DS20261126-01-P08_v020_模型原图.png",
+    "bytes": 2581296,
+    "sha256": "21dbae189fbe83cf1b77987a2591817c44b23899450fbc15a3d7f20316b7b25a",
+    "git_blob": "e9133bdbe5fb0bfe2950c306221bc2a593ae4546",
+    "size": [
+      1024,
+      1536
+    ],
+    "metadata_tool": "exec_command: stat, sha256sum, git hash-object, file",
+    "image_tool": "functions.exec -> tools.view_image, image(r.image_url); target exactly 1 call; no returned Base64 persisted",
+    "utc_before_open": "2026-12-09T03:57:09.445Z",
+    "utc_tool_return": "2026-12-09T03:57:09.675Z",
+    "utc_after_full_read": "2026-12-09T03:57:19Z",
+    "completion_clock_tool": "clock.curr_time"
+  },
+  "reference_reads": {
+    "acceptance": "/workspace/shared/dec06review/1209-w08-continuation/refs/P08-acceptance.json (exec_command cat)",
+    "images": [
+      "/workspace/shared/dec06review/1209-w08-continuation/refs/01-BOFT-v002.png",
+      "/workspace/shared/dec06review/1209-w08-continuation/refs/02-Weiyang-school.png",
+      "/workspace/shared/dec06review/1209-w08-continuation/refs/03-Zhouqiao-school.png"
+    ],
+    "adjacent_only_outfit_and_props": "/workspace/shared/dec06review/1209-w25-live/DS20261126-01-P07_v022_模型原图.png",
+    "image_reference_tool": "tools.view_image；02和P07首轮结果被展示上限截断，分别独立重新展示；目标不受影响"
+  },
+  "coordinate_system": "原图 1024×1536，左上原点，目测约值",
+  "categories": {
+    "identity_outfit": "身份与主要服装连续：未央黑高马尾金星、琥珀眼、藏蓝金扣翻领裤装；周荞灰紫波波头、红结浅针织层藏蓝外套、灰格裙；G3短白袜、黑鞋与浅灰鞋。未央P08领口露少量白色，与P07露出的白色V区同型，翻领、金扣与裤装未变；不把BOFT日常服当本篇校服。",
+    "anatomy_position": "FAIL：G2两手动作、肩袖归属清楚，但眼睛没有抬向周荞头发。G3岔开方向和回头挥手可读，挥手右侧但因近侧垂手重合不硬认解剖右手。G4双臂可追溯，未见第三手。",
+    "exact_text": "PASS：按下方记录逐字校对10句，断行合并，标点一致。",
+    "balloons_reading": "FAIL：G3第3泡没有清楚的独立泡尾贴周荞头；其余头旁尾见分格记录，排序仍可读。",
+    "continuity_regression": "FAIL：G4扣子清楚，旁线读成钮孔，未能核实扣上密实短针脚。G1到G4叠白衬衫→入包→背包→掀袖角及外袋手机连续；G1有提手纸袋，P07只有小包纸，不视为两者同一实体。"
+  },
+  "panel_findings": [
+    {
+      "panel": 1,
+      "identity_outfit": "未央左、周荞右，面貌/外套领型同篇相符，无第三角色。",
+      "anatomy_position": "双人相视；未央右手托纸袋下端，左臂夹白衬衫；双臂可归属。",
+      "exact_text": [
+        "没。就是卡了一下。但一想到扣子缝好了，明天不用在台上捂着袖子唱，就觉得这一趟折腾得值。",
+        "你明天唱的时候可别捂着袖子，我们班站第三排，你捂袖子我跟你说，指挥能拿谱架敲你。",
+        "你们指挥上次拿谱架敲的是她自己的水杯。"
+      ],
+      "balloons_reading": "左上1→右上2→左下3；尾(146,223)在未央头上方，(433,264)在周荞头上方，(159,365)在未央后颊/侧发旁。",
+      "continuity_regression": "校墙与折白衬衫建立；P07是小包纸，P08提手袋的来源未见，同为纸制不等于同一物件。"
+    },
+    {
+      "panel": 2,
+      "identity_outfit": "两人身份及本篇衣装延续，未央小白V领，周荞红结与浅针织层未变。",
+      "anatomy_position": "未央画面左手位(626,557)是自己的右手推衬衫，画面右手位(760,570)是自己的左手固定包口，两个腕袖独立。周荞看未央；未央视线下落至包前近处，而非右上灰紫发；未见持手机/纸袋/红薯的手。",
+      "exact_text": [
+        "你今天头发像葡萄味棒棒糖。",
+        "你白衬衫补完像榨菜。",
+        "那也是颗有扣子的榨菜。"
+      ],
+      "balloons_reading": "左上1→右上2→中间较低3；尾(606,175)近未央发顶左侧，(925,204)近周荞发顶，(751,298)近未央右侧头缘。",
+      "continuity_regression": "折衬衫进主袋；外侧口袋在画面内但手机不透出，未见手机另被手持。"
+    },
+    {
+      "panel": 3,
+      "identity_outfit": "周荞左、未央右，鞋袜与格裙/裤装皆可见；周荞鞋浅灰、未央鞋低帮黑。",
+      "anatomy_position": "左巷与右路相岔；周荞左移、左侧一脚抬离地回头，(228,1005)挥手、(220,1167)另一手下垂，未央右侧站稳，约(362,1169)一手自然垂下，另一侧部分被身躯挡，书包已背。挥手是否解剖右手不由同侧叠影强定。",
+      "exact_text": [
+        "明天早上记得买袜子。",
+        "忘不了。",
+        "你上次也这么说的，结果穿了两只不一样的来，一只是你妈的。",
+        "那是我妈拿错了。"
+      ],
+      "balloons_reading": "左上1→右上2→左下3→右中下4；尾1约(122,920)近周荞发缘，尾2约(356,918)近未央头顶左侧，3左下泡右缘圆弧贴周荞身侧但未见可辨尾尖指向周荞头，尾4约(371,970)指未央脸。",
+      "continuity_regression": "校墙与路口接续，无手持白衬衫/手机。"
+    },
+    {
+      "panel": 4,
+      "identity_outfit": "独有未央，金星、高马尾、藏蓝翻领与白V口不变；鞋袜按中近景不要求入画。",
+      "anatomy_position": "胸前开书包，自己的右手画面左(701,1270)捏袖口，自己的左手画面右(936,1340)扶包沿，手臂不交叉，未见第三手；低头神色安稳。",
+      "exact_text": [],
+      "balloons_reading": "无字无泡，无顺序问题。",
+      "continuity_regression": "外袋仅露手机上缘约(780,1455)，不在手；袖口扣子约(811,1295)清楚，旁边(788,1289)是独立短条孔形，扣孔内不能稳定读到密实短针脚，不以旁孔冒充缝线。"
+    }
+  ],
+  "counterevidence": [
+    {
+      "panel": 2,
+      "area": [
+        633,
+        308,
+        741,
+        355
+      ],
+      "contradicts": "未央笑看周荞头发",
+      "visible": "头低下且眼神落在右下近处，周荞头发在右上方远处、约 x820–1008/y231–407；未画出看向她头发的眼线。",
+      "blocking": true
+    },
+    {
+      "panel": 3,
+      "area": [
+        7,
+        957,
+        164,
+        1125
+      ],
+      "contradicts": "第3泡尾落在周荞头旁",
+      "visible": "第三泡外缘在周荞上身侧，为圆弧/遮挡交界；未见尾巴伸向约(167,950)的头，不由对白语义替代独立泡尾。",
+      "blocking": true
+    },
+    {
+      "panel": 4,
+      "area": [
+        772,
+        1281,
+        825,
+        1311
+      ],
+      "contradicts": "扣子和密实短针脚均清楚",
+      "visible": "圆扣和扣孔可见；其左短条与扣子分离，像钮孔而非扣线。针脚存在与密度不可从当前像素核实。",
+      "blocking": true
+    }
+  ]
+}
