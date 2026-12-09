@@ -1,0 +1,77 @@
+{
+  "context_id": "6b197ad9-54cc-83ea-ae4c-df3c6c7431aa",
+  "image_id": "DS20261126-05-P04",
+  "version": "v019",
+  "bytes": 2456310,
+  "sha256": "161d05b11e06987b5eead63dd43eef930846ec31ee687e8bc9a9339bbb292870",
+  "git_blob": "855a7621c6ee1b048802b2c4270921308831a5c7",
+  "opened_at": "2026-12-09T15:59:26Z",
+  "reviewed_at": "2026-12-09T15:59:43Z",
+  "target_open_count": 1,
+  "tool_receipt": "functions.exec stat/sha256sum/git hash-object/identify exit 0; view_image returned one full original PNG (1024x1536) in the same call; separately viewed BOFT v002, P03 v010 and P04 v016 references.",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "categories": {
+    "identity_outfit": "G1/G2/G4 朋友紫棕短发、橄榄绿卫衣、深灰裤及浅灰米色鞋连续。G2/G3/G4 未央的深发、星饰、高束马尾及浅米开衫连续；保留 P03 的休闲白内搭、藏蓝长裤/深色鞋，不把 BOFT 校服整套代入本场。",
+    "anatomy_position": "G1 朋友抓门扣。G2 朋友蹲于左开的门旁收衣向奶白篮，未央画右站等。G3 未央按旋钮，门闭而衣物已入筒、蓝灰篮可见范围为空。G4 未央背侧朝读者看画右朋友，自己左臂通到台沿，右手垂；朋友斜倚右侧设备，奶白篮贴鞋。",
+    "exact_text": "G1 END／嘀嘀；G2 好了，换你的。快洗吧。；G3 27分钟、快洗。G4 依序：其实你刚才要是真给我掏出来了，我也不生气。／我知道你不生气。／但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。／也是。",
+    "balloons_reading": "G1 音效非人声，G2 明指朋友，G3 无对白。G4 顶右首泡、左侧并接两泡、右侧末泡顺序可读。首泡指向朋友区域但尾尖离头较远；归属仍可从其所在水平位置、左右尾与语义区分。",
+    "continuity_regression": "G1–G3 未见相对 v016 的明显新增回归；粉橙咖啡纸袋和叠衣留在同排机器上，显示屏/钮/圆门延续。G4 橙托特沿用 P03 朋友持有的橙色长带包，长带可单独追到肩，但原页不足以消除此版本后短柄右固定点的重叠。"
+  },
+  "observations": [
+    "四格全读、坐标均以左上角为原点，1024×1536 原始像素约值。",
+    "系统自动附有继承对话与背景记忆；目录元数据暴露旧审阅文件名，未打开其内容，未主动检索 KB、生成提示或父聊天。v016 只作跨格回归。"
+  ],
+  "challenge_checks": [
+    {
+      "check_key": "g4_left_hand",
+      "question": "是否为人体自身左手且已离启动钮？",
+      "location": "G4 左肩(660,1175)→左肘(668,1317)→左腕(584,1298)→指尖(515,1280)，钮(579,1360)；右手(786,1449)",
+      "observation": "后肩与手臂相连，左袖横跨向台沿，指放松搭近台沿，不在钮面；右袖独立垂下，无交叉至左侧。指靠台沿不是仍按旋钮，头朝朋友。单格不推断转脸开始的精确时刻。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "可读为启动后松钮去听。"
+    },
+    {
+      "check_key": "g4_tote_rear_left",
+      "question": "后短柄左端能否单独追到后袋壁？",
+      "location": "G4 后弧左下约(933,1250)；前柄左补强片约(950,1266)",
+      "observation": "较高、偏左的后弧落入左后袋口深色带，和更低更靠内的前柄与前片补强可分；橙色长带在其外向肩上延伸，不拿肩带充当后柄脚。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "左侧可辨不是凭空浮置。"
+    },
+    {
+      "check_key": "g4_tote_rear_right",
+      "question": "后短柄右端能否单独追到后袋壁？",
+      "location": "G4 袋口右后角约(991–1004,1238–1260)",
+      "observation": "较高后弧的右侧进入右外侧翻边与长肩带相邻轮廓，没有一条连续的独立落脚线可追入深色后壁；正前右补强片约(985,1269)位置更低且属前柄，不可替代。未断言一定悬空。",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "可一眼认作肩包，但不能证实双接点结构，未过必须可见的验收项。"
+    },
+    {
+      "check_key": "g4_balloon_distance",
+      "question": "首气泡是否造成新的硬伤或发言人误认？",
+      "location": "G4 右首泡尾尖约(923,925)，朋友头顶约(920,1030)；末泡尾约(881,1018)",
+      "observation": "首尾与朋友头顶约105像素净距，但纵向对着朋友、没有穿过另一人的头，也没有把末句并进左侧气泡；v016 的首尾亦偏长，不能认定为新回归。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "归属和阅读顺序清楚，首泡尾离头远影响直接性。"
+    },
+    {
+      "check_key": "new_regression_crosspanels",
+      "question": "前段动作同机且无新增硬伤？",
+      "location": "G1 屏(124,359)和握扣(256,605)，G2 左开门(525,475)和篮(645,620)，G3 钮(255,1033)及空篮口(207,1482)，G4 左机面(525,1416)",
+      "observation": "G1 到 G3 前三格与参考 v016 所见动作一致；G3 封闭门内已有衣物和水、手按钮，表明倒衣是在格间完成，不是同格另一个手势；G4 左机重复快洗27分钟，朋友与奶白篮同处右机器边。除后柄右固定点不可证、首泡尾净距外，未确认新增硬伤。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "先收衣再换洗的因果连续。"
+    }
+  ],
+  "outcome": "FAIL"
+}

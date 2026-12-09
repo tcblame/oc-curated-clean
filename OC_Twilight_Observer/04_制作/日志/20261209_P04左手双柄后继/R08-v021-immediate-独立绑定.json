@@ -1,0 +1,169 @@
+{
+  "image_id": "DS20261126-05-P04",
+  "batch_round_id": "READER-20261209-LAUNDRY-P04-R08",
+  "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:20261209-LEFT-HAND-ACTION-PLANE",
+  "round": 2,
+  "image_version": "v021",
+  "image_sha256": "6393dd0efe58e5dd8c94a2dc61004265f791e7b1b20a42cf5f0a6a1828df65ea",
+  "opened_image": true,
+  "opened_at": "2026-12-09T15:58:22.915745599Z",
+  "reviewed_at": "2026-12-09T15:59:05.315659243Z",
+  "reviewer": "/root/laundry_r08_v021_immediate",
+  "actual_reader": "/root/laundry_r08_v021_immediate",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/laundry_r08_v021_immediate",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R08-v021-immediate-创建回执.json",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "exposure": "本上下文继承调用上下文和自动附带记忆摘要，未主动查 KB、长期记忆、父聊天、旧报告或生成词。文件列表显示旧报告文件名，未打开、未见其内容，未用作证据。KB hints: none。",
+    "G1": {
+      "身份衣装": "紫短发橄榄卫衣为朋友，未央未入镜。",
+      "解剖站位": "朋友在机右，手指环住门右门扣。",
+      "逐字": "屏 END，拟声 嘀嘀。",
+      "泡尾读序": "拟声置于机顶，先后不歧义。",
+      "连续回归": "左窗前滚筒机，毛巾仍在机顶，热杯图案纸袋不同于橙托特。"
+    },
+    "G2": {
+      "身份衣装": "朋友同卫衣深裤浅鞋；未央金星黑马尾、奶油开衫浅T深蓝裤，同 P03 日常造型。",
+      "解剖站位": "门向画面左开，朋友蹲于机右，一手抽衣一手在奶白篮里收衣；未央在右等。",
+      "逐字": "好了，换你的。快洗吧。",
+      "泡尾读序": "单泡向朋友，没与未央相混。",
+      "连续回归": "同窗排，毛巾、门锁、左右机位保持；奶白篮由空到有衣。"
+    },
+    "G3": {
+      "身份衣装": "未央的金星马尾、刘海、开衫可辨。",
+      "解剖站位": "伸手触面板右圆控件，另一只手持洗剂，门闭，筒内水和衣服、下方蓝灰篮未见剩衣；这是倒完后启动瞬间，非画出倒篮动作本身。",
+      "逐字": "27分钟；小标快洗。",
+      "泡尾读序": "无人物对白，屏和动作同步。",
+      "连续回归": "与 G1 相同机顶毛巾、窗边机、圆控件；由 END 到 27分钟，深色蓝灰篮非朋友的奶白篮。"
+    },
+    "G4": {
+      "身份衣装": "两人仍依 P03 日常装；未央金星、马尾、刘海和面部辨识点成立，朋友浅色鞋。",
+      "解剖站位": "未央面向右转头看朋友；本人左臂从画面右肩落至机顶，但手掌指尖搭在台沿，没有离沿的可见间隙；右手在画面左自然垂。朋友靠画面右机器，奶白篮贴足。",
+      "逐字": [
+        "其实你刚才要是真给我掏出来了，我也不生气。",
+        "我知道你不生气。",
+        "但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。",
+        "也是。"
+      ],
+      "泡尾读序": "最高右泡先开口，尾向朋友方向但与发顶有空距；左侧中、下两个未央气泡通过颈部相连，下泡尾指向未央；最末右侧也是尾指向朋友。正常读序可成立。",
+      "连续回归": "俯角之下机前缘及控制区仍在未央左手一侧，朋友仍在右侧；橙袋颜色、轮廓及分出的长肩带支持同袋，但后短柄两个落点不都能独立追到后袋壁。"
+    }
+  },
+  "challenge_checks": [
+    {
+      "check_key": "g4_anatomical_left_release",
+      "question": "可否反证为右手、仍扶台沿，或离开的是别的位置？",
+      "location": "G4 1024×1536绝对像素，左肩约(683,1177)→左肘(724,1279)→左腕(682,1346)→指尖(646–678,1370–1394)；右垂手(548,1370)；控制件约(710,1438)",
+      "observation": "头转向右友但开衫前襟可见，以本人左右判定画面右是左臂。手掌压在机顶窄沿附近，手指覆盖并撘过边线，未见手与台沿分离的白隙、落下路径或离边动作。不是错手，而是没有画出松离。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读作停在机边扶着说话，不是松手再听。",
+      "issue_id": "DOT-1209-P04-R08-V021-IMMEDIATE-01"
+    },
+    {
+      "check_key": "g4_rear_handle_left_anchor",
+      "question": "后短柄左端是否能越过遮挡单独追到后袋壁？",
+      "location": "G4 后柄弧顶(975,1198)，左腿(956–966,1210–1221)，前柄遮挡区(939–969,1205–1240)",
+      "observation": "后方小弧可辨，左腿下行随即被前方较大提手重叠截断；没有可独立追到后袋壁的左缝点。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "能认出有第二个环形轮廓，不能证实它左端确实连后壁。",
+      "issue_id": "DOT-1209-P04-R08-V021-IMMEDIATE-02"
+    },
+    {
+      "check_key": "g4_rear_handle_right_anchor",
+      "question": "后短柄右端是否能和肩带分开追到后袋壁？",
+      "location": "G4 后柄右腿(988–994,1212–1229)；暗色后口沿(984–1001,1221–1233)；肩带(998–1005,1195–1225)",
+      "observation": "右腿与肩带有独立轮廓，可沿右腿看到到达深色后口边；但接触线在袋口叠线处终止，无法进一步确认后袋壁固定点。",
+      "result": "uncertain",
+      "severity": "blocking",
+      "reader_impact": "不能从轮廓推定缝接拓扑；肩带本身没有被误当短柄。",
+      "issue_id": "DOT-1209-P04-R08-V021-IMMEDIATE-03"
+    },
+    {
+      "check_key": "g4_new_regression",
+      "question": "重构俯角后是否新增硬伤？",
+      "location": "G4 (485–1019,745–1533)，特别是(653,896)相连泡、(926,917)第一尾、(833–983,1355–1519)奶白篮、(638–725,1383–1531)洗机控制区",
+      "observation": "除了左手离边与后柄落点两个指定缺口，无另一个可确证阻断项。未央两泡虽相连仍分段，首尾远于发顶但方向与朋友位置相符；篮中明确留有从 G2 收起的衣服。新俯角切去洗机正面下部，不单独据此判成换机。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "整页仍能读懂洗机交接和四句往返，注意第一泡归属稍依赖空间。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1209-P04-R08-V021-IMMEDIATE-01",
+      "location": "G4 1024×1536绝对像素，左肩约(683,1177)→左肘(724,1279)→左腕(682,1346)→指尖(646–678,1370–1394)；右垂手(548,1370)；控制件约(710,1438)",
+      "observation": "头转向右友但开衫前襟可见，以本人左右判定画面右是左臂。手掌压在机顶窄沿附近，手指覆盖并撘过边线，未见手与台沿分离的白隙、落下路径或离边动作。不是错手，而是没有画出松离。",
+      "severity": "blocking",
+      "reader_impact": "读作停在机边扶着说话，不是松手再听。"
+    },
+    {
+      "issue_id": "DOT-1209-P04-R08-V021-IMMEDIATE-02",
+      "location": "G4 后柄弧顶(975,1198)，左腿(956–966,1210–1221)，前柄遮挡区(939–969,1205–1240)",
+      "observation": "后方小弧可辨，左腿下行随即被前方较大提手重叠截断；没有可独立追到后袋壁的左缝点。",
+      "severity": "blocking",
+      "reader_impact": "能认出有第二个环形轮廓，不能证实它左端确实连后壁。"
+    },
+    {
+      "issue_id": "DOT-1209-P04-R08-V021-IMMEDIATE-03",
+      "location": "G4 后柄右腿(988–994,1212–1229)；暗色后口沿(984–1001,1221–1233)；肩带(998–1005,1195–1225)",
+      "observation": "右腿与肩带有独立轮廓，可沿右腿看到到达深色后口边；但接触线在袋口叠线处终止，无法进一步确认后袋壁固定点。",
+      "severity": "blocking",
+      "reader_impact": "不能从轮廓推定缝接拓扑；肩带本身没有被误当短柄。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1209-P04-R08-V021-IMMEDIATE-01",
+    "DOT-1209-P04-R08-V021-IMMEDIATE-02",
+    "DOT-1209-P04-R08-V021-IMMEDIATE-03",
+    "DOT-1209-P04-R08-V016-READ-01",
+    "DOT-1209-P04-R08-V016-READ-02"
+  ],
+  "outcome": "fail",
+  "focus": "anatomy_position",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R08-v021-immediate-独立绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R08-v021-immediate-raw.json",
+  "review_phase": "immediate",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P04",
+      "version": "v021",
+      "bytes": 2552177,
+      "sha256": "6393dd0efe58e5dd8c94a2dc61004265f791e7b1b20a42cf5f0a6a1828df65ea",
+      "git_blob": "41513c40d6f5bb1a2e979b159ed26a0694f8593f"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R08-v021-immediate-raw.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1209-P04-R08-V016-READ-01": {
+      "result": "still_present",
+      "location": "G4 1024×1536绝对像素，左肩约(683,1177)→左肘(724,1279)→左腕(682,1346)→指尖(646–678,1370–1394)；右垂手(548,1370)；控制件约(710,1438)",
+      "observation": "头转向右友但开衫前襟可见，以本人左右判定画面右是左臂。手掌压在机顶窄沿附近，手指覆盖并撘过边线，未见手与台沿分离的白隙、落下路径或离边动作。不是错手，而是没有画出松离。"
+    },
+    "DOT-1209-P04-R08-V016-READ-02": {
+      "result": "still_present",
+      "location": "G4 后柄弧顶(975,1198)，左腿(956–966,1210–1221)，前柄遮挡区(939–969,1205–1240)；G4 后柄右腿(988–994,1212–1229)；暗色后口沿(984–1001,1221–1233)；肩带(998–1005,1195–1225)",
+      "observation": "后方小弧可辨，左腿下行随即被前方较大提手重叠截断；没有可独立追到后袋壁的左缝点。；右腿与肩带有独立轮廓，可沿右腿看到到达深色后口边；但接触线在袋口叠线处终止，无法进一步确认后袋壁固定点。"
+    }
+  },
+  "release_eligible": false,
+  "repair_candidate_slot": 3
+}

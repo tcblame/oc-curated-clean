@@ -1,0 +1,130 @@
+{
+  "image_id": "DS20261126-05-P04",
+  "batch_round_id": "READER-20261209-LAUNDRY-P04-R08",
+  "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04:20261209-LEFT-HAND-ACTION-PLANE",
+  "round": 2,
+  "image_version": "v019",
+  "image_sha256": "161d05b11e06987b5eead63dd43eef930846ec31ee687e8bc9a9339bbb292870",
+  "opened_image": true,
+  "opened_at": "2026-12-09T15:58:01Z",
+  "reviewed_at": "2026-12-09T15:58:16Z",
+  "reviewer": "/root/laundry_r08_v019_immediate",
+  "actual_reader": "/root/laundry_r08_v019_immediate",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/laundry_r08_v019_immediate",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R08-v019-immediate-创建回执.json",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": [
+    "坐标以整页左上为原点（1024×1536），为视觉估读。",
+    "G1 左上 END 与拟声同一视线，朋友手明确握右侧门扣；G2 门往画面左开，朋友一手从筒口取衣一手到奶白篮，未央在右边等待。",
+    "G3 关门且玻璃后可见水流与衣服，蓝灰篮底部虽出框但可见部分未见衣物；只画启动结果，不声称看到倾倒过程。",
+    "G4 显示仍为27分钟；两人视线对接，朋友背靠画面右边烘机，奶白篮贴近其鞋外侧。P03橙袋的长带＋双短柄关系在v019仍可读到轮廓，但轮廓不等于两端已接到后袋壁。",
+    "自动继承父上下文含记忆摘要和其他历史项目，工具目录显示旧报告文件名但未打开，未主动检索历史、提示词或KB。"
+  ],
+  "challenge_checks": [
+    {
+      "check_key": "g4_person_left_hand",
+      "question": "是否其实是右手，或仍在按启动钮？",
+      "location": "G4 左肩(656,1165)→左肘(662,1312)→左腕(585,1300)→指尖(515–547,1265–1294)；钮(579,1358)；右手(784,1438)",
+      "observation": "由背部方向追袖，接画面左边伸展的是人物自身左肩，不是从右肩跨身；手张开在台沿上方/边缘，已经不在钮面；身体留向机台、脸转向朋友，右手下垂。静帧本身不分辨手掌是否完全离开台面。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "能读出松钮后转脸，非换手或继续按钮。"
+    },
+    {
+      "check_key": "g4_rear_handle_left",
+      "question": "后短柄左端是否可一路追到后袋壁，而非被前侧长带/袋沿吞没？",
+      "location": "G4 (924–952,1230–1257)",
+      "observation": "较后方拱的左侧向下到袋口左边，线在长带与前沿重叠处消失，没有从重叠线继续入后袋壁的独立接点。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "后短柄左端看不出明确固定在袋壁。",
+      "issue_id": "DOT-1209-P04-R08-V019-IMMEDIATE-02"
+    },
+    {
+      "check_key": "g4_rear_handle_right",
+      "question": "后短柄右端能和长带分开并独立追入后袋壁吗？",
+      "location": "G4 (982–1008,1225–1260)",
+      "observation": "右侧可辨后拱下弯，但落点汇进右袋口/外轮廓交点；可区分右侧长带的大段走向，不能把袋口并线当成后壁独立接点。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "右侧有柄弧却无可独立核验的后壁连接。",
+      "issue_id": "DOT-1209-P04-R08-V019-IMMEDIATE-03"
+    },
+    {
+      "check_key": "new_hard_regression",
+      "question": "换为背视是否引入新硬伤：手穿台、右手反常、两人错位或机台跳轴？",
+      "location": "G4 (487–798,1128–1533) 及 (799–1017,946–1530)，对照 G1–3 同侧窗、屏钮以及 v016",
+      "observation": "手在上台面/台沿处而未穿进立面；右手松垂，朋友仍在右机旁，奶白篮仍贴脚，屏钮和窗排可认。同页 G1–3 道具和人物关系保留。除后短柄接点外未见新增阻断；G4 第一泡尾虽偏长悬空，仍落在朋友同一竖向，未显示改属。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "新背视不致使启动转身或人物站位难以辨认。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1209-P04-R08-V019-IMMEDIATE-02",
+      "location": "G4 (924–952,1230–1257)",
+      "observation": "较后方拱的左侧向下到袋口左边，线在长带与前沿重叠处消失，没有从重叠线继续入后袋壁的独立接点。",
+      "severity": "blocking",
+      "reader_impact": "后短柄左端看不出明确固定在袋壁。"
+    },
+    {
+      "issue_id": "DOT-1209-P04-R08-V019-IMMEDIATE-03",
+      "location": "G4 (982–1008,1225–1260)",
+      "observation": "右侧可辨后拱下弯，但落点汇进右袋口/外轮廓交点；可区分右侧长带的大段走向，不能把袋口并线当成后壁独立接点。",
+      "severity": "blocking",
+      "reader_impact": "右侧有柄弧却无可独立核验的后壁连接。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1209-P04-R08-V019-IMMEDIATE-02",
+    "DOT-1209-P04-R08-V019-IMMEDIATE-03",
+    "DOT-1209-P04-R08-V016-READ-02"
+  ],
+  "outcome": "fail",
+  "focus": "anatomy_position",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R08-v019-immediate-独立绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R08-v019-immediate-raw.json",
+  "review_phase": "immediate",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P04",
+      "version": "v019",
+      "bytes": 2456310,
+      "sha256": "161d05b11e06987b5eead63dd43eef930846ec31ee687e8bc9a9339bbb292870",
+      "git_blob": "855a7621c6ee1b048802b2c4270921308831a5c7"
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_P04左手双柄后继/R08-v019-immediate-raw.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1209-P04-R08-V016-READ-01": {
+      "result": "resolved",
+      "location": "G4 左肩(656,1165)→左肘(662,1312)→左腕(585,1300)→指尖(515–547,1265–1294)；钮(579,1358)；右手(784,1438)",
+      "observation": "由背部方向追袖，接画面左边伸展的是人物自身左肩，不是从右肩跨身；手张开在台沿上方/边缘，已经不在钮面；身体留向机台、脸转向朋友，右手下垂。静帧本身不分辨手掌是否完全离开台面。"
+    },
+    "DOT-1209-P04-R08-V016-READ-02": {
+      "result": "still_present",
+      "location": "G4 (924–952,1230–1257)；G4 (982–1008,1225–1260)",
+      "observation": "较后方拱的左侧向下到袋口左边，线在长带与前沿重叠处消失，没有从重叠线继续入后袋壁的独立接点。；右侧可辨后拱下弯，但落点汇进右袋口/外轮廓交点；可区分右侧长带的大段走向，不能把袋口并线当成后壁独立接点。"
+    }
+  },
+  "release_eligible": false,
+  "repair_candidate_slot": 1
+}
