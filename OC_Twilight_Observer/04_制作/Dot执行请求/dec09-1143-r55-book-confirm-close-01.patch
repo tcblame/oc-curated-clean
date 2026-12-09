@@ -1,0 +1,293 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index fff4539f9f82cc456a164960880594c4e06091ab..8517832de43d486639b7b7f11ce1ea2c99423e83 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -8715,7 +8715,8 @@
+                     "blocked_at": "2026-12-09T11:48:29Z",
+                     "resume_when": "按现行规则登记实质不同的镜位和完整正文、用原图位及累计账本重新冻结；本轮不以旧画法重复。"
+                   }
+-                }
++                },
++                "closed_at": "2026-12-09T11:57:03.449Z"
+               }
+             ]
+           },
+@@ -75755,6 +75756,119 @@
+               "observation": "Outer-front zipper is horizontal with pull left in both. Open book uses upper opening in G2; G4 upper track is closed across the rounded top, with separate slider on viewer right."
+             }
+           }
++        },
++        {
++          "image_id": "DS20261126-06-P08",
++          "batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-BINDING-OBLIQUE",
++          "batch_round_id": "READER-20261201-SEVEN-R55",
++          "round": 5,
++          "image_version": "v032",
++          "image_sha256": "d24832cfd444943910172a6065d01555d65216e550f81c12b2a2d327dc40da7f",
++          "opened_image": true,
++          "opened_at": "2026-12-09T11:56:24.581591368Z",
++          "reviewed_at": "2026-12-09T11:56:53.672633462Z",
++          "reviewer": "/root/r55_book_v032_formal_same",
++          "actual_reader": "/root/r55_book_v032_formal_same",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r55_book_v032_formal_same",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R55-Book-v032同版创建凭据.json",
++          "history_inherited": true,
++          "memory_attached": true,
++          "previous_reviews_visible": null,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "observations": {
++            "composition": "2×2 clean left-right then second row. G1/2 cafeteria queue and staged book handoff; G3 warm flashback bridge; G4 same service line and overhead food boards, visually distinct return.",
++            "characters_actions": "G1 ponytail/star/candy and short-haired purple bob visually distinct; cream vs navy sleeves, friend hugs blue book. G2 short-haired friend glances back while holding the book by its upper edge and opening her own shoulder bag; lead behind her empty-handed with candy. G3 separate cream-cuffed hands support the open book. G4 friend ahead turns toward lead, lead follows candy-in-mouth, both arms show movement and neither holds book.",
++            "continuity": "Deep-blue 大众天文学 cover G1–G2. Separate light-beige friend's shoulder bag and lead's dark blue bag. G3 matches P02 book close-up's black-hole print and card/gutter context; G4 friend has book fully put away.",
++            "text_and_dialogue": "G1 你上回课间看书的时候自己嘟囔了一句，说黑洞那章挺好看。我听见了。 / 我嘟囔了？ / 你嘟囔了。 G2 我什么时候嘟囔的…… G3 好看。 G4 你快点，红烧肉快没了。 / 来了来了。 All match; normal black type in balloons, pencil annotation only in G3 on paper.",
++            "visual_quality": "Distinguishable hairstyles and bag silhouettes; cream/navy/plaid and gold star consistent across current panels; no blocking visible anatomy or rendering defect. Small printed prose in flashback is texture rather than story text."
++          },
++          "challenge_checks": [
++            {
++              "check_key": "seal",
++              "question": "Same circular old date and relative position, not a new graphic?",
++              "location": "G3 vs P02 G2",
++              "observation": "Red circular old stamp reads 2019.06.12, on ruled card near right side just left/above same folded corner, not on book. Matches relative graphic placement in approved P02; fully concealed card bottom prevents absolute coordinate comparison.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "Reidentifies the card."
++            },
++            {
++              "check_key": "bag",
++              "question": "Are there really two separate zippers and not a book entering the front compartment?",
++              "location": "G2 and G4",
++              "observation": "G2 book slides through open curved upper main mouth; front horizontal zipper is separate with left pull. G4 same beige bag shows closed curved top track with right pull and separate horizontal front track with left pull; book no longer showing.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "Put-away action resolves at return."
++            },
++            {
++              "check_key": "paper_fold",
++              "question": "Is the triangular fold on the hard card, not a turned book page?",
++              "location": "G3 near chapter top and gutter",
++              "observation": "Fold confined to tan ruled card silhouette, on its lower visible right edge next to stamp. White book page has uninterrupted plane/edge in front; separate card emerges behind chapter top beside gutter. Triangular area ends where card meets edge of page, not on the white page.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "Visual reveal is about the card."
++            },
++            {
++              "check_key": "annotation_and_door",
++              "question": "Can the flashback and the note be read without dialogue inference?",
++              "location": "G3",
++              "observation": "Warm vertical wooden door/window edge is visible at right (not just bokeh). 黑洞 printed heading and photo under it, with slanted pencil stroke, tick and single 好看。 farther down on same perspective plane; no balloon.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "Separates earlier library glimpse from present queue and shows why the page matters."
++            },
++            {
++              "check_key": "dialogue_and_tails",
++              "question": "Do any bubbles force a reversal or wrong speaker?",
++              "location": "G1, G2, G4",
++              "observation": "G1 top-left tail to left ponytail, second to right crown, final diagonally up-left beside lead's face/neck; G2 single to purple crown; G4 upper-left to friend and lower-right to lead's crown. Wording exact in visible reading order.",
++              "result": "pass",
++              "severity": "blocking",
++              "reader_impact": "Preserves question and reply timing."
++            },
++            {
++              "check_key": "current_action",
++              "question": "Would the cafeteria framing or poses imply a different sequence?",
++              "location": "G1/G2/G4",
++              "observation": "Friend holds then stows book and moves ahead, with lead following; shared serving counter/food signs and queue rails confirm return. G1 friend's lips parted and brows subdued, not strongly furrowed, but questioning look reads.",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "Sequence clear."
++            }
++          ],
++          "issues": [],
++          "issue_ids": [],
++          "outcome": "pass",
++          "focus": "anatomy_position",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R55-Book-v032同版正式审核绑定.json",
++          "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R55-Book-v032-formal-same-raw.json",
++          "review_phase": "batch_rereview",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-06-P08",
++              "version": "v032",
++              "bytes": 2491205,
++              "sha256": "d24832cfd444943910172a6065d01555d65216e550f81c12b2a2d327dc40da7f",
++              "git_blob": "af42448ce8a07d03c91a4b3b3df2b82ae1d1ca5e"
++            },
++            "target_opens": 1,
++            "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R55-Book-v032-formal-same-raw.json"
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -76645,7 +76759,7 @@
+           "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R55_借书卡P08_v032_同版不改图处置.json"
+         }
+       ],
+-      "next_action": "保留三图选择及真实正式结论；同一版本三次正式通过与问题核销前不放行。",
++      "next_action": "同版独立确认已登记，按真实连续通过次数和历史问题核销后续，不提前放行。",
+       "budget_id": "DS20261126-06-P08",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/原生调用预算.json",
+       "budget_scope": "image",
+@@ -77412,7 +77526,7 @@
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1643接续/借书卡P08_v029_同画法首发全文补记_G4.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "remaining_actual_presentation_generations": 5,
+-        "current_round": 4
++        "current_round": 5
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+@@ -77424,7 +77538,7 @@
+         "archive_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_v032_入选原件验真.json",
+         "preview_review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-book-v032-immediate-独立绑定.json",
+         "preview_outcome": "pass",
+-        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-book-v032-formal-独立绑定.json",
++        "formal_rereview_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R55-Book-v032同版正式审核绑定.json",
+         "formal_rereview_outcome": "pass",
+         "release_eligible": false
+       },
+@@ -77456,7 +77570,7 @@
+           1536
+         ],
+         "release_eligible": false,
+-        "review_state": "三图入选后的正式复审 pass，未放行",
++        "review_state": "R55 再次同版独立整图 pass，未放行",
+         "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_v032_真实终态.json",
+         "git_external_archive": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/借书卡P08_v032_入选原件验真.json",
+         "independent_first_rereview": {
+@@ -213949,7 +214063,7 @@
+           ]
+         }
+       ],
+-      "next_action": "同画法实际五张或以上未过，原图位保留，停止旧画法再写新完整镜位。",
++      "next_action": "五张或以上真实未过，已按原图位改为隔巷长焦固定镜位；v024 冻结后先全页独立首读，核实预检再发，保留原累计。",
+       "budget_id": "DS20261126-10-P04",
+       "native_budget_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/原生调用预算.json",
+       "budget_scope": "image",
+@@ -214128,6 +214242,29 @@
+           "remaining_actual_presentation_generations": 5,
+           "current_round": 6,
+           "abandoned_at": "2026-12-09T06:56:08.466826879Z"
++        },
++        {
++          "work_order_id": "READER-20261201-SEVEN",
++          "image_id": "DS20261126-10-P04",
++          "budget_id": "DS20261126-10-P04",
++          "execution_mode": "batch_review_repair",
++          "policy_version": "reader-impact-v1",
++          "maximum_total_actual_generation_rounds": 5,
++          "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-REVERSE-THRESHOLD",
++          "presentation_id": "DS20261126-10-P04-PRESENTATION-20261209-REVERSE-THRESHOLD",
++          "opened_at": "2026-12-09T07:47:58.382Z",
++          "status": "abandoned",
++          "presentation_status": "abandoned",
++          "start_image_version": "v018",
++          "start_image_sha256": "0955ff1fcd80464fd49eed7b0ee0d9c0a7c04a093db8c6e26aa4beb9a36fe11c",
++          "image_version": "v024",
++          "image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
++          "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_门槛俯看与巷底仰看_完整提示词_未发.txt#git-blob:e342f535c6bb8178c234b9d6bf3a7f445d6797fc",
++          "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_五实图后换画法凭据.json",
++          "prior_actual_generation_rounds_in_same_presentation": 0,
++          "remaining_actual_presentation_generations": 5,
++          "current_round": 5,
++          "abandoned_at": "2026-12-09T11:48:29Z"
+         }
+       ],
+       "policy_reassessment_lineage": {
+@@ -214525,7 +214662,7 @@
+         }
+       ],
+       "presentation_iteration": {
+-        "status": "pending",
++        "status": "description_ready",
+         "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-REVERSE-THRESHOLD",
+         "abandoned_at": "2026-12-09T11:48:29Z",
+         "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-独立绑定.json",
+@@ -214537,7 +214674,19 @@
+           "DOT-1209-MAP-R46-V014-MOUTH-TAILS"
+         ],
+         "trigger": "five_real_failed_outputs",
+-        "release_eligible": false
++        "release_eligible": false,
++        "iterated_at": "2026-12-09T11:57:03.458Z",
++        "iterated_by": "dot",
++        "workflow_policy": "dot-independent-v1",
++        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_R55_隔巷长焦固定镜位_完整草案_未发.txt#git-blob:3f41e8a5942636042d02b125e87a34e5399bf15c",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_五实图后换为隔巷固定镜位凭据.json",
++        "presentation_shift": {
++          "axis": "camera",
++          "panel": "G1/G2",
++          "before": "从学生车旁的下端仰看",
++          "after": "摄影机退到巷对面的开口，在楼梯对边用长焦近正侧面看",
++          "expected_read": "上排改为隔巷长焦固定镜位，梯子逐级同位置，人物动而梯子不动；八次升高都可直接沿同一清楚轮廓数，不靠墙板或不同角度的透视细线补证。"
++        }
+       },
+       "review_batch": {
+         "work_order_id": "READER-20261201-SEVEN",
+@@ -214546,21 +214695,19 @@
+         "execution_mode": "batch_review_repair",
+         "policy_version": "reader-impact-v1",
+         "maximum_total_actual_generation_rounds": 5,
+-        "batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-REVERSE-THRESHOLD",
+-        "presentation_id": "DS20261126-10-P04-PRESENTATION-20261209-REVERSE-THRESHOLD",
+-        "opened_at": "2026-12-09T07:47:58.382Z",
+-        "status": "abandoned",
+-        "presentation_status": "abandoned",
+-        "start_image_version": "v018",
+-        "start_image_sha256": "0955ff1fcd80464fd49eed7b0ee0d9c0a7c04a093db8c6e26aa4beb9a36fe11c",
++        "batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
++        "presentation_id": "DS20261126-10-P04-PRESENTATION-20261209-FIXED-TELEPHOTO",
++        "opened_at": "2026-12-09T11:57:03.458Z",
++        "status": "in_progress",
++        "presentation_status": "in_progress",
++        "start_image_version": "v024",
++        "start_image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
+         "image_version": "v024",
+         "image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
+-        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_门槛俯看与巷底仰看_完整提示词_未发.txt#git-blob:e342f535c6bb8178c234b9d6bf3a7f445d6797fc",
+-        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_五实图后换画法凭据.json",
++        "description_source_revision": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_R55_隔巷长焦固定镜位_完整草案_未发.txt#git-blob:3f41e8a5942636042d02b125e87a34e5399bf15c",
++        "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_五实图后换为隔巷固定镜位凭据.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+-        "remaining_actual_presentation_generations": 5,
+-        "current_round": 5,
+-        "abandoned_at": "2026-12-09T11:48:29Z"
++        "remaining_actual_presentation_generations": 5
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+@@ -215098,6 +215245,21 @@
+             "after": "相机在阿姨身后近肩，高位斜俯看",
+             "expected_read": "从两头数八道真实升高，长平台不充短踏面，同墙和盆栽互证，G3三箱到绿棚。"
+           }
++        },
++        {
++          "status": "pending",
++          "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-REVERSE-THRESHOLD",
++          "abandoned_at": "2026-12-09T11:48:29Z",
++          "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-独立绑定.json",
++          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/DS20261126-10-P04_v024_候选3_完整拟发.txt",
++          "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_门槛俯看与巷底仰看_完整提示词_未发.txt#git-blob:e342f535c6bb8178c234b9d6bf3a7f445d6797fc",
++          "issue_ids": [
++            "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS",
++            "DOT-1209-R51-MAP-V021-G1-SECOND-TAIL",
++            "DOT-1209-MAP-R46-V014-MOUTH-TAILS"
++          ],
++          "trigger": "five_real_failed_outputs",
++          "release_eligible": false
+         }
+       ],
+       "latest_candidate_handoff_history": [
