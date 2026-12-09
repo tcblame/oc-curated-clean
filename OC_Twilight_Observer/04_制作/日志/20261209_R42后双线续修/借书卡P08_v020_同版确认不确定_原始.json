@@ -1,0 +1,79 @@
+{
+  "context_id": "/root/book_r43_v020_confirm2",
+  "fork": "none",
+  "initial_exposure": {
+    "task": "获知目标路径、指纹、验收关注点及需复判的历史 issue ID；未收到任何 v020 既有审核结论。",
+    "automatic_memory": "运行上下文自动呈现有旧版本背景/旧结论；未复述，未使用，无 v020 同版结论。",
+    "manual_history_or_memory_opened": false,
+    "kb_hints": "none"
+  },
+  "target": {
+    "path": "/workspace/shared/dec06review/1209-r43-r17-live/DS20261126-06-P08_v020_模型原图.png",
+    "bytes": 2528795,
+    "sha256": "1faadcf4392e9045583fb96403a0adf659275796ae7c2cd2ccfa956037f7d190",
+    "git_blob": "c78bdd1a834597263e5c51e9c308d87ab5c3ca64",
+    "fingerprints_verified": true
+  },
+  "read_receipt": {
+    "view_image_immediately_before_utc": "2026-12-09T02:57:32Z",
+    "all_observations_completed_utc": "2026-12-09T02:57:41Z",
+    "clock_tool": "clock.curr_time",
+    "target_visual_opens": 1,
+    "visual_tool": "functions.exec → tools.view_image → image(r.image_url)",
+    "identity": "本独立子 Agent /root/book_r43_v020_confirm2；用 BOFT 对未央面部、刘海、马尾和金星，用本篇 P07/P02 确认服装。",
+    "base64_saved": false,
+    "actual_tool_calls": [
+      "functions.exec → tools.exec_command: cat acceptance.json; wc -c, sha256sum, git hash-object 目标 PNG（指纹，非视觉打开）",
+      "functions.exec → tools.view_image: 01-BOFT-v002.png",
+      "functions.exec → tools.view_image: 02-P07-v007.png",
+      "functions.exec → tools.view_image: 03-P02-v011.png",
+      "clock.curr_time",
+      "functions.exec → tools.view_image: DS20261126-06-P08_v020_模型原图.png",
+      "clock.curr_time"
+    ],
+    "reference_root": "/workspace/shared/dec06review/1209-sev-after-r41/book-refs/",
+    "coordinate_system": "显示图约 1200×1312，左上为原点，坐标是目测近似值。"
+  },
+  "observations": [
+    {
+      "panel": "G1",
+      "seen": "左未央黑高马尾、金星、米白针织、浅色包带、嘴边糖棒；右侧灰紫短发朋友皱眉看左，用双臂抱深蓝《大众天文学》，有左侧书脊红白编号签。背景窗口灯牌和队列。三泡自上而下。最后一泡的左上边朝嘴边出尖，但与糖棒投影在同一条窄斜线上，端点不能可靠独立分开。未央手部下方裁切，无第二本书露出。"
+    },
+    {
+      "panel": "G2",
+      "seen": "未央仍在后，短发朋友在前且回头，手搭在深蓝书上缘，将相同封面的书送入其身上的深色双肩包；封面题字露在袋口。未央仍叼糖，无书；单泡尾至短发上方。画面是单帧，不能从糖棒静止形状独证转了半圈。"
+    },
+    {
+      "panel": "G3",
+      "seen": "上方木色门框与竖向银色件、暖光树影把现实队列切到馆门回想。米白袖口的手托摊开的深蓝书；左边奶白卡独立压在平页上，淡蓝格纹、红圆日期戳 2019.06.12、右下实体三角折角可见。右页先见黑洞标题、倾斜黑洞照片和密排行文，再见右下斜写的一次‘好看。’、斜下划线与小勾；没有气泡。"
+    },
+    {
+      "panel": "G4",
+      "seen": "食堂的同一背景窗口、队列和右侧围栏复现。短发朋友在前回头，深色双肩包合拢、可见拉链头、不见蓝书；未央背浅色单肩包，叼糖、空手前倾跟上。画幅裁到裙腿，未独证步数或鞋袜。两泡按上后下，分别向短发和未央头边。"
+    }
+  ],
+  "active_falsification": [
+    {"at":"G1 x228–260, y354–395","alternative":"把第三泡的斜尖仅当成糖棒，或误归右侧朋友。","test":"泡在短发朋友脸左侧，但右边缘无指向她的尾；沿其左上轮廓追到嘴边时，尖线与由嘴伸出的糖棒轮廓重叠。语义和位置支持未央，但无法确认一条可独立追踪的尾尖。"},
+    {"at":"G3 x190–245, y1088–1148","alternative":"三角形是书页角。","test":"三角上缘和突出的右端接在蓝线奶白卡自身右边/底边；背后平书页连续延伸，书页本身没有在此终止。排除书页折角。"},
+    {"at":"G3 x7–586, y750–1188；对照 P02 G2–G4","alternative":"只是另一张通用黑洞书页/另一张泛红戳卡。","test":"卡的右下戳位、2019.06.12、蓝横竖格及小折角方位吻合；对开右页同为黑洞标题、标题下分界、倾斜星环图、图下密排文字。P08 的近景下角新可辨注记不等于换版，正文细字不主张逐字符同一。"},
+    {"at":"G3 x155–260, y663–792","alternative":"只是暖色虚化，无法识别场所。","test":"竖直门扇/门框接缝与银色门件可辨，形态与 P02 的木门材料对应；非单凭暖光。"},
+    {"at":"G2 x860–1045, y348–627；G4 x889–1032, y1002–1216","alternative":"未央接书，或深色包被换人。","test":"搭书的手接深蓝衣袖，深包的肩带连续到短发背部，米白衣袖/米白肩包在左侧独立。G4 同一个深包回到短发身后且不外露书，未央手部没有书。"}
+  ],
+  "five_categories": {
+    "identity_outfit": {"decision":"PASS","evidence":"G1/G2/G4 面与发型配件对应两位角色，米白针织、深裙/灰裙和两种包延续 P07；G3 米白袖口与 P02 回想身份一致。目标构图不见鞋袜，不视为换装证据。"},
+    "anatomy_position": {"decision":"PASS","evidence":"G1 护书手与短发袖连续；G2 深衣袖手搭书、书进包；G3 托书手与书下沿有接触；G4 两人前后分层并前倾跟走，未见多肢、归属错乱或互穿。步数和糖棒旋转不从静帧强证。"},
+    "exact_text": {"decision":"PASS","six_dialogues":["你上回课间看书的时候自己嘟囔了一句，说黑洞那章挺好看。我听见了。","我嘟囔了？","你嘟囔了。","我什么时候嘟囔的……","你快点，红烧肉快没了。","来了来了。"],"handwritten":"好看。","evidence":"换行不改变文字；手写仅一次，后侧勾为独立标记。"},
+    "balloons_reading": {"decision":"UNCERTAIN","evidence":"G1 顺序从长泡到右上问句再到低位回答，前二尾分别向对应头；G2单泡、G4双泡归属明确，G3无泡。G1 第三泡侧尖在嘴边糖棒上重叠，不能无歧义验证符合独立头旁尾线。"},
+    "continuity_regression": {"decision":"PASS","evidence":"P07 食堂队尾、深蓝书题、短发深色背包、未央浅肩包延续；G2现实→G3馆门书页→G4食堂和已收进包的整本书闭环。G3卡角可分，旧戳日、格纹、版心图像与参考相符。"}
+  },
+  "issue_status": {
+    "id": "DOT-1209-DS20261126-06-P08-v019-G1-TAIL3",
+    "state": "OPEN_UNCERTAIN",
+    "v020_evidence": "第三泡已有朝未央嘴边的侧尖形状，但与棒棒糖杆斜线重合，实际独立末端不能可靠确认；没有把旧结论当证据，也不把它报告为已关闭。"
+  },
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "decision": "UNCERTAIN",
+  "release_pass": false
+}
