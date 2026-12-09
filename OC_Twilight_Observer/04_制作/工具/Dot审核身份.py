@@ -178,7 +178,7 @@ def verify_new_reviews(root, before, after, *, private_batch_originals=()):
             if composite.KEY in batch and row.get("batch_id") == batch.get("batch_id"):
                 composition = composite.read_receipt(root, batch[composite.KEY])
                 proof = composition["output"]
-                require(iid == composite.IMAGE and row.get("opened_image") is True
+                require(iid == composition["image_id"] and row.get("opened_image") is True
                         and (row.get("image_version"), row.get("image_sha256")) == (proof["version"], proof["sha256"])
                         and row.get("review_phase") != "immediate", "合成确认须为真实同版独立正式全图实读")
                 evidence = record(root, row["evidence"])

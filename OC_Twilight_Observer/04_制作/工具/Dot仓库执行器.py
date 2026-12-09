@@ -416,7 +416,7 @@ def protect_manifest_history(old, new, publication_targets=()):
                 fixed_fields(prior, batch, ("budget_id",), rid)
                 if prior.get("work_order_id"):
                     require(batch.get("work_order_id") == prior["work_order_id"] and
-                            ((rid == composite.IMAGE and composite.KEY in batch) or
+                            ((rid in composite.SCOPES and composite.KEY in batch) or
                              (after.get("presentation_iteration") or {}).get("abandoned_batch_id") == prior["batch_id"]),
                             f"{rid} 工单换批须保存原工单、真实次日迭代及原预算")
                     stages.append({"gate": "batch", "step": "plan", "work_order": prior["work_order_id"]})
@@ -651,18 +651,31 @@ def materialize_private_edit_target(work, tip, order, rid, row, request, private
 
 
 def private_composite_request(work, tip, before, after, supplied, local):
-    old = rows_by_id(before["images"], "image_id").get(composite.IMAGE, {})
-    image = rows_by_id(after["images"], "image_id").get(composite.IMAGE, {})
+    previous = rows_by_id(before["images"], "image_id")
+    proposed = rows_by_id(after["images"], "image_id")
+    new_composites = set()
+    for iid, page in proposed.items():
+        current = page.get("review_batch") or {}
+        earlier = (previous.get(iid) or {}).get("review_batch") or {}
+        if current.get(composite.KEY) and (current.get(composite.KEY), current.get("batch_id")) != (
+                earlier.get(composite.KEY), earlier.get("batch_id")):
+            new_composites.add(iid)
+    if supplied is None:
+        require(not new_composites, "登记合成须提供经过验真的私有原件")
+        return None
+    iid = supplied.get("image_id", composite.IMAGE)
+    scope = composite.SCOPES.get(iid)
+    require(scope and new_composites <= {iid}, "一份合成请求只能选择已授权的一个图位")
+    old, image = previous[iid], proposed[iid]
     prior, batch = old.get("review_batch") or {}, image.get("review_batch") or {}
     evidence = batch.get(composite.KEY)
-    registering = evidence and (prior.get(composite.KEY) != evidence or prior.get("batch_id") != batch.get("batch_id"))
-    if not (evidence and (registering or supplied is not None)):
-        require(supplied is None, "私有合成附件仅供已登记的 P06 合成版")
-        return None
+    require(evidence, "私有合成附件仅供已登记的合成版")
+    registering = iid in new_composites
+    order, source_round = scope["order"], scope["source_round"]
     require(matches(batch.get(composite.KEY_BLOB), SHA1)
             and tree_entry(work, tip, evidence) == batch[composite.KEY_BLOB], "须先提交固定的合成凭据")
     proof = composite.read_receipt(work, evidence)
-    require(tree_entry(work, tip, composite.AUTHORIZATION) == proof["approval"]["source_git_blob"]
+    require(tree_entry(work, tip, scope["authorization"]) == proof["approval"]["source_git_blob"]
             and tree_entry(work, tip, proof["evidence"]["coordinate_map_path"]) ==
             proof["evidence"]["coordinate_map_git_blob"]
             and tree_entry(work, tip, proof["evidence"]["route_fact_path"]),
@@ -672,19 +685,24 @@ def private_composite_request(work, tip, before, after, supplied, local):
     require(all(candidate.get(k) == output[k] for k in composite.IDENTITY),
             "合成输出必须与当前工作候选绑定")
     require(composite.valid_batch(image, batch, proof), "合成实读批与输出不符")
-    roles = ("base", "donor", "output") if registering else ("output",)
-    check_fields(supplied, roles)
+    roles = (*scope["sources"], "output") if registering else ("output",)
+    check_fields(supplied, roles, ("image_id",))
     if registering:
         workflow = before["schedule"]["dot"]["batch_workflow"]
-        lane = rows_by_id(workflow["incremental_work_orders"], "work_order_id")[composite.ORDER]
+        lane = rows_by_id(workflow["incremental_work_orders"], "work_order_id")[order]
         wave = lane["rounds"][-1]
-        require(wave["round_id"] == composite.SOURCE_ROUND and wave.get("closed_at")
+        require(wave["round_id"] == source_round and wave.get("closed_at")
                 and composite.valid_transition(work, image, prior, batch),
-                "须在原 P06 R21 真实封账后登记合成实读批")
+                "须在指定的原工单轮真实封账后登记合成实读批")
         require(composite.timestamp(wave["closed_at"]) <= composite.timestamp(proof["completed_at"]),
                 "合成实际完成时间早于原轮封账")
-        require(candidate.get("path") == composite.archive_name(output["version"])
+        require(candidate.get("path") == composite.archive_name(output["version"], iid)
                 and candidate.get("release_eligible") is False, "合成初稿必须保持私有、未放行")
+        if iid == composite.P04:
+            base = old.get("work_order_candidate") or {}
+            require(set(wave["members"]) == {iid} and base.get("release_eligible") is False
+                    and all(base.get(k) == proof["base"][k] for k in composite.IDENTITY),
+                    "P04 合成须使用本图 R06 已封账且仍未放行的 v014 候选")
         ledger = list(committed_original_ledger(work, tip, before, old))
     checked = {}
     for role in roles:
@@ -695,25 +713,25 @@ def private_composite_request(work, tip, before, after, supplied, local):
         spec = proof[role]
         version = spec["version"]
         if role == "output":
-            filename = composite.archive_name(version)
+            filename = composite.archive_name(version, iid)
             terminal = {**spec, "output_git_present": False, "output_path_or_error": filename}
         else:
-            filename = f"{composite.IMAGE}_{version}_模型原图.png"
+            filename = f"{iid}_{version}_模型原图.png"
             entries = [r for r in ledger
                        if (r.get("state"), r.get("target_id"), r.get("work_order_id"), r.get("image_version"))
-                       == ("completed", composite.IMAGE, composite.ORDER, version)
+                       == ("completed", iid, order, version)
                        and all(r.get(k) == spec[k] for k in ("bytes", "sha256", "git_blob"))]
             require(len(entries) == 1, "合成源缺少唯一、真实、同页同工单的模型终态")
             terminal = entries[0]
             require(composite.local_record(work, terminal["tool_receipt"]).get("result") == terminal,
                     "合成源的终态凭据与账本不符")
-        materialize_original_bytes(work, tip, terminal, composite.IMAGE, version, release_id, asset_id, local,
+        materialize_original_bytes(work, tip, terminal, iid, version, release_id, asset_id, local,
                                    filename=filename)
         checked[role] = (work / filename).read_bytes()
     if registering:
         composite.verify_pixels(proof, checked)
-    return {"image_id": composite.IMAGE, "work_order": composite.ORDER, "evidence": evidence,
-            "source_round_id": composite.SOURCE_ROUND, **{k: output[k] for k in composite.IDENTITY}}
+    return {"image_id": iid, "work_order": order, "evidence": evidence,
+            "source_round_id": source_round, **{k: output[k] for k in composite.IDENTITY}}
 
 
 def check_private_original_operation(spec, operation):

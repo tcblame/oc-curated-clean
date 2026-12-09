@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the user's one-page, two-source shoe-surface composite."""
+"""Verify only the explicitly authorized P06 shoes and P04 rear handle composites."""
 from datetime import datetime
 import hashlib
 from io import BytesIO
@@ -15,6 +15,23 @@ KEY_BLOB = "deterministic_composition_blob"
 LOG = "OC_Twilight_Observer/04_制作/日志/"
 AUTHORIZATION = LOG + "20261209_P06鞋面局部合成/P06单页局部合成用户确认.json"
 IDENTITY = ("version", "bytes", "sha256", "git_blob")
+P04 = "DS20261126-05-P04"
+P04_ORDER = "READER-20261209-LAUNDRY-P04"
+P04_AUTHORIZATION = LOG + "20261209_P04后短柄单处合成/P04单页局部合成用户确认.json"
+P04_BASE = {
+    "version": "v014", "bytes": 2508062,
+    "sha256": "cacdbfb8c2ce1164367a05648ac0e28d270ca51bd7148bec5a0fb3c222fc97f0",
+    "git_blob": "913284bbb9ffebdd1bd71eb12f55cf5be2b14e63",
+}
+P04_TARGET = {"x_min": 961, "y_min": 1219, "x_max": 975, "y_max": 1240}
+# Recorded neighbor pixels of the same v014 rear handle, in half-open coordinates.
+P04_SOURCE_BOX = (966, 1225, 973, 1231)
+SCOPES = {
+    IMAGE: {"order": ORDER, "source_round": SOURCE_ROUND, "authorization": AUTHORIZATION,
+            "sources": {"base": "v022", "donor": "v025"}},
+    P04: {"order": P04_ORDER, "source_round": P04_ORDER + "-R06", "authorization": P04_AUTHORIZATION,
+          "sources": {"base": "v014"}},
+}
 
 
 def require(condition, message):
@@ -48,26 +65,35 @@ def timestamp(value):
     return when
 
 
-def archive_name(version):
-    return f"{IMAGE}_{version}_合成原图.png"
+def archive_name(version, image_id=IMAGE):
+    require(image_id in SCOPES, "没有该图位的局部合成授权")
+    return f"{image_id}_{version}_合成原图.png"
 
 
 def read_receipt(root, path):
     proof = local_record(root, path)
-    require((proof.get("schema_version"), proof.get("image_id"), proof.get("work_order_id"), proof.get("route")) ==
-            (1, IMAGE, ORDER, "PANEL_COMPOSITE")
+    iid = proof.get("image_id")
+    scope = SCOPES.get(iid)
+    require(scope and (proof.get("schema_version"), proof.get("work_order_id"), proof.get("route")) ==
+            (1, scope["order"], "PANEL_COMPOSITE")
             and proof.get("formal_round_id") is None and proof.get("formal_post_freeze_read_count") == 0
             and proof.get("image_uploaded_to_git") is False and proof.get("model_ledger_changed") is False
             and type(proof.get("model_call_count")) is int and proof["model_call_count"] == 0,
-            "合成仅限用户授权的洗衣 P06 两源零模型修订")
-    authorization = local_bytes(root, AUTHORIZATION)
+            "合成仅限本次已明确授权的洗衣页零模型修订")
+    auth_path = scope["authorization"]
+    authorization = local_bytes(root, auth_path)
     approval_pin = proof["approval"]
-    require(approval_pin.get("path") == AUTHORIZATION
+    require(approval_pin.get("path") == auth_path
             and approval_pin.get("source_git_blob") == digest(authorization)["git_blob"],
             "合成必须绑定已提交的用户确认原文")
     approval = json.loads(authorization)
     scopes = ("image_id", "work_order_id", "route", "model_call_count")
     require(all(approval.get(k) == proof.get(k) for k in scopes), "合成与用户确认范围不符")
+    if iid == P04:
+        require(approval.get("target_box") == P04_TARGET
+                and approval.get("source_round_id") == scope["source_round"]
+                and all(approval["base"].get(k) == v for k, v in P04_BASE.items())
+                and "donor" not in proof, "P04 只可在已授权的后短柄框内用 v014 同图取样")
     evidence = proof["evidence"]
     actual = local_record(root, evidence["route_fact_path"])
     completed = evidence["zero_model_created_at"]
@@ -75,52 +101,70 @@ def read_receipt(root, path):
             "合成原始路线事实不符")
     timestamp(completed)
     proof["completed_at"] = completed
-    for role, exact in (("base", "v022"), ("donor", "v025"), ("output", None)):
+    roles = {**scope["sources"], "output": None}
+    newest_source_version = max(int(version[1:]) for version in scope["sources"].values())
+    for role, exact in roles.items():
         source = proof[role]
         version = source.get("version")
         require(isinstance(version, str) and re.fullmatch(r"v[0-9]{3}", version)
-                and (version == exact if exact else int(version[1:]) > 25)
+                and (version == exact if exact else int(version[1:]) > newest_source_version)
                 and type(source.get("bytes")) is int and 0 < source["bytes"] <= 32 * 1024 * 1024
                 and re.fullmatch(r"[0-9a-f]{64}", source.get("sha256", ""))
                 and re.fullmatch(r"[0-9a-f]{40}", source.get("git_blob", ""))
                 and [source.get("width"), source.get("height")] == [1024, 1536],
                 "合成来源或输出身份不符")
         keys = (*IDENTITY, "width", "height")
-        require(all(actual[role].get(k) == source[k] for k in keys), "合成原始路线身份不符")
+        actual_role = "source" if iid == P04 and role == "base" else role
+        require(all(actual[actual_role].get(k) == source[k] for k in keys), "合成原始路线身份不符")
         if exact:
             require(all(approval[role].get(k) == source[k] for k in IDENTITY), "合成源与用户确认的原件身份不符")
-    require(len({proof[k]["sha256"] for k in ("base", "donor", "output")}) == 3,
-            "合成须有不同于两源的新输出")
+    require(len({proof[k]["sha256"] for k in roles}) == len(roles), "合成须有不同于原件的新输出")
     mapping = local_bytes(root, evidence["coordinate_map_path"])
     hashes = digest(mapping)
     require(hashes["sha256"] == evidence["coordinate_map_sha256"]
             and hashes["git_blob"] == evidence["coordinate_map_git_blob"], "合成实际像素映射摘要不符")
     rows = [json.loads(line) for line in mapping.splitlines()]
-    require(len(rows) == evidence["coordinate_map_rows"] == actual["diff_assertions"]["changed_pixels"],
-            "合成实际像素映射数量不符")
+    if iid == P04:
+        source_map = actual["map"]
+        require(source_map.get("file") == Path(evidence["coordinate_map_path"]).name
+                and all(source_map.get(k) == value for k, value in hashes.items()),
+                "P04 原始路线须绑定真实的逐点映射")
+        diff_count = actual["pixel_diff"]["changed_rgb_pixels"]
+    else:
+        diff_count = actual["diff_assertions"]["changed_pixels"]
+    require(len(rows) == evidence["coordinate_map_rows"] == diff_count, "合成实际像素映射数量不符")
     proof["pixel_map"] = [[row[k] for k in ("target_x", "target_y", "donor_x", "donor_y")] for row in rows]
     proof["mapped_rgb"] = [tuple(row["rgb"]) for row in rows]
-    proof["shoe_masks"] = actual["shoe_masks"]
-    pixel_mapping(proof, (1024, 1536))
+    if iid == P04:
+        require("donor" not in actual, "P04 路线事实不能列入外部 donor")
+        proof["source_box_half_open"] = actual["source_box_half_open"]
+        same_page_mapping(proof)
+    else:
+        proof["shoe_masks"] = actual["shoe_masks"]
+        pixel_mapping(proof, (1024, 1536))
     return proof
 
 
 def approved_prior(image, prior, proof):
-    donor = proof["donor"]
-    return (image.get("image_id") == IMAGE
-            and prior.get("work_order_id") == ORDER
-            and prior.get("image_version") == donor["version"]
-            and prior.get("image_sha256") == donor["sha256"]
-            and any(r.get("batch_round_id") == SOURCE_ROUND and r.get("batch_id") == prior.get("batch_id")
+    iid = proof.get("image_id", IMAGE)
+    scope = SCOPES[iid]
+    prior_output = proof["base"] if iid == P04 else proof["donor"]
+    return (image.get("image_id") == iid
+            and prior.get("work_order_id") == scope["order"]
+            and prior.get("image_version") == prior_output["version"]
+            and prior.get("image_sha256") == prior_output["sha256"]
+            and any(r.get("batch_round_id") == scope["source_round"] and r.get("batch_id") == prior.get("batch_id")
                     and r.get("review_phase") == "batch_rereview" and r.get("outcome") == "fail"
-                    and (r.get("image_version"), r.get("image_sha256")) == (donor["version"], donor["sha256"])
+                    and (r.get("image_version"), r.get("image_sha256")) ==
+                    (prior_output["version"], prior_output["sha256"])
                     for r in image.get("dot_reviews", [])))
 
 
 def valid_batch(image, batch, proof):
     out = proof["output"]
-    return (image.get("image_id") == IMAGE and batch.get("work_order_id") == ORDER
-            and batch.get("budget_id") == IMAGE
+    iid = proof.get("image_id", IMAGE)
+    return (image.get("image_id") == iid and batch.get("work_order_id") == SCOPES[iid]["order"]
+            and batch.get("budget_id") == iid
             and (batch.get("start_image_version"), batch.get("start_image_sha256")) ==
             (out["version"], out["sha256"])
             and (batch.get("image_version"), batch.get("image_sha256")) ==
@@ -186,11 +230,35 @@ def pixel_mapping(proof, size):
     return mapping
 
 
+def same_page_mapping(proof):
+    source_box = proof["source_box_half_open"]
+    require(isinstance(source_box, list) and len(source_box) == 4 and all(type(v) is int for v in source_box),
+            "P04 须登记同柄可核对的半开源框")
+    left, top, right, bottom = source_box
+    min_x, min_y, max_x, max_y = P04_SOURCE_BOX
+    require(min_x <= left < right <= max_x and min_y <= top < bottom <= max_y,
+            "P04 同柄源框须位于 v014 后短柄的已核实邻近取样位置")
+    rows = proof["pixel_map"]
+    require(isinstance(rows, list) and 0 < len(rows) <= 330, "P04 单处像素映射无效")
+    mapping = {}
+    for row in rows:
+        require(isinstance(row, list) and len(row) == 4 and all(type(v) is int for v in row),
+                "P04 只接受整数原像素采样")
+        x, y, sx, sy = row
+        require(P04_TARGET["x_min"] <= x <= P04_TARGET["x_max"] and P04_TARGET["y_min"] <= y <= P04_TARGET["y_max"]
+                and left <= sx < right and top <= sy < bottom and (x, y) != (sx, sy) and (x, y) not in mapping,
+                "P04 映射超出授权短柄框或重复修改")
+        mapping[x, y] = sx, sy
+    return mapping
+
+
 def verify_pixels(proof, raw):
     try:
         from PIL import Image, ImageChops, ImageDraw
     except ImportError as exc:
         raise ValueError("合成像素验真缺少 Pillow 11.3.0，当前合成请求未通过") from exc
+    p04 = proof.get("image_id") == P04
+    require(set(raw) == ({"base", "output"} if p04 else {"base", "donor", "output"}), "合成只可读取授权源")
     opened = {}
     for role, payload in raw.items():
         spec = proof[role]
@@ -199,24 +267,30 @@ def verify_pixels(proof, raw):
             require(img.size == (spec["width"], spec["height"]) and not img.is_animated,
                     "本次合成须保留同尺寸的单幅 PNG")
             opened[role] = img.convert("RGBA")
-    base, donor, output = (opened[k] for k in ("base", "donor", "output"))
-    mapping = pixel_mapping(proof, base.size)
+    base, output = opened["base"], opened["output"]
+    donor = base if p04 else opened["donor"]
+    mapping = same_page_mapping(proof) if p04 else pixel_mapping(proof, base.size)
+    if not p04:
+        verify_shoe_masks(proof, mapping, base.size, Image, ImageDraw)
+    expected = base.copy()
+    for (target, source), recorded_rgb in zip(mapping.items(), proof["mapped_rgb"], strict=True):
+        value = donor.getpixel(source)
+        require(value[:3] == recorded_rgb and value != base.getpixel(target),
+                "合成映射须对应真实来源颜色和实际改动像素")
+        expected.putpixel(target, value)
+    require(ImageChops.difference(expected, output).getbbox(alpha_only=False) is None,
+            "掩膜内必须等于已登记源像素，掩膜外必须逐像素等于基底")
+
+
+def verify_shoe_masks(proof, mapping, size, Image, ImageDraw):
     masks = {}
     for shoe in proof["shoe_masks"]:
         offset = tuple(shoe["donor_offset_xy"])
         points = {xy for xy, source in mapping.items() if (source[0] - xy[0], source[1] - xy[1]) == offset}
         require(points and offset not in masks and len(points) == shoe["actual_copied_pixels"],
                 "鞋面真实轮廓与分组像素数量不符")
-        contour = Image.new("1", base.size)
+        contour = Image.new("1", size)
         ImageDraw.Draw(contour).polygon([tuple(vertex) for vertex in shoe["target_vertices"]], fill=1)
         require(all(contour.getpixel(point) for point in points), "禁止复制实际鞋面轮廓外的像素")
         masks[offset] = points
     require(len(masks) == 2 and set.union(*masks.values()) == mapping.keys(), "映射须完整受两个鞋面轮廓约束")
-    expected = base.copy()
-    for (target, source), recorded_rgb in zip(mapping.items(), proof["mapped_rgb"]):
-        value = donor.getpixel(source)
-        require(value[:3] == recorded_rgb and value != base.getpixel(target),
-                "合成映射须对应真实 donor 颜色和实际改动的鞋面像素")
-        expected.putpixel(target, value)
-    require(ImageChops.difference(expected, output).getbbox(alpha_only=False) is None,
-            "掩膜内必须等于鞋面源，掩膜外必须逐像素等于 v022")

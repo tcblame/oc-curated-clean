@@ -1974,7 +1974,7 @@ def staged_working_originals(data, root, paths, orders):
             target = Path(path)
             if not target.is_relative_to(materials) or not target.parent.name.startswith("工作原图_待"):
                 continue
-            if composite.KEY in batch and iid == composite.IMAGE and target.name == composite.archive_name(version):
+            if composite.KEY in batch and iid in composite.SCOPES and target.name == composite.archive_name(version, iid):
                 try:
                     proof = composite.read_receipt(root, batch[composite.KEY])
                     out = proof["output"]
