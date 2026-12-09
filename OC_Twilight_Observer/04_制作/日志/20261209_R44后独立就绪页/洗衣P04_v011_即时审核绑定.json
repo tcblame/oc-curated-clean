@@ -1,0 +1,131 @@
+{
+  "image_id": "DS20261126-05-P04",
+  "batch_id": "READER-20261209-LAUNDRY-P04:DS20261126-05-P04",
+  "batch_round_id": "READER-20261209-LAUNDRY-P04-R03",
+  "round": 4,
+  "image_version": "v011",
+  "image_sha256": "2ecebc1decfd4e45e235522ce1202d1139ae744e007140448732fd5011f4deeb",
+  "opened_image": true,
+  "opened_at": "2026-12-09T03:46:13Z",
+  "reviewed_at": "2026-12-09T03:46:27Z",
+  "reviewer": "/root/laundry_tote_r03_v011_immediate",
+  "reviewer_role": "independent_reviewer",
+  "actual_reader": "/root/laundry_tote_r03_v011_immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/laundry_tote_r03_v011_immediate",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R44后独立就绪页/洗衣P04_v011_即时独立创建凭据.json",
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "G1": {
+      "identity_outfit": "灰紫短波波与灰绿卫衣，近景其余未入镜。",
+      "anatomy_position": "朋友手握门扣，门仍合拢，衣物在筒内。",
+      "exact_text": "嘀嘀；END",
+      "balloons_reading": "无对白，拟声朝机台，END 在机屏而非手机。",
+      "continuity_regression": "窗台、灰毛巾、周韵独立红白杯图纸袋均在，构图与原基线一致。"
+    },
+    "G2": {
+      "identity_outfit": "未央高马尾金星、米白针织开衫藏蓝裤、白短袜深灰鞋；朋友灰绿卫衣、深灰裤和浅灰帆布鞋。",
+      "anatomy_position": "机器门左开，朋友蹲姿一手取衣一手碰篮内衣物，未央仍在右等待，手停在胸前。",
+      "exact_text": "好了，换你的。快洗吧。",
+      "balloons_reading": "唯一气泡尾落向朋友头顶附近，不指未央。",
+      "continuity_regression": "近同机、凳位不变，奶白篮有衣；未央肩至髋未见橙包或肩带。"
+    },
+    "G3": {
+      "identity_outfit": "未央侧脸、金星、刘海和高马尾可辨，开衫保持；画面下方裁切。",
+      "anatomy_position": "手触机器按钮/旋钮，另一只持洗衣液，关门进水，蓝灰篮已空。",
+      "exact_text": "27分钟；快洗（留存机器标识）",
+      "balloons_reading": "无气泡。",
+      "continuity_regression": "窗、机台、灰毛巾及红白纸袋保留；未央肩背无橙带。"
+    },
+    "G4": {
+      "identity_outfit": "两人发型、金星、上衣、裤鞋角色归属清晰，未央无误包及肩带；橙托特由短发朋友肩挂。",
+      "anatomy_position": "朋友仍抱臂靠设备，未央近机手撤离动作保留；但另一手从在胯旁抓原误包变成垂下，手的位置和手型均变。",
+      "exact_text": [
+        "其实你刚才要是真给我掏出来了，我也不生气。",
+        "我知道你不生气。",
+        "但你会一边说不生气，一边把每件衣服都重新抖三遍再重洗。",
+        "也是。"
+      ],
+      "balloons_reading": "最高右侧先读，再左侧相连两句，再回右侧小泡；第一泡尾距短发朋友头有明显空档，仍朝其一侧且无另一人物竞争，与原图同布局。",
+      "continuity_regression": "同窗侧快洗机仍见27分钟、同窗台红白纸袋、椅排、圆凳及脚边奶白篮，机位未见变化。橙包由P03机顶宽面变成肩挂斜俯角，开口显露且不挡篮；一根长肩带清晰，只有近侧一只短拱柄可明确追到两个入包位置，看不到独立后短柄的两个柄脚。"
+    }
+  },
+  "challenge_checks": [
+    {
+      "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE",
+      "question": "本次授权修复项是否从图上证实？",
+      "location": "G4 短发朋友橙包开口",
+      "observation": "已见开口、长带和一只短柄，第二独立短柄不可辨；不可把长带或同一柄外缘算第二。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "由 P03 接到 P05 的同一果袋无法从 P04 识别，未央的翻盖小包容易造成持有人和道具混读。"
+    },
+    {
+      "issue_id": "DOT-1209-LAUNDRY-P04-R03-G4-HAND",
+      "location": "G4 未央远机侧手",
+      "observation": "原图该手于腰边屈肘收指；v011 变成顺腿下垂。",
+      "severity": "blocking",
+      "reader_impact": "与原角色原位动作不符；靠近洗衣机的手要保留。",
+      "question": "复查保护区域，是否仍有明确阻断？",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "DOT-1209-DS20261126-05-P04-v008-TOTE",
+      "location": "G4 短发朋友橙包开口",
+      "observation": "已见开口、长带和一只短柄，第二独立短柄不可辨；不可把长带或同一柄外缘算第二。",
+      "severity": "blocking",
+      "reader_impact": "由 P03 接到 P05 的同一果袋无法从 P04 识别，未央的翻盖小包容易造成持有人和道具混读。"
+    },
+    {
+      "issue_id": "DOT-1209-LAUNDRY-P04-R03-G4-HAND",
+      "location": "G4 未央远机侧手",
+      "observation": "原图该手于腰边屈肘收指；v011 变成顺腿下垂。",
+      "severity": "blocking",
+      "reader_impact": "与原角色原位动作不符；靠近洗衣机的手要保留。"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1209-DS20261126-05-P04-v008-TOTE",
+    "DOT-1209-LAUNDRY-P04-R03-G4-HAND"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R44后独立就绪页/洗衣P04_v011_即时审核绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R44后独立就绪页/洗衣P04_v011_即时独立原始审图.json",
+  "review_phase": "immediate",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-05-P04",
+      "version": "v011",
+      "sha256": "2ecebc1decfd4e45e235522ce1202d1139ae744e007140448732fd5011f4deeb",
+      "git_blob": "85cd317d1729391c79c8f5501893053b69054ada",
+      "bytes": 2548579
+    },
+    "target_opens": 1,
+    "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_R44后独立就绪页/洗衣P04_v011_即时独立原始审图.json"
+  },
+  "prompt_issue_results": {
+    "DOT-1209-DS20261126-05-P04-v008-TOTE": {
+      "result": "still_present",
+      "location": "G4 短发朋友橙包开口",
+      "observation": "已见开口、长带和一只短柄，第二独立短柄不可辨；不可把长带或同一柄外缘算第二。"
+    }
+  },
+  "release_eligible": false
+}
