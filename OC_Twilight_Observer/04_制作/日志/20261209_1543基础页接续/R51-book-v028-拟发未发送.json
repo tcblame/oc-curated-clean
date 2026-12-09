@@ -1,0 +1,75 @@
+{
+  "task_id": "DS20261126-06",
+  "target_id": "DS20261126-06-P08",
+  "budget_id": "DS20261126-06-P08",
+  "target_kind": "base_page",
+  "tool": "OpenAI built-in imagegen",
+  "route": "MODEL_FULL_PAGE",
+  "policy_version": "reader-impact-v1",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 28,
+  "image_version": "v028",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261209_R49借书卡地图重写/借书卡P08_v026_R49完整提示词_未发.txt",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/分镜TaskSpec.json",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_可见整卡_完整提示词_未发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/借书卡P08_v028_可见整卡_完整提示词_未发.txt",
+  "prompt_sha256": "012b14136155197ca7a2d9974a7f69a2e974df1000682ee0fe62538b350f16f9",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "identity-reference",
+      "purpose": "只取未央脸、身体比例、星饰、马尾；不取站姿/衣装/白底。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "bytes": 4869780
+    },
+    {
+      "index": 2,
+      "role": "continuity-reference",
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P08_v008_阅读审核.png",
+      "source_commit": "ed9b8c5b339c8aea8646d155367a87c0b34d778e",
+      "git_blob": "099443fb54f2e09759c970dd8cf070331940dbae",
+      "sha256": "24f81ba7e339c0d03e32a53204517127d4b3a1b822f87e23377057d8a8d8da19",
+      "bytes": 2461549,
+      "purpose": "仅本篇当场衣装、食堂、书和包连续性。不作编辑底图。",
+      "do_not_inherit": "不继承旧机位、糖棒或气泡排布。"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/06_借书卡折了角/AI同意/P02_v011_阅读审核.png",
+      "git_blob": "392e638b4957f5e76df1dce6e077ed73dae435a3",
+      "source_commit": "a9de994166f7ddec47cfdfb73de9e254f350107e",
+      "role": "object-reference",
+      "purpose": "只取P02 v011 G2实体硬卡面、G4同书页顶近书脊夹缝和印刷版心，以及窄暖馆门；不取内封袋、手或格线。",
+      "do_not_inherit": "分格、他页文字、错误角度及与指定用途无关内容",
+      "sha256": "1b5df7e88fdd4b0255e183cd783adde4d2665e8c8e0ebd3f6b504a9a809cae1f",
+      "bytes": 2395048
+    }
+  ],
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1443基础页接续/借书卡P08_v027_正式审核绑定.json",
+  "review_batch_id": "READER-20261201-SEVEN:DS20261126-06-P08:20261209-COUNTER-NEAR",
+  "batch_round_id": "READER-20261201-SEVEN-R51",
+  "review_round": 5,
+  "dependencies_repairing": [],
+  "scope_note": "保持原页位、对照关系和逐字对白，不带旧失败图为编辑对象。",
+  "prompt_change": {
+    "input_version": "v027",
+    "input_sha256": "ba930a5513b3650d92a29ec996dfb2bd32d917f767de8136f2784b9c490015ef",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261209_1443基础页接续/借书卡P08_v027_完整拟发提示词_未发送.txt",
+    "previous_prompt_sha256": "796b5617f34b46eaf55beeac617f04665c5c460245b72612c24d9c62d9bb90d8",
+    "edits": [
+      {
+        "issue_id": "DOT-1209-BOOK-R50-V027-G3-FOLD-WRONG-CORNER",
+        "before": "右下实体折角的奶白浅蓝格借书卡清楚分离",
+        "after": "只有右下角是一枚浅蓝三角掀折",
+        "reason": "可见翻折约(427–487,1257–1307)，是正向卡片实体右上；右下越过格框，未完整露出。",
+        "changed_approach": "图书馆回想采用近正俯拍，卡四边与桌面完整并留空，右上保留直角；同页版式锁 P02。"
+      }
+    ]
+  },
+  "work_order_id": "READER-20261201-SEVEN"
+}
