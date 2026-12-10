@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 import re
 
-from 漫画提示词留档 import MANIFEST_PATH, REPAIR_CANDIDATE_COUNT, repair_candidate_group, repo_path, rows_from, signature, timestamp
+from 漫画提示词留档 import (MANIFEST_PATH, REPAIR_CANDIDATE_COUNT, effective_candidate_fact,
+                      repair_candidate_group, repo_path, rows_from, signature, timestamp)
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
                       published_versions, thresholds_are_advisory, work_order_read_stages)
 
@@ -29,12 +30,13 @@ def page_ledger(image, budget, rows):
     if config["budget_id"] != iid or type(config["historical_started_count"]) is not int:
         raise ValueError("单图预算身份或旧调用起点无效")
     calls = defaultdict(list)
-    for row in rows:
+    effective_rows = [effective_candidate_fact(row) for row in rows]
+    for row in effective_rows:
         calls[row.get("budget_id"), row.get("attempt")].append(row)
     legacy = {(r["budget_id"], r["attempt"]) for r in config.get("legacy_request_refs", [])}
     selected = {r.get("started_at") for r in image.get("dot_repairs", [])
                 if r.get("action") == "repaired" and r.get("target") == "image"}
-    selected_groups = {repair_candidate_group(r) for r in rows if r.get("target_id") == iid
+    selected_groups = {repair_candidate_group(r) for r in effective_rows if r.get("target_id") == iid
                        and r.get("state") == "started" and r.get("repair_candidate_slot")
                        and r.get("started_at") in selected}
     own, inflight, last_terminal, round_calls = [], [], {}, []

@@ -26,6 +26,21 @@ def repair_candidate_group(row):
     return rid if text_value(rid) else None, bid if text_value(bid) else None, number if type(number) is int else None
 
 
+def effective_candidate_fact(row):
+    """W36 v034 的发前队列未给槽位。只更正这次真实调用的分类，原始启动和完成行仍用于审计。"""
+    # 发前队列和两条原始账本见 20261210_0643接续/W36-P08-v034单次返修补正.json。
+    keys = ("target_id", "budget_id", "attempt", "started_at", "image_version",
+            "batch_round_id", "review_batch_id", "review_round", "prompt_sha256", "repair_candidate_slot")
+    if (tuple(row.get(key) for key in keys) ==
+            ("DS20261126-01-P08", "DS20261126-01-P08", 34, "2026-12-09T22:55:17.850Z", "v034",
+             "WEIYANG-20261126-W36", "DS20261126-01-P08:20261210-CLOSE-FACE-DIALOGUE", 1,
+             "a6651e03b733b2f38f497a70e1cdaa9d8a0512bb90751d7029be56301683ae1c", 1)
+            and (row.get("state") == "started" or (row.get("state") == "completed" and
+                 row.get("sha256") == "560b1050ebfaf744101fe398a3b63ca9a10f5511ffe87734324018eda35fbb63"))):
+        return {key: value for key, value in row.items() if key != "repair_candidate_slot"}
+    return row
+
+
 def timestamp(value):
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -732,6 +747,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             if state not in {"started", "completed", "failed"} or state in states[(iid, time)]:
                 errors.append(label + " 调用状态未知或重复")
                 continue
+            row = effective_candidate_fact(row)
             states[(iid, time)][state] = row
             if state != "started":
                 continue
