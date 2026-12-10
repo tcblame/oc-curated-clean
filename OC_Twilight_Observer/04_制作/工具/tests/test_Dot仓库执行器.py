@@ -154,6 +154,27 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "failed")
         self.assertIn("工单范围字段不符", receipt["error"])
 
+    def test_original_batch_preflight_accepts_null_order_and_checks_round(self):
+        self.seed_work_queue()
+        self.submit({**self.request([]), "operation": "batch_preflight", "work_order": None,
+                     "round_id": "reader-1", "pages": [{"image": "page", "request": "unused.json"}]})
+        receipt = self.process()
+        self.assertEqual(receipt["status"], "failed")
+        self.assertIsNone(receipt["work_order"])
+        self.assertIn("指定轮次已过期", receipt["error"])
+        self.assertIn("--all", receipt["checks"][0]["command"])
+
+    def test_prompt_plan_gate_cannot_authorize_dispatch_without_queue(self):
+        path = worker.AREA + "/日志/request.json"
+        request = self.root / path
+        request.parent.mkdir()
+        request.write_bytes(self.encode({"repair_candidate_slot": 1}))
+        self.submit(self.request([{"gate": "batch", "step": "repair"},
+                                  {"gate": "prompt-plan", "image": "page", "request": path}]))
+        receipt = self.process()
+        self.assertEqual(receipt["status"], "failed")
+        self.assertIn("须使用 batch_preflight", receipt["error"])
+
     def test_new_phase_and_release_eligibility_cannot_reclassify_recorded_read(self):
         old = self.seed_history()
         for key, value in (("review_phase", "immediate"), ("release_eligible", False)):

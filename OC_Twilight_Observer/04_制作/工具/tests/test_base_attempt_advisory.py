@@ -97,7 +97,7 @@ class Attempts(unittest.TestCase):
                    "dependencies_repairing": [], "ordered_references": [{"index": 1, "path": REF, "git_blob": D}],
                    "image_version": "v021", "prompt_sha256": SHA256, "attempt": 21}
 
-        def probe(request, cap, prompt_ok=True):
+        def probe(request, cap, prompt_ok=True, work_order=ORDER):
             receipt = {"checks": []}
             formal = isolated_queue(P, cap)
 
@@ -116,7 +116,7 @@ class Attempts(unittest.TestCase):
                   patch.object(runner, "tree_entry", return_value=D),
                   patch.object(runner, "bounded_blob", return_value=json.dumps(request).encode()),
                   patch.object(runner, "run_checks", side_effect=gates) as checks):
-                runner.batch_preflight(Path("."), D, candidates, receipt, [])
+                runner.batch_preflight(Path("."), D, {**candidates, "work_order": work_order}, receipt, [])
             return receipt, [call.args[3][0] for call in checks.call_args_list]
 
         good, checks = probe(request, ledger())
@@ -127,6 +127,15 @@ class Attempts(unittest.TestCase):
         self.assertEqual(bad["pages"][0]["error"], "prompt-plan 未通过")
         fenced, checks = probe(dict(request, attempt=22), ledger())
         self.assertEqual(fenced["status"], "failed")
+        self.assertEqual([q["gate"] for q in checks], ["batch"])
+
+        original = dict(request, work_order_id=None)
+        good, checks = probe(original, ledger(), work_order=None)
+        self.assertEqual(good["status"], "passed")
+        self.assertNotIn("work_order", checks[0])
+        wrong_slot, checks = probe(dict(original, repair_candidate_slot=1), ledger(), work_order=None)
+        self.assertEqual(wrong_slot["status"], "failed")
+        self.assertIn("待办的候选序号", wrong_slot["pages"][0]["error"])
         self.assertEqual([q["gate"] for q in checks], ["batch"])
 
 

@@ -172,11 +172,22 @@ def read_work_queue(work, order, round_id, receipt):
     proc = subprocess.run(cmd, cwd=work, capture_output=True, timeout=1800)
     require(len(proc.stdout) <= 262144, "本轮待办输出过大，无法返回完整结果")
     result = json.loads(proc.stdout)
-    receipt["checks"].append({"command": cmd, "exit_code": proc.returncode, "result": result})
-    scope_matches = (isinstance(result.get("scopes"), list) and isinstance(result.get("active_stories"), list)
-                     if order is None else (result.get("work_order"), result.get("round_id")) == (order, round_id))
-    require(proc.returncode == 0 and result.get("ok") is True and result.get("send_authorized") is False
-            and scope_matches, "本轮待办读取失败或身份不符")
+    check = {"command": cmd, "exit_code": proc.returncode, "result": result}
+    receipt["checks"].append(check)
+    require(proc.returncode == 0 and result.get("ok") is True and result.get("send_authorized") is False,
+            "本轮待办读取失败")
+    if order is None:
+        require(isinstance(result.get("scopes"), list) and isinstance(result.get("active_stories"), list),
+                "全批待办回执缺少原活动批、增量工单或故事进度")
+        if round_id is not None:
+            original = next((scope for scope in result["scopes"] if scope.get("work_order") is None), {})
+            require(original.get("ok") is True and original.get("round_id") == round_id
+                    and original.get("send_authorized") is False, "指定轮次已过期或原活动批待办不可用")
+            result = original
+    else:
+        require((result.get("work_order"), result.get("round_id")) == (order, round_id),
+                "本轮待办身份不符")
+    check["result"] = result
     return result
 
 
@@ -190,7 +201,10 @@ def batch_preflight(work, tip, spec, receipt, local):
     # 批量预检只带候选的短证据；完整逐页待办由 work_queue 原样返回。
     receipt["checks"][-1]["result"] = {key: report[key] for key in ("ok", "send_authorized", "work_order", "round_id", "stage")}
     plan = {row["image_id"]: row for row in report["pages"]}
-    run_checks(work, tip, tip, [{"gate": "batch", "step": "repair", "work_order": order}], receipt["checks"], local)
+    check_batch = {"gate": "batch", "step": "repair"}
+    if order is not None:
+        check_batch["work_order"] = order
+    run_checks(work, tip, tip, [check_batch], receipt["checks"], local)
     for candidate, page in zip(pages, results):
         try:
             check_fields(candidate, ("image", "request"), ("private_edit_target",))
@@ -940,7 +954,8 @@ def job(root, tip, jid, file, local):
         require(spec.keys() & {"work_order", "round_id", "pages"} == scope_fields, "操作与工单范围字段不符")
         if planning:
             require(checks == [] and "patch" not in spec and not ({"files", "stories"} & spec.keys())
-                    and (not scoped or matches(spec["work_order"], ID) and matches(spec["round_id"], ID)), "工单请求字段不合规")
+                    and (not scoped or (spec["work_order"] is None or matches(spec["work_order"], ID))
+                         and matches(spec["round_id"], ID)), "工单请求字段不合规")
             receipt.update(operation=op, work_order=spec.get("work_order"), round_id=spec.get("round_id"))
         has_patch = "patch" in spec
         require((op != "gate" or not has_patch) and (op != "apply_manifest" or has_patch)
@@ -948,6 +963,10 @@ def job(root, tip, jid, file, local):
                 "操作与补丁或发布字段不符")
         require(isinstance(checks, list) and len(checks) <= 16 and (checks or op != "gate"),
                 "checks 须为至多 16 项的检查列表")
+        for check in checks:
+            if isinstance(check, dict) and check.get("gate") == "prompt-plan":
+                gate_command(root, tip, check)
+                raise ValueError("拟发返修须使用 batch_preflight，由正式队列核对同页槽位与输入")
         if op != "gate":
             require(all(isinstance(c, dict) and c.get("gate") != "prompts" for c in checks),
                     "prompts 读取已发布远端，不能用作候选检查")
