@@ -1,0 +1,99 @@
+{
+  "image_id": "DS20261126-01-P08",
+  "version": "v035",
+  "round_id": "WEIYANG-20261126-W37",
+  "review_round": 3,
+  "review_phase": "immediate",
+  "reviewer": "/root/w37_p08_v035_actual_read",
+  "started_from_spawn": {
+    "task_name": "w37_p08_v035_actual_read",
+    "fork_turns": "none",
+    "response": {
+      "task_name": "/root/w37_p08_v035_actual_read"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-01-P08",
+      "version": "v035",
+      "bytes": 2668804,
+      "sha256": "d1784f64e881fc56fc261268434c255f2b76e5402e1b6209b529031342ca6ba2",
+      "git_blob": "d3a56121897afd47b16130122eba5a820c2d7f2f",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    "target_opens": 1,
+    "three_approved_refs_opened": true,
+    "exact_text_source": "P08 fixed TaskSpec, 3/3/4/0"
+  },
+  "opened_at": "2026-12-10T02:05:31.050869488Z",
+  "reviewed_at": "2026-12-10T02:05:36.014123668Z",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_hints": "none",
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "outcome": "fail",
+  "observations": [
+    {
+      "panel": "G1",
+      "hand": "左掌(252,600)托折白衫底，右手(165,636)独握纸袋。",
+      "balloons": "尾1(118,250)到马尾后缘，尾2(497,305)到头外缘，尾3(201,396)近下脸/颈；顺序清楚。",
+      "text": "三句逐字与顺序通过",
+      "appearance": "两人校服和身份符合参考，同砖墙。"
+    },
+    {
+      "panel": "G2",
+      "hand": "左稳深包、右收同白衫，棕纸袋不再手持。",
+      "balloons": "尾1(678,168)马尾根、尾2(887,249)额发；泡3(667,479)无可见尾。",
+      "text": "三句逐字与顺序通过",
+      "appearance": "两人身份与G1连续。"
+    },
+    {
+      "panel": "G3",
+      "hand": "周荞位左、用右手挥；未央位右、背深包；同一砖墙及两条路。",
+      "balloons": "首泡(160,816)无可见尾，尾2(398,931)远离脸(357,1037)，尾3近周荞头侧，尾4(436,1045)停马尾外。",
+      "text": "四句逐字及顺序通过",
+      "appearance": "周荞格裙浅灰鞋，未央裤装深鞋。"
+    },
+    {
+      "panel": "G4",
+      "hand": "右手捏白袖、左稳包，白袖伸入包，手机外袋露顶和镜头。",
+      "balloons": "无",
+      "text": "无",
+      "appearance": "只有未央；四孔围绕(775,1223)，上两孔间并排痕迹但无法可靠数成三针，不宣称不存在。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "issue_id": "DOT-1210-W34-P08-V028-FORMAL-01",
+      "result": "pass",
+      "location": "G1 (252,600)",
+      "observation": "开掌托底。"
+    },
+    {
+      "issue_id": "DOT-1210-W34-P08-V028-FORMAL-02",
+      "result": "fail",
+      "location": "G2 #3 (667,479)、G3 #1 (160,816)及 #2、#4",
+      "observation": "两泡无可见尾，其余有尾偏离脸。"
+    },
+    {
+      "issue_id": "DOT-1210-W34-P08-V028-FORMAL-04",
+      "result": "uncertain",
+      "location": "G4 上孔 x768–781 y1214–1221",
+      "observation": "整图显示有并排痕迹，不能数出三条独立针线。"
+    }
+  ]
+}
