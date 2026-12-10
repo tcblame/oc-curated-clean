@@ -36,7 +36,7 @@
 
 普通单页门禁的回执绑定 `checked_commit`。发图前再核该提交、实际账本与本机在途。生产头已变时以新头重检；批量预检另有下面的逐页复核入口。正式门禁支持 `structure`、`batch`、`prompts`、`prompt-plan`、`dot-review`、`4k`、`staged` 和 `final`。`staged` 的基线取本次文件改动之前的提交。
 
-通过正式执行器运行涉及旧历史的原生检查时，由调度者为子进程设置 `OC_DOT_PINNED_HISTORY`。值是隔离工作树外的私有配置绝对路径。配置包含本次真实 `authority_head`、`commit_map` 及 `map_sha256`、`evidence_spec` 及 `spec_sha256`。映射和证据文件也放在工作树外。原生检查接受该固定生产头，或由这次事务从该头构造的唯一直接子提交。映射只参与显式历史证据读点。配置、映射凭据及回放输入由已授权调度者保管。
+通过正式执行器运行涉及旧历史的原生检查时，由调度者为子进程设置 `OC_DOT_PINNED_HISTORY`。值是隔离工作树外的私有配置绝对路径。配置包含本次真实 `authority_head`、`commit_map` 及 `map_sha256`、`evidence_spec` 及 `spec_sha256`。映射和证据文件也放在工作树外。原生检查接受该固定生产头，或由这次事务从该头构造的唯一直接子提交。映射只参与显式历史证据读点。调度者从[私有档案的固定证据包](https://github.com/tcblame/oc-curated/tree/cb1cc1e46d73ca912d46206497823d69784023ae/oc-authority/history-pins/20261210-native-v2)取回映射和原证索引，在装载前核对该目录的 SHA256SUMS。每次将本次真实保护枝头写入私有配置。
 
 ### 逐页恢复与退出
 
