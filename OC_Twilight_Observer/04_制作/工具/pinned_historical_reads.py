@@ -1,8 +1,10 @@
 """Explicit opt-in historical selector for existing evidence gates (no write APIs)."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 
 from historical_commit_map import HistoricalCommitMap, HistoryMapError, Original, _digest, _oid, _path
 
@@ -151,3 +153,47 @@ class PinnedHistoricalReads:
     def blob_id(self, old, path, *, expected_blob, expected_sha256=None):
         self.read(old, path, expected_blob=expected_blob, expected_sha256=expected_sha256)
         return expected_blob
+
+
+def history_from_worker(root):
+    """Load operator-provided history evidence for the native subprocess."""
+    config = os.environ.get("OC_DOT_PINNED_HISTORY")
+    if config is None:
+        return None
+    root = Path(root).resolve(strict=True)
+
+    def external_file(value):
+        if not isinstance(value, str):
+            raise HistoryMapError("固定历史配置须使用工作树外的绝对文件路径")
+        path = Path(value)
+        if not path.is_absolute():
+            raise HistoryMapError("固定历史配置须使用工作树外的绝对文件路径")
+        path = path.resolve(strict=True)
+        if not path.is_file() or path.is_relative_to(root):
+            raise HistoryMapError("固定历史配置须使用工作树外的绝对文件路径")
+        return path
+
+    with external_file(config).open("rb") as stream:
+        raw = stream.read(65537)
+    expected = {"authority_head", "commit_map", "map_sha256", "evidence_spec", "spec_sha256"}
+    if len(raw) > 65536:
+        raise HistoryMapError("固定历史配置过大")
+    inputs = json.loads(raw)
+    if not isinstance(inputs, dict) or set(inputs) != expected:
+        raise HistoryMapError("固定历史配置字段不符")
+    authority = _oid(inputs["authority_head"])
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_GRAFT_FILE=os.devnull)
+    try:
+        state = subprocess.run(["git", "rev-list", "--parents", "-n", "1", "HEAD"], cwd=root,
+                               env=env, check=True, capture_output=True, text=True, timeout=30)
+    except (subprocess.SubprocessError, OSError) as exc:
+        raise HistoryMapError("无法读取真实原生检查提交") from exc
+    tip, *parents = state.stdout.split()
+    # A native staged check uses the authority head. Other checks can use the
+    # single local intake child prepared from that exact head.
+    if tip != authority and parents != [authority]:
+        raise HistoryMapError("原生检查提交与固定生产头不符")
+    return PinnedHistoricalReads(root, trusted_tip=tip, commit_map=external_file(inputs["commit_map"]),
+        map_sha256=inputs["map_sha256"], evidence_spec=external_file(inputs["evidence_spec"]),
+        spec_sha256=inputs["spec_sha256"])

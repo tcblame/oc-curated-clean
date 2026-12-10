@@ -7,6 +7,7 @@ from datetime import datetime
 from functools import lru_cache
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import socket
@@ -2369,10 +2370,19 @@ def main(argv=None) -> int:
     data = json.loads(args.manifest.read_text(encoding="utf-8"))
     errors = check_manifest(data)
     detail = {}
+    history = None
+    history_error = False
+    if args.gate and "OC_DOT_PINNED_HISTORY" in os.environ:
+        from pinned_historical_reads import history_from_worker
+        try:
+            history = history_from_worker(ROOT)
+        except (OSError, ValueError) as exc:
+            errors.append(f"固定历史证据无法加载：{exc}")
+            history_error = True
     if not errors and args.gate == "batch":
-        errors, detail = batch_gate(data, args.step or "plan", args.image, work_order=args.work_order)
+        errors, detail = batch_gate(data, args.step or "plan", args.image, work_order=args.work_order, history=history)
     elif not errors and args.gate == "staged":
-        errors += staged_gate(data, ROOT, work_order=args.work_order)
+        errors += staged_gate(data, ROOT, work_order=args.work_order, history=history)
     elif not errors and args.gate == "dot-review":
         image = next((i for i in data["images"] if i["image_id"] == args.image), None)
         errors += image_gate(data, image, ROOT, require_main=False) if image else ["找不到待核对图片"]
@@ -2394,7 +2404,7 @@ def main(argv=None) -> int:
                     errors.extend(base_expression_prompt_errors(ROOT, image, request))
                     order_id = (image.get("review_batch") or {}).get("work_order_id")
                     if order_id:
-                        batch_errors, _ = batch_gate(data, "repair", args.image, root=ROOT, work_order=order_id)
+                        batch_errors, _ = batch_gate(data, "repair", args.image, root=ROOT, work_order=order_id, history=history)
                         errors.extend(batch_errors)
                         change = request.get("prompt_change") or {}
                         workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
@@ -2416,7 +2426,7 @@ def main(argv=None) -> int:
                 if not errors:
                     extra, detail = prompt_archive_gate(ROOT, data, view="work" if args.gate == "prompt-plan" else "remote",
                         image_id=args.image, story_id=args.story, started_at=args.started_at,
-                        local_facts=args.local_facts, candidate=request)
+                        local_facts=args.local_facts, candidate=request, history=history)
                     errors.extend(extra)
             except (OSError, ValueError) as exc:
                 errors.append(f"无法读取拟发请求：{exc}")
@@ -2426,7 +2436,7 @@ def main(argv=None) -> int:
         require_review = args.gate in {"dot-review", "final", "4k"}
         if args.gate == "batch" and args.step == "submit":
             require_review = set(detail.get("recheck_image_ids", []))
-        if not errors or args.work_order is None:
+        if not history_error and (not errors or args.work_order is None):
             scope = None
             if args.work_order:
                 orders = data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"]
@@ -2436,7 +2446,9 @@ def main(argv=None) -> int:
             whole_scope = scope is not None or args.gate == "staged"
             extra, _ = prompt_archive_gate(ROOT, data, view="staged" if args.gate == "staged" else "work",
                 image_ids=scope, image_id=None if whole_scope else args.image, story_id=None if whole_scope else args.story,
-                require_review=require_review, historical_repairs=recovered_historical_repairs(data, ROOT) if require_review else None)
+                require_review=require_review,
+                historical_repairs=recovered_historical_repairs(data, ROOT, history=history) if require_review else None,
+                history=history)
             errors.extend(extra)
     print(json.dumps({"ok": not errors, "gate": args.gate or "structure",
                       "stories": len(data.get("stories", [])), "images": len(data.get("images", [])),
