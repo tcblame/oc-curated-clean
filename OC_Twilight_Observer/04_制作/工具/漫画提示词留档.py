@@ -156,22 +156,31 @@ def prompt_digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def cutover_rows(root, tip, policy, cutoff, blob):
+def cutover_rows(root, tip, policy, cutoff, blob, *, history=None):
     """核对固定的旧会话尾批证据，保留真实合并提交与后补时间。"""
     ref = policy.get("cutover_evidence_commit")
     if ref is None:
         return {}
+    ref_current = history.commit(ref) if history is not None else ref
     if (not re.fullmatch(r"[0-9a-f]{40}", str(ref)) or
-            git(root, "merge-base", "--is-ancestor", ref, tip, check=False).returncode):
+            (history is None and git(root, "merge-base", "--is-ancestor", ref, tip, check=False).returncode)):
         raise ValueError("逐次留档切换凭据须来自当前分支的历史提交")
-    evidence = json.loads(blob(ref, policy.get("cutover_evidence_path")) or b"{}")
+    read = history.read if history is not None else blob
+    evidence = json.loads(read(ref, policy.get("cutover_evidence_path")) or b"{}")
     first_read = timestamp(evidence.get("first_observed_new_prompt"))
     start_commit = evidence.get("publication_with_multiple_started")
     if (timestamp(evidence.get("policy_effective_at")) != cutoff or not first_read or first_read <= cutoff or
             not re.fullmatch(r"[0-9a-f]{40}", str(start_commit)) or
-            git(root, "merge-base", "--is-ancestor", start_commit, ref, check=False).returncode):
+            (history is None and git(root, "merge-base", "--is-ancestor", start_commit, ref, check=False).returncode)):
         raise ValueError("逐次留档的切换时段或原始调用提交无法核对")
-    grouped = git(root, "show", "-s", "--format=%cI", start_commit).stdout.decode().strip()
+    if history is not None:
+        start_current, end_current = history.ancestor(start_commit, ref)
+        if end_current != ref_current:
+            raise ValueError("切换凭据目标不一致")
+    else:
+        start_current = start_commit
+    grouped = (history.committer_time(start_commit) if history is not None
+               else git(root, "show", "-s", "--format=%cI", start_current).stdout.decode().strip())
     grouped_at = timestamp(grouped)
     if not grouped_at or not cutoff <= grouped_at < first_read:
         raise ValueError("原始合并提交超出旧会话的切换时段")
@@ -186,18 +195,22 @@ def cutover_rows(root, tip, policy, cutoff, blob):
     return entries
 
 
-def recover_cutover(entry, start, end, ledger, image, source, blob, prompt):
+def recover_cutover(entry, start, end, ledger, image, source, blob, prompt, *, history=None):
     row, exact_commit, started_commit = entry
     original_path, _ = row["prompt"]
     receipt_path, _ = row["receipt"]
     exact_path = row["exact_prompt_sidecar"]
     digest = row["actual_prompt_sha256"]
-    original = blob(started_commit, original_path)
-    exact = blob(exact_commit, exact_path)
-    raw_receipt = blob(exact_commit, receipt_path)
+    read = history.read if history is not None else blob
+    original = read(started_commit, original_path)
+    exact = read(exact_commit, exact_path)
+    raw_receipt = read(exact_commit, receipt_path)
     receipt = json.loads(raw_receipt or b"{}")
-    original_rows = rows_from(blob(started_commit, ledger), ledger)
-    earlier_rows = rows_from(blob(started_commit + "^", ledger), ledger)
+    original_rows = rows_from(read(started_commit, ledger), ledger)
+    if history is not None:
+        earlier_rows = rows_from(history.read(history.first_parent(started_commit), ledger, allow_absent=True), ledger)
+    else:
+        earlier_rows = rows_from(blob(started_commit + "^", ledger), ledger)
     if (start.get("prompt_sha256") or start.get("prompt_use") or end.get("prompt_sha256") or
             start.get("attempt") != row["attempt"] or end.get("attempt") != row["attempt"] or
             end.get("completed_at") != row["completed"] or end.get("sha256") != row["sha"] or
@@ -207,9 +220,16 @@ def recover_cutover(entry, start, end, ledger, image, source, blob, prompt):
             any(r == start for _, r in earlier_rows)):
         raise ValueError("追加补档与原始调用、工具回执或账本首次发布不符")
     if (exact is None or len(exact) != row["actual_prompt_utf8_bytes"] or exact + b"\n" != original or
-            blob(exact_commit + "^", exact_path) is not None or not row.get("published_prompt_has_extra_final_lf")):
+            (history.read(history.first_parent(exact_commit), exact_path, allow_absent=True)
+             if history is not None else blob(exact_commit + "^", exact_path)) is not None
+            or not row.get("published_prompt_has_extra_final_lf")):
         raise ValueError("补档全文与原文件的行尾差异或首次补档提交不符")
-    prompt(exact_commit, exact_path, digest)
+    if history is None:
+        prompt(exact_commit, exact_path, digest)
+    elif not exact.strip() or b"\x00" in exact or prompt_digest(exact) != digest:
+        raise ValueError("补档全文不可读或实发摘要不符")
+    else:
+        exact.decode("utf-8")
     prompt(source, exact_path, digest)
     fix = next((f for f in image.get("dot_repairs", []) if f.get("started_at") == row["started"]
                 and f.get("action") == "repaired" and f.get("target") == "image"), {})
@@ -230,14 +250,18 @@ W08_CALLS = {
 }
 
 
-def w08_native_archive(root, tip, source, blob, selected):
+def w08_native_archive(root, tip, source, blob, selected, *, history=None):
     """只恢复两次已归档的旧工具记录。保留原用途和时钟来源，图面仍走单独的门禁。"""
     ids = [iid for iid in W08_CALLS if selected(iid)]
-    if not ids or git(root, "merge-base", "--is-ancestor", W08_RECORDED, tip, check=False).returncode:
+    if not ids:
+        return {}
+    if history is not None:
+        history.commit(W08_RECORDED)
+    elif git(root, "merge-base", "--is-ancestor", W08_RECORDED, tip, check=False).returncode:
         return {}
 
     def pinned(ref, path):
-        raw = blob(ref, path)
+        raw = history.read(ref, path) if history is not None else blob(ref, path)
         if not raw or raw != blob(source, path):
             raise ValueError(f"W08 固定原始凭据缺失或已变更：{path}")
         return raw
@@ -248,7 +272,8 @@ def w08_native_archive(root, tip, source, blob, selected):
         attempt, version, terminal_commit, evidence_dir, sidecar_name = W08_CALLS[iid]
         evidence_dir = "OC_Twilight_Observer/04_制作/日志/" + evidence_dir + "/"
         sidecar = json.loads(pinned(W08_RECORDED, evidence_dir + sidecar_name))
-        original_rows = rows_from(blob(terminal_commit, W08_LEDGER), W08_LEDGER)
+        original_rows = rows_from(history.read(terminal_commit, W08_LEDGER) if history is not None
+                                  else blob(terminal_commit, W08_LEDGER), W08_LEDGER)
         original = [r for _, r in original_rows if (r.get("target_id"), r.get("attempt")) == (iid, attempt)]
         active = [r for _, r in current if (r.get("target_id"), r.get("attempt")) == (iid, attempt)]
         if len(original) != 2 or active != original:
@@ -289,7 +314,8 @@ def w08_native_archive(root, tip, source, blob, selected):
                     r.get("prompt_path") != prompt_path or r.get("budget_id") != iid for r in original) or
                 not began or not ended or began > ended or prompt_digest(body) != digest or
                 len(pixels) != end.get("bytes") or prompt_digest(pixels) != end.get("sha256") or
-                git(root, "rev-parse", f"{W08_RECORDED}:{output['path']}").stdout.decode().strip() != output["blob"]):
+                (history.blob_id(W08_RECORDED, output["path"], expected_blob=output["blob"], expected_sha256=end["sha256"])
+                 if history is not None else git(root, "rev-parse", f"{W08_RECORDED}:{output['path']}").stdout.decode().strip()) != output["blob"]):
             raise ValueError(f"{iid} 第{attempt}次的实发全文、原图或工具结果与固定证据不符")
         archive = {"image_id": iid, "attempt": attempt, "image_version": version, "state": "completed",
                    "started_at": clock, "started_at_source": clock_source, "ledger_started_at": start.get("started_at"),
@@ -418,13 +444,16 @@ def archive_w08_p07_disposition(start, end, action, pinned):
             "output_sha256": end["sha256"], "output_bytes": end["bytes"], "formal_review_credit": False}
 
 
-def w08_api_archive(root, tip, source, blob, selected):
-    if (not any(selected(iid) for iid, _ in W08_API_TERMINALS) or
-            git(root, "merge-base", "--is-ancestor", W08_API_ARCHIVE, tip, check=False).returncode):
+def w08_api_archive(root, tip, source, blob, selected, *, history=None):
+    if not any(selected(iid) for iid, _ in W08_API_TERMINALS):
+        return {}
+    if history is not None:
+        history.commit(W08_API_ARCHIVE)
+    elif git(root, "merge-base", "--is-ancestor", W08_API_ARCHIVE, tip, check=False).returncode:
         return {}
 
     def pinned(ref, path):
-        raw = blob(ref, path)
+        raw = history.read(ref, path) if history is not None else blob(ref, path)
         if not raw or raw != blob(source, path):
             raise ValueError(f"W08 旧 API 凭据缺失或已变更：{path}")
         return raw
@@ -487,23 +516,31 @@ P08_AUTHORIZATION_PATH = ("OC_Twilight_Observer/04_制作/日志/20261201_十篇
                           "READER-20261201-SEVEN-R01/DS20261126-06-P08/主Agent核对_第09次实发差异与阻塞.json")
 
 
-def recover_authorized_p08(root, tip, source, blob, start, end, ledger, image):
-    if git(root, "merge-base", "--is-ancestor", P08_AUTHORIZATION, tip, check=False).returncode:
+def recover_authorized_p08(root, tip, source, blob, start, end, ledger, image, *, history=None):
+    if history is not None:
+        history.commit(P08_AUTHORIZATION)
+    elif git(root, "merge-base", "--is-ancestor", P08_AUTHORIZATION, tip, check=False).returncode:
         raise ValueError("目标 Git 版本没有第9次事后补录的用户裁决")
     def pinned(ref, path):
-        fixed = blob(ref, path)
+        fixed = history.read(ref, path) if history is not None else blob(ref, path)
         if not fixed or fixed != blob(source, path):
             raise ValueError(f"事后补录的原始证据缺失或已变更：{path}")
         return fixed
     auth = json.loads(pinned(P08_AUTHORIZATION, P08_AUTHORIZATION_PATH))
-    start_commit = git(root, "rev-parse", "--verify", auth["started_commit"] + "^{commit}").stdout.decode().strip()
-    ledger_commit = git(root, "rev-parse", "--verify", auth["ledger_commit"] + "^{commit}").stdout.decode().strip()
+    if history is not None:
+        start_commit, ledger_commit = auth["started_commit"], auth["ledger_commit"]
+        history.ancestor(start_commit, ledger_commit)
+        history.ancestor(ledger_commit, P08_AUTHORIZATION)
+    else:
+        start_commit = git(root, "rev-parse", "--verify", auth["started_commit"] + "^{commit}").stdout.decode().strip()
+        ledger_commit = git(root, "rev-parse", "--verify", auth["ledger_commit"] + "^{commit}").stdout.decode().strip()
     # 裁决固定的是已存在的原始启动、账本首次登记以及同一次工具返回，不接受工作区替代。
     if (occurrence_key(start) != P08_RECOVERY_KEY or start.get("attempt") != 9 or auth["attempt"] != 9
             or auth["image_id"] != start["target_id"] or "prompt_change" in start
             or not isinstance(end, dict) or not end):
         raise ValueError("事后补录只适用于第9次已完成且原始启动缺少 prompt_change 的请求")
-    recorded = [r for _, r in rows_from(blob(ledger_commit, ledger), ledger)]
+    read = history.read if history is not None else blob
+    recorded = [r for _, r in rows_from(read(ledger_commit, ledger), ledger)]
     original = [r for r in recorded if occurrence_key(r) == P08_RECOVERY_KEY]
     if original != [start, end]:
         raise ValueError("事后补录的启动或终态与已提交原账本不符")
@@ -525,17 +562,19 @@ def recover_authorized_p08(root, tip, source, blob, start, end, ledger, image):
     new = pinned(start["prompt_commit"], new_path)
     if (prompt_digest(old) != auth["previous_prompt_sha256"] or new_path != start["prompt_path"]
             or prompt_digest(new) != auth["actual_prompt_sha256"] or start["prompt_sha256"] != auth["actual_prompt_sha256"]
-            or git(root, "rev-parse", f"{start['prompt_commit']}:{new_path}").stdout.decode().strip() != start["prompt_git_blob"]):
+            or (history.blob_id(start["prompt_commit"], new_path, expected_blob=start["prompt_git_blob"], expected_sha256=start["prompt_sha256"])
+                if history is not None else git(root, "rev-parse", f"{start['prompt_commit']}:{new_path}").stdout.decode().strip()) != start["prompt_git_blob"]):
         raise ValueError("事后补录的两份实发全文未绑定原始 Git 字节")
     target, = [r for r in started["ordered_references"] if r["role"] == "edit-target"]
     output_ref = "index" if source == "work" else source
     output = blob(output_ref, auth["original_working_file"])
-    input_pixels = blob(target["fixed_commit"], target["source_path"])
+    input_pixels = read(target["fixed_commit"], target["source_path"])
     prev = [r for r in recorded if r.get("target_id") == auth["image_id"] and r.get("attempt") == 8 and r.get("state") == "completed"]
     output_spec = ("" if output_ref == "index" else output_ref) + ":" + auth["original_working_file"]
     if (len(prev) != 1 or prev[0].get("sha256") != fix["input_sha256"] or prev[0].get("prompt_path") != old_path
             or prev[0].get("prompt_sha256") != auth["previous_prompt_sha256"] or not input_pixels
-            or git(root, "rev-parse", f"{target['fixed_commit']}:{target['source_path']}").stdout.decode().strip() != target["source_git_blob"]
+            or (history.blob_id(target["fixed_commit"], target["source_path"], expected_blob=target["source_git_blob"], expected_sha256=target["sha256"])
+                if history is not None else git(root, "rev-parse", f"{target['fixed_commit']}:{target['source_path']}").stdout.decode().strip()) != target["source_git_blob"]
             or prompt_digest(input_pixels) != fix["input_sha256"] or target["sha256"] != fix["input_sha256"]
             or target["image_id"] != auth["image_id"] or target["version"] != fix["input_version"]
             or not output or len(output) != end["bytes"] or prompt_digest(output) != end["sha256"]
@@ -544,7 +583,7 @@ def recover_authorized_p08(root, tip, source, blob, start, end, ledger, image):
         raise ValueError("事后补录无法从本次 Git 版本核实输入或工作原图字节")
     first = json.loads(pinned(ledger_commit, auth["read_before"]))
     early = json.loads(pinned(ledger_commit, auth["read_after"]))
-    initial_read = json.loads(blob(start_commit, auth["read_before"]) or b"{}")
+    initial_read = json.loads(read(start_commit, auth["read_before"]) or b"{}")
     if (first not in image.get("dot_reviews", []) or initial_read.get("outcome") != "fail"
             or [(c["location"], c["observation"]) for c in first["challenge_checks"]] !=
                [(c["location"], c["observation"]) for c in initial_read["challenge_checks"]]
@@ -595,16 +634,16 @@ def new_p08_review(data, image, fix, source, blob, immediate_evidence):
 
 
 def prompt_archive_gate(root, expected, *, view="remote", image_id=None, image_ids=None, story_id=None,
-                        started_at=None, local_facts=(), require_review=False, candidate=None, historical_repairs=None):
+                        started_at=None, local_facts=(), require_review=False, candidate=None, historical_repairs=None, history=None):
     """remote 从服务器固定提交取证，staged 检查索引，work 用于本轮在制门禁。"""
     try:
         return _audit(Path(root), expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review,
-                      candidate, historical_repairs or {})
+                      candidate, historical_repairs or {}, history=history)
     except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
         return [f"提示词核验待续：{exc}"], {}
 
 
-def _audit(root, expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review, candidate, historical_repairs):
+def _audit(root, expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review, candidate, historical_repairs, *, history=None):
     policy = expected.get("daily_production_policy", {}).get("prompt_archive")
     if not policy:
         return ["清单未启用逐次提示词核验"], {}
@@ -613,7 +652,10 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
     if not cutoff or not re.fullmatch("[0-9a-f]{40}", baseline):
         raise ValueError("缺少提示词规则的生效时间或历史基线")
     tip = remote_revision(root) if view == "remote" else "HEAD"
-    if git(root, "merge-base", "--is-ancestor", baseline, tip, check=False).returncode:
+    if history is not None:
+        history.anchor(root, tip)
+        history.commit(baseline)
+    elif git(root, "merge-base", "--is-ancestor", baseline, tip, check=False).returncode:
         raise ValueError("无法核对历史基线与当前分支的继承关系")
 
     @lru_cache(maxsize=None)
@@ -630,7 +672,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
         return result.stdout if result.returncode == 0 else None
 
     source = {"work": "work", "staged": "index", "remote": tip}[view]
-    cutover = cutover_rows(root, tip, policy, cutoff, blob)
+    cutover = cutover_rows(root, tip, policy, cutoff, blob, history=history)
     data = json.loads(blob(source, MANIFEST_PATH) or b"{}")
     if data.get("daily_production_policy", {}).get("prompt_archive") != policy:
         raise ValueError("核验清单与目标 Git 版本的提示词规则不一致")
@@ -661,7 +703,13 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
         else:
             result = git(root, "ls-tree", "-r", "--name-only", "-z", ref, "--", "OC_Twilight_Observer/02_故事")
         return {p.decode() for p in result.stdout.split(b"\0") if p.endswith(("/" + FACT_NAME).encode())}
-    paths |= files_at("index") | files_at(baseline) | files_at(tip)
+    if history is not None:
+        history_tree = history.map._git("ls-tree", "-r", "--name-only", "-z",
+                                       history.commit(baseline), "--", "OC_Twilight_Observer/02_故事")
+        baseline_paths = {p.decode() for p in history_tree.split(b"\0") if p.endswith(("/" + FACT_NAME).encode())}
+    else:
+        baseline_paths = files_at(baseline)
+    paths |= files_at("index") | baseline_paths | files_at(tip)
     errors, attempts = [], {}
     all_outputs = defaultdict(list)
     states = defaultdict(dict)
@@ -689,8 +737,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
         for (iid, _), (entry, _, _) in cutover.items():
             if iid not in image_ids and changed_paths.intersection((entry["exact_prompt_sidecar"], entry["receipt"][0])):
                 errors.append(f"{iid}: 暂存改写了工单以外的原始调用或补档凭据")
-    w08_archive = w08_native_archive(root, tip, source, blob, selected)
-    w08_api = w08_api_archive(root, tip, source, blob, selected)
+    w08_archive = w08_native_archive(root, tip, source, blob, selected, history=history)
+    w08_api = w08_api_archive(root, tip, source, blob, selected, history=history)
     w08_api_images = {row["image_id"] for row in w08_api.values()}
     rejected_trial_verified = any(r["image_id"] == W08_REJECTED_TRIAL_KEY[0] and r.get("historical_disposition")
                                   for r in w08_api.values())
@@ -700,7 +748,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
     }
     for path in sorted(paths):
         raw = blob(source, path)
-        old_bytes = blob(baseline, path) or b""
+        old_bytes = (history.read(baseline, path, allow_absent=True) if history is not None
+                     else blob(baseline, path)) or b""
         prior = (blob("HEAD", path) or b"") if view == "staged" else old_bytes
         if prior and not (raw or b"").startswith(prior.rstrip(b"\r\n") + b"\n") and raw != prior:
             errors.append(f"{path} 已登记的调用事实被删除或改写")
@@ -807,10 +856,10 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             key = (iid, time)
             if key in cutover:
                 late, exact_commit, started_commit = cutover[key]
-                if view == "remote" and revision != started_commit:
+                if view == "remote" and revision != (history.commit(started_commit) if history is not None else started_commit):
                     raise ValueError("切换补档所指的原始开始提交与远端历史不符")
                 end = events.get("completed") or {}
-                fix = recover_cutover(cutover[key], start, end, attempt_ledgers[key], images[iid], source, blob, prompt)
+                fix = recover_cutover(cutover[key], start, end, attempt_ledgers[key], images[iid], source, blob, prompt, history=history)
                 change = {k: fix[k] for k in ("input_version", "input_sha256")}
                 change["edits"] = [{"issue_id": k} for k in fix["addressed_issue_ids"]]
                 recovered_start = dict(start, prompt_use="repair", image_version=fix["output_version"],
@@ -834,7 +883,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
                 continue
             late_audit = {}
             if key == P08_RECOVERY_KEY:
-                start, fix, late_audit = recover_authorized_p08(root, tip, source, blob, start, events.get("completed"), attempt_ledgers[key], images[iid])
+                start, fix, late_audit = recover_authorized_p08(root, tip, source, blob, start, events.get("completed"), attempt_ledgers[key], images[iid], history=history)
                 authorized_reads[key] = new_p08_review(data, images[iid], fix, source, blob, late_audit["historical_immediate_review"]["evidence"])
                 late_audit["compliant_rereview_recorded"] = authorized_reads[key] is not None
                 attempts[key] = (start, revision)
@@ -870,11 +919,13 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
         except (ValueError, UnicodeError) as exc:
             errors.append(f"{iid} {time} {exc}")
     if (selected(P08_RECOVERY_KEY[0]) and P08_RECOVERY_KEY not in attempts
-            and git(root, "merge-base", "--is-ancestor", P08_AUTHORIZATION, tip, check=False).returncode == 0):
+            and (bool(history.commit(P08_AUTHORIZATION)) if history is not None
+                 else git(root, "merge-base", "--is-ancestor", P08_AUTHORIZATION, tip, check=False).returncode == 0)):
         errors.append("第9次已授权归档的原始调用从目标账本中缺失")
     if len(new_in_index) > 1 or any(len(group) > 1 and not set(group) <= recovered for group in publications.values()):
         errors.append("多个实际请求的 started 攒在同一提交，请逐次发布实发提示词并保留原始事实")
-    baseline_images = json.loads(blob(baseline, MANIFEST_PATH) or b"{}").get("images", [])
+    baseline_images = json.loads((history.read(baseline, MANIFEST_PATH) if history is not None
+                                  else blob(baseline, MANIFEST_PATH)) or b"{}").get("images", [])
     previous_pixels = {(i["image_id"], (i.get("identity") or {}).get("sha256")) for i in baseline_images}
     for iid, image in images.items():
         if not selected(iid):

@@ -1141,7 +1141,7 @@ def proposed_member(image, previous_members, first_wave, stages=None):
     return member
 
 
-def recovery_source(workflow, previous, wave, root):
+def recovery_source(workflow, previous, wave, root, *, history=None):
     """核实未完旧轮的冻结快照；后继轮继续使用常规审核与提交门禁。"""
     recovery = wave.get("recovery")
     if (not isinstance(recovery, dict) or not previous or previous.get("closed_at")
@@ -1154,20 +1154,31 @@ def recovery_source(workflow, previous, wave, root):
             or recovery.get("source_round_id") != previous.get("round_id")
             or not isinstance(evidence, str) or not evidence):
         return {}, ["整轮续接缺少旧轮轮次、提交号或处置清单"]
-    ancestor = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root, capture_output=True,
-    )
-    frozen = subprocess.run(
-        ["git", "show", f"{revision}:{MANIFEST.relative_to(ROOT)}"], cwd=root, capture_output=True,
-    ) if ancestor.returncode == 0 else None
-    if not frozen or frozen.returncode:
-        return {}, ["整轮续接所指的旧轮清单必须来自本分支已提交的历史"]
+    if history is not None:
+        try:
+            history.anchor(root, "HEAD")
+            frozen_raw = history.read(revision, MANIFEST.relative_to(ROOT).as_posix())
+        except (OSError, ValueError) as exc:
+            return {}, [f"整轮续接旧轮证据未核验：{exc}"]
+    else:
+        ancestor = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root, capture_output=True,
+        )
+        frozen = subprocess.run(
+            ["git", "show", f"{revision}:{MANIFEST.relative_to(ROOT)}"], cwd=root, capture_output=True,
+        ) if ancestor.returncode == 0 else None
+        if not frozen or frozen.returncode:
+            return {}, ["整轮续接所指的旧轮清单必须来自本分支已提交的历史"]
+        frozen_raw = frozen.stdout
     evidence_path = Path(evidence)
     if evidence_path.is_absolute() or ".." in evidence_path.parts:
         return {}, ["整轮续接处置清单须在仓库内"]
     try:
-        old = json.loads(frozen.stdout)
-        audit = json.loads((root / evidence_path).read_text(encoding="utf-8"))
+        old = json.loads(frozen_raw)
+        audit_path = root / evidence_path
+        if history is not None and not audit_path.resolve(strict=True).is_relative_to(Path(root).resolve()):
+            return {}, ["整轮续接的当前处置清单路径不在授权快照内"]
+        audit = json.loads(audit_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}, ["整轮续接缺少可读的旧轮快照或处置清单"]
     old_workflow = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
@@ -1184,7 +1195,7 @@ def recovery_source(workflow, previous, wave, root):
     return {image["image_id"]: image for image in old["images"]}, []
 
 
-def recovered_historical_repairs(data, root):
+def recovered_historical_repairs(data, root, *, history=None):
     """保留旧整轮的实际返修证据，已替换的展示方案不再进入后继轮。"""
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     rounds = workflow.get("rounds") or []
@@ -1193,8 +1204,10 @@ def recovered_historical_repairs(data, root):
     for old, successor in zip(rounds, rounds[1:]):
         if not isinstance(old, dict) or not isinstance(successor, dict) or "recovery" not in successor:
             continue
-        frozen, errors = recovery_source(workflow, old, successor, root)
+        frozen, errors = recovery_source(workflow, old, successor, root, history=history)
         if errors:
+            if history is not None:
+                raise ValueError("整轮旧返修的历史证据无法核验：" + "；".join(errors))
             continue
         for iid, member in old["members"].items():
             image = images.get(iid, {})
@@ -1323,18 +1336,25 @@ def work_order_candidate_identity(image):
     return image.get("version"), (image.get("identity") or {}).get("sha256")
 
 
-def deferred_publication_gate(data, order, wave, images, root):
+def deferred_publication_gate(data, order, wave, images, root, *, history=None):
     """Release unchanged candidates using the completed dispositions of their original rounds."""
     publication = wave["deferred_publication"]
     revision, sources = publication["source_revision"], publication["sources"]
-    if subprocess.run(["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root,
-                      capture_output=True).returncode:
-        return ["补充暂存必须引用本分支已提交的源清单"]
-    manifest = MANIFEST.relative_to(ROOT).as_posix()
-    frozen = subprocess.run(["git", "show", f"{revision}:{manifest}"], cwd=root, capture_output=True)
-    if frozen.returncode:
-        return ["无法读取补充暂存的源清单"]
-    old = json.loads(frozen.stdout)
+    if history is not None:
+        try:
+            history.anchor(root, "HEAD")
+            old = json.loads(history.read(revision, MANIFEST.relative_to(ROOT).as_posix()))
+        except (OSError, ValueError) as exc:
+            return [f"补充暂存的历史清单未核验：{exc}"]
+    else:
+        if subprocess.run(["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root,
+                          capture_output=True).returncode:
+            return ["补充暂存必须引用本分支已提交的源清单"]
+        manifest = MANIFEST.relative_to(ROOT).as_posix()
+        frozen = subprocess.run(["git", "show", f"{revision}:{manifest}"], cwd=root, capture_output=True)
+        if frozen.returncode:
+            return ["无法读取补充暂存的源清单"]
+        old = json.loads(frozen.stdout)
     old_orders = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {}).get("incremental_work_orders", [])
     old_order = next((o for o in old_orders if o["work_order_id"] == order["work_order_id"]), {})
     old_rounds = {r["round_id"]: r for r in old_order.get("rounds", [])}
@@ -1382,10 +1402,16 @@ def deferred_publication_gate(data, order, wave, images, root):
         if image != expected:
             errors.append(f"{iid}: 补充暂存只允许把已通过的同版工作原图转入正式图位")
             continue
-        blob = subprocess.run(["git", "rev-parse", "--verify", f"{revision}:{source_path}"], cwd=root,
-                              capture_output=True, text=True)
-        if blob.returncode or blob.stdout.strip() != candidate["git_blob"]:
-            errors.append(f"{iid}: 工作原图不属于已提交的源清单")
+        if history is not None:
+            try:
+                history.read(revision, source_path, expected_blob=candidate["git_blob"], expected_sha256=identity[1])
+            except (OSError, ValueError) as exc:
+                errors.append(f"{iid}: 旧工作原图未通过双哈希/路径核验：{exc}")
+        else:
+            blob = subprocess.run(["git", "rev-parse", "--verify", f"{revision}:{source_path}"], cwd=root,
+                                  capture_output=True, text=True)
+            if blob.returncode or blob.stdout.strip() != candidate["git_blob"]:
+                errors.append(f"{iid}: 工作原图不属于已提交的源清单")
         errors.extend(f"{iid}: {error}" for error in image_gate(data, image, root))
     return errors
 
@@ -1583,7 +1609,7 @@ def abandoned_work_order_presentation(image):
     return batch.get("status") == "abandoned" or batch.get("presentation_status") == "abandoned"
 
 
-def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_order=None):
+def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_order=None, history=None):
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     images = {i["image_id"]: i for i in data["images"]}
     published_pixels, published_batches = published_versions(images, root)
@@ -1614,7 +1640,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
     prior = rounds[-2] if len(rounds) > 1 else {}
     recovered_images = {}
     if rounds and isinstance(rounds[-1], dict) and "recovery" in rounds[-1]:
-        recovered_images, recovery_errors = recovery_source(workflow, prior, rounds[-1], root)
+        recovered_images, recovery_errors = recovery_source(workflow, prior, rounds[-1], root, history=history)
         errors.extend(recovery_errors)
     if step == "plan":
         if rounds and not rounds[-1].get("closed_at"):
@@ -1664,7 +1690,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         if requested_image and requested_image not in sources:
             errors.append("该图不属于此补充暂存轮")
         result["deferred_publication_sources"] = sources
-        errors.extend(deferred_publication_gate(data, orders[work_order], wave, images, root))
+        errors.extend(deferred_publication_gate(data, orders[work_order], wave, images, root, history=history))
         if not errors and step == "submit":
             result["submit_image_ids"] = sorted(sources)
             result["already_tracked_image_ids"] = sorted(published_pixels.intersection(sources))
@@ -2087,7 +2113,7 @@ def staged_work_order_errors(old, data, order, paths, working_originals):
     return errors
 
 
-def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
+def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> list[str]:
     result = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
                             cwd=root, capture_output=True, check=True)
     paths = [p.decode("utf-8") for p in result.stdout.split(b"\0") if p]
@@ -2184,7 +2210,7 @@ def staged_gate(data: dict, root: Path, *, work_order=None) -> list[str]:
                 errors.append("每次只能登记一个后继整轮")
             previous_wave = previous_rounds[-1] if previous_rounds else {}
             if "recovery" in rounds[-1]:
-                _, recovery_errors = recovery_source(lane, previous_wave, rounds[-1], root)
+                _, recovery_errors = recovery_source(lane, previous_wave, rounds[-1], root, history=history)
                 if recovery_errors:
                     errors.extend(recovery_errors)
                 else:
