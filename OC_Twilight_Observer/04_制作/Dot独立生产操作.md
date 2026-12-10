@@ -13,6 +13,8 @@
 
 ## 原件和 Git 检查
 
+启动时先用当前仓的 `Dot本轮待办.py --all` 读取队列。固定 SHA 原生审核使用本仓的 `run_pinned_history_gate.py`。已验收的单引用消费者接受显式新请求，并在真实预期头下回读事务。首笔生产验证在同一个提交收录原生请求、请求的归档副本和结构检查退出 0 的回执。 [已固定的单引用消费者](https://github.com/tcblame/oc-curated/tree/afbd8f55b80056b6b489dc3417584a773689fdb7/prototype/single-authority-consumer) [生产验证回执](https://github.com/tcblame/oc-curated-clean/blob/51344291126d1626a438f035fcd558f8627527c4/transactions/oc-next-dot-1210-structure-01.json)
+
 生产从新仓受保护分支的真实 SHA 固定输入。原件按[兼容读取](素材读取桥接/使用说明.md)从固定提交还原。沿用原生 `漫画生产清单.py`，历史证据核对使用新仓的 `run_pinned_history_gate.py` 与已批准的外部固定证据。Dot 使用已有 GitHub 连接器，回写前核对预期头与原生审核、暂存、发布结果。服务端已经验证普通快进及原字节回读，并验证拒绝过期预期头、强推和删枝。原生回执保存脚本结果，视觉结论由真实独立读者给出。
 
 每次正式动作使用唯一的 `oc-next-*` 任务 ID 和实际 40 位生产 SHA。旧 `Dot执行请求/` 内的 715 个 ID 留作历史档案。新输入由单引用消费者绑定原生检查，用同一快进提交生产改动、`transactions/<job_id>.json` 回执和必要的证据。示例使用本次真实生产 SHA。
