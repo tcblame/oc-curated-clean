@@ -601,7 +601,7 @@ def recover_authorized_p08(root, tip, source, blob, start, end, ledger, image, *
     return dict(start, prompt_change=change), fix, audit
 
 
-def new_p08_review(data, image, fix, source, blob, immediate_evidence):
+def new_p08_review(data, image, fix, source, blob, immediate_evidence, *, history=None):
     # 原即时审早于整批首读结束。只承认其后正式解阻轮中实际重读同一输出的回执。
     orders = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {}).get("incremental_work_orders", [])
     order = next((o for o in orders if o.get("work_order_id") == "READER-20261201-SEVEN"), {})
@@ -612,7 +612,9 @@ def new_p08_review(data, image, fix, source, blob, immediate_evidence):
         return None
     from 漫画生产清单 import round_read_errors
     identity = fix["output_version"], fix["output_sha256"]
-    immediate = json.loads(blob(P08_AUTHORIZATION, immediate_evidence))
+    immediate_raw = (history.read(P08_AUTHORIZATION, immediate_evidence) if history is not None
+                     else blob(P08_AUTHORIZATION, immediate_evidence))
+    immediate = json.loads(immediate_raw)
     for wave in rounds[rounds.index(source_wave) + 1:]:
         opened = timestamp(wave.get("opened_at"))
         member = wave.get("members", {}).get(image["image_id"], {})
@@ -884,7 +886,8 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
             late_audit = {}
             if key == P08_RECOVERY_KEY:
                 start, fix, late_audit = recover_authorized_p08(root, tip, source, blob, start, events.get("completed"), attempt_ledgers[key], images[iid], history=history)
-                authorized_reads[key] = new_p08_review(data, images[iid], fix, source, blob, late_audit["historical_immediate_review"]["evidence"])
+                authorized_reads[key] = new_p08_review(data, images[iid], fix, source, blob,
+                    late_audit["historical_immediate_review"]["evidence"], history=history)
                 late_audit["compliant_rereview_recorded"] = authorized_reads[key] is not None
                 attempts[key] = (start, revision)
             if not text_value(start.get("image_version")) or not re.fullmatch("[0-9a-f]{64}", str(start.get("prompt_sha256"))):
