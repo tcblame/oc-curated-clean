@@ -1,0 +1,98 @@
+{
+  "schema": "independent_full_page_visual_review_v1",
+  "page_id": "DS20261126-10-P03",
+  "version": "v016",
+  "candidate_slot": 1,
+  "review_type": "first_independent_review_of_first_candidate_not_formal_release",
+  "identity": {
+    "original_path": "/workspace/shared/oc-closure-1210/actual-model-output/DS20261126-10-P03-attempt16-candidate1.png",
+    "bytes": 2512439,
+    "sha256": "893f262c52c83ff49c228fb1a6117abbed2ae67bc4385da04a0e360423548581",
+    "git_blob": "4525f2cb5e80eb6ca7ea6c8a0592699d918cea7a",
+    "width": 1024,
+    "height": 1536,
+    "three_way_match": true
+  },
+  "reviewer_context": {
+    "agent": "/root/pack_candidate_map_independent",
+    "environment_context_injected": true,
+    "prior_reviews_or_generation_prompt_opened": false,
+    "knowledge_independence_note": "environment/history was already injected; only attached full original, allowed baseline and pinned TaskSpec were used as evidence"
+  },
+  "timestamps": {
+    "open_before_utc": "2026-12-10T09:52:15.771581867Z",
+    "review_after_utc": "2026-12-10T09:53:14.407Z"
+  },
+  "tool_records": [
+    {
+      "tool": "exec_command",
+      "receipt": "682bf1",
+      "observed": "pre-open UTC; verified bytes, SHA256 and git hash-object"
+    },
+    {
+      "tool": "tools.view_image",
+      "input": "verified v016 candidate original path",
+      "observed": "full 1024×1536 PNG received and visually inspected all four panels"
+    },
+    {
+      "tool": "mcp__codex_apps__github_fetch_file",
+      "ref": "b1ecaf4201e172ac6826defdd6ca903fff182e0d",
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
+      "blob": "e65ad6fcd2bfbd32deccb30cfc500d6949fb18f0",
+      "observed": "read P03 storyboard and continuity requirements"
+    },
+    {
+      "tool": "tools.view_image",
+      "input": "/workspace/shared/dec06review/1209-sev-after-r41/map-refs/03-P03-v015.png",
+      "observed": "sole comparison purpose: protected-panel semantic comparison and G3 wheel clearance"
+    },
+    {
+      "tool": "exec_command",
+      "receipt": "5f9d41",
+      "observed": "decoded-pixel comparison shows global image differences; G1/G2/G4 cannot be called pixel-identical"
+    }
+  ],
+  "checks": [
+    {
+      "category": "人物身份衣装和主道具",
+      "result": "PASS",
+      "observation": "星饰黑马尾、米白开衫浅灰裤与灰紫短波波、灰紫外套深裤稳定；折叠车棕框、黑布，展开—折起—展开可追踪。"
+    },
+    {
+      "category": "肢体、接触和动作",
+      "result": "FAIL",
+      "observation": "G1 两人各双手托箱下阶，G2 空手上返，G3 前后站位自然，短发朋友一手握折车顶把，两个轮胎与下方踏步边之间都看得见实景空隙，非滚动。G4 朋友的可见手落在离最下箱角仍有距离的车框上，未画出拍箱；未央侧身面对朋友，手机屏面有阶梯但未作出向台阶上端拍摄的可确认姿态。"
+    },
+    {
+      "category": "分镜及道具守恒",
+      "result": "PASS",
+      "observation": "2×2。G1 两箱下行，第三箱随上端车辆留镜外；G2 下端平地两箱，上端平地一箱一车；G3 一箱在手，两箱仍在阶脚，小车折起无货；G4 车已复开、可数三箱，未出现额外一箱。"
+    },
+    {
+      "category": "空间路线及连贯",
+      "result": "PASS",
+      "observation": "G1/G3 灰墙侧向下阶一致；G2 从阶底看向上端车和第三箱，人物由下往上；G4 车和双人均在阶外平巷，楼梯一侧升回上街，绿檐在另一侧平路远端。受保护 G1/G2/G4 对照保留构图、对白和情节，不等同像素锁定。"
+    },
+    {
+      "category": "文字、气泡及阅读顺序",
+      "result": "PASS_WITH_ADVISORY",
+      "observation": "G1：别晃。→没晃，底软。；G2/G3 无气泡；G4：我要给导航打差评。→有用吗？→没用，解气。五句含标点准确。气泡归属清楚；部分尾尖靠发侧/头顶而非嘴边（G1 两条，G4 尤其第一条），保留为分镜字面差异。"
+    }
+  ],
+  "issues": [
+    {
+      "id": "G4-SPEC-ACTIONS",
+      "severity": "blocking_under_pinned_full_page_TaskSpec",
+      "inherited_from_v015": true,
+      "observation": "朋友可见手握车框，非掌拍最低箱瘪角；未央举屏朝向朋友，阶梯画面说明导航差评，但不能确认镜头朝上拍阶。两处均为 TaskSpec 明写 G4 具体动作，不能因 G3 修好替代。若工作单只允许修 G3，勿自行扩改 G4。"
+    },
+    {
+      "id": "TAIL-PLACEMENT",
+      "severity": "advisory",
+      "observation": "气泡主语及顺序清楚，数条尾尖未严格到嘴边。"
+    }
+  ],
+  "verdict": "FAIL",
+  "targeted_g3_wheel_clearance": "PASS_BOTH_WHEELS",
+  "release_or_git_status": "not_authorized_not_performed"
+}

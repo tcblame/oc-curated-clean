@@ -1,0 +1,105 @@
+{
+  "image_id": "DS20261126-10-P03",
+  "image_version": "v015",
+  "image_sha256": "fee471aa4f40e6a3ec76bffacaf8c45b485d0710a8b067e634dd8178a82563f5",
+  "batch_id": "READER-20261201-SEVEN:DS20261126-10-P03:20261207A",
+  "batch_round_id": "READER-20261201-SEVEN-R59-ISOLATED-20261210",
+  "round": 4,
+  "review_phase": "deferred_replacement",
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "opened_image": true,
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/r59_formal_map",
+  "context_evidence": "oc-authority/review-freeze/20261210/reviews/native-reentry/r59-p03-formal-creation.json",
+  "reviewer": "/root/r59_formal_map",
+  "reviewer_role": "independent_reviewer",
+  "history_inherited": null,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "prior_verdict_used_as_evidence": false,
+  "decision_basis": "current_image_and_acceptance",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "evidence": "oc-authority/review-freeze/20261210/reviews/native-reentry/r59-p03-formal-binding.json",
+  "outcome": "fail",
+  "opened_at": "2026-12-10T09:29:26.834Z",
+  "reviewed_at": "2026-12-10T09:30:33.927Z",
+  "observations": [
+    "身份与衣装：四格未央深色高马尾金星、米白开衫与浅灰运动裤；短发朋友灰紫波波头、灰紫外套、深裤，两人鞋袜相互区分且跨格稳定。无多余人物。",
+    "肢体和动作：G1 两人均双手见于箱底、朋友领先下行回头、未央在高处落脚；G2 两人背向镜头空手上返；G3 未央托箱下行，朋友手指确实抓住折车横把但两轮触阶；G4 未央举手机、朋友下蹲从车边探看，识读自然。",
+    "关键道具：G1 各一箱；G2 近处两个箱，上平台可见展开车和一箱（箱在车旁）；G3 未央抱一箱、脚边留两箱、折车未载货；G4 展开车内共三箱。折车的深灰布斗、前后 X 形折架与前后页车外观相接。",
+    "环境和叙事：G1 水泥墙与下行踏面；G2 从下巷向上平台返走，未把雨棚画进上平台；G3 同类灰墙侧面下阶；G4 阶梯在左，人物与有货车均在阶外平地，远侧绿色小檐和阶脚之间有一段平路。P02 末格两人先各抱一箱且上端有车余一箱；P04 v009本地同版本原图显示两人带三箱车在阶脚而后到达绿雨棚侧门。未将邻页旧画的踏步数量纳入本页裁决。",
+    "文字/分镜：G1 顺序为朋友「别晃。」→未央「没晃，底软。」；G2、G3无字；G4 顺序为未央「我要给导航打差评。」→朋友「有用吗？」→未央「没用，解气。」。全五句标点与 TaskSpec 一致，尾线与阅读顺序均可判。"
+  ],
+  "issues": [
+    {
+      "severity": "blocking",
+      "location": "G3 折车两轮与脚下踏面（1024×1536原图约 x399–469, y1202–1261）",
+      "detail": "短发朋友单手握折平空车横把，但双轮胎底与踏面相接，没有可见的悬空留白；一轮与朋友前脚接地高度相近，画面同时把两轮落在同级台阶上。单手握把能够确认，离地垂拎不能确认，且轮底接触本身构成反证。",
+      "reader_impact": "容易被读成把折车沿台阶拖移，或暂把车搁在踏面上；第二趟靠拎车而非靠轮子的核心解法没有视觉成立。",
+      "issue_id": "REENTRY-DS20261126-10-P03-v015-01",
+      "prompt_problem_key": "continuity:folded_cart_lift"
+    },
+    {
+      "severity": "advisory",
+      "location": "G2 上平台余箱",
+      "detail": "与车同处上平台，但视觉上放在车旁，而非能看到在车斗里。",
+      "reader_impact": "不影响第三箱位置与两趟搬运逻辑。"
+    },
+    {
+      "severity": "advisory",
+      "location": "G4 朋友近侧手与车上箱角",
+      "detail": "手位更像握/搭住车框，并不清楚是在拍底箱瘪角。",
+      "reader_impact": "不妨碍三箱重装、手机拍台阶或对白。"
+    }
+  ],
+  "issue_ids": [
+    "REENTRY-DS20261126-10-P03-v015-01"
+  ],
+  "challenge_checks": [
+    {
+      "question": "短发朋友是否一手垂拎折平空车、轮子不碰踏面？",
+      "location": "G3 横把、双轮与踏面",
+      "observation": "抓握、折平、未载货均明确；双轮轮底贴在踏面，无可读的离地空隙。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "第二趟的必要动作读成拖/滚车或轮子暂落地。"
+    },
+    {
+      "question": "第一趟两箱，第二趟最后一箱，最后三箱回车是否守恒？",
+      "location": "G1–G4；P02/P04对照",
+      "observation": "G1各一，G2底两箱顶一箱，G3底两箱手一箱，G4车上三箱；邻页关键状态匹配。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "读者容易理解为何要上下两趟。"
+    },
+    {
+      "question": "雨棚与楼梯间是否有下巷平路？",
+      "location": "G2、G4",
+      "observation": "G2向上返望不显绿篷；G4左阶梯、右背景绿篷，透视平巷把两者分开。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "能区分上街、下巷和接收点。"
+    },
+    {
+      "question": "五句台词是否逐字、归属及先后正确？",
+      "location": "G1/G4",
+      "observation": "G1朋友「别晃。」、未央「没晃，底软。」；G4未央「我要给导航打差评。」、朋友「有用吗？」、未央「没用，解气。」。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "无错说话人或倒序。"
+    }
+  ],
+  "raw_report": {
+    "path": "oc-authority/review-freeze/20261210/reviews/native-reentry/r59-p03-formal-raw.json",
+    "git_blob": "4677df3e024beaf4fc0eb158120956a68e75b681",
+    "sha256": "4efbcce9bfa4ea3f277e0759dc9d0bae98163236a1a7a13248ba1bd129fce40c"
+  }
+}
