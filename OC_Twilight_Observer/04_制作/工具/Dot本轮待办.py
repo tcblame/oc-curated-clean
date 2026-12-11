@@ -473,7 +473,7 @@ def planned_pages(scope, images, ledger_for):
         })})
 
 
-def active_story_queue(story, owned, blocked, images, ledger_for, published):
+def active_story_queue(story, owned, blocked, images, ledger_for, published, *, initial_preparation=None):
     rows = []
     bases = story.get("base_image_ids", [])
     final = story.get("final_4k_image_ids", [])
@@ -486,8 +486,21 @@ def active_story_queue(story, owned, blocked, images, ledger_for, published):
         if image is None:
             rows.append({"image_id": iid, "action": "restore_page_evidence", "resume_when": "补齐正式页表及原图记录"})
             continue
-        ledger, _ = ledger_for(iid)
-        result = ledger_wait(ledger)
+        if initial_preparation and image.get("state") == "awaiting_assets_and_new_render":
+            local_targets, reference_plan = initial_preparation
+            ledger, _ = ledger_for(iid) if image.get("native_budget_source") or iid in local_targets else ({}, [])
+            result = ledger_wait(ledger) if ledger else {}
+            if not result and ledger.get("latest_terminal", {}).get("state") != "completed":
+                rows.append({
+                    "image_id": iid, "state": image["state"], "ledger": ledger,
+                    "action": "prepare_initial_references", "task_spec": story.get("task_spec"),
+                    "reference_plan": reference_plan,
+                    "resume_when": "核对本页分镜，冻结本篇衣装鞋袜、场景和道具参考，核对单图预算与在途后走首稿检查",
+                })
+                continue
+        else:
+            ledger, _ = ledger_for(iid)
+            result = ledger_wait(ledger)
         if not result:
             if iid in published and image.get("release_eligible") is True:
                 continue
@@ -563,6 +576,34 @@ def dispatch_plan(scopes):
     return {"scopes": list(groups.values()), "conflicting_image_ids": sorted(conflicts)}
 
 
+def independent_initial_stories(stories, active_cycle, root, owned, blocked, images, ledger_for, published, local_facts):
+    @lru_cache(maxsize=None)
+    def approved_handoff(source):
+        try:
+            handoff = json.loads(repository_file(root, source).read_bytes())
+            if isinstance(handoff, dict) and handoff.get("one_time_user_approved_early_handoff") is True:
+                return handoff["cycle_id"], {row["story_id"] for row in handoff["stories"]}
+        except (OSError, KeyError, TypeError, ValueError):
+            pass
+        return None, set()
+
+    local_targets = {fact.get("target_id") for fact in local_facts}
+    pending = []
+    for story in stories:
+        source = story.get("handoff_source")
+        if not isinstance(source, str) or not story.get("handoff_ready") or story.get("cycle_id") == active_cycle:
+            continue
+        cycle, story_ids = approved_handoff(source)
+        if cycle != story.get("cycle_id") or story["story_id"] not in story_ids:
+            continue
+        row = active_story_queue(
+            story, owned, blocked, images, ledger_for, published,
+            initial_preparation=(local_targets, story.get("reference_preparation_queue")),
+        )
+        pending.append({**row, "cycle_id": cycle, "title": story.get("title"), "handoff_source": source})
+    return pending
+
+
 def all_queues(data, root, local_facts=()):
     workflow, orders = validated_workflow(data)
     images = {image["image_id"]: image for image in data["images"]}
@@ -606,15 +647,19 @@ def all_queues(data, root, local_facts=()):
     published, _ = published_versions(images, root)
     stories = [active_story_queue(story, owned, blocked, images, ledger_for, published) for story in data["stories"]
                if story.get("cycle_id") == workflow["cycle_id"]]
+    independent = independent_initial_stories(
+        data["stories"], workflow["cycle_id"], root, owned, blocked, images, ledger_for, published, local_facts,
+    )
     return {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"],
-            "scopes": scopes, "active_stories": stories, "dispatch_plan": dispatch_plan(scopes)}
+            "scopes": scopes, "active_stories": stories, "independent_initial_stories": independent,
+            "dispatch_plan": dispatch_plan(scopes)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-order", help="增量工单 ID，默认沿用清单的现行交接")
     parser.add_argument("--round-id", help="预期的最新冻结轮，已换轮则报错")
-    parser.add_argument("--all", action="store_true", help="列出原活动批、全部原工单与全部活动故事")
+    parser.add_argument("--all", action="store_true", help="列出活动批、全部原工单和已获准提前交接的独立首稿")
     parser.add_argument("--local-facts", type=Path, action="append", default=[], help="合并本机尚未上传的真实调用事实 JSONL")
     args = parser.parse_args()
     if args.all and (args.work_order or args.round_id):

@@ -71,6 +71,35 @@ class WakeQueueTests(unittest.TestCase):
         self.assertEqual(page["ledger"]["inflight"][0]["attempt"], 1)
         self.assertTrue(page["resume_when"])
 
+    def test_only_approved_early_handoff_pages_join_the_independent_queue(self):
+        baseline = planner.all_queues(self.data, self.root)
+        source = "handoff.json"
+        (self.root / source).write_text(json.dumps({
+            "cycle_id": "early-cycle", "one_time_user_approved_early_handoff": True,
+            "stories": [{"story_id": "early"}],
+        }))
+        for story_id in ("early", "ordinary"):
+            page_ids = [f"{story_id}-p1", f"{story_id}-p2"]
+            self.data["stories"].append({
+                "story_id": story_id, "cycle_id": "early-cycle", "handoff_ready": True,
+                "handoff_source": source, "page_count": 2, "base_image_ids": page_ids,
+                "task_spec": f"{story_id}/task.json", "reference_preparation_queue": f"{story_id}/refs.json",
+            })
+            self.data["images"].extend({
+                "image_id": iid, "story_id": story_id, "state": "awaiting_assets_and_new_render",
+            } for iid in page_ids)
+        in_flight = {"target_id": "early-p2", "attempt": 1, "state": "started"}
+        plan = planner.all_queues(self.data, self.root, [in_flight])
+        self.assertFalse(plan["send_authorized"])
+        for key in ("cycle_id", "scopes", "active_stories", "dispatch_plan"):
+            self.assertEqual(plan[key], baseline[key])
+        [early] = plan["independent_initial_stories"]
+        self.assertEqual(early["story_id"], "early")
+        first, second = early["pending_pages"]
+        self.assertEqual((first["image_id"], first["action"]), ("early-p1", "prepare_initial_references"))
+        self.assertEqual(first["reference_plan"], "early/refs.json")
+        self.assertEqual((second["image_id"], second["action"]), ("early-p2", "reconcile_ledger"))
+
     def test_all_scopes_reports_follow_up_round_without_resending_inflight_page(self):
         self.wave["closed_at"] = "2026-11-28T09:30:00+08:00"
         start = {"budget_id": "page", "attempt": 1, "target_id": "page", "state": "started"}
