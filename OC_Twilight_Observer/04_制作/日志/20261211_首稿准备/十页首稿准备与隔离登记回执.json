@@ -1,0 +1,51 @@
+{
+  "kind": "batch_preparation_only",
+  "base": "c4d1fd56346972ba376b6623053e9eb370a8565e",
+  "dialogue_lines": 48,
+  "panel_count": 50,
+  "issued_model_request_count": 0,
+  "published_model_fact_file_count": 0,
+  "off_git_model_state": "unverified",
+  "reference_intake_isolated": {
+    "schema_version": 1,
+    "job_id": "oc-next-ds-1211-refs-intake-01",
+    "status": "passed",
+    "checked_commit": "ed1c34fb9e29e17240f39218a29f64f9c2c52195",
+    "requested_base": "c4d1fd56346972ba376b6623053e9eb370a8565e",
+    "job_blob": "6c375f3e16e23eb176d68965236a7871a29da21b",
+    "request_commit": "ed1c34fb9e29e17240f39218a29f64f9c2c52195",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py"
+        ],
+        "exit_code": 0,
+        "result": {
+          "ok": true,
+          "gate": "structure",
+          "stories": 16,
+          "images": 172,
+          "errors": [],
+          "visual_quality_verified_by_this_tool": false
+        }
+      }
+    ],
+    "production_commit": "53877a9d798f861e10b196288d16dc57e1720397",
+    "error": null,
+    "observed_at": "2026-12-11T06:37:29.536519Z",
+    "github_run_id": null,
+    "github_run_attempt": null,
+    "github_run_url": null,
+    "manifest_history_checked_against": "ed1c34fb9e29e17240f39218a29f64f9c2c52195",
+    "candidate_tree": "f4605e312b2d612e4b36a7bb576b1bcbc027956b",
+    "published_tree": "9e46f03b2e41e8ac3e69b54c5765a4e83a76ab58"
+  },
+  "initial_queue_read": {
+    "sha256": "4d1c0cd7ab926f5589d659c4c654dcef1c9d7deffb1834719fd1404e22982f69",
+    "exit_code": 0,
+    "pages": 10,
+    "send_authorized": false
+  },
+  "notes": "This does not register the candidate references in production, authorize a model call, or reconcile missing external facts. The original activity batch is unchanged."
+}
