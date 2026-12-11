@@ -1,0 +1,82 @@
+{
+  "task_id": "DS20261126-01",
+  "target_id": "DS20261126-01-P08",
+  "budget_id": "DS20261126-01-P08",
+  "target_kind": "base_page",
+  "route": "MODEL_FULL_PAGE",
+  "tool": "OpenAI built-in imagegen",
+  "prompt_use": "repair",
+  "execution": "batch_review_repair",
+  "policy_version": "reader-impact-v1",
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/分镜TaskSpec.json",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "role": "identity-reference",
+      "purpose": "未央五官、身体比例、星饰、平顺高马尾",
+      "do_not_inherit": "三视图排版、白底、立绘衣装或动作"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_还差一针/未央_藏蓝校服全身_v002.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "6d9e54f23e9c4a3837bb338c35d2bbed5605bc30",
+      "bytes": 1576468,
+      "sha256": "36f6bf6d50838e4a530c822b8bb50b36a8469bdfa2ff12c7c4fa3b32ab81adcd",
+      "role": "outfit-reference",
+      "purpose": "未央本篇藏蓝金扣翻领、长裤、白袜、黑低帮鞋",
+      "do_not_inherit": "立绘排版、姿势、背景、手持物"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_还差一针/周荞_深蓝校服格裙_v001.png",
+      "source_commit": "e2cc0fc8bdbf96892b4f1a0aff4a8188595b1fe2",
+      "git_blob": "efbb67cf5b4355f49fe8b46aa559453cfdc0e011",
+      "bytes": 1335887,
+      "sha256": "a68f11b4a1ab38fdb6032af73010c1596d2691d4e54722c3c5dd84de1aa468e4",
+      "role": "identity-outfit-reference",
+      "purpose": "周荞灰紫短发与校服格裙、鞋袜",
+      "do_not_inherit": "站位、手姿、背景、分格"
+    }
+  ],
+  "dependencies_repairing": [],
+  "attempt": 36,
+  "image_version": "v036",
+  "source_description": "OC_Twilight_Observer/04_制作/日志/20261210_0543接续/针线P08_双正脸短泡及偏宽末格_后继完整拟稿_未发.txt#git-blob:f5907bf7e2b541bcc8e8343643733604f2433f95",
+  "source_prepared_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261211_针线两页回接/DS20261126-01-P08_v036_W38_完整拟发.txt",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261211_针线两页回接/DS20261126-01-P08_v036_W38_完整拟发.txt",
+  "prompt_sha256": "00d1101f1a0299f2b8b67aa54e824b2d0708a44a05116ffcb6368256968f2610",
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0943接续/W37-P08-v035-正式复审-绑定.json",
+  "review_batch_id": "DS20261126-01-P08:20261210-CLOSE-FACE-DIALOGUE",
+  "batch_round_id": "WEIYANG-20261126-W38",
+  "review_round": 3,
+  "scope_note": "延续同图位和原批次，以 W37 的 v035 同版正式失败为依据。保留 G1 托底、G2 入包、G4 从包里举袖和手机外袋，调整 G2/G3 的发言空间与 G4 扣面取景。",
+  "prompt_change": {
+    "input_version": "v035",
+    "input_sha256": "d1784f64e881fc56fc261268434c255f2b76e5402e1b6209b529031342ca6ba2",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261210_0943接续/针线P08_v034后继_先排字后摆人_完整拟稿未发.txt",
+    "previous_prompt_sha256": "2b592245d55dd3bc8a8a4166b7e91e7512974bcce9e00635d7b63e79286e4d27",
+    "edits": [
+      {
+        "issue_id": "DOT-1210-W34-P08-V028-FORMAL-02",
+        "before": "保留两个可辨嘴角，但从校墙另一侧稍斜看到包沿。上半安排三次轻短来回；最下的未央一句与她的左侧脸并排且高于领口，尾尖只需横向一小段，不能垂到翻领。右边短发周荞中间一泡落她唇旁。下半保留已经读清的动作",
+        "after": "把这格构成上方交谈、下方入包的近景。上方左边未央、右边周荞，两个侧脸的嘴都清楚。未央两句放在她面侧同一片净空内，上句在上，下句从她唇角旁向左横伸，其尾尖在唇角旁清楚落定。周荞唯一一句放在右侧头旁，正好介于未央两句的高度之间。下方是手和包口的另一个焦点，保持动作完整可见",
+        "reason": "W37 v035 正式实读时，G2 第三泡没有可辨的指脸尾，G3 三泡的尾无法清楚对应说话人。",
+        "changed_approach": "G2 从手部重点改为上方两脸对话与下方入包的两层取景，将未央两句同侧围脸排列；G3 从侧低机位改为岔路正面略高机位，使左右人物及各自尾尖分在独立空间。"
+      },
+      {
+        "issue_id": "DOT-1210-W34-P08-V028-FORMAL-04",
+        "before": "把有扣的白袖向画面前送半掌，缩小衣服背景而不裁掉两只腕与包口；袖扣侧面很薄，圆形正面向读者打柔光。圆扣四孔保留，上排孔之间明画三道短而平行的棕线，线和线之间各留一条清楚的近白细空隙，能按 1、2、3 分辨；只画线，不画数字；两端都进上排两孔",
+        "after": "镜头靠近举出的袖口，在前景用正对读者的圆扣作焦点，袖口从下方的包口一直连到手里。包口、左右腕和两肩在同一格内可辨。圆扣用浅哑光底，上排两孔间仅见三条各自完整的短棕针脚，从稍高、中间、稍低各走一条平行线。三条由浅底分开，不相贴，不糊为棕色横斑。下排另两孔独立可数",
+        "reason": "W37 v035 实读可见四孔，但上排棕色纹无法独立数出三针。",
+        "changed_approach": "镜头拉近为扣面前景、包口其次的纵深构图，让三条各自完整的针脚以浅哑光底分开，保留两腕及入包布面联系。"
+      }
+    ]
+  },
+  "work_order_id": null
+}
