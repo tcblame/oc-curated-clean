@@ -72,6 +72,22 @@ class SupplyLauncherTests(unittest.TestCase):
         self.assertEqual(cycle, "WEIYANG-20261202")
         self.assertEqual(stories, {"DS20261202-01"})
 
+    def test_supply_dispatches_updated_ds_entry_for_existing_worker(self):
+        worker = self.root / "existing-worktree"
+        ds_entry = self.root / launcher.PRODUCTION / "工具/DS故事调用.py"
+        gate = {"ok": True, "active_cycle_id": "WEIYANG-20261126", "final_pass_count": 10}
+        with patch.object(launcher, "pull", return_value="new-head"), \
+                patch.object(launcher, "read_gate", return_value=gate), \
+                patch.object(launcher, "next_batch", return_value=("WEIYANG-20261203", set())), \
+                patch.object(launcher, "worker_checkout", return_value=worker), \
+                patch.object(launcher, "launch_luna", return_value=0) as launch:
+            self.assertEqual(launcher.run(self.args), 0)
+        _, dispatched_worker, prompt, _ = launch.call_args.args
+        self.assertEqual(dispatched_worker, worker)
+        self.assertIn(str(ds_entry), prompt)
+        self.assertIn("尽量有人味，说人话，贴合现实", prompt)
+        self.assertIn("命中、未命中或未知", prompt)
+
     def test_launcher_uses_luna_and_one_sol_max_worker(self):
         log = self.root / "luna.jsonl"
         result = subprocess.CompletedProcess([], 0)

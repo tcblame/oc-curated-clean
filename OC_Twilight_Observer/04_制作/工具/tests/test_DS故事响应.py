@@ -71,6 +71,7 @@ class DSResponseTests(unittest.TestCase):
         summary = json.loads((folder / "响应汇总.json").read_text())
         self.assertEqual(summary["observed_tool_events"], [{"field": "server_tool_calls", "value": server_calls}])
         self.assertEqual(summary["usage"], usage)
+        self.assertEqual((state["cache_status"], summary["cache_status"]), ("hit", "hit"))
 
     def test_unexpected_sse_is_kept_as_evidence(self):
         raw = (b'data:{"choices":[{"delta":{"content":"complete story"},"finish_reason":"stop"}]}\n'
@@ -125,6 +126,50 @@ class DSResponseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ds.check_batch(folder.parent, "same-prefix")
 
+    def test_serial_cli_replays_completed_turns_with_exact_prefix_and_provider_usage(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            prefix = root / "prefix.md"
+            prefix.write_text("尽量有人味，说人话，贴合现实", encoding="utf-8")
+            key = root / "key"
+            key.write_text("private-test-key", encoding="utf-8")
+
+            def args(slot):
+                prompt = root / f"{slot}.md"
+                prompt.write_text(f"需求{slot}。", encoding="utf-8")
+                return ["--prefix", str(prefix), "--prompt", str(prompt), "--title", f"第{slot}篇",
+                        "--output-dir", str(root / f"story-{slot}"), "--execute"]
+
+            responses = []
+            for slot, usage in enumerate(({}, {"prompt_cache_hit_tokens": 128}, {"prompt_cache_hit_tokens": 0}), 1):
+                content = {"content": f"第{slot}篇完整原稿。", "reasoning_content": f"工具模式回传{slot}"}
+                payload = {"choices": [{"message": content, "finish_reason": "stop"}], "usage": usage}
+                responses.append(Response(json.dumps(payload).encode()))
+
+            with patch.object(ds, "PRIVATE_KEY", key), patch.object(ds.urllib.request, "build_opener") as build:
+                send = build.return_value.open
+                send.side_effect = responses
+                for slot in (1, 2, 2, 3):
+                    self.assertEqual(ds.main(args(slot)), 0)
+            self.assertEqual(send.call_count, 3)
+            payloads = [json.loads(call.args[0].data) for call in send.call_args_list]
+            histories = [payload["messages"] for payload in payloads]
+            self.assertEqual([len(messages) for messages in histories], [1, 3, 5])
+            for slot in (1, 2):
+                prior, continuation = histories[slot - 1:slot + 1]
+                self.assertEqual(continuation[:-2], prior)
+                self.assertEqual(continuation[-2], {"role": "assistant", "content": f"第{slot}篇完整原稿。",
+                                                     "reasoning_content": f"工具模式回传{slot}"})
+                self.assertEqual(continuation[-1], {"role": "user", "content": f"需求{slot + 1}。\n\n标题《第{slot + 1}篇》"})
+            self.assertEqual(histories[0][0]["content"], "尽量有人味，说人话，贴合现实\n\n需求1。\n\n标题《第1篇》")
+            for slot, (status, count) in enumerate((("unknown", None), ("hit", 128), ("miss", 0)), 1):
+                folder = root / f"story-{slot}"
+                for name in (ds.STATE_NAME, "响应汇总.json"):
+                    receipt = json.loads((folder / name).read_text())
+                    self.assertEqual((receipt["cache_status"], receipt["cached_input_tokens"],
+                                      receipt["conversation_turn"]), (status, count, slot))
+                self.assertEqual(json.loads((folder / ds.REQUEST_NAME).read_text()), payloads[slot - 1])
+
     def test_completed_streamed_stories_can_resume_using_new_cache_evidence(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -135,19 +180,28 @@ class DSResponseTests(unittest.TestCase):
             key = root / "key"
             key.write_text("private-test-key", encoding="utf-8")
             with patch.dict(ds.SETTINGS, {"stream": True, "stream_options": {"include_usage": True}}):
-                _, streamed = ds.request_for(prefix.read_text(), "写故事", "旧篇", text_only=True)
-            _, current = ds.request_for(prefix.read_text(), "写故事", "今篇", text_only=True)
+                old_request, streamed = ds.request_for(prefix.read_text(), "写故事", "旧篇", text_only=True)
+            new_request, current = ds.request_for(prefix.read_text(), "写故事", "今篇", text_only=True)
             old_state = root / "old" / ds.STATE_NAME
             new_state = root / "new" / ds.STATE_NAME
-            for path, digest, hit in ((old_state, streamed, 162), (new_state, current, 0)):
+            entries = ((old_state, old_request, streamed, 162), (new_state, new_request, current, 0))
+            for slot, (path, request, digest, hit) in enumerate(entries, 1):
                 path.parent.mkdir()
                 ds.write_json(path, {"state": "completed", "cache_prefix_sha256": digest,
-                                     "completed_at": "2026-12-03", "cached_input_tokens": hit})
+                                     "completed_at": f"2026-12-03T09:00:0{slot}+08:00", "cached_input_tokens": hit})
+                ds.write_json(path.parent / ds.REQUEST_NAME, request)
+                (path.parent / ds.STORY_NAME).write_text(f"第{slot}篇原文。", encoding="utf-8")
             args = ["--prefix", str(prefix), "--prompt", str(prompt), "--title", "待写",
                     "--output-dir", str(root / "next"), "--text-only", "--execute"]
             with patch.object(ds, "PRIVATE_KEY", key), patch.object(ds, "run_request", return_value=0) as send:
                 self.assertEqual(ds.main(args), 0)
-                self.assertIs(send.call_args.args[1]["stream"], False)
+                request = send.call_args.args[1]
+                self.assertIs(request["stream"], False)
+                self.assertEqual(request["messages"], [
+                    old_request["messages"][0], {"role": "assistant", "content": "第1篇原文。"},
+                    new_request["messages"][0], {"role": "assistant", "content": "第2篇原文。"},
+                    {"role": "user", "content": "写故事\n\n标题《待写》"},
+                ])
                 old = json.loads(old_state.read_text())
                 old["state"] = "needs_verification"
                 ds.write_json(old_state, old)

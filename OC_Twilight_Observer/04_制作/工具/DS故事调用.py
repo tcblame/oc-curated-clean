@@ -22,6 +22,8 @@ SETTINGS = {"model": "deepseek-v4.1-flash", "thinking": {"type": "enabled"}, "re
             "stream": False, "max_tokens": 12000}
 REQUEST_TIMEOUT_SECONDS = 900
 STATE_NAME = "调用状态.json"
+REQUEST_NAME = "请求.json"
+RESPONSE_NAME = "原始响应.txt"
 STORY_NAME = "故事正文_DS原文.md"
 MAX_WARMUP_STORIES = 3
 
@@ -44,7 +46,7 @@ def save_response(response, folder: Path, key: str) -> bytes:
         "content_type": headers.get("Content-Type"),
         "request_id": headers.get("x-request-id"),
     })
-    evidence = folder / "原始响应.txt"
+    evidence = folder / RESPONSE_NAME
     key_bytes = key.encode("utf-8")
     try:
         body = response.read()
@@ -111,7 +113,7 @@ def lock_batch(batch_dir: Path):
         lock.unlink()
 
 
-def check_batch(batch_dir: Path, prefix_id: str, *, legacy_prefix_id: str | None = None) -> None:
+def check_batch(batch_dir: Path, prefix_id: str, *, legacy_prefix_id: str | None = None) -> list[Path]:
     completed = []
     for path in batch_dir.glob(f"*/{STATE_NAME}"):
         state = json.loads(path.read_text(encoding="utf-8"))
@@ -126,14 +128,53 @@ def check_batch(batch_dir: Path, prefix_id: str, *, legacy_prefix_id: str | None
             continue
         if state.get("state") != "completed":
             raise ValueError("同批有未确认请求，先核对原调用")
-        # 旧流式稿件可以复用，切换后的缓存命中由非流式请求重新验证。
-        if existing == prefix_id:
-            completed.append(state)
-    completed.sort(key=lambda state: state["completed_at"])
-    hits = [bool(state.get("cached_input_tokens")) for state in completed]
+        completed.append((state["completed_at"], path.parent, state))
+    completed.sort(key=lambda item: (item[0], item[1]))
+    # 旧流式回包参与对话，但切换后的缓存命中由非流式请求重新验证。
+    hits = [bool(state.get("cached_input_tokens")) for _, _, state in completed
+            if state.get("cache_prefix_sha256") == prefix_id]
     # 第二个共前缀请求也可能只触发落盘。样本全部来自实际要写的故事。
     if hits and not hits[-1] and (len(hits) >= MAX_WARMUP_STORIES or any(hits)):
         raise ValueError("当前批次缺少可核验缓存命中，暂停扩大调用")
+    return [folder for _, folder, _ in completed]
+
+
+def archived_assistant_message(folder: Path, *, with_tools: bool, streamed: bool) -> dict:
+    message = {"role": "assistant", "content": (folder / STORY_NAME).read_bytes().decode("utf-8")}
+    if not message["content"].strip():
+        raise ValueError(f"{folder.name} 的已完成 DS 正文为空")
+    if with_tools:
+        # DeepSeek 思考模式启用工具时，后续轮次要回传之前实际收到的 reasoning_content。
+        raw = (folder / RESPONSE_NAME).read_text(encoding="utf-8")
+        if streamed:
+            events = (line.removeprefix("data:").strip() for line in raw.splitlines() if line.startswith("data:"))
+            replies = (choice.get("delta") or {} for event in events if event and event != "[DONE]"
+                       for choice in json.loads(event).get("choices", []))
+        else:
+            replies = (choice.get("message") or {} for choice in json.loads(raw).get("choices", []))
+        reasoning = "".join(reply.get("reasoning_content") or "" for reply in replies)
+        if reasoning:
+            message["reasoning_content"] = reasoning
+    return message
+
+
+def batch_messages(request: dict, common: str, completed: list[Path]) -> list[dict]:
+    messages = []
+    for folder in completed:
+        saved = json.loads((folder / REQUEST_NAME).read_bytes())
+        prior = saved["messages"]
+        user = prior[-1]
+        if (user.get("role") != "user"
+                or (len(prior) == 1 and not user["content"].startswith(common))
+                or (len(prior) > 1 and prior[:-1] != messages)):
+            raise ValueError(f"{folder.name} 的 DS 历史请求与本批会话不吻合")
+        messages.append(user)
+        messages.append(archived_assistant_message(folder, with_tools=bool(request.get("tools")),
+                                                    streamed=saved.get("stream") is True))
+    user = request["messages"][0]
+    if messages:
+        user = {**user, "content": user["content"].removeprefix(common)}
+    return [*messages, user]
 
 
 def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> int:
@@ -145,9 +186,10 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
     network_tools_requested = bool(request_body.get("tools"))
     state = {"state": "started", "started_at": now(), "provider": "boft",
              "model": model, "cache_prefix_sha256": prefix_id,
-             "network_tools_requested": network_tools_requested}
+             "network_tools_requested": network_tools_requested,
+             "conversation_turn": (len(request_body["messages"]) + 1) // 2}
     write_json(state_path, state)
-    write_json(folder / "请求.json", request_body)
+    write_json(folder / REQUEST_NAME, request_body)
     req = urllib.request.Request(ENDPOINT,
         data=json.dumps(request_body, ensure_ascii=False).encode("utf-8"),
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
@@ -182,18 +224,22 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
         if not text.strip() or finish != "stop":
             raise ValueError("正文为空或响应未正常结束")
         cached = cached_input_tokens(usage)
+        cache_status = "unknown" if cached is None else ("hit" if cached > 0 else "miss")
         (folder / STORY_NAME).write_text(text, encoding="utf-8")
         write_json(folder / "响应汇总.json", {
             "provider": "boft", "model": model, "finish_reason": finish, "usage": usage,
-            "cached_input_tokens": cached, "reasoning_enabled": True, "reasoning_chars": reasoning_chars,
+            "cached_input_tokens": cached, "cache_status": cache_status,
+            "conversation_turn": state["conversation_turn"], "reasoning_enabled": True,
+            "reasoning_chars": reasoning_chars,
             "network_tools_requested": network_tools_requested, "observed_tool_events": tool_events,
             "actual_search_status": "inspect_server_evidence" if tool_events else "not_confirmed_by_response",
             "content_unmodified": True,
         })
-        state.update(state="completed", completed_at=now(), cached_input_tokens=cached)
+        state.update(state="completed", completed_at=now(), cached_input_tokens=cached, cache_status=cache_status)
         write_json(state_path, state)
         print(json.dumps({"story_path": str(folder / STORY_NAME), "model_calls": 1,
-                          "usage": usage, "finish_reason": finish, "cached_input_tokens": cached}, ensure_ascii=False))
+                          "usage": usage, "finish_reason": finish, "cached_input_tokens": cached,
+                          "cache_status": cache_status, "conversation_turn": state["conversation_turn"]}, ensure_ascii=False))
         return 0
     except Exception as exc:
         if isinstance(exc, urllib.error.HTTPError):
@@ -264,9 +310,13 @@ def main(argv=None) -> int:
         legacy_settings.update(stream=True, stream_options={"include_usage": True})
         legacy_prefix_id = cache_prefix_sha256(legacy_settings, prefix + "\n\n")
         with lock_batch(folder.parent):
-            check_batch(folder.parent, prefix_id, legacy_prefix_id=legacy_prefix_id)
+            completed = check_batch(folder.parent, prefix_id, legacy_prefix_id=legacy_prefix_id)
+            request["messages"] = batch_messages(request, prefix + "\n\n", completed)
+            if any(key in value for message in request["messages"] for value in message.values()
+                   if isinstance(value, str)):
+                raise ValueError("会话输入误含凭据")
             return run_request(folder, request, prefix_id, key)
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, KeyError, IndexError) as exc:
         parser.error(str(exc))
 
 

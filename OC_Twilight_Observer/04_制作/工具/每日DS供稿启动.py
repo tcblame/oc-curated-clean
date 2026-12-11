@@ -131,13 +131,13 @@ def worker_checkout(checkout: Path, worker: Path, head: str, proxy: str) -> Path
     return worker
 
 
-def supply_prompt(worker: Path, head: str, previous: str, target: str, ready: set[str]) -> str:
+def supply_prompt(worker: Path, head: str, previous: str, target: str, ready: set[str], *, ds_entry: Path) -> str:
     return f"""用户已明确授权本轮待放行的后台供稿。脚本经代理拉到 {head}，活动批 {previous} 的终版门禁已通过 10/10。
 你只负责派工。立刻用 spawn_agent 创建一个子 Agent，明确设置 model=gpt-6.2-sol、reasoning_effort=max、fork_turns=none。只派这一个，并等待它完成。无需重做门禁或读生产日志，你不写故事或分镜。
 把以下内容完整交给子 Agent。
 
 你是本轮唯一供稿执行者。工作树 {worker}，核验基线 {head}，上一批 {previous} 已完成。只续供 {target}，沿用该批日期 {cycle_date(target)} 和原 story_id。已知正文身份 {', '.join(sorted(ready)) or '无'}，确认真实文件后只补缺口。工作树中可能有尚未入库的原请求和回稿，终态未知先核实，禁止重发已回稿或终态未知的请求。原有稿件、ID、历史和回执保留。
-使用两级 AGENTS.md 和 OC_Twilight_Observer/04_制作/模板/每日十篇故事与分镜.md，复用项目的 DS 调用入口和 comic-story-production。全部正文、对白、旁白与任务单来自 DS。使用工作树已配置的 Git 代理。在远端有并发提交时按项目既有流程合入本轮确切文件，不强推。
+使用两级 AGENTS.md 和 OC_Twilight_Observer/04_制作/模板/每日十篇故事与分镜.md，使用本次拉取后的 DS 调用脚本 {ds_entry} 和 comic-story-production。全部正文、对白、旁白与任务单来自 DS。相同批次在同一目录逐篇续接 DS 对话，公共前缀保留「尽量有人味，说人话，贴合现实」，每篇核对实返缓存用量并报告命中、未命中或未知。使用工作树已配置的 Git 代理。在远端有并发提交时按项目既有流程合入本轮确切文件，不强推。
 本轮只做故事、制作任务、真实回执及该批索引。按篇验证并同步私库 codex/curated，回读提交。分镜、生图、审核与发布归 Dot。你不得继续派其他子 Agent。结束时报告已入库篇数、实际缺口、回读提交和阻塞。
 
 你收到子 Agent 的结果后只做简短汇总，然后结束本轮。"""
@@ -182,7 +182,9 @@ def supply(args: argparse.Namespace, state: Path, start: datetime, report: dict)
     log = state / f"luna-{start:%Y%m%dT%H%M%S%f}-{target}.jsonl"
     report.update(status="RUNNING", log=str(log))
     write_json(state / "last-run.json", report)
-    result = launch_luna(args.codex, worker, supply_prompt(worker, head, previous, target, ready), log)
+    ds_entry = checkout / PRODUCTION / "工具/DS故事调用.py"
+    prompt = supply_prompt(worker, head, previous, target, ready, ds_entry=ds_entry)
+    result = launch_luna(args.codex, worker, prompt, log)
     report.update(status="LUNA_EXITED" if result == 0 else "ERROR", luna_started=True, luna_exit_code=result)
     return result
 
