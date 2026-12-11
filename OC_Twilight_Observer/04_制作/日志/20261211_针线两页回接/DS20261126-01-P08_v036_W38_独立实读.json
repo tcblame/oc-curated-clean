@@ -1,0 +1,108 @@
+{
+  "target": {
+    "image_id": "DS20261126-01-P08",
+    "version": "v036",
+    "path": ".cache/oc-native-working/DS20261126-01/DS20261126-01-P08_v036_模型原图.png",
+    "bytes": 2659574,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "sha256": "5a82909b03a52537b8bdb40301f2538c035b4ed46cbecab19323a55c1d43389b",
+    "git_blob": "f258abf3dbe735ba9a26d33f49c3b7c49e2a4885",
+    "identity_source": "parent supplied registration"
+  },
+  "agent_context": "fresh_subagent",
+  "review_phase": "raw",
+  "reviewed_at": "2026-12-11T17:03:39+08:00",
+  "tool_read": {
+    "name": "view_image",
+    "target_opens": 1,
+    "refs_opened": 0,
+    "status": "success"
+  },
+  "policy": "reader-impact-v1",
+  "outcome": "fail",
+  "prior_verdict_used_as_evidence": false,
+  "kb_used": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": [
+    {
+      "panel": "G1",
+      "evidence": "x0-552 y0-765：两少女同行，未央星饰高马尾深蓝裤装，周荞紫色短发格裙；未央画左手托纸袋底，画右开掌托白衫；三泡从上左、上右、下左，文字可读，尾分别近未央、周荞、未央面侧。",
+      "dialogue": "没。就是卡了一下。但一想到扣子缝好了，明天不用在台上捂着袖子唱，就觉得这一趟折腾得值。 / 你明天唱的时候可别捂着袖子，我们班站第三排，你捂袖子我跟你说，指挥能拿谱架敲你。 / 你们指挥上次拿谱架敲的是她自己的水杯。"
+    },
+    {
+      "panel": "G2",
+      "evidence": "右上 x558-1020 y0-765 被 y448 的黑横线切成上下两个独立画框；上半两人面谈，第三泡尾约 x701 y370 接近未央嘴侧；下半仅躯干双手，一手稳深包沿，一手将白袖推入包内，手机露外袋，纸袋未见。",
+      "dialogue": "你今天头发像葡萄味棒棒糖。 / 你白衬衫补完像榨菜。 / 那也是颗有扣子的榨菜。"
+    },
+    {
+      "panel": "G3",
+      "evidence": "左下 x4-517 y773-1500：周荞左路挥手，未央右路背包，服装发型相符，砖墙和岔路可辨。首泡尾约(178,904)落向另一泡上缘；第二泡尾约(376,920)距未央头部较远；第三泡尾约(100,1066)近周荞头侧；第四泡尾约(417,1046)在未央头部上方，指向不够近，归属依赖站位与内容推断。",
+      "dialogue": "明天早上记得买袜子。 / 忘不了。 / 你上次也这么说的，结果穿了两只不一样的来，一只是你妈的。 / 那是我妈拿错了。"
+    },
+    {
+      "panel": "G4",
+      "evidence": "右下 x526-1020 y773-1530：未央一人无字，一手举白袖一手扶包，白布连续入包，手机露外袋；扣面约 x748-809 y1212-1271，见多条短棕横纹及多处深色端点，无法可靠核定上下四孔与上排孔间三条独立线的关系。未见额外人物。"
+    }
+  ],
+  "checks": [
+    {
+      "focus": "结构与阅读",
+      "result": "fail",
+      "location": "G2 y448",
+      "evidence": "完整黑色横框把右上分成上下独立画格，整页实际呈五个画框而非四格2×2。",
+      "reader_impact": "读者会将对话与入包识别成两个镜头，破坏指定的四格版式。"
+    },
+    {
+      "focus": "逐字对白与归属",
+      "result": "fail",
+      "location": "G3 (178,904),(376,920),(417,1046)",
+      "evidence": "十句文字可辨且顺序可跟；G3 首泡尾落到下一泡边而非周荞脸侧，第二及第四泡尾与未央脸存在明显距离。",
+      "reader_impact": "人物归属需靠台词和左右位置猜测，不能从尾尖直接读出。"
+    },
+    {
+      "focus": "人物发型服装",
+      "result": "pass",
+      "evidence": "未央高马尾星饰、藏蓝翻领裤装；周荞紫短发、校服格裙，逐格可辨；G4仅未央。遮挡部位不推定。"
+    },
+    {
+      "focus": "肢体与道具因果",
+      "result": "pass",
+      "evidence": "G1 两手分别托袋与托衫；G2 手扶包、另一手推白衫，手机外袋；G3 周荞挥手未央背包；G4 左右手分别扶包及举袖，布连接包内，未见第三手。局部被遮挡之连接不推定。"
+    },
+    {
+      "focus": "空间与连续性",
+      "result": "pass",
+      "evidence": "红砖校墙与暖光，G3 交叉路清晰且两人分路，G4 接入包后检查袖扣；G2 的额外分格已在结构项记为失败。"
+    }
+  ],
+  "issue_results": [
+    {
+      "issue_id": "DOT-1210-W34-P08-V028-FORMAL-02",
+      "result": "fail",
+      "evidence": "G2 第三泡尾约(701,370)邻未央唇侧，较能辨归属；G3 首泡尾至下一泡上缘而非脸侧，第二和第四尾离脸较远，无法全数直接归属。",
+      "reader_impact": "G2 有改善，但 G3 多句说话人仍需靠语意和人物位置推断。"
+    },
+    {
+      "issue_id": "DOT-1210-W34-P08-V028-FORMAL-04",
+      "result": "uncertain",
+      "evidence": "G4 扣面约 x748-809 y1212-1271 可见多条棕纹及多个深色端点，无法可靠数清独立四孔及三条线各自连接上排两孔。",
+      "reader_impact": "不能确认标题关键的四孔三针，按阻断项未通过；不推断不可辨细节不存在。"
+    }
+  ],
+  "review_scope": "full_image",
+  "additional_opens": 0,
+  "recovery": {
+    "source": "独立读者实际已提交但因 shell 引号失败的原始报告写入命令",
+    "reader_context_id": "01a26449-fcd9-7252-a836-ada4695580c0",
+    "reviewed_at_source": "读者完成图像读取后记录的主机时间"
+  }
+}
