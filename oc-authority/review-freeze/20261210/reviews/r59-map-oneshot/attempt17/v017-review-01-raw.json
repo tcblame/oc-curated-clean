@@ -1,0 +1,74 @@
+{
+  "page": "DS20261126-10-P03",
+  "version": "v017",
+  "review_scope": "full_image",
+  "reader_id": "/root/map_p03_v017_full_read_1",
+  "context_id": null,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "opened_utc": "2026-12-10T11:08:44.868Z",
+  "opened_utc_basis": "直接调用读图前实测 UTC；工具未返回内部开图时间。",
+  "finished_utc": "2026-12-10T11:08:51.044Z",
+  "view_image_call": {
+    "tool": "functions.exec → tools.view_image",
+    "path": "/workspace/shared/map-p03-one-shot/oc-authority/review-freeze/20261210/reviews/r59-map-oneshot/attempt17/DS20261126-10-P03_v017_模型原图.png",
+    "result": "返回并实际查看完整原图。",
+    "receipt_id": null
+  },
+  "identity": {
+    "bytes": 2428309,
+    "sha256": "855613a20bfae1012949784c080341b10aba814cc0d8d136789ed3422438a4a2",
+    "git_blob": "ea7d00414b0ec4615d842fda4026059f725ed778",
+    "dimensions": "1024x1536"
+  },
+  "panels": {
+    "G1": "短发朋友位于左下低阶，黑马尾金星的未央位于右上高阶，两人各以双手托住一个棕箱下缘，朝同一水泥梯下方走。左上泡「别晃。」尾指短发朋友；右泡「没晃，底软。」尾指未央。",
+    "G2": "前景左下可见两箱落在阶脚平地；中部两人背朝读者、双手空着向上走；上平台留一箱和一辆空车。无对白。",
+    "G3": "左侧未央双手托第三箱下行；右侧朋友一手垂拎折平的空车，两轮都悬在最近踏面上方；左下平地仍有前两箱。无对白。",
+    "G4": "两人和展开车均位于阶脚平地，车内可分辨三箱，平巷远端见绿檐。朋友伸开的手掌贴在车内靠右前箱的皱瘪角，未抓车框。未央双手竖持手机，读者看见后摄，但手机出现在短发朋友和未央之间，机背朝读者侧，无法从画面确认后摄对准左后方上升的楼梯。对白按右上「我要给导航打差评。」、左中「有用吗？」、右中下「没用，解气。」阅读，分别归属未央、朋友、未央。"
+  },
+  "categories": {
+    "角色衣装": "PASS：黑马尾金星、米白开衫浅灰裤与灰紫短波波、灰紫外套深裤四格可区分；露出的白袜和深色鞋一致。",
+    "肢体站位": "PASS：G1/G3 下行、G2 空手上行、G4 两人蹲在平地，关键手部接触正常可读。手机指向单列在动作连续性。",
+    "逐字内容": "PASS：五句文字和标点符合；G2/G3 无字。",
+    "泡尾顺序": "PASS：G1 左高右低、G4 右高左中右下形成清楚读序，泡尾分别归属指定人物。",
+    "场景道具动作连续性": "FAIL：台阶、箱数、车的折叠和展开、平巷及绿檐可读；G4 后摄朝台阶这一指定主体动作未确认。"
+  },
+  "challenge_checks": [
+    {
+      "question": "G1 是否有人并未实托箱或走在另一条路上？",
+      "location": "G1 两只箱底及两人鞋下",
+      "observation": "两只箱底都可见双手托住，两人位于同一梯段的高低位置。",
+      "result": "PASS"
+    },
+    {
+      "question": "G2 是否把两箱放到阶上，或有人还拿着箱？",
+      "location": "G2 最低一级前方及两人手部",
+      "observation": "两箱落在最低一级前的平地，两人四手可见为空。",
+      "result": "PASS"
+    },
+    {
+      "question": "G3 的折车轮是否仍搭在台阶上？",
+      "location": "G3 右中折车底部",
+      "observation": "近、远两轮下缘均与下方最近踏面分开，车呈悬拎状态。",
+      "result": "PASS"
+    },
+    {
+      "question": "G4 朋友是在抓车框而不是拍箱角吗？",
+      "location": "G4 左下朋友手掌与三箱中右前箱",
+      "observation": "手指摊开并贴入右前箱皱瘪的角面，前框横边在手腕下，不见手指扣在框上。",
+      "result": "PASS"
+    },
+    {
+      "question": "G4 能否确认手机后摄朝上升台阶而非朋友？",
+      "location": "G4 右下手机、未央头肩与左后方梯段",
+      "observation": "后摄面正对读者侧且手机近竖直；台阶在画面左后，手机与人物的角度没有把后摄视轴明确引向梯段。也不能据此肯定在拍朋友，但画面不能区分两种解读。",
+      "result": "UNCERTAIN"
+    }
+  ],
+  "outcome": "FAIL",
+  "blocking_reason": "G4 手机后摄朝向上升台阶无法确认，不用人物对白或故事意图代替画面证据。"
+}
