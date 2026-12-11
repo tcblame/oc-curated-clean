@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/Dot本轮待办.py",
+        "--all"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "send_authorized": false,
+        "work_order": null,
+        "round_id": "WEIYANG-20261126-W38",
+        "stage": "repair"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+        "--gate",
+        "batch",
+        "--step",
+        "repair"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "gate": "batch",
+        "stories": 16,
+        "images": 172,
+        "due_image_ids": [
+          "DS20261126-01-P07",
+          "DS20261126-01-P08",
+          "DS20261126-01-PROP-TIN-SEWING-BOX",
+          "DS20261126-02-SCENE-HOME-EAVES",
+          "DS20261126-02-SCENE-RAIN-ALLEY",
+          "DS20261126-03-OUTFIT-FRIEND-A",
+          "DS20261126-03-SCENE-WONTON-KITCHEN",
+          "DS20261126-04-PARCEL-INTERIOR",
+          "DS20261126-05-LAUNDRY-ROOM",
+          "DS20261126-06-SCENE-LIBRARY-ENTRY",
+          "DS20261126-08-SCENE-SCHOOL-STAIRS",
+          "DS20261126-09-CASHIER",
+          "DS20261126-09-SCENE-WASTE-STATION",
+          "DS20261126-10-ALLEY-NEIGHBOR",
+          "DS20261126-10-PROP-FOLDING-CART",
+          "DS20261126-10-RECEIVER",
+          "DS20261126-10-SCENE-STAIR-AXIS",
+          "DS20261126-10-WEIYANG-OUTFIT"
+        ],
+        "repair_image_ids": [
+          "DS20261126-01-P08"
+        ],
+        "recheck_image_ids": [],
+        "submit_image_ids": [],
+        "errors": [],
+        "visual_quality_verified_by_this_tool": false
+      }
+    }
+  ],
+  "checked_commit": "c3d24e672e6c4106fe5e1b8791883cf7e3f187d4",
+  "mode": "formal_published_commit_local_replay",
+  "pages": [
+    {
+      "image": "DS20261126-01-P08",
+      "status": "passed",
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+            "--gate",
+            "prompt-plan",
+            "--image",
+            "DS20261126-01-P08",
+            "--request",
+            "OC_Twilight_Observer/04_制作/日志/20261211_针线两页回接/DS20261126-01-P08_v036_W38_拟发预检.json"
+          ],
+          "exit_code": 0,
+          "result": {
+            "ok": true,
+            "gate": "prompt-plan",
+            "errors": []
+          }
+        }
+      ],
+      "request": "OC_Twilight_Observer/04_制作/日志/20261211_针线两页回接/DS20261126-01-P08_v036_W38_拟发预检.json",
+      "request_blob": "9b29c67a956f05c84795a0b3898e378514cdc67c",
+      "attempt": 36,
+      "image_version": "v036",
+      "input_version": "v035",
+      "input_sha256": "d1784f64e881fc56fc261268434c255f2b76e5402e1b6209b529031342ca6ba2",
+      "prompt_sha256": "00d1101f1a0299f2b8b67aa54e824b2d0708a44a05116ffcb6368256968f2610",
+      "ledger_path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/01_还差一针/原生调用事实.jsonl",
+      "ledger_blob": "9764bcd7521c045d6223e07b03b00cb5fdb68a27"
+    }
+  ],
+  "status": "passed",
+  "job_id": "dec11-w38-p08-v036-preflight-formal-replay-01",
+  "operation": "batch_preflight"
+}
