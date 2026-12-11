@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pinned_historical_reads import PinnedHistoricalReads
 from 漫画生产清单 import main, staged_gate
 from 漫画提示词留档 import DOT_WORKFLOW_POLICY, FACT_NAME, MANIFEST_PATH, following_review, prompt_archive_gate
 import 漫画提示词留档 as archive
@@ -236,6 +237,40 @@ class PromptArchiveTests(unittest.TestCase):
         errors, report = self.audit()
         self.assertEqual((errors, report["prompt_attempt_count"]), ([], 0))
         self.assertTrue(self.audit(image_id="P", started_at=self.time(4))[0])
+
+    def test_pinned_archive_distinguishes_new_ledger_from_missing_historical_pin(self):
+        baseline = self.data["daily_production_policy"]["prompt_archive"]["baseline_commit"]
+        old_path = self.facts.relative_to(self.root).as_posix()
+        new_ledger = self.root / self.story_dir / "new-story" / FACT_NAME
+        new_ledger.parent.mkdir()
+        new_ledger.write_text("")
+        self.commit()
+
+        mapping = self.root.parent / "history-map"
+        historical_baseline = "a" * 40
+        mapping.write_text(f"old new{chr(10)}{historical_baseline} {baseline}{chr(10)}")
+        self.data["daily_production_policy"]["prompt_archive"]["baseline_commit"] = historical_baseline
+        self.save()
+        head = self.commit()
+
+        spec = self.root.parent / "history-selectors.json"
+        def pin(path):
+            source = f"{baseline}:{path}"
+            original = subprocess.check_output(["git", "show", source], cwd=self.root)
+            return {"old_commit": historical_baseline, "path": path,
+                    "git_blob": self.git("rev-parse", source),
+                    "sha256": hashlib.sha256(original).hexdigest()}
+
+        manifest_pin = pin(MANIFEST_PATH)
+        def history(reads):
+            spec.write_text(json.dumps({"version": 1, "commits": [historical_baseline], "reads": [manifest_pin, *reads]}))
+            return PinnedHistoricalReads(self.root, commit_map=mapping, map_sha256=digest(mapping.read_text()),
+                                         trusted_tip=head, evidence_spec=spec, spec_sha256=digest(spec.read_text()))
+
+        errors, _ = self.audit(view="staged", image_ids={"P"}, history=history([pin(old_path)]))
+        self.assertEqual(errors, [])
+        errors, _ = self.audit(view="staged", image_ids={"P"}, history=history([]))
+        self.assertIn("historical file selector is outside the authorized whitelist: " + old_path, errors[0])
 
     def test_repair_can_use_legacy_completed_output_without_rewriting_its_ledger(self):
         before, after = "只画开关。", "保留开关，玻璃里看见对墙的窗。"

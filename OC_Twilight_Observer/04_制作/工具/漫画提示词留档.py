@@ -750,8 +750,10 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
     }
     for path in sorted(paths):
         raw = blob(source, path)
-        old_bytes = (history.read(baseline, path, allow_absent=True) if history is not None
-                     else blob(baseline, path)) or b""
+        # 后来新增的账本在固定历史基线树中没有前身；基线中存在的账本仍须逐一核验固定原件。
+        old_bytes = b""
+        if path in baseline_paths:
+            old_bytes = (history.read(baseline, path) if history is not None else blob(baseline, path)) or b""
         prior = (blob("HEAD", path) or b"") if view == "staged" else old_bytes
         if prior and not (raw or b"").startswith(prior.rstrip(b"\r\n") + b"\n") and raw != prior:
             errors.append(f"{path} 已登记的调用事实被删除或改写")
