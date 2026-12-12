@@ -1,0 +1,85 @@
+{
+  "image_id": "DS20261126-10-P02",
+  "image_version": "v018",
+  "image_sha256": "e073de2ca192db00cf4a7e3ba043799638d89fd5234ece3d0a38a571b743aa10",
+  "review_phase": "immediate",
+  "round": 2,
+  "batch_id": "READER-20261212-NINE:DS20261126-10-P02",
+  "batch_round_id": "READER-20261212-NINE-R01",
+  "repair_candidate_slot": 3,
+  "policy_version": "reader-impact-v1",
+  "context_mode": "fresh_subagent",
+  "context_id": "map_candidate_p02_3",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/地图R01候选实审/DS20261126-10-P02_v018_独立原报告.json#map_candidate_p02_3",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "map_candidate_p02_3",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T15:33:15.879334958Z",
+  "reviewed_at": "2026-12-12T15:33:54.141923Z",
+  "full_image_open_count": 1,
+  "source_report_sha256": "69ce88e2d165b7c41700ab200fa0691235ccc4a877fa658b292e618af9e6e0c0",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/地图R01候选实审/DS20261126-10-P02_v018_候选实审绑定.json",
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/地图R01候选实审/DS20261126-10-P02_v018_独立原报告.json",
+  "outcome": "fail",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": "{\"identity_outfit\": \"未央为星饰深发高马尾、奶油色开衫、白内搭、灰裤；好友为灰紫短波波、紫外套及深裤，四格可认，换镜头不换人。\", \"anatomy_positions\": \"G2 好友一手握把、后脚和车轮留在上层，前脚伸下试阶；未央在画面右侧收手机。G3 好友双手承托，未央在右旁看；G4 好友更低且在前，未央跟在后，躯干、手脚及持箱动作自然。\", \"exact_text\": \"G1「没写有台阶。」「导航什么时候写过台阶。」；G2「推不下去。」「搬吧。」；G3「嚯」「托着点，快递箱底软。」「托着呢。」；G4 无字。逐条与任务书相符。\", \"balloon_order_speaker\": \"G1 左高右略低，对应未央再到好友。G2 上方「推不下去。」指向好友，较低的「搬吧。」指向未央。G3 左上惊呼指向好友，横幅提醒指向画面右侧未央，再读更低的「托着呢。」指回好友。普通阅读顺序与归属清楚。\", \"continuity_regressions\": \"纸箱从车上三只到 G3 车里两只、G4 车里一只；同一车和绿雨棚可追踪。G2 与 G4 都可读为车留高处、人物向低处走，但 G3 石梯的受光立面和逐级抬升线条把抱箱两人和车放在梯底，绿雨棚位于背后梯顶，和全页地理及动作先后冲突。G1 两人双手都扶顶沿，没有直接读出未央查手机再看前路；G2 露出手机补足其存在，属次要动作遗漏。\"}",
+  "challenge_checks": [
+    {
+      "question": "整页顺读时，本轮针对的关键道具或场景因果是否清楚？",
+      "location": "G1→G2–G4",
+      "observation": "G1 未央在左、好友中间、车在右，均在水泥顶沿上方；台阶沿画面左侧落到低处，雨棚在右下前景，确实低于人和车。G2 与 G4 延续下降；但 G3 两人和车置于近处最低的平地，背后朝中上绿雨棚是一排可见立面的上升石梯，使雨棚读成高处，打断前后地理。",
+      "severity": "blocking",
+      "result": "fail",
+      "reader_impact": "G1 未央在左、好友中间、车在右，均在水泥顶沿上方；台阶沿画面左侧落到低处，雨棚在右下前景，确实低于人和车。G2 与 G4 延续下降；但 G3 两人和车置于近处最低的平地，背后朝中上绿雨棚是一排可见立面的上升石梯，使雨棚读成高处，打断前后地理。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "blocking",
+      "category": "continuity",
+      "location": "G3，和 G1/G4 的连接",
+      "observation": "G3 前景两人和车在同一平地，其后石梯明显向远处绿雨棚抬升，雨棚像在另一端上方；G4 下一格又把推车留在梯顶，两人首次抱箱向地势更低的雨棚走。",
+      "reader_impact": "读者会以为在 G3 已把车运到下面，抑或得再次上楼才能到绿雨棚，难以连续读成车留顶上、两人先取箱再下行。",
+      "expected": "G3 明确在同一梯顶平台第一次从车内取箱，朝雨棚方向的梯面应下落，或通过遮蔽避开任何上升到棚的反向读法；G4 再下梯。"
+    },
+    {
+      "severity": "advisory",
+      "category": "action",
+      "location": "G1",
+      "observation": "两人双手都搭在水泥顶沿，未央没有明显看或举手机；手机只在 G2 收回兜里时可见。",
+      "reader_impact": "查导航的动作没直接画出，不过台词和 G2 手机补足，不影响笑点。",
+      "expected": "若重做该格，可让未央握手机看地形，保留清楚的台阶高低。"
+    }
+  ],
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-10-P02",
+      "version": "v018",
+      "bytes": 2860469,
+      "sha256": "e073de2ca192db00cf4a7e3ba043799638d89fd5234ece3d0a38a571b743aa10",
+      "git_blob": "bd62a2b1bd11b1e68dd8f99c03de2f62e0999624"
+    },
+    "target_opens": 1
+  },
+  "prompt_issue_results": {
+    "RIN-DS20261126-10-P02-20261212-R01-01": {
+      "location": "G1→G2–G4",
+      "observation": "G1 未央在左、好友中间、车在右，均在水泥顶沿上方；台阶沿画面左侧落到低处，雨棚在右下前景，确实低于人和车。G2 与 G4 延续下降；但 G3 两人和车置于近处最低的平地，背后朝中上绿雨棚是一排可见立面的上升石梯，使雨棚读成高处，打断前后地理。",
+      "result": "still_present"
+    }
+  },
+  "release_eligible": false
+}
