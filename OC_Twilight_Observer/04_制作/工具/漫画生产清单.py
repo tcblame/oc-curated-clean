@@ -1390,10 +1390,22 @@ def deferred_work_order_member(image, wave, root, *, opened_at=None):
             or not all(text_value(block.get(k)) for k in ("reason", "evidence", "resume_when"))):
         return None
     blocked_at = review_time(block.get("blocked_at"))
-    evidence = Path(block["evidence"])
+    filename, marker, anchor = block["evidence"].partition("#")
+    evidence = Path(filename)
     if (not blocked_at or blocked_at > closed or evidence.is_absolute() or ".." in evidence.parts
             or not (root / evidence).resolve().is_relative_to(root.resolve()) or not (root / evidence).is_file()):
         return None
+    if marker:
+        # 同批多页可共用一份阻塞回执。旧稿用 #/<图位> 指向 blocked 下的同名条目。
+        if anchor not in (f"/{iid}", f"/blocked/{iid}") or evidence.suffix != ".json":
+            return None
+        try:
+            report = json.loads((root / evidence).read_bytes())
+        except (ValueError, OSError):
+            return None
+        if (not isinstance(report, dict) or report.get("round_id") != wave.get("round_id")
+                or not isinstance(report.get("blocked"), dict) or report["blocked"].get(iid) != block):
+            return None
     for fix in image.get("dot_repairs", []):
         if (fix.get("batch_id"), fix.get("round")) == (member.get("batch_id"), member.get("round")):
             completed = review_time(fix.get("completed_at"))
@@ -1886,13 +1898,29 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
                 if work_order:
                     prior_wave = latest_work_order_wave(rounds, iid)
                     prior_members = prior_wave.get("members", {})
-                    deferred = deferred_work_order_member(image, prior_wave, root)
                     batch = image.get("review_batch") or {}
+                    if (independent and batch.get("status") == "completed" and not main_review_errors(image)
+                            and not image_record_errors(data, image, root=root)):
+                        # 已通过逐图检查但尚未发布，不能发第四个同版读次，也不能算已入库。
+                        result.setdefault("suggested_blocked", {})[iid] = {
+                            "reason": "同版审修和发布前复核已完成，等待正式发布",
+                            "evidence": image["main_review"]["evidence"],
+                            "resume_when": "按原版办理正式入库，不另派生图或同版审核",
+                        }
+                        continue
+                    deferred = deferred_work_order_member(image, prior_wave, root)
                     if deferred and deferred.get("batch_id") == batch.get("batch_id"):
                         if work_order_candidate_identity(image) != (deferred.get("image_version"), deferred.get("image_sha256")):
                             result.setdefault("suggested_blocked", {})[iid] = prior_wave["blocked"][iid]
                             continue
                         suggested[iid] = deferred
+                        continue
+                    held = prior_wave.get("blocked", {}).get(iid) or {}
+                    if (not deferred and iid in prior_members and "#" in str(held.get("evidence", ""))
+                            and prior_members[iid].get("batch_id") == batch.get("batch_id")
+                            and not any((r.get("batch_id"), r.get("round")) == (batch["batch_id"], prior_members[iid]["round"])
+                                        for r in image.get("dot_repairs", []))):
+                        result.setdefault("suggested_blocked", {})[iid] = held
                         continue
                     suggested[iid] = proposed_member(image, prior_members, not rounds, stages)
                 else:

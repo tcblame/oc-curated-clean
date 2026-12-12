@@ -1369,6 +1369,21 @@ class GateTests(unittest.TestCase):
         self.data["images"][1]["dot_repairs"].append(records["second"][1][1])
         original = second_wave["members"]["page"]
         self.assertEqual(original["round"], 2)
+        path = self.root / "group.json"
+        with patch.dict(held, evidence="group.json#/page"):
+            report = {"round_id": "reader-2", "blocked": {"page": held}}
+            path.write_text(json.dumps(report))
+            self.assertEqual(self.order_gate("plan")[1]["suggested_members"]["page"], original)
+            for invalid in ({"round_id": "wrong"}, {"blocked": {"other": held}},
+                            {"blocked": {"page": {**held, "reason": "different"}}}):
+                path.write_text(json.dumps({**report, **invalid}))
+                scope = self.order_gate("plan")[1]
+                self.assertNotIn("page", scope["suggested_members"])
+                self.assertEqual(scope["suggested_blocked"]["page"], held)
+            for anchor in ("#/second", "#", "#/blocked/other", "#/../page"):
+                held["evidence"] = "group.json" + anchor
+                path.write_text(json.dumps(report))
+                self.assertIsNone(gate.deferred_work_order_member(self.image, second_wave, self.root))
         candidate = {"version": original["image_version"], "sha256": original["image_sha256"]}
         self.image["work_order_candidate"] = candidate
         with patch.dict(candidate, {"version": "different-candidate"}):

@@ -247,6 +247,23 @@ class IndependentInitialTests(unittest.TestCase):
         (self.root / rows[0]["tool_receipt"]).write_text('{"true_call_result":{}}')
         self.assertIn("真实调用不一致", str(self.run_gate("plan")[0]))
 
+    def test_qualified_unpublished_image_is_waiting_for_publication_not_a_fourth_read(self):
+        self.generate(self.refs)
+        wave = self.open_wave("reader-1")
+        wave["closed_at"] = "2026-11-28T09:05:00+08:00"
+        iid = self.refs[0]
+        self.images[iid]["review_batch"]["status"] = "completed"
+        self.images[iid]["main_review"] = {"evidence": "bound-review.json"}
+        with patch.object(gate, "image_record_errors", return_value=[]), \
+                patch.object(gate, "main_review_errors", return_value=[]):
+            errors, plan = self.run_gate("plan")
+            self.assertFalse(errors)
+            self.assertNotIn(iid, plan["suggested_members"])
+            self.assertIn(iid, plan["due_image_ids"])
+            self.assertEqual(plan["suggested_blocked"][iid]["evidence"], "bound-review.json")
+            self.assertEqual(plan["initial_phase"], "reference")
+        self.assertIn(iid, self.run_gate("plan")[1]["suggested_members"])
+
     def test_only_published_references_unlock_a_separate_draft_wave(self):
         self.generate(self.refs)
         wave = self.open_wave("reader-1")
