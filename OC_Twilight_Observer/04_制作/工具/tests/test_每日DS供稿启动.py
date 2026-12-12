@@ -20,9 +20,10 @@ class SupplyLauncherTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.args = Namespace(
-            checkout=self.root, state_dir=self.root / "state",
+            checkout=self.root, archive_checkout=self.root / "archive", state_dir=self.root / "state",
             proxy="http://127.0.0.1:7897", codex="codex",
         )
+        self.args.archive_checkout.mkdir()
 
     def status(self):
         return json.loads((self.args.state_dir / "last-run.json").read_text())
@@ -41,7 +42,7 @@ class SupplyLauncherTests(unittest.TestCase):
                 patch.object(launcher, "read_gate", return_value=receipt), \
                 patch.object(launcher, "launch_luna") as launch:
             self.assertEqual(launcher.run(self.args), 0)
-        pull.assert_called_once_with(self.root, self.args.proxy)
+        pull.assert_called_once_with(self.root, self.args.proxy, "oc-curated-clean")
         launch.assert_not_called()
         self.assertEqual(self.status()["final_pass_count"], 9)
         self.assertEqual(self.status()["status"], "WAIT")
@@ -68,22 +69,52 @@ class SupplyLauncherTests(unittest.TestCase):
         launcher.write_json(assignment, {
             "previous_cycle_id": "WEIYANG-20261126", "next_cycle_id": "WEIYANG-20261202",
         })
-        cycle, stories = launcher.next_batch(self.root, assignment, "WEIYANG-20261126", date(2026, 12, 4))
+        archive = self.args.archive_checkout / launcher.PRODUCTION / "每日故事任务"
+        archive.mkdir(parents=True)
+        launcher.write_json(archive / "2026-12-02.json", {
+            "cycle_id": "WEIYANG-20261202",
+            "stories": [{"story_id": "DS20261202-02", "state": "ready_for_dot"}],
+        })
+        cycle, stories = launcher.next_batch(
+            self.root, assignment, "WEIYANG-20261126", date(2026, 12, 4), archive=self.args.archive_checkout,
+        )
         self.assertEqual(cycle, "WEIYANG-20261202")
-        self.assertEqual(stories, {"DS20261202-01"})
+        self.assertEqual(stories, {"DS20261202-01", "DS20261202-02"})
+
+    def test_private_origin_cannot_supply_production_verdict(self):
+        with patch.object(launcher, "git_text", return_value="https://github.com/tcblame/oc-curated.git"), \
+                patch.object(launcher, "read_gate") as gate, patch.object(launcher, "launch_luna") as launch:
+            self.assertEqual(launcher.run(self.args), 1)
+        gate.assert_not_called()
+        launch.assert_not_called()
+        self.assertIn("oc-curated-clean", self.status()["reason"])
+
+    def test_wrong_archive_stops_after_successful_production_gate(self):
+        gate = {"ok": True, "active_cycle_id": "WEIYANG-20261126", "final_pass_count": 10}
+        with patch.object(launcher, "pull", side_effect=["verified", RuntimeError("archive unavailable")]), \
+                patch.object(launcher, "read_gate", return_value=gate), patch.object(launcher, "launch_luna") as launch:
+            self.assertEqual(launcher.run(self.args), 1)
+        self.assertEqual(self.status()["status"], "ERROR")
+        launch.assert_not_called()
 
     def test_supply_dispatches_updated_ds_entry_for_existing_worker(self):
         worker = self.root / "existing-worktree"
         ds_entry = self.root / launcher.PRODUCTION / "工具/DS故事调用.py"
         gate = {"ok": True, "active_cycle_id": "WEIYANG-20261126", "final_pass_count": 10}
-        with patch.object(launcher, "pull", return_value="new-head"), \
+        with patch.object(launcher, "pull", side_effect=["new-head", "private-head"]) as sync, \
                 patch.object(launcher, "read_gate", return_value=gate), \
                 patch.object(launcher, "next_batch", return_value=("WEIYANG-20261203", set())), \
-                patch.object(launcher, "worker_checkout", return_value=worker), \
+                patch.object(launcher, "worker_checkout", return_value=worker) as prepare, \
                 patch.object(launcher, "launch_luna", return_value=0) as launch:
             self.assertEqual(launcher.run(self.args), 0)
         _, dispatched_worker, prompt, _ = launch.call_args.args
         self.assertEqual(dispatched_worker, worker)
+        self.assertEqual(self.status()["source_commit"], "new-head")
+        self.assertEqual(self.status()["archive_commit"], "private-head")
+        self.assertEqual(sync.call_args.args, (self.args.archive_checkout, self.args.proxy, "oc-curated"))
+        self.assertEqual(prepare.call_args.args[0], self.args.archive_checkout)
+        self.assertEqual(prepare.call_args.args[2], "private-head")
+        self.assertIn("private-head", prompt)
         self.assertIn(str(ds_entry), prompt)
         self.assertIn("尽量有人味，说人话，贴合现实", prompt)
         self.assertIn("命中、未命中或未知", prompt)
