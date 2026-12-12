@@ -10,7 +10,7 @@ import subprocess
 
 from Dot本轮待办 import attempt_preflight_error, queue, read_facts, repository_file
 from Dot仓库执行器 import MANIFEST, run_checks, tree_entry, require
-from 漫画生产清单 import ROOT, private_reference_batch
+from 漫画生产清单 import ROOT, formal_reviews, private_reference_batch, work_order_read_stages
 
 ERRORS = (KeyError, TypeError, AttributeError, ValueError, OSError, subprocess.SubprocessError)
 
@@ -19,7 +19,25 @@ def blob(raw):
     return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
 
 
-def check_request(request, row, order, rid, images, private, verify):
+def approved_neighbors(plan, images, stages):
+    # 上轮末的正式复审可占据下一轮起点。同图审核槽不变，原实读的批次轮号仍属于上轮。
+    passed = set()
+    for row in plan["pages"]:
+        if row["action"] not in {"record_disposition", "verify_disposition"}:
+            continue
+        iid = row["image_id"]
+        check = (row["batch_id"], row["round"], row["image_version"], row["image_sha256"])
+        reads = [r for r in formal_reviews(images[iid], stages)
+                 if (r["batch_id"], r["round"], r["image_version"], r["image_sha256"]) == check]
+        terminal = row["ledger"].get("latest_terminal") or {}
+        if (len(reads) == 1 and reads[0]["outcome"] == "pass"
+                and (terminal.get("state"), terminal.get("image_version"), terminal.get("sha256"))
+                == ("completed", row["image_version"], row["image_sha256"])):
+            passed.add(iid)
+    return passed
+
+
+def check_request(request, row, order, rid, images, private, verify, neighbors):
     iid = row["image_id"]
     require(row["action"] == "prepare_batch_preflight" and row.get("repair_candidate_slot") is None,
             "不属于本轮单次返修待办")
@@ -50,9 +68,7 @@ def check_request(request, row, order, rid, images, private, verify):
                 require((ref["version"], ref["sha256"]) == (row["image_version"], row["image_sha256"]),
                         "底图不是本轮冻结版本")
             elif key not in private:
-                require(any(r["batch_round_id"] == rid and r["outcome"] == "pass"
-                            and r["image_sha256"] == ref["sha256"] for r in image["dot_reviews"]),
-                        "同篇邻页仍在返修或没有本轮通过证据")
+                require(key in neighbors, "同篇邻页仍在返修或没有本轮通过证据")
         verify(ref, bool(key))
 
 
@@ -93,6 +109,9 @@ def preflight(root, folder, order, rid, local=()):
     report = {"operation": "batch_preflight", "executor": "Dot私档返修预检", "checked_commit": tip,
               "work_order": order, "round_id": rid, "checks": [], "pages": []}
     run_checks(root, tip, tip, [{"gate":"batch", "step":"repair", "work_order":order}], report["checks"], True)
+    orders = data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"]
+    work_order = next(item for item in orders if item["work_order_id"] == order)
+    neighbors = approved_neighbors(plan, images, work_order_read_stages(work_order, images))
     for row in plan["pages"]:
         if row["action"] != "prepare_batch_preflight":
             continue

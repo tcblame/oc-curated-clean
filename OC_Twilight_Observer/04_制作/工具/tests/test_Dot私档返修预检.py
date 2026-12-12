@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from Dot私档返修预检 import check_request
+from Dot私档返修预检 import approved_neighbors, check_request
 
 
 class PrivateRepairTests(unittest.TestCase):
@@ -21,12 +21,40 @@ class PrivateRepairTests(unittest.TestCase):
             identity = dict(bytes=200, sha256="a"*64, git_blob="b"*40)
             path = f".cache/dot-private/{key}_v001.png"
             self.images[key] = dict(story_id="test", path=path, version="v001", identity=identity,
-                                    dot_reviews=[dict(batch_round_id="R1", outcome="pass", image_sha256="a"*64)])
+                                    image_id=key, review_batch=dict(batch_id="other-batch", work_order_id="order"),
+                                    dot_reviews=[dict(batch_id="other-batch", batch_round_id="R1", round=1,
+                                                      image_version="v001", outcome="pass", image_sha256="a"*64)])
             self.req["ordered_references"].append(dict(index=n, image_id=key, role=role, path=path, version="v001",
                                                        do_not_inherit="layout", **identity))
 
+        self.rid = "R1"
+        self.neighbor = dict(image_id="other", batch_id="other-batch", round=1, action="record_disposition",
+                             image_version="v001", image_sha256="a"*64,
+                             ledger=dict(latest_terminal=dict(state="completed", image_version="v001", sha256="a"*64)))
+
     def check(self, check_file=lambda ref, private: None):
-        check_request(self.req, self.row, "order", "R1", self.images, {}, check_file)
+        neighbors = approved_neighbors({"pages": [self.neighbor]}, self.images, {})
+        check_request(self.req, self.row, "order", self.rid, self.images, {}, check_file, neighbors)
+
+    def test_previous_final_read_must_match_current_frozen_slot_and_terminal(self):
+        self.rid = self.req["batch_round_id"] = "R2"
+        self.neighbor.update(round=2, action="verify_disposition")
+        read = self.images["other"]["dot_reviews"][0]
+        read.update(round=2, review_phase="batch_rereview")
+        self.check()
+        for field, value in (("round", 1), ("review_phase", "immediate"), ("image_version", "v002"),
+                             ("image_sha256", "0"*64), ("outcome", "fail")):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "邻页"):
+                self.images["other"]["dot_reviews"] = [{**read, field:value}]
+                self.check()
+        self.images["other"]["dot_reviews"] = [read]
+        self.neighbor["action"] = "prepare_batch_preflight"
+        with self.assertRaisesRegex(ValueError, "邻页"):
+            self.check()
+        self.neighbor["action"] = "record_disposition"
+        self.neighbor["ledger"]["latest_terminal"]["image_version"] = "v002"
+        with self.assertRaisesRegex(ValueError, "邻页"):
+            self.check()
 
     def test_current_identity_and_all_originals_are_required(self):
         seen = []
