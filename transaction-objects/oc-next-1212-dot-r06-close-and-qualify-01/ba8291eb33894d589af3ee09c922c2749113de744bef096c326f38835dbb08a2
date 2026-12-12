@@ -1,0 +1,966 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index dea8edad2901966bab496689df7e9a6422cae96f..be4afe7df88dd97945d053430d763f161cd10991 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -10210,7 +10210,8 @@
+                     "resume_when": "按原版办理正式入库，不另派生图或同版审核",
+                     "blocked_at": "2026-12-12T09:08:20.658352+00:00"
+                   }
+-                }
++                },
++                "closed_at": "2026-12-12T09:22:11.545664+00:00"
+               }
+             ]
+           }
+@@ -287594,6 +287595,110 @@
+           "prompt_issue_results": {},
+           "issue_ids": [],
+           "advisory_observations": []
++        },
++        {
++          "image_id": "DS20261211-01-P03",
++          "image_version": "v004",
++          "image_sha256": "d516f1a460f0a1218ddd01ad61ad5c307338feaba23865dd2933c02e4ae8251a",
++          "image_bytes": 2235249,
++          "image_git_blob": "838d857be142d746758eb68e9fa45c1a0464fab1",
++          "review_phase": "batch_rereview",
++          "batch_id": "WEIYANG-20261211:DS20261211-01-P03:v001",
++          "batch_round_id": "WEIYANG-20261211-DRAFT-R06",
++          "round": 7,
++          "opened_at": "2026-12-12T09:20:35.328Z",
++          "reviewed_at": "2026-12-12T09:20:54.875Z",
++          "opened_image": true,
++          "full_image_open_count": 1,
++          "reviewer": "r06_keys_p03_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r06_keys_p03_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-01-P03_v004_batch_rereview.json#independent-collaboration-spawn",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-01-P03_v004_batch_rereview.json",
++          "source_report_sha256": "04c53a8b52377ce7b9dc785eec922e03a20159b3f86c9286eae5372e16118562",
++          "review_scope": "full_image",
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261211-01-P03",
++              "version": "v004",
++              "bytes": 2235249,
++              "sha256": "d516f1a460f0a1218ddd01ad61ad5c307338feaba23865dd2933c02e4ae8251a",
++              "git_blob": "838d857be142d746758eb68e9fa45c1a0464fab1"
++            },
++            "target_opens": 1
++          },
++          "outcome": "pass",
++          "observations": [
++            "一次整页打开，按从上到下、第三排从左到右阅读。未央先为嘴快道歉，朋友扶肩带开玩笑接话；女店主一边在台内操作配钥匙机一边建议去掉大坠件，未央在柜外仍握着自己的旧钥匙、金色圈和淡紫牌。未央把淡紫牌单独放进粉色包的前袋，再把同一个带圈的金色钥匙放进深蓝侧面拉链袋。两人从仍挂有钥匙坯的五金铺门离开，约好回去试，尚未画到家门。"
++          ],
++          "challenge_checks": [
++            {
++              "question": "角色和服装在整页是否可认且连贯？",
++              "location": "G1/G2/G5与G3/G4",
++              "observation": "未央是金星饰的深色束马尾、浅色外搭、白衬衣和红蝴蝶结；短发朋友是紫棕短发、橄榄绿外搭和棕肩带；灰围裙女店主及另一名扎发女顾客彼此可区分。未央包是粉盖深蓝边，仍背着。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "人物可立即辨认，归属稳定。"
++            },
++            {
++              "question": "身体和动作是否自然，拆放钥匙道具是否可辨？",
++              "location": "G1至G5，尤其G3/G4",
++              "observation": "朋友抓肩带，店主在机器旁操作，未央持钥匙、捏牌、送入不同袋口、最后拉门把；手部动作有清楚的操作对象。G4定格于放入钥匙，侧袋仍呈打开的V形，未单独画出拉链合拢。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "袋口和钥匙去向都清楚，缺少合拢定格不导致误解。"
++            },
++            {
++              "question": "正文六泡是否准确？",
++              "location": "G1/G2/G5",
++              "observation": "逐泡读到：刚那句我嘴快，你别往心里去。／我要真惦记你家钥匙，也得先问你哪天忘带。／配不配都行。要配，配个能用的，回头挂个轻点的圈。钥匙上别坠这么大一块。／现在回去试？／试。／要还卡，我再来。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "对白准确清楚。"
++            },
++            {
++              "question": "六泡归属顺序是否自然？",
++              "location": "G1/G2/G5",
++              "observation": "G1左未央先道歉、右短发朋友后接话，G2独泡指向柜台内店主。G5从左到右为短发朋友回问、未央简答、未央补话；简答泡在两人之间但尾朝右，和右侧补话同属正在推门的未央。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "正常从左到右可读成问、答、补，不会互换。"
++            },
++            {
++              "question": "牌与旧钥匙圈确实进入不同的实际口袋，且剧情连续吗？",
++              "location": "G2→G3→G4→G5",
++              "observation": "G2同圈上有金色旧钥匙和淡紫牌。G3一手仍拿圈和金钥匙、另一手把与圈脱开的紫牌插进粉色包身前袋，前袋为宽开口，旁边深蓝侧面另有竖拉链。G4只剩金钥匙和圈进入该深蓝侧拉链的V形袋口，未见紫牌跟回去。G5是在五金铺门推门离开，门边挂件有响动线。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "两个口袋不是同一开口，分放原因和稍后试锁的计划都读得明白。"
++            }
++          ],
++          "issues": [
++            {
++              "severity": "advisory",
++              "location": "G4",
++              "observation": "侧袋正在接收钥匙和圈，拉链未画成合拢。",
++              "reader_impact": "不妨碍确定钥匙和淡紫牌分装。"
++            }
++          ],
++          "prompt_issue_results": {},
++          "issue_ids": [],
++          "advisory_observations": []
+         }
+       ],
+       "dot_repairs": [
+@@ -287755,7 +287860,106 @@
+         "sha256": "0aad4840e8dc09fb086b20cd58e2d185a7f7049e9edd05aa4cfb625836254ed1",
+         "git_blob": "419ea7c62ef99b53cd36ea5ec489e3e9801528b9"
+       },
+-      "main_review": null,
++      "main_review": {
++        "opened_at": "2026-12-12T09:08:38.653Z",
++        "reviewed_at": "2026-12-12T09:08:58.619Z",
++        "tool_returned_at": "2026-12-12T09:08:39.867Z",
++        "context_id": "/root/r06_soup_p01_independent_acceptance",
++        "history_inherited": false,
++        "memory_attached": null,
++        "previous_reviews_visible": false,
++        "kb_used": false,
++        "observations": [
++          "仅打开一次完整原图；独立发布前验收，不计正式确认票。",
++          "首遍顺读：两人从食堂窗口端盘进来，短发朋友放盘拉椅，把窗边让给未央；未央回头也让，朋友说外侧方便端汤，未央笑说自己也会。最终未央坐进窗边，把汤碗靠窗安放，包挂窗边；朋友在过道侧。"
++        ],
++        "challenge_checks": [
++          {
++            "question": "角色服饰及原设 v096：人物、发饰、包能否认领？",
++            "location": "G1–G5，尤其 G1/G3/G5",
++            "observation": "未央是金星发饰、束马尾、浅色开衫和红领结；短发朋友穿橄榄绿开衫。背景可辨人物没有明显反例。首格及末格能认出粉盖深蓝边的单肩包，末格未被换成通体深海军蓝。",
++            "result": "pass",
++            "severity": "blocking",
++            "reader_impact": "两人及窗侧椅背上的包均可认领。"
++          },
++          {
++            "question": "肢体动作是否清楚且服务叙事？",
++            "location": "G1/G2/G3/G5",
++            "observation": "双手端盘；短发朋友一手搭过道椅靠背、一手指进窗边；未央在银杏窗前回头答话；末格未央右臂伸到碗边，另一手在盘沿附近，碗位于自己的盘内靠窗一侧，无肢体硬伤。",
++            "result": "pass",
++            "severity": "blocking",
++            "reader_impact": "读者能看懂让座、回话和把自己的汤安在窗侧。"
++          },
++          {
++            "question": "是否保留原五句，不增减？",
++            "location": "G2/G3/G4",
++            "observation": "这儿吧。／我坐外头，你进去。／你坐里边吧，我外头。／我外头好端汤。／我也可以端。逐句与验收文字相同。",
++            "result": "pass",
++            "severity": "blocking",
++            "reader_impact": "对话准确保留彼此让座和争着端汤的关系。"
++          },
++          {
++            "question": "气泡自然读序及归属是否唯一？",
++            "location": "G2/G3/G4",
++            "observation": "G2 从上到下两泡都指向短发朋友；右侧 G3 一泡为未央。G4 短发朋友泡在左上、未央答泡在右下，泡尾各指本人。",
++            "result": "pass",
++            "severity": "blocking",
++            "reader_impact": "不会把提出理由与笑着接话倒过来读。"
++          },
++          {
++            "question": "两托盘、汤碗和座位是否连贯？",
++            "location": "G1/G2/G4/G5",
++            "observation": "左远打饭区与右窗明确。蓝灰盘带白汤碗属未央，浅暖色盘带筷子属短发朋友；G2 后者先放盘，G4 为人物近景不见盘，但 G5 两盘和汤仍凭配色、内容与座位可追踪。末格未央坐窗侧、包挂窗侧椅背，朋友仍在过道侧。",
++            "result": "pass",
++            "severity": "blocking",
++            "reader_impact": "为下页留下清楚的座位、包和两盘状态。"
++          },
++          {
++            "question": "手边器具是否有非核心跳变？",
++            "location": "G1→G5",
++            "observation": "首格蓝灰盘上白勺可见，末格未见；未见换盘或汤的归属变化。",
++            "result": "pass",
++            "severity": "advisory",
++            "reader_impact": "不影响主道具与座位关系辨识。"
++          }
++        ],
++        "checked_categories": [
++          "identity_outfit",
++          "anatomy_position",
++          "exact_text",
++          "balloons_reading",
++          "continuity_regression"
++        ],
++        "outcome": "pass",
++        "issues": [
++          {
++            "severity": "advisory",
++            "location": "G1→G5",
++            "observation": "未央盘中的白勺末格未见，不影响主道具或故事。"
++          }
++        ],
++        "full_image_open_count": 1,
++        "reviewer": "dot",
++        "actual_reader": "/root/r06_soup_p01_independent_acceptance",
++        "reviewer_role": "independent_reviewer",
++        "workflow_policy": "dot-independent-v1",
++        "policy_version": "reader-impact-v1",
++        "context_mode": "fresh_subagent",
++        "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/DS20261211-02-P01_v004_发布前独立验收.json#independent-collaboration-spawn",
++        "review_scope": "full_image",
++        "batch_id": "WEIYANG-20261211:DS20261211-02-P01:v001",
++        "reviewed_through_round": 6,
++        "image_id": "DS20261211-02-P01",
++        "image_version": "v004",
++        "image_sha256": "0aad4840e8dc09fb086b20cd58e2d185a7f7049e9edd05aa4cfb625836254ed1",
++        "image_bytes": 2383616,
++        "image_git_blob": "419ea7c62ef99b53cd36ea5ec489e3e9801528b9",
++        "opened_image": true,
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/DS20261211-02-P01_v004_发布前独立验收.json",
++        "source_report_sha256": "7a25524e586edba658b3693a1b2cdf15ace59e52b51c3fcc412232b3f6c1c3a6",
++        "decision_basis": "current_image_and_acceptance",
++        "prior_verdict_used_as_evidence": false
++      },
+       "state": "dot_repair_output_pending_batch_rereview",
+       "layout_source": "OC_Twilight_Observer/02_故事/每日DS短篇_20261211/DS20261211-02/分镜TaskSpec.json",
+       "review_batch": {
+@@ -287771,7 +287975,8 @@
+         "start_image_sha256": "8e30d0b86e3a4e3c87cccf4f624812207683bb80e11ee10f1de58b81eec7ddee",
+         "image_version": "v004",
+         "image_sha256": "0aad4840e8dc09fb086b20cd58e2d185a7f7049e9edd05aa4cfb625836254ed1",
+-        "status": "in_progress"
++        "status": "completed",
++        "completed_at": "2026-12-12T09:09:46.898076+00:00"
+       },
+       "release_decision": null,
+       "release_eligible": false,
+@@ -290695,6 +290900,97 @@
+           },
+           "issue_ids": [],
+           "advisory_observations": []
++        },
++        {
++          "image_id": "DS20261211-02-P02",
++          "image_version": "v007",
++          "image_sha256": "54ff13c88dba8cc624b384852a0a9c7c1518b2685c258f9bcb57347a3514e6ec",
++          "image_bytes": 2287411,
++          "image_git_blob": "b881b5278959d7a9bd184dbb1a6e348eb4aadf82",
++          "review_phase": "batch_rereview",
++          "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
++          "batch_round_id": "WEIYANG-20261211-DRAFT-R06",
++          "round": 6,
++          "opened_at": "2026-12-12T09:20:44.909Z",
++          "reviewed_at": "2026-12-12T09:20:47Z",
++          "opened_image": true,
++          "full_image_open_count": 1,
++          "reviewer": "r06_soup_pending_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r06_soup_pending_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-02-P02_v007_batch_rereview.json#independent-collaboration-spawn",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-02-P02_v007_batch_rereview.json",
++          "source_report_sha256": "d6c5c010cbc0ad2e9792b151014f81373c7b7f0191a94a1f613ea9edbec86ea7",
++          "review_scope": "full_image",
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261211-02-P02",
++              "version": "v007",
++              "bytes": 2287411,
++              "sha256": "54ff13c88dba8cc624b384852a0a9c7c1518b2685c258f9bcb57347a3514e6ec",
++              "git_blob": "b881b5278959d7a9bd184dbb1a6e348eb4aadf82"
++            },
++            "target_opens": 1
++          },
++          "outcome": "pass",
++          "observations": {
++            "identity_outfit": "星饰、成束深发马尾、刘海、米黄针织外套和红领结稳定；短发朋友为紫棕短发、橄榄绿开衫，主角不混。包是粉盖深蓝边。背景虚化，无明确男性。",
++            "body_action": "未央抬膝缩腿，推碗和汤晃有图；朋友拿筷、端盘让出过道；未央在站起时伸手，持带但尚未提离椅背。抬膝姿势稍大，不致姿态或因果误读。",
++            "exact_text": "依次：风大？／还行，汤在锻炼。／你腿都顶桌沿了，换吧。／你不是要坐外头？／我腿短，里边正好。",
++            "bubbles": "短发朋友、未央轮流；G4左提议右反问，角色分区及泡尾唯一；无背景对话。",
++            "continuity": "粉盘（黄瓜、筷子）随短发朋友离桌，蓝灰托盘和汤碗还在桌上；粉盖深蓝边包仍在椅背，手已经拉住带。场景与窗侧桌位可接。"
++          },
++          "challenge_checks": [
++            {
++              "question": "谁先提出换座？",
++              "location": "G4",
++              "observation": "左侧短发朋友的泡先读，右侧未央的泡反问。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读者顺着提议→反问，不须回跳。"
++            },
++            {
++              "question": "离桌、取碗和包的先后是否成立？",
++              "location": "G5",
++              "observation": "短发朋友向左带粉盘退进过道；未央伸手近碗并握带，但碗底仍落蓝盘，包未提离椅背。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "短发先让路，下一页才端碗拎包。"
++            },
++            {
++              "question": "G2/G3是否按计划同排？",
++              "location": "G2–G3",
++              "observation": "现图两格各占整横排，全页五横排。五动作与文本的阅读顺序未改变。",
++              "result": "fail",
++              "severity": "advisory",
++              "reader_impact": "实际排法与指定 row array 偏离，叙事和泡序均可直接读取。"
++            }
++          ],
++          "issues": [],
++          "prompt_issue_results": {},
++          "issue_ids": [],
++          "advisory_observations": [
++            {
++              "location": "G2–G3",
++              "severity": "advisory",
++              "observation": "五横排而非[1,2,1,1]，无读序或叙事后果。"
++            }
++          ]
+         }
+       ],
+       "dot_repairs": [
+@@ -292470,6 +292766,97 @@
+           },
+           "issue_ids": [],
+           "advisory_observations": []
++        },
++        {
++          "image_id": "DS20261211-02-P03",
++          "image_version": "v005",
++          "image_sha256": "645cdffd47638c6c15ceb20f9e3a91c2c2fe5968c3d28ac794bf2b51ed90f969",
++          "image_bytes": 2281888,
++          "image_git_blob": "df859db14facbe895a44ed778a248b7a819d2286",
++          "review_phase": "batch_rereview",
++          "batch_id": "WEIYANG-20261211:DS20261211-02-P03:v001",
++          "batch_round_id": "WEIYANG-20261211-DRAFT-R06",
++          "round": 6,
++          "opened_at": "2026-12-12T09:20:51.652Z",
++          "reviewed_at": "2026-12-12T09:20:54Z",
++          "opened_image": true,
++          "full_image_open_count": 1,
++          "reviewer": "r06_soup_pending_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r06_soup_pending_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-02-P03_v005_batch_rereview.json#independent-collaboration-spawn",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-02-P03_v005_batch_rereview.json",
++          "source_report_sha256": "4c29016b62fe0ee1de4e1353c63f333b6862a8c9a8b8968b4b80e0754e2b16bb",
++          "review_scope": "full_image",
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261211-02-P03",
++              "version": "v005",
++              "bytes": 2281888,
++              "sha256": "645cdffd47638c6c15ceb20f9e3a91c2c2fe5968c3d28ac794bf2b51ed90f969",
++              "git_blob": "df859db14facbe895a44ed778a248b7a819d2286"
++            },
++            "target_opens": 1
++          },
++          "outcome": "pass",
++          "observations": {
++            "identity_outfit": "星饰、刘海、束马尾、米黄针织外套和领结稳定；短发朋友紫棕短发和绿针织服稳定；粉盖深蓝边包沿同一条线移到外侧椅背；背景虚化，无明确男性。",
++            "body_action": "首格两位分别端碗和盘，盘缘挨到碗身上侧，汤在碗口起波但未见液体溢出。挂包落位、短发朋友扶窗、未央吹汤和饮汤、朋友推近碗和夹黄瓜的动作连贯。首格包带入下缘，未见持带手完整轮廓。",
++            "exact_text": "G4 未央「你早说里边能关窗啊。」；短发朋友「我刚发现。」。其余无须读对白。",
++            "bubbles": "G4左泡在未央侧，右泡在短发朋友侧，泡尾和问答顺序明确。",
++            "continuity": "短发的粉色黄瓜盘和未央的空蓝灰托盘不会混淆。G1近景不覆盖原桌位，G2蓝托盘明确留桌，G3为窗侧角度仅见粉盘，G4/G5两盘均可见。未央在过道椅处，短发朋友在窗边，包留未央椅背。"
++          },
++          "challenge_checks": [
++            {
++              "question": "谁的盘、谁的碗，近洒而不洒是否成立？",
++              "location": "G1",
++              "observation": "未央端汤碗，朋友端黄瓜粉盘；粉盘左缘与碗身上侧重叠，未明确对准碗沿最高线。汤面扬至边但无离碗液滴。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "准确落点偏下，不改读者对擦碰、险洒、未洒的理解。"
++            },
++            {
++              "question": "两托盘、碗和包是否一直能跟踪？",
++              "location": "G1–G5",
++              "observation": "近景G1不见原桌；G2见蓝盘留桌、粉盘随朋友到窗侧，碗由未央放过道侧，粉盖深蓝边包挂外椅；G4、G5两盘继续分别可见。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "无新增第三盘或角色道具互换。"
++            },
++            {
++              "question": "谁处理窗、谁推碗和吃什么？",
++              "location": "G3–G5",
++              "observation": "短发朋友手握窗框收小窗缝，并在回答后把未央的碗朝桌心推；最终未央喝汤、朋友从自己粉盘夹黄瓜。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "读者可直接把换到窗边与终于能喝汤连起来。"
++            }
++          ],
++          "issues": [],
++          "prompt_issue_results": {},
++          "issue_ids": [],
++          "advisory_observations": [
++            {
++              "location": "G1",
++              "severity": "advisory",
++              "observation": "盘缘在碗的上侧而非精确碗口沿线；碰近与无洒结果清楚。"
++            }
++          ]
+         }
+       ],
+       "dot_repairs": [
+@@ -293466,6 +293853,92 @@
+           "prompt_issue_results": {},
+           "issue_ids": [],
+           "advisory_observations": []
++        },
++        {
++          "image_id": "DS20261211-03-P01",
++          "image_version": "v003",
++          "image_sha256": "425a75547f8fc01e3a163ab1659fadf05a81e7abee3d3b8c482b1f004ee83f74",
++          "image_bytes": 2360532,
++          "image_git_blob": "ec3cc1984c495371859dffac71709072ed6f73a0",
++          "review_phase": "batch_rereview",
++          "batch_id": "WEIYANG-20261211:DS20261211-03-P01:v001",
++          "batch_round_id": "WEIYANG-20261211-DRAFT-R06",
++          "round": 7,
++          "opened_at": "2026-12-12T09:21:10.046Z",
++          "reviewed_at": "2026-12-12T09:21:28.085Z",
++          "opened_image": true,
++          "full_image_open_count": 1,
++          "reviewer": "r06_vase_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r06_vase_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-03-P01_v003_batch_rereview.json#independent-collaboration-spawn",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-03-P01_v003_batch_rereview.json",
++          "source_report_sha256": "68e335701d6609df765e0f792028ba25ba84b70fad1bb3f87934974add61c40c",
++          "review_scope": "full_image",
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261211-03-P01",
++              "version": "v003",
++              "bytes": 2360532,
++              "sha256": "425a75547f8fc01e3a163ab1659fadf05a81e7abee3d3b8c482b1f004ee83f74",
++              "git_blob": "ec3cc1984c495371859dffac71709072ed6f73a0"
++            },
++            "target_opens": 1
++          },
++          "outcome": "pass",
++          "observations": {
++            "natural_read": "好友藏歪瓶，未央实际盯泥袖，好友缩手，未央托袋，公交进站。",
++            "identity_outfit": "星饰高马尾与奶黄针织衫；短发好友橄榄绿外套内有浅袖，未央持粉盖深蓝边原包。",
++            "body_actions": "卷袋、指泥不窥袋、好友遮袖，未央末格只托底；肢体自然。",
++            "exact_words": "别看了，／歪脖子似的，我都不好意思拿回家。／我又没看它。／得，还是我看着吧。",
++            "bubbles_read_order": "首格上至下都是好友；G2、G4 未央独语。",
++            "prop_narrative_continuity": "同一卷口纸袋和歪瓶只露瓶口，末格仍由短发好友持有，背景公交入站。"
++          },
++          "challenge_checks": [
++            {
++              "question": "是在看泥袖还是窥瓶？",
++              "location": "G2–3",
++              "observation": "未央视线和指尖落向泥袖，好友继而缩袖。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            },
++            {
++              "question": "纸袋仍由好友持有？",
++              "location": "G4",
++              "observation": "好友仍双手扣卷口，未央只托袋底。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            },
++            {
++              "question": "原设包连续？",
++              "location": "G1、G4",
++              "observation": "同一粉盖深蓝边包与小圆饰。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            }
++          ],
++          "issues": [],
++          "prompt_issue_results": {},
++          "issue_ids": [],
++          "advisory_observations": []
+         }
+       ],
+       "dot_repairs": [
+@@ -294907,6 +295380,99 @@
+             }
+           },
+           "issue_ids": []
++        },
++        {
++          "image_id": "DS20261211-03-P02",
++          "image_version": "v007",
++          "image_sha256": "8aa9eadc3f9852e906b47911c80790caa525b65412ae133bd5247d8f6b75bab7",
++          "image_bytes": 2384821,
++          "image_git_blob": "d4002772db85f8688593cd12a2fc283defe81812",
++          "review_phase": "batch_rereview",
++          "batch_id": "WEIYANG-20261211:DS20261211-03-P02:v001",
++          "batch_round_id": "WEIYANG-20261211-DRAFT-R06",
++          "round": 7,
++          "opened_at": "2026-12-12T09:20:51.179Z",
++          "reviewed_at": "2026-12-12T09:21:04.140Z",
++          "opened_image": true,
++          "full_image_open_count": 1,
++          "reviewer": "r06_vase_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r06_vase_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-03-P02_v007_batch_rereview.json#independent-collaboration-spawn",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-03-P02_v007_batch_rereview.json",
++          "source_report_sha256": "f9c8c53ab1007a87bc6a0399171a640ebdcbd960d5697bed12ca6a07c7e33a40",
++          "review_scope": "full_image",
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261211-03-P02",
++              "version": "v007",
++              "bytes": 2384821,
++              "sha256": "8aa9eadc3f9852e906b47911c80790caa525b65412ae133bd5247d8f6b75bab7",
++              "git_blob": "d4002772db85f8688593cd12a2fc283defe81812"
++            },
++            "target_opens": 1
++          },
++          "outcome": "pass",
++          "observations": {
++            "natural_read": "两人上车占两个座，未央为避免泥蹭上好友衣服接过装歪花瓶的纸袋，两人拿‘供品占座’打趣，瓶留在未央腿上。",
++            "identity_outfit": "星饰高马尾、奶黄色针织衫与短发橄榄绿针织衫区别清晰；未央的包是粉盖深蓝边原设。",
++            "body_actions": "刷卡、落座，好友犹豫后给袋，未央接到膝前；双人姿势自然。",
++            "exact_words": "依次读到：给我，你衣服浅，蹭泥。／你可别弄得跟捧供品一样。／供品还占座呢，它不占。",
++            "bubbles_read_order": "G3 唯一未央发话；G4 好友上泡先说、未央下泡接话，尾向各自，无需逆读。",
++            "prop_narrative_continuity": "卷口纸袋同一只，从短发好友膝前转到未央膝前，G5 同一斜口瓶露出，袋瓶靠横包并延续下一页支撑伏笔。"
++          },
++          "challenge_checks": [
++            {
++              "question": "G5 短发友人仍在窗侧、未央仍在过道，是否暗示换座？",
++              "location": "G5 对比 G2–4 车窗与黄栏",
++              "observation": "G5 短发朋友贴窗坐，未央在左前景贴过道黄栏。透视由正面改成斜向，未发生换座。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            },
++            {
++              "question": "瓶留在同一卷口纸袋里、斜口朝窗并有横包支撑？",
++              "location": "G5 膝前",
++              "observation": "瓶身与袋紧靠粉盖深蓝边横包，瓶口向画右的车窗侧，瓶底仍在袋里。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            },
++            {
++              "question": "打趣及回嘴能自然顺读？",
++              "location": "G4",
++              "observation": "朋友的‘供品’问题置上，未央的‘不占’回应置下，言者清楚。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            }
++          ],
++          "issues": [],
++          "prompt_issue_results": {
++            "WEIYANG-20261211-DRAFT-R05:DS20261211-03-P02:formal-01": {
++              "result": "resolved",
++              "location": "G5 对比 G2–4 车窗与黄栏",
++              "observation": "G5 短发朋友贴窗坐，未央在左前景贴过道黄栏。透视由正面改成斜向，未发生换座。",
++              "reader_impact": "不影响自然阅读。"
++            }
++          },
++          "issue_ids": [],
++          "advisory_observations": []
+         }
+       ],
+       "dot_repairs": [
+@@ -296488,6 +297054,92 @@
+           },
+           "issue_ids": [],
+           "advisory_observations": []
++        },
++        {
++          "image_id": "DS20261211-03-P03",
++          "image_version": "v006",
++          "image_sha256": "65abccb0aa0803b8ec94c4c048a64a44e996c81aa09bb68b43ec0b2f25afe959",
++          "image_bytes": 2413863,
++          "image_git_blob": "5e2b65c1e47f396afa012b9f186af1b3e5b40905",
++          "review_phase": "batch_rereview",
++          "batch_id": "WEIYANG-20261211:DS20261211-03-P03:v001",
++          "batch_round_id": "WEIYANG-20261211-DRAFT-R06",
++          "round": 6,
++          "opened_at": "2026-12-12T09:21:31.253Z",
++          "reviewed_at": "2026-12-12T09:21:43.427Z",
++          "opened_image": true,
++          "full_image_open_count": 1,
++          "reviewer": "r06_vase_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r06_vase_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-03-P03_v006_batch_rereview.json#independent-collaboration-spawn",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-03-P03_v006_batch_rereview.json",
++          "source_report_sha256": "d78f0bda95c3c96b1490181224e9f2edba55d46ee0df16e4cea74969288fc1dd",
++          "review_scope": "full_image",
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261211-03-P03",
++              "version": "v006",
++              "bytes": 2413863,
++              "sha256": "65abccb0aa0803b8ec94c4c048a64a44e996c81aa09bb68b43ec0b2f25afe959",
++              "git_blob": "5e2b65c1e47f396afa012b9f186af1b3e5b40905"
++            },
++            "target_opens": 1
++          },
++          "outcome": "pass",
++          "observations": {
++            "natural_read": "车拐弯，歪瓶靠住横包；好友拿‘赖着’打趣，未央误会，随后答应到站还；先背回包，再把瓶连袋递还。",
++            "identity_outfit": "星饰高马尾奶黄衫与短发橄榄绿衫稳定；未央用粉盖深蓝边圆挂件原包。站外远景是模糊路人，无明确新角色。",
++            "body_actions": "好友碰肩，未央扶住袋口；抬眼误会又低头笑；末两格挎包与纸袋交接分开，动作读得清楚。",
++            "exact_words": "你发现没，它这歪法，还挺会找地方赖着。／啊／我说它。／行，赖着吧，反正到站还你。",
++            "bubbles_read_order": "G1 右泡好友；中行左未央‘啊’右好友澄清；G4 未央答。读序唯一。",
++            "prop_narrative_continuity": "车窗弯道、短发友人窗位、卷口袋和斜瓶路径一致；转弯时横包托住袋瓶，随后自己挎包、好友接回袋。"
++          },
++          "challenge_checks": [
++            {
++              "question": "拐弯时是横包实际挡住纸袋／歪瓶，而非悬空并排？",
++              "location": "G1",
++              "observation": "窗外弯道清楚；卷口袋下缘与粉盖横包上缘贴合，向窗侧倾的瓶由袋包共同稳住，未央另抓住纸袋卷口。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            },
++            {
++              "question": "先挎回包，再实际交还同一纸袋？",
++              "location": "G5→G6",
++              "observation": "G5 未央挎包但仍独抱卷口袋。G6 未央双手送出，好友一手托底一手接正面袋身；瓶底没有离袋。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            },
++            {
++              "question": "笑话及归属会不会误读？",
++              "location": "G1→G4",
++              "observation": "拍肩开话使未央误听为自指，好友望瓶说‘我说它’，未央回笑；动作和气泡互证。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            }
++          ],
++          "issues": [],
++          "prompt_issue_results": {},
++          "issue_ids": [],
++          "advisory_observations": []
+         }
+       ],
+       "dot_repairs": [
+@@ -297930,6 +298582,92 @@
+           "prompt_issue_results": {},
+           "issue_ids": [],
+           "advisory_observations": []
++        },
++        {
++          "image_id": "DS20261211-03-P04",
++          "image_version": "v004",
++          "image_sha256": "298acdf2e6513b3c602c12cee894af3530b09eacce0529be22acfa8cc8a0ae13",
++          "image_bytes": 2131393,
++          "image_git_blob": "4f3753a03215bf59356817407c362de3e2b1cd66",
++          "review_phase": "batch_rereview",
++          "batch_id": "WEIYANG-20261211:DS20261211-03-P04:v001",
++          "batch_round_id": "WEIYANG-20261211-DRAFT-R06",
++          "round": 7,
++          "opened_at": "2026-12-12T09:21:46.571Z",
++          "reviewed_at": "2026-12-12T09:21:56.279Z",
++          "opened_image": true,
++          "full_image_open_count": 1,
++          "reviewer": "r06_vase_formal",
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "context_id": "/root/r06_vase_formal",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-03-P04_v004_batch_rereview.json#independent-collaboration-spawn",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-03-P04_v004_batch_rereview.json",
++          "source_report_sha256": "38fe2a72600921c1cb886b971e734b3dfcf76cc0921bcd497f2668abf84c7783",
++          "review_scope": "full_image",
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261211-03-P04",
++              "version": "v004",
++              "bytes": 2131393,
++              "sha256": "298acdf2e6513b3c602c12cee894af3530b09eacce0529be22acfa8cc8a0ae13",
++              "git_blob": "4f3753a03215bf59356817407c362de3e2b1cd66"
++            },
++            "target_opens": 1
++          },
++          "outcome": "pass",
++          "observations": {
++            "natural_read": "好友到门口从自己包取桂花、拿钥匙开门、把花插入带回的歪瓶；未央以‘占着墙’接前页笑话，朋友放下钥匙邀她进。",
++            "identity_outfit": "两位女性辨认明确；星饰高马尾奶黄衫持粉盖深蓝边包，短发好友橄榄绿衣配自己独立的棕包。",
++            "body_actions": "先抽花枝，另一格开锁，入内插花、退看，末格一手放钥匙一手邀请，姿势自然。",
++            "exact_words": "本来想拿矿泉水瓶凑合的。／你看，／不占座，占着墙。／进来吧，它站稳了。",
++            "bubbles_read_order": "G2 好友单泡；G4 两泡由上至下皆未央；G5 好友说话，读顺自然。",
++            "prop_narrative_continuity": "同一桂枝从棕包到手再到同一斜瓶，原纸袋留在插花格，斜瓶靠鞋柜后墙，钥匙由锁到柜，门保持开。"
++          },
++          "challenge_checks": [
++            {
++              "question": "花先于钥匙，且来自朋友自己的包？",
++              "location": "G1→G2",
++              "observation": "G1 短发友人从自己棕包口抽桂枝，未见钥匙；G2 已握桂枝才用另一手转钥匙，明显分为两拍。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            },
++            {
++              "question": "花确实插进带回的斜瓶，最后以‘占着墙’回收？",
++              "location": "G3→G5",
++              "observation": "开门后原卷口袋还在旁；桂枝进入瓶口，瓶斜靠墙侧，末格稳在原位。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            },
++            {
++              "question": "好友实际将钥匙放到鞋柜并邀请？",
++              "location": "G5",
++              "observation": "钥匙和钥匙圈落在柜面，好友另一手朝敞开门口邀请。",
++              "result": "pass",
++              "severity": "advisory",
++              "reader_impact": "不影响自然阅读。"
++            }
++          ],
++          "issues": [],
++          "prompt_issue_results": {},
++          "issue_ids": [],
++          "advisory_observations": []
+         }
+       ],
+       "dot_repairs": [
+@@ -446848,7 +447586,14 @@
+       "observation": "泡中文字实读「你坐里里边吧，我外头。」；正文/TaskSpec 为「你坐里边吧，我外头。」",
+       "status": "open",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/WEIYANG-20261211-DRAFT-R01_逐图首审文字.json#/reads/3",
+-      "prompt_problem_key": "dialogue-exact"
++      "prompt_problem_key": "dialogue-exact",
++      "resolutions": {
++        "DS20261211-02-P01": {
++          "status": "resolved",
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/整批正规复审/DS20261211-02-P01_v004_batch_rereview.json"
++        }
++      }
+     },
+     {
+       "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:I02",
+@@ -446863,7 +447608,14 @@
+       "observation": "靠窗一侧的手接触碗（按人物姿态是左手，非要求的右手）；粉包在前景窗边空椅，未央人坐在桌后另一把椅上。",
+       "status": "open",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/WEIYANG-20261211-DRAFT-R01_逐图首审文字.json#/reads/3",
+-      "prompt_problem_key": "bag-side-and-participant"
++      "prompt_problem_key": "bag-side-and-participant",
++      "resolutions": {
++        "DS20261211-02-P01": {
++          "status": "resolved",
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/整批正规复审/DS20261211-02-P01_v004_batch_rereview.json"
++        }
++      }
+     },
+     {
+       "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:I01",
+@@ -447162,7 +447914,14 @@
+       "policy_version": "reader-impact-v1",
+       "status": "open",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/12",
+-      "prompt_problem_key": "anatomy_position"
++      "prompt_problem_key": "anatomy_position",
++      "resolutions": {
++        "DS20261211-02-P01": {
++          "status": "resolved",
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/整批正规复审/DS20261211-02-P01_v004_batch_rereview.json"
++        }
++      }
+     },
+     {
+       "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:FOLLOW-02",
+@@ -447178,7 +447937,14 @@
+       "status": "open",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/12",
+       "prompt_problem_key": "bag-side-and-participant",
+-      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:I02"
++      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:I02",
++      "resolutions": {
++        "DS20261211-02-P01": {
++          "status": "resolved",
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/整批正规复审/DS20261211-02-P01_v004_batch_rereview.json"
++        }
++      }
+     },
+     {
+       "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I01",
+@@ -447457,7 +448223,14 @@
+       "reader_impact": "左手接触碗、右手按盘。粉包在另一把窗侧椅。",
+       "location": "G5",
+       "observation": "左手接触碗、右手按盘。粉包在另一把窗侧椅。",
+-      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P01_v002_immediate.json"
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P01_v002_immediate.json",
++      "resolutions": {
++        "DS20261211-02-P01": {
++          "status": "resolved",
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/整批正规复审/DS20261211-02-P01_v004_batch_rereview.json"
++        }
++      }
+     },
+     {
+       "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-FOLLOW-01",
+@@ -447774,7 +448547,14 @@
+       "status": "open",
+       "policy_version": "reader-impact-v1",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P01_v003_immediate_逐项补录.json",
+-      "prompt_problem_key": "anatomy_position"
++      "prompt_problem_key": "anatomy_position",
++      "resolutions": {
++        "DS20261211-02-P01": {
++          "status": "resolved",
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/整批正规复审/DS20261211-02-P01_v004_batch_rereview.json"
++        }
++      }
+     },
+     {
+       "category": "continuity_regression",
+@@ -447789,7 +448569,18 @@
+       "status": "open",
+       "policy_version": "reader-impact-v1",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P01_v003_immediate_逐项补录.json",
+-      "prompt_problem_key": "continuity_regression"
++      "prompt_problem_key": "continuity_regression",
++      "reassessments": {
++        "DS20261211-02-P01": {
++          "policy_version": "reader-impact-v1",
++          "severity": "advisory",
++          "user_required": false,
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R04实际处置/逐图审核绑定/DS20261211-02-P01_v004_batch_rereview.json",
++          "reader_impact": "G4 近景不显示餐盘，G5 又能凭颜色、汤和座位找回两盘，不影响阅读。",
++          "reason": "R04 当版独立实读 G1/G2/G4/G5 核验两盘退画后回画，归属一致；独立验收亦核 G4 近景暂不显示、G5 两盘可辨。"
++        }
++      }
+     },
+     {
+       "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P01:IM-FOLLOW-01",
+@@ -447805,7 +448596,14 @@
+       "policy_version": "reader-impact-v1",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P01_v003_immediate_逐项补录.json",
+       "prompt_problem_key": "anatomy_position",
+-      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:R02-I01"
++      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:R02-I01",
++      "resolutions": {
++        "DS20261211-02-P01": {
++          "status": "resolved",
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/整批正规复审/DS20261211-02-P01_v004_batch_rereview.json"
++        }
++      }
+     },
+     {
+       "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P01:IM-FOLLOW-02",
+@@ -447821,7 +448619,14 @@
+       "policy_version": "reader-impact-v1",
+       "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P01_v003_immediate_逐项补录.json",
+       "prompt_problem_key": "bag-side-and-participant",
+-      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:FOLLOW-02"
++      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:FOLLOW-02",
++      "resolutions": {
++        "DS20261211-02-P01": {
++          "status": "resolved",
++          "verified_version": "v004",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/整批正规复审/DS20261211-02-P01_v004_batch_rereview.json"
++        }
++      }
+     },
+     {
+       "category": "anatomy_position",
