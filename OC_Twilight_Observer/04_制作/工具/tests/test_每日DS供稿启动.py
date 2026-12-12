@@ -87,6 +87,9 @@ class SupplyLauncherTests(unittest.TestCase):
         self.assertIn(str(ds_entry), prompt)
         self.assertIn("尽量有人味，说人话，贴合现实", prompt)
         self.assertIn("命中、未命中或未知", prompt)
+        self.assertIn("--free-story --prefix", prompt)
+        self.assertIn("题目和情节由 DS 自定", prompt)
+        self.assertNotIn("--title", prompt)
 
     def test_launcher_uses_luna_and_one_sol_max_worker(self):
         log = self.root / "luna.jsonl"

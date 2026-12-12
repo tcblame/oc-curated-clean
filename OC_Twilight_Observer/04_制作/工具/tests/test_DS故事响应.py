@@ -19,6 +19,77 @@ class Response(io.BytesIO):
 
 
 class DSResponseTests(unittest.TestCase):
+    def test_free_story_keeps_the_choice_with_the_author(self):
+        q, identity = ds.request_for("未央是二中的学生。", "", "", free_story=True)
+        content = q["messages"][0]["content"]
+        self.assertEqual(content, "未央是二中的学生。\n\n" + ds.AUTHOR_BRIEF)
+        self.assertNotIn("标题《", content)
+        self.assertIn("制作任务单", content)
+        self.assertEqual(q["reasoning_effort"], "high")
+        self.assertGreater(q["max_tokens"], 12000)
+        self.assertIn("tools", q)
+        for text, title in (("只写汤", ""), ("", "给定题目"), ("内容", "标题")):
+            with self.assertRaises(ValueError):
+                ds.request_for("已有设定", text, title, free_story=True)
+
+    def test_free_story_cli_invokes_an_independent_second_turn(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            key, canon = root / "key", root / "canon"
+            key.write_text("private-test-key", encoding="utf-8")
+            canon.write_text("当代。未央在二中读书。", encoding="utf-8")
+            args = ["--free-story", "--prefix", str(canon), "--execute", "--output-dir"]
+            with patch.object(ds, "PRIVATE_KEY", key), patch.object(ds.urllib.request, "build_opener") as opener:
+                send = opener.return_value.open
+                send.side_effect = [Response(json.dumps({"choices":[{"message":{"content": f"# 作品{i}\n正文\n## 制作任务单\n原文提取"},
+                                                   "finish_reason":"stop"}]}).encode()) for i in (1, 2)]
+                for n in (1, 2, 2):
+                    self.assertEqual(ds.main([*args, str(root / str(n))]), 0)
+                self.assertEqual(send.call_count, 2)
+                msgs = json.loads(send.call_args.args[0].data)["messages"]
+                self.assertEqual(msgs[1]["content"], "# 作品1\n正文\n## 制作任务单\n原文提取")
+                self.assertEqual(msgs[2]["content"], ds.AUTHOR_BRIEF)
+                with self.assertRaises(SystemExit):
+                    ds.main([*args, str(root / "3"), "--title", "代拟标题"])
+                self.assertEqual(send.call_count, 2)
+
+    def test_incomplete_work_cannot_be_handed_to_artists(self):
+        ds.check_free_story("## 借伞\n原文\n## 制作任务单\n交接")
+        for text in ("# 借伞", "## 借伞\n正文", "正文\n## 制作任务单\n场景", "# 作品\n\n## 制作任务单\n标题"):
+            with self.assertRaises(ValueError):
+                ds.check_free_story(text)
+
+    def test_truncated_reply_must_be_verified_and_is_not_a_story(self):
+        payload = {"model": ds.SETTINGS["model"], "choices": [
+            {"message": {"content": "未完"}, "finish_reason": "length"}]}
+        code, folder, state = self.call(json.dumps(payload).encode())
+        self.assertEqual((code, state["state"]), (1, "truncated"))
+        self.assertFalse((folder / ds.STORY_NAME).exists())
+        self.assertEqual(ds.check_batch(folder.parent, "new-limit"), [])
+        payload["choices"][0]["finish_reason"] = "stop"
+        ds.write_json(folder / ds.RESPONSE_NAME, payload)
+        with self.assertRaises(ValueError):
+            ds.check_batch(folder.parent, "new-limit")
+
+    def test_only_confirmed_empty_stop_can_continue_without_replaying_reasoning(self):
+        msg = {"role": "assistant", "reasoning_content": "test"}
+        payload = {"model": ds.SETTINGS["model"], "id": "receipt", "usage": {"completion_tokens": 10},
+                   "choices": [{"message": msg, "finish_reason": "stop"}]}
+        code, folder, state = self.call(json.dumps(payload).encode())
+        self.assertEqual((code, state["state"]), (1, "needs_verification"))
+        self.assertEqual(ds.check_batch(folder.parent, "same-prefix"), [])
+        for field in ("content", "refusal", "tool_calls"):
+            msg[field] = "nonempty"
+            ds.write_json(folder / ds.RESPONSE_NAME, payload)
+            with self.assertRaises(ValueError):
+                ds.check_batch(folder.parent, "same-prefix")
+            del msg[field]
+        ds.write_json(folder / ds.RESPONSE_NAME, payload)
+        state["http_status"] = 524
+        ds.write_json(folder / ds.STATE_NAME, state)
+        with self.assertRaises(ValueError):
+            ds.check_batch(folder.parent, "same-prefix")
+
     def test_explicit_text_revision_mode_keeps_model_thinking_and_cache_identity(self):
         prefix = "尽量有人味，说人话，贴合现实"
         full, full_id = ds.request_for(prefix, "按提供正文修订", "还差一针")

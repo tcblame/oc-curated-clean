@@ -26,6 +26,7 @@ REQUEST_NAME = "请求.json"
 RESPONSE_NAME = "原始响应.txt"
 STORY_NAME = "故事正文_DS原文.md"
 MAX_WARMUP_STORIES = 3
+FREE_STORY_TOKENS = 32768
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -70,15 +71,28 @@ def cache_prefix_sha256(settings: dict, common: str) -> str:
     return hashlib.sha256(identity.encode("utf-8")).hexdigest()
 
 
-def request_for(prefix: str, content: str, title: str, *, text_only: bool = False) -> tuple[dict, str]:
-    title = title.strip().strip("《》")
-    if not prefix.strip() or not content.strip() or not title or len(title.splitlines()) != 1:
-        raise ValueError("需要非空公共前缀、本篇需求和单行标题")
-    if "尽量有人味，说人话，贴合现实" not in prefix:
-        raise ValueError("公共前缀缺少已确认的 DS 写作要求")
+AUTHOR_BRIEF = """你是《寻常人间》的作者。独立创作一篇未央的完整中文故事。题目和故事都由你决定，尽量有人味，说人话，贴合现实。
+先交作品，首行用一级标题写你取的篇名。故事写完后另起「## 制作任务单」，只从成稿提取交给漫画师的必要信息。"""
+
+
+def request_for(prefix: str, content: str, title: str, *, text_only: bool = False,
+                free_story: bool = False) -> tuple[dict, str]:
     common = prefix + "\n\n"
-    prompt = f"{common}{content.strip()}\n\n标题《{title}》"
+    if free_story:
+        if title or content or not prefix.strip():
+            raise ValueError("自由创作只接收背景、人物与世界观，不预填标题或情节")
+        prompt = common + AUTHOR_BRIEF
+    else:
+        title = title.strip().strip("《》")
+        if not prefix.strip() or not content.strip() or not title or len(title.splitlines()) != 1:
+            raise ValueError("需要非空公共前缀、本篇需求和单行标题")
+        if "尽量有人味，说人话，贴合现实" not in prefix:
+            raise ValueError("公共前缀缺少已确认的 DS 写作要求")
+        prompt = f"{common}{content.strip()}\n\n标题《{title}》"
     settings = dict(SETTINGS)
+    # 高思考与正文共用输出额度。实测旧上限 12000 时，推理已占 11553。
+    if free_story:
+        settings["max_tokens"] = FREE_STORY_TOKENS
     if text_only:
         settings.pop("tools")
     request = {**settings, "messages": [{"role": "user", "content": prompt}]}
@@ -122,8 +136,28 @@ def check_batch(batch_dir: Path, prefix_id: str, *, legacy_prefix_id: str | None
             if state.get("state") != "completed":
                 raise ValueError("同批有旧入口未确认请求，先核对原调用")
             continue
+        # 截断是已知终态。只有原回包可证明这一点时，才允许保留失败槽并补作。
+        if state.get("state") in {"needs_verification", "truncated"} and state.get("finish_reason") == "length":
+            payload = json.loads((path.parent / RESPONSE_NAME).read_bytes())
+            if (state.get("http_status") == 200 and payload.get("model") == state.get("model")
+                    and [c.get("finish_reason") for c in payload.get("choices", [])] == ["length"]
+                    and not (path.parent / STORY_NAME).exists()):
+                continue
         if existing not in (prefix_id, legacy_prefix_id):
             raise ValueError("同批公共前缀、模型和请求设置须沿用原绑定")
+        # 有些非流式回包只返推理用量。必须能核实服务端已结束，且从未交稿或调用工具。
+        if (state.get("state") == "needs_verification" and state.get("error_type") == "ValueError"
+                and state.get("http_status") == 200 and state.get("finish_reason") == "stop"
+                and state.get("received_story_chars") == 0 and not (path.parent / STORY_NAME).exists()):
+            payload = json.loads((path.parent / RESPONSE_NAME).read_bytes())
+            choices = payload.get("choices") or []
+            message = choices[0].get("message") if len(choices) == 1 else None
+            if (not payload.get("error") and payload.get("id") and payload.get("model") == state["model"]
+                    and isinstance(message, dict) and message.get("role") == "assistant"
+                    and choices[0].get("finish_reason") == "stop" and not message.get("content")
+                    and message.get("reasoning_content") and set(message) <= {"role", "content", "reasoning_content"}
+                    and (payload.get("usage") or {}).get("completion_tokens")):
+                continue
         if state.get("state") == "failed" and state.get("retryable_provider_error") is True:
             continue
         if state.get("state") != "completed":
@@ -177,6 +211,16 @@ def batch_messages(request: dict, common: str, completed: list[Path]) -> list[di
     return [*messages, user]
 
 
+def check_free_story(text: str) -> None:
+    # 标题层级不影响作者原文。只验收到的内容能否分出作品与任务单。
+    first, _, rest = text.strip().partition("\n")
+    title = first.removeprefix("## ").removeprefix("# ").strip()
+    story, divider, sheet = rest.partition("\n## 制作任务单")
+    if (not first.startswith(("# ", "## ")) or not title or not story.strip()
+            or not divider or not sheet.strip()):
+        raise ValueError("已收到作者回稿，但标题、正文或制作任务单不全。保留原件，核实后交 DS 补齐")
+
+
 def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> int:
     state_path = folder / STATE_NAME
     folder.mkdir(parents=True, exist_ok=True)
@@ -226,6 +270,8 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
         cached = cached_input_tokens(usage)
         cache_status = "unknown" if cached is None else ("hit" if cached > 0 else "miss")
         (folder / STORY_NAME).write_text(text, encoding="utf-8")
+        if request_body["messages"][-1]["content"].endswith(AUTHOR_BRIEF):
+            check_free_story(text)
         write_json(folder / "响应汇总.json", {
             "provider": "boft", "model": model, "finish_reason": finish, "usage": usage,
             "cached_input_tokens": cached, "cache_status": cache_status,
@@ -252,6 +298,8 @@ def run_request(folder: Path, request_body: dict, prefix_id: str, key: str) -> i
         state.update(state="needs_verification", error_type=type(exc).__name__, http_status=http_status,
                      finish_reason=finish,
                      received_story_chars=sum(map(len, content)), message="原请求已发出，核实后再决定是否补作")
+        if finish == "length" and http_status == 200:
+            state.update(state="truncated", message="原回包已达输出上限，保留短稿，在同批原篇新版本补作")
         if isinstance(exc, ProviderResponseError):
             state["provider_error"] = exc.details
             if isinstance(exc.details, dict) and exc.details.get("code") == "service_unavailable":
@@ -266,6 +314,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, help="同批逐字复用的公共前缀文件")
     parser.add_argument("--prompt", type=Path, help="本篇的必要需求或修订片段")
+    parser.add_argument("--free-story", action="store_true", help="新故事由 DS 自行构思和命名，只传设定前缀")
     parser.add_argument("--title", help="放在请求末尾的篇名")
     parser.add_argument("--output-dir", type=Path, help="该批目录下本篇独立输出目录")
     parser.add_argument("--execute", action="store_true")
@@ -276,11 +325,15 @@ def main(argv=None) -> int:
     key = PRIVATE_KEY.read_text(encoding="utf-8").strip() if PRIVATE_KEY.is_file() else ""
     if args.check:
         settings = {k: v for k, v in SETTINGS.items() if not (args.text_only and k == "tools")}
+        if args.free_story:
+            settings["max_tokens"] = FREE_STORY_TOKENS
         print(json.dumps({"provider": "boft", "credential_available": bool(key), "settings": settings,
                           "model_calls": 0}, ensure_ascii=False, indent=2))
         return 0 if key else 1
     if args.output_dir is None:
         parser.error("需要--output-dir")
+    if args.free_story and (args.prompt is not None or args.title is not None):
+        parser.error("--free-story 不能与 --prompt 或 --title 并用")
     folder = args.output_dir.resolve()
     state_path = folder / STATE_NAME
     try:
@@ -288,20 +341,27 @@ def main(argv=None) -> int:
             state = json.loads(state_path.read_text(encoding="utf-8"))
             if state.get("state") != "completed" or not (folder / STORY_NAME).is_file():
                 raise ValueError("已有未确认调用或缺少原文，先核对原状态")
+            if args.free_story:
+                original = json.loads((folder / REQUEST_NAME).read_bytes())
+                if not original["messages"][-1]["content"].endswith(AUTHOR_BRIEF):
+                    raise ValueError("旧目录为指定篇名调用，不得登记为自由创作")
+                check_free_story((folder / STORY_NAME).read_text(encoding="utf-8"))
             print(json.dumps({"reused_existing_result": True, "story_path": str(folder / STORY_NAME),
                               "model_calls": 0}, ensure_ascii=False))
             return 0
-        if not (args.prefix and args.prompt and args.title):
-            raise ValueError("新请求需提供--prefix、--prompt和--title")
+        if not args.prefix or not (args.free_story or (args.prompt and args.title)):
+            raise ValueError("需要 --prefix，新故事用 --free-story，指定题目或修订用 --prompt 和 --title")
         prefix = args.prefix.read_bytes().decode("utf-8")
-        request, prefix_id = request_for(prefix, args.prompt.read_text(encoding="utf-8"), args.title,
-                                         text_only=args.text_only)
+        content = args.prompt.read_text(encoding="utf-8") if args.prompt else ""
+        request, prefix_id = request_for(prefix, content, args.title or "",
+                                         text_only=args.text_only, free_story=args.free_story)
         if key and key in request["messages"][0]["content"]:
             raise ValueError("输入误含凭据")
         if not args.execute:
             print(json.dumps({"mode": "dry_run", "provider": "boft",
                               "settings": {k: v for k, v in request.items() if k != "messages"},
-                              "cache_prefix_sha256": prefix_id, "title_at_end": True,
+                              "cache_prefix_sha256": prefix_id, "title_at_end": not args.free_story,
+                              "free_story": args.free_story,
                               "credential_available": bool(key), "model_calls": 0}, ensure_ascii=False, indent=2))
             return 0
         if not key:
