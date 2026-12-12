@@ -1,0 +1,170 @@
+{
+  "context_id": "/root/r03_vase_formal",
+  "opened_at": "2026-12-12T07:59:00.169926896Z",
+  "reviewed_at": "2026-12-12T07:59:40.000641918Z",
+  "tool_returned_at": "2026-12-12T07:59:00.948671440Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1：短发朋友从自己棕色包的前侧开口取黄色花枝，低放的原卷口纸袋在前，尚无钥匙；未央后侧朝右，粉盖包落在近身右肩腰。",
+    "G2：已取出的枝在朋友一手，另一手用钥匙开锁；朋友说「本来想拿矿泉水瓶凑合的。」",
+    "G3：门开，朋友扶同一斜口瓶把花插进去，原卷口纸袋放在右边，未央在门边看。",
+    "G4：两人退开看瓶，瓶稳在鞋柜邻墙处，枝从斜口往外；未央从上到下说「你看，」「不占座，占着墙。」",
+    "G5：朋友把钥匙放到鞋柜，摊手招呼「进来吧，它站稳了。」花瓶、花和敞开门延续；未央从后侧仍见右肩带；钥匙串有一个圆形金边件。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否钥匙先出，或把取花和开门合在一格？",
+      "location": "G1→G2",
+      "observation": "先从棕色随身包取桂枝，再持已经取好的枝、另一手开锁。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "先后顺序可一读确定。"
+    },
+    {
+      "question": "两人各自的包是否可区分，未央侧位是否正确？",
+      "location": "G1、G4–G5",
+      "observation": "朋友纯棕色包，未央粉盖藏蓝侧包清楚不同；未央后视可见的带子落右肩，包贴右侧。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "没有混拿包，但全篇固定左肩左腰不成立。"
+    },
+    {
+      "question": "结尾是否用同一瓶、同一枝，画出靠墙？",
+      "location": "G3–G5",
+      "observation": "斜口陶瓶在邻墙的鞋柜上，黄色花枝保持同一斜向，门未关，钥匙放柜上。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "收尾回扣可自然读出。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 4,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P04:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R03",
+  "image_id": "DS20261211-03-P04",
+  "image_version": "v004",
+  "image_sha256": "298acdf2e6513b3c602c12cee894af3530b09eacce0529be22acfa8cc8a0ae13",
+  "image_git_blob": "4f3753a03215bf59356817407c362de3e2b1cd66",
+  "image_bytes": 2131393,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r03_vase_formal; fork_turns=none; original SHA-256 420ec68e7dc16dbf01e07e71f55b1b65e6853f96f0483efad276c2b99beda444",
+  "review_scope": "full_image",
+  "reviewer": "/root/r03_vase_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P04_v004_batch_rereview.json",
+  "source_report_sha256": "420ec68e7dc16dbf01e07e71f55b1b65e6853f96f0483efad276c2b99beda444",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P04",
+      "version": "v004",
+      "sha256": "298acdf2e6513b3c602c12cee894af3530b09eacce0529be22acfa8cc8a0ae13",
+      "bytes": 2131393,
+      "git_blob": "4f3753a03215bf59356817407c362de3e2b1cd66"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "identity_outfit",
+      "location": "G1、G4–G5",
+      "observation": "未央的 v096 特征可辨，然而多处右后视显示它挎在右肩、落在右腰。",
+      "severity": "blocking",
+      "reader_impact": "不满足固定着装和上页卸挎位置。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P04:formal-01",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P04_v004_batch_rereview.json",
+      "prompt_problem_key": "identity_outfit"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P04:formal-FOLLOW-01",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "category": "identity_outfit",
+      "location": "G1、G4–G5",
+      "observation": "朋友纯棕色包，未央粉盖藏蓝侧包清楚不同；未央后视可见的带子落右肩，包贴右侧。",
+      "severity": "blocking",
+      "reader_impact": "没有混拿包，但全篇固定左肩左腰不成立。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P04_v004_batch_rereview.json",
+      "prompt_problem_key": "identity_outfit",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:formal-01"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P04:formal-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "category": "identity_outfit",
+      "location": "G1、G4–G5",
+      "observation": "朋友纯棕色包，未央粉盖藏蓝侧包清楚不同；未央后视可见的带子落右肩，包贴右侧。",
+      "severity": "blocking",
+      "reader_impact": "没有混拿包，但全篇固定左肩左腰不成立。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P04_v004_batch_rereview.json",
+      "prompt_problem_key": "identity_outfit",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:FOLLOW-01"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P04:formal-FOLLOW-03",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "category": "identity_outfit",
+      "location": "G1、G4–G5",
+      "observation": "朋友纯棕色包，未央粉盖藏蓝侧包清楚不同；未央后视可见的带子落右肩，包贴右侧。",
+      "severity": "blocking",
+      "reader_impact": "没有混拿包，但全篇固定左肩左腰不成立。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P04_v004_batch_rereview.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:FOLLOW-02"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:formal-01": {
+      "result": "still_present",
+      "location": "G1、G4–G5",
+      "observation": "朋友纯棕色包，未央粉盖藏蓝侧包清楚不同；未央后视可见的带子落右肩，包贴右侧。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:FOLLOW-01": {
+      "result": "still_present",
+      "location": "G1、G4–G5",
+      "observation": "朋友纯棕色包，未央粉盖藏蓝侧包清楚不同；未央后视可见的带子落右肩，包贴右侧。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:FOLLOW-02": {
+      "result": "still_present",
+      "location": "G1、G4–G5",
+      "observation": "朋友纯棕色包，未央粉盖藏蓝侧包清楚不同；未央后视可见的带子落右肩，包贴右侧。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P04:formal-01",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P04:formal-FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P04:formal-FOLLOW-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P04:formal-FOLLOW-03"
+  ]
+}

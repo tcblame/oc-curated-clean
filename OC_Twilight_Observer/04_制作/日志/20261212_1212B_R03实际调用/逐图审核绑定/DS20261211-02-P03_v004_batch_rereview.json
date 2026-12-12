@@ -1,0 +1,199 @@
+{
+  "context_id": "/root/r03_soup_formal",
+  "opened_at": "2026-12-12T07:58:41.194Z",
+  "reviewed_at": "2026-12-12T07:59:20.227216+00:00",
+  "tool_returned_at": "2026-12-12T07:58:41.689Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "observation": "未央自己的右手托汤碗、左手拎粉盖包；短发朋友双手举有黄瓜筷子的粉灰盘。两物接近，橙色动线在碗旁，盘左缘出现在碗侧下方，不是可见撞着碗口；没见汤溅出，也没看到留桌蓝灰盘（镜头未摄原桌位置）。"
+    },
+    {
+      "panel": 2,
+      "observation": "未央在过道边放碗，粉盖包装挂外侧椅；朋友把自己的粉灰盘放窗侧。桌上另有蓝灰空盘，两个盘没混。"
+    },
+    {
+      "panel": 3,
+      "observation": "短发朋友坐窗侧握窗扇，窗扇有动作线，面前仍是粉灰盘及黄瓜筷子；蓝灰盘未入此窄格。"
+    },
+    {
+      "panel": 4,
+      "observation": "未央在外侧吹勺中汤，左泡先说『你早说里边能关窗啊。』，短发朋友右泡答『我刚发现。』，伸掌贴近碗，较像示意/正要推，碗正在蓝灰盘后缘。两盘分别可见。"
+    },
+    {
+      "panel": 5,
+      "observation": "未央双手持同色汤碗喝，包留背后；短发朋友夹自家粉灰盘黄瓜，蓝灰盘空置，没有额外托盘。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "双手是否真的按人物自身左右分工？",
+      "location": "G1",
+      "observation": "未央右手由画左右肩至碗下、左手由画右左肩至粉包提带，双物未换手。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "取碗拎包动作清晰。"
+    },
+    {
+      "question": "有没有实际画出托盘边碰碗沿？",
+      "location": "G1",
+      "observation": "粉灰盘最近边角与碗身下段相交叠，离碗上沿有明显高度差；橙色线表达惊一下但不证明撞在碗沿。汤面未见冲到口或洒出。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "错身碰碗沿事件被读成险些碰到或碰在碗身。"
+    },
+    {
+      "question": "盘、碗、包是否随换座正确转移？",
+      "location": "G1–G5",
+      "observation": "粉灰盘随短发朋友移动，蓝灰盘没有被未央端过道、G2后作为原盘明确可见，G3窄构图只拍窗侧；同款碗及包随未央到外侧。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "读者能追踪两盘归属与碗、包落点。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 4,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P03:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R03",
+  "image_id": "DS20261211-02-P03",
+  "image_version": "v004",
+  "image_sha256": "338f26c4429398589d17e1f2327f290844ede23a073d2a14ecaaa647363af4a5",
+  "image_git_blob": "c057a79e23f1c8abd816af514bc140ca5d231b55",
+  "image_bytes": 2388741,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r03_soup_formal; fork_turns=none; original SHA-256 e30b88d38e96559ef8a3ed633d11e4f5c6df8f9a04aa901a5294331ccbf067e1",
+  "review_scope": "full_image",
+  "reviewer": "/root/r03_soup_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P03_v004_batch_rereview.json",
+  "source_report_sha256": "e30b88d38e96559ef8a3ed633d11e4f5c6df8f9a04aa901a5294331ccbf067e1",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P03",
+      "version": "v004",
+      "sha256": "338f26c4429398589d17e1f2327f290844ede23a073d2a14ecaaa647363af4a5",
+      "bytes": 2388741,
+      "git_blob": "c057a79e23f1c8abd816af514bc140ca5d231b55"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "location": "G1",
+      "observation": "粉灰盘左缘与碗身下半段叠在同一区域，不到碗沿；汤面也未明示荡到碗口。",
+      "severity": "blocking",
+      "reader_impact": "换位时盘沿碰碗口的关键动作不清楚。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P03:formal-01",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "anatomy_position"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G4",
+      "observation": "伸掌方向明确，手掌与碗在图上仍有小空隙，推半掌的具体位移并不明示。",
+      "severity": "advisory",
+      "reader_impact": "可理解她在帮忙挪碗，不影响座位、关窗和喝汤收尾。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P03:formal-02",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P03:formal-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "粉灰盘最近边角与碗身下段相交叠，离碗上沿有明显高度差；橙色线表达惊一下但不证明撞在碗沿。汤面未见冲到口或洒出。",
+      "severity": "blocking",
+      "reader_impact": "错身碰碗沿事件被读成险些碰到或碰在碗身。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-02"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P03:formal-FOLLOW-05",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "粉灰盘最近边角与碗身下段相交叠，离碗上沿有明显高度差；橙色线表达惊一下但不证明撞在碗沿。汤面未见冲到口或洒出。",
+      "severity": "blocking",
+      "reader_impact": "错身碰碗沿事件被读成险些碰到或碰在碗身。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-02"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-01": {
+      "result": "resolved",
+      "location": "G1",
+      "observation": "未央右手由画左右肩至碗下、左手由画右左肩至粉包提带，双物未换手。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-02": {
+      "result": "still_present",
+      "location": "G1",
+      "observation": "粉灰盘最近边角与碗身下段相交叠，离碗上沿有明显高度差；橙色线表达惊一下但不证明撞在碗沿。汤面未见冲到口或洒出。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-03": {
+      "result": "resolved",
+      "location": "G1–G5",
+      "observation": "粉灰盘随短发朋友移动，蓝灰盘没有被未央端过道、G2后作为原盘明确可见，G3窄构图只拍窗侧；同款碗及包随未央到外侧。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-01": {
+      "result": "resolved",
+      "location": "G1",
+      "observation": "未央右手由画左右肩至碗下、左手由画右左肩至粉包提带，双物未换手。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-02": {
+      "result": "still_present",
+      "location": "G1",
+      "observation": "粉灰盘最近边角与碗身下段相交叠，离碗上沿有明显高度差；橙色线表达惊一下但不证明撞在碗沿。汤面未见冲到口或洒出。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-03": {
+      "result": "resolved",
+      "location": "G1",
+      "observation": "未央右手由画左右肩至碗下、左手由画右左肩至粉包提带，双物未换手。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P03:formal-01",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P03:formal-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P03:formal-FOLLOW-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P03:formal-FOLLOW-05"
+  ]
+}

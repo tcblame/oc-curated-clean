@@ -1,0 +1,135 @@
+{
+  "context_id": "/root/r03_vase_formal",
+  "opened_at": "2026-12-12T07:58:49.064505997Z",
+  "reviewed_at": "2026-12-12T07:59:39.142068496Z",
+  "tool_returned_at": "2026-12-12T07:58:49.781141753Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1：两人持卡，机具绿勾，靠窗一对座位空着，没表现谁下车；未央背向视角的包在左边。",
+    "G2：未央坐过道边，把有粉盖藏蓝侧的包放前腿并用右手从近右肩提起带子；窗边朋友抱卷口袋。",
+    "G3：未央伸手索袋，说「给我，你衣服浅，蹭泥。」短发朋友迟疑，双手持着同一袋朝她，瓶底未出袋。",
+    "G4：朋友上泡「你可别弄得跟捧供品一样。」未央下泡「供品还占座呢，它不占。」两人各占一座，纸袋由未央抱在膝前。",
+    "G5：只见未央的腿、手和近右方车窗，袋内斜口朝窗，袋与横包紧邻，包位于向窗一侧。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "打趣和回话会不会倒读？",
+      "location": "G4",
+      "observation": "起句是上方归短发朋友的泡，回句是下方归未央的泡。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "包袱有明确起承。"
+    },
+    {
+      "question": "确实由左肩卸包吗？",
+      "location": "G1–G2",
+      "observation": "背对时带在左；坐下正面图，手和肩带在她右肩一侧。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "最关键的卸包动作换侧。"
+    },
+    {
+      "question": "末格是否延续未央外侧、朋友居中隔窗的位置？",
+      "location": "G2、G4–G5",
+      "observation": "双人宽格座次明确；末格露出未央身侧紧邻车窗与窗边椅角，朋友所在区在空间上不再可读，包也从右面与袋并列。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "作为下页转弯支撑的空间关系不够一致。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 4,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R03",
+  "image_id": "DS20261211-03-P02",
+  "image_version": "v004",
+  "image_sha256": "f4449dbe034bc26e0906ff08ab02ab83bd064c6c4b36391df396823a38ca77c0",
+  "image_git_blob": "78fab2044f88b90881e9cc6492d5b7e74c7670b5",
+  "image_bytes": 2397777,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r03_vase_formal; fork_turns=none; original SHA-256 4a9bcc6a75cef02f979a04f97ca5e4e9bd5f6e24fd773b4651f218bcb77a2d9c",
+  "review_scope": "full_image",
+  "reviewer": "/root/r03_vase_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P02_v004_batch_rereview.json",
+  "source_report_sha256": "4a9bcc6a75cef02f979a04f97ca5e4e9bd5f6e24fd773b4651f218bcb77a2d9c",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P02",
+      "version": "v004",
+      "sha256": "f4449dbe034bc26e0906ff08ab02ab83bd064c6c4b36391df396823a38ca77c0",
+      "bytes": 2397777,
+      "git_blob": "78fab2044f88b90881e9cc6492d5b7e74c7670b5"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "location": "G2",
+      "observation": "正坐时右手提右肩一侧的包带，不是由左肩卸下。",
+      "severity": "blocking",
+      "reader_impact": "固定单肩包上车倒换侧。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P02:formal-01",
+      "image_ids": [
+        "DS20261211-03-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P02_v004_batch_rereview.json",
+      "prompt_problem_key": "anatomy_position"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G5",
+      "observation": "末格把未央膝上道具画得贴近侧窗，中间没有朋友所在的窗座空间，与双人格座次冲突。",
+      "severity": "blocking",
+      "reader_impact": "瓶口与歪侧相对窗和未央的关系不能稳定传到转弯。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P02:formal-02",
+      "image_ids": [
+        "DS20261211-03-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P02_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P02:formal-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "起句是上方归短发朋友的泡，回句是下方归未央的泡。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P02:FOLLOW-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "起句是上方归短发朋友的泡，回句是下方归未央的泡。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P02:FOLLOW-02": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "起句是上方归短发朋友的泡，回句是下方归未央的泡。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P02:formal-01",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P02:formal-02"
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "context_id": "/root/r03_soup_formal",
+  "opened_at": "2026-12-12T07:58:37.847Z",
+  "reviewed_at": "2026-12-12T07:59:20.227052+00:00",
+  "tool_returned_at": "2026-12-12T07:58:38.322Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    {
+      "panel": 1,
+      "observation": "画窗边未央缩着一条腿，右手贴蓝灰盘上汤碗，碗旁有动线，白勺在盘内；粉色背带已从其左肩斜落，椅背挂包状态没延续到此格。窗有缝但膝与窗台是否真正碰触看不清。"
+    },
+    {
+      "panel": 2,
+      "observation": "手和碗的大特写，碗在蓝灰盘上，另一方粉灰盘横放筷子和黄瓜。没有任何气泡。"
+    },
+    {
+      "panel": 3,
+      "observation": "未央在左，蓝灰托盘和碗尚在；短发朋友在右。右侧朋友说『风大？』，左侧未央说『还行，汤在锻炼。』；左泡顶端只略低于右泡且高度重叠，自然左到右会先看到答句。"
+    },
+    {
+      "panel": 4,
+      "observation": "朋友在左持筷子，先说『你腿都顶桌沿了，换吧。』；未央在右看她，接『你不是要坐外头？』，两人各有自己的盘。"
+    },
+    {
+      "panel": 5,
+      "observation": "朋友端粉灰盘退向左边过道，说『我腿短，里边正好。』；未央起身，右手伸向仍在蓝灰盘上的碗，左手抓着已背在左肩的包带；蓝灰盘没跟人走。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "风大问答是否无需倒读，且保持指定格？",
+      "location": "G2/G3",
+      "observation": "G2无字；G3按普通左到右是未央先答、朋友后问，只有靠语义倒回来才顺畅。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "开玩笑的问答节奏先果后因，且问句换格。"
+    },
+    {
+      "question": "说换座和反问是否次序正确？",
+      "location": "G4",
+      "observation": "左上短发朋友提换，右边未央反问；尾巴和人物对应。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "换座提议顺读无歧义。"
+    },
+    {
+      "question": "两盘是否各依其主、碗和包是否确实要取？",
+      "location": "G1/G5",
+      "observation": "朋友端走粉灰盘，未央蓝灰盘仍在桌上；汤碗待取，包却从页初已穿戴且末格仍抓着肩带。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "盘的归属清楚，包从窗侧椅取下的过程与前页状态不接。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 4,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R03",
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v004",
+  "image_sha256": "03659e80daf602422f6ce693ed6e04c5b27b8f67166415ff006c5cb6be615f00",
+  "image_git_blob": "07d145e865123afe074503e82e563638acd6a07e",
+  "image_bytes": 2199545,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r03_soup_formal; fork_turns=none; original SHA-256 48cf8242585688df7fc9f6dc975f43681a2cf44dd748629025a1c90baf25a604",
+  "review_scope": "full_image",
+  "reviewer": "/root/r03_soup_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_batch_rereview.json",
+  "source_report_sha256": "48cf8242585688df7fc9f6dc975f43681a2cf44dd748629025a1c90baf25a604",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v004",
+      "sha256": "03659e80daf602422f6ce693ed6e04c5b27b8f67166415ff006c5cb6be615f00",
+      "bytes": 2199545,
+      "git_blob": "07d145e865123afe074503e82e563638acd6a07e"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "location": "G2/G3",
+      "observation": "『风大？』从 G2 挪入 G3 右边，与 G3 左边答句高度重叠；字和说话人没错，视觉次序相反。",
+      "severity": "blocking",
+      "reader_impact": "先读俏皮回答再读提问。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-01",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_batch_rereview.json",
+      "prompt_problem_key": "balloons_reading"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "P01 G5→P02 G1/G5",
+      "observation": "前页包已挂窗侧椅背；本页从 G1 就见未央左肩带，G5仍背着包而非刚准备从椅背取。",
+      "severity": "blocking",
+      "reader_impact": "包由椅背到身上的可追踪状态提前。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "G1/G5",
+      "observation": "朋友端走粉灰盘，未央蓝灰盘仍在桌上；汤碗待取，包却从页初已穿戴且末格仍抓着肩带。",
+      "severity": "blocking",
+      "reader_impact": "盘的归属清楚，包从窗侧椅取下的过程与前页状态不接。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-02"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-04",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "G1/G5",
+      "observation": "朋友端走粉灰盘，未央蓝灰盘仍在桌上；汤碗待取，包却从页初已穿戴且末格仍抓着肩带。",
+      "severity": "blocking",
+      "reader_impact": "盘的归属清楚，包从窗侧椅取下的过程与前页状态不接。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-02"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-06",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "G1/G5",
+      "observation": "朋友端走粉灰盘，未央蓝灰盘仍在桌上；汤碗待取，包却从页初已穿戴且末格仍抓着肩带。",
+      "severity": "blocking",
+      "reader_impact": "盘的归属清楚，包从窗侧椅取下的过程与前页状态不接。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_batch_rereview.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-04"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "左上短发朋友提换，右边未央反问；尾巴和人物对应。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-02": {
+      "result": "still_present",
+      "location": "G1/G5",
+      "observation": "朋友端走粉灰盘，未央蓝灰盘仍在桌上；汤碗待取，包却从页初已穿戴且末格仍抓着肩带。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "左上短发朋友提换，右边未央反问；尾巴和人物对应。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-02": {
+      "result": "still_present",
+      "location": "G1/G5",
+      "observation": "朋友端走粉灰盘，未央蓝灰盘仍在桌上；汤碗待取，包却从页初已穿戴且末格仍抓着肩带。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-03": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "左上短发朋友提换，右边未央反问；尾巴和人物对应。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-04": {
+      "result": "still_present",
+      "location": "G1/G5",
+      "observation": "朋友端走粉灰盘，未央蓝灰盘仍在桌上；汤碗待取，包却从页初已穿戴且末格仍抓着肩带。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-01",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-04",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-06"
+  ]
+}

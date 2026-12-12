@@ -1,0 +1,209 @@
+{
+  "context_id": "/root/r03_vase_formal",
+  "opened_at": "2026-12-12T07:58:54.117439822Z",
+  "reviewed_at": "2026-12-12T07:59:39.574449641Z",
+  "tool_returned_at": "2026-12-12T07:58:54.864527630Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1：窗外弯路，朋友仍靠窗、碰未央肩，说「你发现没，它这歪法，还挺会找地方赖着。」未央右手抓袋口，歪瓶仍在纸袋内，横放粉盖包在袋前；看不出哪一瞬瓶或袋的歪侧被包边截住。",
+    "G2：未央抬眼惊讶、手仍抓袋口，说「啊」。",
+    "G3：短发朋友低头指向瓶意，说「我说它。」",
+    "G4：未央笑着继续右手抓袋，说「行，赖着吧，反正到站还你。」两人座位不变，包仍横在袋前。",
+    "G5：窗外站棚和远景模糊人影。未央先挎回包，右后侧可见包带、肩、抓袋的同侧手，袋仍在自己膝前。",
+    "G6：未央把同一卷口袋交短发朋友，朋友接住，仍只见瓶口；包留在未央近身右侧。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "先挎包再交还纸袋吗，是否右手看住袋口？",
+      "location": "G1–G2、G5–G6",
+      "observation": "先右手稳住，G5 纸袋仍是未央的，G6 才交回。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "花瓶归属转换顺畅。"
+    },
+    {
+      "question": "是否真实看见包挡住歪瓶？",
+      "location": "G1",
+      "observation": "看见弯路、歪瓶和前方横包；瓶侧落点被袋壁挡住，画面主动作仍是手抓防倒，没有清楚的向包边倚靠。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者能懂它歪，却难看明白包为什么接住它。"
+    },
+    {
+      "question": "包挎回的是哪肩哪腰？",
+      "location": "G5–G6",
+      "observation": "右后近侧视图，肩带落在可见的右肩并连向同侧腰，右臂伸去稳袋/递袋。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "与包回左肩左腰的固定设定不符。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 4,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P03:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R03",
+  "image_id": "DS20261211-03-P03",
+  "image_version": "v004",
+  "image_sha256": "625615178e4c3849909c3ae722cfa9987168fc9d9586aa0cb2d709a45a8839f6",
+  "image_git_blob": "ec9dc1836056ee80c061ed1e588c753cc17952be",
+  "image_bytes": 2443820,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r03_vase_formal; fork_turns=none; original SHA-256 7d67d0a916f16513c5b4fe1ed06a003b975fd614ab546045d9642d1881ef43f6",
+  "review_scope": "full_image",
+  "reviewer": "/root/r03_vase_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P03_v004_batch_rereview.json",
+  "source_report_sha256": "7d67d0a916f16513c5b4fe1ed06a003b975fd614ab546045d9642d1881ef43f6",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P03",
+      "version": "v004",
+      "sha256": "625615178e4c3849909c3ae722cfa9987168fc9d9586aa0cb2d709a45a8839f6",
+      "bytes": 2443820,
+      "git_blob": "ec9dc1836056ee80c061ed1e588c753cc17952be"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "包从画面前方遮/贴纸袋，瓶偏在袋内右侧，未能清读因转弯侧滑被包边接住。",
+      "severity": "blocking",
+      "reader_impact": "关键笑点缺少直观物理因果。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-01",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "category": "anatomy_position",
+      "location": "G5–G6",
+      "observation": "固定包回到未央右肩右腰。",
+      "severity": "blocking",
+      "reader_impact": "归包的动作顺序对，固定方向不对。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-02",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "anatomy_position"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-01",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "看见弯路、歪瓶和前方横包；瓶侧落点被袋壁挡住，画面主动作仍是手抓防倒，没有清楚的向包边倚靠。",
+      "severity": "blocking",
+      "reader_impact": "读者能懂它歪，却难看明白包为什么接住它。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P03:formal-01"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "category": "identity_outfit",
+      "location": "G5–G6",
+      "observation": "右后近侧视图，肩带落在可见的右肩并连向同侧腰，右臂伸去稳袋/递袋。",
+      "severity": "blocking",
+      "reader_impact": "与包回左肩左腰的固定设定不符。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "identity_outfit",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P03:formal-02"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-03",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "category": "identity_outfit",
+      "location": "G5–G6",
+      "observation": "右后近侧视图，肩带落在可见的右肩并连向同侧腰，右臂伸去稳袋/递袋。",
+      "severity": "blocking",
+      "reader_impact": "与包回左肩左腰的固定设定不符。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "identity_outfit",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P03:FOLLOW-01"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-04",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "category": "identity_outfit",
+      "location": "G5–G6",
+      "observation": "右后近侧视图，肩带落在可见的右肩并连向同侧腰，右臂伸去稳袋/递袋。",
+      "severity": "blocking",
+      "reader_impact": "与包回左肩左腰的固定设定不符。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P03_v004_batch_rereview.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P03:FOLLOW-02"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P03:formal-01": {
+      "result": "still_present",
+      "location": "G1",
+      "observation": "看见弯路、歪瓶和前方横包；瓶侧落点被袋壁挡住，画面主动作仍是手抓防倒，没有清楚的向包边倚靠。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P03:formal-02": {
+      "result": "still_present",
+      "location": "G5–G6",
+      "observation": "右后近侧视图，肩带落在可见的右肩并连向同侧腰，右臂伸去稳袋/递袋。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P03:FOLLOW-01": {
+      "result": "still_present",
+      "location": "G5–G6",
+      "observation": "右后近侧视图，肩带落在可见的右肩并连向同侧腰，右臂伸去稳袋/递袋。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P03:FOLLOW-02": {
+      "result": "still_present",
+      "location": "G5–G6",
+      "observation": "右后近侧视图，肩带落在可见的右肩并连向同侧腰，右臂伸去稳袋/递袋。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-01",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-03",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-04"
+  ]
+}

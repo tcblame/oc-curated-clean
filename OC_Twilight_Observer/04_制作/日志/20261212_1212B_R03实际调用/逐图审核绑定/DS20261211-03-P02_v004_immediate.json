@@ -1,0 +1,120 @@
+{
+  "context_id": "/root/r03_vase_immediate",
+  "opened_at": "2026-12-12T07:57:22.883Z",
+  "reviewed_at": "2026-12-12T07:58:09.429Z",
+  "tool_returned_at": "2026-12-12T07:57:23.411Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1 后视未央左肩挎粉蓝包，两个女生手上各有卡，读卡机亮勾；右侧双座已空、无下车者；短发友人轮廓及手上没看到纸袋。",
+    "G2 未央外座，正面右手在自身右肩一侧提带，粉蓝包横在腿上；短发友人窗边抱卷口袋。",
+    "G3 未央伸手，友人双手朝她送袋，瓶底不出袋；未央说「给我，你衣服浅，蹭泥。」",
+    "G4 纸袋到了未央膝前，两人仍各占一座；上泡短发友人「你可别弄得跟捧供品一样。」、下泡未央「供品还占座呢，它不占。」",
+    "G5 袋膝前，瓶口斜朝窗口方向；粉蓝包横在旁并贴袋及上方颈肩一带，瓶底还在袋里。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否从同一左肩卸包？",
+      "location": "G1/G2",
+      "observation": "G1后视能读成左肩；G2转为正面，带从画面左边也即未央自己的右肩一侧抽下。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "硬指定左肩，动作前后变侧。"
+    },
+    {
+      "question": "短发友人是否带同一纸袋一起上车？",
+      "location": "G1/G2",
+      "observation": "G1友人持卡，腰背到格边没有看到卷袋；下一格袋在膝上。画外携带未能排除。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "章节过场稍跳，G2起仍清楚同一袋。"
+    },
+    {
+      "question": "两泡是否先抛梗后接梗？",
+      "location": "G4",
+      "observation": "抛梗上、回应下，两泡尾分别指不同角色。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "正常读序成立。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 4,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R03",
+  "image_id": "DS20261211-03-P02",
+  "image_version": "v004",
+  "image_sha256": "f4449dbe034bc26e0906ff08ab02ab83bd064c6c4b36391df396823a38ca77c0",
+  "image_git_blob": "78fab2044f88b90881e9cc6492d5b7e74c7670b5",
+  "image_bytes": 2397777,
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r03_vase_immediate; fork_turns=none; original SHA-256 4516e54228c39b0af3c41e30dac83ef79eaa6d86505803bd74b70819a81c08ce",
+  "review_scope": "full_image",
+  "reviewer": "/root/r03_vase_immediate",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P02_v004_immediate.json",
+  "source_report_sha256": "4516e54228c39b0af3c41e30dac83ef79eaa6d86505803bd74b70819a81c08ce",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P02",
+      "version": "v004",
+      "sha256": "f4449dbe034bc26e0906ff08ab02ab83bd064c6c4b36391df396823a38ca77c0",
+      "bytes": 2397777,
+      "git_blob": "78fab2044f88b90881e9cc6492d5b7e74c7670b5"
+    },
+    "target_opens": 1
+  },
+  "release_eligible": false,
+  "issues": [
+    {
+      "location": "G1/G2",
+      "observation": "G1后视能读成左肩；G2转为正面，带从画面左边也即未央自己的右肩一侧抽下。",
+      "severity": "blocking",
+      "reader_impact": "硬指定左肩，动作前后变侧。",
+      "category": "anatomy_position",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P02:immediate-01",
+      "image_ids": [
+        "DS20261211-03-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P02_v004_immediate.json",
+      "prompt_problem_key": "anatomy_position"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P02:formal-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "抛梗上、回应下，两泡尾分别指不同角色。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P02:FOLLOW-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "抛梗上、回应下，两泡尾分别指不同角色。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P02:FOLLOW-02": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "抛梗上、回应下，两泡尾分别指不同角色。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P02:immediate-01"
+  ]
+}

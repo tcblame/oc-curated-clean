@@ -1,0 +1,202 @@
+{
+  "context_id": "/root/r03_soup_immediate",
+  "opened_at": "2026-12-12T07:57:15.591730029Z",
+  "reviewed_at": "2026-12-12T07:57:59.081088+00:00",
+  "tool_returned_at": "2026-12-12T07:57:16.603617796Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1 同窗台、窗扇开缝；未央膝盖高抬贴窗墙附近，右手触白汤碗，在蓝灰盘中推，碗边有动线。镜头看不到足够的椅腿来量半截；粉色带已在未央左肩。",
+    "G2 桌面特写：奶黄袖手推白碗；蓝灰盘和粉盘分明，粉盘有黄瓜、筷子，白匙在蓝灰盘。整格无对白，友人仅局部入镜。",
+    "G3 未央左边轻笑、短发朋友右边询问，白汤碗在前景；右上“风大？”归短发朋友、左泡“还行，汤在锻炼。”归未央。左泡的主要读区在前，普通左到右先读到回答。",
+    "G4 短发朋友左边在粉盘拿筷子，向未央提议“你腿都顶桌沿了，换吧。”；未央右边对视反问“你不是要坐外头？”。两泡左到右自然，蓝灰盘白碗在未央一边。",
+    "G5 短发朋友说“我腿短，里边正好。”并持粉盘向左退过道。未央起身、右手将碰白碗，蓝灰盘和碗仍留桌，粉蓝包已挂回左肩而非尚待去取。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "“风大？”是否先读到？",
+      "location": "G2-G3",
+      "observation": "G2无泡；G3问句在右，两个泡高度相近，回答在左且比问题醒目，按指定读序先答后问。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "笑点因果需依靠语义倒回重读。"
+    },
+    {
+      "question": "换位时有无把未央盘一起端走？",
+      "location": "G4-G5",
+      "observation": "短发朋友端粉盘退左；白碗、匙和蓝灰盘仍留桌，未央还未端走白碗。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "读者能区分二人的盘和谁先让路。"
+    },
+    {
+      "question": "粉蓝包是否按窗椅→起身取？",
+      "location": "P01终格→本页G1、G4-G5",
+      "observation": "前页末格挂窗椅；本页未起身的G1、G4已经有左肩背带，G5是肩背非刚从椅取。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "换位道具提早离椅，跟下一页手提动作无直接承接。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 4,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R03",
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v004",
+  "image_sha256": "03659e80daf602422f6ce693ed6e04c5b27b8f67166415ff006c5cb6be615f00",
+  "image_git_blob": "07d145e865123afe074503e82e563638acd6a07e",
+  "image_bytes": 2199545,
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r03_soup_immediate; fork_turns=none; original SHA-256 3ba8c8c93ca5d93db1369252e7aec16a156d45f11155898f686ffe040d5037bf",
+  "review_scope": "full_image",
+  "reviewer": "/root/r03_soup_immediate",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_immediate.json",
+  "source_report_sha256": "3ba8c8c93ca5d93db1369252e7aec16a156d45f11155898f686ffe040d5037bf",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v004",
+      "sha256": "03659e80daf602422f6ce693ed6e04c5b27b8f67166415ff006c5cb6be615f00",
+      "git_blob": "07d145e865123afe074503e82e563638acd6a07e",
+      "bytes": 2199545
+    },
+    "target_opens": 1
+  },
+  "release_eligible": false,
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "location": "G2-G3",
+      "observation": "问答合在G3且问右答左，违背明确读序。",
+      "severity": "blocking",
+      "reader_impact": "俏皮话先于问题，必须重读。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-01",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_immediate.json",
+      "prompt_problem_key": "balloons_reading"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "P01 G5→P02 G1/G4/G5",
+      "observation": "粉蓝包本来在窗椅背，本页坐着就已有斜向左肩带，末格还在肩，未画按序起身取包。",
+      "severity": "blocking",
+      "reader_impact": "包的转移时间与明确连续性不符。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "P01终格→本页G1、G4-G5",
+      "observation": "前页末格挂窗椅；本页未起身的G1、G4已经有左肩背带，G5是肩背非刚从椅取。",
+      "severity": "blocking",
+      "reader_impact": "换位道具提早离椅，跟下一页手提动作无直接承接。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_immediate.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-02"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-FOLLOW-04",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "P01终格→本页G1、G4-G5",
+      "observation": "前页末格挂窗椅；本页未起身的G1、G4已经有左肩背带，G5是肩背非刚从椅取。",
+      "severity": "blocking",
+      "reader_impact": "换位道具提早离椅，跟下一页手提动作无直接承接。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_immediate.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-02"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-FOLLOW-06",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "P01终格→本页G1、G4-G5",
+      "observation": "前页末格挂窗椅；本页未起身的G1、G4已经有左肩背带，G5是肩背非刚从椅取。",
+      "severity": "blocking",
+      "reader_impact": "换位道具提早离椅，跟下一页手提动作无直接承接。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_immediate.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-04"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "G5 短发朋友说“我腿短，里边正好。”并持粉盘向左退过道。未央起身、右手将碰白碗，蓝灰盘和碗仍留桌，粉蓝包已挂回左肩而非尚待去取。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-02": {
+      "result": "still_present",
+      "location": "P01终格→本页G1、G4-G5",
+      "observation": "前页末格挂窗椅；本页未起身的G1、G4已经有左肩背带，G5是肩背非刚从椅取。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "G5 短发朋友说“我腿短，里边正好。”并持粉盘向左退过道。未央起身、右手将碰白碗，蓝灰盘和碗仍留桌，粉蓝包已挂回左肩而非尚待去取。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-02": {
+      "result": "still_present",
+      "location": "P01终格→本页G1、G4-G5",
+      "observation": "前页末格挂窗椅；本页未起身的G1、G4已经有左肩背带，G5是肩背非刚从椅取。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-03": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "G5 短发朋友说“我腿短，里边正好。”并持粉盘向左退过道。未央起身、右手将碰白碗，蓝灰盘和碗仍留桌，粉蓝包已挂回左肩而非尚待去取。"
+    },
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-04": {
+      "result": "still_present",
+      "location": "P01终格→本页G1、G4-G5",
+      "observation": "前页末格挂窗椅；本页未起身的G1、G4已经有左肩背带，G5是肩背非刚从椅取。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-01",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-FOLLOW-02",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-FOLLOW-04",
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:immediate-FOLLOW-06"
+  ]
+}
