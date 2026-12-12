@@ -1417,7 +1417,34 @@ def deferred_publication_gate(data, order, wave, images, root, *, history=None):
     return errors
 
 
-def work_order_registry(workflow, images, root, *, staged=False):
+def independent_order_matches(order, handoff, stories, images):
+    """一次性提前交接只覆盖原三篇的基础页和新增参考，不扩大活动批或 4K 范围。"""
+    cycle = "WEIYANG-20261211"
+    source = "OC_Twilight_Observer/04_制作/每日故事任务/2026-12-11.json"
+    expected = {f"DS20261211-{index:02d}": count for index, count in enumerate((3, 3, 4), 1)}
+    if (order.get("work_order_id") != cycle or order.get("cycle_id") != cycle
+            or order.get("source_record") != source or order.get("parent_round_id") is not None
+            or handoff.get("one_time_user_approved_early_handoff") is not True or handoff.get("cycle_id") != cycle
+            or sorted(s["story_id"] for s in handoff["stories"]) != sorted(expected)):
+        return False
+    scope = set()
+    for sid, count in expected.items():
+        story = stories[sid]
+        pages = [f"{sid}-P{n:02d}" for n in range(1, count + 1)]
+        refs = story["reference_image_ids"]
+        if (story.get("cycle_id") != cycle or story.get("handoff_ready") is not True
+                or story.get("handoff_source") != source or story.get("base_image_ids") != pages
+                or not isinstance(refs, list) or not refs or len(set(refs)) != len(refs)):
+            return False
+        for iid in [*pages, *refs]:
+            if (iid in scope or images[iid].get("story_id") != sid
+                    or images[iid].get("kind") != ("comic" if iid in pages else "reference")):
+                return False
+            scope.add(iid)
+    return set(order["image_ids"]) == scope and len(scope) == 20
+
+
+def work_order_registry(workflow, images, root, *, staged=False, stories=()):
     """工单范围由任务单逐页核实，主轮和各工单各自维护原有轮次。"""
     orders = workflow.get("incremental_work_orders", [])
     if not isinstance(orders, list):
@@ -1439,13 +1466,18 @@ def work_order_registry(workflow, images, root, *, staged=False):
             errors.append(f"{oid}: 工单成员缺失或重复")
             continue
         scope = set(ids)
-        if (order.get("cycle_id") != workflow.get("cycle_id") or scope - images.keys()
-                or scope - set(workflow.get("planned_image_ids", [])) or scope & assigned):
+        independent = order.get("independent_initial") is True
+        planned = set(workflow.get("planned_image_ids", []))
+        if independent:
+            if order.get("cycle_id") == workflow.get("cycle_id") or scope - images.keys() or scope & (planned | assigned):
+                errors.append(f"{oid}: 独立交接图位不得与活动计划或其他工单重叠")
+        elif (order.get("cycle_id") != workflow.get("cycle_id") or scope - images.keys()
+                or scope - planned or scope & assigned):
             errors.append(f"{oid}: 工单图位须在原活动计划内且只归属一份增量工单")
         assigned.update(scope)
         parent_id = order.get("parent_round_id")
         parent = parent_rounds.get(parent_id) if isinstance(parent_id, str) else None
-        if not parent:
+        if not parent and not independent:
             errors.append(f"{oid}: 找不到工单绑定的原轮次")
         # 更早的未封账快照可能已由正式 recovery 接管，仍保留历史成员。
         current = workflow.get("rounds", [])[-1:]
@@ -1455,6 +1487,8 @@ def work_order_registry(workflow, images, root, *, staged=False):
                 errors.append(f"{oid}: 工单与原轮冻结成员或阻塞图位重叠")
         for i in sorted(scope.intersection(images)):
             batch = images[i].get("review_batch") or {}
+            if independent and not batch and not images[i].get("dot_reviews") and not images[i].get("dot_repairs"):
+                continue
             used = batch.get("prior_actual_generation_rounds_in_same_presentation")
             if (batch.get("work_order_id") != oid or not batch.get("batch_id") or batch.get("budget_id") != i
                     or not batch.get("presentation_id") or batch.get("policy_version") != READER_IMPACT_POLICY
@@ -1474,10 +1508,12 @@ def work_order_registry(workflow, images, root, *, staged=False):
             try:
                 raw = (root / path).read_bytes()
                 doc = json.loads(raw)
-                jobs = doc["jobs"]
-                if (doc.get("work_order_id") != oid or doc.get("cycle_id", order["cycle_id"]) != order["cycle_id"]
-                        or not isinstance(jobs, list)
-                        or sorted(job["image_id"] for job in jobs) != sorted(ids)):
+                if independent:
+                    if not independent_order_matches(order, doc, {s["story_id"]: s for s in stories}, images):
+                        errors.append(f"{oid}: 独立工单与获准提前交接的三篇、十页及各篇新参考不符")
+                elif (doc.get("work_order_id") != oid or doc.get("cycle_id", order["cycle_id"]) != order["cycle_id"]
+                        or not isinstance(doc.get("jobs"), list)
+                        or sorted(job["image_id"] for job in doc["jobs"]) != sorted(ids)):
                     errors.append(f"{oid}: 任务单与登记的工单 ID 或逐图范围不一致")
                 if staged:
                     proof = subprocess.run(["git", "show", f":{path.as_posix()}"], cwd=root, capture_output=True)
@@ -1555,7 +1591,7 @@ def work_order_registry(workflow, images, root, *, staged=False):
                 prior_members[i] = member
                 previous_waves[i] = wave
                 previous_batches[i] = batch
-            if index == 0 and scope - members.keys() - blocked.keys():
+            if index == 0 and not independent and scope - members.keys() - blocked.keys():
                 errors.append(f"{oid}: 工单首轮遗漏图位")
         for i, prior in previous_batches.items():
             image = images.get(i, {})
@@ -1610,12 +1646,63 @@ def abandoned_work_order_presentation(image):
     return batch.get("status") == "abandoned" or batch.get("presentation_status") == "abandoned"
 
 
+def initial_output_times(root, ids, images, stories):
+    """只从真实终态取得首稿完成时间。逐次提示词、原图和提交仍走已有留档门禁。"""
+    @lru_cache(maxsize=None)
+    def calls(path):
+        if not repo_path(path) or not (root / path).resolve().is_relative_to(root.resolve()):
+            raise ValueError("首稿账本路径无效")
+        return [row for _, row in rows_from((root / path).read_bytes(), path)]
+
+    completed, pending, errors = {}, [], []
+    for iid in sorted(ids):
+        image = images[iid]
+        batch = image.get("review_batch") or {}
+        identity = batch.get("start_image_version"), batch.get("start_image_sha256")
+        if not batch:
+            pending.append(iid)
+            continue
+        current = image.get("version"), (image.get("identity") or {}).get("sha256")
+        repaired = any(f.get("batch_id") == batch.get("batch_id") and f.get("round") == 1
+                       and f.get("action") == "repaired" and f.get("target") == "image"
+                       and (f.get("input_version"), f.get("input_sha256")) == identity
+                       and (f.get("output_version"), f.get("output_sha256")) == current
+                       for f in image.get("dot_repairs", []))
+        if not all(identity) or (identity != current and not repaired):
+            errors.append(f"{iid}: 首审输入与登记的实际原图身份不符")
+            continue
+        purpose = "reference" if image["kind"] == "reference" else "draft"
+        try:
+            events = calls(stories[image["story_id"]]["native_request_fact_source"])
+            matches = [r for r in events if r.get("target_id") == iid and r.get("budget_id") == iid
+                       and r.get("state") == "completed" and (r.get("image_version"), r.get("sha256")) == identity]
+            if len(matches) != 1:
+                raise ValueError("没有唯一的实际首稿终态")
+            end = matches[0]
+            starts = [r for r in events if r.get("state") == "started" and r.get("prompt_use") == purpose
+                      and all(r.get(k) == end[k] for k in ("target_id", "budget_id", "attempt", "started_at", "image_version"))]
+            start_time, end_time = review_time(end.get("started_at")), review_time(end.get("completed_at"))
+            if (len(starts) != 1 or not start_time or not end_time or end_time < start_time
+                    or not end.get("tool_receipt") or not re.fullmatch("[0-9a-f]{64}", str(identity[1]))):
+                raise ValueError("首稿缺少真实启动、完成时间或工具回执")
+            completed[iid] = end_time
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            errors.append(f"{iid}: 无法核对首稿账本 {exc}")
+    return completed, pending, errors
+
+
 def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_order=None, history=None):
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     images = {i["image_id"]: i for i in data["images"]}
-    published_pixels, published_batches = published_versions(images, root)
-    errors, planned, due = batch_scope(data, workflow, images, published_batches)
-    orders, order_errors = work_order_registry(workflow, images, root)
+    orders, order_errors = work_order_registry(workflow, images, root, stories=data["stories"])
+    independent = orders.get(work_order, {}).get("independent_initial") is True
+    if independent and not order_errors:
+        scope = set(orders[work_order]["image_ids"])
+        published_pixels, published_batches = published_versions({i: image for i, image in images.items() if i in scope}, root)
+        errors, planned, due = [], set(), set()
+    else:
+        published_pixels, published_batches = published_versions(images, root)
+        errors, planned, due = batch_scope(data, workflow, images, published_batches)
     if order_errors:
         return errors + order_errors, {"due_image_ids": [], "repair_image_ids": [], "recheck_image_ids": [], "submit_image_ids": []}
     owned = {i for order in orders.values() for i in order["image_ids"]}
@@ -1632,7 +1719,38 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         rounds = []
         due = set()
         order_errors.append("找不到指定增量工单")
-    result = {"due_image_ids": sorted(due), "repair_image_ids": [], "recheck_image_ids": [], "submit_image_ids": []}
+    result = {"repair_image_ids": [], "recheck_image_ids": [], "submit_image_ids": []}
+    if independent:
+        # 不借旧活动批的计划或闭环状态。参考图整批审核入库后，再对十个基础页开首轮。
+        released = {i for i in planned & published_batches if images[i].get("release_eligible") is True
+                    and (images[i].get("review_batch") or {}).get("status") == "completed"}
+        refs = {i for i in planned if images[i]["kind"] == "reference"}
+        current = rounds[-1] if rounds else {}
+        replay = step == "submit" and current.get("closed_at")
+        reference_phase = bool(refs - released or (replay and refs.intersection(current.get("members", {}))))
+        planned = refs if reference_phase else planned - refs
+        result["initial_phase"] = "reference" if reference_phase else "draft"
+        prior_waves = rounds if step == "plan" and current.get("closed_at") else rounds[:-1]
+        first_wave = not any(planned.intersection(w["members"]) for w in prior_waves)
+        due = {i for i in planned - released if not abandoned_work_order_presentation(images[i])}
+        if first_wave and due:
+            times, pending, problems = initial_output_times(
+                root, planned, images, {s["story_id"]: s for s in data["stories"]})
+            errors.extend(problems)
+            if pending:
+                result["pending_initial_image_ids"] = pending
+                due = set()
+                if step != "plan" or (current and not current.get("closed_at")):
+                    errors.append("本轮首稿尚未全部出齐，不得提前审图")
+            elif step != "plan" or (current and not current.get("closed_at")):
+                opened = review_time(current.get("opened_at"))
+                if not opened or any(t > opened for t in times.values()):
+                    errors.append("独立工单须在本批最后一张原图完成后开首审")
+                if set(current.get("members", {})) != planned or current.get("blocked"):
+                    errors.append("独立工单首审须完整冻结本批全部图位")
+        if current and not current.get("closed_at") and set(current["members"]) - planned:
+            errors.append("独立工单不得跨参考图和正页混开轮次")
+    result["due_image_ids"] = sorted(due)
     if work_order is not None:
         result["work_order_id"] = work_order
     if order_errors:
@@ -1666,7 +1784,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
                 else:
                     suggested[iid] = proposed_member(image, old, not rounds, stages)
             result["suggested_members"] = suggested
-            if work_order and not rounds and any(not m or m["round"] != 1 or "carry_review_evidence" in m
+            if work_order and (not rounds or (independent and first_wave)) and any(not m or m["round"] != 1 or "carry_review_evidence" in m
                     for m in result["suggested_members"].values()):
                 errors.append("工单首轮必须从实际新审开始，不能借用已有批次的审核")
         return errors, result
@@ -2033,10 +2151,14 @@ def staged_working_originals(data, root, paths, orders):
             evidence = candidate.get("evidence")
             try:
                 receipt = json.loads(staged_bytes(evidence))
-                event, repair = receipt["tool_return"], receipt["repair_record"]
+                event, repair = receipt["tool_return"], receipt.get("repair_record", {})
                 if not isinstance(event, dict) or not isinstance(repair, dict):
                     raise ValueError("工具终态或返修记录无效")
-                if (repair not in image.get("dot_repairs", []) or repair.get("image_id") != iid
+                initial = order.get("independent_initial") is True and not repair
+                if initial:
+                    if (version, candidate.get("sha256")) != (batch.get("start_image_version"), batch.get("start_image_sha256")):
+                        raise ValueError("首稿工作原件未绑定本图位的初次审修输入")
+                elif (repair not in image.get("dot_repairs", []) or repair.get("image_id") != iid
                         or (repair.get("action"), repair.get("target")) != ("repaired", "image")
                         or repair.get("batch_id") != batch.get("batch_id") or repair.get("tool_receipt") != evidence
                         or (repair.get("output_version"), repair.get("output_sha256")) != (version, candidate.get("sha256"))):
@@ -2048,13 +2170,21 @@ def staged_working_originals(data, root, paths, orders):
                         or type(event.get("attempt")) is not int or event["attempt"] < 1
                         or event.get("state") != "completed" or event.get("has_image") is not True
                         or event.get("target_id") != iid or event.get("budget_id") != iid
-                        or event.get("image_version") != version or event.get("review_batch_id") != batch.get("batch_id")
+                        or event.get("image_version") != version
+                        or event.get("review_batch_id", batch.get("batch_id") if initial else None) != batch.get("batch_id")
                         or any(event.get(k) != candidate.get(k) for k in identity)):
                     raise ValueError("工具完成回执与候选身份不一致")
                 ledger = staged_bytes(story["native_request_fact_source"])
-                rows = (json.loads(line) for line in ledger.splitlines() if line.strip())
-                binding = (*identity, "target_id", "budget_id", "attempt", "image_version",
-                           "review_batch_id", "started_at", "completed_at", "tool")
+                rows = [json.loads(line) for line in ledger.splitlines() if line.strip()]
+                binding = (*identity, "target_id", "budget_id", "attempt", "image_version", "started_at", "completed_at", "tool")
+                if initial:
+                    purpose = "reference" if image["kind"] == "reference" else "draft"
+                    if not any(r.get("state") == "started" and r.get("prompt_use") == purpose and
+                               all(r.get(k) == event[k] for k in ("target_id", "budget_id", "attempt", "image_version",
+                                                                 "started_at", "tool")) for r in rows):
+                        raise ValueError("暂存工作原件缺少对应首稿启动凭据")
+                else:
+                    binding += ("review_batch_id",)
                 if not any(r.get("state") == "completed" and r.get("tool_receipt") == evidence
                            and all(r.get(k) == event[k] for k in binding) for r in rows):
                     raise ValueError("未找到对应真实工具终态的暂存调用账本")
@@ -2125,7 +2255,7 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
     old = {}
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     images = {i["image_id"]: i for i in data["images"]}
-    orders, registry_errors = work_order_registry(workflow, images, root, staged=True)
+    orders, registry_errors = work_order_registry(workflow, images, root, staged=True, stories=data["stories"])
     if registry_errors:
         return registry_errors
     # 指向正式图位的路径始终进入完整提交门禁，不能由工作归档代替。
@@ -2167,6 +2297,9 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
     active_cycle = data.get("daily_production_policy", {}).get("active_cycle_id")
     active_stories = {s["story_id"] for s in data["stories"] if active_cycle and s.get("cycle_id") == active_cycle}
     planned = set(workflow.get("planned_image_ids", []))
+    for order in orders.values():
+        if order.get("independent_initial") is True:
+            planned.update(order["image_ids"])
     batch_images = {registered[p]["image_id"] for p in image_paths if p in registered
                     and (registered[p]["image_id"] in planned or registered[p].get("story_id") in active_stories)}
     owners = {i: oid for oid, order in orders.items() for i in order["image_ids"]}
@@ -2176,11 +2309,11 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
     for oid, lane in [(None, workflow), *orders.items()]:
         old_lane = old_workflow if oid is None else old_orders.get(oid, {})
         previous_rounds, rounds = old_lane.get("rounds", []), lane.get("rounds", [])
-        if oid and not old_lane and old_workflow and (
+        if oid and not old_lane and old_workflow and lane.get("independent_initial") is not True and (
                 not old_workflow.get("rounds") or old_workflow["rounds"][-1].get("round_id") != lane["parent_round_id"]):
             errors.append(f"{oid}: 新工单须绑定已提交的当前父轮次")
         if oid and old_lane and any(old_lane.get(k) != lane.get(k) for k in (
-                "work_order_id", "cycle_id", "parent_round_id", "source_record", "image_ids")):
+                "work_order_id", "cycle_id", "parent_round_id", "source_record", "image_ids", "independent_initial")):
             errors.append(f"{oid}: 已冻结的工单范围或来源被改写")
         if len(rounds) < len(previous_rounds) or ("rounds" in old_lane and "rounds" not in lane):
             errors.append("整批轮次或历史记录被移除")
@@ -2196,7 +2329,8 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
             for i in lane["image_ids"]:
                 old_image, image = old_images.get(i, {}), images[i]
                 before, after = old_image.get("review_batch") or {}, image.get("review_batch") or {}
-                if any(before.get(k) != after.get(k) for k in ("batch_id", "work_order_id", "budget_id", "presentation_id",
+                first_registration = lane.get("independent_initial") is True and not before and not old_image.get("dot_reviews")
+                if not first_registration and any(before.get(k) != after.get(k) for k in ("batch_id", "work_order_id", "budget_id", "presentation_id",
                         "prior_actual_generation_rounds_in_same_presentation", "start_image_version", "start_image_sha256")):
                     closed = review_time(previous_rounds[-1].get("closed_at")) if previous_rounds else None
                     next_opened = review_time(after.get("opened_at"))

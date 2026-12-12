@@ -134,6 +134,24 @@ class WakeQueueTests(unittest.TestCase):
         self.assertEqual([(p["image_id"], p["image_version"]) for p in second["parallel_review"]], [("d", "v2")])
         self.assertEqual(plan["conflicting_image_ids"], ["conflict"])
 
+    def test_collect_only_after_last_output_in_repair_wave(self):
+        def page(iid, action):
+            return {"image_id": iid, "action": action, "attempts": [1],
+                    "image_version": "v001", "image_sha256": "a"*64,
+                    "ledger": {"inflight": [], "latest_terminal": {"state": "completed", "attempt": 1}}}
+
+        pages = [page("a", "reconcile_actual_call"), page("b", "prepare_batch_preflight")]
+        scope = {"ok": True, "work_order": "reader", "round_id": "reader-1", "stage": "repair", "pages": pages}
+        self.assertNotIn("collect_repair_outputs", planner.dispatch_plan([scope])["scopes"][0])
+        pages[1]["action"] = "reconcile_inflight"
+        self.assertEqual(planner.dispatch_plan([scope])["scopes"], [])
+        pages[1]["action"] = "reconcile_actual_call"
+        group, = planner.dispatch_plan([scope])["scopes"]
+        self.assertEqual([r["image_id"] for r in group["collect_repair_outputs"]], ["a", "b"])
+        pages[0]["action"] = "verify_disposition"
+        group, = planner.dispatch_plan([scope])["scopes"]
+        self.assertEqual([r["image_id"] for r in group["collect_repair_outputs"]], ["b"])
+
     def test_partial_formal_reads_reuse_and_do_not_finalize(self):
         for image in self.data["images"]:
             reads, fixes = self.records[image["image_id"]]

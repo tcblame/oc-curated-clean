@@ -246,6 +246,45 @@ def queue(data, root, work_order=None, round_id=None, local_facts=()):
                         work_order, round_id, handoff.get("existing_work_image_ids", []))
 
 
+def initial_rows(data, order, root, pending, images, ledger_for):
+    """只列待补首稿。批量预检负责核完整实发输入，待办不授权发图。"""
+    stories = {s["story_id"]: s for s in data["stories"]}
+
+    @lru_cache(maxsize=None)
+    def items(source):
+        return json.loads(repository_file(root, source).read_bytes())["items"]
+
+    for iid in order["image_ids"]:
+        if iid not in pending:
+            continue
+        image = images[iid]
+        story = stories[image["story_id"]]
+        ledger, calls = ledger_for(iid)
+        row = {"image_id": iid, "story_id": image["story_id"], "kind": image["kind"],
+               "ledger": ledger, "initial_draft_plan": story.get("initial_draft_plan")}
+        wait = ledger_wait(ledger)
+        if wait:
+            row.update(wait)
+        elif any((c.get("terminal") or {}).get("state") == "completed" for c in calls) or any(
+                image.get(k) for k in ("identity", "path", "version", "latest_candidate_handoff")):
+            row.update(action="reconcile_actual_call", resume_when="按实际原件及终态补全首稿登记，不得重发")
+        elif budget_blocks_attempt(ledger):
+            row.update(action="record_exhausted_budget", resume_when="核实原图位剩余额度")
+        elif ledger["used"]:
+            row.update(action="reconcile_ledger", resume_when="核对失败回执、实际输出和可续做依据，不重复首发")
+        else:
+            try:
+                item = items(row["initial_draft_plan"])[iid]
+                if not item.get("prompt_path") or not item.get("prompt_sha256"):
+                    row.update(action="prepare_initial_prompt", resume_when="Dot 补齐整批缺失的完整拟稿及有序参考")
+                else:
+                    row.update(action="prepare_initial_preflight", prompt_path=item["prompt_path"],
+                               image_version=item["version"], prompt_sha256=item["prompt_sha256"])
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                row.update(action="restore_page_evidence", resume_when=f"补齐已登记的首稿计划：{exc}")
+        yield row
+
+
 def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_comparisons, work_order,
                  round_id=None, independent=()):
     order = orders.get(work_order, workflow)
@@ -254,7 +293,8 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
     rid = wave.get("round_id")
     if round_id is not None and round_id != rid:
         raise ValueError(f"指定轮次已过期或不属于该工单，登记的最新轮为 {rid}")
-    result = {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"], "work_order": work_order,
+    result = {"ok": True, "send_authorized": False, "cycle_id": order.get("cycle_id", workflow["cycle_id"]),
+              "work_order": work_order,
               "round_id": rid, "pages": [], "independent": []}
 
     def gate(step):
@@ -284,6 +324,13 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
         if problems:
             raise ValueError("；".join(problems))
         result.update(stage="plan", suggested_members=plan.get("suggested_members", {}))
+        if order.get("independent_initial"):
+            result.update(initial_phase=plan["initial_phase"], handoff_source=order["source_record"])
+            pending = plan.get("pending_initial_image_ids", [])
+            if pending:
+                result.update(stage="initial", pending_initial_image_ids=pending,
+                              pages=list(initial_rows(data, order, root, set(pending), images, ledger_for)))
+                return result
         if plan.get("suggested_blocked"):
             result["suggested_blocked"] = plan["suggested_blocked"]
         result["pages"] = list(planned_pages(result, images, ledger_for))
@@ -545,6 +592,8 @@ def dispatch_plan(scopes):
     actions = {
         "prepare_next_round": "round_preparation",
         "prepare_batch_preflight": "batch_preflight",
+        "prepare_initial_prompt": "initial_preparation",
+        "prepare_initial_preflight": "initial_preflight",
         "full_review": "parallel_review",
         "formal_rereview": "parallel_review",
     }
@@ -553,9 +602,16 @@ def dispatch_plan(scopes):
         if not scope["ok"]:
             continue
         for row in scope["pages"]:
-            if (row["action"] in actions and row.get("image_version") and row.get("image_sha256")
-                    and not (row["ledger"].get("error") or row["ledger"]["inflight"])):
-                by_image[row["image_id"]].append((scope, row))
+            action = row["action"]
+            if action not in actions or row["ledger"].get("error") or row["ledger"]["inflight"]:
+                continue
+            if scope.get("stage") == "initial":
+                # 未生成的首稿只有拟稿版本，不应伪造原图摘要以通过返修检查。
+                if action not in ("prepare_initial_prompt", "prepare_initial_preflight"):
+                    continue
+            elif not (row.get("image_version") and row.get("image_sha256")):
+                continue
+            by_image[row["image_id"]].append((scope, row))
 
     groups = {}
     conflicts = []
@@ -569,10 +625,35 @@ def dispatch_plan(scopes):
             "work_order": key[0], "round_id": key[1],
             "round_preparation": [], "batch_preflight": [], "parallel_review": [],
         })
+        if scope.get("stage") == "initial":
+            group.update(initial_phase=scope["initial_phase"], handoff_source=scope["handoff_source"])
+            group.setdefault("initial_preparation", [])
+            group.setdefault("initial_preflight", [])
         fields = ("image_id", "action", "batch_id", "round", "review_round", "image_version", "image_sha256",
-                  "comparison_inputs", "comparison_instruction", "repair_candidate_slot")
+                  "comparison_inputs", "comparison_instruction", "repair_candidate_slot",
+                  "story_id", "kind", "initial_draft_plan", "prompt_path", "prompt_sha256")
         group[actions[row["action"]]].append({field: row[field] for field in fields if field in row})
 
+    # 同一冻结轮只发一个阶段。逐笔回收实际终态，最后一张完成前不派返修候选读者。
+    for scope in scopes:
+        if not scope["ok"] or scope.get("stage") != "repair":
+            continue
+        rows = scope["pages"]
+        if any(row["action"] in {"prepare_batch_preflight", "reconcile_inflight", "reconcile_ledger",
+                                 "record_exhausted_budget"} for row in rows):
+            continue
+        completed = [r for r in rows if r["action"] == "reconcile_actual_call" and
+                     r["ledger"]["latest_terminal"].get("state") == "completed" and
+                     r["ledger"]["latest_terminal"].get("attempt") in r.get("attempts", ())]
+        if completed:
+            key = (scope["work_order"], scope["round_id"])
+            group = groups.setdefault(key, {
+                "work_order": key[0], "round_id": key[1],
+                "round_preparation": [], "batch_preflight": [], "parallel_review": [],
+            })
+            group["collect_repair_outputs"] = [
+                {"image_id": row["image_id"], "attempts": row.get("repair_candidate_attempts") or
+                 [row["ledger"]["latest_terminal"]["attempt"]]} for row in completed]
     return {"scopes": list(groups.values()), "conflicting_image_ids": sorted(conflicts)}
 
 
@@ -650,6 +731,14 @@ def all_queues(data, root, local_facts=()):
     independent = independent_initial_stories(
         data["stories"], workflow["cycle_id"], root, owned, blocked, images, ledger_for, published, local_facts,
     )
+    # 保留三篇逐页的进度入口。独立工单是唯一派工来源，不能再从旧首稿列表领取同一页。
+    for story in independent:
+        order = orders.get(story["cycle_id"], {})
+        if order.get("independent_initial"):
+            story["work_order"] = order["work_order_id"]
+            for row in story["pending_pages"]:
+                if row["action"] == "prepare_initial_references":
+                    row.update(action="await_initial_batch", resume_when="按本工单参考批和正页批顺序接续")
     return {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"],
             "scopes": scopes, "active_stories": stories, "independent_initial_stories": independent,
             "dispatch_plan": dispatch_plan(scopes)}
