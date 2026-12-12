@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 
 from Dot审核身份 import preceding_repair, record, verify_new_reviews
+from 漫画清单存储 import read_bytes
 from 漫画提示词留档 import prompt_issue_result_errors, text_value
 
 MANIFEST = "OC_Twilight_Observer/04_制作/漫画生产清单.json"
@@ -97,7 +98,7 @@ def prepare(base_commit, base_file, updated_file, job_id, output_root, checks=No
         raise ValueError("须使用取回原清单时固定的完整提交")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", job_id):
         raise ValueError("job_id 格式错误")
-    before, after = base_file.read_bytes(), updated_file.read_bytes()
+    before, after = read_bytes(base_file), read_bytes(updated_file)
     previous, candidate = json.loads(before), json.loads(after)
     for data in (previous, candidate):
         if not isinstance(data, dict) or data.get("schema_version") != 1:

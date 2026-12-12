@@ -17,12 +17,14 @@ import sys
 from typing import NamedTuple
 import unicodedata
 
-from 漫画提示词留档 import candidate_review_records, next_day_description, production_actor_allowed, prompt_archive_gate, repo_path, rows_from, text_value
+import 漫画清单存储 as storage
+from 漫画提示词留档 import (MANIFEST_PATH, candidate_review_records, historical_manifest, next_day_description,
+                      production_actor_allowed, prompt_archive_gate, repo_path, rows_from, staged_manifest, text_value)
 
 import DotP06合成门禁 as composite
 
 ROOT = Path(__file__).resolve().parents[3]
-MANIFEST = ROOT / "OC_Twilight_Observer/04_制作/漫画生产清单.json"
+MANIFEST = ROOT / MANIFEST_PATH
 FOCUSES = {"identity_outfit", "anatomy_position", "exact_text", "balloons_reading", "continuity_regression"}
 MAX_REPAIR_ROUND = 5
 MIN_FINAL_PASSES = 3
@@ -1055,14 +1057,14 @@ def published_versions(images, root):
     if head.returncode:
         return set(), set()
     commit = head.stdout.strip()
-    show = subprocess.run(["git", "show", f"{commit}:OC_Twilight_Observer/04_制作/漫画生产清单.json"],
-                          cwd=root, capture_output=True)
-    if show.returncode:
+    try:
+        published = json.loads(storage.read_git(root, commit))
+    except (OSError, ValueError, subprocess.CalledProcessError):
         return set(), set()
     tracked = subprocess.check_output(["git", "ls-tree", "-rz", "--name-only", commit, "--", *sorted(paths)], cwd=root)
     files = {p.decode() for p in tracked.split(b"\0") if p}
     pixels, batches = set(), set()
-    for old in json.loads(show.stdout).get("images", []):
+    for old in published.get("images", []):
         iid = old["image_id"]
         current = images.get(iid)
         if (not current or repository_path(old.get("path")) not in files
@@ -1267,19 +1269,19 @@ def recovery_source(workflow, previous, wave, root, *, history=None):
     if history is not None:
         try:
             history.anchor(root, "HEAD")
-            frozen_raw = history.read(revision, MANIFEST.relative_to(ROOT).as_posix())
+            frozen_raw = historical_manifest(root, revision, history)
         except (OSError, ValueError) as exc:
             return {}, [f"整轮续接旧轮证据未核验：{exc}"]
     else:
         ancestor = subprocess.run(
             ["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root, capture_output=True,
         )
-        frozen = subprocess.run(
-            ["git", "show", f"{revision}:{MANIFEST.relative_to(ROOT)}"], cwd=root, capture_output=True,
-        ) if ancestor.returncode == 0 else None
-        if not frozen or frozen.returncode:
+        if ancestor.returncode:
             return {}, ["整轮续接所指的旧轮清单必须来自本分支已提交的历史"]
-        frozen_raw = frozen.stdout
+        try:
+            frozen_raw = storage.read_git(root, revision)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            return {}, [f"整轮续接旧轮证据未核验：{exc}"]
     evidence_path = Path(evidence)
     if evidence_path.is_absolute() or ".." in evidence_path.parts:
         return {}, ["整轮续接处置清单须在仓库内"]
@@ -1453,18 +1455,17 @@ def deferred_publication_gate(data, order, wave, images, root, *, history=None):
     if history is not None:
         try:
             history.anchor(root, "HEAD")
-            old = json.loads(history.read(revision, MANIFEST.relative_to(ROOT).as_posix()))
+            old = json.loads(historical_manifest(root, revision, history))
         except (OSError, ValueError) as exc:
             return [f"补充暂存的历史清单未核验：{exc}"]
     else:
         if subprocess.run(["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root,
                           capture_output=True).returncode:
             return ["补充暂存必须引用本分支已提交的源清单"]
-        manifest = MANIFEST.relative_to(ROOT).as_posix()
-        frozen = subprocess.run(["git", "show", f"{revision}:{manifest}"], cwd=root, capture_output=True)
-        if frozen.returncode:
-            return ["无法读取补充暂存的源清单"]
-        old = json.loads(frozen.stdout)
+        try:
+            old = json.loads(storage.read_git(root, revision))
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            return [f"无法读取补充暂存的源清单：{exc}"]
     old_orders = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {}).get("incremental_work_orders", [])
     old_order = next((o for o in old_orders if o["work_order_id"] == order["work_order_id"]), {})
     old_rounds = {r["round_id"]: r for r in old_order.get("rounds", [])}
@@ -2358,13 +2359,15 @@ def staged_work_order_errors(old, data, order, paths, working_originals):
 
 
 def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> list[str]:
-    result = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
-                            cwd=root, capture_output=True, check=True)
-    paths = [p.decode("utf-8") for p in result.stdout.split(b"\0") if p]
+    changes = subprocess.check_output(["git", "diff", "--cached", "--no-renames", "--name-status", "-z"], cwd=root)
+    fields = changes.split(b"\0")
+    changed = {path.decode(): status for status, path in zip(fields[::2], fields[1::2])}
+    paths = [path for path, status in changed.items() if status in (b"A", b"C", b"M", b"R")]
     registered = {i.get("path"): i for i in data["images"] if i.get("path")}
     errors = []
     image_paths = [p for p in paths if Path(p).suffix.lower() in IMAGE_SUFFIXES]
-    manifest_path = "OC_Twilight_Observer/04_制作/漫画生产清单.json"
+    manifest_changed = MANIFEST_PATH in changed or any(
+        p == storage.PART_DIR or p.startswith(storage.PART_DIR + "/") for p in changed)
     old = {}
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     images = {i["image_id"]: i for i in data["images"]}
@@ -2376,37 +2379,34 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
     errors.extend(archive_errors)
     if work_order is not None and work_order not in orders:
         errors.append("找不到指定增量工单")
-    if manifest_path in paths or image_paths or work_order is not None:
-        previous = subprocess.run(["git", "show", f"HEAD:{manifest_path}"], cwd=root, capture_output=True)
-        if previous.returncode == 0:
-            old = json.loads(previous.stdout)
+    if manifest_changed or image_paths or work_order is not None:
+        try:
+            staged = json.loads(staged_manifest(root))
+            if not subprocess.run(["git", "cat-file", "-e", "HEAD:" + MANIFEST_PATH], cwd=root, capture_output=True).returncode:
+                old = json.loads(storage.read_git(root, "HEAD"))
+        except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+            return [f"无法核验暂存或已提交清单：{exc}"]
+        if not isinstance(old, dict) or not isinstance(staged, dict):
+            return ["生产清单必须为 JSON 对象"]
+        if staged != data:
+            return ["本次核验的清单与暂存清单不同"]
+        if old:
             old_archive = old.get("daily_production_policy", {}).get("prompt_archive")
-            if old_archive and manifest_path in paths:
-                candidate = subprocess.run(["git", "show", ":" + manifest_path], cwd=root, capture_output=True, check=True)
-                archive = json.loads(candidate.stdout).get("daily_production_policy", {}).get("prompt_archive") or {}
+            if old_archive and manifest_changed:
+                archive = staged.get("daily_production_policy", {}).get("prompt_archive") or {}
                 if any(archive.get(k) != old_archive.get(k) for k in ("baseline_commit", "effective_at")):
                     errors.append("暂存清单丢失或重置了既有逐次提示词基线，请合并最新记录")
                 cutover_fields = ("cutover_evidence_commit", "cutover_evidence_path")
                 if any(old_archive.get(k) and archive.get(k) != old_archive[k] for k in cutover_fields):
                     errors.append("暂存清单丢失或更换了已固定的逐次归档切换凭据")
     if work_order in orders:
-        changes = subprocess.check_output(["git", "diff", "--cached", "--no-renames", "--name-only", "-z"], cwd=root)
-        changed = {p.decode() for p in changes.split(b"\0") if p}
-        errors.extend(staged_work_order_errors(old, data, orders[work_order], changed, originals))
+        errors.extend(staged_work_order_errors(old, data, orders[work_order], set(changed), originals))
     old_workflow = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     if old_workflow.get("cycle_id") != workflow.get("cycle_id"):
         old_workflow = {}
     old_orders = {order["work_order_id"]: order for order in old_workflow.get("incremental_work_orders", [])}
     if old_orders.keys() - orders.keys():
         errors.append("已登记的增量工单不可移除")
-    if work_order is not None or image_paths or (manifest_path in paths and "rounds" in workflow):
-        staged = subprocess.run(["git", "show", ":" + manifest_path], cwd=root, capture_output=True)
-        try:
-            same_records = staged.returncode == 0 and json.loads(staged.stdout) == data
-        except (ValueError, UnicodeError):
-            same_records = False
-        if not same_records:
-            errors.append("本次核验的清单与暂存清单不同")
     active_cycle = data.get("daily_production_policy", {}).get("active_cycle_id")
     active_stories = {s["story_id"] for s in data["stories"] if active_cycle and s.get("cycle_id") == active_cycle}
     planned = set(workflow.get("planned_image_ids", []))
@@ -2453,7 +2453,7 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
                         errors.append(f"{i}: 工单的展示方案、起始身份、预算及既有返修次数不可重置")
                 if after.get("status") == "completed" and before.get("status") != "completed":
                     newly_approved.add(i)
-        if manifest_path in paths and len(rounds) > len(previous_rounds):
+        if manifest_changed and len(rounds) > len(previous_rounds):
             if len(rounds) > len(previous_rounds) + 1:
                 errors.append("每次只能登记一个后继整轮")
             previous_wave = previous_rounds[-1] if previous_rounds else {}
@@ -2466,17 +2466,17 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
                     staged_proof = subprocess.run(["git", "show", f":{proof}"], cwd=root, capture_output=True)
                     if staged_proof.returncode or staged_proof.stdout != (root / proof).read_bytes():
                         errors.append("整轮续接处置清单须与本次暂存证据一致")
-                    review_errors, _ = batch_gate(data, "review", root=root, work_order=oid)
+                    review_errors, _ = batch_gate(data, "review", root=root, work_order=oid, history=history)
                     errors.extend(review_errors)
             elif previous_wave and not previous_wave.get("closed_at"):
                 errors.append("请先核验并收尾上一整轮，再登记下一轮")
             elif oid and not rounds[-1].get("closed_at"):
-                review_errors, _ = batch_gate(data, "review", root=root, work_order=oid)
+                review_errors, _ = batch_gate(data, "review", root=root, work_order=oid, history=history)
                 errors.extend(review_errors)
-        closing = bool(manifest_path in paths and rounds and rounds[-1].get("closed_at") and (
+        closing = bool(manifest_changed and rounds and rounds[-1].get("closed_at") and (
                 not previous_rounds or rounds[-1] != previous_rounds[-1]))
         if lane_images or newly_approved or closing:
-            finish_errors, report = batch_gate(data, "submit", root=root, work_order=oid)
+            finish_errors, report = batch_gate(data, "submit", root=root, work_order=oid, history=history)
             errors.extend(finish_errors)
             if not rounds or not rounds[-1].get("closed_at"):
                 errors.append("整轮复审结束后登记轮末时间，再集中提交达标图")
@@ -2614,8 +2614,14 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.work_order is not None and args.gate not in {"batch", "staged"}:
         parser.error("--work-order 仅适用于 batch 或 staged")
-    data = json.loads(args.manifest.read_text(encoding="utf-8"))
-    errors = check_manifest(data)
+    try:
+        data = json.loads(storage.read_bytes(args.manifest))
+        if not isinstance(data, dict):
+            raise ValueError("生产清单必须为 JSON 对象")
+    except (ValueError, OSError) as exc:
+        data, errors = {}, [f"无法读取生产清单：{exc}"]
+    else:
+        errors = check_manifest(data)
     detail = {}
     history = None
     history_error = False

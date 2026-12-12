@@ -14,6 +14,8 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
+from 漫画清单存储 import read_bytes
+
 
 PRODUCTION = Path("OC_Twilight_Observer/04_制作")
 BRANCH = "codex/curated"
@@ -85,7 +87,7 @@ def cycle_date(cycle_id: str) -> date:
 
 def next_batch(checkout: Path, assignment: Path, previous: str, today: date) -> tuple[str, set[str]]:
     production = checkout / PRODUCTION
-    manifest = json.loads((production / "漫画生产清单.json").read_text(encoding="utf-8"))
+    manifest = json.loads(read_bytes(production / "漫画生产清单.json"))
     recorded = json.loads(assignment.read_text(encoding="utf-8")) if assignment.is_file() else {}
     queued = manifest["daily_production_policy"].get("queued_cycle_id")
     queues = {}

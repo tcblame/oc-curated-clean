@@ -9,6 +9,7 @@ import re
 
 from 漫画提示词留档 import (MANIFEST_PATH, REPAIR_CANDIDATE_COUNT, effective_candidate_fact,
                       repair_candidate_group, repo_path, rows_from, signature, timestamp)
+from 漫画清单存储 import read_bytes
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
                       published_versions, thresholds_are_advisory, work_order_read_stages)
 
@@ -772,7 +773,7 @@ def main():
         parser.error("--all 不能与 --work-order 或 --round-id 同用")
     try:
         local = [row for path in args.local_facts for row in read_facts(path)]
-        data = json.loads((ROOT / MANIFEST_PATH).read_bytes())
+        data = json.loads(read_bytes(ROOT / MANIFEST_PATH))
         result = all_queues(data, ROOT, local) if args.all else queue(data, ROOT, args.work_order, args.round_id, local)
     except (OSError, TypeError, ValueError, KeyError) as exc:
         result = {"ok": False, "send_authorized": False, "error": str(exc)}

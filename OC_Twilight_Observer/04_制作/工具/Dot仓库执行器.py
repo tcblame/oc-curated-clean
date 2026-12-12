@@ -14,6 +14,7 @@ import tempfile
 
 from Dot本轮待办 import attempt_preflight_error
 import DotP06合成门禁 as composite
+import 漫画清单存储 as store
 
 PROD = "refs/heads/codex/curated"
 RUNTIME = "refs/heads/codex/dot-runtime"
@@ -279,14 +280,46 @@ def batch_preflight(work, tip, spec, receipt, local):
         receipt["error"] = f"{len(results) - passed} 页未通过，详见逐页结果"
 
 
+def manifest_blob(raw):
+    return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+
+
+def stage_manifest(work, raw):
+    """只暂存索引和缺少的内容块。旧块继续为既有事务和历史快照提供原件。"""
+    index, parts = store.encode(raw)
+    added = set()
+    for name, payload in parts.items():
+        path = work / name
+        require(path.resolve() == work.resolve() / name and not path.is_symlink(), "清单块路径不安全")
+        if path.exists():
+            # 历史块可被其他轮次引用，不能覆盖。暂存索引回读还会核对原始片段。
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as stream:
+            stream.write(payload)
+        added.add(name)
+    (work / MANIFEST).write_bytes(index)
+    git(work, "add", "--", MANIFEST, *sorted(added))
+    require(store.read_git(work, "") == raw, "分块清单暂存回读不一致")
+    return added
+
+
 def patch_manifest(work, tip, base, source_commit, jid, patch):
     check_fields(patch, ("path", "sha256", "base_manifest_blob", "result_sha256"))
     path = f"{QUEUE}/{jid}.patch"
     old = patch["base_manifest_blob"]
     require(patch["path"] == path and matches(old, SHA1) and matches(patch["sha256"], SHA256)
             and matches(patch["result_sha256"], SHA256), "补丁路径或摘要格式错误")
-    require(tree_entry(work, base, MANIFEST) == old and tree_entry(work, tip, MANIFEST) == old,
+    physical = tree_entry(work, tip, MANIFEST)
+    require(physical and tree_entry(work, base, MANIFEST) == physical,
             "当前清单或基线 blob 已变更，请在最新清单重建请求")
+    sharded = store.is_index((work / MANIFEST).read_bytes())
+    if sharded:
+        before = store.read_git(work, tip)
+        require(manifest_blob(before) == old and (base == tip or store.read_git(work, base) == before),
+                "当前清单或基线 blob 已变更，请在最新清单重建请求")
+    else:
+        require(physical == old, "当前清单或基线 blob 已变更，请在最新清单重建请求")
     blob = tree_entry(work, source_commit, path)
     require(blob and tree_entry(work, source_commit + "^", path) is None
             and tree_entry(work, tip, path) == blob, "补丁须与请求一起新增且保持不变")
@@ -303,6 +336,20 @@ def patch_manifest(work, tip, base, source_commit, jid, patch):
     require(re.fullmatch(rb"[0-9]+\t[0-9]+\t" + re.escape(MANIFEST.encode()) + rb"\x00", numstat),
             "补丁只能修改生产清单")
     require(header[1].decode() == old, "补丁头基线对象不符")
+    if sharded:
+        # 请求仍对完整逻辑内容做差异核验，绝不接受请求方指定的分块路径或归档。
+        with tempfile.TemporaryDirectory(prefix="dot-logical-diff-") as tmp:
+            root = Path(tmp)
+            git(root, "init", "-q", "--template=")
+            source = root / MANIFEST
+            source.parent.mkdir(parents=True)
+            source.write_bytes(before)
+            git(root, "add", "--", MANIFEST)
+            git(root, "apply", "--cached", "--whitespace=nowarn", "-", data=raw)
+            after = git(root, "show", ":" + MANIFEST)
+        require(manifest_blob(after) == header[2].decode(), "补丁结果 Git 对象不符")
+        require(hashlib.sha256(after).hexdigest() == patch["result_sha256"], "结果清单 SHA-256 不符")
+        return stage_manifest(work, after)
     git(work, "apply", "--cached", "--whitespace=nowarn", "-", data=raw)
     require(git(work, "diff", "--cached", "--name-only", "-z") == MANIFEST.encode() + b"\0"
             and oid(work, ":" + MANIFEST) == header[2].decode(), "补丁结果 Git 对象不符")
@@ -682,7 +729,7 @@ def stage_private_original(work, tip, request):
     iid, version, source = (request[k] for k in ("image_id", "version", "source_blob"))
     require(matches(iid, ID) and matches(version, r"v[0-9]{3,6}") and matches(source, SHA1),
             "暂存图位、版本或源 blob 不合规")
-    manifest = json.loads(git(work, "show", tip + ":" + MANIFEST))
+    manifest = json.loads(store.read_git(work, tip))
     image = rows_by_id(manifest["images"], "image_id").get(iid)
     require(image is not None, "暂存图位不在生产清单")
     terminals = [entry for entry in committed_original_ledger(work, tip, manifest, image)
@@ -738,7 +785,7 @@ def materialize_private_edit_target(work, tip, order, rid, row, request, private
             and all(type(value) is int and 0 < value < 2**63 for value in (release_id, asset_id)),
             "私有底图的版本或 GitHub ID 不合规")
     iid = row["image_id"]
-    manifest = json.loads(git(work, "show", tip + ":" + MANIFEST))
+    manifest = json.loads(store.read_git(work, tip))
     workflow = manifest["schedule"]["dot"]["batch_workflow"]
     lane = rows_by_id(workflow["incremental_work_orders"], "work_order_id").get(order)
     require(lane and iid in lane["image_ids"] and len(lane["rounds"]) >= 2, "私有底图须沿用原增量工单")
@@ -986,11 +1033,12 @@ def job(root, tip, jid, file, local):
                 return receipt
             required = []
             wave = None
+            new_parts = set()
             if has_patch:
-                patch_manifest(work, tip, base, source, jid, spec["patch"])
+                new_parts = patch_manifest(work, tip, base, source, jid, spec["patch"]) or set()
                 run_checks(work, tip, tip, [{"gate": "structure"}], receipt["checks"], local)
-                previous = json.loads(git(work, "show", tip + ":" + MANIFEST))
-                candidate = json.loads((work / MANIFEST).read_bytes())
+                previous = json.loads(store.read_git(work, tip))
+                candidate = json.loads(store.read_bytes(work / MANIFEST))
                 targets = {item.get("target") for item in spec["files"]} if op == "publish" else set()
                 required.extend(protect_manifest_history(previous, candidate, targets))
                 checked_composite = private_composite_request(
@@ -1014,11 +1062,14 @@ def job(root, tip, jid, file, local):
                 else:
                     verify_new_reviews(work, previous, candidate,
                                        private_batch_originals=receipt["private_originals"])
+                if store.is_index((work / MANIFEST).read_bytes()):
+                    receipt["logical_manifest"] = {"sha256": spec["patch"]["result_sha256"],
+                                                   "added_parts": len(new_parts)}
                 receipt["manifest_history_checked_against"] = tip
             if op == "publish":
                 from Dot候选发布 import stage_publication, target_kind
                 paths, stories = stage_publication(work, tip, jid, spec["files"], spec["stories"])
-                expected = set(paths) | ({MANIFEST} if has_patch else set())
+                expected = set(paths) | new_parts | ({MANIFEST} if has_patch else set())
                 actual = git(work, "diff", "--cached", "--no-renames", "--name-only", "-z").decode().split("\0")
                 require(expected == set(filter(None, actual)), "候选暂存文件与已核对来源不一致")
                 includes_collection = any(target_kind(PurePosixPath(path)) != "story" for path in paths)

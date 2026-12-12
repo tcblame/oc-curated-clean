@@ -8,6 +8,8 @@ import struct
 import subprocess
 from urllib.parse import unquote
 
+from 漫画清单存储 import read_bytes, read_git
+
 
 AREA = "OC_Twilight_Observer/04_制作"
 MANIFEST = f"{AREA}/漫画生产清单.json"
@@ -218,8 +220,8 @@ def stage_publication(work: Path, tip: str, job_id: str, files: list, stories: l
     require(isinstance(stories, list) and stories and all(isinstance(s, str) and s for s in stories)
             and len(stories) == len(set(stories)), "发布须登记不重复的有效故事 ID")
     require(isinstance(files, list) and files, "发布候选为空")
-    data = json.loads(git(work, "show", ":" + MANIFEST))
-    old_data = json.loads(git(work, "show", f"{tip}:{MANIFEST}"))
+    data = json.loads(read_git(work, ""))
+    old_data = json.loads(read_git(work, tip))
     require(isinstance(data, dict) and isinstance(old_data, dict), "生产清单必须为 JSON 对象")
     old_images = object_rows(old_data.get("images"), "image_id")
     story_rows = object_rows(data.get("stories"), "story_id")
@@ -318,9 +320,9 @@ def main():
     parser.add_argument("--updated-file", type=Path, help="补丁生成时的目标清单；原清单未改可省略")
     args = parser.parse_args()
     try:
-        previous = args.base_file.read_bytes()
+        previous = read_bytes(args.base_file)
         result = precheck_manifest(json.loads(args.request_file.read_bytes()), previous,
-                                   args.updated_file.read_bytes() if args.updated_file else previous)
+                                   read_bytes(args.updated_file) if args.updated_file else previous)
     except (AttributeError, KeyError, OSError, TypeError, ValueError) as exc:
         result = {"ok": False, "error": str(exc)}
     print(json.dumps(result, ensure_ascii=False))

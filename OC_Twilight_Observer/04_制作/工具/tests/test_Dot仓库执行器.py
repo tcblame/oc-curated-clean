@@ -29,7 +29,7 @@ class WorkerTests(unittest.TestCase):
         self.manifest.parent.mkdir(parents=True)
         self.data = {"schema_version": 1, "stories": [], "images": [], "issues": []}
         self.manifest.write_bytes(self.encode(self.data))
-        for name in ("漫画生产清单.py", "漫画提示词留档.py", "GitHub原件读取桥接.py", "DotP06合成门禁.py"):
+        for name in ("漫画清单存储.py", "漫画生产清单.py", "漫画提示词留档.py", "GitHub原件读取桥接.py", "DotP06合成门禁.py"):
             dest = self.root / worker.AREA / "工具" / name
             dest.parent.mkdir(exist_ok=True)
             shutil.copyfile(TOOLS / name, dest)
@@ -247,6 +247,32 @@ class WorkerTests(unittest.TestCase):
         self.assertFalse(result["checks"])
         with self.assertRaises(ValueError):
             worker.gate_command(self.root, self.base, {"gate": "batch", "image": "--help"})
+
+    def test_index_receives_logical_patch_and_only_the_new_parts(self):
+        previous = self.encode({**self.data, "fixture": ["kept"] * 180000})
+        new = self.encode({**self.data, "fixture": ["kept"] * 180000, "progress": 1})
+        first = worker.stage_manifest(self.root, previous)
+        worker.refresh_manifest_bridge(self.root)
+        self.commit("index")
+        self.base = self.sha("HEAD")
+        updated = self.root.parent / "updated.json"
+        updated.write_bytes(new)
+        subprocess.run([sys.executable, str(TOOLS / "Dot准备清单回写.py"), "--base-commit", self.base,
+                        "--base-file", str(self.manifest), "--updated-file", str(updated), "--job-id", "job1",
+                        "--output-root", str(self.root)], capture_output=True, check=True)
+        self.commit("logical request")
+        result = self.process()
+        self.assertEqual(result["status"], "passed", result)
+        self.assertEqual(result["logical_manifest"]["sha256"], hashlib.sha256(new).hexdigest())
+        self.assertEqual(worker.store.read_git(self.root, worker.PROD), new)
+        self.assertEqual(worker.store.read_git(self.root, self.base), previous)
+        index = self.git("show", worker.PROD + ":" + worker.MANIFEST)
+        self.assertTrue(worker.store.is_index(index))
+        added = worker.store.part_names(index) - first
+        self.assertEqual(len(added), result["logical_manifest"]["added_parts"])
+        self.assertTrue(added)
+        for name in first:
+            self.assertEqual(self.sha(self.base + ":" + name), self.sha(worker.PROD + ":" + name))
 
     def test_manifest_mirror_and_fast_forward_pair_on_bare_remote(self):
         new = self.encode({**self.data, "fixture": 1})

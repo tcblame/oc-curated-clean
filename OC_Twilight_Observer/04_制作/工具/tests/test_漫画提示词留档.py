@@ -15,6 +15,7 @@ from pinned_historical_reads import PinnedHistoricalReads
 from 漫画生产清单 import main, staged_gate
 from 漫画提示词留档 import DOT_WORKFLOW_POLICY, FACT_NAME, MANIFEST_PATH, following_review, prompt_archive_gate
 import 漫画提示词留档 as archive
+import 漫画清单存储 as storage
 
 
 def digest(value):
@@ -237,6 +238,42 @@ class PromptArchiveTests(unittest.TestCase):
         errors, report = self.audit()
         self.assertEqual((errors, report["prompt_attempt_count"]), ([], 0))
         self.assertTrue(self.audit(image_id="P", started_at=self.time(4))[0])
+
+    def test_sharded_archive_uses_requested_snapshot_and_protects_archive_baseline(self):
+        index, parts = storage.encode(self.manifest.read_bytes())
+        self.manifest.write_bytes(index)
+        (self.root / storage.PART_DIR).mkdir()
+        for path, raw in parts.items():
+            (self.root / path).write_bytes(raw)
+        self.commit(push=True)
+        self.assertEqual(self.staged_cli()[0], 0)
+        part = self.root / next(iter(parts))
+        part.write_bytes(b"broken")
+        self.assertTrue(self.audit(view="work")[0])
+        self.assertEqual(self.audit(view="staged")[0], [])
+        self.git("add", "--", str(part))
+        self.assertTrue(self.audit(view="staged")[0])
+        self.assertEqual(self.audit(view="remote")[0], [])
+        self.git("restore", "--source=HEAD", "--staged", "--worktree", "--", str(part))
+        del self.data["daily_production_policy"]["prompt_archive"]
+        self.save()
+        self.git("add", "--", MANIFEST_PATH)
+        self.assertTrue(any("提示词基线" in error for error in staged_gate(self.data, self.root)))
+
+    def test_pinned_manifest_cannot_fetch_unapproved_parts_from_git(self):
+        index, parts = storage.encode(self.manifest.read_bytes())
+        revision = self.git("rev-parse", "HEAD")
+        history = unittest.mock.Mock()
+        def read(commit, path):
+            self.assertEqual(commit, revision)
+            if path == MANIFEST_PATH:
+                return index
+            self.assertIn(path, parts)
+            raise ValueError("historical file selector is outside the authorized whitelist")
+        history.read.side_effect = read
+        with self.assertRaisesRegex(ValueError, "outside the authorized whitelist"):
+            archive.historical_manifest(self.root, revision, history)
+        self.assertEqual(history.read.call_count, 2)
 
     def test_pinned_archive_distinguishes_new_ledger_from_missing_historical_pin(self):
         baseline = self.data["daily_production_policy"]["prompt_archive"]["baseline_commit"]

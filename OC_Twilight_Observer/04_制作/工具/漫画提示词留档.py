@@ -11,7 +11,9 @@ import re
 import subprocess
 from zoneinfo import ZoneInfo
 
-MANIFEST_PATH = "OC_Twilight_Observer/04_制作/漫画生产清单.json"
+import 漫画清单存储 as storage
+
+MANIFEST_PATH = storage.MANIFEST
 FACT_NAME = "原生调用事实.jsonl"
 BRANCH = "refs/heads/codex/curated"
 DOT_WORKFLOW_POLICY = "dot-independent-v1"
@@ -79,6 +81,26 @@ def git(root, *args, check=True):
     if check and result.returncode:
         raise ValueError(f"Git {args[0]} 未能取得所需证据")
     return result
+
+
+def historical_manifest(root, revision, history=None):
+    if history is None:
+        return storage.read_git(root, revision)
+    # 固定历史的每个文件均须独立授权，不能凭已授权的索引去工作树或映射后的提交补读。
+    return storage.expand(history.read(revision, MANIFEST_PATH), lambda name: history.read(revision, name))
+
+
+def staged_manifest(root):
+    index = git(root, "show", ":" + MANIFEST_PATH).stdout
+    names = storage.part_names(index)
+    changes = git(root, "diff", "--cached", "--no-renames", "--raw", "-z", "--", MANIFEST_PATH, storage.PART_DIR).stdout
+    fields = changes.split(b"\0")
+    for header, path in zip(fields[::2], fields[1::2]):
+        name = path.decode()
+        _, mode, _, _, status = header.split()
+        if mode != b"100644" or (name != MANIFEST_PATH and (status != b"A" or name not in names)):
+            raise ValueError(f"暂存只能新增本次索引引用的清单分块，不能夹带无关文件、改写或移除旧块：{name}")
+    return storage.read_git(root, "")
 
 
 def remote_revision(root):
@@ -641,7 +663,7 @@ def prompt_archive_gate(root, expected, *, view="remote", image_id=None, image_i
     try:
         return _audit(Path(root), expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review,
                       candidate, historical_repairs or {}, history=history)
-    except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+    except (ValueError, OSError, UnicodeError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         return [f"提示词核验待续：{exc}"], {}
 
 
@@ -675,8 +697,18 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
 
     source = {"work": "work", "staged": "index", "remote": tip}[view]
     cutover = cutover_rows(root, tip, policy, cutoff, blob, history=history)
-    data = json.loads(blob(source, MANIFEST_PATH) or b"{}")
-    if data.get("daily_production_policy", {}).get("prompt_archive") != policy:
+    if view == "staged":
+        raw_manifest = staged_manifest(root)
+    elif view == "work":
+        # 稀疏检出未落地入口时使用同一份 Git 索引，不能把损坏的工作树分块换成其他版本。
+        local = root / MANIFEST_PATH
+        if not local.resolve().is_relative_to(root.resolve()):
+            raise ValueError("工作清单必须位于仓库内")
+        raw_manifest = storage.read_bytes(local) if local.exists() or local.is_symlink() else storage.read_git(root, "")
+    else:
+        raw_manifest = storage.read_git(root, tip)
+    data = json.loads(raw_manifest)
+    if not isinstance(data, dict) or data.get("daily_production_policy", {}).get("prompt_archive") != policy:
         raise ValueError("核验清单与目标 Git 版本的提示词规则不一致")
     images = {i["image_id"]: i for i in data["images"]}
     from 漫画生产清单 import formal_reviews, work_order_read_stages
@@ -929,8 +961,7 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
         errors.append("第9次已授权归档的原始调用从目标账本中缺失")
     if len(new_in_index) > 1 or any(len(group) > 1 and not set(group) <= recovered for group in publications.values()):
         errors.append("多个实际请求的 started 攒在同一提交，请逐次发布实发提示词并保留原始事实")
-    baseline_images = json.loads((history.read(baseline, MANIFEST_PATH) if history is not None
-                                  else blob(baseline, MANIFEST_PATH)) or b"{}").get("images", [])
+    baseline_images = json.loads(historical_manifest(root, baseline, history)).get("images", [])
     previous_pixels = {(i["image_id"], (i.get("identity") or {}).get("sha256")) for i in baseline_images}
     for iid, image in images.items():
         if not selected(iid):

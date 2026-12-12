@@ -10,6 +10,7 @@ import subprocess
 
 from Dot本轮待办 import attempt_preflight_error, queue, read_facts, repository_file
 from Dot仓库执行器 import MANIFEST, run_checks, tree_entry, require
+from 漫画清单存储 import expand
 from 漫画生产清单 import ROOT, formal_reviews, private_reference_batch, work_order_read_stages
 
 ERRORS = (KeyError, TypeError, AttributeError, ValueError, OSError, subprocess.SubprocessError)
@@ -100,7 +101,7 @@ def preflight(root, folder, order, rid, local=()):
         require(identity(ref["path"], private) == (ref["bytes"], ref["sha256"], ref["git_blob"]),
                 "实际原件字节、摘要或 Git blob 不符")
 
-    data = json.loads(committed(MANIFEST))
+    data = json.loads(expand(committed(MANIFEST), committed))
     private = private_reference_batch(data, root, order)
     require(private, "本入口只接已登记私档参考的独立工单")
     images = {r["image_id"]: r for r in data["images"]}
@@ -126,7 +127,7 @@ def preflight(root, folder, order, rid, local=()):
             require(len(files) == 1, "缺少本页唯一的已提交拟发请求")
             path = files[0].relative_to(root).as_posix()
             request = json.loads(committed(path))
-            check_request(request, row, order, rid, images, private, verify)
+            check_request(request, row, order, rid, images, private, verify, neighbors)
             committed(request["prompt_path"])
             run_checks(root, tip, tip, [{"gate":"prompt-plan","image":iid,"request":path}], page["checks"], True)
             page.update(status="passed", request=path, request_blob=blob(committed(path)),

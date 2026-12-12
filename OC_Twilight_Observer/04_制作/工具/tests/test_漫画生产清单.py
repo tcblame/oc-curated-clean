@@ -17,6 +17,7 @@ spec = importlib.util.spec_from_file_location("comic_manifest", Path(__file__).p
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
+import 漫画清单存储 as storage
 from 漫画提示词留档 import DOT_WORKFLOW_POLICY
 
 
@@ -912,6 +913,51 @@ class GateTests(unittest.TestCase):
         subprocess.run(["git", "add", "--", self.image["path"], manifest.relative_to(self.root)], cwd=self.root, check=True)
         subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
                         "commit", "-qm", "published fixture"], cwd=self.root, check=True)
+
+    def test_sharded_staging_checks_only_indexed_new_parts_and_preserves_history(self):
+        self.published_fixture()
+        manifest = self.root / storage.MANIFEST
+        index, parts = storage.encode(manifest.read_bytes())
+        name, payload = next(iter(parts.items()))
+        part = self.root / name
+        part.parent.mkdir()
+        part.write_bytes(payload)
+        manifest.write_bytes(index)
+
+        def git(*args):
+            subprocess.run(["git", *args], cwd=self.root, check=True)
+
+        git("add", "--", storage.MANIFEST)
+        self.assertTrue(gate.staged_gate(self.data, self.root), "不能从工作树补齐漏暂存的块")
+        part.write_bytes(b"broken")
+        git("add", "--", name)
+        part.write_bytes(payload)
+        self.assertTrue(gate.staged_gate(self.data, self.root), "工作树修好不能替代暂存原件")
+        git("add", "--", name)
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+        git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "index")
+        part.write_bytes(b"broken")
+        self.assertEqual(gate.published_versions({"page": self.image}, self.root), ({"page"}, {"page"}))
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(gate.main(["--manifest", str(manifest)]), 1)
+        self.assertFalse(json.loads(output.getvalue())["ok"])
+        part.write_bytes(payload)
+        _, unrelated = storage.encode(b'{"some":"other"}')
+        other, raw = next(iter(unrelated.items()))
+        (self.root / other).write_bytes(raw)
+        git("add", "--", other)
+        self.assertTrue(any("无关" in err for err in gate.staged_gate(self.data, self.root)))
+        git("restore", "--staged", "--", other)
+        changed = dict(self.data, extra="new")
+        index, parts = storage.encode(json.dumps(changed).encode())
+        manifest.write_bytes(index)
+        for path, raw in parts.items():
+            (self.root / path).write_bytes(raw)
+        git("add", "--", storage.MANIFEST, *parts)
+        self.assertEqual(gate.staged_gate(changed, self.root), [])
+        self.assertTrue(gate.staged_gate(self.data, self.root))
+        git("rm", "--cached", "-q", "--", name)
+        self.assertTrue(any("移除旧块" in err for err in gate.staged_gate(changed, self.root)))
 
     def test_external_pending_candidates_do_not_break_published_lookup(self):
         self.published_fixture()

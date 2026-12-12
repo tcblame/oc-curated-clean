@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from Dot本轮待办 import read_facts, repository_file
+from 漫画清单存储 import read_bytes
 from 漫画生产清单 import (READER_IMPACT_POLICY, WorkOrderReadStage, context_errors, fresh_work_order_read_errors,
                      review_time, round_read_errors)
 
@@ -284,7 +285,7 @@ def main():
     args = parser.parse_args()
     try:
         review = json.loads(args.review.read_bytes())
-        data = json.loads(args.manifest.read_bytes())
+        data = json.loads(read_bytes(args.manifest))
         image = next((image for image in data["images"] if image["image_id"] == review["image_id"]), None)
         require(image is not None, "审核图位未登记")
         origin = args.review.resolve().relative_to(args.repo_root.resolve()).as_posix() if args.recover_version else None

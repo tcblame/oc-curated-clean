@@ -10,6 +10,7 @@ from subprocess import CalledProcessError
 
 from Dot本轮待办 import ledger_reader, read_facts, repository_file, validated_workflow
 from 漫画提示词留档 import MANIFEST_PATH, prompt_digest, text_value, timestamp
+from 漫画清单存储 import read_bytes
 from 漫画生产清单 import ROOT, private_reference_batch, published_versions
 
 ERRORS = (CalledProcessError, OSError, TypeError, ValueError, KeyError, AttributeError)
@@ -346,7 +347,7 @@ def main():
     parser.add_argument("--local-facts", type=Path, action="append", default=[], help="同时核对未上传的真实调用事实 JSONL")
     args = parser.parse_args()
     try:
-        data = read_json(ROOT, MANIFEST_PATH)
+        data = json.loads(read_bytes(repository_file(ROOT, MANIFEST_PATH)))
         local = [row for path in args.local_facts for row in read_facts(path)]
         report = preflight(data, ROOT, args.plan, local, args.image)
     except ERRORS as exc:

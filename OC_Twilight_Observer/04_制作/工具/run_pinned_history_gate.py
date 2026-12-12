@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from pinned_historical_reads import PinnedHistoricalReads
+from 漫画清单存储 import read_bytes
 from 漫画生产清单 import (MANIFEST, ROOT, batch_gate, recovered_historical_repairs,
                          staged_gate)
 from 漫画提示词留档 import prompt_archive_gate
@@ -33,7 +34,7 @@ def main(argv=None):
         current = (root / MANIFEST.relative_to(ROOT)).resolve(strict=True)
         if not current.is_relative_to(root):
             raise ValueError("current manifest must be in the authorized local snapshot")
-        data = json.loads(current.read_bytes())
+        data = json.loads(read_bytes(current))
         detail = {}
         if x.gate.startswith("prompt-"):
             if x.work_order is not None:

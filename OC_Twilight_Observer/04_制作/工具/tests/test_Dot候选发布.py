@@ -14,6 +14,7 @@ import test_漫画生产清单 as production_fixtures
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from Dot候选发布 import AREA, GALLERY, INDEX, MANIFEST, README, RECORDS, STORIES, precheck_manifest, stage_publication
 from Dot准备清单回写 import git_blob
+from 漫画清单存储 import encode
 
 
 JOB = "publish-fixture"
@@ -119,6 +120,17 @@ class DotPublicationTests(unittest.TestCase):
         self.assertEqual(self.git("show", f":{STORY_TARGET}"), self.raw)
         self.assertEqual((self.root / ORIGINAL).read_bytes(), self.raw)
         self.assertEqual(self.git("rev-parse", "HEAD").decode().strip(), self.tip)
+
+    def test_candidate_reads_split_staging_and_legacy_base(self):
+        data = dict(self.manifest, schema_version=1, issues=[])
+        index, parts = encode((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode())
+        self.write(MANIFEST, index)
+        for name, raw in parts.items():
+            self.write(name, raw)
+        self.git("add", "--", MANIFEST, *parts)
+        # The stage check must resolve fragments from the index, not from the worktree.
+        self.write(next(iter(parts)), b"not the staged fragment")
+        self.assertEqual(self.stage([self.candidate()]), ([STORY_TARGET], ["story"]))
 
     def test_candidate_uses_committed_source_even_when_worktree_source_changes(self):
         file = self.candidate()
@@ -236,7 +248,7 @@ class DotPublicationTests(unittest.TestCase):
         self.manifest.update(schema_version=1, issues=[])
         self.manifest["images"].append(base)
         tools = Path(__file__).resolve().parents[1]
-        for name in ("漫画生产清单.py", "漫画提示词留档.py", "DotP06合成门禁.py"):
+        for name in ("漫画生产清单.py", "漫画提示词留档.py", "漫画清单存储.py", "DotP06合成门禁.py"):
             self.write(f"{AREA}/工具/{name}", (tools / name).read_bytes())
         files = self.register_gallery()
         self.story["base_image_ids"] = ["BASE"]

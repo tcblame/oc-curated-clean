@@ -71,7 +71,167 @@ async function restoreGitMaterial({fetchFile, runCommand, entryId, workspace, so
   }
   await Promise.all([worker(), worker(), worker()]);
   const output = await command('python3 ' + quote(runner) + ' restore --repo-root ' + quote(workspace) + ' --bridge-dir ' + quote(local) + ' --id ' + quote(entryId) + ' --expected-git-blob ' + quote(entry.source_git_blob));
+  if (entryId === 'production_manifest') {
+    const manifest = await restoreManifestParts({fetchFile, command, quote, workspace, entry, base64Ascii});
+    if (manifest) return {entryId, parts: entry.parts.length + manifest.parts, sourceGitBlob: entry.source_git_blob, result: manifest.result};
+  }
   return {entryId,parts:entry.parts.length,sourceGitBlob:entry.source_git_blob,result:output};
+}
+
+// 工作目录中的清单读取模块须来自 fetchFile 绑定的同一生产提交。
+async function restoreManifestParts({fetchFile, command, quote, workspace, entry, base64Ascii}) {
+  const productionDir = 'OC_Twilight_Observer/04_制作';
+  const partPrefix = productionDir + '/清单分块/';
+  const digestPattern = /^[0-9a-f]{64}$/;
+  const python = [
+    'import hashlib, importlib, json, os, pathlib, re, sys, tempfile',
+    'action, workspace, source, blob, *args = sys.argv[1:]',
+    'root = pathlib.Path(workspace).resolve()',
+    'production = root / "OC_Twilight_Observer" / "04_制作"',
+    'manifest = production / "漫画生产清单.json"',
+    'parts = production / "清单分块"',
+    'loader = production / "工具" / "漫画清单存储.py"',
+    'def contained(path):',
+    '    if path.resolve() != path or not path.is_relative_to(root):',
+    '        sys.exit("清单路径越界或含符号链接")',
+    '    return path',
+    'def git_blob(raw):',
+    '    return hashlib.sha1(b"blob " + str(len(raw)).encode() + bytes(1) + raw).hexdigest()',
+    'if action == "probe":',
+    '    if source != manifest.relative_to(root).as_posix():',
+    '        print("legacy")',
+    '        sys.exit()',
+    '    with contained(manifest).open("rb") as index_file:',
+    '        raw = index_file.read(524289)',
+    '    if len(raw) > 524288:',
+    '        if b"oc-comic-manifest-index-v1" in raw:',
+    '            sys.exit("清单索引过大")',
+    '        print("legacy")',
+    '        sys.exit()',
+    '    try:',
+    '        obj = json.loads(raw)',
+    '    except ValueError:',
+    '        if b"oc-comic-manifest-index-v1" in raw:',
+    '            sys.exit("清单索引 JSON 损坏")',
+    '        obj = None',
+    '    if not isinstance(obj, dict) or obj.get("format") != "oc-comic-manifest-index-v1":',
+    '        print("legacy")',
+    '        sys.exit()',
+    'if not contained(loader).is_file():',
+    '    if action == "probe":',
+    '        print("missing_loader")',
+    '        sys.exit()',
+    '    sys.exit("缺少固定生产提交的漫画清单存储.py")',
+    'sys.path.insert(0, str(loader.parent))',
+    'codec = importlib.import_module(loader.stem)',
+    'def index_raw():',
+    '    raw = contained(manifest).read_bytes()',
+    '    if not codec.is_index(raw) or git_blob(raw) != blob:',
+    '        sys.exit("清单索引与固定提交不符")',
+    '    return raw',
+    'def part_path(digest):',
+    '    if not re.fullmatch("[0-9a-f]{64}", digest):',
+    '        sys.exit("分块路径无效")',
+    '    return contained(parts / (digest + ".txt"))',
+    'def verify_part(target, cached):',
+    '    if cached.stat().st_size > 524288:',
+    '        raise ValueError("清单分块过大")',
+    '    codec.decode_part(target.relative_to(root).as_posix(), cached.read_bytes())',
+    'if action == "probe":',
+    '    print(len(codec.part_names(index_raw())))',
+    'elif action == "missing":',
+    '    start = int(args[0])',
+    '    names = sorted(codec.part_names(index_raw()))[start:start + 12]',
+    '    missing = []',
+    '    for name in names:',
+    '        digest = pathlib.PurePosixPath(name).stem',
+    '        target = part_path(digest)',
+    '        if name != target.relative_to(root).as_posix():',
+    '            sys.exit("分块路径与清单不符")',
+    '        try:',
+    '            verify_part(target, target)',
+    '        except (OSError, ValueError):',
+    '            missing.append(digest)',
+    '    print(json.dumps(missing))',
+    'elif action == "start":',
+    '    contained(parts).mkdir(parents=True, exist_ok=True)',
+    '    with tempfile.NamedTemporaryFile(dir=parts, prefix=".received-", delete=False) as received:',
+    '        received.write(args[0].encode("ascii"))',
+    '        print(pathlib.Path(received.name).name)',
+    'elif action in ("append", "install", "discard"):',
+    '    if not re.fullmatch(r"\\.received-[a-z0-9_]{8}", args[0]):',
+    '        sys.exit("分块临时文件名无效")',
+    '    received = contained(parts / args[0])',
+    '    if action == "append":',
+    '        with received.open("ab") as stream:',
+    '            stream.write(args[1].encode("ascii"))',
+    '    elif action == "install":',
+    '        target = part_path(args[1])',
+    '        verify_part(target, received)',
+    '        os.replace(received, target)',
+    '    else:',
+    '        received.unlink(missing_ok=True)',
+    'elif action == "finish":',
+    '    before = index_raw()',
+    '    logical = codec.read_bytes(manifest)',
+    '    if index_raw() != before:',
+    '        sys.exit("清单索引在恢复期间发生变化")',
+    '    print(json.dumps({"path":str(manifest),"bytes":len(logical),"sha256":hashlib.sha256(logical).hexdigest(),',
+    '                      "logical_git_blob":git_blob(logical),"source_git_blob":blob,"chunked":True}, ensure_ascii=False))',
+    '    print(manifest)',
+  ].join('\n');
+  const invoke = (action, ...args) => command(
+    ['python3', '-B', '-c', python, action, workspace, entry.source_path, entry.source_git_blob, ...args].map(quote).join(' ')
+  );
+  const probe = (await invoke('probe')).trim();
+  if (probe === 'legacy') return null;
+  if (probe === 'missing_loader') throw Error('工作目录缺少与固定生产提交一致的漫画清单存储.py');
+  const count = Number(probe);
+  if (!/^\d+$/.test(probe) || count < 1 || count > 4096) throw Error('清单索引分块数量不符');
+  function decodeReply(value, depth = 0) {
+    if (depth > 12 || value == null) return null;
+    if (typeof value === 'string') {
+      const data = value.trim();
+      if (data.length <= 524288 && /^[A-Za-z0-9+/]+={0,2}$/.test(data)) return data;
+      try {value = JSON.parse(value);} catch {return null;}
+    }
+    if (typeof value !== 'object' || value == null) return null;
+    if (value.isError === true) throw Error('GitHub工具返回错误，保留原回执再核对');
+    if (value.encoding === 'base64' && typeof value.content === 'string') {
+      return decodeReply(base64Ascii(value.content), depth + 1);
+    }
+    for (const item of Array.isArray(value) ? value : [value.content, value.text, value.structuredContent]) {
+      const data = decodeReply(item, depth + 1);
+      if (data) return data;
+    }
+    return null;
+  }
+  async function restorePart(digest) {
+    if (!digestPattern.test(digest)) throw Error('清单分块摘要不符');
+    const encoded = decodeReply(await fetchFile(partPrefix + digest + '.txt'));
+    if (!encoded) throw Error('清单分块缺失或截断：' + digest);
+    // Bash 的 -c 命令本身也是单个参数，留出脚本、路径和引号的空间。
+    const size = 96 * 1024;
+    const temporary = (await invoke('start', encoded.slice(0, size))).trim();
+    if (!/^\.received-[a-z0-9_]{8}$/.test(temporary)) throw Error('清单分块临时文件回执无效');
+    try {
+      for (let offset = size; offset < encoded.length; offset += size) {
+        await invoke('append', temporary, encoded.slice(offset, offset + size));
+      }
+      await invoke('install', temporary, digest);
+    } finally {
+      await invoke('discard', temporary);
+    }
+  }
+  for (let offset = 0; offset < count; offset += 12) {
+    const missing = JSON.parse((await invoke('missing', offset)).trim());
+    for (let start = 0; start < missing.length; start += 3) {
+      const results = await Promise.allSettled(missing.slice(start, start + 3).map(restorePart));
+      const failure = results.find(result => result.status === 'rejected');
+      if (failure) throw failure.reason;
+    }
+  }
+  return {parts: count, result: await invoke('finish')};
 }
 
 // 标准代码编排环境的一次调用入口：工具名取自真实工具表，不经聊天中转素材正文。
