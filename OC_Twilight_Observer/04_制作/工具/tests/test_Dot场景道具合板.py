@@ -124,6 +124,8 @@ class BoardTests(unittest.TestCase):
         self.assertTrue(Path(path).is_file())
         self.assertEqual((result["draft_reference"]["order"], result["repair_reference"]["index"]), (4, 4))
         self.assertIn("附件4", result["prompt_line"])
+        self.assertIn("光线", result["prompt_line"])
+        self.assertIn("相对尺寸", result["prompt_line"])
         self.assertEqual(result["draft_reference"]["sha256"], expected["draft_reference"]["sha256"])
         for record in result["draft_reference"]["input_board"]["sources"]:
             self.assertEqual(record["git_blob"], self.git("rev-parse", "HEAD:" + record["path"]).decode().strip())

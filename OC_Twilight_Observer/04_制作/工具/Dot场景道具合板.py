@@ -15,7 +15,7 @@ from 漫画生产清单 import ROOT, private_reference_batch, published_versions
 CACHE = ".cache/dot-private"
 IDENTITY = ("bytes", "sha256", "git_blob")
 ROLE = "本页场景与关键道具合板"
-EXCLUDE = "仅作输入参考，不继承合板分区、边框、文字、人物或漫画构图。"
+EXCLUDE = "仅作输入参考，不继承合板分区、留白、边框、文字、人物、相对尺寸或写实画风。"
 
 
 def require(condition, message):
@@ -108,7 +108,7 @@ def render(root, page, story, assets, second=None, *, private=True, read=read_so
         sources.append({"image_id": key, "version": asset["version"], "path": name, **frozen,
                         "dimensions": list(im.size), "region": region,
                         "box_xyxy": [left, top, left + tile.width, top + tile.height],
-                        "role": "场景空间、方位与陈设" if scene else "关键道具的形状、材质与配色",
+                        "role": "场景空间、光线、方位与陈设" if scene else "关键道具的形状、材质与配色",
                         "do_not_inherit": "不照搬镜位、人物和动作。" if scene else "不照搬摆位、背景和状态。"})
     output = io.BytesIO()
     board.save(output, format="PNG")

@@ -90,6 +90,7 @@ class SupplyLauncherTests(unittest.TestCase):
         self.assertIn("--free-story --prefix", prompt)
         self.assertIn("题目和情节由 DS 自定", prompt)
         self.assertNotIn("--title", prompt)
+        self.assertIn("逐项回查本篇", prompt)
 
     def test_launcher_uses_luna_and_one_sol_max_worker(self):
         log = self.root / "luna.jsonl"
