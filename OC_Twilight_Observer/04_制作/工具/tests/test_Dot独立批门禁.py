@@ -104,6 +104,23 @@ class IndependentInitialTests(unittest.TestCase):
         self.assertEqual(ids, self.refs[2:])
         self.assertEqual([r["action"] for r in rows[:2]], ["reconcile_inflight", "reconcile_actual_call"])
         self.assertEqual(dispatch(facts)[0], ids)
+
+        def collect(local):
+            q = planner.queue(self.data, self.root, work_order=self.cycle, local_facts=local)
+            return planner.dispatch_plan([q])["scopes"]
+
+        finished = []
+        for iid in self.refs:
+            call = dict(start, budget_id=iid, target_id=iid)
+            finished.extend([call, dict(call, state="completed", image_version="v001", sha256="b"*64)])
+        self.assertEqual(collect(finished[:-1]), [])  # 末张在途
+        self.assertEqual(collect(finished[:-1] + [dict(finished[-1], state="failed")]), [])
+        self.assertEqual(collect(finished + [dict(finished[-1], sha256="a"*64)]), [])
+        group, = collect(finished)
+        self.assertFalse(group["initial_preflight"] or group["parallel_review"])
+        self.assertEqual([r["image_id"] for r in group["collect_initial_outputs"]], self.refs)
+        self.assertEqual(group["collect_initial_outputs"][0]["sha256"], "b"*64)
+        self.assertEqual(collect(finished), [group])
         self.generate(self.refs[1:])
         self.assertFalse(self.run_gate("plan")[1]["suggested_members"])
 

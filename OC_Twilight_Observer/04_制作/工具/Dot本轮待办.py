@@ -636,9 +636,26 @@ def dispatch_plan(scopes):
 
     # 同一冻结轮只发一个阶段。逐笔回收实际终态，最后一张完成前不派返修候选读者。
     for scope in scopes:
-        if not scope["ok"] or scope.get("stage") != "repair":
+        if not scope["ok"] or scope.get("stage") not in {"initial", "repair"}:
             continue
         rows = scope["pages"]
+        if scope["stage"] == "initial":
+            # 已绑定首审输入的图位由 plan 排除，只归集尚待登记且已出齐的原件。
+            if not rows or any(r["action"] != "reconcile_actual_call"
+                               or r["ledger"].get("error") or r["ledger"]["inflight"]
+                               or r["ledger"]["latest_terminal"].get("state") != "completed"
+                               for r in rows):
+                continue
+            groups[scope["work_order"], scope["round_id"]] = {
+                "work_order": scope["work_order"], "round_id": scope["round_id"],
+                "initial_phase": scope["initial_phase"], "handoff_source": scope["handoff_source"],
+                "round_preparation": [], "batch_preflight": [], "parallel_review": [],
+                "initial_preparation": [], "initial_preflight": [],
+                "collect_initial_outputs": [
+                    {"image_id": r["image_id"], "story_id": r["story_id"], "kind": r["kind"],
+                     "ledger_source": r["ledger"]["source"], **r["ledger"]["latest_terminal"]} for r in rows],
+            }
+            continue
         if any(row["action"] in {"prepare_batch_preflight", "reconcile_inflight", "reconcile_ledger",
                                  "record_exhausted_budget"} for row in rows):
             continue
