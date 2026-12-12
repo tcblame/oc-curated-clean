@@ -1,0 +1,64 @@
+{
+  "image_id": "DS20261126-10-P02",
+  "batch_id": "READER-20261212-NINE:DS20261126-10-P02",
+  "batch_round_id": "READER-20261212-NINE-R01",
+  "round": 1,
+  "image_version": "v015",
+  "image_sha256": "4fe852878eb301a2cde9b30c3ecd63c87e44ec850cfb431c17dc0e283e90f53b",
+  "policy_version": "reader-impact-v1",
+  "outcome": "fail",
+  "context_mode": "fresh_subagent",
+  "context_id": "nine_map",
+  "context_evidence": "独立上下文 nine_map：只交付原件、正文和 TaskSpec，不带旧结论（原报告摘要 8cb4d6b1e55976916c98a493917cf61dd6ed77bc117aff798c7194b88d6e5796）",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "nine_map",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "full_image_open_count": 1,
+  "opened_at": "2026-12-12T12:46:18.350399218Z",
+  "render_returned_at": "2026-12-12T12:46:18.634962719Z",
+  "initial_verdict_at": null,
+  "reviewed_at": "2026-12-12T12:53:10Z",
+  "review_time_note": "结论确认实时时刻；原判落笔未单取 UTC，图像返回时刻另列，未补写旧时刻或重开图。",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "source_report_sha256": "8cb4d6b1e55976916c98a493917cf61dd6ed77bc117aff798c7194b88d6e5796",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/DS20261126-10-P02_v015_读图原证.json",
+  "observations": "- 2,959,789 B；SHA-256 4fe852878eb301a2cde9b30c3ecd63c87e44ec850cfb431c17dc0e283e90f53b；Git blob 70a2bfb3dd96d60790c7be6073bab470bd5dac32；实际可见 2026-12-12T12:46:18.350399218Z → 2026-12-12T12:46:18.634962719Z。\n- 盲读：手机没标阶梯，两人停下小车，朋友试台阶、发现车过不去，改成分别托纸箱走；最后一格短发朋友在前先下，未央在后一阶，同向各抱一箱，车留一箱。人物衣发、红框深布折叠车、三箱、绿棚均认得。分格清晰；G1 先未央后短发，G2 先短发后未央，G3 三句按短发→未央→短发，七句对应；G4 无字。G3 双手托箱和“箱底软”能读，纸壳实际变形程度非阻塞。\n- 硬伤：G1 从车后看，近景两人和车立于最低平地，横向踏面及朝向读者的一系列立面连续抬高到远处绿棚方向，明确读成“车在楼梯底下，目的地在上方”。G2 朋友从车所在高层试脚向下一层，G4 也明白显示两人朝同一个绿棚方向下楼。这不是阶数或透视美观问题，台阶阻断→抬箱下去→到活动中心正是本篇主因果；正文与 P02 G1 TaskSpec 均要求车停上端、棚在下端远处，P04 场地也把台阶画在抵达者身后上方。\n- 只需修正 G1 高低关系：近景人物及车在上端平地，踏步越走越低，低处平巷尽端有同一绿棚。保留人物、车、参考构图语义及七句，G2–G4 不动。",
+  "challenge_checks": [
+    {
+      "severity": "blocking",
+      "question": "首格坡向反读是否读得清楚？",
+      "location": "G1→G2/G4",
+      "observation": "G1 近处车和人像在台阶下，远处绿棚在上；G2 和 G4 却明确搬箱下台阶。",
+      "result": "fail",
+      "reader_impact": "会先以为目的地在楼上，后面同一路径却突然变成下行。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "RIN-DS20261126-10-P02-20261212-R01-01",
+      "severity": "blocking",
+      "category": "continuity_regression",
+      "location": "G1→G2/G4",
+      "observation": "G1 近处车和人像在台阶下，远处绿棚在上；G2 和 G4 却明确搬箱下台阶。",
+      "reader_impact": "会先以为目的地在楼上，后面同一路径却突然变成下行。",
+      "expected": "仅反转 G1 的高低关系：车人留上平地，绿棚在阶下，锁其它格及原七句。"
+    }
+  ],
+  "issue_ids": [
+    "RIN-DS20261126-10-P02-20261212-R01-01"
+  ],
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/map-review.md"
+}

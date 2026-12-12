@@ -1,0 +1,64 @@
+{
+  "image_id": "DS20261126-10-P06",
+  "batch_id": "READER-20261212-NINE:DS20261126-10-P06",
+  "batch_round_id": "READER-20261212-NINE-R01",
+  "round": 1,
+  "image_version": "v007",
+  "image_sha256": "2b463f73d3339d15d56ffdfaf8540f36e1b5bb3df55ba423698a935b6aae7d95",
+  "policy_version": "reader-impact-v1",
+  "outcome": "fail",
+  "context_mode": "fresh_subagent",
+  "context_id": "nine_map",
+  "context_evidence": "独立上下文 nine_map：只交付原件、正文和 TaskSpec，不带旧结论（原报告摘要 8cb4d6b1e55976916c98a493917cf61dd6ed77bc117aff798c7194b88d6e5796）",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "nine_map",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "full_image_open_count": 1,
+  "opened_at": "2026-12-12T12:46:27.326111911Z",
+  "render_returned_at": "2026-12-12T12:46:27.592808208Z",
+  "initial_verdict_at": null,
+  "reviewed_at": "2026-12-12T12:53:10Z",
+  "review_time_note": "结论确认实时时刻；原判落笔未单取 UTC，图像返回时刻另列，未补写旧时刻或重开图。",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "source_report_sha256": "8cb4d6b1e55976916c98a493917cf61dd6ed77bc117aff798c7194b88d6e5796",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/DS20261126-10-P06_v007_读图原证.json",
+  "observations": "- 3,071,166 B；SHA-256 2b463f73d3339d15d56ffdfaf8540f36e1b5bb3df55ba423698a935b6aae7d95；Git blob 70fd70174191e511a3e03d9a233b4bebc700e9ed；实际可见 2026-12-12T12:46:27.326111911Z → 2026-12-12T12:46:27.592808208Z。\n- 盲读：未央端水喂短发朋友，后者握车就饮，抬头抱怨；未央笑答又自己喝，短发朋友继续推空车，回正动作有箭头。三句「喝一口，酸得提神。／你故意的。／真酸。」说话人与顺序明确。两格转通栏的节奏、人物、车与旧绳、夕照双影都能接，纠偏整体靠箭头示意不另立阻塞。\n- 硬伤：剧情卖点是未央把 P05 自己没喝完的**同一杯**递过去，随即自己喝完。P05 的手持杯无盖无吸管；P06 G1 一眼能看到杯盖与深色吸管，短发朋友实际由吸管饮用，G2 同一新增吸管竖在杯上，G3 未央又改为从杯口直接仰饮、不见吸管。没有画出加/撤盖或吸管的过渡。这是特写中核心道具连同核心动作改变，不是杯口微小形状；同样是柠檬水且大意能读，不意味着物件严格连续。最小修正：仅 P06 G1/G2 将饮具统一成 P05 与 G3 自然呈现的透明杯、柠檬片，无盖/无吸管；G1 让杯沿与短发朋友就未央手轻啜的动作相合。不改三句、人物、车及尾格。",
+  "challenge_checks": [
+    {
+      "severity": "blocking",
+      "question": "同一杯凭空换杯盖和吸管是否读得清楚？",
+      "location": "P05 G2–G4→P06 G1–G3",
+      "observation": "P05 开口无吸管；P06 G1/2 突增盖与吸管，还就着吸管喝，G3 又以杯沿直接喝。",
+      "result": "fail",
+      "reader_impact": "关键动作是两人分享未央手里同一杯，会读成换杯或遗漏了一次换饮具。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "RIN-DS20261126-10-P06-20261212-R01-01",
+      "severity": "blocking",
+      "category": "continuity_regression",
+      "location": "P05 G2–G4→P06 G1–G3",
+      "observation": "P05 开口无吸管；P06 G1/2 突增盖与吸管，还就着吸管喝，G3 又以杯沿直接喝。",
+      "reader_impact": "关键动作是两人分享未央手里同一杯，会读成换杯或遗漏了一次换饮具。",
+      "expected": "仅统一 G1/G2 为已接清的开口杯，喝法改就杯沿；保留其他剧情和对白。"
+    }
+  ],
+  "issue_ids": [
+    "RIN-DS20261126-10-P06-20261212-R01-01"
+  ],
+  "raw_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/map-review.md"
+}
