@@ -11,7 +11,7 @@ from 漫画提示词留档 import (MANIFEST_PATH, REPAIR_CANDIDATE_COUNT, effect
                       repair_candidate_group, repo_path, rows_from, signature, timestamp)
 from 漫画清单存储 import read_bytes
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
-                      published_versions, thresholds_are_advisory, work_order_read_stages)
+                      pending_base_publications, published_versions, thresholds_are_advisory, work_order_read_stages)
 
 
 def repository_file(root, name):
@@ -360,8 +360,15 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
                               pages=list(initial_rows(data, order, root, set(pending), images, ledger_for)))
                 result["review_preparation"] = review_preparation(data["stories"], images, result["pages"])
                 return result
+        if work_order and wave.get("closed_at"):
+            sources = pending_base_publications(order, images)
+            if sources:
+                result["publish_base"] = {"work_order": work_order, "sources": sources}
+                for iid in sources:
+                    result["suggested_members"].pop(iid, None)
         if plan.get("suggested_blocked"):
-            result["suggested_blocked"] = plan["suggested_blocked"]
+            due = result.get("publish_base", {}).get("sources", {})
+            result["suggested_blocked"] = {i: item for i, item in plan["suggested_blocked"].items() if i not in due}
         result["pages"] = list(planned_pages(result, images, ledger_for))
         for row in result["pages"]:
             attach_comparisons(row)
@@ -541,6 +548,8 @@ def later_completed_output(image, member, ledger):
 
 
 def planned_pages(scope, images, ledger_for):
+    for iid, rid in scope.get("publish_base", {}).get("sources", {}).items():
+        yield {"image_id": iid, "action": "publish_base", "source_round_id": rid, "ledger": ledger_for(iid)[0]}
     for iid, blocker in scope.get("suggested_blocked", {}).items():
         yield {"image_id": iid, "action": "blocked", "blocker": blocker, "ledger": ledger_for(iid)[0]}
     for iid, member in scope.get("suggested_members", {}).items():
@@ -675,6 +684,11 @@ def dispatch_plan(scopes):
 
     # 同一冻结轮只发一个阶段。逐笔回收实际终态，最后一张完成前不派返修候选读者。
     for scope in scopes:
+        if scope["ok"] and scope.get("publish_base"):
+            key = (scope["work_order"], scope["round_id"])
+            groups[key] = {"work_order": key[0], "round_id": key[1], "publish_base": scope["publish_base"],
+                           "round_preparation": [], "batch_preflight": [], "parallel_review": []}
+            continue
         if not scope["ok"] or scope.get("stage") not in {"initial", "repair"}:
             continue
         rows = scope["pages"]

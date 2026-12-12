@@ -141,6 +141,14 @@ class WakeQueueTests(unittest.TestCase):
         [group] = [g for g in plan["dispatch_plan"]["scopes"] if g["work_order"] == "reader"]
         self.assertEqual([p["image_id"] for p in group["round_preparation"]], [scope["pages"][1]["image_id"]])
 
+    def test_pending_publication_precedes_another_round_without_reassigning_readers(self):
+        scope = {"stage": "plan", "work_order": "w", "round_id": "r", "ok": True,
+                 "publish_base": {"work_order": "w", "sources": {"p": "r0"}},
+                 "pages": [{"image_id": "p", "action": "publish_base", "ledger": {}}]}
+        group, = planner.dispatch_plan([scope])["scopes"]
+        self.assertEqual(group["publish_base"]["sources"], {"p": "r0"})
+        self.assertFalse(group["parallel_review"] or group["round_preparation"])
+
     def test_dispatch_groups_same_round_and_conflicts_do_not_block_other_pages(self):
         def page(iid, action, *, inflight=False):
             return {"image_id": iid, "action": action, "image_version": "v2", "image_sha256": "a" * 64,

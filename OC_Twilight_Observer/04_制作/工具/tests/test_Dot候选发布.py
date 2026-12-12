@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+from contextlib import nullcontext
 import zlib
 
 import test_漫画生产清单 as production_fixtures
@@ -14,6 +16,7 @@ import test_漫画生产清单 as production_fixtures
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from Dot候选发布 import AREA, GALLERY, INDEX, MANIFEST, README, RECORDS, STORIES, precheck_manifest, stage_publication
 from Dot准备清单回写 import git_blob
+from Dot候选发布 import prepare_base_publication
 from 漫画清单存储 import encode
 
 
@@ -120,6 +123,53 @@ class DotPublicationTests(unittest.TestCase):
         self.assertEqual(self.git("show", f":{STORY_TARGET}"), self.raw)
         self.assertEqual((self.root / ORIGINAL).read_bytes(), self.raw)
         self.assertEqual(self.git("rev-parse", "HEAD").decode().strip(), self.tip)
+
+    def private_candidate(self):
+        source = ".cache/dot-private/P01_v003.png"
+        self.image.update(kind="comic", path=source, page=1, layout_source=f"{ROOT}/分镜.json",
+                          state="dot_review_pending", release_eligible=False,
+                          review_batch={"batch_id": "b", "work_order_id": "A", "status": "completed"},
+                          dot_repairs=[{"round": 3, "batch_id": "b", "batch_round_id": "R03"}])
+        self.image["identity"]["git_blob"] = git_blob(self.raw)
+        order = {"work_order_id": "A", "image_ids": ["P01"],
+                 "rounds": [{"round_id": "R03", "closed_at": "2026-12-01T10:00:00Z"}]}
+        self.manifest["schedule"] = {"dot": {"batch_workflow": {"incremental_work_orders": [order]}}}
+        self.write(MANIFEST, self.manifest)
+        self.tip = self.commit()
+        args = ("A", self.tip, JOB, "2026-12-01T11:00:00Z")
+        with patch.dict(order["rounds"][-1], closed_at=None), self.assertRaisesRegex(ValueError, "尚未封账"):
+            prepare_base_publication(self.manifest, *args)
+        spec = prepare_base_publication(self.manifest, *args)
+        self.assertEqual(order["rounds"][-1]["deferred_publication"]["sources"], {"P01": "R03"})
+        self.assertIsNone(prepare_base_publication(self.manifest, *args))
+        self.write(MANIFEST, self.manifest)
+        self.git("add", "--", MANIFEST)
+        return spec["files"]
+
+    def test_verified_private_original_only_stages_registered_formal_png(self):
+        files = self.private_candidate()
+        cache = self.root / "isolated"
+        raw = cache / files[0]["source"]
+        raw.parent.mkdir(parents=True)
+        raw.write_bytes(self.raw)
+        with patch("Dot审核身份.private_review_root", return_value=nullcontext(cache)), \
+                patch("漫画生产清单.image_record_errors", return_value=[]):
+            self.assert_rejected([dict(files[0], source=".cache/dot-private/other.png")], "同版私档")
+            self.assert_rejected([dict(files[0], source_blob="1" * 40)], "同版私档")
+            raw.write_bytes(self.raw[:-1] + b"x")
+            self.assert_rejected(files, "PNG 字节")
+            raw.write_bytes(self.raw)
+            paths, _ = self.stage(files)
+        self.assertEqual(paths, [f"{ROOT}/AI同意/P01_v003_阅读审核.png"])
+        self.assertEqual(self.git("show", ":" + paths[0]), self.raw)
+        self.assertEqual(set(self.index_changes()), {MANIFEST, paths[0]})
+
+    def test_failed_review_cannot_read_or_stage_cached_pixels(self):
+        files = self.private_candidate()
+        with patch("Dot审核身份.private_review_root") as cache, \
+                patch("漫画生产清单.image_record_errors", return_value=["未通过"]):
+            self.assert_rejected(files, "未达标")
+            cache.assert_not_called()
 
     def test_candidate_reads_split_staging_and_legacy_base(self):
         data = dict(self.manifest, schema_version=1, issues=[])

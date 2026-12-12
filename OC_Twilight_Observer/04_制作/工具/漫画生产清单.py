@@ -1460,11 +1460,78 @@ def work_order_candidate_identity(image):
     return image.get("version"), (image.get("identity") or {}).get("sha256")
 
 
+def pending_base_publications(order, images):
+    """按工单从各页已完成的处置取原轮。审核通过但未入 Git 的旧页也须接回。"""
+    sources = {}
+    for iid in sorted(order["image_ids"]):
+        image = images[iid]
+        batch = image.get("review_batch") or {}
+        if (image.get("kind") != "comic" or image.get("release_eligible") is not False
+                or batch.get("status") != "completed" or batch.get("work_order_id") != order["work_order_id"]):
+            continue
+        private = (image.get("path") or "").startswith(".cache/dot-private/")
+        if not private and image.get("state") != "dot_review_passed_working_candidate":
+            continue
+        fixes = [r for r in image.get("dot_repairs", []) if r.get("batch_id") == batch["batch_id"]]
+        last = max(fixes, key=lambda r: r["round"], default={})
+        sources[iid] = last.get("batch_round_id")
+    return sources
+
+
+def formal_base_path(image):
+    return (Path(image["layout_source"]).parent / "AI同意" /
+            f"P{image['page']:02}_{image['version']}_阅读审核.png").as_posix()
+
+
+def sealed_confirmation_disposition(root, revision, order_id, source, member, last, original, opened):
+    """本轮最后的正式复审比入轮读次多一票。只认已入生产树的同版零调用处置。"""
+    iid = original["image_id"]
+    rid, number = source["round_id"], last["round"]
+    fixes = [f for f in original.get("dot_repairs", []) if f.get("batch_id") == member["batch_id"]
+             and f.get("round") == number]
+    if len(fixes) != 1:
+        return False
+    fix = fixes[0]
+    path, _, pointer = (fix.get("evidence") or "").partition("#")
+    identity = original["version"], original["identity"]["sha256"]
+    times = [review_time(t) for t in (source["opened_at"], last.get("reviewed_at"), source["closed_at"],
+                                      fix.get("completed_at"), original["review_batch"].get("completed_at"))]
+    if (not all(times) or not times[0] <= times[1] <= times[2] <= times[3] <= times[4] <= opened
+            or last.get("batch_round_id") != rid or last.get("review_phase") != "batch_rereview"
+            or (last.get("image_version"), last.get("image_sha256")) != identity
+            or fix.get("batch_round_id") != rid or fix.get("image_id") != iid or fix.get("model_call_count") != 0
+            or any((fix.get(side + "_version"), fix.get(side + "_sha256")) != identity for side in ("input", "output"))
+            or pointer != f"/rows/{iid}" or not path.startswith("OC_Twilight_Observer/04_制作/日志/")
+            or not path.endswith(".json") or ".." in path.split("/")):
+        return False
+    try:
+        record = json.loads(subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=root, stderr=subprocess.PIPE))
+    except (ValueError, OSError, subprocess.CalledProcessError):
+        return False
+    return (isinstance(record, dict) and record.get("work_order_id") == order_id
+            and isinstance(record.get("rows"), dict) and record["rows"].get(iid) == fix
+            and fix.get("action") == "no_repair_needed" and fix.get("review_evidence") == last.get("evidence"))
+
+
 def deferred_publication_gate(data, order, wave, images, root, *, history=None):
     """Release unchanged candidates using the completed dispositions of their original rounds."""
     publication = wave["deferred_publication"]
     revision, sources = publication["source_revision"], publication["sources"]
-    if history is not None:
+    live = publication.get("source_kind") == "production_base"
+    if live:
+        # 新事务的基线是当前生产树本身。隔离 intake 仅多出请求及补丁，不映射为迁移前历史。
+        try:
+            if history is not None:
+                history.anchor(root, "HEAD")
+            subprocess.run(["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=root,
+                           capture_output=True, check=True)
+            current = json.loads(storage.read_git(root, "HEAD"))
+            old = json.loads(storage.read_git(root, revision))
+            if current != old and current != data:
+                return ["发布基线与实际生产清单不同"]
+        except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+            return [f"无法核实正式图的生产基线：{exc}"]
+    elif history is not None:
         try:
             history.anchor(root, "HEAD")
             old = json.loads(historical_manifest(root, revision, history))
@@ -1483,6 +1550,8 @@ def deferred_publication_gate(data, order, wave, images, root, *, history=None):
     old_rounds = {r["round_id"]: r for r in old_order.get("rounds", [])}
     current_rounds = {r["round_id"]: r for r in order["rounds"]}
     old_images = {image["image_id"]: image for image in old.get("images", [])}
+    if live and (not old_order or sources != pending_base_publications(old_order, old_images)):
+        return ["补交范围必须包含源工单全部已完成且尚未入库的基础页及其真实处置轮"]
     stages = work_order_read_stages(old_order, old_images)
     errors = []
     for iid, source_id in sources.items():
@@ -1507,25 +1576,39 @@ def deferred_publication_gate(data, order, wave, images, root, *, history=None):
                  and f.get("round") == member.get("round")]
         disposition = fixes[0] if len(fixes) == 1 else {}
         end = review_time(disposition.get("completed_at"))
-        if (last.get("round") != member.get("round") or last.get("outcome") != "pass"
-                or disposition.get("action") != "no_repair_needed" or not end or end > closed
-                or disposition.get("batch_round_id") != source_id
-                or disposition.get("review_evidence") != last.get("evidence")):
+        recorded = (last.get("round") == member.get("round") and disposition.get("action") == "no_repair_needed"
+                    and end and end <= closed and disposition.get("batch_round_id") == source_id
+                    and disposition.get("review_evidence") == last.get("evidence"))
+        if live and last.get("round") == member["round"] + 1:
+            recorded = sealed_confirmation_disposition(root, revision, order["work_order_id"], source,
+                                                        member, last, original, review_time(wave["opened_at"]))
+        if last.get("outcome") != "pass" or not recorded:
             errors.append(f"{iid}: 补充暂存缺少原轮已完成的同版通过及处置")
             continue
-        if (original.get("state") != "dot_review_passed_working_candidate"
+        private = live and (original.get("path") or "").startswith(".cache/dot-private/")
+        if private:
+            if (not layout or original["path"] != f".cache/dot-private/{iid}_{identity[0]}.png"
+                    or not (original.get("identity") or {}).get("git_blob")):
+                errors.append(f"{iid}: 私档来源须为生产清单中同图位同版的已验收原件")
+                continue
+        elif (original.get("state") != "dot_review_passed_working_candidate"
                 or original.get("release_eligible") is not False or not source_path or not layout
                 or source_path != original.get("path") or not candidate.get("git_blob")
                 or identity != (candidate.get("version"), candidate.get("sha256"))):
             errors.append(f"{iid}: 源清单未登记可核验的已通过工作原图")
             continue
-        target = Path(layout).parent / "AI同意" / f"P{original['page']:02}_{identity[0]}_阅读审核.png"
-        expected = {**original, "path": target.as_posix(), "state": "dot_review_passed_committed",
+        expected = {**original, "path": formal_base_path(original), "state": "dot_review_passed_committed",
                     "release_eligible": True}
         if image != expected:
             errors.append(f"{iid}: 补充暂存只允许把已通过的同版工作原图转入正式图位")
             continue
-        if history is not None:
+        if private:
+            # 发布后不再依赖本机缓存。正式路径须指向原账本的同一 Git 对象。
+            entry = subprocess.run(["git", "rev-parse", "--verify", ":" + image["path"]], cwd=root,
+                                   capture_output=True, text=True)
+            if entry.returncode or entry.stdout.strip() != original["identity"]["git_blob"]:
+                errors.append(f"{iid}: 正式图片与已验收私档 Git 对象不同")
+        elif history is not None and not live:
             try:
                 history.read(revision, source_path, expected_blob=candidate["git_blob"], expected_sha256=identity[1])
             except (OSError, ValueError) as exc:

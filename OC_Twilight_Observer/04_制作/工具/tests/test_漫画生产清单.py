@@ -1194,6 +1194,31 @@ class GateTests(unittest.TestCase):
     def order_gate(self, step, image=None):
         return gate.batch_gate(self.data, step, image, root=self.root, work_order="reader")
 
+    def test_last_confirmation_may_have_an_exact_committed_post_close_disposition(self):
+        stamp = lambda m: f"2026-11-25T08:{m:02}:00+08:00"
+        source = {"round_id": "R3", "opened_at": stamp(1), "closed_at": stamp(3)}
+        last = {"batch_round_id": "R3", "round": 4, "review_phase": "batch_rereview",
+                "reviewed_at": stamp(2), "image_version": "v2", "image_sha256": self.image["identity"]["sha256"],
+                "evidence": "real-read.json"}
+        fix = {"round": 4, "image_id": "page", "batch_id": "batch-v2", "batch_round_id": "R3",
+               "model_call_count": 0, "action": "no_repair_needed", "completed_at": stamp(4),
+               "input_version": "v2", "output_version": "v2", "review_evidence": last["evidence"],
+               "input_sha256": last["image_sha256"], "output_sha256": last["image_sha256"],
+               "evidence": "OC_Twilight_Observer/04_制作/日志/receipt.json#/rows/page"}
+        self.image["dot_repairs"] = [fix]
+        raw = json.dumps({"work_order_id": "w", "rows": {"page": fix}}).encode()
+        def ok():
+            return gate.sealed_confirmation_disposition(self.root, "a" * 40, "w", source,
+                {"batch_id": "batch-v2"}, last, self.image, gate.review_time("2026-11-25T10:00:00+08:00"))
+        with patch("subprocess.check_output", return_value=raw):
+            self.assertTrue(ok())
+            with patch.dict(fix, reason="changed"):
+                self.assertFalse(ok())
+            with patch.dict(last, reviewed_at=stamp(5)):
+                self.assertFalse(ok())
+            with patch.dict(last, image_version="v3"):
+                self.assertFalse(ok())
+
     def test_deferred_publication_stages_only_unchanged_approved_pages(self):
         _, order, records = self.incremental_pair()
         manifest = self.root / gate.MANIFEST.relative_to(gate.ROOT)

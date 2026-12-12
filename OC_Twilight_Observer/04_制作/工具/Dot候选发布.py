@@ -212,6 +212,55 @@ def check_gallery(work, staged, gallery, stories, images, old_images):
     return associated
 
 
+def prepare_base_publication(data, work_order, base, job_id, when):
+    """只从已封账的生产清单推导整组路径，不接收调用方指定的图片或改审记录。"""
+    from 漫画生产清单 import formal_base_path, pending_base_publications
+
+    orders = data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"]
+    order = next((o for o in orders if o["work_order_id"] == work_order), None)
+    require(order and order.get("rounds") and order["rounds"][-1].get("closed_at"), "找不到工单或最新轮尚未封账")
+    images = object_rows(data["images"], "image_id")
+    sources = pending_base_publications(order, images)
+    if not sources:
+        return None
+    require(all(sources.values()), "达标图缺少原轮处置，请从真实回执补齐")
+    files, stories = [], set()
+    for iid in sources:
+        image = images[iid]
+        target = formal_base_path(image)
+        files.append({"source": image["path"], "target": target,
+                      "source_blob": image["identity"].get("git_blob") or image["work_order_candidate"]["git_blob"]})
+        stories.add(image["story_id"])
+        image.update(path=target, release_eligible=True, state="dot_review_passed_committed")
+    order["rounds"].append({"round_id": job_id, "members": {}, "opened_at": when, "closed_at": when,
+                            "deferred_publication": {"source_kind": "production_base",
+                                                     "source_revision": base, "sources": sources}})
+    return {"operation": "publish", "files": files, "stories": sorted(stories),
+            "checks": [{"gate": "staged", "work_order": work_order}]}
+
+
+def private_base_blob(work, old_data, original, image, file):
+    from Dot审核身份 import private_review_root
+    from 漫画生产清单 import formal_base_path, image_record_errors
+
+    source, target, oid = file["source"], file["target"], file["source_blob"]
+    batch = original.get("review_batch") or {}
+    require(original.get("kind") == "comic" and batch.get("status") == "completed"
+            and original.get("release_eligible") is False and original.get("path") == source
+            and source == f".cache/dot-private/{original['image_id']}_{original['version']}.png"
+            and target == formal_base_path(original) and oid == original["identity"].get("git_blob")
+            and image == dict(original, path=target, state="dot_review_passed_committed", release_eligible=True),
+            "只可将已完成的同版私档原件转入本篇正式基础页")
+    errors = image_record_errors(old_data, original, root=work)
+    require(not errors, f"私档页未达标：{errors[:3]}")
+    with private_review_root(work, old_data, original) as root:
+        require(root != work, "私档正式发布须设置 OC_DOT_REPAIR_CACHE")
+        raw = (root / source).read_bytes()
+    check_png(raw, original, target)
+    require(git(work, "hash-object", "-w", "--stdin", data=raw).decode().strip() == oid,
+            "已验收原件的 Git 对象不符")
+
+
 def stage_publication(work: Path, tip: str, job_id: str, files: list, stories: list) -> tuple[list[str], list[str]]:
     """验证全部候选后暂存，返回实际改动文件及待执行整篇门禁的故事。"""
     require(isinstance(tip, str) and re.fullmatch(SHA1, tip) and git(work, "rev-parse", "HEAD").decode().strip() == tip,
@@ -246,9 +295,11 @@ def stage_publication(work: Path, tip: str, job_id: str, files: list, stories: l
         require(path not in seen, "候选目标路径重复")
         seen.add(path)
         oid = item["source_blob"]
-        require(isinstance(oid, str) and re.fullmatch(SHA1, oid) and tree_blob(work, tip, str(source)) == oid,
-                "候选来源不是固定 Git 提交中的指定普通 blob")
         kind = target_kind(target)
+        private = kind == "story" and source.parent == PurePosixPath(".cache/dot-private")
+        require(isinstance(oid, str) and re.fullmatch(SHA1, oid)
+                and (private or tree_blob(work, tip, str(source)) == oid),
+                "候选来源不是固定 Git 提交中的指定普通 blob")
         old_blob = tree_blob(work, tip, path)
         readable_target(work, path, old_blob)
         if kind in {"index", "record", "markdown"}:
@@ -265,7 +316,12 @@ def stage_publication(work: Path, tip: str, job_id: str, files: list, stories: l
             require(target.parent == root / "AI同意" and image["image_id"] in (
                 page_ids(story, "base_image_ids") + page_ids(story, "final_4k_image_ids")),
                 f"正式图位不属于该篇已登记页图：{path}")
-            check_image(work, file, image, story)
+            if private:
+                require(old_blob is None and image["image_id"] in page_ids(story, "base_image_ids"),
+                        "私档只可新增已登记的基础页")
+                private_base_blob(work, old_data, old_images[image["image_id"]], image, file)
+            else:
+                check_image(work, file, image, story)
             if oid != old_blob:
                 affected.add(image["story_id"])
         if oid == old_blob:
