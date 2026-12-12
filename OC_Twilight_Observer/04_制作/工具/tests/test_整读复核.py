@@ -200,6 +200,61 @@ class ReaderRecheckTests(unittest.TestCase):
         planner.apply_reader_recheck_to_scope(self.data, scope, images)
         self.assertIn("publish_base", planner.dispatch_plan([scope])["scopes"][0])
 
+    def author_queue_fixture(self):
+        self.base.incremental_pair()
+        sid = "DS20261126-01"
+        self.story["story_id"] = sid
+        self.entry.update(story_id=sid, text_status="revision_required")
+        for image in self.data["images"]:
+            image.update(story_id=sid, release_eligible=True, native_budget_source="budget.json")
+        (self.root / "budget.json").write_text(json.dumps({"request_fact_source": "ledger.jsonl", "images": {
+            iid: {"budget_id": iid, "historical_started_count": 0, "total_authorized_requests": 20}
+            for iid in self.story["base_image_ids"]}}))
+        (self.root / "ledger.jsonl").write_text("")
+        return {"repository": "tcblame/oc-curated", "commit": "a1" * 20,
+                "record": "OC_Twilight_Observer/04_制作/日志/20261212_DS整读返修/续修交接/交接.json",
+                "story_id": sid, "story_sha256": "b2" * 32}
+
+    def test_author_storyboard_dispatch_preserves_original_order_and_text_gate(self):
+        handoff = self.author_queue_fixture()
+        with patch.object(planner, "published_versions", return_value=({"page", "second"}, set())):
+            old = planner.all_queues(self.data, self.root)
+            self.assertNotIn("storyboard_revisions", old["dispatch_plan"])
+            self.entry["author_handoff"] = handoff
+            before = copy.deepcopy(self.data)
+            plan = planner.all_queues(self.data, self.root)
+            self.assertEqual(self.data, before)
+            self.assertEqual(plan["scopes"], old["scopes"])
+            self.assertEqual(plan["dispatch_plan"], {**old["dispatch_plan"], "storyboard_revisions": [
+                {**handoff, "base_image_ids": ["page", "second"]}]})
+            self.assertFalse(plan["send_authorized"])
+            status = plan["active_stories"][0]["reader_recheck"]
+            self.assertTrue(status["text_blocked"])
+            self.assertEqual(status["pages"][0]["next_action"], "await_story_revision")
+            self.assertTrue(gate.reader_recheck_generation_errors(
+                self.data, self.image, {i["image_id"]: i for i in self.data["images"]}))
+            for state in ("retained", "revised"):
+                self.entry.update(text_status=state, revised_at="2026-11-27T12:00:00Z")
+                self.assertEqual(planner.all_queues(self.data, self.root)["dispatch_plan"]["storyboard_revisions"], [])
+
+    def test_invalid_author_handoff_is_not_dispatched_and_reports_why(self):
+        handoff = self.author_queue_fixture()
+        cases = [None, {}, dict(handoff, extra="ignored"), dict(handoff, repository="tcblame/oc-curated-clean"),
+                 dict(handoff, record="../" + handoff["record"]), dict(handoff, story_id="DS20261126-02"),
+                 dict(handoff, commit="A" * 40), dict(handoff, commit="a" * 39), dict(handoff, commit=None),
+                 dict(handoff, story_sha256="0" * 64), dict(handoff, story_sha256="f" * 65)]
+        with patch.object(planner, "published_versions", return_value=({"page", "second"}, set())):
+            for bad in cases:
+                with self.subTest(handoff=bad):
+                    self.entry["author_handoff"] = bad
+                    plan = planner.all_queues(self.data, self.root)["dispatch_plan"]
+                    self.assertEqual(plan["storyboard_revisions"], [])
+                    self.assertTrue(plan["storyboard_revision_blockers"][self.entry["story_id"]])
+            self.entry.update(author_handoff=handoff, source_story="stale.md")
+            plan = planner.all_queues(self.data, self.root)["dispatch_plan"]
+            self.assertEqual(plan["storyboard_revisions"], [])
+            self.assertIn("正文", plan["storyboard_revision_blockers"][self.entry["story_id"]])
+
     def test_independent_story_receives_reader_work_without_redirecting_main_cycle(self):
         self.data["schedule"] = {"dot": {"batch_workflow": {"cycle_id": "main", "rounds": []}}}
         self.story.update(cycle_id="early", handoff_source="handoff.json", handoff_ready=True)

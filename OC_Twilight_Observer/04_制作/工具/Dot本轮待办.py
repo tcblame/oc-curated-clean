@@ -852,6 +852,50 @@ def attach_reader_rechecks(data, progress, images, orders, ledger_for):
             row["next_action"] = "先处理整读复核中的正文和逐页待办，保留原审修记录"
 
 
+AUTHOR_RECORD = "OC_Twilight_Observer/04_制作/日志/20261212_DS整读返修/续修交接/交接.json"
+
+
+def storyboard_handoff_error(entry, story, status, images):
+    handoff = entry["author_handoff"]
+    if not isinstance(handoff, dict) or set(handoff) != {"repository", "commit", "record", "story_id", "story_sha256"}:
+        return "作者交接字段缺失或格式不符"
+    if handoff["repository"] != "tcblame/oc-curated" or handoff["record"] != AUTHOR_RECORD:
+        return "作者交接须使用指定私库及整读交接文件"
+    sid = entry["story_id"]
+    if handoff["story_id"] != sid or not re.fullmatch(r"DS[0-9]{8}-[0-9]{2}", sid):
+        return "作者交接须绑定本篇 DS 故事编号"
+    for field, size in (("commit", 40), ("story_sha256", 64)):
+        value = handoff[field]
+        if not isinstance(value, str) or not re.fullmatch(rf"[0-9a-f]{{{size}}}", value) or value == "0" * size:
+            return f"作者交接 {field} 须为 {size} 位小写十六进制有效值"
+    if not status.get("text_blocked") or story.get("source_story") != entry["source_story"]:
+        return "须核实本篇现行正文和整读修订待办"
+    ids = story.get("base_image_ids")
+    if (not isinstance(ids, list) or not ids or len(ids) != len(set(ids))
+            or any(images.get(i, {}).get("story_id") != sid for i in ids)):
+        return "作者交接缺少可核对的本篇原图位清单"
+
+
+def attach_storyboard_revisions(data, progress, images, plan):
+    """只派分镜准备。私库正文须由 Dot 按固定提交回读核验，不改变旧页和正文门禁。"""
+    entries = [e for e in data.get("reader_recheck", {}).get("stories", []) if "author_handoff" in e]
+    if not entries:
+        return
+    stories = {s["story_id"]: s for s in data["stories"]}
+    statuses = {s["story_id"]: s["reader_recheck"] for s in progress if "reader_recheck" in s}
+    plan["storyboard_revisions"] = []
+    for entry in entries:
+        if entry["text_status"] != "revision_required":
+            continue
+        sid = entry["story_id"]
+        story = stories[sid]
+        error = storyboard_handoff_error(entry, story, statuses.get(sid, {}), images)
+        if error:
+            plan.setdefault("storyboard_revision_blockers", {})[sid] = error
+            continue
+        plan["storyboard_revisions"].append({**entry["author_handoff"], "base_image_ids": story["base_image_ids"]})
+
+
 def all_queues(data, root, local_facts=()):
     workflow, orders = validated_workflow(data)
     images = {image["image_id"]: image for image in data["images"]}
@@ -908,10 +952,13 @@ def all_queues(data, root, local_facts=()):
             for row in story["pending_pages"]:
                 if row["action"] == "prepare_initial_references":
                     row.update(action="await_initial_batch", resume_when="按本工单参考批和正页批顺序接续")
-    attach_reader_rechecks(data, [*stories, *independent], images, orders, ledger_for)
+    progress = [*stories, *independent]
+    attach_reader_rechecks(data, progress, images, orders, ledger_for)
+    plan = dispatch_plan(scopes)
+    attach_storyboard_revisions(data, progress, images, plan)
     return {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"],
             "scopes": scopes, "active_stories": stories, "independent_initial_stories": independent,
-            "dispatch_plan": dispatch_plan(scopes)}
+            "dispatch_plan": plan}
 
 
 def main():
