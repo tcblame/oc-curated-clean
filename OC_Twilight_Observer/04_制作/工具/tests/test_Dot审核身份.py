@@ -9,9 +9,105 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from unittest.mock import patch
-from Dot审核身份 import bind_review, verify_new_reviews, repair_identity
+from Dot审核身份 import bind_review, verify_new_reviews, repair_identity, private_review_root
 from Dot准备清单回写 import prepare
-from 漫画生产清单 import FOCUSES, READER_IMPACT_POLICY
+from 漫画生产清单 import FOCUSES, READER_IMPACT_POLICY, identity_errors
+
+
+class PrivateGateTests(unittest.TestCase):
+    def git(self, *args):
+        return subprocess.check_output(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                                        *args], cwd=self.root)
+
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve() / "checkout"
+        self.root.mkdir()
+        self.cache = self.root.parent / "originals"
+        self.cache.mkdir()
+        self.git("init", "-q", "--template=")
+        self.name = "page_v001.png"
+        self.raw = bytes.fromhex("89504e470d0a1a0a0000000d494844520000000100000002")
+        self.source = self.cache / self.name
+        self.source.write_bytes(self.raw)
+        identity = {"bytes": len(self.raw), "sha256": hashlib.sha256(self.raw).hexdigest(),
+                    "git_blob": hashlib.sha1(f"blob {len(self.raw)}\0".encode() + self.raw).hexdigest()}
+        self.image = {"image_id": "page", "version": "v001", "story_id": "s", "identity": identity,
+                      "width": 1, "height": 2, "path": ".cache/dot-private/" + self.name,
+                      "review_batch": {"work_order_id": "order"}}
+        order = {"work_order_id": "order", "image_ids": ["page"]}
+        stories = "OC_Twilight_Observer/02_故事/sample/"
+        self.data = {"stories": [{"story_id": "s", "source_story": stories + "body.md"}],
+                     "schedule": {"dot": {"batch_workflow": {"incremental_work_orders": [order]}}}}
+        self.receipt = "OC_Twilight_Observer/04_制作/日志/read.json"
+        self.end = dict(identity, state="completed", target_id="page", image_version="v001", cycle_id="order",
+                        output_git_present=False, output_path_or_error=self.name, tool_receipt=self.receipt,
+                        dimensions=[1, 2])
+        self.ledger = stories + "原生调用事实.jsonl"
+        self.archive([self.end], {"true_call_result": self.end})
+        env = patch.dict("os.environ", OC_DOT_REPAIR_CACHE=str(self.cache))
+        env.start()
+        self.addCleanup(env.stop)
+
+    def archive(self, rows, receipt):
+        for relative, text in [(self.ledger, "\n".join(map(json.dumps, rows))), (self.receipt, json.dumps(receipt))]:
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+            self.git("add", "--", relative)
+        self.git("commit", "-qm", "fixture")
+
+    def open_copy(self):
+        return private_review_root(self.root, self.data, self.image)
+
+    def test_copy_for_check_only_and_cleanup_even_after_error(self):
+        self.assertIn("当前图片不可读取", identity_errors(self.image, self.root))
+        with self.open_copy() as temp:
+            self.assertFalse(identity_errors(self.image, temp))
+            self.assertNotEqual(temp, self.root)
+        self.assertFalse(temp.exists())
+        self.end.update(work_order_id="order")
+        self.archive([self.end], {"result": self.end})
+        with self.assertRaisesRegex(RuntimeError, "模拟审核失败"):
+            with self.open_copy() as temp:
+                self.assertFalse(identity_errors(self.image, temp))
+                raise RuntimeError("模拟审核失败")
+        self.assertFalse(temp.exists())
+        self.assertEqual(self.source.read_bytes(), self.raw)
+        self.assertFalse((self.root / self.image["path"]).exists())
+        self.assertFalse(self.git("status", "--porcelain"))
+
+    def test_rejects_mismatch_links_and_staged_work_original(self):
+        for field, val in (("bytes", 1), ("sha256", "a" * 64), ("git_blob", "b" * 40)):
+            with self.subTest(field=field), patch.dict(self.image["identity"], {field: val}):
+                with self.assertRaises(ValueError), self.open_copy():
+                    self.fail()
+        self.source.write_bytes(b"z" * len(self.raw))
+        with self.assertRaisesRegex(ValueError, "摘要"), self.open_copy():
+            self.fail()
+        self.source.unlink()
+        self.source.symlink_to(self.root / self.receipt)
+        with self.assertRaisesRegex(ValueError, "符号链接"), self.open_copy():
+            self.fail()
+        self.source.unlink()
+        self.source.write_bytes(self.raw)
+        local = self.root / self.image["path"]
+        local.parent.mkdir(parents=True)
+        local.write_text("conflict")
+        with self.assertRaisesRegex(ValueError, "冲突"), self.open_copy():
+            self.fail()
+        self.git("add", "--", self.image["path"])
+        with self.assertRaisesRegex(ValueError, "暂存"), self.open_copy():
+            self.fail()
+
+    def test_rejects_duplicate_or_different_committed_terminal(self):
+        self.archive([self.end, self.end], {"result": self.end})
+        with self.assertRaisesRegex(ValueError, "唯一"), self.open_copy():
+            self.fail()
+        self.archive([self.end], {"result": {**self.end, "image_version": "v002"}})
+        with self.assertRaisesRegex(ValueError, "工具回执"), self.open_copy():
+            self.fail()
 
 
 class ReviewIdentityTests(unittest.TestCase):

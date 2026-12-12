@@ -187,6 +187,12 @@ PYTHONPATH=OC_Twilight_Observer/04_制作/工具 python3 -c 'from 漫画清单�
 
 洗衣 P06 的单页鞋面合成沿用原工单。首次登记用 `apply_manifest`，在候选审读批固定 `deterministic_composition` 及 `deterministic_composition_blob`，请求的 `private_composite` 中填 `base`、`donor`、`output`，每项记录草稿的 `release_id` 和 `asset_id`。后续正式审核回写只需在 `private_composite` 填 `output`。冻结前的读图仅作历史旁证。新冻结后的同版三次连续独立完整通过后，按现有工作原图暂存和 `publish` 发布，工作原图名用 `<image_id>_<version>_合成原图.png`。
 
+## 隔离验收私档原件
+
+Dot 在自己的云电脑执行原离线清单事务时，把 `OC_DOT_REPAIR_CACHE` 指向存放同名私档 PNG 的真实绝对目录。只对 `dot-review` 要核对的 `.cache/dot-private/<图位>_<版本>.png` 生效。验收使用当前已提交的工单、调用账本和真实工具终态，核对当版大小、摘要、Git blob 与尺寸，在该事务的临时目录中校验同一原件，退出即清除副本。原始私档保留，不经 Git 输入或归档上传。清单、独立实读、旧问题处置、提示词和发布仍在原工作树按正式规则检查。
+
+先对账已完成的同版实读，再用原 `apply_manifest` 的正式检查，按图位列 `{"gate":"dot-review","image":"图位ID"}`，同笔核对原工单 `batch submit`。检查 `summary.json`、每项退出码及 `upload.json`，原图和缓存路径不得入树。缺件先找回同一原件，身份不符时停该页，不重发。核对通过不代表已正式发布。
+
 ## 正式图片与画廊的候选发布
 
 Dot 先将模型原图以工作稿身份归档，将待发布的索引、画廊、README 和逐篇收录 JSON 存在 `Dot执行请求/候选/<job_id>/`，保持当前正式目录不变。创建 `operation: "publish"` 的小请求，声明 `stories` 与 `files`。每个 files 项为 `{ "source": "已归档源路径", "target": "正式目标路径", "source_blob": "源文件40位Git blob" }`；其他顶层字段仍是 schema_version、job_id、base_commit、checks。

@@ -2638,7 +2638,18 @@ def main(argv=None) -> int:
         errors += staged_gate(data, ROOT, work_order=args.work_order, history=history)
     elif not errors and args.gate == "dot-review":
         image = next((i for i in data["images"] if i["image_id"] == args.image), None)
-        errors += image_gate(data, image, ROOT, require_main=False) if image else ["找不到待核对图片"]
+        if image is None:
+            errors.append("找不到待核对图片")
+        elif os.environ.get("OC_DOT_REPAIR_CACHE") and (image.get("path") or "").startswith(".cache/dot-private/"):
+            from Dot审核身份 import private_review_root
+            try:
+                with private_review_root(ROOT, data, image) as original_root:
+                    errors += identity_errors(image, original_root)
+            except (ValueError, OSError, KeyError, TypeError) as exc:
+                errors.append(f"当版私档原件验收失败：{exc}")
+            errors += image_record_errors(data, image, root=ROOT)
+        else:
+            errors += image_gate(data, image, ROOT, require_main=False)
     elif not errors and args.gate in {"4k", "final"}:
         errors += story_gate(data, args.story or "", ROOT, final=args.gate == "final")
     elif not errors and args.gate == "ds-supply":

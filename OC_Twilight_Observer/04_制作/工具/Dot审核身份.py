@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """把返修后或恢复审核的回执绑定到实际原图，并校验清单回写。"""
 import argparse
+from contextlib import contextmanager
 from copy import deepcopy
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import tempfile
 
 from Dot本轮待办 import read_facts, repository_file
 from 漫画清单存储 import read_bytes
@@ -50,6 +52,74 @@ def preceding_repair(image, review):
     return repairs[0] if repairs else None
 
 
+def private_cache_file(directory, name):
+    folder = Path(directory)
+    require(folder.is_absolute() and folder.is_dir() and not folder.is_symlink(), "私档目录须为本机实际绝对目录")
+    source = folder / name
+    require(not source.is_symlink() and source.is_file(), "私档缺少同版原 PNG 或路径为符号链接")
+    return source
+
+
+@contextmanager
+def private_review_root(root, data, image):
+    """仅给 dot-review 的原件检查提供临时根，证据与发布目录仍从生产树读取。"""
+    from Dot仓库执行器 import (AREA, ID, bounded_blob, committed_original_ledger, git, oid,
+                          private_terminal_identity, tree_entry)
+
+    cache = os.environ.get("OC_DOT_REPAIR_CACHE")
+    relative = image.get("path") or ""
+    if not cache or not relative.startswith(".cache/dot-private/"):
+        yield root
+        return
+    iid, version = image["image_id"], image.get("version")
+    name = f"{iid}_{version}.png"
+    require(re.fullmatch(ID, iid) and re.fullmatch(r"v[0-9]+", version or "")
+            and relative == f".cache/dot-private/{name}", "私档路径须与当前图位及版本一致")
+    local = root / relative
+    require(local.resolve() == local and not local.is_symlink(), "私档工作路径不能经过符号链接")
+    tip = oid(root, "HEAD")
+    require(tree_entry(root, tip, relative) is None and not git(root, "ls-files", "-z", "--", relative),
+            "私档工作原件不能已跟踪或已暂存")
+    order = (image.get("review_batch") or {}).get("work_order_id")
+    require(order and any(o.get("work_order_id") == order and iid in o.get("image_ids", [])
+                          for o in data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"]),
+            "私档验收缺少所属工单")
+    terminals = [row for row in committed_original_ledger(root, tip, data, image)
+                 if row.get("state") == "completed" and (row.get("target_id"), row.get("image_version")) == (iid, version)]
+    require(len(terminals) == 1, "私档验收须有唯一已提交的当版调用终态")
+    end, = terminals
+    require((end.get("work_order_id") or end.get("cycle_id")) == order, "私档终态工单不一致")
+    size, digest, blob = private_terminal_identity(end, name)
+    identity = image.get("identity") or {}
+    require((size, digest, blob) == tuple(identity.get(field) for field in ("bytes", "sha256", "git_blob"))
+            and end.get("dimensions") == [image.get("width"), image.get("height")]
+            and all(type(n) is int and n > 0 for n in end["dimensions"]), "私档终态与清单原件身份不符")
+    receipt = end.get("tool_receipt")
+    require(isinstance(receipt, str) and receipt.startswith(AREA + "/日志/")
+            and all(s not in ("", ".", "..") for s in receipt.split("/")) and "\\" not in receipt,
+            "私档终态凭据路径无效")
+    obj = tree_entry(root, tip, receipt)
+    require(obj, "私档终态凭据未提交")
+    record = json.loads(bounded_blob(root, obj, 16 * 1024 * 1024))
+    # 首稿回执使用 true_call_result，返修回执使用 result。
+    require(record.get("result", record.get("true_call_result")) == end, "私档终态与已提交的工具回执不一致")
+    source = private_cache_file(cache, name)
+    require(source.stat().st_size == size, "私档原件大小不符")
+    raw = source.read_bytes()
+    require(len(raw) == size and hashlib.sha256(raw).hexdigest() == digest
+            and hashlib.sha1(f"blob {size}\0".encode() + raw).hexdigest() == blob, "私档原件摘要不符")
+    if local.exists():
+        require(local.is_file() and local.stat().st_size == size and local.read_bytes() == raw,
+                "私档与工作树原件身份冲突")
+    # 在事务 scratch 里按清单路径放一份原件。即使验收报错也不留工作图，不接触 Git 对象库。
+    with tempfile.TemporaryDirectory(prefix="dot-review-") as tmp:
+        scratch = Path(tmp)
+        target = scratch / relative
+        target.parent.mkdir(parents=True)
+        target.write_bytes(raw)
+        yield scratch
+
+
 def repair_identity(root, end):
     """隔离检出不带私档。只从执行端指定的目录读同名原件，不向索引写图。"""
     name = end["output_path_or_error"]
@@ -59,11 +129,8 @@ def repair_identity(root, end):
         return file_identity(root, name)
     require(name == f"{end['target_id']}_{end['image_version']}.png"
             and re.fullmatch(r"[A-Za-z0-9_-]+_v[0-9]+[.]png", name), "私档终态须为同图同版 PNG 文件名")
-    folder = Path(cache)
-    require(folder.is_absolute() and folder.is_dir() and not folder.is_symlink(), "私档目录须为本机实际绝对目录")
-    source = folder / name
-    require(not source.is_symlink() and source.is_file(), "私档缺少同版原 PNG 或路径为符号链接")
-    actual = file_identity(folder, name, png=True)
+    source = private_cache_file(cache, name)
+    actual = file_identity(source.parent, name, png=True)
     # 若检出中也存在对应底图，不能用另一份缓存掩盖冲突。
     if (root / name).exists() or (root / name).is_symlink():
         require(actual == file_identity(root, name), "私档与工作树原件身份冲突")
