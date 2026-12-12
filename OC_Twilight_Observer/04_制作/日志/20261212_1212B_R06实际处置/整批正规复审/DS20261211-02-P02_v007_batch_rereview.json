@@ -1,0 +1,91 @@
+{
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v007",
+  "image_sha256": "54ff13c88dba8cc624b384852a0a9c7c1518b2685c258f9bcb57347a3514e6ec",
+  "image_bytes": 2287411,
+  "image_git_blob": "b881b5278959d7a9bd184dbb1a6e348eb4aadf82",
+  "review_phase": "batch_rereview",
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R06",
+  "round": 6,
+  "opened_at": "2026-12-12T09:20:44.909Z",
+  "reviewed_at": "2026-12-12T09:20:47Z",
+  "opened_image": true,
+  "full_image_open_count": 1,
+  "reviewer": "r06_soup_pending_formal",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/r06_soup_pending_formal",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-02-P02_v007_batch_rereview.json#independent-collaboration-spawn",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R06实际处置/整批正规复审/DS20261211-02-P02_v007_batch_rereview.json",
+  "source_report_sha256": "d6c5c010cbc0ad2e9792b151014f81373c7b7f0191a94a1f613ea9edbec86ea7",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v007",
+      "bytes": 2287411,
+      "sha256": "54ff13c88dba8cc624b384852a0a9c7c1518b2685c258f9bcb57347a3514e6ec",
+      "git_blob": "b881b5278959d7a9bd184dbb1a6e348eb4aadf82"
+    },
+    "target_opens": 1
+  },
+  "outcome": "pass",
+  "observations": {
+    "identity_outfit": "星饰、成束深发马尾、刘海、米黄针织外套和红领结稳定；短发朋友为紫棕短发、橄榄绿开衫，主角不混。包是粉盖深蓝边。背景虚化，无明确男性。",
+    "body_action": "未央抬膝缩腿，推碗和汤晃有图；朋友拿筷、端盘让出过道；未央在站起时伸手，持带但尚未提离椅背。抬膝姿势稍大，不致姿态或因果误读。",
+    "exact_text": "依次：风大？／还行，汤在锻炼。／你腿都顶桌沿了，换吧。／你不是要坐外头？／我腿短，里边正好。",
+    "bubbles": "短发朋友、未央轮流；G4左提议右反问，角色分区及泡尾唯一；无背景对话。",
+    "continuity": "粉盘（黄瓜、筷子）随短发朋友离桌，蓝灰托盘和汤碗还在桌上；粉盖深蓝边包仍在椅背，手已经拉住带。场景与窗侧桌位可接。"
+  },
+  "challenge_checks": [
+    {
+      "question": "谁先提出换座？",
+      "location": "G4",
+      "observation": "左侧短发朋友的泡先读，右侧未央的泡反问。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "读者顺着提议→反问，不须回跳。"
+    },
+    {
+      "question": "离桌、取碗和包的先后是否成立？",
+      "location": "G5",
+      "observation": "短发朋友向左带粉盘退进过道；未央伸手近碗并握带，但碗底仍落蓝盘，包未提离椅背。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "短发先让路，下一页才端碗拎包。"
+    },
+    {
+      "question": "G2/G3是否按计划同排？",
+      "location": "G2–G3",
+      "observation": "现图两格各占整横排，全页五横排。五动作与文本的阅读顺序未改变。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "实际排法与指定 row array 偏离，叙事和泡序均可直接读取。"
+    }
+  ],
+  "issues": [],
+  "prompt_issue_results": {},
+  "issue_ids": [],
+  "advisory_observations": [
+    {
+      "location": "G2–G3",
+      "severity": "advisory",
+      "observation": "五横排而非[1,2,1,1]，无读序或叙事后果。"
+    }
+  ]
+}
