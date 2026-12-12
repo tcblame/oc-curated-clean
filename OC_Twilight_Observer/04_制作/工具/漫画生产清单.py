@@ -2399,6 +2399,20 @@ def reader_recheck_status(data, story, images):
         blockers.append("整读复核正文与当前故事不一致")
     if status == "revision_required" or (status != "revised" and any(p["action"] == "text" for p in entry["pages"])):
         blockers.append("整读复核待修订正文")
+    revision = entry.get("verified_revision")
+    if status == "revised" and entry.get("author_handoff"):
+        ref = entry["author_handoff"]
+        if (not isinstance(revision, dict) or not isinstance(ref, dict)
+                or not all(revision.get(k) and revision[k] == ref.get(k) for k in ("story_sha256", "commit"))
+                or not all(repo_path(revision.get(k)) for k in ("story_path", "task_spec_path", "storyboard_path"))
+                or not re.fullmatch("[0-9a-f]{64}", str(revision.get("task_spec_sha256")))
+                or revision.get("reviewed_at") != entry.get("revised_at")):
+            blockers.append("修订稿未核验或与作者交接不符")
+            revision = None
+        else:
+            source = revision["story_path"]
+    else:
+        revision = None
     if status == "revised":
         revised = review_time(entry.get("revised_at"))
         if not revised or revised <= cutoff:
@@ -2408,9 +2422,16 @@ def reader_recheck_status(data, story, images):
     result = {"evidence": task["evidence"], "opened_at": task["opened_at"], "source_story": source,
               "text_status": status, "revised_at": entry.get("revised_at"), "text_blocked": bool(blockers),
               "pages": [], "blockers": blockers}
+    if revision:
+        result["verified_revision"] = revision
     for page in entry["pages"]:
-        if page["action"] == "keep":
+        if page["action"] == "keep" and not revision:
             continue
+        # 旧整读裁决保留。换题后所有旧画面均需更新，同题留用页也须依新稿复读。
+        if revision and revision.get("new_story"):
+            page = {**page, "action": "repair"}
+        elif page["action"] == "keep":
+            page = {**page, "action": "verify"}
         iid = page["image_id"]
         image = images[iid]
         version, digest = image.get("version"), (image.get("identity") or {}).get("sha256")
@@ -2699,6 +2720,9 @@ def staged_reader_recheck_errors(before, after):
     for original in before["stories"]:
         sid = original["story_id"]
         current = stories.get(sid, {})
+        if original.get("verified_revision") and current.get("author_handoff") == original.get("author_handoff"):
+            if current.get("verified_revision") != original["verified_revision"]:
+                errors.append(f"{sid}: 同一交接不可更换或移除已核验的正文与分镜")
         if original["text_status"] != "retained" and current.get("text_status") == "retained":
             errors.append(f"{sid}: 正文修订不可改回沿用旧稿")
         if original.get("revised_at") and current.get("text_status") == "revised":
@@ -2872,6 +2896,14 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
 
 
 def reader_impact_rereview_gate(root: Path, data: dict, image_id: str, request: dict) -> list[str]:
+    for entry in data.get("reader_recheck", {}).get("stories", []):
+        rev = entry.get("verified_revision")
+        if not rev or not any(p["image_id"] == image_id for p in entry["pages"]):
+            continue
+        if (request.get("source_taskspec") != rev["task_spec_path"]
+                or request.get("source_taskspec_sha256") != rev["task_spec_sha256"]
+                or request.get("source_story_sha256") != rev["story_sha256"]):
+            return [f"{image_id}: 请按已核验的新正文和分镜重新准备参考图与拟发词，旧稿不得发图"]
     hold = data.get("review_policy", {}).get("reader_impact_rereview")
     if hold is None:
         return []

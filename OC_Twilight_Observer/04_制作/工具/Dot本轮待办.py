@@ -849,7 +849,9 @@ def attach_reader_rechecks(data, progress, images, orders, ledger_for):
         if status["blockers"]:
             row.pop("next_gate", None)
             row.setdefault("recorded_next_action", row["next_action"])
-            row["next_action"] = "先处理整读复核中的正文和逐页待办，保留原审修记录"
+            row["next_action"] = ("按新分镜核对本篇人物、场景、道具与逐页拟发词，沿原工单接续"
+                                  if status.get("verified_revision") and not status["text_blocked"] else
+                                  "先处理整读复核中的正文和逐页待办，保留原审修记录")
 
 
 AUTHOR_RECORD = "OC_Twilight_Observer/04_制作/日志/20261212_DS整读返修/续修交接/交接.json"
@@ -885,9 +887,21 @@ def attach_storyboard_revisions(data, progress, images, plan):
     statuses = {s["story_id"]: s["reader_recheck"] for s in progress if "reader_recheck" in s}
     plan["storyboard_revisions"] = []
     for entry in entries:
+        sid = entry["story_id"]
+        status = statuses.get(sid, {})
+        rev = status.get("verified_revision")
+        if rev and not status["text_blocked"] and status["pages"]:
+            # 将实际可准备的页和先对账的页分开。接续只产生准备任务，不能作为发图许可。
+            plan.setdefault("revision_visuals", []).append({
+                "story_id": sid, "repository": entry["author_handoff"]["repository"], **rev,
+                "prompt_binding": {"source_taskspec": rev["task_spec_path"],
+                                   "source_taskspec_sha256": rev["task_spec_sha256"],
+                                   "source_story_sha256": rev["story_sha256"]},
+                "pages": [{"image_id": p["image_id"], "action": p["next_action"], "work_order": p["work_order"]}
+                          for p in status["pages"]],
+            })
         if entry["text_status"] != "revision_required":
             continue
-        sid = entry["story_id"]
         story = stories[sid]
         error = storyboard_handoff_error(entry, story, statuses.get(sid, {}), images)
         if error:
