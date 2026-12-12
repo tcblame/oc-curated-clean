@@ -45,6 +45,36 @@ class WakeQueueTests(unittest.TestCase):
         self.assertEqual([p["action"] for p in plan["pages"]], ["reconcile_inflight", "full_review"])
         self.assertEqual(plan["pages"][0]["ledger"]["inflight"][0]["attempt"], 1)
 
+        self.assertEqual(planner.dispatch_plan([plan])["scopes"], [])
+
+    def test_review_preparation_is_text_only_and_does_not_dispatch(self):
+        stories = [{"story_id": "book", "task_spec": "book/spec.json", "source_story": "book/story.md",
+                    "main_review": "do not send", "state": "old verdict"}]
+        imgs = {k: {"story_id": "book", "image_id": k, "path": "old.png"} for k in ("a", "b", "c")}
+        rows = [{"image_id": key, "action": action} for key, action in
+                (("a", "reconcile_inflight"), ("b", "reconcile_actual_call"), ("c", "blocked"))]
+        self.assertEqual(planner.review_preparation(stories, imgs, rows),
+                         [{"story_id": "book", "image_ids": ["a", "b"], "task_spec": "book/spec.json",
+                           "source_story": "book/story.md"}])
+
+    def test_one_repair_brief_keeps_all_evidence_offsets_and_candidate_slot(self):
+        issue = {"severity": "blocking", "observation": "读序错", "location": "G2", "issue_id": "x"}
+        read = {"issues": [issue, {**issue, "issue_id": "y"}, {**issue, "location": "G4"},
+                           {**issue, "severity": "advisory"}, {**issue, "observation": "气泡归属不清"}]}
+        groups = planner.repair_issue_groups(read)
+        self.assertEqual(groups, [[0, 1], [2], [4]])
+        self.assertEqual(len(read["issues"]), 5)
+        page = {"image_id": "a", "ledger": {"inflight": []}, "action": "prepare_batch_preflight",
+                "image_version": "v2", "image_sha256": "a" * 64, "review_evidence": "read.json",
+                "repair_issue_groups": groups, "repair_candidate_slot": 2}
+        scope = {"ok": True, "work_order": "reader", "round_id": "r", "stage": "repair", "pages": [page]}
+        group, = planner.dispatch_plan([scope])["scopes"]
+        row, = group["batch_preflight"]
+        self.assertEqual(row["review_evidence"], "read.json")
+        self.assertEqual(row["repair_issue_groups"], groups)
+        self.assertEqual(row["repair_candidate_slot"], 2)
+        self.assertEqual(planner.dispatch_plan([scope])["scopes"], [group])
+
     def test_all_scopes_keeps_work_order_and_story_queue_after_global_gate_blocks(self):
         workflow = self.data["schedule"]["dot"]["batch_workflow"]
         story = self.data["stories"][0]

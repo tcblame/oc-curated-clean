@@ -134,6 +134,27 @@ class ReviewIdentityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "返修原图"):
             self.apply(bound)
 
+    def test_new_read_blocks_only_reader_impact_or_explicit_user_requirement(self):
+        before = {"images": [{"image_id": "page"}]}
+        detail = {"severity": "advisory", "reader_impact": "换手不影响理解挪碗的动作"}
+        row = {"outcome": "fail", "policy_version": "reader-impact-v1", "issues": [detail]}
+        after = {"images": [{"image_id": "page", "dot_reviews": [row]}]}
+        with self.assertRaisesRegex(ValueError, "只有备注"):
+            verify_new_reviews(self.root, before, after)
+        verify_new_reviews(self.root, after, after)
+        row["outcome"] = "pass"
+        verify_new_reviews(self.root, before, after)
+        detail.update(user_required=True, user_requirement_source="用户确认洗衣 P04 G4 左手松台沿")
+        with self.assertRaisesRegex(ValueError, "用户明确"):
+            verify_new_reviews(self.root, before, after)
+        detail.update(severity="blocking", reader_impact="用户确认 G4 左手动作不可错")
+        with self.assertRaisesRegex(ValueError, "阻断不能通过"):
+            verify_new_reviews(self.root, before, after)
+        row["outcome"] = "fail"
+        verify_new_reviews(self.root, before, after)
+        row.update(issues=[], challenge_checks=[{"result": "uncertain", "severity": "blocking"}])
+        verify_new_reviews(self.root, before, after)
+
     def test_historical_review_enrichment_keeps_existing_worker_rules(self):
         prior = {**self.image, "dot_reviews": [self.raw]}
         updated = {**self.image, "dot_reviews": [{**self.raw, "new_context_note": "supplement"}]}

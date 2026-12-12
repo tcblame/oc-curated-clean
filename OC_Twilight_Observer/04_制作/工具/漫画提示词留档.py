@@ -1159,6 +1159,37 @@ def uses_rejected_w08_trial(image):
     return False
 
 
+def has_explicit_user_requirement(record):
+    return record.get("user_required") is True or bool(record.get("user_requirement_source"))
+
+
+def supported_advisory_followup(review, issue, key, outcome):
+    from 漫画生产清单 import READER_IMPACT_POLICY, reader_impact_errors, round_read_errors
+
+    # 只接纳有当版实读支撑的新备注，不能凭单个分级字段改变原审核记录。
+    identity = review.get("image_version"), review.get("image_sha256")
+    version, sha256 = identity
+    if (not text_value(version) or not isinstance(sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", sha256)
+            or not timestamp(review.get("opened_at")) or outcome.get("severity") != "advisory"
+            or outcome.get("user_required") is not False
+            or has_explicit_user_requirement(issue) or has_explicit_user_requirement(outcome)
+            or reader_impact_errors(outcome, reason_required=True)
+            or round_read_errors(review, identity, None, set(), policy_version=READER_IMPACT_POLICY)):
+        return False
+    checks = review["challenge_checks"]
+    issues = review["issues"]
+    details = ("location", "observation")
+    related = [record for record in checks + issues if record.get("issue_id") == key
+               or all(record.get(field) == outcome[field] for field in details)]
+    if any(has_explicit_user_requirement(record) for record in related):
+        return False
+    observed_result = {"still_present": "fail", "uncertain": "uncertain"}[outcome["result"]]
+    records = [check for check in checks if check["result"] == observed_result] + issues
+    return any(record.get("severity") == "advisory"
+               and all(record.get(field) == outcome[field] for field in (*details, "reader_impact"))
+               for record in records)
+
+
 def prompt_issue_result_errors(review, issue_ids, issues, *, cutover_recovered=False):
     """逐项核对修后实读的位置、观察和结果，以及持续问题与本轮结论的关系。"""
     results = review.get("prompt_issue_results")
@@ -1173,9 +1204,11 @@ def prompt_issue_result_errors(review, issue_ids, issues, *, cutover_recovered=F
         if result not in ("resolved", "still_present", "uncertain"):
             missing.append("result")
         elif result != "resolved":
+            issue = issues.get(key, {})
             if review.get("outcome") == "pass":
-                missing.append("result 与本轮 pass 裁决冲突")
-            elif not cutover_recovered and issues.get(key, {}).get("prompt_problem_key") not in continuing:
+                if missing or not supported_advisory_followup(review, issue, key, outcome):
+                    missing.append("result 与本轮 pass 裁决冲突，非阻断备注须有当版同项实读依据")
+            elif not cutover_recovered and issue.get("prompt_problem_key") not in continuing:
                 missing.append("issue_ids 缺少本轮仍在或不确定的问题")
         if missing:
             errors[key] = missing

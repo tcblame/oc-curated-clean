@@ -187,6 +187,29 @@ def bind_review(root, image, review, evidence, recovered_from=None, *, manifest=
     return result
 
 
+def verify_reader_impact(iid, row):
+    """只拦截新实读中的矛盾，不回写旧裁决，也不按左右手关键词替读者判图。"""
+    if row.get("policy_version") != READER_IMPACT_POLICY:
+        return
+    issues, checks = row.get("issues", []), row.get("challenge_checks", [])
+    require(isinstance(issues, list) and isinstance(checks, list)
+            and all(isinstance(item, dict) for item in issues + checks), f"{iid}: 实读问题和质疑须逐项记录")
+    problems = issues + [check for check in checks if check.get("result") in ("fail", "uncertain")]
+    for item in problems:
+        if item.get("user_required") is True or item.get("user_requirement_source"):
+            source = item.get("user_requirement_source")
+            require(item.get("severity") == "blocking" and isinstance(source, str) and source.strip(),
+                    f"{iid}: 未满足用户明确要求时须保留阻断并引用具体来源")
+        if item.get("severity") == "advisory":
+            require(isinstance(item.get("reader_impact"), str) and item["reader_impact"].strip(),
+                    f"{iid}: 备注须写本次实读中不影响理解的理由")
+    blocked = any(item.get("severity") == "blocking" for item in problems)
+    if row.get("outcome") in ("fail", "uncertain"):
+        require(blocked, f"{iid}: 只有备注不能判失败或派修，须有当版阅读阻断或用户明确要求")
+    elif row.get("outcome") == "pass":
+        require(not blocked, f"{iid}: 当版仍有阻断不能通过")
+
+
 def verify_new_reviews(root, before, after, *, private_batch_originals=()):
     previous = {image["image_id"]: image for image in before["images"]}
     private_batch = {item["image_id"]: item for item in private_batch_originals}
@@ -199,6 +222,7 @@ def verify_new_reviews(root, before, after, *, private_batch_originals=()):
         prior = previous.get(iid, {}).get("dot_reviews", [])
         batch = image.get("review_batch") or {}
         for row in image.get("dot_reviews", [])[len(prior):]:
+            verify_reader_impact(iid, row)
             fix = preceding_repair(image, row)
             model_output = fix and (row.get("image_version"), row.get("image_sha256")) == (
                 fix.get("output_version"), fix.get("output_sha256"))

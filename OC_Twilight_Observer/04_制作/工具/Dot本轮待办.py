@@ -286,6 +286,33 @@ def initial_rows(data, order, root, pending, images, ledger_for):
         yield row
 
 
+def review_preparation(stories, images, rows):
+    """只索引不依赖成图的文字输入，不能携带旧裁决或充当实际派审。"""
+    by_story = defaultdict(list)
+    for row in rows:
+        if row["action"] in {"prepare_initial_prompt", "prepare_initial_preflight", "prepare_batch_preflight",
+                             "reconcile_inflight", "reconcile_actual_call", "record_disposition"}:
+            image = images[row["image_id"]]
+            by_story[image["story_id"]].append(image["image_id"])
+    fields = ("story_id", "source_story", "storyboard", "task_spec", "reference_preparation_queue")
+    return [{"image_ids": by_story[story["story_id"]],
+             **{key: story[key] for key in fields if isinstance(story.get(key), str) and story[key]}}
+            for story in stories if story["story_id"] in by_story]
+
+
+def repair_issue_groups(review):
+    """同一份当版实读中，给出一次处理的条目序号，回填时仍逐项保留原证据。"""
+    groups = {}
+    for n, issue in enumerate(review.get("issues") or []):
+        if issue.get("severity") != "blocking":
+            continue
+        location, observation = (str(issue.get(k) or "").strip() for k in ("location", "observation"))
+        # 类别和 prompt_problem_key 都可能只代表一大类问题，不能单凭它们合并。
+        key = (location, observation) if location and observation else n
+        groups.setdefault(key, []).append(n)
+    return list(groups.values())
+
+
 def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_comparisons, work_order,
                  round_id=None, independent=()):
     order = orders.get(work_order, workflow)
@@ -331,6 +358,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
             if pending:
                 result.update(stage="initial", pending_initial_image_ids=pending,
                               pages=list(initial_rows(data, order, root, set(pending), images, ledger_for)))
+                result["review_preparation"] = review_preparation(data["stories"], images, result["pages"])
                 return result
         if plan.get("suggested_blocked"):
             result["suggested_blocked"] = plan["suggested_blocked"]
@@ -411,9 +439,13 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
 
             followup = approved_laundry_followup(root, iid, work_order, rid, calls)
             row.update(repair_action(image, ledger, calls, actual, read.get("evidence"), approved_followup=followup))
+            if row["action"] == "prepare_batch_preflight":
+                row["repair_issue_groups"] = repair_issue_groups(read)
         else:
             row.update(action="record_disposition", outcome=read.get("outcome"))
         attach_comparisons(row)
+    if stage == "repair":
+        result["review_preparation"] = review_preparation(data["stories"], images, result["pages"])
     if (stage == "rereview" and not problems and not detail["pending_rereview_image_ids"]
             and not any(p["ledger"].get("error") or p["ledger"].get("inflight") for p in result["pages"]
                         if p["action"] != "blocked")):
@@ -602,6 +634,9 @@ def dispatch_plan(scopes):
     for scope in scopes:
         if not scope["ok"]:
             continue
+        # 诊断行仍显示每一页自身状态。实际派审还须等同一轮在途调用全部回收。
+        waiting = any(r["ledger"].get("inflight") or r["ledger"].get("error")
+                      for r in scope["pages"] if r["action"] != "blocked")
         for row in scope["pages"]:
             action = row["action"]
             if action not in actions or row["ledger"].get("error") or row["ledger"]["inflight"]:
@@ -612,7 +647,7 @@ def dispatch_plan(scopes):
                     continue
             elif not (row.get("image_version") and row.get("image_sha256")):
                 continue
-            by_image[row["image_id"]].append((scope, row))
+            by_image[row["image_id"]].append((scope, row, waiting))
 
     groups = {}
     conflicts = []
@@ -620,7 +655,9 @@ def dispatch_plan(scopes):
         if len(entries) > 1:
             conflicts.append(image_id)
             continue
-        (scope, row), = entries
+        (scope, row, waiting), = entries
+        if waiting and actions[row["action"]] == "parallel_review":
+            continue
         key = (scope["work_order"], scope["round_id"])
         group = groups.setdefault(key, {
             "work_order": key[0], "round_id": key[1],
@@ -632,6 +669,7 @@ def dispatch_plan(scopes):
             group.setdefault("initial_preflight", [])
         fields = ("image_id", "action", "batch_id", "round", "review_round", "image_version", "image_sha256",
                   "comparison_inputs", "comparison_instruction", "repair_candidate_slot",
+                  "review_evidence", "repair_issue_groups",
                   "story_id", "kind", "initial_draft_plan", "prompt_path", "prompt_sha256")
         group[actions[row["action"]]].append({field: row[field] for field in fields if field in row})
 
@@ -777,7 +815,7 @@ def main():
         result = all_queues(data, ROOT, local) if args.all else queue(data, ROOT, args.work_order, args.round_id, local)
     except (OSError, TypeError, ValueError, KeyError) as exc:
         result = {"ok": False, "send_authorized": False, "error": str(exc)}
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return 0 if result["ok"] else 1
 
 

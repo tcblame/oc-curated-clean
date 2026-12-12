@@ -1,4 +1,5 @@
 from contextlib import redirect_stdout
+from copy import deepcopy
 from io import StringIO
 import hashlib
 import json
@@ -12,7 +13,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pinned_historical_reads import PinnedHistoricalReads
-from 漫画生产清单 import main, staged_gate
+from 漫画生产清单 import FOCUSES, READER_IMPACT_POLICY, main, staged_gate
 from 漫画提示词留档 import DOT_WORKFLOW_POLICY, FACT_NAME, MANIFEST_PATH, following_review, prompt_archive_gate
 import 漫画提示词留档 as archive
 import 漫画清单存储 as storage
@@ -129,6 +130,64 @@ class W08P07HistoricalDispositionTests(unittest.TestCase):
         later = dict(self.image, version="v020", release_eligible=True,
                      review_batch={"start_image_version": "v018", "image_version": "v020", "status": "completed"})
         self.assertEqual(self.errors(image=later), [])
+
+
+class AdvisoryPromptFollowupTests(unittest.TestCase):
+    def setUp(self):
+        self.issue = {"severity": "blocking", "reader_impact": "旧报告把挎包换肩列为问题。"}
+        self.followup = {
+            "result": "still_present", "location": "G2–G3 左右肩",
+            "observation": "挎包由左肩换到右肩，但相同方扣和外形在两格均看得见。",
+            "severity": "advisory", "reader_impact": "两格可认出是同一只包，换肩不改变她从包里拿钥匙的顺序。",
+            "user_required": False,
+        }
+        self.check = dict(self.followup, result="fail", question="是否仍能读出她从同一只包拿钥匙？",
+                          issue_id="new-bag-check")
+        self.review = {
+            "outcome": "pass", "policy_version": READER_IMPACT_POLICY, "opened_image": True,
+            "image_version": "v2", "image_sha256": digest("v2"), "evidence": "v2-review.json",
+            "opened_at": "2026-12-12T02:00:00Z", "reviewed_at": "2026-12-12T02:03:00Z",
+            "review_scope": "full_image", "checked_categories": sorted(FOCUSES),
+            "decision_basis": "current_image_and_acceptance", "prior_verdict_used_as_evidence": False,
+            "observations": "看完全部四格，拿钥匙和开门的动作衔接清楚。", "issues": [],
+            "reviewer": "reviewer-v2", "reviewer_role": "independent_reviewer", "context_mode": "fresh_subagent",
+            "context_id": "reader-v2", "context_evidence": "v2-review.json#created",
+            "history_inherited": False, "memory_attached": False, "previous_reviews_visible": False, "kb_used": False,
+            "challenge_checks": [self.check], "prompt_issue_results": {"old-bag": self.followup},
+        }
+
+    def errors(self, review=None, issue=None):
+        return archive.prompt_issue_result_errors(
+            self.review if review is None else review, {"old-bag"}, {"old-bag": self.issue if issue is None else issue})
+
+    def test_retained_advisory_can_pass_when_confirmed_by_current_full_read(self):
+        self.assertEqual(self.errors(), {})
+        self.followup["result"] = "uncertain"
+        self.check["result"] = "uncertain"
+        self.assertEqual(self.errors(), {})
+        self.review["issues"] = [dict(self.check)]
+        self.check["result"] = "pass"
+        self.assertEqual(self.errors(), {})
+
+    def test_advisory_claim_needs_specific_matching_current_evidence_and_no_blockers(self):
+        for field, value in (("user_required", None), ("reader_impact", ""), ("reader_impact", "与分镜不符"),
+                             ("location", "G1"), ("observation", "同包")):
+            with self.subTest(field=field, value=value):
+                review = deepcopy(self.review)
+                review["prompt_issue_results"]["old-bag"][field] = value
+                self.assertIn("old-bag", self.errors(review))
+        for field, value in (("opened_image", False), ("image_sha256", ""), ("policy_version", None),
+                             ("prior_verdict_used_as_evidence", True), ("checked_categories", ["exact_text"])):
+            with self.subTest(field=field):
+                self.assertIn("old-bag", self.errors(dict(self.review, **{field: value})))
+        self.check["severity"] = "blocking"
+        self.assertIn("old-bag", self.errors())
+
+    def test_user_required_issue_or_current_observation_still_blocks(self):
+        for requirement in ({"user_required": True}, {"user_requirement_source": "用户确认附件"}):
+            with self.subTest(requirement=requirement):
+                self.assertIn("old-bag", self.errors(issue=dict(self.issue, **requirement)))
+                self.assertIn("old-bag", self.errors(dict(self.review, challenge_checks=[dict(self.check, **requirement)])))
 
 
 class PromptArchiveTests(unittest.TestCase):
