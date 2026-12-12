@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""对独立工单的私档编辑底图和拟发输入执行整批原生核验。只读，不调用模型。"""
+import argparse
+from functools import lru_cache
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+
+from Dot本轮待办 import attempt_preflight_error, queue, read_facts, repository_file
+from Dot仓库执行器 import MANIFEST, run_checks, tree_entry, require
+from 漫画生产清单 import ROOT, private_reference_batch
+
+ERRORS = (KeyError, TypeError, AttributeError, ValueError, OSError, subprocess.SubprocessError)
+
+
+def blob(raw):
+    return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+
+
+def check_request(request, row, order, rid, images, private, verify):
+    iid = row["image_id"]
+    require(row["action"] == "prepare_batch_preflight" and row.get("repair_candidate_slot") is None,
+            "不属于本轮单次返修待办")
+    require(tuple(request[k] for k in ("target_id", "budget_id", "work_order_id", "batch_round_id",
+                                        "review_batch_id", "review_round", "review_evidence")) ==
+            (iid, iid, order, rid, row["batch_id"], row["round"], row["review_evidence"]),
+            "须绑定本图、原预算、冻结轮次和实际审核证据")
+    require(request.get("dependencies_repairing") == [] and request.get("private_original_only") is True,
+            "未核对私档或外部依赖")
+    error = attempt_preflight_error(row["ledger"], request)
+    require(not error, error)
+    refs = request["ordered_references"]
+    require(isinstance(refs, list) and 1 <= len(refs) <= 5 and refs[0]["role"] == "edit-target"
+            and refs[0]["image_id"] == iid and sum(r["role"] == "edit-target" for r in refs) == 1,
+            "须把唯一编辑底图放在首位，总计不超过五张")
+    require(len({r["path"] for r in refs}) == len(refs), "参考路径重复")
+    for n, ref in enumerate(refs, 1):
+        require(ref["index"] == n and ref["role"] and ref["do_not_inherit"], "实际顺序、职责或排除项缺失")
+        key = ref.get("image_id")
+        if key:
+            image = private.get(key) or images[key]
+            expected = f".cache/dot-private/{key}_{image['version']}.png"
+            require(image["story_id"] == images[iid]["story_id"] and ref["path"] == expected == image["path"]
+                    and ref["version"] == image["version"]
+                    and all(ref[k] == image["identity"][k] for k in ("bytes", "sha256", "git_blob")),
+                    "私档原件未绑定本篇当前图位")
+            if n == 1:
+                require((ref["version"], ref["sha256"]) == (row["image_version"], row["image_sha256"]),
+                        "底图不是本轮冻结版本")
+            elif key not in private:
+                require(any(r["batch_round_id"] == rid and r["outcome"] == "pass"
+                            and r["image_sha256"] == ref["sha256"] for r in image["dot_reviews"]),
+                        "同篇邻页仍在返修或没有本轮通过证据")
+        verify(ref, bool(key))
+
+
+def preflight(root, folder, order, rid, local=()):
+    require(os.environ.get("OC_DOT_PINNED_HISTORY"), "必须使用已批准的固定历史配置")
+    def head():
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+
+    tip = head()
+    @lru_cache(maxsize=None)
+    def committed(name):
+        raw = repository_file(root, name).read_bytes()
+        require(tree_entry(root, tip, name) == blob(raw), f"内容与生产提交不符：{name}")
+        return raw
+
+    @lru_cache(maxsize=None)
+    def identity(name, private):
+        path = repository_file(root, name)
+        if private:
+            require(path == root / name and path.parent == root / ".cache/dot-private"
+                    and tree_entry(root, tip, name) is None, "私档位置或跟踪状态不符")
+            raw = path.read_bytes()
+            require(raw.startswith(b"\x89PNG\r\n\x1a\n"), "私档缺少原 PNG")
+        else:
+            raw = committed(name)
+        return len(raw), hashlib.sha256(raw).hexdigest(), blob(raw)
+
+    def verify(ref, private):
+        require(identity(ref["path"], private) == (ref["bytes"], ref["sha256"], ref["git_blob"]),
+                "实际原件字节、摘要或 Git blob 不符")
+
+    data = json.loads(committed(MANIFEST))
+    private = private_reference_batch(data, root, order)
+    require(private, "本入口只接已登记私档参考的独立工单")
+    images = {r["image_id"]: r for r in data["images"]}
+    plan = queue(data, root, work_order=order, round_id=rid, local_facts=local)
+    require(plan["stage"] == "repair" and plan["round_id"] == rid, "尚未审齐或轮次已变更")
+    report = {"operation": "batch_preflight", "executor": "Dot私档返修预检", "checked_commit": tip,
+              "work_order": order, "round_id": rid, "checks": [], "pages": []}
+    run_checks(root, tip, tip, [{"gate":"batch", "step":"repair", "work_order":order}], report["checks"], True)
+    for row in plan["pages"]:
+        if row["action"] != "prepare_batch_preflight":
+            continue
+        iid = row["image_id"]
+        page = {"image": iid, "status": "failed", "checks": []}
+        report["pages"].append(page)
+        try:
+            ledger = row["ledger"]["source"]
+            committed(ledger)
+            committed(images[iid]["native_budget_source"])
+            files = list(folder.glob(iid + "_v*_待正式预检.json"))
+            require(len(files) == 1, "缺少本页唯一的已提交拟发请求")
+            path = files[0].relative_to(root).as_posix()
+            request = json.loads(committed(path))
+            check_request(request, row, order, rid, images, private, verify)
+            committed(request["prompt_path"])
+            run_checks(root, tip, tip, [{"gate":"prompt-plan","image":iid,"request":path}], page["checks"], True)
+            page.update(status="passed", request=path, request_blob=blob(committed(path)),
+                        ledger_path=ledger, ledger_blob=blob(committed(ledger)), input_version=row["image_version"],
+                        input_sha256=row["image_sha256"], image_version=request["image_version"],
+                        prompt_sha256=request["prompt_sha256"], attempt=request["attempt"])
+        except ERRORS as exc:
+            page["error"] = str(exc)
+    require(head() == tip, "检查中生产头已变，须重新核对")
+    count = sum(p["status"] == "passed" for p in report["pages"])
+    report["status"] = "failed" if not count else "passed" if count == len(report["pages"]) else "partial"
+    return report
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--folder", required=True, type=Path)
+    p.add_argument("--work-order", required=True)
+    p.add_argument("--round-id", required=True)
+    p.add_argument("--local-facts", type=Path, action="append", default=[])
+    args = p.parse_args()
+    try:
+        facts = [r for name in args.local_facts for r in read_facts(name)]
+        report = preflight(ROOT, args.folder.resolve(), args.work_order, args.round_id, facts)
+    except ERRORS as exc:
+        report = {"status": "failed", "error": str(exc), "pages": []}
+    print(json.dumps(report, ensure_ascii=False))
+    return 1 if report["status"] == "failed" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

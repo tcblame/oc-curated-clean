@@ -19,6 +19,16 @@
 
 凭据和账本提交后从同一生产版本核验。原件、账号、私链和文件库 ID 留在私有文件库。逐张将原字节放到仓库已忽略的 `.cache/dot-private/<image_id>_<version>.png`，同次唤醒再跑 `Dot本轮待办.py --all` 和 `Dot首稿预检.py`。后者先核整个参考批的真实 PNG、尺寸、字节数、SHA-256 和 Git blob，再按每页的输入顺序发图。缺件按原回执取回，不重画，不把私有 PNG 推到公开 Git。
 
+### 独立工单的私档首修
+
+仅当独立工单已正式冻结、整批首审已登记，且编辑底图保存在 Dot 私档时，由 Dot 在真实工作树执行 `工具/Dot私档返修预检.py`。沿用同一生产头、已批准的外部 `OC_DOT_PINNED_HISTORY` 和原生批次、逐页 `prompt-plan` 检查。将本轮请求用到的原始私档 PNG 按原文件名放回 `.cache/dot-private/`，只提交每页完整待发词和同名 JSON。编辑底图须排第一，同批邻页须已通过首审，最多五份实际文件。三候选、旧工单和正式发布保留原入口。
+
+```bash
+python3 OC_Twilight_Observer/04_制作/工具/Dot私档返修预检.py --work-order WEIYANG-20261211 --round-id WEIYANG-20261211-DRAFT-R01 --folder OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修拟发
+```
+
+本机有未回写调用须一并传入 `--local-facts`。核对返回的 `executor`、`checked_commit`、每页 `request_blob`、`ledger_blob` 和实际预检结果。只取当轮 `passed` 且仍无在途的项，不以单独的提示词验证代替私档原件检查。每次实际调用前再次核对新增事实。若基线或输入变化，刷新当前生产头重查剩余项。真实终态全部回收后再安排整批复审。仅复用原工单冻结、记录和预算，不能直接发布。
+
 ## 原件和 Git 检查
 
 启动时先用当前仓的 `Dot本轮待办.py --all` 读取队列。固定 SHA 原生审核使用本仓的 `run_pinned_history_gate.py`。已验收的单引用消费者接受显式新请求，并在真实预期头下回读事务。首笔生产验证在同一个提交收录原生请求、请求的归档副本和结构检查退出 0 的回执。 [已固定的单引用消费者](https://github.com/tcblame/oc-curated/tree/afbd8f55b80056b6b489dc3417584a773689fdb7/prototype/single-authority-consumer) [生产验证回执](https://github.com/tcblame/oc-curated-clean/blob/51344291126d1626a438f035fcd558f8627527c4/transactions/oc-next-dot-1210-structure-01.json)
