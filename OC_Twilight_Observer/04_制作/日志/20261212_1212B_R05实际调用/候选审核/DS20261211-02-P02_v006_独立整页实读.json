@@ -1,0 +1,131 @@
+{
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v006",
+  "image_sha256": "b649ccab87f9f8cc7120aab9c5246c15091e4147636c0f57ad789d0c54da84c1",
+  "repair_candidate_slot": 2,
+  "review_phase": "immediate",
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R05",
+  "round": 5,
+  "opened_at": "2026-12-12T08:54:34.301Z",
+  "reviewed_at": "2026-12-12T08:54:34.766Z",
+  "opened_image": true,
+  "full_image_open_count": 1,
+  "reviewer": "r05_candidate_slot2_read",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/r05_candidate_slot2_read",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/候选审核/DS20261211-02-P02_v006_独立整页实读.json#independent-collaboration-spawn",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/候选审核/DS20261211-02-P02_v006_独立整页实读.json",
+  "source_report_sha256": "09d4ea4a1384eab54b669c6e6a58ade71f6bcf0a3a7d7a0aab4cb62f0ca18b66",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v006",
+      "bytes": 2206631,
+      "sha256": "b649ccab87f9f8cc7120aab9c5246c15091e4147636c0f57ad789d0c54da84c1",
+      "git_blob": "175d1e87762e0ffd595c466dacc9119ba77622d8"
+    },
+    "target_opens": 1
+  },
+  "outcome": "pass",
+  "observations": {
+    "natural_read": "窗边腿挤，汤在晃；朋友问风，未央拿汤开玩笑。朋友先提出换位，未央问她不是想坐外侧吗；朋友答后端盘走开，未央起身抓碗和包。",
+    "category_observations": {
+      "identity_outfit": {
+        "result": "pass",
+        "observation": "未央星饰、束马尾、红领结及浅色开衫清楚；朋友短发、橄榄色开衫。"
+      },
+      "anatomy_position": {
+        "result": "pass",
+        "observation": "未见阻断性肢体问题；G2取景裁切下，朋友绿袖和头部衔接不十分自然，不影响识别；G5握带和取碗准备清楚。"
+      },
+      "exact_text": {
+        "result": "pass",
+        "observation": "五句与TaskSpec一致。"
+      },
+      "balloons_reading": {
+        "result": "pass",
+        "observation": "先换吧后反问，左右分区和尾指都明确。其他按自上而下阅读。"
+      },
+      "continuity_regression": {
+        "result": "pass",
+        "observation": "粉盖藏蓝包保持；蓝灰盘伴汤，粉盘伴黄瓜；谁先离开和谁正取包清楚。"
+      }
+    }
+  },
+  "challenge_checks": [
+    {
+      "question": "换位提议先于反问吗？",
+      "location": "G4",
+      "observation": "左朋友提出换位，右未央回应，两个尾指各自分开。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不会把问答前后倒过来。"
+    },
+    {
+      "question": "离席前能看出未央取自己的包吗？",
+      "location": "G5",
+      "observation": "未央已抓紧并上提粉盖藏蓝包带，但未呈现她已走入过道，蓝灰盘依旧留桌。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "看得出下一拍她要拿碗、带包移位；先出过道的是朋友。"
+    }
+  ],
+  "issues": [
+    {
+      "location": "G2",
+      "observation": "画面绿袖与朋友头部被裁切分隔，构图接合稍紧。",
+      "severity": "advisory",
+      "reader_impact": "不改变提问者归属或两盘的辨识。",
+      "result": "nonblocking"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-01": {
+      "result": "resolved",
+      "location": "G4",
+      "observation": "左朋友提出换位，右未央回应，两个尾指各自分开。",
+      "reader_impact": "不会把问答前后倒过来。"
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-02": {
+      "result": "resolved",
+      "location": "G5",
+      "observation": "未央已抓紧并上提粉盖藏蓝包带，但未呈现她已走入过道，蓝灰盘依旧留桌。",
+      "reader_impact": "看得出下一拍她要拿碗、带包移位；先出过道的是朋友。"
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-02": {
+      "result": "resolved",
+      "location": "G5",
+      "observation": "未央已抓紧并上提粉盖藏蓝包带，但未呈现她已走入过道，蓝灰盘依旧留桌。",
+      "reader_impact": "看得出下一拍她要拿碗、带包移位；先出过道的是朋友。"
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-04": {
+      "result": "resolved",
+      "location": "G5",
+      "observation": "未央已抓紧并上提粉盖藏蓝包带，但未呈现她已走入过道，蓝灰盘依旧留桌。",
+      "reader_impact": "看得出下一拍她要拿碗、带包移位；先出过道的是朋友。"
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-06": {
+      "result": "resolved",
+      "location": "G5",
+      "observation": "未央已抓紧并上提粉盖藏蓝包带，但未呈现她已走入过道，蓝灰盘依旧留桌。",
+      "reader_impact": "看得出下一拍她要拿碗、带包移位；先出过道的是朋友。"
+    }
+  }
+}

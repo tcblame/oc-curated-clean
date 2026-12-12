@@ -1,0 +1,105 @@
+{
+  "image_id": "DS20261211-03-P03",
+  "image_version": "v006",
+  "image_sha256": "65abccb0aa0803b8ec94c4c048a64a44e996c81aa09bb68b43ec0b2f25afe959",
+  "repair_candidate_slot": 2,
+  "review_phase": "immediate",
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P03:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R05",
+  "round": 5,
+  "opened_at": "2026-12-12T08:54:40.702Z",
+  "reviewed_at": "2026-12-12T08:54:41.271Z",
+  "opened_image": true,
+  "full_image_open_count": 1,
+  "reviewer": "r05_candidate_slot2_read",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/r05_candidate_slot2_read",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/候选审核/DS20261211-03-P03_v006_独立整页实读.json#independent-collaboration-spawn",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/候选审核/DS20261211-03-P03_v006_独立整页实读.json",
+  "source_report_sha256": "4763e7f9b49e18955654864b292d0eee3d9402618dd6f6edeb03cef995079657",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P03",
+      "version": "v006",
+      "bytes": 2413863,
+      "sha256": "65abccb0aa0803b8ec94c4c048a64a44e996c81aa09bb68b43ec0b2f25afe959",
+      "git_blob": "5e2b65c1e47f396afa012b9f186af1b3e5b40905"
+    },
+    "target_opens": 1
+  },
+  "outcome": "pass",
+  "observations": {
+    "natural_read": "公交转弯，花瓶在卷口袋里斜向未央身前的书包；短发女孩打趣它，未央起初以为是说自己。到站先把包挎好，再把花瓶连纸袋交回朋友。",
+    "category_observations": {
+      "identity_outfit": {
+        "result": "pass",
+        "observation": "星饰、束马尾、浅开衫及红领结分辨未央，短发朋友衣服为内浅外偏绿。粉盖藏蓝侧边并非通体深蓝；粉盖人物图案始终属于书包。"
+      },
+      "anatomy_position": {
+        "result": "pass",
+        "observation": "未央扶袋、短发朋友碰肩、末格两人明确递接，未见破坏动作的肢体错误。"
+      },
+      "exact_text": {
+        "result": "pass",
+        "observation": "四句逐字含标点一致；「啊」没有添加标点。"
+      },
+      "balloons_reading": {
+        "result": "pass",
+        "observation": "上→中左→中右→横格读序自然，尾指分别连短发朋友、未央、短发朋友、未央。"
+      },
+      "continuity_regression": {
+        "result": "pass",
+        "observation": "白瓶保留在同一卷口纸袋中，靠窗座次一致。先把书包带挎好，最后才将纸袋连瓶递回。"
+      }
+    }
+  },
+  "challenge_checks": [
+    {
+      "question": "书包是否对纸袋内斜瓶形成物理支撑？",
+      "location": "G1",
+      "observation": "粉盖深蓝包立在膝前，顶部抵住倾斜侧的纸袋外壁；瓶身由袋隔开，不需要直接接触包。画的是已斜靠后的状态而不是移动的每一拍。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "包不是游离装饰，读者能把画面与「找地方赖着」联系。"
+    },
+    {
+      "question": "谁在扶瓶？谁开玩笑并最终接回？",
+      "location": "G1–G6",
+      "observation": "未央扶袋口，朋友靠窗碰肩、看向明确出镜的瓶解释；临站未央把已挎好的包留在自己身上，纸袋确实被朋友接回。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "对白对象和包、瓶各自归属都分明。"
+    }
+  ],
+  "issues": [],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-01": {
+      "result": "resolved",
+      "location": "G1",
+      "observation": "粉盖深蓝包立在膝前，顶部抵住倾斜侧的纸袋外壁；瓶身由袋隔开，不需要直接接触包。画的是已斜靠后的状态而不是移动的每一拍。",
+      "reader_impact": "包不是游离装饰，读者能把画面与「找地方赖着」联系。"
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-03-P03:formal-FOLLOW-01": {
+      "result": "resolved",
+      "location": "G1",
+      "observation": "粉盖深蓝包立在膝前，顶部抵住倾斜侧的纸袋外壁；瓶身由袋隔开，不需要直接接触包。画的是已斜靠后的状态而不是移动的每一拍。",
+      "reader_impact": "包不是游离装饰，读者能把画面与「找地方赖着」联系。"
+    }
+  }
+}

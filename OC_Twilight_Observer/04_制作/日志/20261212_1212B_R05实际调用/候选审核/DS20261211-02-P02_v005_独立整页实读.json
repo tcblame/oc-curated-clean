@@ -1,0 +1,117 @@
+{
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v005",
+  "image_sha256": "a92d23f25afdab2f9059d8f53a667ab843f98c385da9b5a554c5b03a03aff972",
+  "repair_candidate_slot": 1,
+  "review_phase": "immediate",
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R05",
+  "round": 5,
+  "opened_at": "2026-12-12T08:54:26.066Z",
+  "reviewed_at": "2026-12-12T08:54:26.582Z",
+  "opened_image": true,
+  "full_image_open_count": 1,
+  "reviewer": "r05_candidate_slot1_read",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/r05_candidate_slot1_read",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/候选审核/DS20261211-02-P02_v005_独立整页实读.json#independent-collaboration-spawn",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R05实际调用/候选审核/DS20261211-02-P02_v005_独立整页实读.json",
+  "source_report_sha256": "8b0ee6988e378e2885dc00eca0716ea2e10237c5bb314790579aec2bd1104913",
+  "review_scope": "full_image",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v005",
+      "bytes": 2241526,
+      "sha256": "a92d23f25afdab2f9059d8f53a667ab843f98c385da9b5a554c5b03a03aff972",
+      "git_blob": "61059ce3e8da949cf82f24820f20ee99c03dc079"
+    },
+    "target_opens": 1
+  },
+  "outcome": "pass",
+  "observations": {
+    "natural_read": "Cramped window spot and wavering soup prompt banter; friend offers to trade, answers the objection and leads into the aisle, while Weiyang gathers her things.",
+    "category_observations": {
+      "identity_outfit": "Star and dark bundled ponytail, cream cardigan/red bow; short-haired friend in green cardigan and skirt. Pink-flap/navy-side chair bag is clearly distinct from an all-navy bag.",
+      "anatomy_position": "Hands, expressions and postures read at full-page scale. Cramped knee drives the exchange; two distinct agents in the exit beat.",
+      "exact_text": "G2「风大？」 G3「还行，汤在锻炼。」 G4「你腿都顶桌沿了，换吧。」「你不是要坐外头？」 G5「我腿短，里边正好。」 match.",
+      "balloons_reading": "Five-strip sequence is unambiguous despite using a full-width strip for G2 and G3. G4 friend-left then Weiyang-right, friend reply in the next strip; all speakers clear.",
+      "continuity_regression": "Soup stays with blue-gray tray, cucumber with pink tray. Friend is already on the move; Weiyang is obtaining bowl and bag, not shown fully out of the seat."
+    }
+  },
+  "challenge_checks": [
+    {
+      "question": "Is the offer/question reversed?",
+      "location": "G4 and G5",
+      "observation": "Friend-left makes the offer first; Weiyang-right asks the question, answered next by friend.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "No inverted joke or mixed speakers."
+    },
+    {
+      "question": "Does Weiyang clearly take the bag as she gets up to leave?",
+      "location": "G5",
+      "observation": "She visibly grips the strap and reaches to bowl; bag and bowl are not yet completely lifted, consistent with the preparation beat.",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "Clear intent to take it; not left behind."
+    }
+  ],
+  "issues": [
+    {
+      "question": "Is every depiction of the strap clean?",
+      "location": "G1",
+      "observation": "A pink diagonal strip crosses Weiyang while bag is visible on chair; later strap pickup and ownership remain clear.",
+      "result": "note",
+      "severity": "advisory",
+      "reader_impact": "Does not read as a second bag or change the exit."
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-01": {
+      "result": "resolved",
+      "location": "G4 and G5",
+      "observation": "Friend-left makes the offer first; Weiyang-right asks the question, answered next by friend.",
+      "reader_impact": "No inverted joke or mixed speakers."
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-02": {
+      "result": "resolved",
+      "location": "G5",
+      "observation": "She visibly grips the strap and reaches to bowl; bag and bowl are not yet completely lifted, consistent with the preparation beat.",
+      "reader_impact": "Clear intent to take it; not left behind."
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-02": {
+      "result": "resolved",
+      "location": "G5",
+      "observation": "She visibly grips the strap and reaches to bowl; bag and bowl are not yet completely lifted, consistent with the preparation beat.",
+      "reader_impact": "Clear intent to take it; not left behind."
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-04": {
+      "result": "resolved",
+      "location": "G5",
+      "observation": "She visibly grips the strap and reaches to bowl; bag and bowl are not yet completely lifted, consistent with the preparation beat.",
+      "reader_impact": "Clear intent to take it; not left behind."
+    },
+    "WEIYANG-20261211-DRAFT-R03:DS20261211-02-P02:formal-FOLLOW-06": {
+      "result": "resolved",
+      "location": "G5",
+      "observation": "She visibly grips the strap and reaches to bowl; bag and bowl are not yet completely lifted, consistent with the preparation beat.",
+      "reader_impact": "Clear intent to take it; not left behind."
+    }
+  }
+}
