@@ -344,49 +344,48 @@ def write(root: Path, raw: bytes, *, stage: bool = False) -> list[str]:
         raise ValueError("生产清单必须为 JSON 对象")
     lock = Path(_git(root, "rev-parse", "--absolute-git-dir").decode().strip()) / "oc-manifest-write.lock"
     try:
-        handle = lock.open("xb")
+        lock.touch(exist_ok=False)
     except FileExistsError as exc:
         raise ValueError(f"生产清单正在写入：{lock}") from exc
-    with handle:
+    try:
+        _require_clean_paths(root)
+        updates = _prepare_worktree_changes(root, raw)
+        if not updates:
+            return []
+        _require_clean_paths(root)
+        originals = {}
+        staged = False
         try:
-            _require_clean_paths(root)
-            updates = _prepare_worktree_changes(root, raw)
-            if not updates:
-                return []
-            _require_clean_paths(root)
-            originals = {}
-            staged = False
+            for name, payload in updates.items():
+                path = _work_path(root, name)
+                originals[name] = path.read_bytes() if path.exists() else None
+                if payload is None:
+                    path.unlink()
+                else:
+                    atomic(path, payload)
+            if read_bytes(root / MANIFEST) != raw:
+                raise ValueError("生产清单写入后的回读字节不一致")
+            if stage:
+                _git(root, "add", "-A", "--", *updates)
+                staged = True
+                check_git_bridge(root)
+                if read_git(root, "") != raw:
+                    raise ValueError("暂存生产清单回读字节不一致")
+        except BaseException:
             try:
-                for name, payload in updates.items():
+                if staged:
+                    _git(root, "restore", "--staged", "--", *updates)
+            finally:
+                for name, payload in reversed(list(originals.items())):
                     path = _work_path(root, name)
-                    originals[name] = path.read_bytes() if path.exists() else None
                     if payload is None:
-                        path.unlink()
-                    else:
+                        path.unlink(missing_ok=True)
+                    elif not path.exists() or path.read_bytes() != payload:
                         atomic(path, payload)
-                if read_bytes(root / MANIFEST) != raw:
-                    raise ValueError("生产清单写入后的回读字节不一致")
-                if stage:
-                    _git(root, "add", "-A", "--", *updates)
-                    staged = True
-                    check_git_bridge(root)
-                    if read_git(root, "") != raw:
-                        raise ValueError("暂存生产清单回读字节不一致")
-            except BaseException:
-                try:
-                    if staged:
-                        _git(root, "restore", "--staged", "--", *updates)
-                finally:
-                    for name, payload in reversed(list(originals.items())):
-                        path = _work_path(root, name)
-                        if payload is None:
-                            path.unlink(missing_ok=True)
-                        elif not path.exists() or path.read_bytes() != payload:
-                            atomic(path, payload)
-                raise
-            return list(updates)
-        finally:
-            lock.unlink()
+            raise
+        return list(updates)
+    finally:
+        lock.unlink()
 
 
 def main():
