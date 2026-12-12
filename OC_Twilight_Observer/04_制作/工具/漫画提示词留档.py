@@ -658,16 +658,18 @@ def new_p08_review(data, image, fix, source, blob, immediate_evidence, *, histor
 
 
 def prompt_archive_gate(root, expected, *, view="remote", image_id=None, image_ids=None, story_id=None,
-                        started_at=None, local_facts=(), require_review=False, candidate=None, historical_repairs=None, history=None):
+                        started_at=None, local_facts=(), require_review=False, candidate=None, historical_repairs=None,
+                        history=None, work_manifest=None):
     """remote 从服务器固定提交取证，staged 检查索引，work 用于本轮在制门禁。"""
     try:
         return _audit(Path(root), expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review,
-                      candidate, historical_repairs or {}, history=history)
+                      candidate, historical_repairs or {}, history=history, work_manifest=work_manifest)
     except (ValueError, OSError, UnicodeError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         return [f"提示词核验待续：{exc}"], {}
 
 
-def _audit(root, expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review, candidate, historical_repairs, *, history=None):
+def _audit(root, expected, view, image_id, image_ids, story_id, started_at, local_facts, require_review, candidate,
+           historical_repairs, *, history=None, work_manifest=None):
     policy = expected.get("daily_production_policy", {}).get("prompt_archive")
     if not policy:
         return ["清单未启用逐次提示词核验"], {}
@@ -698,16 +700,19 @@ def _audit(root, expected, view, image_id, image_ids, story_id, started_at, loca
     source = {"work": "work", "staged": "index", "remote": tip}[view]
     cutover = cutover_rows(root, tip, policy, cutoff, blob, history=history)
     if view == "staged":
-        raw_manifest = staged_manifest(root)
+        data = json.loads(staged_manifest(root))
     elif view == "work":
         # 稀疏检出未落地入口时使用同一份 Git 索引，不能把损坏的工作树分块换成其他版本。
         local = root / MANIFEST_PATH
         if not local.resolve().is_relative_to(root.resolve()):
             raise ValueError("工作清单必须位于仓库内")
-        raw_manifest = storage.read_bytes(local) if local.exists() or local.is_symlink() else storage.read_git(root, "")
+        # 只有正式工作清单的调用方可复用本次刚校验的对象。自定义清单仍须独立核对。
+        if work_manifest is not None and work_manifest is expected and candidate is not None:
+            data = work_manifest
+        else:
+            data = json.loads(storage.read_bytes(local) if local.exists() or local.is_symlink() else storage.read_git(root, ""))
     else:
-        raw_manifest = storage.read_git(root, tip)
-    data = json.loads(raw_manifest)
+        data = json.loads(storage.read_git(root, tip))
     if not isinstance(data, dict) or data.get("daily_production_policy", {}).get("prompt_archive") != policy:
         raise ValueError("核验清单与目标 Git 版本的提示词规则不一致")
     images = {i["image_id"]: i for i in data["images"]}

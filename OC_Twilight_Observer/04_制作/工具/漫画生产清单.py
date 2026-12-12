@@ -1990,17 +1990,19 @@ def initial_output_times(root, ids, images, stories):
     return completed, pending, errors
 
 
-def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_order=None, history=None):
+def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_order=None, history=None,
+               published_lookup=None):
+    published_lookup = published_lookup or published_versions
     workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     images = {i["image_id"]: i for i in data["images"]}
     orders, order_errors = work_order_registry(workflow, images, root, stories=data["stories"])
     independent = orders.get(work_order, {}).get("independent_initial") is True
     if independent and not order_errors:
         scope = set(orders[work_order]["image_ids"])
-        published_pixels, published_batches = published_versions({i: image for i, image in images.items() if i in scope}, root)
+        published_pixels, published_batches = published_lookup({i: image for i, image in images.items() if i in scope}, root)
         errors, planned, due = [], set(), set()
     else:
-        published_pixels, published_batches = published_versions(images, root)
+        published_pixels, published_batches = published_lookup(images, root)
         errors, planned, due = batch_scope(data, workflow, images, published_batches)
     if order_errors:
         return errors + order_errors, {"due_image_ids": [], "repair_image_ids": [], "recheck_image_ids": [], "submit_image_ids": []}
@@ -2966,6 +2968,86 @@ def base_expression_prompt_errors(root, image, request):
     return []
 
 
+def load_gate_inputs(manifest, gate):
+    try:
+        data = json.loads(storage.read_bytes(manifest))
+        if not isinstance(data, dict):
+            raise ValueError("生产清单必须为 JSON 对象")
+    except (ValueError, OSError) as exc:
+        data, errors = {}, [f"无法读取生产清单：{exc}"]
+    else:
+        errors = check_manifest(data)
+    history = None
+    history_error = False
+    if gate and "OC_DOT_PINNED_HISTORY" in os.environ:
+        from pinned_historical_reads import history_from_worker
+        try:
+            history = history_from_worker(ROOT)
+        except (OSError, ValueError) as exc:
+            errors.append(f"固定历史证据无法加载：{exc}")
+            history_error = True
+    return data, errors, history, history_error
+
+
+def prompt_gate(args, data, errors, history, *, published_lookup=None):
+    detail = {}
+    if args.gate == "prompt-plan" and not (args.request and args.image):
+        errors.append("返修预检需要 --request 与 --image")
+    if not errors:
+        try:
+            request = json.loads(args.request.read_text(encoding="utf-8")) if args.gate == "prompt-plan" else None
+            if args.gate == "prompt-plan" and not isinstance(request, dict):
+                raise ValueError("拟发请求须为 JSON 对象")
+            if args.gate == "prompt-plan":
+                errors.extend(reader_impact_rereview_gate(ROOT, data, args.image, request))
+                images = {i["image_id"]: i for i in data["images"]}
+                image = images.get(args.image, {})
+                if image:
+                    change = request.get("prompt_change")
+                    identity = (image.get("version"), (image.get("identity") or {}).get("sha256"))
+                    if isinstance(change, dict) and change.get("input_version") and change.get("input_sha256"):
+                        identity = change["input_version"], change["input_sha256"]
+                    errors.extend(reader_recheck_generation_errors(data, image, images, identity))
+                errors.extend(base_expression_prompt_errors(ROOT, image, request))
+                order_id = (image.get("review_batch") or {}).get("work_order_id")
+                if order_id:
+                    batch_errors, _ = batch_gate(data, "repair", args.image, root=ROOT, work_order=order_id, history=history,
+                                                 published_lookup=published_lookup)
+                    errors.extend(batch_errors)
+                    change = request.get("prompt_change") or {}
+                    workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
+                    orders = workflow.get("incremental_work_orders", [])
+                    order = next((o for o in orders if o.get("work_order_id") == order_id), {})
+                    current_round = (order.get("rounds") or [{}])[-1]
+                    member = current_round.get("members", {}).get(args.image, {})
+                    if (not isinstance(change, dict) or (change.get("input_version"), change.get("input_sha256")) !=
+                            (member.get("image_version"), member.get("image_sha256"))):
+                        errors.append("工单拟发返修必须针对当前实读版本及文件身份")
+                    if not batch_errors and member.get("fresh_review_required") is True:
+                        rid, bid, n = current_round["round_id"], member["batch_id"], member["round"]
+                        read = next(r for r in image["dot_reviews"] if (r.get("batch_id"), r.get("round"),
+                                    r.get("batch_round_id"), r.get("review_phase")) == (bid, n, rid, "deferred_replacement"))
+                        if tuple(request.get(k) for k in ("target_id", "budget_id", "work_order_id", "batch_round_id",
+                                "review_batch_id", "review_round", "review_evidence")) != (
+                                args.image, image["review_batch"]["budget_id"], order_id, rid, bid, n, read["evidence"]):
+                            errors.append("工单拟发返修须绑定同一图位、原预算、当前轮次及新完整读图凭据")
+            if not errors:
+                extra, detail = prompt_archive_gate(ROOT, data, view="work" if args.gate == "prompt-plan" else "remote",
+                    image_id=args.image, story_id=args.story, started_at=args.started_at,
+                    local_facts=args.local_facts, candidate=request, history=history,
+                    work_manifest=data if args.gate == "prompt-plan" and args.manifest == MANIFEST else None)
+                errors.extend(extra)
+        except (OSError, ValueError) as exc:
+            errors.append(f"无法读取拟发请求：{exc}")
+    return errors, detail
+
+
+def gate_report(gate, data, detail, errors):
+    return {"ok": not errors, "gate": gate or "structure",
+            "stories": len(data.get("stories", [])), "images": len(data.get("images", [])),
+            **detail, "errors": errors, "visual_quality_verified_by_this_tool": False}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
@@ -2980,24 +3062,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.work_order is not None and args.gate not in {"batch", "staged"}:
         parser.error("--work-order 仅适用于 batch 或 staged")
-    try:
-        data = json.loads(storage.read_bytes(args.manifest))
-        if not isinstance(data, dict):
-            raise ValueError("生产清单必须为 JSON 对象")
-    except (ValueError, OSError) as exc:
-        data, errors = {}, [f"无法读取生产清单：{exc}"]
-    else:
-        errors = check_manifest(data)
+    data, errors, history, history_error = load_gate_inputs(args.manifest, args.gate)
     detail = {}
-    history = None
-    history_error = False
-    if args.gate and "OC_DOT_PINNED_HISTORY" in os.environ:
-        from pinned_historical_reads import history_from_worker
-        try:
-            history = history_from_worker(ROOT)
-        except (OSError, ValueError) as exc:
-            errors.append(f"固定历史证据无法加载：{exc}")
-            history_error = True
     if not errors and args.gate == "batch":
         errors, detail = batch_gate(data, args.step or "plan", args.image, work_order=args.work_order, history=history)
     elif not errors and args.gate == "staged":
@@ -3021,52 +3087,7 @@ def main(argv=None) -> int:
     elif not errors and args.gate == "ds-supply":
         errors, detail = ds_supply_gate(data, ROOT)
     if args.gate in {"prompts", "prompt-plan"}:
-        if args.gate == "prompt-plan" and not (args.request and args.image):
-            errors.append("返修预检需要 --request 与 --image")
-        if not errors:
-            try:
-                request = json.loads(args.request.read_text(encoding="utf-8")) if args.gate == "prompt-plan" else None
-                if args.gate == "prompt-plan" and not isinstance(request, dict):
-                    raise ValueError("拟发请求须为 JSON 对象")
-                if args.gate == "prompt-plan":
-                    errors.extend(reader_impact_rereview_gate(ROOT, data, args.image, request))
-                    images = {i["image_id"]: i for i in data["images"]}
-                    image = images.get(args.image, {})
-                    if image:
-                        change = request.get("prompt_change")
-                        identity = (image.get("version"), (image.get("identity") or {}).get("sha256"))
-                        if isinstance(change, dict) and change.get("input_version") and change.get("input_sha256"):
-                            identity = change["input_version"], change["input_sha256"]
-                        errors.extend(reader_recheck_generation_errors(data, image, images, identity))
-                    errors.extend(base_expression_prompt_errors(ROOT, image, request))
-                    order_id = (image.get("review_batch") or {}).get("work_order_id")
-                    if order_id:
-                        batch_errors, _ = batch_gate(data, "repair", args.image, root=ROOT, work_order=order_id, history=history)
-                        errors.extend(batch_errors)
-                        change = request.get("prompt_change") or {}
-                        workflow = data.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
-                        orders = workflow.get("incremental_work_orders", [])
-                        order = next((o for o in orders if o.get("work_order_id") == order_id), {})
-                        current_round = (order.get("rounds") or [{}])[-1]
-                        member = current_round.get("members", {}).get(args.image, {})
-                        if (not isinstance(change, dict) or (change.get("input_version"), change.get("input_sha256")) !=
-                                (member.get("image_version"), member.get("image_sha256"))):
-                            errors.append("工单拟发返修必须针对当前实读版本及文件身份")
-                        if not batch_errors and member.get("fresh_review_required") is True:
-                            rid, bid, n = current_round["round_id"], member["batch_id"], member["round"]
-                            read = next(r for r in image["dot_reviews"] if (r.get("batch_id"), r.get("round"),
-                                        r.get("batch_round_id"), r.get("review_phase")) == (bid, n, rid, "deferred_replacement"))
-                            if tuple(request.get(k) for k in ("target_id", "budget_id", "work_order_id", "batch_round_id",
-                                    "review_batch_id", "review_round", "review_evidence")) != (
-                                    args.image, image["review_batch"]["budget_id"], order_id, rid, bid, n, read["evidence"]):
-                                errors.append("工单拟发返修须绑定同一图位、原预算、当前轮次及新完整读图凭据")
-                if not errors:
-                    extra, detail = prompt_archive_gate(ROOT, data, view="work" if args.gate == "prompt-plan" else "remote",
-                        image_id=args.image, story_id=args.story, started_at=args.started_at,
-                        local_facts=args.local_facts, candidate=request, history=history)
-                    errors.extend(extra)
-            except (OSError, ValueError) as exc:
-                errors.append(f"无法读取拟发请求：{exc}")
+        errors, detail = prompt_gate(args, data, errors, history)
     elif data.get("daily_production_policy", {}).get("prompt_archive") and (
             args.gate in {"staged", "dot-review", "4k", "final"}
             or args.gate == "batch" and args.step in {"rereview", "submit"}):
@@ -3087,9 +3108,7 @@ def main(argv=None) -> int:
                 historical_repairs=recovered_historical_repairs(data, ROOT, history=history) if require_review else None,
                 history=history)
             errors.extend(extra)
-    print(json.dumps({"ok": not errors, "gate": args.gate or "structure",
-                      "stories": len(data.get("stories", [])), "images": len(data.get("images", [])),
-                      **detail, "errors": errors, "visual_quality_verified_by_this_tool": False}, ensure_ascii=False, indent=2))
+    print(json.dumps(gate_report(args.gate, data, detail, errors), ensure_ascii=False, indent=2))
     return 1 if errors else 0
 
 

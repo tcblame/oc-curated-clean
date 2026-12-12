@@ -145,23 +145,27 @@ def run_checks(work, tip, base, checks, results, local):
         finally:
             if staged:
                 git(work, "update-ref", "--no-deref", "HEAD", tip, base)
-        # 成功必须来自正式检查的 JSON 回执，且具备约定的 ok 字段。
         try:
             parsed = json.loads(proc.stdout)
         except (ValueError, UnicodeError):
             parsed = None
-        passed = proc.returncode == 0 and isinstance(parsed, dict) and parsed.get("ok") is True
-        if not isinstance(parsed, dict):
-            result = (proc.stderr or proc.stdout).decode(errors="replace")[:8192]
-        elif len(proc.stdout) > 24576:
-            # 正式输出末尾才列阻塞项；即便大批回执被截断，也保留首批具体原因。
-            result = {"ok": parsed.get("ok"), "gate": spec["gate"], "output_truncated": True,
-                      "errors": [str(error)[:512] for error in parsed.get("errors", [])[:12]],
-                      "excerpt": proc.stdout[:12288].decode(errors="replace")}
-        else:
-            result = parsed
-        results.append({"command": cmd, "exit_code": proc.returncode, "result": result})
-        require(passed, f"{spec['gate']} 未通过")
+        record_check(cmd, spec, results, proc.returncode, parsed, proc.stdout, proc.stderr)
+
+
+def record_check(cmd, spec, results, code, parsed, stdout, stderr=b""):
+    # 成功必须来自正式检查的 JSON 回执，且具备约定的 ok 字段。
+    passed = code == 0 and isinstance(parsed, dict) and parsed.get("ok") is True
+    if not isinstance(parsed, dict):
+        result = (stderr or stdout).decode(errors="replace")[:8192]
+    elif len(stdout) > 24576:
+        # 正式输出末尾才列阻塞项；即便大批回执被截断，也保留首批具体原因。
+        result = {"ok": parsed.get("ok"), "gate": spec["gate"], "output_truncated": True,
+                  "errors": [str(error)[:512] for error in parsed.get("errors", [])[:12]],
+                  "excerpt": stdout[:12288].decode(errors="replace")}
+    else:
+        result = parsed
+    results.append({"command": cmd, "exit_code": code, "result": result})
+    require(passed, f"{spec['gate']} 未通过")
 
 
 def read_work_queue(work, order, round_id, receipt):
@@ -192,6 +196,52 @@ def read_work_queue(work, order, round_id, receipt):
     return result
 
 
+def run_prompt_plans(work, tip, pending, local, *, single=None):
+    if not pending:
+        return
+    if len(pending) == 1:
+        spec, page, passed = pending[0]
+        try:
+            (single or run_checks)(work, tip, tip, [spec], page["checks"], local)
+            page.update(status="passed", **passed)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            page["error"] = str(exc)[:2048]
+        return
+    ready = []
+    for spec, page, passed in pending:
+        try:
+            ready.append((spec, page, passed, gate_command(work, tip, spec)))
+        except (ValueError, OSError) as exc:
+            page["error"] = str(exc)[:2048]
+    if not ready:
+        return
+    specs = [spec for spec, _, _, _ in ready]
+    worker = ["python3", AREA + "/工具/Dot批量拟发门禁.py", tip]
+    env = {**os.environ, "GIT_ALLOW_PROTOCOL": "file"} if local else None
+    try:
+        proc = subprocess.run(worker, cwd=work, input=json.dumps(specs).encode(), capture_output=True,
+                              timeout=1800, env=env)
+        if proc.returncode:
+            raise ValueError((proc.stderr or proc.stdout).decode(errors="replace")[:2048])
+        rows = json.loads(proc.stdout)
+        require(isinstance(rows, list) and len(rows) == len(specs), "批量预检回执数量不符")
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        for _, page, _, _ in ready:
+            page["error"] = str(exc)[:2048]
+            page["checks"].append({"command": worker, "exit_code": None, "result": page["error"]})
+        return
+    for (spec, page, passed, cmd), row in zip(ready, rows):
+        try:
+            require(isinstance(row, dict) and row.get("check") == spec, "批量预检回执图位或请求不符")
+            result = row.get("result")
+            require(isinstance(result, dict) and result.get("gate") == "prompt-plan", "缺少正式拟发回执")
+            raw = json.dumps(result, ensure_ascii=False, indent=2).encode() + b"\n"
+            record_check(cmd, spec, page["checks"], row.get("exit_code"), result, raw)
+            page.update(status="passed", **passed)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            page["error"] = str(exc)[:2048]
+
+
 def batch_preflight(work, tip, spec, receipt, local):
     pages = spec["pages"]
     require(isinstance(pages, list) and 1 <= len(pages) <= 74, "pages 须为 1 至 74 个独立图位")
@@ -206,6 +256,7 @@ def batch_preflight(work, tip, spec, receipt, local):
     if order is not None:
         check_batch["work_order"] = order
     run_checks(work, tip, tip, [check_batch], receipt["checks"], local)
+    pending = []
     for candidate, page in zip(pages, results):
         try:
             check_fields(candidate, ("image", "request"), ("private_edit_target",))
@@ -263,12 +314,12 @@ def batch_preflight(work, tip, spec, receipt, local):
             if slot is not None:
                 page["repair_candidate_slot"] = slot
             require(matches(page["ledger_blob"], SHA1), "未取得正式调用账本")
-            run_checks(work, tip, tip, [check], page["checks"], local)
-            if private_identity is not None:
-                page["private_edit_target"] = private_identity
-            page["status"] = "passed"
+            passed = {"private_edit_target": private_identity} if private_identity is not None else {}
+            pending.append((check, page, passed))
         except (ValueError, KeyError, TypeError, OSError, AttributeError, subprocess.TimeoutExpired) as exc:
             page["error"] = str(exc)[:2048]
+    run_prompt_plans(work, tip, pending, local)
+    for page in results:
         for check in page["checks"]:
             result = check.get("result")
             if isinstance(result, dict):

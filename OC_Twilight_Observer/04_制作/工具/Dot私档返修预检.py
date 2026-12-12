@@ -10,7 +10,7 @@ import subprocess
 
 from Dot场景道具合板 import IDENTITY, board_ids, check_prompt, read_source, verify_board
 from Dot本轮待办 import attempt_preflight_error, queue, read_facts, repository_file
-from Dot仓库执行器 import MANIFEST, run_checks, tree_entry, require
+from Dot仓库执行器 import MANIFEST, run_checks, run_prompt_plans, tree_entry, require
 from 漫画清单存储 import expand
 from 漫画提示词留档 import REPAIR_CANDIDATE_COUNT
 from 漫画生产清单 import ROOT, formal_reviews, private_reference_batch, work_order_read_stages
@@ -152,6 +152,7 @@ def preflight(root, folder, order, rid, local=()):
     orders = data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"]
     work_order = next(item for item in orders if item["work_order_id"] == order)
     neighbors = approved_neighbors(plan, images, work_order_read_stages(work_order, images))
+    pending = []
     for row in plan["pages"]:
         if row["action"] != "prepare_batch_preflight":
             continue
@@ -182,15 +183,17 @@ def preflight(root, folder, order, rid, local=()):
                         "编辑底图之后须保留本篇已核对的首张未央身份原件")
             if "input_board" in refs[-1]:
                 check_prompt(refs[-1], prompt)
-            run_checks(root, tip, tip, [{"gate":"prompt-plan","image":iid,"request":path}], page["checks"], True)
-            if row.get("repair_candidate_slot") is not None:
-                page["repair_candidate_slot"] = row["repair_candidate_slot"]
-            page.update(status="passed", request=path, request_blob=blob(committed(path)), ordered_references=refs,
+            check = {"gate": "prompt-plan", "image": iid, "request": path}
+            passed = dict(request=path, request_blob=blob(committed(path)), ordered_references=refs,
                         ledger_path=ledger, ledger_blob=blob(committed(ledger)), input_version=row["image_version"],
                         input_sha256=row["image_sha256"], image_version=request["image_version"],
                         prompt_sha256=request["prompt_sha256"], attempt=request["attempt"])
+            if row.get("repair_candidate_slot") is not None:
+                passed["repair_candidate_slot"] = row["repair_candidate_slot"]
+            pending.append((check, page, passed))
         except ERRORS as exc:
             page["error"] = str(exc)
+    run_prompt_plans(root, tip, pending, True, single=run_checks)
     require(head() == tip, "检查中生产头已变，须重新核对")
     count = sum(p["status"] == "passed" for p in report["pages"])
     report["status"] = "failed" if not count else "passed" if count == len(report["pages"]) else "partial"
