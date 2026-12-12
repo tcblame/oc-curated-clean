@@ -1,0 +1,167 @@
+{
+  "context_id": "/root/r02_vase_immediate",
+  "opened_at": "2026-12-12T07:36:53.970Z",
+  "reviewed_at": "2026-12-12T07:37:38.418Z",
+  "tool_returned_at": "2026-12-12T07:36:54.452Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "全页：两人面貌发型和服装可辨，开门、插花、放钥匙、摊手邀请均未见明显肢体异常。未央粉盖深蓝包和朋友独立棕包可区分。",
+    "G1 无台词；未央握自己肩带，朋友从自己棕包抽桂花枝，卷口纸袋置低，尚不见钥匙。棕包开口可见，未明确区分侧袋和主袋。未央近正面，包带在画面左、身体右。",
+    "G2 朋友已取枝，一手持桂花、一手用钥匙开门，单泡「本来想拿矿泉水瓶凑合的。」口部及泡向支持归属。",
+    "G3 无台词；朋友一手持瓶、一手插同一枝桂花进入同款歪口，纸袋空敞在鞋柜右缘，未央在门口看。",
+    "G4 两泡依高至低由未央说「你看，」「不占座，占着墙。」；瓶站在鞋柜靠墙处，枝探出有影，未直接显示瓶身顶住墙，但停顿和笑点正常。",
+    "G5 朋友笑着摊手、另一手落钥匙于鞋柜，仍开着门，歪瓶与桂花都稳在墙边；「进来吧，它站稳了。」从朋友读出。未央背朝镜头，此时肩带见于画面右肩，和G1近正面的右肩一致。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "先取桂枝还是先开门，两件东西会混吗？",
+      "location": "G1–G2",
+      "observation": "G1 已从棕包取桂枝且没有钥匙，G2 一手持枝另一手持钥匙开门。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "两步和先后顺序容易看清。"
+    },
+    {
+      "question": "未央包带是否在她左肩？",
+      "location": "G1与G5",
+      "observation": "G1 正面近景包带落在画面左（角色右），G5 背面肩带落画面右，两镜头相互定位都指角色右肩。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "包口和归属能认，但和固定左肩左腰的跨页状态冲突。"
+    },
+    {
+      "question": "同一瓶、同一花枝和收尾动作成立吗？",
+      "location": "G3–G5",
+      "observation": "瓶颈与同一桂枝相接，空袋在旁，随后瓶靠墙站在柜上，门开着，钥匙落下。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "正常通读能读出瓶从膝头到家、人与物各归其位。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 3,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P04:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R02",
+  "image_id": "DS20261211-03-P04",
+  "image_version": "v003",
+  "image_sha256": "642aa44ff68c69e4fea9ad3c95307cf4f4a033d4ef0822efce9b4298c018f113",
+  "image_git_blob": "0a4e41c2b5ea317b9c91c5f69a74351f4eab6e35",
+  "image_bytes": 2150000,
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r02_vase_immediate; fork_turns=none; original SHA-256 4df1cbb20bb9bb7f995529cb7d2a934884419c3688b85c17dc061f680671b774",
+  "review_scope": "full_image",
+  "reviewer": "/root/r02_vase_immediate",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_immediate_逐项补录.json",
+  "source_report_sha256": "4df1cbb20bb9bb7f995529cb7d2a934884419c3688b85c17dc061f680671b774",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P04",
+      "version": "v003",
+      "bytes": 2150000,
+      "sha256": "642aa44ff68c69e4fea9ad3c95307cf4f4a033d4ef0822efce9b4298c018f113",
+      "git_blob": "0a4e41c2b5ea317b9c91c5f69a74351f4eab6e35"
+    },
+    "target_opens": 1
+  },
+  "release_eligible": false,
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "location": "G1、G5",
+      "observation": "正面与背面交叉可验肩带实际在未央右肩而非规定左肩。",
+      "severity": "blocking",
+      "reader_impact": "原设包的左右状态未通过；与角色归属或对白无关。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:immediate-01",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_immediate_逐项补录.json",
+      "prompt_problem_key": "anatomy_position"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G5",
+      "observation": "朋友钥匙串上圆挂件与未央粉包圆挂件很像，但柜面钥匙仍清楚是由朋友放下。",
+      "severity": "advisory",
+      "reader_impact": "轻微道具重复，不误解钥匙归属。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:immediate-02",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_immediate_逐项补录.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:IM-FOLLOW-01",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "category": "identity_outfit",
+      "location": "G1、G5",
+      "observation": "正面与背面交叉可验肩带实际在未央右肩而非规定左肩。",
+      "severity": "blocking",
+      "reader_impact": "原设包的左右状态未通过；与角色归属或对白无关。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_immediate_逐项补录.json",
+      "prompt_problem_key": "identity_outfit",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:R02-I01"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:IM-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "category": "continuity_regression",
+      "location": "G1、G5",
+      "observation": "正面与背面交叉可验肩带实际在未央右肩而非规定左肩。",
+      "severity": "blocking",
+      "reader_impact": "原设包的左右状态未通过；与角色归属或对白无关。",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_immediate_逐项补录.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:FOLLOW-02"
+    }
+  ],
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_immediate.json",
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:R02-I01": {
+      "result": "still_present",
+      "location": "G1、G5",
+      "observation": "正面与背面交叉可验肩带实际在未央右肩而非规定左肩。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:FOLLOW-02": {
+      "result": "still_present",
+      "location": "G1、G5",
+      "observation": "正面与背面交叉可验肩带实际在未央右肩而非规定左肩。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:immediate-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:immediate-02",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:IM-FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:IM-FOLLOW-02"
+  ]
+}
