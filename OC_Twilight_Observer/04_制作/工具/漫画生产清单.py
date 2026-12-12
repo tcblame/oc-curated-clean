@@ -1078,6 +1078,115 @@ def published_versions(images, root):
     return pixels, batches
 
 
+def private_reference_batch(data, root, cycle):
+    """独立工单内用的首稿参考。只读已提交的整批文字凭据，发图前另验每张私有原件。"""
+    if not isinstance(cycle, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", cycle):
+        return {}
+    source = f"OC_Twilight_Observer/04_制作/日志/{cycle}_私档参考.json"
+    if not (root / source).is_file():
+        return {}
+    workflow = data["schedule"]["dot"]["batch_workflow"]
+    order = next((o for o in workflow.get("incremental_work_orders", [])
+                  if o.get("work_order_id") == cycle and o.get("cycle_id") == cycle
+                  and o.get("independent_initial") is True), None)
+    if not order:
+        return {}
+    images = {i["image_id"]: i for i in data["images"] if i["image_id"] in order["image_ids"]
+              and i["kind"] == "reference"}
+    stories = {s["story_id"]: s for s in data["stories"] if s.get("cycle_id") == cycle}
+    # 已进通常的审修流程就沿用该流程，不能用私档覆盖返修、问题或版本。
+    if any(i.get(k) for i in images.values() for k in
+           ("review_batch", "dot_reviews", "dot_repairs", "version", "identity", "path", "latest_candidate_handoff")):
+        return {}
+
+    def require(ok, message):
+        if not ok:
+            raise ValueError(f"私档参考 {cycle}：{message}")
+
+    @lru_cache(maxsize=None)
+    def committed(name):
+        require(repo_path(name) and (root / name).resolve().is_relative_to(root.resolve()), "凭据路径无效")
+        raw = (root / name).read_bytes()
+        sources[name] = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+        return raw
+
+    @lru_cache(maxsize=None)
+    def facts(name):
+        return [event for _, event in rows_from(committed(name), name)]
+
+    sources, output, read_windows = {}, {}, []
+    record = json.loads(committed(source))
+    rows = record["images"]
+    require(record["cycle_id"] == cycle and images and len(rows) == len(images)
+            and {r["image_id"] for r in rows} == images.keys(), "必须一次登记本工单的全部参考图")
+    last_output = None
+    for row in rows:
+        iid, version = row["image_id"], row["version"]
+        item = images[iid]
+        story = stories[item["story_id"]]
+        require(iid in story["reference_image_ids"] and re.fullmatch(r"[A-Za-z0-9_-]+", iid)
+                and re.fullmatch(r"v[0-9]+", version), f"{iid} 参考身份无效")
+        ledger = facts(story["native_request_fact_source"])
+        events = [x for x in ledger if iid in (x.get("target_id"), x.get("budget_id"))]
+        require([r.get("state") for r in events] == ["started", "completed"], f"{iid} 仅接受单版未修改的首稿")
+        start, end = events
+        identity = row["identity"]
+        name = f"{iid}_{version}.png"
+        binding = (iid, iid, version, "reference", "OpenAI built-in imagegen", 1, start["started_at"])
+        require(all(tuple(r[k] for k in ("budget_id", "target_id", "image_version", "prompt_use", "tool",
+                                          "attempt", "started_at")) == binding for r in events)
+                and end["output_git_present"] is False and end["output_path_or_error"] == name
+                and [row["width"], row["height"]] == end["dimensions"]
+                and all(identity[k] == end[k] for k in ("bytes", "sha256", "git_blob"))
+                and re.fullmatch("[0-9a-f]{64}", identity["sha256"]) and re.fullmatch("[0-9a-f]{40}", identity["git_blob"])
+                and row["tool_receipt"] == end["tool_receipt"]
+                and json.loads(committed(end["tool_receipt"]))["true_call_result"] == end,
+                f"{iid} 私档、回执与真实调用不一致")
+        began, finished = review_time(start["started_at"]), review_time(end["completed_at"])
+        require(began and finished and began <= finished, f"{iid} 原件生成时间无效")
+        last_output = max(last_output, finished) if last_output else finished
+        batch, reads, fixes = row["review_batch"], row["dot_reviews"], row["dot_repairs"]
+        require(batch.get("policy_version") == READER_IMPACT_POLICY and batch.get("budget_id") == iid
+                and batch.get("start_image_version") == version and batch.get("start_image_sha256") == identity["sha256"]
+                and not batch.get("work_order_id") and len(reads) == len(fixes) == MIN_FINAL_PASSES
+                and all(f.get("action") == "no_repair_needed" for f in fixes), f"{iid} 缺少同版独立确认")
+        checked = dict(item, path=".cache/dot-private/" + name, version=version, identity=identity,
+                       width=row["width"], height=row["height"], review_batch=batch, dot_reviews=reads, dot_repairs=fixes)
+        errors = image_record_errors(data, checked, root=root)
+        require(not errors, f"{iid} " + "；".join(errors[:3]))
+        reports, times = set(), []
+        by_round = {fix["round"]: review_time(fix["completed_at"]) for fix in fixes}
+        for read in sorted(reads, key=lambda r: r["round"]):
+            digest = read["source_report_sha256"]
+            opened, closed = review_time(read["opened_at"]), review_time(read["reviewed_at"])
+            require(read.get("image_id", iid) == iid and read["context_mode"] in ("fresh_subagent", "fresh_session")
+                    and read.get("history_inherited") is False and type(read["full_image_open_count"]) is int
+                    and read["full_image_open_count"] == 1
+                    and re.fullmatch("[0-9a-f]{64}", digest) and digest not in reports
+                    and opened and closed and opened <= closed
+                    and (not times or by_round[read["round"] - 1] <= opened),
+                    f"{iid} 审读证据重复、不完整或时序有误")
+            reports.add(digest)
+            times.append((opened, closed))
+        require(review_time(batch["completed_at"]) and review_time(batch["completed_at"]) >= by_round[MIN_FINAL_PASSES],
+                f"{iid} 批次完成早于最终处置")
+        read_windows.append(times)
+        output[iid] = checked
+    require(min(t[0][0] for t in read_windows) >= last_output
+            and min(t[1][0] for t in read_windows) >= max(t[0][1] for t in read_windows),
+            "首审须等全部原图完成，整批首审后再确认")
+    tree = subprocess.check_output(["git", "ls-tree", "-rz", "HEAD", "--", *sources], cwd=root,
+                                   stderr=subprocess.PIPE)
+    tracked = {}
+    for entry in tree.split(b"\0"):
+        if entry:
+            meta, path = entry.split(b"\t", 1)
+            if meta.startswith(b"100644 blob "):
+                tracked[path.decode()] = meta.split()[-1].decode()
+    require(tracked == sources, "登记文件、终态和账本须来自当前生产提交")
+    return output
+
+
 def batch_scope(data, workflow, images, published):
     active = data.get("daily_production_policy", {}).get("active_cycle_id")
     planned = set(workflow.get("planned_image_ids", []))
@@ -1725,6 +1834,10 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         released = {i for i in planned & published_batches if images[i].get("release_eligible") is True
                     and (images[i].get("review_batch") or {}).get("status") == "completed"}
         refs = {i for i in planned if images[i]["kind"] == "reference"}
+        try:
+            released.update(private_reference_batch(data, root, work_order))
+        except (OSError, ValueError, subprocess.CalledProcessError, KeyError, TypeError, AttributeError) as exc:
+            return [f"参考私档须重新核对：{exc}"], result
         current = rounds[-1] if rounds else {}
         replay = step == "submit" and current.get("closed_at")
         reference_phase = bool(refs - released or (replay and refs.intersection(current.get("members", {}))))

@@ -1,13 +1,16 @@
 import hashlib
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from Dot首稿预检 import IMAGEGEN, MANIFEST_PATH, preflight
+from 漫画生产清单 import published_versions
 
 
 class InitialDraftTests(unittest.TestCase):
@@ -88,9 +91,10 @@ class InitialDraftTests(unittest.TestCase):
 
     def png(self, name):
         # 只验证预检的格式头和文件身份，夹具无需包含真实作品像素。
-        raw = b"\x89PNG\r\n\x1a\n" + name.encode()
+        raw = b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII", 13, b"IHDR", 16, 16) + name.encode()
         self.write(name, raw)
-        return {"bytes": len(raw), "sha256": self.sha(raw)}
+        blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+        return {"bytes": len(raw), "sha256": self.sha(raw), "git_blob": blob}
 
     @staticmethod
     def sha(raw):
@@ -100,16 +104,18 @@ class InitialDraftTests(unittest.TestCase):
         self.write("story/inputs.json", self.inputs)
         return preflight(self.data, self.root, self.plan, local_facts, ids)
 
-    def complete_reference(self, iid):
-        path = "story/" + iid + ".png"
+    def complete_reference(self, iid, *, private=False):
+        path = f".cache/dot-private/{iid}_v001.png" if private else f"story/{iid}.png"
         identity = self.png(path)
         image = self.images[iid]
         image.update(state="main_review_passed_reference", version="v001", path=path, identity=identity,
-                     review_batch={"status": "completed", "batch_id": iid + "-READS"}, release_eligible=True)
+                     review_batch={"status": "completed", "batch_id": iid + "-READS"}, release_eligible=not private,
+                     width=16, height=16)
         start = {"state": "started", "target_id": iid, "budget_id": iid, "attempt": 1, "tool": IMAGEGEN,
                  "image_version": "v001", "started_at": "2026-12-11T00:00:00Z", "prompt_use": "reference"}
         self.events += [start, {**start, **identity, "state": "completed", "completed_at": "2026-12-11T00:01:00Z",
-                               "output_path_or_error": path, "tool_receipt": "story/receipt.json"}]
+                               "output_path_or_error": Path(path).name if private else path,
+                               "tool_receipt": "story/receipt.json", "output_git_present": not private}]
         self.write("story/facts.jsonl", b"\n".join(json.dumps(event).encode() for event in self.events))
 
     def publish(self, *names):
@@ -152,6 +158,71 @@ class InitialDraftTests(unittest.TestCase):
         self.root.joinpath(self.images["REFERENCE"]["path"]).unlink()
         page = self.run_check("PAGE")["items"][0]
         self.assertIn("取回同一文件", page["blockers"][0])
+
+    def private_batch(self):
+        for iid in self.reference_ids:
+            self.complete_reference(iid, private=True)
+        self.images["PAGE"]["initial_reference_preparation"]["required_image_ids"] = self.reference_ids
+        self.inputs["items"]["PAGE"]["references"].append(
+            {"order": 3, "role": "另一个场景", "inheritance": "不继承排版", "image_id": self.reference_ids[1]}
+        )
+        refs = {iid: self.images[iid] for iid in self.reference_ids}
+        self.publish()
+        self.assertEqual(published_versions(refs, self.root), (set(), set()))
+        return refs
+
+    def test_page_keeps_verified_private_references_in_order_without_publishing(self):
+        refs = self.private_batch()
+        with patch("Dot首稿预检.private_reference_batch", return_value=refs) as verify_batch:
+            report = self.run_check("PAGE")
+        verify_batch.assert_called_once_with(self.data, self.root, self.story["cycle_id"])
+        self.assertIs(report["send_authorized"], False)
+        page = report["items"][0]
+        self.assertEqual(page["status"], "passed", page)
+        self.assertEqual([ref["path"] for ref in page["ordered_references"]],
+                         ["approved.png", *(refs[iid]["path"] for iid in self.reference_ids)])
+        for accepted, iid in zip(page["ordered_references"][1:], self.reference_ids, strict=True):
+            self.assertEqual(accepted["image_id"], iid)
+            self.assertEqual(accepted["sha256"], refs[iid]["identity"]["sha256"])
+            self.assertEqual(accepted["bytes"], refs[iid]["identity"]["bytes"])
+
+    def test_verified_private_batch_does_not_override_page_inflight(self):
+        refs = self.private_batch()
+        started = {"target_id": "PAGE", "budget_id": "PAGE", "attempt": 1, "state": "started"}
+        with patch("Dot首稿预检.private_reference_batch", return_value=refs):
+            page = self.run_check("PAGE", local_facts=[started])["items"][0]
+        self.assertEqual(page["status"], "blocked", page)
+        self.assertIn("在途", " ".join(page["blockers"]))
+
+    def test_private_authentication_does_not_allow_missing_or_replaced_bytes(self):
+        refs = self.private_batch()
+        names = [refs[iid]["path"] for iid in self.reference_ids]
+        with patch("Dot首稿预检.private_reference_batch", return_value=refs):
+            for name in names:
+                path = self.root / name
+                original = path.read_bytes()
+                for mutation in ("missing", "same-size replacement"):
+                    with self.subTest(path=name, mutation=mutation):
+                        if mutation == "missing":
+                            path.unlink()
+                        else:
+                            path.write_bytes(original[:-1] + b"x")
+                        page = self.run_check("PAGE")["items"][0]
+                        self.assertEqual(page["status"], "blocked", page)
+                        self.assertIn(name, " ".join(page["blockers"]))
+                        self.assertNotIn("ordered_references", page)
+                        path.write_bytes(original)
+
+    def test_private_source_exists_but_pending_or_failed_review_stays_blocked(self):
+        self.private_batch()
+        with patch("Dot首稿预检.private_reference_batch", return_value={}):
+            page = self.run_check("PAGE")["items"][0]
+        self.assertEqual(page["status"], "blocked", page)
+        self.assertEqual(set(page["pending_reference_image_ids"]), set(self.reference_ids))
+        with patch("Dot首稿预检.private_reference_batch", side_effect=ValueError("私有参考验真失败")):
+            page = self.run_check("PAGE")["items"][0]
+        self.assertEqual(page["status"], "blocked", page)
+        self.assertIn("私有参考验真失败", " ".join(page["blockers"]))
 
     def test_direct_cross_story_dependency_and_wrong_prompt_are_blocked(self):
         source = self.inputs["items"]["PAGE"]

@@ -11,6 +11,14 @@
 - Dot 新的描述迭代填写 `iterated_by: "dot"`、`workflow_policy: "dot-independent-v1"`。后续独立复核沿用历史字段名 `main_review`，填写 `reviewer: "dot"`、同一 workflow_policy、`reviewer_role: "independent_reviewer"`、真实 `actual_reader`、新 `context_id`/创建和实读凭据、`opened_at`/`reviewed_at`。读者须未参与本图本批审修，复核时间晚于该批最后审修，覆盖当前版和最新轮次。不得将 Dot 自己的粗看冒充独立复核；旧 main 记录原样保留。
 - 基础页通过正式检查可作为在制页提交。整篇发布仍须齐页并通过原 `final`，然后同步 `精选作品/`、逐篇收录记录、`curated-images.json`、`精选画廊.md` 和 README。按已有 ID 分配规则防重，核对远端实际文件。整篇基础页完成后续独立复核且通过 `4k` 准入后，Dot 才按工具的真实能力推进 4K，实际尺寸不足保留恢复条件。
 
+## 独立工单的私有参考图
+
+参考图只供制作使用。Dot 看到 `collect_initial_outputs` 就按终态逐张核对私档，先出齐再整批审核。单版未经修改、没有阅读阻断的整批参考可在 `04_制作/日志/<工单ID>_私档参考.json` 登记脱敏文字。顶层 `cycle_id` 对应独立工单，`images` 与该工单的参考一一对应。每项沿用 `image_id`、`version`、`identity`（bytes、sha256、git_blob）、`width`、`height`、`tool_receipt` 和正式 `review_batch`、`dot_reviews`、`dot_repairs`。本次私档确认独立成批，按实际来源记录，不能冒用原活动工单轮次。
+
+每张同版须有三次独立整图通过，逐次记录 `opened_at`、`reviewed_at`、`source_report_sha256`、`full_image_open_count` 和实际无需修复的处置与时间。工具返回时间不能代替审核结论时间，截断、重复开图或上下文复用的报告不计。保留原始报告。缺项只补所缺证据，需返修时按原工单审修流程接续。已进入正式审修的图不覆盖。清单、公开发布和 4K 门禁分别执行，参考登记不计作正式页发布。
+
+凭据和账本提交后从同一生产版本核验。原件、账号、私链和文件库 ID 留在私有文件库。逐张将原字节放到仓库已忽略的 `.cache/dot-private/<image_id>_<version>.png`，同次唤醒再跑 `Dot本轮待办.py --all` 和 `Dot首稿预检.py`。后者先核整个参考批的真实 PNG、尺寸、字节数、SHA-256 和 Git blob，再按每页的输入顺序发图。缺件按原回执取回，不重画，不把私有 PNG 推到公开 Git。
+
 ## 原件和 Git 检查
 
 启动时先用当前仓的 `Dot本轮待办.py --all` 读取队列。固定 SHA 原生审核使用本仓的 `run_pinned_history_gate.py`。已验收的单引用消费者接受显式新请求，并在真实预期头下回读事务。首笔生产验证在同一个提交收录原生请求、请求的归档副本和结构检查退出 0 的回执。 [已固定的单引用消费者](https://github.com/tcblame/oc-curated/tree/afbd8f55b80056b6b489dc3417584a773689fdb7/prototype/single-authority-consumer) [生产验证回执](https://github.com/tcblame/oc-curated-clean/blob/51344291126d1626a438f035fcd558f8627527c4/transactions/oc-next-dot-1210-structure-01.json)

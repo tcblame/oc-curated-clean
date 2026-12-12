@@ -10,7 +10,7 @@ from subprocess import CalledProcessError
 
 from Dot本轮待办 import ledger_reader, read_facts, repository_file, validated_workflow
 from 漫画提示词留档 import MANIFEST_PATH, prompt_digest, text_value, timestamp
-from 漫画生产清单 import ROOT, published_versions
+from 漫画生产清单 import ROOT, private_reference_batch, published_versions
 
 ERRORS = (CalledProcessError, OSError, TypeError, ValueError, KeyError, AttributeError)
 INITIAL_STATE = "awaiting_assets_and_new_render"
@@ -212,7 +212,27 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
         return [*read_facts(repository_file(root, path)), *local_facts]
 
     @lru_cache(maxsize=1)
+    def private_inputs():
+        archive = private_reference_batch(data, root, cycle)
+        if archive:
+            require(set(archive) == {iid for iid, (_, k) in jobs.items() if k == "reference"},
+                    "参考私档不完整")
+            for asset in archive.values():
+                original = frozen_dependency(root, asset, ledger_for)
+                path = repository_file(root, original["path"])
+                require(path == root.resolve() / original["path"] and path.is_file(),
+                        f"须先取回私档原件 {original['path']}")
+                stat = path.stat()
+                digest, blob, dimensions = private_identity(path, stat.st_size, stat.st_mtime_ns)
+                require(stat.st_size == original["bytes"] and digest == original["sha256"]
+                        and blob == asset["identity"]["git_blob"] and dimensions == (asset["width"], asset["height"]),
+                        f"参考原件类型、字节数或摘要不符：{original['path']}")
+        return archive
+
+    @lru_cache(maxsize=1)
     def pending_reference_reviews():
+        if private_inputs():
+            return []
         refs = {iid: images[iid] for iid, (sid, kind) in jobs.items() if kind == "reference"}
         _, published = published_versions(refs, root)
         return [iid for iid, ref in refs.items() if iid not in published
@@ -220,7 +240,16 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
                 or (ref.get("review_batch") or {}).get("status") != "completed"]
 
     @lru_cache(maxsize=None)
+    def private_identity(path, size, modified):
+        raw = path.read_bytes()
+        require(raw[:16] == b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" and len(raw) >= 24, "私档须为原始 PNG")
+        return (hashlib.sha256(raw).hexdigest(), hashlib.sha1(b"blob %d\0" % size + raw).hexdigest(),
+                (int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big")))
+
+    @lru_cache(maxsize=None)
     def digest_for(path, size, modified):
+        if path.parent == root.resolve() / ".cache/dot-private":
+            return private_identity(path, size, modified)[0]
         with path.open("rb") as source:
             head = source.read(12)
             require(head.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff"))
@@ -279,7 +308,7 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
                 require(not dependency or not any(key in ref for key in ("path", "sha256", "bytes")),
                         "正式参考图位不能被拟发输入另指定原件")
                 if dependency:
-                    asset = images[dependency]
+                    asset = private_inputs().get(dependency, images[dependency])
                     require(asset.get("story_id") == sid and asset.get("kind") == "reference", "依赖不是本篇参考")
                     ref = {**ref, **frozen_dependency(root, asset, ledger_for)}
                 image_file(root, ref["path"], ref["bytes"], ref["sha256"], digest_for)

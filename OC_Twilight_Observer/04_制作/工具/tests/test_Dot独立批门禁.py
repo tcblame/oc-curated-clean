@@ -190,6 +190,63 @@ class IndependentInitialTests(unittest.TestCase):
         self.assertEqual(result["repair_image_ids"], [])
         self.assertTrue(self.run_gate("rereview")[0])
 
+    def test_private_batch_needs_committed_original_receipts_and_three_real_reads(self):
+        import subprocess
+        def git(*args):
+            subprocess.check_call(["git", "-c", "user.name=Fixture", "-c", "user.email=test@invalid.example",
+                                   *args], cwd=self.root)
+        git("init", "-q")
+        fresh = fixtures.GateTests()
+        fresh.setUp()
+        self.addCleanup(fresh.doCleanups)
+        fresh.reader_impact_batch()
+        proof = self.root / "OC_Twilight_Observer/04_制作/日志" / f"{self.cycle}_私档参考.json"
+        proof.parent.mkdir(exist_ok=True)
+        rows = []
+        with (self.root / "facts.jsonl").open("w") as ledger:
+            for iid in self.refs:
+                row = copy.deepcopy(fresh.image)
+                row.update(image_id=iid, version="v002", width=16, height=16, tool_receipt=f"{iid}.json")
+                row["identity"]["git_blob"] = "e" * 40
+                row["review_batch"].update(budget_id=iid, image_version="v002", start_image_version="v002")
+                for n, review in enumerate(row["dot_reviews"]):
+                    review.update(image_id=iid, image_version="v002", full_image_open_count=1,
+                                  source_report_sha256=str(n)*64, opened_at=f"2026-11-25T08:0{n}:00+08:00",
+                                  reviewed_at=f"2026-11-25T08:0{n}:20+08:00")
+                row["dot_repairs"] = [self.old.no_repair(review) for review in row["dot_reviews"]]
+                start = dict(target_id=iid, budget_id=iid, image_version="v002", attempt=1,
+                             prompt_use="reference", tool="OpenAI built-in imagegen",
+                             started_at="2026-11-25T07:00:00+08:00", state="started")
+                end = dict(start, state="completed", output_git_present=False, tool_receipt=row["tool_receipt"],
+                           completed_at="2026-11-25T07:01:00+08:00", output_path_or_error=f"{iid}_v002.png",
+                           dimensions=[16,16], **row["identity"])
+                print(json.dumps(start), file=ledger)
+                print(json.dumps(end), file=ledger)
+                (self.root / row["tool_receipt"]).write_text(json.dumps({"true_call_result": end}))
+                rows.append(row)
+        def write():
+            proof.write_text(json.dumps({"cycle_id":self.cycle, "images":rows}))
+        write()
+        self.assertTrue(self.run_gate("plan")[0])  # 未进入 Git
+        git("add", "--", "facts.jsonl", *[r["tool_receipt"] for r in rows], str(proof))
+        git("commit", "-q", "-m", "fixture")
+        errors, plan = self.run_gate("plan")
+        self.assertFalse(errors)
+        self.assertEqual(plan["initial_phase"], "draft")
+        self.assertEqual(set(plan["pending_initial_image_ids"]), set(self.pages))
+        self.assertFalse(any(self.images[i].get("release_eligible") for i in self.refs))
+        first = rows[0]["dot_reviews"][0]
+        for key, value in (("source_report_sha256", "1"*64), ("full_image_open_count", 2),
+                           ("opened_at", "2026-11-25T06:00:00+08:00"), ("outcome", "fail")):
+            with self.subTest(key=key), patch.dict(first, {key:value}):
+                write()
+                errors, _ = self.run_gate("plan")
+                self.assertTrue(errors)
+                self.assertNotIn("须来自当前生产提交", str(errors))
+        write()
+        (self.root / rows[0]["tool_receipt"]).write_text('{"true_call_result":{}}')
+        self.assertIn("真实调用不一致", str(self.run_gate("plan")[0]))
+
     def test_only_published_references_unlock_a_separate_draft_wave(self):
         self.generate(self.refs)
         wave = self.open_wave("reader-1")
