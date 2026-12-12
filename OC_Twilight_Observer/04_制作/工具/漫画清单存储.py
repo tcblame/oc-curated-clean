@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import zlib
 
 MANIFEST = "OC_Twilight_Observer/04_制作/漫画生产清单.json"
@@ -189,3 +190,231 @@ def read_git(root: Path, ref: str) -> bytes:
         if git.wait():
             raise ValueError("读取 Git 清单对象失败")
         return restored
+
+
+BRIDGE_DIR = "OC_Twilight_Observer/04_制作/素材读取桥接"
+BRIDGE_ID = "production_manifest"
+BRIDGE_INDEX = f"{BRIDGE_DIR}/读取索引.txt"
+BRIDGE_PARTS = f"{BRIDGE_DIR}/{BRIDGE_ID}"
+_BRIDGE_PART = re.compile(r"production_manifest/[0-9a-f]{12}/part-[0-9]{4}\.txt")
+
+
+def _bridge_entry(raw):
+    from GitHub原件读取桥接 import document
+
+    entry = document(raw.decode("ascii"))["entries"][BRIDGE_ID]
+    if entry["source_path"] != MANIFEST or not entry["parts"] or any(
+            not _BRIDGE_PART.fullmatch(part["path"]) for part in entry["parts"]):
+        raise ValueError("生产清单镜像的源路径或分片路径不合法")
+    return entry
+
+
+def _git(root, *args):
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True)
+    if result.returncode:
+        raise ValueError(result.stderr.decode(errors="replace").strip() or f"Git {args[0]} 执行失败")
+    return result.stdout
+
+
+def check_git_bridge(root: Path, ref: str = "") -> None:
+    """检查暂存区或指定 Git 提交的清单源文件与镜像，始终从同一版本读取。"""
+    from GitHub原件读取桥接 import decode_entry, git_blob
+
+    try:
+        scope = [MANIFEST, BRIDGE_INDEX, BRIDGE_PARTS]
+        if ref:
+            revision = _git(root, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").decode().strip()
+            listing = _git(root, "ls-tree", "-rz", revision, "--", *scope)
+        else:
+            listing = _git(root, "ls-files", "-sz", "--", *scope)
+        objects = {}
+        for row in listing.split(b"\0"):
+            if row:
+                header, name = row.split(b"\t", 1)
+                mode, first, second = header.split()
+                if mode in {b"100644", b"100755"} and (first == b"blob" if ref else second == b"0"):
+                    objects[name.decode()] = (second if ref else first).decode()
+
+        def load(path):
+            if path not in objects:
+                raise ValueError(f"缺少普通文件 {path}")
+            return _git(root, "cat-file", "blob", objects[path])
+
+        source = load(MANIFEST)
+        entry = _bridge_entry(load(BRIDGE_INDEX))
+        if entry["source_git_blob"] != git_blob(source):
+            raise ValueError("镜像登记与同一版本的清单源 Git blob 不符")
+        mirrored = decode_entry(entry, BRIDGE_ID, lambda name: load(f"{BRIDGE_DIR}/{name}"))
+        if mirrored != source:
+            raise ValueError("镜像还原字节与清单源不符")
+    except (ValueError, KeyError, OSError, TypeError, EOFError) as exc:
+        raise ValueError(f"生产清单镜像核验失败：{exc}") from exc
+
+
+def _work_path(root, name):
+    path = root / name
+    if path.is_symlink() or path.resolve() != path:
+        raise ValueError(f"清单或镜像路径不能经过符号链接：{name}")
+    return path
+
+
+def _require_clean_paths(root):
+    if _git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--",
+            MANIFEST, PART_DIR, BRIDGE_INDEX, BRIDGE_PARTS):
+        raise ValueError("清单或生产镜像存在未提交异动，请保留原修改并在独立工作树写入")
+
+
+def _prepare_worktree_changes(root, raw):
+    from GitHub原件读取桥接 import decode_entry, export, git_blob
+
+    index, parts = encode(raw)
+    existing = _work_path(root, MANIFEST).read_bytes()
+    index_before = _work_path(root, BRIDGE_INDEX).read_bytes()
+    entry_before = _bridge_entry(index_before)
+    if existing == index and entry_before["source_git_blob"] == git_blob(index):
+        try:
+            check_git_bridge(root, "HEAD")
+        except ValueError:
+            pass
+        else:
+            if read_bytes(root / MANIFEST) == raw:
+                return {}
+
+    # 在临时目录复用生产镜像导出器，确保成功后才替换工作树里的索引。
+    with tempfile.TemporaryDirectory() as directory:
+        temp = Path(directory)
+        source = temp / MANIFEST
+        source.parent.mkdir(parents=True)
+        source.write_bytes(index)
+        mirror = temp / BRIDGE_DIR
+        mirror.mkdir()
+        (temp / BRIDGE_INDEX).write_bytes(index_before)
+        # 仅在源 blob 不变时复用既有分片。核验失败时，强制由源重新导出。
+        if entry_before["source_git_blob"] == git_blob(index):
+            try:
+                decode_entry(entry_before, BRIDGE_ID, lambda name: _work_path(root, f"{BRIDGE_DIR}/{name}").read_bytes())
+            except (ValueError, OSError, KeyError, TypeError, EOFError):
+                pass
+            else:
+                for part in entry_before["parts"]:
+                    relative = f"{BRIDGE_DIR}/{part['path']}"
+                    destination = temp / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_bytes(_work_path(root, relative).read_bytes())
+        new = export(temp, mirror, {}, {}, only=True, refresh_id=BRIDGE_ID)
+        entry_after = new["entries"][BRIDGE_ID]
+        if decode_entry(entry_after, BRIDGE_ID, lambda name: (mirror / name).read_bytes()) != index:
+            raise ValueError("写入前核验失败：镜像还原字节与清单源不符")
+        updates = {}
+        for name, payload in parts.items():
+            path = _work_path(root, name)
+            if path.exists():
+                decode_part(name, _read_file(path, MAX_PART_FILE))
+            else:
+                updates[name] = payload
+        current = {part["path"] for part in entry_after["parts"]}
+        for name in sorted(current):
+            relative = f"{BRIDGE_DIR}/{name}"
+            path = _work_path(root, relative)
+            data = (mirror / name).read_bytes()
+            if not path.exists() or path.read_bytes() != data:
+                updates[relative] = data
+        if existing != index:
+            updates[MANIFEST] = index
+        index_after = (temp / BRIDGE_INDEX).read_bytes()
+        if index_before != index_after:
+            updates[BRIDGE_INDEX] = index_after
+        for part in entry_before["parts"]:
+            name = part["path"]
+            if name not in current:
+                relative = f"{BRIDGE_DIR}/{name}"
+                if _work_path(root, relative).exists():
+                    updates[relative] = None
+        return updates
+
+
+def write(root: Path, raw: bytes, *, stage: bool = False) -> list[str]:
+    """将生产清单原始字节转成分块，同时更新 Dot 镜像。返回所有本次变更的 Git 路径。"""
+    from GitHub原件读取桥接 import atomic
+
+    root = Path(root).resolve()
+    if Path(_git(root, "rev-parse", "--show-toplevel").decode().strip()).resolve() != root:
+        raise ValueError("请指定 Git 仓库根目录")
+    if not isinstance(json.loads(raw), dict):
+        raise ValueError("生产清单必须为 JSON 对象")
+    lock = Path(_git(root, "rev-parse", "--absolute-git-dir").decode().strip()) / "oc-manifest-write.lock"
+    try:
+        handle = lock.open("xb")
+    except FileExistsError as exc:
+        raise ValueError(f"生产清单正在写入：{lock}") from exc
+    with handle:
+        try:
+            _require_clean_paths(root)
+            updates = _prepare_worktree_changes(root, raw)
+            if not updates:
+                return []
+            _require_clean_paths(root)
+            originals = {}
+            staged = False
+            try:
+                for name, payload in updates.items():
+                    path = _work_path(root, name)
+                    originals[name] = path.read_bytes() if path.exists() else None
+                    if payload is None:
+                        path.unlink()
+                    else:
+                        atomic(path, payload)
+                if read_bytes(root / MANIFEST) != raw:
+                    raise ValueError("生产清单写入后的回读字节不一致")
+                if stage:
+                    _git(root, "add", "-A", "--", *updates)
+                    staged = True
+                    check_git_bridge(root)
+                    if read_git(root, "") != raw:
+                        raise ValueError("暂存生产清单回读字节不一致")
+            except BaseException:
+                try:
+                    if staged:
+                        _git(root, "restore", "--staged", "--", *updates)
+                finally:
+                    for name, payload in reversed(list(originals.items())):
+                        path = _work_path(root, name)
+                        if payload is None:
+                            path.unlink(missing_ok=True)
+                        elif not path.exists() or path.read_bytes() != payload:
+                            atomic(path, payload)
+                raise
+            return list(updates)
+        finally:
+            lock.unlink()
+
+
+def main():
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="写入生产清单并同步 Dot 镜像，或核对暂存区和指定提交。")
+    commands = parser.add_subparsers(dest="command", required=True)
+    writer = commands.add_parser("write")
+    writer.add_argument("--repo-root", type=Path, default=Path.cwd())
+    writer.add_argument("--input", type=Path, required=True)
+    writer.add_argument("--stage", action="store_true")
+    checker = commands.add_parser("check-bridge")
+    checker.add_argument("--repo-root", type=Path, default=Path.cwd())
+    checker.add_argument("--ref", default="")
+    args = parser.parse_args()
+    try:
+        if args.command == "write":
+            paths = write(args.repo_root, args.input.read_bytes(), stage=args.stage)
+            print(json.dumps({"ok": True, "paths": paths}, ensure_ascii=False))
+        else:
+            check_git_bridge(args.repo_root, args.ref)
+            print(json.dumps({"ok": True}))
+    except (ValueError, KeyError, OSError, TypeError, subprocess.CalledProcessError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

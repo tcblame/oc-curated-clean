@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from pinned_historical_reads import PinnedHistoricalReads
-from 漫画清单存储 import read_bytes
+from 漫画清单存储 import check_git_bridge, read_bytes
 from 漫画生产清单 import (MANIFEST, ROOT, batch_gate, recovered_historical_repairs,
                          staged_gate)
 from 漫画提示词留档 import prompt_archive_gate
@@ -48,6 +48,8 @@ def main(argv=None):
         else:
             if x.image:
                 raise ValueError("--image is not available for the staged gate")
+            # 本地提交不像 Dot 的候选树，暂存时就必须已经同步好镜像。
+            check_git_bridge(root)
             errors = staged_gate(data, root, work_order=x.work_order, history=h)
         h.anchor(root, "HEAD")
         result = {"ok": not errors, "errors": errors, "detail": detail}

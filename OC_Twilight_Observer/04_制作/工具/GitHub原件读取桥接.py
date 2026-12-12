@@ -96,7 +96,7 @@ def export(root: Path, bridge: Path, assets: dict[str, str], known: dict[str, st
             raise ValueError(f'{key} 已登记不同原件，请为新版本使用新 ID')
         if only and key in known and known[key] != hashlib.sha256(raw).hexdigest():
             raise ValueError(f'{key} 的源文件与指定 SHA-256 不符')
-        if same_blob and (only or all(contained(bridge, p['path']).is_file() for p in previous['parts'])):
+        if same_blob and ((only and key != refresh_id) or all(contained(bridge, p['path']).is_file() for p in previous['parts'])):
             entries[key] = previous
             continue
         digest = known.get(key) or (previous.get('sha256') if same_blob else None)
@@ -128,14 +128,38 @@ def export(root: Path, bridge: Path, assets: dict[str, str], known: dict[str, st
     return result
 
 
+def _entry_size(entry: dict) -> int:
+    size = entry['bytes']
+    if type(size) is not int or not 0 < size <= MAX_BYTES or entry['encoding'] != 'gzip+base64':
+        raise ValueError('原件大小或编码不符')
+    return size
+
+
+def decode_entry(entry: dict, key: str, load) -> bytes:
+    size = _entry_size(entry)
+    chunks = []
+    for number, part in enumerate(entry['parts']):
+        item = document(load(part['path']).decode('ascii'))
+        if item.get('kind') != 'part' or item.get('entry') != key or item.get('number') != number:
+            raise ValueError('分片编号或原件归属不符')
+        data = item['data']
+        if len(data) != part['chars'] or len(data) > CHUNK_CHARS:
+            raise ValueError('分片缺失、截断或过大')
+        chunks.append(data)
+    compressed = base64.b64decode(''.join(chunks), validate=True)
+    with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as f:
+        raw = f.read(size + 1)
+    if len(raw) != size or hashlib.sha256(raw).hexdigest() != entry['sha256'] or git_blob(raw) != entry['source_git_blob']:
+        raise ValueError('还原原件与登记字节不一致')
+    return raw
+
+
 def restore(root: Path, bridge: Path, key: str, expected_blob: str | None = None) -> dict:
     index = document((bridge / INDEX).read_text(encoding='ascii'))
     entry = index['entries'][key]
     if expected_blob is not None and entry['source_git_blob'] != expected_blob:
         raise ValueError('文本镜像与当前提交原件不一致，必须先刷新')
-    size = entry['bytes']
-    if type(size) is not int or not 0 < size <= MAX_BYTES or entry['encoding'] != 'gzip+base64':
-        raise ValueError('原件大小或编码不符')
+    size = _entry_size(entry)
     target = contained(root, entry['source_path'])
     cache_name = hashlib.sha256(str(target).encode()).hexdigest() + '.json'
     cache = Path(tempfile.gettempdir()) / 'oc-git-material-verified' / cache_name
@@ -148,20 +172,7 @@ def restore(root: Path, bridge: Path, key: str, expected_blob: str | None = None
         stat = target.stat()
         if registered == {'blob': entry['source_git_blob'], 'sha256': entry['sha256'], 'size': stat.st_size, 'mtime_ns': stat.st_mtime_ns}:
             return {'path': str(target), 'bytes': stat.st_size, 'sha256': entry['sha256'], 'reused_verified_file': True}
-    chunks = []
-    for number, part in enumerate(entry['parts']):
-        item = document(contained(bridge, part['path']).read_text(encoding='ascii'))
-        if item.get('kind') != 'part' or item.get('entry') != key or item.get('number') != number:
-            raise ValueError('分片编号或原件归属不符')
-        data = item['data']
-        if len(data) != part['chars'] or len(data) > CHUNK_CHARS:
-            raise ValueError('分片缺失、截断或过大')
-        chunks.append(data)
-    compressed = base64.b64decode(''.join(chunks), validate=True)
-    with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as f:
-        raw = f.read(size + 1)
-    if len(raw) != size or hashlib.sha256(raw).hexdigest() != entry['sha256'] or git_blob(raw) != entry['source_git_blob']:
-        raise ValueError('还原原件与登记字节不一致')
+    raw = decode_entry(entry, key, lambda path: contained(bridge, path).read_bytes())
     upgraded = False
     if target.exists() and target.read_bytes() != raw:
         stat = target.stat()

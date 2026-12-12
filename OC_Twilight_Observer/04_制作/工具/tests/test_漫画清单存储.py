@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -127,6 +127,99 @@ class ManifestStorageTests(unittest.TestCase):
             git("add", self.name)
             with self.assertRaises(ValueError):
                 store.read_git(root, "")
+
+
+
+class ManifestBridgeWriteTests(unittest.TestCase):
+    def setUp(self):
+        from GitHub原件读取桥接 import export
+
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.git("init", "-q")
+        self.manifest = self.root / store.MANIFEST
+        self.manifest.parent.mkdir(parents=True)
+        self.manifest.write_bytes(b'{"stories": [], "images": []}\n')
+        (self.root / "other.bin").write_bytes(b"original image fixture")
+        self.mirror = self.root / store.BRIDGE_DIR
+        self.before = export(self.root, self.mirror, {
+            store.BRIDGE_ID: store.MANIFEST, "other": "other.bin",
+        }, {})
+        self.git("add", ".")
+        self.git("commit", "-qm", "baseline")
+        self.raw = b'{"stories": [{"changed": true}], "images": []}\n'
+
+    def git(self, *args):
+        return subprocess.check_output([
+            "git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.org",
+            "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args,
+        ], cwd=self.root)
+
+    def test_write_stages_manifest_and_mirror_without_staging_other_files(self):
+        from GitHub原件读取桥接 import document, restore
+
+        (self.root / "other.bin").write_bytes(b"unrelated working copy")
+        paths = set(store.write(self.root, self.raw, stage=True))
+        staged = set(self.git("diff", "--cached", "--name-only", "-z").decode().strip("\0").split("\0"))
+        self.assertEqual(staged, paths)
+        self.assertIn(store.MANIFEST, paths)
+        old_part = self.before["entries"][store.BRIDGE_ID]["parts"][0]["path"]
+        self.assertIn(f"{store.BRIDGE_DIR}/{old_part}", paths)
+        self.assertFalse((self.mirror / old_part).exists())
+        self.assertEqual(store.read_git(self.root, ""), self.raw)
+        store.check_git_bridge(self.root)
+        after = document((self.root / store.BRIDGE_INDEX).read_text())
+        self.assertEqual(after["entries"]["other"], self.before["entries"]["other"])
+        destination = self.root / "dot"
+        restored = restore(destination, self.mirror, store.BRIDGE_ID)
+        self.assertEqual(Path(restored["path"]).read_bytes(), self.manifest.read_bytes())
+        self.git("commit", "-qm", "synced")
+        self.assertEqual(store.write(self.root, self.raw, stage=True), [])
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), b"")
+
+    def test_staged_check_rejects_stale_mirror_and_missing_or_corrupt_part(self):
+        from GitHub原件读取桥接 import document
+
+        paths = store.write(self.root, self.raw)
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), b"")
+        self.git("add", "--", store.MANIFEST)
+        with self.assertRaisesRegex(ValueError, "Git blob 不符"):
+            store.check_git_bridge(self.root)
+        entry = document((self.root / store.BRIDGE_INDEX).read_text())["entries"][store.BRIDGE_ID]
+        name = f"{store.BRIDGE_DIR}/{entry['parts'][0]['path']}"
+        self.git("add", "-A", "--", *(path for path in paths if path != name))
+        with self.assertRaisesRegex(ValueError, "缺少普通文件"):
+            store.check_git_bridge(self.root)
+        path = self.root / name
+        raw = path.read_bytes()
+        path.write_bytes(b"corrupt mirror")
+        self.git("add", "--", name)
+        path.write_bytes(raw)
+        with self.assertRaisesRegex(ValueError, "格式不符"):
+            store.check_git_bridge(self.root)
+        self.git("add", "--", name)
+        store.check_git_bridge(self.root)
+
+    def test_refuses_to_overwrite_uncommitted_manifest_or_mirror(self):
+        for name in (store.MANIFEST, store.BRIDGE_INDEX):
+            with self.subTest(name=name):
+                path = self.root / name
+                old = path.read_bytes()
+                path.write_bytes(b"pending changes")
+                with self.assertRaisesRegex(ValueError, "未提交异动"):
+                    store.write(self.root, self.raw, stage=True)
+                self.assertEqual(path.read_bytes(), b"pending changes")
+                path.write_bytes(old)
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+
+    def test_failed_staged_verification_rolls_back_worktree_and_index(self):
+        with patch.object(store, "check_git_bridge", side_effect=ValueError("模拟暂存镜像校验失败")):
+            with self.assertRaisesRegex(ValueError, "模拟暂存镜像校验失败"):
+                store.write(self.root, self.raw, stage=True)
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+        store.check_git_bridge(self.root)
+        self.assertTrue(store.write(self.root, self.raw, stage=True))
 
 
 if __name__ == "__main__":
