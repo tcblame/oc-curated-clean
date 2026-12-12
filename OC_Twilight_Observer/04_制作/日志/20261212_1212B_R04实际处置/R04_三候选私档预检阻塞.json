@@ -1,0 +1,179 @@
+{
+  "checked_commit": "5eaec33226e3b5a08873c2a5a5d920a72b242c0a",
+  "status": "failed",
+  "round_id": "WEIYANG-20261211-DRAFT-R04",
+  "command": "python3 OC_Twilight_Observer/04_制作/工具/Dot私档返修预检.py --work-order WEIYANG-20261211 --round-id WEIYANG-20261211-DRAFT-R04 --folder OC_Twilight_Observer/04_制作/日志/20261212_1212B_R04拟发",
+  "source_receipt_sha256": "29e9717f31858fe09e6b7bb8ef50738eca6b6e43f743941213fb1b1f9edb24fc",
+  "actual_preflight": {
+    "operation": "batch_preflight",
+    "executor": "Dot私档返修预检",
+    "checked_commit": "5eaec33226e3b5a08873c2a5a5d920a72b242c0a",
+    "work_order": "WEIYANG-20261211",
+    "round_id": "WEIYANG-20261211-DRAFT-R04",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "OC_Twilight_Observer/04_制作/工具/漫画生产清单.py",
+          "--gate",
+          "batch",
+          "--step",
+          "repair",
+          "--work-order",
+          "WEIYANG-20261211"
+        ],
+        "exit_code": 0,
+        "result": {
+          "ok": true,
+          "gate": "batch",
+          "stories": 16,
+          "images": 172,
+          "repair_image_ids": [
+            "DS20261211-01-P03",
+            "DS20261211-02-P02",
+            "DS20261211-02-P03",
+            "DS20261211-03-P01",
+            "DS20261211-03-P02",
+            "DS20261211-03-P03",
+            "DS20261211-03-P04"
+          ],
+          "recheck_image_ids": [],
+          "submit_image_ids": [],
+          "initial_phase": "draft",
+          "due_image_ids": [
+            "DS20261211-01-P01",
+            "DS20261211-01-P02",
+            "DS20261211-01-P03",
+            "DS20261211-02-P01",
+            "DS20261211-02-P02",
+            "DS20261211-02-P03",
+            "DS20261211-03-P01",
+            "DS20261211-03-P02",
+            "DS20261211-03-P03",
+            "DS20261211-03-P04"
+          ],
+          "work_order_id": "WEIYANG-20261211",
+          "errors": [],
+          "visual_quality_verified_by_this_tool": false
+        }
+      }
+    ],
+    "pages": [
+      {
+        "image": "DS20261211-02-P02",
+        "status": "failed",
+        "checks": [],
+        "error": "不属于本轮单次返修待办"
+      },
+      {
+        "image": "DS20261211-02-P03",
+        "status": "failed",
+        "checks": [],
+        "error": "不属于本轮单次返修待办"
+      },
+      {
+        "image": "DS20261211-03-P03",
+        "status": "failed",
+        "checks": [],
+        "error": "不属于本轮单次返修待办"
+      }
+    ],
+    "status": "failed"
+  },
+  "official_candidate_slots": [
+    {
+      "image_id": "DS20261211-02-P02",
+      "action": "prepare_batch_preflight",
+      "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+      "round": 4,
+      "image_version": "v004",
+      "image_sha256": "03659e80daf602422f6ce693ed6e04c5b27b8f67166415ff006c5cb6be615f00",
+      "repair_candidate_slot": 1,
+      "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P02_v004_batch_rereview.json",
+      "repair_issue_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "image_id": "DS20261211-02-P03",
+      "action": "prepare_batch_preflight",
+      "batch_id": "WEIYANG-20261211:DS20261211-02-P03:v001",
+      "round": 4,
+      "image_version": "v004",
+      "image_sha256": "338f26c4429398589d17e1f2327f290844ede23a073d2a14ecaaa647363af4a5",
+      "repair_candidate_slot": 1,
+      "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-02-P03_v004_batch_rereview.json",
+      "repair_issue_groups": [
+        [
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "image_id": "DS20261211-03-P03",
+      "action": "prepare_batch_preflight",
+      "batch_id": "WEIYANG-20261211:DS20261211-03-P03:v001",
+      "round": 4,
+      "image_version": "v004",
+      "image_sha256": "625615178e4c3849909c3ae722cfa9987168fc9d9586aa0cb2d709a45a8839f6",
+      "repair_candidate_slot": 1,
+      "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-03-P03_v004_batch_rereview.json",
+      "repair_issue_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ]
+    }
+  ],
+  "blocked": {
+    "DS20261211-01-P01": {
+      "reason": "三次同版整页通过及独立后置读已齐；隔离逐图 dot-review 缺私档原件而拒，不重复确认或发布。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R03实际调用/逐图审核绑定/DS20261211-01-P01_v001_发布前独立复核.json",
+      "resume_when": "隔离执行阶段合法只读挂载同名私档原件并通过逐图及暂存、发布检查",
+      "blocked_at": "2026-12-12T08:15:40.516758+00:00"
+    },
+    "DS20261211-02-P02": {
+      "reason": "原队列要求候选槽 1；当前私档返修入口只接单次，逐页正式预检返回「不属于本轮单次返修待办」。原图和有效预算保留，未发模型。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R04实际处置/R04_三候选私档预检阻塞.json#/DS20261211-02-P02",
+      "resume_when": "保留同工单、同冻结 v004 和累计调用，用支持三候选的私档预检验证真实原件和逐槽剩余额度；从待办槽1继续，不把单图拟稿当预检通过。",
+      "blocked_at": "2026-12-12T08:19:47.934537+00:00"
+    },
+    "DS20261211-02-P03": {
+      "reason": "原队列要求候选槽 1；当前私档返修入口只接单次，逐页正式预检返回「不属于本轮单次返修待办」。原图和有效预算保留，未发模型。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R04实际处置/R04_三候选私档预检阻塞.json#/DS20261211-02-P03",
+      "resume_when": "保留同工单、同冻结 v004 和累计调用，用支持三候选的私档预检验证真实原件和逐槽剩余额度；从待办槽1继续，不把单图拟稿当预检通过。",
+      "blocked_at": "2026-12-12T08:19:47.934537+00:00"
+    },
+    "DS20261211-03-P03": {
+      "reason": "原队列要求候选槽 1；当前私档返修入口只接单次，逐页正式预检返回「不属于本轮单次返修待办」。原图和有效预算保留，未发模型。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R04实际处置/R04_三候选私档预检阻塞.json#/DS20261211-03-P03",
+      "resume_when": "保留同工单、同冻结 v004 和累计调用，用支持三候选的私档预检验证真实原件和逐槽剩余额度；从待办槽1继续，不把单图拟稿当预检通过。",
+      "blocked_at": "2026-12-12T08:19:47.934537+00:00"
+    }
+  }
+}
