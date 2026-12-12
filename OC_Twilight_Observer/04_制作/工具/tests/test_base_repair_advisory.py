@@ -11,7 +11,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from 漫画生产清单 import (
-    FOCUSES, abandon_action_eligible, base_expression_prompt_errors, description_change_valid,
+    FOCUSES, UNLIMITED_IMAGE_CYCLES, UNLIMITED_IMAGE_POLICY, abandon_action_eligible,
+    base_expression_prompt_errors, description_change_valid,
     presentation_failed_outputs, presentation_iteration_errors, repair_limit_reached, thresholds_are_advisory,
     work_order_presentation_transition,
 )
@@ -57,7 +58,8 @@ class BaseExpressionTest(unittest.TestCase):
     def output(self, n, *, outcome="fail", state="completed", version=None, digest=None, batch_id="origin", emit=True):
         v = version or f"v{n}"
         digest = digest or sha(v)
-        start = {"target_id": IID, "budget_id": IID, "attempt": n, "state": "started", "started_at": at(10*n),
+        iid = self.i["image_id"]
+        start = {"target_id": iid, "budget_id": iid, "attempt": n, "state": "started", "started_at": at(10*n),
                  "image_version": v, "review_batch_id": batch_id}
         end = {**start, "state": state, "completed_at": at(10*n+2), "sha256": digest, "bytes": 123,
                "tool_receipt": "actual-model-output"}
@@ -90,7 +92,7 @@ class BaseExpressionTest(unittest.TestCase):
               "source_revision_before": "source-A", "source_revision_after": "source-B",
               "evidence": "change.json", "presentation_shift": shift}
         self.i["presentation_iteration"] = it
-        proof = {**it, "image_id": IID, "trigger": trigger, "issue_family": "fold-edge",
+        proof = {**it, "image_id": self.i["image_id"], "trigger": trigger, "issue_family": "fold-edge",
                  "full_prompt_path": "new.txt", "full_prompt_sha256": sha(after),
                  "previous_full_prompt_path": "old.txt", "previous_full_prompt_sha256": sha(before)}
         (self.root / "change.json").write_text(json.dumps(proof))
@@ -214,6 +216,40 @@ class BaseExpressionTest(unittest.TestCase):
         self.assertFalse(description_change_valid(f,it,self.root))
         it["iterated_at"]=at(86400)
         self.assertTrue(description_change_valid(f,it,self.root))
+
+    def test_second_batch_can_switch_early_with_real_repeat_and_same_day_prompt_change(self):
+        iid = "DS20261211-03-P04"
+        self.i.update(image_id=iid, story_id="DS20261211-03")
+        self.b.update(image_id=iid, budget_id=iid, prior_actual_generation_rounds_in_same_presentation=5)
+        (self.root / "spec.json").write_text(json.dumps(
+            {"request_fact_source": self.ledger.name, "images": {iid: {"budget_id": iid}}}))
+        authorization = self.root / UNLIMITED_IMAGE_POLICY
+        authorization.parent.mkdir(parents=True)
+        authorization.write_text(json.dumps(
+            {"authorization_status": "user_confirmed", "authorized_at": at(0), "evidence": "approval.md",
+             "request_limit": None, "repair_round_limit": None,
+             "cycles": {cycle: sorted(stories) for cycle, stories in UNLIMITED_IMAGE_CYCLES.items()}}))
+
+        self.assertTrue(repair_limit_reached(self.i, 2, root=self.root, as_of=T0 - timedelta(seconds=1)))
+        self.assertFalse(repair_limit_reached(self.i, 2, root=self.root))
+        for n in (1, 2):
+            self.output(n)
+            last = self.i["dot_reviews"][-1]
+            last["issues"] = [{"issue_family": "fold-edge", "severity": "blocking"}]
+        self.assertFalse(repair_limit_reached(self.i, 2, root=self.root))
+
+        following, iteration, proof = self.old_to_new("repeated_observed_issue")
+        last["issues"][0]["issue_family"] = "different-problem"
+        self.assertFalse(description_change_valid(self.i, iteration, self.root, self.b))
+        last["issues"][0]["issue_family"] = "fold-edge"
+        # 替换画法继承同一图位预算，但新画法从自己的实出和实读开始。
+        following["prior_actual_generation_rounds_in_same_presentation"] = 0
+        self.assertTrue(work_order_presentation_transition(self.i, self.b, following, self.root))
+        self.assertFalse(repair_limit_reached(self.i, 1, root=self.root))
+        self.assertFalse(base_expression_prompt_errors(self.root, self.i, {
+            "prompt_path": "new.txt", "prompt_sha256": proof["full_prompt_sha256"]}))
+        self.assertTrue(base_expression_prompt_errors(self.root, self.i, {
+            "prompt_path": "old.txt", "prompt_sha256": proof["previous_full_prompt_sha256"]}))
 
     def test_immediate_partial_or_receiptless_reviews_do_not_inflate_count(self):
         self.output(1,outcome=None)

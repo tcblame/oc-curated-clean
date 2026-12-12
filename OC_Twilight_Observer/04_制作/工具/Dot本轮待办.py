@@ -13,7 +13,7 @@ from 漫画清单存储 import read_bytes
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
                       pending_base_publications, published_versions, reader_recheck_generation_errors,
                       reader_recheck_image_status, reader_recheck_newer_candidates, reader_recheck_release_errors,
-                      reader_recheck_status, thresholds_are_advisory, work_order_read_stages)
+                      reader_recheck_status, thresholds_are_advisory, unlimited_image_authorized_at, work_order_read_stages)
 
 
 def repository_file(root, name):
@@ -26,7 +26,7 @@ def read_facts(path):
     return [row for _, row in rows_from(path.read_bytes(), str(path))]
 
 
-def page_ledger(image, budget, rows):
+def page_ledger(image, budget, rows, *, root=ROOT):
     """旧篇级预算的终态可能只有原 budget_id/attempt，用这对键关联启动。"""
     iid = image["image_id"]
     config = budget["images"][iid]
@@ -72,8 +72,11 @@ def page_ledger(image, budget, rows):
         raise ValueError("旧篇级预算与单图启动凭据不齐")
     summary = {"used": previous + len(own), "limit": config["total_authorized_requests"], "inflight": inflight,
                "latest_terminal": last_terminal, "source": budget["request_fact_source"]}
-    if thresholds_are_advisory(image):
-        # 原累计额度保留给旧账核对，不是本批基础图的拒发线，也不触发提醒。
+    authorized = unlimited_image_authorized_at(image, root=root)
+    if authorized:
+        summary["unlimited_authorized_at"] = authorized.isoformat()
+    if thresholds_are_advisory(image) or authorized:
+        # 原累计额度保留给旧账核对；实际拟发仍要求原图位连续次数和无在途。
         summary["historical_limit_only"] = True
     return summary, round_calls
 
@@ -114,7 +117,7 @@ def ledger_reader(root, images, local_facts):
     def ledger_for(iid):
         image = images[iid]
         try:
-            return page_ledger(image, *budget_ledger(image.get("native_budget_source")))
+            return page_ledger(image, *budget_ledger(image.get("native_budget_source")), root=root)
         except (OSError, KeyError, TypeError, ValueError) as exc:
             return {"error": str(exc)}, []
 
@@ -442,6 +445,11 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
                 row.update(action="verify_registered_review", evidence=read.get("evidence"))
         elif fix:
             row.update(action="verify_disposition", disposition=fix.get("action"), evidence=fix.get("evidence"))
+        elif iid in detail.get("presentation_change_required_image_ids", ()):
+            row.update(later_completed_output(image, member, ledger) or {
+                "action": "record_presentation_change", "review_evidence": read.get("evidence"),
+                "resume_when": "登记当版不放行并封原轮，再按实质不同的镜位、构图或动作拆法重写完整提示词",
+            })
         elif iid in detail["repair_image_ids"] or iid in detail.get("reader_recheck_repair_blockers", {}):
             round_start = timestamp(wave.get("opened_at"))
             actual = [r for r in calls if r.get("batch_round_id") == rid or (
@@ -522,8 +530,8 @@ def ledger_wait(ledger):
 
 
 def actionable_text(image, row):
-    """历史说明不再替代本批基础页新口径；非基础图仍使用原有说明。"""
-    if thresholds_are_advisory(image) and row.get("resume_when"):
+    """已授权图位以实际待办指引覆盖历史描述。"""
+    if (thresholds_are_advisory(image) or row.get("ledger", {}).get("unlimited_authorized_at")) and row.get("resume_when"):
         old = row.get("next_action")
         row["next_action"] = row["resume_when"]
         if old and old != row["next_action"]:
@@ -533,7 +541,7 @@ def actionable_text(image, row):
 
 def later_completed_output(image, member, ledger):
     """已经完成的新版是对账对象，不按比它更早的冻结版排后继生成。"""
-    if not thresholds_are_advisory(image) or not member:
+    if not member or (not thresholds_are_advisory(image) and not ledger.get("unlimited_authorized_at")):
         return {}
     terminal = ledger.get("latest_terminal") or {}
     if terminal.get("state") != "completed":
@@ -596,12 +604,13 @@ def active_story_queue(story, owned, blocked, images, ledger_for, published, *, 
             ledger, _ = ledger_for(iid)
             result = ledger_wait(ledger)
         if not result:
+            new_presentation_policy = thresholds_are_advisory(image) or ledger.get("unlimited_authorized_at")
             if iid in published and image.get("release_eligible") is True:
                 continue
             if iid in blocked:
                 result = {"action": "blocked", "blocker": blocked[iid],
                           "resume_when": blocked[iid].get("resume_when")
-                          or (None if thresholds_are_advisory(image) else image.get("next_action"))
+                          or (None if new_presentation_policy else image.get("next_action"))
                           or "补齐登记的依赖及证据后重查所属工单"}
             else:
                 latest = ledger["latest_terminal"]
@@ -614,7 +623,7 @@ def active_story_queue(story, owned, blocked, images, ledger_for, published, *, 
                     result = {"action": "check_base_publication", "resume_when": "核原图及正式审修证据，走原候选发布门禁"}
                 elif (image.get("presentation_iteration") or {}).get("status") == "pending":
                     resume = ("以同画法五张未过图或更早反复问题的独立实读为据，先封旧轮，再绑定新画法和完整提示词进入预检"
-                              if thresholds_are_advisory(image) else "符合原次日条件后提交真实描述迭代凭据")
+                              if new_presentation_policy else "符合原次日条件后提交真实描述迭代凭据")
                     result = {"action": "resume_description", "resume_when": resume}
                 else:
                     result = {"action": "restore_page_evidence", "resume_when": "将现有原图和处置与所属正式轮次核对"}

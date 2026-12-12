@@ -1,5 +1,6 @@
 """Exercise the scoped work queue and formal batch-preflight entry after legacy limits."""
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import json
 import unittest
 from unittest.mock import patch
@@ -9,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import Dot本轮待办 as queue
 import Dot仓库执行器 as runner
+from 漫画生产清单 import UNLIMITED_IMAGE_CYCLES, UNLIMITED_IMAGE_POLICY
 
 P = "DS20261126-06-P08"
 ASSET = "DS20261126-06-SCENE-LIBRARY-ENTRY"
@@ -29,12 +31,12 @@ def attempts(iid, through, unfinished=None, failed=None):
     return rows
 
 
-def ledger(iid=P, through=20, unfinished=None, limit=20, kind=None, failed=None):
+def ledger(iid=P, through=20, unfinished=None, limit=20, kind=None, failed=None, *, root=queue.ROOT):
     budget = {"images": {iid: {"budget_id": iid, "historical_started_count": 0,
                                "total_authorized_requests": limit}}, "request_fact_source": SOURCE}
-    image = {"image_id": iid, "story_id": "DS20261126-06",
+    image = {"image_id": iid, "story_id": "-".join(iid.split("-")[:2]),
              "kind": kind or ("comic" if iid == P else "asset")}
-    return queue.page_ledger(image, budget, attempts(iid, through, unfinished, failed))[0]
+    return queue.page_ledger(image, budget, attempts(iid, through, unfinished, failed), root=root)[0]
 
 
 def isolated_queue(iid, register, old_attempts=()):
@@ -50,7 +52,8 @@ def isolated_queue(iid, register, old_attempts=()):
     with (patch.object(queue, "batch_gate", side_effect=gate),
           patch.object(queue, "work_order_read_stages", return_value=[]),
           patch.object(queue, "formal_reviews", return_value=[evidence])):
-        return queue.scoped_queue({}, Path("."), wf, orders, {iid: {"image_id": iid}},
+        return queue.scoped_queue({"stories": []}, Path("."), wf, orders,
+                                  {iid: {"image_id": iid, "story_id": "-".join(iid.split("-")[:2])}},
                                   lambda _: (register, old_attempts), lambda _: None, ORDER, ROUND)
 
 
@@ -76,6 +79,33 @@ class Attempts(unittest.TestCase):
                 self.assertNotIn("historical_limit_only", s)
                 self.assertTrue(queue.budget_blocks_attempt(s))
                 self.assertIsNotNone(queue.attempt_preflight_error(s, {"attempt": 21}))
+
+    def test_authorized_two_batches_exceed_past_limits_without_skipping_or_duplicating(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / UNLIMITED_IMAGE_POLICY
+            path.parent.mkdir(parents=True)
+            policy = {"authorization_status": "user_confirmed", "authorized_at": "2026-12-12T13:00:00+08:00",
+                      "evidence": "authorization.md", "request_limit": None, "repair_round_limit": None,
+                      "cycles": {cycle: sorted(stories) for cycle, stories in UNLIMITED_IMAGE_CYCLES.items()}}
+            path.write_text(json.dumps(policy))
+            for iid, kind in ((ASSET, "reference"), ("DS20261211-03-P04", "comic"),
+                              ("DS20261211-02-PROP-SOUP-TRAYS", "reference")):
+                with self.subTest(iid=iid):
+                    s = ledger(iid, kind=kind, through=24, failed=21, root=root)
+                    self.assertEqual((s["used"], s["limit"]), (24, 20))
+                    self.assertIsNone(queue.attempt_preflight_error(s, {"attempt": 25}))
+                    self.assertIsNotNone(queue.attempt_preflight_error(s, {"attempt": 24}))
+                    active = ledger(iid, kind=kind, through=25, unfinished=25, root=root)
+                    self.assertIsNotNone(queue.attempt_preflight_error(active, {"attempt": 26}))
+
+            for iid, kind in (("DS20261127-01-P01", "comic"), ("DS20261211-04-P01", "comic"),
+                              ("DS20261126-06-P08-4K", "4k")):
+                with self.subTest(iid=iid):
+                    self.assertTrue(queue.budget_blocks_attempt(ledger(iid, kind=kind, root=root)))
+            policy["cycles"]["WEIYANG-20261211"].append("DS20261211-04")
+            path.write_text(json.dumps(policy))
+            self.assertTrue(queue.budget_blocks_attempt(ledger(ASSET, kind="reference", root=root)))
 
     def test_queue_respects_gates_not_total_and_dispatches_when_ready(self):
         scope = isolated_queue(P, ledger())

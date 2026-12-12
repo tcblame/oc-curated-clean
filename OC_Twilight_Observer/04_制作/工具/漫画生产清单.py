@@ -34,6 +34,11 @@ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".tif", ".tiff", ".a
 
 BASE_PAGE_TOTALS_20261126 = (9, 7, 8, 6, 6, 8, 6, 10, 8, 6)
 BASE_EXPRESSION_POLICY_EFFECTIVE_AT = datetime.fromisoformat("2026-12-08T06:15:01.833705+00:00")
+UNLIMITED_IMAGE_POLICY = "OC_Twilight_Observer/04_制作/Dot两批图位不限次授权.json"
+UNLIMITED_IMAGE_CYCLES = {
+    "WEIYANG-20261126": frozenset(f"DS20261126-{n:02}" for n in range(1, 11)),
+    "WEIYANG-20261211": frozenset(f"DS20261211-{n:02}" for n in range(1, 4)),
+}
 
 
 def thresholds_are_advisory(image) -> bool:
@@ -44,6 +49,53 @@ def thresholds_are_advisory(image) -> bool:
     matched = re.fullmatch(r"(DS20261126-(0[1-9]|10))-P(0[1-9]|10)", iid) if isinstance(iid, str) else None
     return bool(matched and image.get("story_id") == matched[1]
                 and int(matched[3]) <= BASE_PAGE_TOTALS_20261126[int(matched[2]) - 1])
+
+
+@lru_cache(maxsize=16)
+def _unlimited_image_policy(path, size, modified):
+    try:
+        record = json.loads(path.read_bytes())
+        cycles = record["cycles"]
+        if (record["authorization_status"] == "user_confirmed"
+                and record["request_limit"] is None and record["repair_round_limit"] is None
+                and repo_path(record["evidence"])
+                and cycles.keys() == UNLIMITED_IMAGE_CYCLES.keys()
+                and all(isinstance(cycles[cycle], list) and len(cycles[cycle]) == len(stories)
+                        and frozenset(cycles[cycle]) == stories for cycle, stories in UNLIMITED_IMAGE_CYCLES.items())):
+            return review_time(record["authorized_at"])
+    except (AttributeError, KeyError, OSError, TypeError, ValueError):
+        return None
+    return None
+
+
+def unlimited_image_authorized_at(image, *, root=ROOT):
+    """仅在用户已确认的两批稳定图位生效，历史额度和 4K 另走原门禁。"""
+    if not isinstance(image, dict):
+        return None
+    sid = image.get("story_id")
+    iid = image.get("image_id")
+    kind = image.get("kind")
+    if (not isinstance(sid, str) or not isinstance(iid, str) or kind not in ("comic", "reference")
+            or not any(sid in sids for sids in UNLIMITED_IMAGE_CYCLES.values()) or not iid.startswith(sid + "-")):
+        return None
+    suffix = iid[len(sid) + 1:]
+    if kind == "comic" and not re.fullmatch(r"P[0-9]{2,}", suffix):
+        return None
+    if kind == "reference" and not re.fullmatch(r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*", suffix):
+        return None
+    path = root / UNLIMITED_IMAGE_POLICY
+    try:
+        stat = path.stat()
+    except OSError:
+        return None
+    return _unlimited_image_policy(path, stat.st_size, stat.st_mtime_ns)
+
+
+def use_presentation_switch(image, *, root=ROOT, as_of=None):
+    if thresholds_are_advisory(image):
+        return True
+    active = unlimited_image_authorized_at(image, root=root)
+    return bool(active and (as_of is None or as_of >= active))
 
 
 def presentation_shift_valid(shift) -> bool:
@@ -493,11 +545,11 @@ def _repeat_issue_seen(image, family, batch, root, as_of, anchors=()):
 
 
 def description_change_valid(image, iteration, root, prior=None):
-    """旧次日凭据照旧；本批新切换保留旧画法，并核对实际重写的完整提示词。"""
-    if not thresholds_are_advisory(image):
+    """旧次日凭据照旧；同日切换要保留旧画法及实际重写的完整提示词。"""
+    when = review_time(iteration.get("iterated_at"))
+    if not use_presentation_switch(image, root=root, as_of=when):
         return next_day_description(iteration)
     abandoned = review_time(iteration.get("abandoned_at"))
-    when = review_time(iteration.get("iterated_at"))
     if "presentation_shift" not in iteration:
         return bool(when and when < BASE_EXPRESSION_POLICY_EFFECTIVE_AT and next_day_description(iteration))
     evidence = iteration.get("evidence")
@@ -554,11 +606,12 @@ def presentation_iteration_errors(image: dict, *, root=ROOT) -> list[str]:
     iteration = image.get("presentation_iteration")
     if iteration is None:
         return []
+    may_switch = use_presentation_switch(image, root=root)
     if not isinstance(iteration, dict) or iteration.get("status") != "description_ready":
-        return ["当前展示方案已停用，缺少实质换画法的描述与完整提示词"] if thresholds_are_advisory(image) else ["当前展示方案已停用，等待次日迭代描述；不得换批次继续原方案"]
+        return ["当前展示方案已停用，缺少实质换画法的描述与完整提示词"] if may_switch else ["当前展示方案已停用，等待次日迭代描述；不得换批次继续原方案"]
     batch = image.get("review_batch") or {}
     if not description_change_valid(image, iteration, root):
-        return ["废弃画法须有同图位实质换画法、完整提示词重写和真实未过回执"] if thresholds_are_advisory(image) else ["废弃方案须到次日实际迭代描述，不能当日换名重跑"]
+        return ["废弃画法须有同图位实质换画法、完整提示词重写和真实未过回执"] if may_switch else ["废弃方案须到次日实际迭代描述，不能当日换名重跑"]
     iterated_at = review_time(iteration.get("iterated_at"))
     if (not production_actor_allowed(iteration, "iterated_by") or not text_value(iteration.get("evidence"))
             or not iteration.get("source_revision_before") or not iteration.get("source_revision_after")
@@ -896,9 +949,10 @@ def review_errors(image: dict, *, stages=None, root=ROOT) -> list[str]:
         output = repair.get("output_version"), repair.get("output_sha256")
         action = repair.get("action")
         if action == "repaired":
-            if repair_limit_reached(image, n, root=root, as_of=review_time(repair.get("started_at")) or fixed_at):
-                if thresholds_are_advisory(image):
-                    errors.append(f"第{n}轮同一画法已有五个实际出图未过，须另存全新画法及实质重写完整提示词")
+            as_of = review_time(repair.get("started_at")) or fixed_at
+            if repair_limit_reached(image, n, root=root, as_of=as_of):
+                if use_presentation_switch(image, root=root, as_of=as_of):
+                    errors.append(f"第{n}轮同一画法已达到切换条件，须另存全新画法及实质重写完整提示词")
                 else:
                     errors.append(f"第{n}轮超出五轮返修上限；只能补确认审核，发现问题须废弃方案等次日迭代")
             if not repair.get("addressed_issue_ids"):
@@ -926,7 +980,8 @@ def review_errors(image: dict, *, stages=None, root=ROOT) -> list[str]:
             if not reclassified or reassessment_errors:
                 errors.append(f"第{n}轮修复尚未完成，不能跳过修复进入下一轮")
                 errors += [f"第{n}轮: {e}" for e in reassessment_errors]
-        if (not thresholds_are_advisory(image) and repair_limit_reached(image, n, root=root) and review.get("outcome") != "pass"
+        if (not use_presentation_switch(image, root=root, as_of=seen_at)
+                and repair_limit_reached(image, n, root=root, as_of=seen_at) and review.get("outcome") != "pass"
                 and not (action == "blocked" and "blocking_reassessments" in review
                          and output == (version, sha) and not nonblocking_reassessment_errors(image, review, ordered))):
             errors.append(f"第{n}次确认审核仍有问题，当前展示方案必须废弃，不能继续追加返修")
@@ -1734,7 +1789,8 @@ def work_order_registry(workflow, images, root, *, staged=False, stories=()):
             used = batch.get("prior_actual_generation_rounds_in_same_presentation")
             if (batch.get("work_order_id") != oid or not batch.get("batch_id") or batch.get("budget_id") != i
                     or not batch.get("presentation_id") or batch.get("policy_version") != READER_IMPACT_POLICY
-                    or type(used) is not int or used < 0 or (used > MAX_REPAIR_ROUND and not thresholds_are_advisory(images[i]))
+                    or type(used) is not int or used < 0 or (used > MAX_REPAIR_ROUND
+                        and not use_presentation_switch(images[i], root=root))
                     or batch.get("maximum_total_actual_generation_rounds") != MAX_REPAIR_ROUND):
                 errors.append(f"{i}: 工单须绑定对应的单图审修批、原预算、展示方案及已用返修次数")
             abandoned = (batch.get("presentation_status") == "abandoned"
@@ -1841,7 +1897,7 @@ def work_order_registry(workflow, images, root, *, staged=False, stories=()):
             if prior.get("batch_id") != active.get("batch_id"):
                 if (not waves[-1].get("closed_at") or (i, active.get("batch_id")) in retired_batches
                         or not work_order_presentation_transition(image, prior, active, root)):
-                    errors.append(f"{oid}/{i}: 未封账或缺少同工单实质画法与完整提示词切换凭据" if thresholds_are_advisory(image)
+                    errors.append(f"{oid}/{i}: 未封账或缺少同工单实质画法与完整提示词切换凭据" if use_presentation_switch(image, root=root)
                                   else f"{oid}/{i}: 未封账或缺少同工单次日展示方案切换凭据")
     for i in set(workflow.get("planned_image_ids", [])) & images.keys():
         if (images[i].get("review_batch") or {}).get("work_order_id") and i not in assigned:
@@ -1858,11 +1914,12 @@ def actual_generation_rounds_before(image, number):
 
 
 def repair_limit_reached(image, number, *, root=ROOT, as_of=None):
-    if thresholds_are_advisory(image):
-        # 新规则不追溯改判既有发送回执。现时预检仍按全部已核验的旧、新实图计数。
-        if as_of is not None and as_of < BASE_EXPRESSION_POLICY_EFFECTIVE_AT:
+    if use_presentation_switch(image, root=root, as_of=as_of):
+        # 只限制同一画法，保持原图位总调用次数持续累积。既有回执按当时规则核对。
+        if thresholds_are_advisory(image) and as_of is not None and as_of < BASE_EXPRESSION_POLICY_EFFECTIVE_AT:
             return False
-        return len(presentation_failed_outputs(image, root=root, through_round=number, as_of=as_of)) >= MAX_REPAIR_ROUND
+        failures = presentation_failed_outputs(image, root=root, through_round=number, as_of=as_of)
+        return len(failures) >= MAX_REPAIR_ROUND
     if (image.get("review_batch") or {}).get("work_order_id"):
         return actual_generation_rounds_before(image, number) >= MAX_REPAIR_ROUND
     return number > MAX_REPAIR_ROUND
@@ -1872,10 +1929,10 @@ def abandon_action_eligible(image, number, *, root=ROOT, as_of=None):
     if repair_limit_reached(image, number, root=root, as_of=as_of):
         return True
     iteration = image.get("presentation_iteration") or {}
-    if not thresholds_are_advisory(image):
+    if not use_presentation_switch(image, root=root, as_of=as_of):
         return False
     stopped = review_time(iteration.get("abandoned_at"))
-    if stopped and stopped < BASE_EXPRESSION_POLICY_EFFECTIVE_AT:
+    if thresholds_are_advisory(image) and stopped and stopped < BASE_EXPRESSION_POLICY_EFFECTIVE_AT:
         # 历史停用照原判保留，不追溯要求新的证明格式。
         return actual_generation_rounds_before(image, number) >= MAX_REPAIR_ROUND
     return bool(stopped and iteration.get("trigger") == "repeated_observed_issue" and
@@ -2194,7 +2251,7 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
             elif requests_pixel_reassessment(image):
                 errors.append(f"{i}: 原像素重审发现阻断问题，禁止返修；须保留失败并退出只读重审")
             elif repair_limit_reached(image, n, root=root):
-                if thresholds_are_advisory(image):
+                if use_presentation_switch(image, root=root):
                     result.setdefault("presentation_change_required_image_ids", []).append(i)
             elif not work_order or not abandoned_work_order_presentation(image):
                 blockers = reader_recheck_generation_errors(data, image, images, identity)
@@ -2227,8 +2284,8 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
                     or not fix.get("addressed_issue_ids") or not all(fix.get(k) for k in ("output_version", "output_sha256"))):
                 errors.append(f"{i}: 返修越过整批审核边界或缺少输出")
             if repair_limit_reached(images[i], n, root=root, as_of=start or end):
-                errors.append(f"{i}: 同一画法五个实际出图未过，须换实质不同镜位、构图或动作拆法" if
-                              thresholds_are_advisory(images[i]) else f"{i}: 本展示方案返修已达上限")
+                errors.append(f"{i}: 同一画法已达到切换条件，须换实质不同镜位、构图或动作拆法" if
+                              use_presentation_switch(images[i], root=root, as_of=start or end) else f"{i}: 本展示方案返修已达上限")
             if work_order and abandoned_work_order_presentation(images[i]):
                 stopped_at = review_time((images[i].get("presentation_iteration") or {}).get("abandoned_at"))
                 if not stopped_at or end > stopped_at:
@@ -2300,8 +2357,9 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
             if step == "submit" and exhausted and reread["outcome"] != "pass" and not (
                     (images[i].get("review_batch") or {}).get("presentation_status") == "abandoned"
                     and (images[i].get("presentation_iteration") or {}).get("status") == "pending"):
-                errors.append(f"{i}: 本画法已有五个实际出图未过，须记录不放行并重写完整画法提示词" if
-                              thresholds_are_advisory(images[i]) else f"{i}: 五轮后的确认仍有问题，须停用方案并交次日迭代")
+                errors.append(f"{i}: 本画法已达到切换条件，须记录不放行并重写完整画法提示词" if
+                              use_presentation_switch(images[i], root=root, as_of=review_time(reread["reviewed_at"]))
+                              else f"{i}: 五轮后的确认仍有问题，须停用方案并交次日迭代")
     if step == "rereview":
         if requested_image and requested_image not in result["pending_rereview_image_ids"]:
             errors.append("该图不属于尚待整批复审的范围")
@@ -2867,7 +2925,7 @@ def reader_impact_rereview_gate(root: Path, data: dict, image_id: str, request: 
 
 
 def base_expression_prompt_errors(root, image, request):
-    if not thresholds_are_advisory(image):
+    if not use_presentation_switch(image, root=root):
         return []
     batch = image.get("review_batch") or {}
     iteration = image.get("presentation_iteration") or {}

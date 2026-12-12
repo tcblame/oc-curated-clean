@@ -294,8 +294,7 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
                     and budget.get("story_id") == sid and budget.get("budget_scope") == "image"
                     and budget.get("authorization_status") == "user_confirmed"
                     and text_value(budget.get("authorization_source"))
-                    and type(ledger.get("limit")) is int and ledger["limit"] > 0
-                    and ledger.get("historical_limit_only") is not True, "缺少首稿正式单图额度或授权来源")
+                    and type(ledger.get("limit")) is int and ledger["limit"] > 0, "缺少首稿正式单图额度或授权来源")
             require(not ledger["inflight"], "已有在途调用，先核对真实结果")
             previous = ledger["latest_terminal"].get("state")
             require(previous != "completed", "已有完成调用，取回原件和回执并续接现版")
