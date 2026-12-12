@@ -127,6 +127,30 @@ class InitialDraftTests(unittest.TestCase):
         git("-c", "user.email=test@example.test", "-c", "user.name=Test",
             "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "test reference publication")
 
+    def test_five_file_limit_and_scene_description(self):
+        from Dot首稿预检 import planned_references, prompt_input
+        item = self.inputs["items"]["PAGE"]
+        refs = item["references"]
+        refs.extend(dict(refs[0], order=i, path=f"ref{i}.png") for i in range(3, 7))
+        scene = self.sid + "-SCENE-WINDOW"
+        self.story["reference_image_ids"].append(scene)
+        image = self.images["PAGE"]
+        image["initial_reference_preparation"]["required_image_ids"] = ["REFERENCE", scene]
+        def check():
+            return planned_references("PAGE", item, self.story, image, "story/evidence.json", [refs[0]])
+        with self.assertRaisesRegex(ValueError, "最多接收 5 张"):
+            check()
+        refs.pop()
+        with self.assertRaises(ValueError):
+            check()
+        item["scene_context"] = {"image_id": scene, "description": "过道靠门，四人桌靠窗。"}
+        self.assertEqual(len(check()), 5)
+        with self.assertRaisesRegex(ValueError, "场景文字"):
+            prompt_input(self.root, item, self.story, {"panels": []})
+        item["scene_context"]["image_id"] = self.sid + "-PROP-SOUP"
+        with self.assertRaisesRegex(ValueError, "环境图"):
+            check()
+
     def test_batched_reference_prompt_and_page_review_blockers(self):
         report = self.run_check()
         items = {r["image_id"]: r for r in report["items"]}

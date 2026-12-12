@@ -118,7 +118,14 @@ def planned_references(iid, item, story, image, evidence, founded):
     require([ref.get("order") for ref in refs] == list(range(1, len(refs) + 1))
             and all(type(ref.get("order")) is int and text_value(ref.get("role"))
                     and text_value(ref.get("inheritance")) for ref in refs), "参考顺序、职责或不继承项未冻结")
+    require(len(refs) <= 5, "Dot 内置 imagegen 一次最多接收 5 张参考，须先修订输入计划")
     dynamic = [ref["image_id"] for ref in refs if "image_id" in ref]
+    if "scene_context" in item:
+        scene = item["scene_context"]
+        require(image["kind"] == "comic" and len(refs) == 5 and isinstance(scene, dict)
+                and text_value(scene.get("image_id")) and scene["image_id"].startswith(story["story_id"] + "-SCENE-")
+                and text_value(scene.get("description")), "只有本篇环境图可改用已冻结的场景文字")
+        dynamic.append(scene["image_id"])
     require(id_scope_ok(iid, dynamic, story), "参考依赖重复、自指或超出本篇")
     if image["kind"] == "comic":
         prepared = image.get("initial_reference_preparation") or {}
@@ -152,6 +159,10 @@ def prompt_input(root, item, story, page):
     digest = prompt_digest(raw)
     require(body.strip() and "\0" not in body and digest == item["prompt_sha256"], "拟发全文为空或摘要与冻结值不符")
     if page is not None:
+        if "scene_context" in item:
+            scene = item["scene_context"]
+            require(isinstance(scene, dict) and text_value(scene.get("description"))
+                    and scene["description"] in body, "拟发全文未包含本页冻结的场景文字")
         for panel in page["panels"]:
             required = [panel.get("caption"), *(entry["text"] for entry in panel.get("dialogue", [])),
                         *(entry["text"] if isinstance(entry, dict) else entry for entry in panel.get("signs", []))]
@@ -314,6 +325,8 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
                 image_file(root, ref["path"], ref["bytes"], ref["sha256"], digest_for)
                 checked_refs.append(ref)
             require(len({ref["path"] for ref in checked_refs}) == len(checked_refs), "参考原件路径重复")
+            if "scene_context" in item:
+                result["scene_context"] = item["scene_context"]
             result.update(status="passed", attempt=1, image_version=version, input_plan=source, prompt_path=name,
                           prompt_sha256=digest, ordered_references=checked_refs, text_only=not checked_refs,
                           prompt_use="reference" if kind == "reference" else "draft")
