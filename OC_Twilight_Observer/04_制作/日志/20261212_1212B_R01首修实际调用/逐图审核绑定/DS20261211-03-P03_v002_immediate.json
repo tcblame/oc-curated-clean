@@ -1,0 +1,156 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P03:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-03-P03",
+  "image_version": "v002",
+  "image_sha256": "404acf898f7af3f132db4f01695b2efb882ff5a8449e8045cd04faf95f883da5",
+  "image_bytes": 2425779,
+  "image_git_blob": "a5e614a314da858b516b45bca427077fbf91d271",
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_vase_p34_visible",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_vase_p34_visible; fork_turns=none; original SHA-256 1cb310d01cdf74452a4db8e820b92f3e910626427a8f3b336c9cd286fdfb7cff",
+  "history_inherited": false,
+  "memory_attached": false,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_vase_p34_visible",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:09:52.752Z",
+  "reviewed_at": "2026-12-12T06:09:58.836Z",
+  "tool_returned_at": "2026-12-12T06:09:53.267Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P03_v002_immediate.json",
+  "source_report_sha256": "1cb310d01cdf74452a4db8e820b92f3e910626427a8f3b336c9cd286fdfb7cff",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "identity_outfit": "G1–G6 未央的星饰、刘海、成束马尾和奶黄开衫红领结连续，短发朋友始终为紫棕短发、橄榄绿开衫；两位女主明确，远处过客剪影不能可靠判定性别。粉蓝包一直属未央；G5–G6 的侧面仅能确认近侧肩和腰出现包，不能单独可靠验左肩。",
+    "anatomy_position": "G1 未央外坐，画左的右手握住袋口、左手落在腿旁，朋友靠窗伸手碰肩；G2 持袋并抬眼；G3 朋友向袋内瓶看；G4 未央低头笑；G5 未央怀中纸袋仍在自己位置，手在袋的下方而非袋口；G6 未央托住袋侧，朋友侧握、下托，递接方向明确，无明确多肢。",
+    "exact_text": "G1「你发现没，它这歪法，还挺会找地方赖着。」G2「啊」G3「我说它。」G4「行，赖着吧，反正到站还你。」；G5、G6 无对白。与任务单一致。",
+    "balloons_reading": "G1 朋友，G2 未央，G3 朋友，G4 未央；单泡各格及左后右的自然顺序清楚。",
+    "continuity_regression": "G1 窗外路面弯曲并有运动线，瓶口斜出原纸袋、未倒，粉蓝包横在纸袋前；未直观画出歪侧滑至书包边并被边接住。G2–G4 同瓶、座次和纸袋延续；G5 先背包且纸袋仍留自己膝前，G6 再把仍装瓶的纸袋交回朋友。G5 右手未见搭袋口。"
+  },
+  "challenge_checks": [
+    {
+      "question": "转弯时歪瓶由包边接住，而非只靠手扶袋？",
+      "location": "G1",
+      "observation": "转弯、斜瓶、右手和横包都能看见；包挡在纸袋前方，斜瓶只露颈口，未读出包边具体制止侧滑的因果。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "本页『歪也有歪的用处』的动作前提弱化成扶稳纸袋。"
+    },
+    {
+      "question": "先挎未央的包，再把纸袋和瓶退还朋友？",
+      "location": "G5–G6",
+      "observation": "先背包且纸袋仍随未央，再双人交接，瓶仍在袋内；左右肩从侧面未能独立核定。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "先后及两种包的归属清楚；只确认到近侧。"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:IM-01",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "可见横包挡在纸袋前和斜瓶未倒，但缺少瓶歪侧滑至包边被接住的可读关系。",
+      "severity": "blocking",
+      "reader_impact": "台词的物理笑点缺少对应动作。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P03_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:IM-02",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G5",
+      "observation": "未央的可见手移到袋下方，未画任务单要求的右手仍搭袋口。",
+      "severity": "advisory",
+      "reader_impact": "纸袋还没交接仍可读，扶稳姿势没有接续。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P03_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:IM-FOLLOW-01",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "prop-and-action-continuity",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "advisory",
+      "reader_impact": "读到同斜瓶同袋和还袋，报告没有逐格确认没有提前出现桂枝。",
+      "location": "G1–G6",
+      "observation": "读到同斜瓶同袋和还袋，报告没有逐格确认没有提前出现桂枝。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P03_v002_immediate.json"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:IM-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-03-P03"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "bag-side-and-participant",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "advisory",
+      "reader_impact": "只确认近侧肩和腰有包，未能单独核定左肩。",
+      "location": "G5/G6",
+      "observation": "只确认近侧肩和腰有包，未能单独核定左肩。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P03_v002_immediate.json"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:IM-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:IM-02",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:IM-FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:IM-FOLLOW-02"
+  ],
+  "release_eligible": false,
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:I01": {
+      "result": "uncertain",
+      "location": "G1–G6",
+      "observation": "读到同斜瓶同袋和还袋，报告没有逐格确认没有提前出现桂枝。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P03:I02": {
+      "result": "uncertain",
+      "location": "G5/G6",
+      "observation": "只确认近侧肩和腰有包，未能单独核定左肩。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P03",
+      "version": "v002",
+      "sha256": "404acf898f7af3f132db4f01695b2efb882ff5a8449e8045cd04faf95f883da5",
+      "git_blob": "a5e614a314da858b516b45bca427077fbf91d271",
+      "bytes": 2425779
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/8"
+}

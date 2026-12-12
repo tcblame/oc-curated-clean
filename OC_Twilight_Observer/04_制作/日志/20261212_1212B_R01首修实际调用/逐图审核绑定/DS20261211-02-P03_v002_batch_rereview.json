@@ -1,0 +1,173 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P03:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-02-P03",
+  "image_version": "v002",
+  "image_sha256": "d3f8c04114d62794c1434ceb7dc47f7010857bd2fa08aa2660a70ffb55d27b18",
+  "image_bytes": 2329463,
+  "image_git_blob": "6451c091086eda19ace6abfeab0d0e166b2c69aa",
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_formal_soup_r01",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_formal_soup_r01; fork_turns=none; original SHA-256 f6fb11dc13d495a45006cf1eb5affacbc240b34a40ea04f85e404a276ced7403",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_formal_soup_r01",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:11:24.261Z",
+  "reviewed_at": "2026-12-12T06:11:32.446Z",
+  "tool_returned_at": "2026-12-12T06:11:24.792Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P03_v002_batch_rereview.json",
+  "source_report_sha256": "f6fb11dc13d495a45006cf1eb5affacbc240b34a40ea04f85e404a276ced7403",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "identity_outfit": "未央星饰高马尾、浅衫红结格裙保持；朋友紫短发绿衫保持；包粉身深色边带/圆挂件还在，展示角度/正面印花有差异，不当作换包；可辨背景未见明确男性。",
+    "anatomy_position": "G1未央左手托碗；右手抓肩带，包挂/靠右肩右腰而非左手拎包。朋友举盘，动作关系可读；G2分别落碗和盘，G3关窗，G4吹汤和朋友伸手，G5喝汤与夹黄瓜均可自然辨识，未见明确多肢。",
+    "exact_text": "两句齐且准确：你早说里边能关窗啊。／我刚发现。",
+    "balloons_reading": "G4未央左泡在前、朋友右泡在后，分区和泡尖都清楚；余格无台词。",
+    "continuity_regression": "G1桌上仍有蓝灰空盘、粉盘在朋友手上，无第三盘；碗和盘在画面相接处有碰撞符号，但盘缘只到碗身较低处，不能读成碰碗沿，汤也明显低于口沿，未见洒。G2蓝盘在桌上近景窗侧的一半，朋友把粉盘放窗侧更远处，未央放碗在过道侧、包已在外椅。G4景别只见粉盘，蓝盘无可靠定位；G5蓝盘出现在未央近侧正前，不能证明是同一道镜头下留在换位前原桌位。结局明确是朋友靠窗、未央外侧，也看得到朋友关窗后喝汤/夹黄瓜。"
+  },
+  "challenge_checks": [
+    {
+      "question": "错身时右碗左包，包是否还符合原设手别？",
+      "location": "G1",
+      "observation": "画右碗由其左袖和左手托；画左肩带由其右手抓着，包落其右侧。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "实际错身动作把左右手交换；仅靠相机左右不能解释。"
+    },
+    {
+      "question": "托盘碰碗沿、汤到碗口未洒是否可读？",
+      "location": "G1",
+      "observation": "有橙色碰撞线，附近可读为擦碰；盘边贴近碗下侧，汤平面低于碗口，未见泼洒。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读得到险情气氛，读不到冻结的具体物理节点。"
+    },
+    {
+      "question": "两只托盘可区分并固定未央托盘原位吗？",
+      "location": "G1/G2/G4/G5",
+      "observation": "G1/G2/G5都没有第三盘，两盘配色区分明确。蓝盘从G2近窗侧到G5出现在过道侧未央正前；G4未显位，不足以证明其原地连续，也不据视角断言确实被搬。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "硬要求能追踪原桌位，现分镜只能追踪盘身份，定位仍有断口。"
+    },
+    {
+      "question": "换位落点、关窗与收束是否明白？",
+      "location": "G2—G5",
+      "observation": "包在未央外椅、朋友窗侧拨窗扇；未央端碗喝，朋友从粉盘夹黄瓜。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不影响顺读。"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:R02-I01",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "category": "anatomy_position",
+      "location": "G1",
+      "observation": "明确左手端碗、右手抓挂于身体右侧的包带；冻结为右手碗、左手拎包。",
+      "severity": "blocking",
+      "reader_impact": "整篇动作高潮的手别与运包方式相反。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P03_v002_batch_rereview.json",
+      "prompt_problem_key": "anatomy_position"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:R02-I02",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "有接触提示但粉盘边落在碗下侧，碗口明显高于汤面。",
+      "severity": "blocking",
+      "reader_impact": "没有完成碰碗沿、汤到口不洒的动作信息。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P03_v002_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:FOLLOW-03",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "左托碗、右抓右肩包带，仍不成立右碗左手拎包。",
+      "severity": "blocking",
+      "reader_impact": "左托碗、右抓右肩包带，仍不成立右碗左手拎包。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P03_v002_batch_rereview.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:I01"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:FOLLOW-04",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G1/G2/G4/G5",
+      "observation": "两盘可以区分，但蓝灰空托盘在G4无法定位，G5出现，无法确认一直留原桌位。",
+      "severity": "advisory",
+      "reader_impact": "两盘可以区分，但蓝灰空托盘在G4无法定位，G5出现，无法确认一直留原桌位。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P03_v002_batch_rereview.json",
+      "prompt_problem_key": "prop-and-action-continuity",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:I02"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:R02-I01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:R02-I02",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:FOLLOW-03",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:FOLLOW-04"
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:I01": {
+      "result": "still_present",
+      "location": "G1",
+      "observation": "左托碗、右抓右肩包带，仍不成立右碗左手拎包。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:I02": {
+      "result": "uncertain",
+      "location": "G1/G2/G4/G5",
+      "observation": "两盘可以区分，但蓝灰空托盘在G4无法定位，G5出现，无法确认一直留原桌位。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P03",
+      "version": "v002",
+      "sha256": "d3f8c04114d62794c1434ceb7dc47f7010857bd2fa08aa2660a70ffb55d27b18",
+      "git_blob": "6451c091086eda19ace6abfeab0d0e166b2c69aa",
+      "bytes": 2329463
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/14"
+}

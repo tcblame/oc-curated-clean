@@ -1,0 +1,165 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v002",
+  "image_sha256": "610fc5c6d8e45710d7148b9dd5d1d0d500fa0bc6e87fe5fb5fd51be80b642372",
+  "image_bytes": 2291566,
+  "image_git_blob": "1fa39738edbabf30a16f80515b4f8351a6fa83a3",
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_formal_soup_r01",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_formal_soup_r01; fork_turns=none; original SHA-256 f6fb11dc13d495a45006cf1eb5affacbc240b34a40ea04f85e404a276ced7403",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_formal_soup_r01",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:11:17.537Z",
+  "reviewed_at": "2026-12-12T06:11:32.446Z",
+  "tool_returned_at": "2026-12-12T06:11:18.107Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_batch_rereview.json",
+  "source_report_sha256": "f6fb11dc13d495a45006cf1eb5affacbc240b34a40ea04f85e404a276ced7403",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "identity_outfit": "延续未央星饰、束马尾、红领结浅色衫格裙与朋友短发绿衫，包正面粉色/深蓝包边及挂件承接；背景远人不可尽性别判定，未见明确男性。",
+    "anatomy_position": "G1屈膝、未完全进去的椅与半开窗并置；未央右手推碗。末格她右手提包、左手托碗，动作能沿两袖追踪；朋友端粉盘往过道让开。",
+    "exact_text": "五句均齐并逐字相符：风大？／还行，汤在锻炼。／你腿都顶桌沿了，换吧。／你不是要坐外头？／我腿短，里边正好。",
+    "balloons_reading": "问风泡与桌面碗特写分成两个并列格，问者无歧义。倒数第二横格两泡归属各自清楚，但反问在左、提议在右；提议略高，两个泡在同一水平阅读带里，左至右会先看到反问，必须按文意回读。",
+    "continuity_regression": "缩腿、汤和风、朋友提议换位动机读得懂。桌面特写蓝灰与粉盘分别可见；末格粉盘端向过道，蓝灰盘留桌。图实际为六格：将冻结第二格拆成托盘特写＋问风，并未增加剧情，不单列阻塞。末格已取碗包而非将取，且采用与下一动作指定手别相反的抓握。"
+  },
+  "challenge_checks": [
+    {
+      "question": "换位为什么发生，动机看得懂吗？",
+      "location": "首格及末两横格",
+      "observation": "首格屈膝/半开窗，朋友说顶桌沿并用腿短回应；原因清楚但倒数第二横格先后需要回读。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不影响顺读。"
+    },
+    {
+      "question": "提议是否自然先于反问？",
+      "location": "倒数第二横格",
+      "observation": "提议在右、反问在左，话泡上下只有小错层，按自然左至右读成先反问。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "换位的提议/回应倒序，归属无歧义也仍需倒读。"
+    },
+    {
+      "question": "两托盘能否区分，碗包起手能否直接接下页？",
+      "location": "桌面特写、末格",
+      "observation": "粉盘随朋友退出，蓝灰盘留桌；未央左手托碗、右手拎包。没有显示交换手。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "末格定格把下一页明确要求的左右手接反。"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I01",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "balloons_reading",
+      "location": "倒数第二横格",
+      "observation": "反问在左侧，朋友先发的提议在右侧同一阅读带。",
+      "severity": "blocking",
+      "reader_impact": "自然顺读先看到反问，要按逻辑折回读提议。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_batch_rereview.json",
+      "prompt_problem_key": "balloons_reading"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "末格→P03 G1",
+      "observation": "换位起手已是左手托碗、右手拎包；下一页锁定的物理起手为右碗左包。",
+      "severity": "blocking",
+      "reader_impact": "与冻结动作不连续，画中也没有换手依据。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:FOLLOW-03",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "倒数第二横格",
+      "observation": "反问在左侧、先提议在右侧同一水平带，仍需按语意回读。",
+      "severity": "blocking",
+      "reader_impact": "反问在左侧、先提议在右侧同一水平带，仍需按语意回读。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_batch_rereview.json",
+      "prompt_problem_key": "dialogue-order",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:I01"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:FOLLOW-04",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "末格→P03 G1",
+      "observation": "未央已经左手托汤右手拎包，与下一页固定右汤左包相反。",
+      "severity": "blocking",
+      "reader_impact": "未央已经左手托汤右手拎包，与下一页固定右汤左包相反。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_batch_rereview.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:I02"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I02",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:FOLLOW-03",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:FOLLOW-04"
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:I01": {
+      "result": "still_present",
+      "location": "倒数第二横格",
+      "observation": "反问在左侧、先提议在右侧同一水平带，仍需按语意回读。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:I02": {
+      "result": "still_present",
+      "location": "末格→P03 G1",
+      "observation": "未央已经左手托汤右手拎包，与下一页固定右汤左包相反。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v002",
+      "sha256": "610fc5c6d8e45710d7148b9dd5d1d0d500fa0bc6e87fe5fb5fd51be80b642372",
+      "git_blob": "1fa39738edbabf30a16f80515b4f8351a6fa83a3",
+      "bytes": 2291566
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/13"
+}

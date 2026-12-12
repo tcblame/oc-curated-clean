@@ -1,0 +1,204 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v002",
+  "image_sha256": "610fc5c6d8e45710d7148b9dd5d1d0d500fa0bc6e87fe5fb5fd51be80b642372",
+  "image_bytes": 2291566,
+  "image_git_blob": "1fa39738edbabf30a16f80515b4f8351a6fa83a3",
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_soup_repair_wave1",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_soup_repair_wave1; fork_turns=none; original SHA-256 407bc6a6efdd15450722467f6359d5fbc1ab563b4d6dd7d6b60cfce9015bbda7",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_soup_repair_wave1",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:09:13.200Z",
+  "reviewed_at": "2026-12-12T06:09:59.963Z",
+  "tool_returned_at": "2026-12-12T06:09:13.651Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_immediate.json",
+  "source_report_sha256": "407bc6a6efdd15450722467f6359d5fbc1ab563b4d6dd7d6b60cfce9015bbda7",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": [
+    "首格：未央星饰马尾、米色红结、同款粉包可辨；窗扇半开，膝盖屈起却未清楚顶到窗台，椅子未推到哪一半看不清；右手向蓝灰盘中的汤碗伸去，汤纹可读，浅粉盘未入镜。无对白。",
+    "第二排左：手推碗的近景，浅粉盘与蓝灰盘同框，汤碗在蓝灰盘，只见朋友衣袖，没有对白；第二排右：朋友回头问「风大？」，尾向朋友，汤碗不在这个小格。动作和台词被分到独立格。",
+    "第三排：未央在蓝灰盘和汤碗后对朋友笑，「还行，汤在锻炼。」字句和归属正确；全格没有额外插图。",
+    "第四排：朋友持筷在浅粉盘边，未央看她；字句和归属分别正确，但画面从左至右先呈现未央的「你不是要坐外头？」再呈现朋友的「你腿都顶桌沿了，换吧。」。右泡只稍高，两泡垂向重叠，读序不稳。",
+    "第五排：朋友率先端浅粉盘到画左过道，「我腿短，里边正好。」归她；未央起身，蓝灰空盘留桌，已提包和碗，而非仅准备取。此格手臂从身体左侧托汤（画右），身体右侧提包（画左）。两主角制服与配饰前后一致，未见明显多肢。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "按该篇既定自然读序，换座的提议是否先于反问？",
+      "location": "第四排",
+      "observation": "朋友泡右上，未央泡左稍低；位置重叠且左泡容易先读，语义只能让读者倒看。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "先读到反问会暂时没有前因，这正是换位理由处。"
+    },
+    {
+      "question": "膝靠窗与换座动机是否在画面证实？",
+      "location": "首格、第四排",
+      "observation": "首格能见屈膝、半开窗，未明示膝顶窗台或椅子被卡住；中段仍有朋友明确说腿顶桌沿。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "reader_impact": "仍懂腿不舒服所以换位，所指定肢体接触无直接证据。"
+    },
+    {
+      "question": "是不是变成两人都端盘？",
+      "location": "第五排",
+      "observation": "只有朋友端粉盘，未央蓝灰空盘及勺子留桌；嘴上换位与道具因果成立，但未央已拿走汤包，呈现早于准备状态。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "两盘没有复制或互换。"
+    },
+    {
+      "question": "对白是不是漏字/错人？",
+      "location": "各有气泡格",
+      "observation": "五句全部准确且说话者可唯一识别；问题是排布/时序而不是文案。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "无需替换文字。"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-01",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "balloons_reading",
+      "location": "第四排",
+      "observation": "未央反问泡靠左，朋友提议泡靠右且只稍高；常规读序反了。",
+      "severity": "blocking",
+      "reader_impact": "读者先看反问，再补看为什么要换。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_immediate.json",
+      "prompt_problem_key": "balloons_reading"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "第二、第三排",
+      "observation": "冻结的 G2 本应把双盘动作与「风大？」同放桌面近景，G3 应同格承接「还行」；成品把近景与问句拆成两格，第三排新增宽格来放回应，总计六格不是五格。",
+      "severity": "advisory",
+      "reader_impact": "动作与响应依然相关，看得懂，不必单独因版式退稿。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-03",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "anatomy_position",
+      "location": "首格",
+      "observation": "能见腿屈起但膝与窗台接触、椅只推进半截不能确证。",
+      "severity": "advisory",
+      "reader_impact": "靠对白仍能理解换位原因，但动作表现不够直接。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_immediate.json",
+      "prompt_problem_key": "anatomy_position"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-04",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "第五排",
+      "observation": "未央已端汤提包，且左手碗右手包，与冻结的将取状态及下一页明订的右汤左包起手不同。P03真实画面未见，不推断实图互接是否冲突。",
+      "severity": "blocking",
+      "reader_impact": "若依指定下一页动作接续，需要在格间无交代地同时换手，或将取动作退回。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-FOLLOW-01",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "dialogue-order",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "reader_impact": "先说的提议泡放在右，反问放左，高度重叠。",
+      "location": "第四排",
+      "observation": "先说的提议泡放在右，反问放左，高度重叠。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_immediate.json"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "bag-side-and-participant",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "reader_impact": "左手托碗、右手提包而且已经拿起。",
+      "location": "末排",
+      "observation": "左手托碗、右手提包而且已经拿起。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P02_v002_immediate.json"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-02",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-03",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-04",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:IM-FOLLOW-02"
+  ],
+  "release_eligible": false,
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:I01": {
+      "result": "still_present",
+      "location": "第四排",
+      "observation": "先说的提议泡放在右，反问放左，高度重叠。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:I02": {
+      "result": "still_present",
+      "location": "末排",
+      "observation": "左手托碗、右手提包而且已经拿起。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v002",
+      "sha256": "610fc5c6d8e45710d7148b9dd5d1d0d500fa0bc6e87fe5fb5fd51be80b642372",
+      "git_blob": "1fa39738edbabf30a16f80515b4f8351a6fa83a3",
+      "bytes": 2291566
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/4"
+}

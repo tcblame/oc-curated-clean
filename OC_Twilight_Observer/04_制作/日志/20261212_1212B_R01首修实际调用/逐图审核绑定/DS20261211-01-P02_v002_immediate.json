@@ -1,0 +1,116 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-01-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-01-P02",
+  "image_version": "v002",
+  "image_sha256": "47c216aa156eaeb2be3abe04b09bfb27b6408a93aa0b34552e950c190165524d",
+  "image_bytes": 2455437,
+  "image_git_blob": "57b9cb2a72fe86f6d0f7eeca2b86476a51ccfbf6",
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_keys_repair_wave1",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_keys_repair_wave1; fork_turns=none; original SHA-256 55dc39b69843d930759b600a03cf2b003f3971fb944fa8c8295503af3dafb2c7",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_keys_repair_wave1",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:09:11.833Z",
+  "reviewed_at": "2026-12-12T06:09:59.274Z",
+  "tool_returned_at": "2026-12-12T06:09:12.388Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-01-P02_v002_immediate.json",
+  "source_report_sha256": "55dc39b69843d930759b600a03cf2b003f3971fb944fa8c8295503af3dafb2c7",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "identity_outfit": "G1及G3–G5 三人发型、制服色与灰围裙可对应，未央单条肩带、包的粉面深蓝侧边和坠件可追认。",
+    "anatomy_position": "G1 店主和两位顾客分处柜台内外，G2 两手分别持刷/圈，G3 店主分别持胶、钥匙，G4 有清楚递接及收手方向，G5 未央捻胶片对着金属桶。可见肢体归属无明显反常。",
+    "exact_text": "G1 #7–8、G3 #9–11、G4 #12–13、G5 #14–15 九句均可读、与任务单相符；G2 无对白。",
+    "balloons_reading": "G1 未央提问/店主回答；G3 左大泡店主、上小泡朋友、下小泡尾朝店主一边；G4 警告后未央回『差点』；G5 朋友打趣后未央接话。",
+    "continuity_regression": "P01 灯下钥匙顺接 G1；G2 铜刷扫出透明带屑胶片，G3 店主同时展示胶和钥匙；G4 原串递向未央，钥匙在展示锁上方并未插入且有收手线；G5 残胶向桶口，未在本页提前道歉。"
+  },
+  "challenge_checks": [
+    {
+      "question": "能否误读成磨齿、弯钥匙或者读姓名贴？",
+      "location": "G2–G3",
+      "observation": "细刷沿钥匙槽，半透明杂屑软片和钥匙分离；无磨削、掰弯或姓名贴。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不影响理解"
+    },
+    {
+      "question": "『就这。』是否误归短发朋友？",
+      "location": "G3",
+      "observation": "疑问泡指向短发朋友，回答泡向左侧持钥匙的店主区并有上下次序。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不影响理解"
+    },
+    {
+      "question": "是否画成了真的用样品锁测试？残胶去向是否可读？",
+      "location": "G4–G5",
+      "observation": "钥匙与挂锁分离，收手线及『差点』明示未试；下格胶片在桶口正上方有落向提示。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不影响理解"
+    }
+  ],
+  "outcome": "pass",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P02:IM-01",
+      "image_ids": [
+        "DS20261211-01-P02"
+      ],
+      "category": "continuity_regression",
+      "location": "G2–G3 排版",
+      "observation": "任务单同排左右两格在图上改为两个全宽格；仍保持动作和对白次序。",
+      "severity": "advisory",
+      "reader_impact": "读序明确，不影响因果。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-01-P02_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P02:IM-01"
+  ],
+  "release_eligible": false,
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P02:I01": {
+      "result": "resolved",
+      "location": "G3",
+      "observation": "下小泡尾朝店主一边，上小泡归短发朋友。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P02:I02": {
+      "result": "resolved",
+      "location": "P01灯下→P02 G1–G4",
+      "observation": "先前灯下钥匙自然顺接，手持原串、浅色胶片和原钥匙分开可见，G4返还原串。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-01-P02",
+      "version": "v002",
+      "sha256": "47c216aa156eaeb2be3abe04b09bfb27b6408a93aa0b34552e950c190165524d",
+      "git_blob": "57b9cb2a72fe86f6d0f7eeca2b86476a51ccfbf6",
+      "bytes": 2455437
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/1"
+}

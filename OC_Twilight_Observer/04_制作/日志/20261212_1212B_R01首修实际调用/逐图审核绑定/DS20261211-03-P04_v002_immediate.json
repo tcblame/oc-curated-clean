@@ -1,0 +1,148 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P04:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-03-P04",
+  "image_version": "v002",
+  "image_sha256": "ac57d9e3049e509700f738e4bd2feeb4954cf88a6837a48512348cbf61b56339",
+  "image_bytes": 2229462,
+  "image_git_blob": "bbbca881407acb21a446ca9028ee3d0533297c79",
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_vase_p34_visible",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_vase_p34_visible; fork_turns=none; original SHA-256 1cb310d01cdf74452a4db8e820b92f3e910626427a8f3b336c9cd286fdfb7cff",
+  "history_inherited": false,
+  "memory_attached": false,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_vase_p34_visible",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:10:01.940Z",
+  "reviewed_at": "2026-12-12T06:10:09.757Z",
+  "tool_returned_at": "2026-12-12T06:10:02.401Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P04_v002_immediate.json",
+  "source_report_sha256": "1cb310d01cdf74452a4db8e820b92f3e910626427a8f3b336c9cd286fdfb7cff",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "identity_outfit": "G1 未央马尾、星饰、开衫和蝴蝶结与 G3–G5 延续，朋友紫棕短发和绿开衫在 G1–G5 一致；G2 只见朋友。G1 正面左画侧及 G5 背面右画侧同证粉蓝包落在未央的右肩，不是任务单左肩；棕包归朋友。",
+    "anatomy_position": "G1 朋友一手捏桂枝、一手扶棕包，未央握肩带；G2 朋友一手持枝另一手转钥匙；G3 一手插枝一手稳瓶；G4 朋友在柜前看瓶，未央站在门框位置；G5 一手送钥匙下落、一手伸向门口，手部及动作连贯，无明确多肢。",
+    "exact_text": "G1、G3 无对白。G2「本来想拿矿泉水瓶凑合的。」G4「你看，」「不占座，占着墙。」G5「进来吧，它站稳了。」全数一致。",
+    "balloons_reading": "G2 和 G5 单泡归朋友，G4 两泡均归门口未央，上先下后，停顿和归属清楚。",
+    "continuity_regression": "G1 纸袋放在两人下方，桂枝明显是从朋友的棕包而非纸袋取出，但接入棕包顶部开口，非可辨识侧袋；未见钥匙。G2 独立开钥匙一拍；G3 开门后插枝，原纸袋在旁，斜瓶已在柜上；G4 退看状态和歪瓶近墙可读，但挪瓶的具体动作没有分开画；G5 花枝依旧向外、门开着，钥匙归柜。"
+  },
+  "challenge_checks": [
+    {
+      "question": "未央挎原设包且在左肩左腰？",
+      "location": "G1、G4、G5",
+      "observation": "同一粉蓝包归未央；G1 近正面画左肩和 G5 从背面画右肩均是她本人右肩。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "原设穿戴方向错误，关乎 P03 收包到回家后的道具接续。"
+    },
+    {
+      "question": "是否先从自己的书包侧袋取桂花、再拿钥匙开门？",
+      "location": "G1–G2",
+      "observation": "桂枝从朋友棕包顶部开口取出，不像独立侧袋；钥匙只在 G2 出现，先花后钥匙明确。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "两拍时间没有合并，但正文要求的取物来源缺失。"
+    },
+    {
+      "question": "是否开门后用同一纸袋里的斜瓶插桂花，最终靠墙？",
+      "location": "G1、G3–G5",
+      "observation": "G1 纸袋压低、瓶未露；G3 同形斜口瓶和纸袋同格，花插入，G4–G5 稳靠墙。未见另换容器。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "取瓶动作可省略，结果可自然读懂。"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:IM-01",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "category": "identity_outfit",
+      "location": "G1、G5",
+      "observation": "正面和背面共同表明未央包在右肩，违反明确左肩左腰。",
+      "severity": "blocking",
+      "reader_impact": "固定造型没有保住。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P04_v002_immediate.json",
+      "prompt_problem_key": "identity_outfit"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:IM-02",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "桂枝枝尾接入棕包顶部开口，未出现从侧袋取的明确描画。",
+      "severity": "blocking",
+      "reader_impact": "承接正文的取枝位置读错；无需动已经正确的先花后钥匙节拍。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P04_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:IM-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "bag-side-and-participant",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "reader_impact": "正面左画侧和背面右画侧一致证实未央右肩带。",
+      "location": "G1/G5",
+      "observation": "正面左画侧和背面右画侧一致证实未央右肩带。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P04_v002_immediate.json"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:IM-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:IM-02",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:IM-FOLLOW-02"
+  ],
+  "release_eligible": false,
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:I01": {
+      "result": "resolved",
+      "location": "G1/G2",
+      "observation": "桂枝来自短发朋友自己的棕包而非未央包或纸袋；顶部而非侧袋另留真实观察。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:I02": {
+      "result": "still_present",
+      "location": "G1/G5",
+      "observation": "正面左画侧和背面右画侧一致证实未央右肩带。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P04",
+      "version": "v002",
+      "sha256": "ac57d9e3049e509700f738e4bd2feeb4954cf88a6837a48512348cbf61b56339",
+      "git_blob": "bbbca881407acb21a446ca9028ee3d0533297c79",
+      "bytes": 2229462
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/9"
+}

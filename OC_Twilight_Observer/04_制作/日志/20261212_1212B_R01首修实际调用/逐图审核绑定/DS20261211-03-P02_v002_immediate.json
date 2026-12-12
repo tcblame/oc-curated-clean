@@ -1,0 +1,148 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-03-P02",
+  "image_version": "v002",
+  "image_sha256": "fdda0c647de457a77aa36888eae30e0e71f7913dbc7563d1bc0dfd666cf393cb",
+  "image_bytes": 2421994,
+  "image_git_blob": "6bc843fd3dd2f703fbe4d2bd13a0acaf7b4142f7",
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_vase_repair_wave1",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_vase_repair_wave1; fork_turns=none; original SHA-256 facfc5a3ffdfe641e5004c4335341b68b33014267fa8c5792565996aeb3437a8",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_vase_repair_wave1",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:09:18.425Z",
+  "reviewed_at": "2026-12-12T06:10:00.446Z",
+  "tool_returned_at": "2026-12-12T06:09:19.003Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P02_v002_immediate.json",
+  "source_report_sha256": "facfc5a3ffdfe641e5004c4335341b68b33014267fa8c5792565996aeb3437a8",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "identity_outfit": "G1–G4 未央/友人发饰、发型、衣着接上页，G5 的米色袖/深袜及粉蓝包识别为未央；G2 粉蓝包已横在未央腿前，G5 仍属她。G1 裁切不证明包突然消失，G2 未单独表现卸肩动作。",
+    "anatomy_position": "G1 未央刷卡，友人持卡跟随；G2 友人靠窗持袋、未央外侧；G3 未央伸手，友人双手将袋前送，未扬起瓶底；G4 袋已在未央双手及膝前；G5 一手扶袋，另一侧臂承住包，构图近而无明显肢体矛盾。",
+    "exact_text": "G1/G2/G5 无对白；G3「给我，你衣服浅，蹭泥。」；G4 两句均字面吻合，标点一致，但画面排序见读序。",
+    "balloons_reading": "G3 尾指未央归属明确；G4 两句分属各自角色无歧义，但友人先说的泡在右，未央回话泡在左；按左到右自然扫读容易先读回答。右泡略高，语义可校正，但不够避免首次读反。",
+    "continuity_regression": "G1 空座且未新增下车乘客；G2→G3→G4 棕袋从友人膝上到未央膝上，瓶没占第三座；G5 瓶口斜朝画右车窗，袋右边紧贴横包；仅能看出经袋抵靠，瓶底仍藏在袋中。G5 近景车窗显近，但不凭裁切判座次换了。"
+  },
+  "challenge_checks": [
+    {
+      "question": "供品笑点能不靠重读就按原顺序吗？",
+      "location": "G4 左右两泡",
+      "observation": "友人的起句在右上、未央的回答在左（右泡只略高，垂直区间大量重合）；常规从左到右容易先读回答。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "核心供品/座位笑点读成先回答后提问，需依赖语义回读。"
+    },
+    {
+      "question": "座位是否已空，袋有没有占第三个座？",
+      "location": "G1–G5",
+      "observation": "上车见空双座，无离座乘客；友人在窗位，未央外位，袋在其膝前。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "笑点的实际座位关系成立。"
+    },
+    {
+      "question": "包是否属未央、瓶口是否朝窗并在腿前横包旁？",
+      "location": "G2、G5",
+      "observation": "粉蓝包明确在未央腿前，末格朝窗的瓶颈与横包靠同侧，纸袋夹在接触间；未展示卸肩动作但前后状态可接。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "横包成为支点可理解。"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P02:IM-01",
+      "image_ids": [
+        "DS20261211-03-P02"
+      ],
+      "category": "balloons_reading",
+      "location": "G4 左右两泡",
+      "observation": "友人的起句在右上、未央的回答在左（右泡只略高，垂直区间大量重合）；常规从左到右容易先读回答。",
+      "severity": "blocking",
+      "reader_impact": "核心供品/座位笑点读成先回答后提问，需依赖语义回读。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P02_v002_immediate.json",
+      "prompt_problem_key": "balloons_reading"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P02:IM-FOLLOW-01",
+      "image_ids": [
+        "DS20261211-03-P02"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "dialogue-order",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "reader_impact": "先说的友人泡在右、答泡在左，首读易倒。",
+      "location": "G4",
+      "observation": "先说的友人泡在右、答泡在左，首读易倒。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P02_v002_immediate.json"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P02:IM-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-03-P02"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "bag-side-and-participant",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "advisory",
+      "reader_impact": "粉蓝包已经横在未央腿前，未画卸肩，近裁不能看出互换座位。",
+      "location": "G2/G5",
+      "observation": "粉蓝包已经横在未央腿前，未画卸肩，近裁不能看出互换座位。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-03-P02_v002_immediate.json"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P02:IM-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P02:IM-FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P02:IM-FOLLOW-02"
+  ],
+  "release_eligible": false,
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P02:I01": {
+      "result": "still_present",
+      "location": "G4",
+      "observation": "先说的友人泡在右、答泡在左，首读易倒。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P02:I02": {
+      "result": "uncertain",
+      "location": "G2/G5",
+      "observation": "粉蓝包已经横在未央腿前，未画卸肩，近裁不能看出互换座位。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P02",
+      "version": "v002",
+      "sha256": "fdda0c647de457a77aa36888eae30e0e71f7913dbc7563d1bc0dfd666cf393cb",
+      "git_blob": "6bc843fd3dd2f703fbe4d2bd13a0acaf7b4142f7",
+      "bytes": 2421994
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/6"
+}

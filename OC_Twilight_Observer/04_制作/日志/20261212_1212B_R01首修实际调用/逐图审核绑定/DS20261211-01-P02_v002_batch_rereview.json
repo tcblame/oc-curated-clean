@@ -1,0 +1,113 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-01-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-01-P02",
+  "image_version": "v002",
+  "image_sha256": "47c216aa156eaeb2be3abe04b09bfb27b6408a93aa0b34552e950c190165524d",
+  "image_bytes": 2455437,
+  "image_git_blob": "57b9cb2a72fe86f6d0f7eeca2b86476a51ccfbf6",
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_formal_keys_r01",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_formal_keys_r01; fork_turns=none; original SHA-256 27e39cb1b2b698336a27a8bc80fedf5a3164c580d85472968d465eb3c3511ea5",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_formal_keys_r01",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:11:02.170Z",
+  "reviewed_at": "2026-12-12T06:11:06.427Z",
+  "tool_returned_at": "2026-12-12T06:11:02.788Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-01-P02_v002_batch_rereview.json",
+  "source_report_sha256": "27e39cb1b2b698336a27a8bc80fedf5a3164c580d85472968d465eb3c3511ea5",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": [
+    "整页顺读五横格：三人柜台对话→刷出残胶→展示齿槽与残胶→递还时差点在店里试→残胶落向桶口。和分镜的第二排左右并排略不同，未打乱事件或对白顺序。",
+    "G1 未央（星饰马尾）问铅笔芯，灰围裙店主答槽里有东西。G2 双手分别持小金属刷与钥匙圈，透明薄残胶与纸毛样边缘清楚。G3 店主说「看见没？…」，探头的短发朋友说「就这？」，回话「就这。」尾指持钥匙的店主一侧。G4 店主长句提醒、未央「差点。」；G5 短发朋友调侃纸，未央说门闹脾气。九句归属/次序自然。",
+    "三名女性靠星饰马尾、短发和灰围裙稳定区分；粉面藏蓝侧的斜视单肩包随未央，手部动线未见影响阅读的异常。柜台、灯、钥匙物料与店门空间可读。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "相同钥匙和牌从店主检查到递还是否连续？",
+      "location": "G1–G4",
+      "observation": "暖金色圆头齿钥匙与浅紫矩形牌同圈重复出现，刷掉的是薄膜不是牌；G4 店主仍持一端，未央伸手尚未拿住，画的是递还过程。下一张未央已持钥匙，支持交接发生，不支持型号连续。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本页不会把清理对象认成另一个物件。"
+    },
+    {
+      "question": "未央是否已经用样品锁？胶片是否丢错？",
+      "location": "G4–G5",
+      "observation": "展示挂锁就在动作下方但钥匙仍为空中横递，锁孔无钥匙。下一格手捻薄片在铁桶口正上方，残渣落向桶里，非浅紫硬牌。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "差点试、实际没插，以及处理残渣都能读出。"
+    },
+    {
+      "question": "反打里的最后一句是否误落到两个女孩？",
+      "location": "G3",
+      "observation": "下方「就这。」尾向左、朝店主连续伸出的手物区；上方问句尾向短发朋友，未央未接话。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "问答笑点成立。"
+    }
+  ],
+  "outcome": "pass",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P02:R02-I01",
+      "image_ids": [
+        "DS20261211-01-P02"
+      ],
+      "category": "分镜/版式",
+      "location": "G2–G3",
+      "observation": "冻结layout第二排计划并列，画面拆为连续的两条横幅。",
+      "severity": "advisory",
+      "reader_impact": "正常阅读仍先见处理特写、再见展示及问答。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-01-P02_v002_batch_rereview.json",
+      "prompt_problem_key": "分镜/版式"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P02:R02-I01"
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P02:I01": {
+      "result": "resolved",
+      "location": "G3",
+      "observation": "正式实读确认上泡短发朋友问、下泡灰围裙店主答。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P02:I02": {
+      "result": "resolved",
+      "location": "P01 G5→P02 G1–G4",
+      "observation": "本页是金色圆头旧钥匙、圈及淡紫牌；透明残胶与挂牌可区分。下一页的问题单列。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-01-P02",
+      "version": "v002",
+      "sha256": "47c216aa156eaeb2be3abe04b09bfb27b6408a93aa0b34552e950c190165524d",
+      "git_blob": "57b9cb2a72fe86f6d0f7eeca2b86476a51ccfbf6",
+      "bytes": 2455437
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/10"
+}

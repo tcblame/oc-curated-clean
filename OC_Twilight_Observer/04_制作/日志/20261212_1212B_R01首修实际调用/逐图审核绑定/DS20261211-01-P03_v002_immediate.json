@@ -1,0 +1,143 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-01-P03:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-01-P03",
+  "image_version": "v002",
+  "image_sha256": "b4b2fd3a5047e6043f5356d298736ce8e511f1fa4553179135e907924a3ba335",
+  "image_bytes": 2310622,
+  "image_git_blob": "acc3a5868cf4883e7cb4a9496ad09daee4a47a36",
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_keys_repair_wave1",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_keys_repair_wave1; fork_turns=none; original SHA-256 55dc39b69843d930759b600a03cf2b003f3971fb944fa8c8295503af3dafb2c7",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_keys_repair_wave1",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:09:17.374Z",
+  "reviewed_at": "2026-12-12T06:09:59.274Z",
+  "tool_returned_at": "2026-12-12T06:09:17.816Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-01-P03_v002_immediate.json",
+  "source_report_sha256": "55dc39b69843d930759b600a03cf2b003f3971fb944fa8c8295503af3dafb2c7",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": {
+    "identity_outfit": "G1/G2/G5 星饰、长束马尾、奶油开衫、红领结和短发朋友的绿色针织与前页一致；灰围裙店主与新来女顾客可区分。G3/G4 特写仍是粉面深蓝侧的未央单肩包。",
+    "anatomy_position": "G1 问答并整理肩带；G2 未央、朋友在柜台外，店主操机、女顾客在机旁；G3/G4 双手都可归未央，但接触的是包口、包边或带附近而非可辨识的钥匙与挂牌；G5 未央握店门把，朋友从左后方询问。未见明显肢体畸形。",
+    "exact_text": "G1 #16–17、G2 #18、G5 #20–22 六句均与任务单相符；G3/G4 是无词格。",
+    "balloons_reading": "道歉与回话各自尾部明确；G2 店主说建议；G5 顺读朋友问、未央短答再补充，人物和气泡能对应。",
+    "continuity_regression": "道歉承接误会，机器明确另给女顾客用，结尾只在店门。G2 未央手上却只见方形孔头的裸钥匙，不像前页圆头且圈、淡紫牌未见；G3/G4 没有把拆牌、牌入前袋、原钥匙连圈入侧袋的区别传达出来。"
+  },
+  "challenge_checks": [
+    {
+      "question": "店主正在替未央配新钥匙，还是另一位女顾客？",
+      "location": "G2",
+      "observation": "未央手里有钥匙且在柜台外；另一女生在机器另一侧，店主建议『配不配都行』，没有把未央钥匙装进机器。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不影响理解"
+    },
+    {
+      "question": "G3/G4 能否仅凭手的运动和包部位辨别牌、钥匙各回何处？",
+      "location": "G2–G4",
+      "observation": "G2 已无圈/牌；G3 一手伸进前部包口，没画可辨认的淡紫塑料牌或拆圈；G4 看见手、侧袋拉链及短动线，但钥匙和圈不出现，手没有明确捏着拉链头。",
+      "result": "fail",
+      "severity": "advisory",
+      "reader_impact": "一眼只读到翻包／摸包边，读不出旧钥匙和重牌已经分开放置。"
+    },
+    {
+      "question": "末格是否已试家门或提前宣告修好？",
+      "location": "G5",
+      "observation": "仍在五金铺的门和挂坯架旁，明确问要不要回去试。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "不影响理解"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P03:IM-01",
+      "image_ids": [
+        "DS20261211-01-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G2",
+      "observation": "未央拿着方形孔头的裸钥匙；P02 接回的是圆头旧钥匙，有圈和淡紫塑料牌。形态明显变了，而后面应当拆牌的时点尚未画到。",
+      "severity": "advisory",
+      "reader_impact": "旧钥匙与挂重牌的因果链断开，店主说『这么大一块』也没有画内指涉。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-01-P03_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P03:IM-02",
+      "image_ids": [
+        "DS20261211-01-P03"
+      ],
+      "category": "continuity_regression",
+      "location": "G3–G4",
+      "observation": "G3 看不见拆下的牌入前袋；G4 看不见清好的钥匙重新上圈并放进侧袋，只有闭合外观的拉链和包旁动线，无法证明是两件事。",
+      "severity": "advisory",
+      "reader_impact": "本页的无对白收束动作不可读，无法区分牌、钥匙的最终位置。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-01-P03_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P03:IM-FOLLOW-01",
+      "image_ids": [
+        "DS20261211-01-P03"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "prop-and-action-continuity",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "reader_impact": "G2 见空孔方头钥匙，G3/G4 未区分牌入前袋与钥匙入侧袋。",
+      "location": "G2–G4",
+      "observation": "G2 见空孔方头钥匙，G3/G4 未区分牌入前袋与钥匙入侧袋。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-01-P03_v002_immediate.json"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P03:IM-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P03:IM-02",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P03:IM-FOLLOW-01"
+  ],
+  "release_eligible": false,
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-01-P03:I01": {
+      "result": "still_present",
+      "location": "G2–G4",
+      "observation": "G2 见空孔方头钥匙，G3/G4 未区分牌入前袋与钥匙入侧袋。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-01-P03",
+      "version": "v002",
+      "sha256": "b4b2fd3a5047e6043f5356d298736ce8e511f1fa4553179135e907924a3ba335",
+      "git_blob": "acc3a5868cf4883e7cb4a9496ad09daee4a47a36",
+      "bytes": 2310622
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/2"
+}

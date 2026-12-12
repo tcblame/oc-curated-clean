@@ -1,0 +1,164 @@
+{
+  "round": 2,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P01:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R01",
+  "image_id": "DS20261211-02-P01",
+  "image_version": "v002",
+  "image_sha256": "3dfcd37b88609139d0c65a824b07b37101dab8b94e25ff61699dbd13ede78699",
+  "image_bytes": 2418003,
+  "image_git_blob": "f8e1f61831222842bbd9f22587197fab0cf7cf78",
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/five_1212b_soup_repair_wave1",
+  "context_evidence": "collaboration.spawn_agent: /root/five_1212b_soup_repair_wave1; fork_turns=none; original SHA-256 407bc6a6efdd15450722467f6359d5fbc1ab563b4d6dd7d6b60cfce9015bbda7",
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "review_scope": "full_image",
+  "reviewer": "/root/five_1212b_soup_repair_wave1",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-12T06:09:12.661Z",
+  "reviewed_at": "2026-12-12T06:09:59.963Z",
+  "tool_returned_at": "2026-12-12T06:09:13.200Z",
+  "full_image_open_count": 1,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P01_v002_immediate.json",
+  "source_report_sha256": "407bc6a6efdd15450722467f6359d5fbc1ab563b4d6dd7d6b60cfce9015bbda7",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "observations": [
+    "G1：女性主角可由星饰成束马尾、米色开衫红蝴蝶结与短紫发、橄榄绿开衫分辨；双手各托自己的盘，白汤碗在未央蓝灰盘画面右前区，浅粉托盘仅黄瓜筷子，粉包深色单带落在未央左身。窗口在左、窗桌在右；无对白。",
+    "G2：朋友身体留过道，手拉椅并指窗侧，浅粉盘已落桌；「这儿吧。」「我坐外头，你进去。」同属朋友且先后清楚，未央仅作前景。",
+    "G3：未央回头，银杏与窗可见；「你坐里边吧，我外头。」唯一气泡明确归她；近景不判不可见的托盘。",
+    "G4：朋友左、未央右，双方脸与制服延续；「我外头好端汤。」「我也可以端。」原文、归属、读序均清楚，头像近裁，两盘都没入镜。",
+    "G5：未央在窗侧，朋友在外侧；两盘在画面各有区别，蓝灰托盘上有汤；未央以自己左手接触碗，右手按盘沿，箭头向窗。粉身深边单肩包可辨，挂的是镜头近侧、桌对面的空窗侧椅，不是画面中未央坐的椅。两人肢体无明显额外肢体，格内无对白。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "两盘是否丢失或对调？",
+      "location": "G1、G2、G4、G5",
+      "observation": "G4无盘但因近裁；前后配色与汤碗归属一致。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "可顺读，G4单格不足以直接核验两盘在场。"
+    },
+    {
+      "question": "未央碗和包动作是否按冻结位置？",
+      "location": "G5",
+      "observation": "她用左手挪碗；包确挂窗侧但在近侧另一把椅，与片中未央相对。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "托盘仍正确，但指定挪碗用手相反，包与坐席并非同一把椅。"
+    },
+    {
+      "question": "能否把朋友第一格安排误读成朋友坐窗边？",
+      "location": "G2–G5",
+      "observation": "朋友指过去，自称坐外头；未央最后靠窗、朋友背着过道，朝向随机位变化但结果明确。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "座位起点清楚。"
+    }
+  ],
+  "outcome": "fail",
+  "issues": [
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:IM-01",
+      "image_ids": [
+        "DS20261211-02-P01"
+      ],
+      "category": "anatomy_position",
+      "location": "G5",
+      "observation": "动作画成未央左手挪汤碗、右手按盘沿，和指定右手挪碗相反。",
+      "severity": "blocking",
+      "reader_impact": "人物足以辨认，但指定动作错手。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P01_v002_immediate.json",
+      "prompt_problem_key": "anatomy_position"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:IM-02",
+      "image_ids": [
+        "DS20261211-02-P01"
+      ],
+      "category": "continuity_regression",
+      "location": "G4",
+      "observation": "双人近裁中两托盘均未显示，但前后盘色和所有者均一致。",
+      "severity": "advisory",
+      "reader_impact": "此格不能直接追踪两托盘；正常阅读不会误认失盘。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P01_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:IM-03",
+      "image_ids": [
+        "DS20261211-02-P01"
+      ],
+      "category": "continuity_regression",
+      "location": "G5",
+      "observation": "粉包在靠窗的另一把空椅背上，并不是未央此刻坐的椅。冻结输入只说窗侧椅背，并未明确必须本人同椅，包仍在窗侧。",
+      "severity": "advisory",
+      "reader_impact": "挂包方位大体正确，座椅关联不如本人椅背直接。",
+      "policy_version": "reader-impact-v1",
+      "status": "open",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P01_v002_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:IM-FOLLOW-02",
+      "image_ids": [
+        "DS20261211-02-P01"
+      ],
+      "category": "continuity_regression",
+      "prompt_problem_key": "bag-side-and-participant",
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "severity": "blocking",
+      "reader_impact": "左手接触碗、右手按盘。粉包在另一把窗侧椅。",
+      "location": "G5",
+      "observation": "左手接触碗、右手按盘。粉包在另一把窗侧椅。",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/逐图审核绑定/DS20261211-02-P01_v002_immediate.json"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:IM-01",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:IM-02",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:IM-03",
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:IM-FOLLOW-02"
+  ],
+  "release_eligible": false,
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:I01": {
+      "result": "resolved",
+      "location": "G3",
+      "observation": "读到「你坐里边吧，我外头。」无多余字。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P01:I02": {
+      "result": "still_present",
+      "location": "G5",
+      "observation": "左手接触碗、右手按盘。粉包在另一把窗侧椅。"
+    }
+  },
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P01",
+      "version": "v002",
+      "sha256": "3dfcd37b88609139d0c65a824b07b37101dab8b94e25ff61699dbd13ede78699",
+      "git_blob": "f8e1f61831222842bbd9f22587197fab0cf7cf78",
+      "bytes": 2418003
+    },
+    "target_opens": 1
+  },
+  "aggregate_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R01首修实际调用/R01_逐图修后独立复审.json#/reads/3"
+}
