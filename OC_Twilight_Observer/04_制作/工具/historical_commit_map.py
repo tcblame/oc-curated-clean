@@ -102,7 +102,10 @@ class HistoricalCommitMap:
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise HistoryMapError(f"local Git could not run {args[0]}") from exc
         if result.returncode:
-            raise HistoryMapError(f"local Git could not verify {args[0]} (exit {result.returncode})")
+            detail = ""
+            if args[0] == "cat-file" and len(args) == 3 and re.fullmatch("[0-9a-f]{40}", args[2]):
+                detail = f" ({args[1]} {args[2]})"
+            raise HistoryMapError(f"local Git could not verify {args[0]} (exit {result.returncode}){detail}")
         return result.stdout
 
     def _commit(self, oid):
