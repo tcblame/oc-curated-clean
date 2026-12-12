@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 
+from Dot场景道具合板 import IDENTITY, board_ids, check_prompt, read_source, verify_board
 from Dot本轮待办 import attempt_preflight_error, queue, read_facts, repository_file
 from Dot仓库执行器 import MANIFEST, run_checks, tree_entry, require
 from 漫画清单存储 import expand
@@ -39,7 +40,7 @@ def approved_neighbors(plan, images, stages):
     return passed
 
 
-def check_request(request, row, order, rid, images, private, verify, neighbors):
+def check_request(request, row, order, rid, images, private, verify, neighbors, *, board_check=None):
     iid = row["image_id"]
     require(row["action"] == "prepare_batch_preflight", "不属于本轮返修待办")
     slot = row.get("repair_candidate_slot")
@@ -67,8 +68,22 @@ def check_request(request, row, order, rid, images, private, verify, neighbors):
             and refs[0]["image_id"] == iid and sum(r["role"] == "edit-target" for r in refs) == 1,
             "须把唯一编辑底图放在首位，总计不超过五张")
     require(len({r["path"] for r in refs}) == len(refs), "参考路径重复")
+    require("scene_context" not in request, "不能用 scene_context 文字替代场景参考")
+    page = images[iid]
+    required = (page.get("initial_reference_preparation") or {}).get("required_image_ids", [])
+    visual = {key for key in required if key.startswith((page["story_id"] + "-SCENE-", page["story_id"] + "-PROP-"))}
+    boards = [r for r in refs if "input_board" in r]
+    if boards:
+        require(board_check and len(boards) == 1 and len(refs) >= 3 and refs[-1] is boards[0],
+                "合板须独占末位，首位编辑底图和第二位未央身份须独立保留")
+    elif visual:
+        require(visual <= {r.get("image_id") for r in refs}, "须按本页登记上传场景与关键道具，超出五图时使用合板")
     for n, ref in enumerate(refs, 1):
-        require(ref["index"] == n and ref["role"] and ref["do_not_inherit"], "实际顺序、职责或排除项缺失")
+        require(type(ref["index"]) is int and ref["index"] == n and ref["role"] and ref["do_not_inherit"],
+                "实际顺序、职责或排除项缺失")
+        if "input_board" in ref:
+            board_check(page, refs, ref)
+            continue
         key = ref.get("image_id")
         if key:
             image = private.get(key) or images[key]
@@ -117,6 +132,18 @@ def preflight(root, folder, order, rid, local=()):
     private = private_reference_batch(data, root, order)
     require(private, "本入口只接已登记私档参考的独立工单")
     images = {r["image_id"]: r for r in data["images"]}
+    stories = {s["story_id"]: s for s in data["stories"] if s.get("cycle_id") == order}
+
+    read_asset = lru_cache(maxsize=None)(read_source)
+
+    def board_check(page, refs, ref):
+        story = stories[page["story_id"]]
+        ids = board_ids(ref, page, story)
+        require(not set(ids).intersection(r.get("image_id") for r in refs), "不能重复上传合板来源")
+        for key in ids:
+            require(tree_entry(root, tip, private[key]["path"]) is None, "合板私档原件不能进入生产提交")
+        verify_board(root, page, story, private, ref, repair=True, read=read_asset)
+
     plan = queue(data, root, work_order=order, round_id=rid, local_facts=local)
     require(plan["stage"] == "repair" and plan["round_id"] == rid, "尚未审齐或轮次已变更")
     report = {"operation": "batch_preflight", "executor": "Dot私档返修预检", "checked_commit": tip,
@@ -144,12 +171,21 @@ def preflight(root, folder, order, rid, local=()):
                     requests.append((path, candidate))
             require(len(requests) == 1, "缺少本页当前槽唯一的已提交拟发请求")
             (path, request), = requests
-            check_request(request, row, order, rid, images, private, verify, neighbors)
-            committed(request["prompt_path"])
+            check_request(request, row, order, rid, images, private, verify, neighbors, board_check=board_check)
+            refs = request["ordered_references"]
+            prompt = committed(request["prompt_path"]).decode("utf-8")
+            prepared = images[iid].get("initial_reference_preparation")
+            if prepared:
+                evidence = json.loads(committed(prepared["evidence"]))
+                require(evidence["story_id"] == images[iid]["story_id"] and evidence["founded_refs"] and len(refs) >= 2
+                        and all(refs[1].get(k) == evidence["founded_refs"][0][k] for k in ("path", *IDENTITY)),
+                        "编辑底图之后须保留本篇已核对的首张未央身份原件")
+            if "input_board" in refs[-1]:
+                check_prompt(refs[-1], prompt)
             run_checks(root, tip, tip, [{"gate":"prompt-plan","image":iid,"request":path}], page["checks"], True)
             if row.get("repair_candidate_slot") is not None:
                 page["repair_candidate_slot"] = row["repair_candidate_slot"]
-            page.update(status="passed", request=path, request_blob=blob(committed(path)),
+            page.update(status="passed", request=path, request_blob=blob(committed(path)), ordered_references=refs,
                         ledger_path=ledger, ledger_blob=blob(committed(ledger)), input_version=row["image_version"],
                         input_sha256=row["image_sha256"], image_version=request["image_version"],
                         prompt_sha256=request["prompt_sha256"], attempt=request["attempt"])

@@ -128,7 +128,7 @@ class InitialDraftTests(unittest.TestCase):
             "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "test reference publication")
 
     def test_five_file_limit_and_scene_description(self):
-        from Dot首稿预检 import planned_references, prompt_input
+        from Dot首稿预检 import planned_references, story_inputs
         item = self.inputs["items"]["PAGE"]
         refs = item["references"]
         refs.extend(dict(refs[0], order=i, path=f"ref{i}.png") for i in range(3, 7))
@@ -144,12 +144,61 @@ class InitialDraftTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check()
         item["scene_context"] = {"image_id": scene, "description": "过道靠门，四人桌靠窗。"}
-        self.assertEqual(len(check()), 5)
-        with self.assertRaisesRegex(ValueError, "场景文字"):
-            prompt_input(self.root, item, self.story, {"panels": []})
-        item["scene_context"]["image_id"] = self.sid + "-PROP-SOUP"
-        with self.assertRaisesRegex(ValueError, "环境图"):
+        # 旧计划可照常读取，但不再能授权新的文字替代调用。
+        with self.assertRaisesRegex(ValueError, "scene_context"):
             check()
+        self.inputs["items"][scene] = {"version": "v001"}
+        self.write("story/inputs.json", self.inputs)
+        items = story_inputs(self.root, self.story, ["PAGE"], self.story["reference_image_ids"])[1]
+        self.assertEqual(items["PAGE"]["scene_context"], item["scene_context"])
+
+    def test_board_reaches_draft_as_one_actual_upload(self):
+        import io
+        from PIL import Image
+        from Dot场景道具合板 import prepare, identity
+
+        def png(name):
+            raw = io.BytesIO()
+            Image.new("RGB", (16, 16), "blue" if "SCENE" in name else "green").save(raw, format="PNG")
+            self.write(name, raw.getvalue())
+            return identity(raw.getvalue())
+
+        self.png = png
+        self.write(".gitignore", b".cache/\n")
+        order = self.data["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"][0]
+        for n, key in enumerate(("STORY-SCENE-HALL", "STORY-PROP-TEA")):
+            old = self.reference_ids[n]
+            self.reference_ids[n] = key
+            self.images[key] = self.images.pop(old)
+            self.images[key]["image_id"] = key
+            self.inputs["items"][key] = self.inputs["items"].pop(old)
+        order["image_ids"] = list(self.images)
+        budget = json.loads((self.root / "story/budget.json").read_bytes())
+        budget["images"] = {k: dict(budget["images"]["PAGE"], budget_id=k) for k in self.images}
+        self.write("story/budget.json", budget)
+        refs = self.private_batch()
+        with patch("Dot场景道具合板.private_reference_batch", return_value=refs):
+            result, path = prepare(self.root, self.data, "PAGE")
+        page = self.inputs["items"]["PAGE"]
+        original = page["references"][0]
+        standalone = []
+        for n, name in enumerate(("friend", "outfit", "bag"), 2):
+            raw = b"\x89PNG\r\n\x1a\n" + name.encode()
+            self.write(name + ".png", raw)
+            standalone.append(dict(order=n, role=name, path=name + ".png", inheritance="不继承画框", **identity(raw)))
+        self.write("story/evidence.json", {"story_id": self.sid, "founded_refs": [original, *standalone]})
+        page["references"] = [original, *standalone, result["draft_reference"]]
+        with patch("Dot首稿预检.private_reference_batch", return_value=refs):
+            self.assertIn("prompt_line", self.run_check("PAGE")["items"][0]["blockers"][0])
+            body = ("你好。" + result["prompt_line"]).encode()
+            page["prompt_sha256"] = self.sha(body)
+            self.write("story/page.txt", body)
+            row = self.run_check("PAGE")["items"][0]
+            self.assertEqual(row["status"], "passed", row)
+            self.assertEqual(row["ordered_references"], page["references"])
+            self.assertEqual(self.root / row["ordered_references"][4]["path"], path)
+            page["references"][3] = dict(standalone[0], order=4)
+            self.assertIn("身份参考", self.run_check("PAGE")["items"][0]["blockers"][0])
 
     def test_batched_reference_prompt_and_page_review_blockers(self):
         report = self.run_check()

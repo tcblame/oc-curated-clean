@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 import re
 from subprocess import CalledProcessError
 
+from Dot场景道具合板 import board_ids, check_prompt, read_source, verify_board
 from Dot本轮待办 import ledger_reader, read_facts, repository_file, validated_workflow
 from 漫画提示词留档 import MANIFEST_PATH, prompt_digest, text_value, timestamp
 from 漫画清单存储 import read_bytes
@@ -121,12 +122,15 @@ def planned_references(iid, item, story, image, evidence, founded):
                     and text_value(ref.get("inheritance")) for ref in refs), "参考顺序、职责或不继承项未冻结")
     require(len(refs) <= 5, "Dot 内置 imagegen 一次最多接收 5 张参考，须先修订输入计划")
     dynamic = [ref["image_id"] for ref in refs if "image_id" in ref]
-    if "scene_context" in item:
-        scene = item["scene_context"]
-        require(image["kind"] == "comic" and len(refs) == 5 and isinstance(scene, dict)
-                and text_value(scene.get("image_id")) and scene["image_id"].startswith(story["story_id"] + "-SCENE-")
-                and text_value(scene.get("description")), "只有本篇环境图可改用已冻结的场景文字")
-        dynamic.append(scene["image_id"])
+    require("scene_context" not in item, "新稿须上传场景原件或场景道具合板，不能用 scene_context 文字替代")
+    boards = [r for r in refs if "input_board" in r]
+    if boards:
+        require(image["kind"] == "comic" and len(boards) == 1 and boards[0] is refs[-1],
+                "仅基础页末位可上传一张场景道具合板")
+        ids = board_ids(boards[0], image, story)
+        extra = boards[0]["input_board"].get("second_scene")
+        require(extra not in dynamic, "补充场景已单独上传")
+        dynamic.extend(key for key in ids if key != extra)
     require(id_scope_ok(iid, dynamic, story), "参考依赖重复、自指或超出本篇")
     if image["kind"] == "comic":
         prepared = image.get("initial_reference_preparation") or {}
@@ -134,7 +138,7 @@ def planned_references(iid, item, story, image, evidence, founded):
         require(prepared.get("evidence") == evidence and isinstance(required, list) and set(required) == set(dynamic),
                 "本页所需参考图位或参考准备依据与清单不一致")
         fields = ("path", "bytes", "sha256")
-        intended = {tuple(ref[key] for key in fields) for ref in refs if "image_id" not in ref}
+        intended = {tuple(ref[key] for key in fields) for ref in refs if "image_id" not in ref and "input_board" not in ref}
         expected_first = tuple(founded[0][key] for key in fields)
         require(refs and tuple(refs[0].get(key) for key in fields) == expected_first
                 and all(tuple(ref[key] for key in fields) in intended for ref in founded),
@@ -160,10 +164,9 @@ def prompt_input(root, item, story, page):
     digest = prompt_digest(raw)
     require(body.strip() and "\0" not in body and digest == item["prompt_sha256"], "拟发全文为空或摘要与冻结值不符")
     if page is not None:
-        if "scene_context" in item:
-            scene = item["scene_context"]
-            require(isinstance(scene, dict) and text_value(scene.get("description"))
-                    and scene["description"] in body, "拟发全文未包含本页冻结的场景文字")
+        for ref in item["references"]:
+            if "input_board" in ref:
+                check_prompt(ref, body)
         for panel in page["panels"]:
             required = [panel.get("caption"), *(entry["text"] for entry in panel.get("dialogue", [])),
                         *(entry["text"] if isinstance(entry, dict) else entry for entry in panel.get("signs", []))]
@@ -223,6 +226,8 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
     def source_facts(path):
         return [*read_facts(repository_file(root, path)), *local_facts]
 
+    read_asset = lru_cache(maxsize=None)(read_source)
+
     @lru_cache(maxsize=1)
     def private_inputs():
         archive = private_reference_batch(data, root, cycle)
@@ -253,9 +258,9 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
 
     @lru_cache(maxsize=None)
     def private_identity(path, size, modified):
-        raw = path.read_bytes()
+        raw, frozen = read_asset(path, size, modified)
         require(raw[:16] == b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" and len(raw) >= 24, "私档须为原始 PNG")
-        return (hashlib.sha256(raw).hexdigest(), hashlib.sha1(b"blob %d\0" % size + raw).hexdigest(),
+        return (frozen["sha256"], frozen["git_blob"],
                 (int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big")))
 
     @lru_cache(maxsize=None)
@@ -316,6 +321,15 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
                 raise ValueError("参考批尚未全审并以合格原件入库；按原参考轮补审和归档后重查")
             checked_refs = []
             for ref in refs:
+                if "input_board" in ref:
+                    private = private_inputs()
+                    if not private:
+                        for key in board_ids(ref, image, stories[sid]):
+                            frozen_dependency(root, images[key], ledger_for)
+                    verify_board(root, image, stories[sid], private or images, ref, repair=False,
+                                 private=bool(private), read=read_asset)
+                    checked_refs.append(ref)
+                    continue
                 dependency = ref.get("image_id")
                 require(not dependency or not any(key in ref for key in ("path", "sha256", "bytes")),
                         "正式参考图位不能被拟发输入另指定原件")
@@ -323,11 +337,11 @@ def preflight(data, root, plan, local_facts=(), image_ids=()):
                     asset = private_inputs().get(dependency, images[dependency])
                     require(asset.get("story_id") == sid and asset.get("kind") == "reference", "依赖不是本篇参考")
                     ref = {**ref, **frozen_dependency(root, asset, ledger_for)}
+                else:
+                    require(not ref["path"].startswith(".cache/"), "缓存文件只能作为已核验的合板或已登记的私档原件上传")
                 image_file(root, ref["path"], ref["bytes"], ref["sha256"], digest_for)
                 checked_refs.append(ref)
             require(len({ref["path"] for ref in checked_refs}) == len(checked_refs), "参考原件路径重复")
-            if "scene_context" in item:
-                result["scene_context"] = item["scene_context"]
             result.update(status="passed", attempt=1, image_version=version, input_plan=source, prompt_path=name,
                           prompt_sha256=digest, ordered_references=checked_refs, text_only=not checked_refs,
                           prompt_use="reference" if kind == "reference" else "draft")
