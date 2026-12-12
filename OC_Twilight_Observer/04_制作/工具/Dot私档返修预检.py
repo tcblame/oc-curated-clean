@@ -11,6 +11,7 @@ import subprocess
 from Dot本轮待办 import attempt_preflight_error, queue, read_facts, repository_file
 from Dot仓库执行器 import MANIFEST, run_checks, tree_entry, require
 from 漫画清单存储 import expand
+from 漫画提示词留档 import REPAIR_CANDIDATE_COUNT
 from 漫画生产清单 import ROOT, formal_reviews, private_reference_batch, work_order_read_stages
 
 ERRORS = (KeyError, TypeError, AttributeError, ValueError, OSError, subprocess.SubprocessError)
@@ -40,8 +41,19 @@ def approved_neighbors(plan, images, stages):
 
 def check_request(request, row, order, rid, images, private, verify, neighbors):
     iid = row["image_id"]
-    require(row["action"] == "prepare_batch_preflight" and row.get("repair_candidate_slot") is None,
-            "不属于本轮单次返修待办")
+    require(row["action"] == "prepare_batch_preflight", "不属于本轮返修待办")
+    slot = row.get("repair_candidate_slot")
+    require(request.get("repair_candidate_slot") == slot and
+            (slot is None or (type(request["repair_candidate_slot"]) is int and 1 <= slot <= REPAIR_CANDIDATE_COUNT)),
+            "本页拟稿与队列下一候选序号不符")
+    if slot is not None:
+        ledger = row["ledger"]
+        require(ledger.get("historical_limit_only") is True
+                or ledger["limit"] - ledger["used"] >= REPAIR_CANDIDATE_COUNT - len(row["prior_candidate_versions"]),
+                "剩余额度不足以完成本组候选")
+        require(request["prompt_sha256"] not in row["prior_candidate_prompts"]
+                and request["image_version"] not in [row["image_version"], *row["prior_candidate_versions"]],
+                "同组候选须使用不同提示词和新版本")
     require(tuple(request[k] for k in ("target_id", "budget_id", "work_order_id", "batch_round_id",
                                         "review_batch_id", "review_round", "review_evidence")) ==
             (iid, iid, order, rid, row["batch_id"], row["round"], row["review_evidence"]),
@@ -123,13 +135,20 @@ def preflight(root, folder, order, rid, local=()):
             ledger = row["ledger"]["source"]
             committed(ledger)
             committed(images[iid]["native_budget_source"])
-            files = list(folder.glob(iid + "_v*_待正式预检.json"))
-            require(len(files) == 1, "缺少本页唯一的已提交拟发请求")
-            path = files[0].relative_to(root).as_posix()
-            request = json.loads(committed(path))
+            # 允许整组先行拟稿。只验队列当前槽，旧槽的回执不能授权下一次调用。
+            requests = []
+            for file in sorted(folder.glob(iid + "_v*_待正式预检.json")):
+                path = file.relative_to(root).as_posix()
+                candidate = json.loads(committed(path))
+                if candidate.get("repair_candidate_slot") == row.get("repair_candidate_slot"):
+                    requests.append((path, candidate))
+            require(len(requests) == 1, "缺少本页当前槽唯一的已提交拟发请求")
+            (path, request), = requests
             check_request(request, row, order, rid, images, private, verify, neighbors)
             committed(request["prompt_path"])
             run_checks(root, tip, tip, [{"gate":"prompt-plan","image":iid,"request":path}], page["checks"], True)
+            if row.get("repair_candidate_slot") is not None:
+                page["repair_candidate_slot"] = row["repair_candidate_slot"]
             page.update(status="passed", request=path, request_blob=blob(committed(path)),
                         ledger_path=ledger, ledger_blob=blob(committed(ledger)), input_version=row["image_version"],
                         input_sha256=row["image_sha256"], image_version=request["image_version"],

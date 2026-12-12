@@ -81,6 +81,29 @@ class PrivateRepairPreflightTests(unittest.TestCase):
                 self.assertEqual(report["status"], "passed", report)
                 self.assertEqual(report["pages"][0]["request"], request_name)
 
+                rows[0].update(repair_candidate_slot=1, prior_candidate_versions=[], prior_candidate_prompts=[])
+                rows[0]["ledger"].update(used=0, limit=3)
+                denied = preflight.preflight(root, root, "W1", "R2")
+                self.assertEqual(denied["status"], "failed")
+                names = []
+                for slot in (1, 2, 3):
+                    name = f"P01_v00{slot+1}_待正式预检.json"
+                    names.append(name)
+                    write(name, json.dumps(dict(request, attempt=slot, image_version=f"v00{slot+1}",
+                                                prompt_sha256=str(slot)*64, repair_candidate_slot=slot)).encode())
+                subprocess.run(["git", "add", "--", *names], cwd=root, check=True)
+                subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                                "commit", "-qm", "candidate fixtures"], cwd=root, check=True)
+                for slot in (1, 2, 3):
+                    rows[0]["repair_candidate_slot"] = slot
+                    report = preflight.preflight(root, root, "W1", "R2")
+                    self.assertEqual(report["status"], "passed", report)
+                    page, = report["pages"]
+                    self.assertEqual((page["request"], page["repair_candidate_slot"]), (names[slot-1], slot))
+                    rows[0]["prior_candidate_prompts"].append(page["prompt_sha256"])
+                    rows[0]["prior_candidate_versions"].append(page["image_version"])
+                    rows[0]["ledger"]["used"] += 1
+
                 name = next(iter(parts))
                 write(name, parts[name] + b"\n")
                 with self.assertRaisesRegex(ValueError, "内容与生产提交不符"):

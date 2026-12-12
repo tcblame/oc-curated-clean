@@ -36,6 +36,31 @@ class PrivateRepairTests(unittest.TestCase):
         neighbors = approved_neighbors({"pages": [self.neighbor]}, self.images, {})
         check_request(self.req, self.row, "order", self.rid, self.images, {}, check_file, neighbors)
 
+    def test_candidate_only_checks_the_next_slot_on_the_frozen_original(self):
+        self.row.update(repair_candidate_slot=2, prior_candidate_versions=["v002"], prior_candidate_prompts=["c"*64])
+        self.row["ledger"].update(used=2, limit=4)
+        self.req.update(attempt=3, repair_candidate_slot=2, image_version="v003", prompt_sha256="d"*64)
+        self.check()
+        for change in ({"repair_candidate_slot": 1}, {"repair_candidate_slot": 3}, {"repair_candidate_slot": None},
+                       {"image_version": "v001"}, {"image_version": "v002"}, {"prompt_sha256": "c"*64}, {"attempt": 4}):
+            with self.subTest(change=change):
+                prior = self.req.copy()
+                self.req.update(change)
+                with self.assertRaises(ValueError):
+                    self.check()
+                self.req = prior
+        for change in ({"inflight": [3]}, {"limit": 3}):
+            with self.subTest(change=change):
+                old = self.row["ledger"].copy()
+                self.row["ledger"].update(change)
+                with self.assertRaises(ValueError):
+                    self.check()
+                self.row["ledger"] = old
+        self.row.update(repair_candidate_slot=1, prior_candidate_versions=[], prior_candidate_prompts=[])
+        self.req.update(repair_candidate_slot=True)
+        with self.assertRaisesRegex(ValueError, "序号"):
+            self.check()
+
     def test_previous_final_read_must_match_current_frozen_slot_and_terminal(self):
         self.rid = self.req["batch_round_id"] = "R2"
         self.neighbor.update(round=2, action="verify_disposition")
