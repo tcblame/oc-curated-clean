@@ -11,7 +11,8 @@ from 漫画提示词留档 import (MANIFEST_PATH, REPAIR_CANDIDATE_COUNT, effect
                       repair_candidate_group, repo_path, rows_from, signature, timestamp)
 from 漫画清单存储 import read_bytes
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
-                      pending_base_publications, published_versions, thresholds_are_advisory, work_order_read_stages)
+                      pending_base_publications, published_versions, reader_recheck_status,
+                      thresholds_are_advisory, work_order_read_stages)
 
 
 def repository_file(root, name):
@@ -755,6 +756,66 @@ def independent_initial_stories(stories, active_cycle, root, owned, blocked, ima
     return pending
 
 
+def reader_recheck_page(page, image, ledger, work_order, text_blocked):
+    """整读处置是读稿和对账入口，不派发第二份生成请求。"""
+    version, digest = image.get("version"), (image.get("identity") or {}).get("sha256")
+    row = {**page, "work_order": work_order, "budget_id": image.get("budget_id"),
+           "current_version": version, "current_sha256": digest, "current_path": image.get("path"),
+           "ledger": ledger}
+    candidate = image.get("work_order_candidate") or {}
+    handoff = image.get("latest_candidate_handoff") or {}
+    last = ledger.get("latest_terminal") or {}
+    outputs = (("work_order_candidate", candidate.get("version"), candidate.get("sha256")),
+               ("latest_candidate_handoff", handoff.get("image_version"), handoff.get("image_sha256")),
+               ("latest_terminal", last.get("image_version") if last.get("state") == "completed" else None,
+                last.get("sha256")))
+    for key, other, sha in outputs:
+        if not other or (other == version and (not sha or sha == digest)):
+            continue
+        if (re.fullmatch("v[0-9]{1,9}", str(other)) and re.fullmatch("v[0-9]{1,9}", str(version))
+                and int(other[1:]) < int(version[1:])):
+            continue
+        row.setdefault("candidate_versions", {})[key] = {"version": other, "sha256": sha}
+    wait = ledger_wait(ledger)
+    if wait:
+        row.update(next_action=wait["action"], resume_when=wait["resume_when"])
+    elif row.get("candidate_versions"):
+        row.update(next_action="reconcile_actual_call", resume_when="先核原图位新版原件、终态及审修回执，不重发")
+    elif text_blocked:
+        row.update(next_action="await_story_revision", resume_when="先确认本篇现行正文和修订时间，再逐页复读")
+    elif page["action"] == "repair" and digest == page["sha256"] and version == page["version"]:
+        row.update(next_action="prepare_reader_repair", resume_when="复读正文、前后页和当版，按原图位工单、预算及整批门禁返修")
+    elif page["action"] == "repair" and (digest == page["sha256"] or version == page["version"]):
+        row.update(next_action="reconcile_actual_call", resume_when="版本与像素未同步更新，核对原件及真实调用记录")
+    else:
+        row.update(next_action="independent_reader_review", resume_when="按现行正文与前后页核实当版，独立复读通过后登记处置凭据")
+    return row
+
+
+def attach_reader_rechecks(data, progress, images, orders, ledger_for):
+    if not data.get("reader_recheck"):
+        return
+    owners = {iid: oid for oid, order in orders.items() for iid in order["image_ids"]}
+    stories = {s["story_id"]: s for s in data["stories"]}
+    for row in progress:
+        story = stories[row["story_id"]]
+        status = reader_recheck_status(data, story, images)
+        if not status:
+            continue
+        row["reader_recheck"] = status
+        status["read_order"] = story["base_image_ids"]
+        pages = []
+        for page in status["pages"]:
+            iid = page["image_id"]
+            pages.append(reader_recheck_page(page, images[iid], ledger_for(iid)[0], owners.get(iid),
+                                             status["text_blocked"]))
+        status["pages"] = pages
+        if status["blockers"]:
+            row.pop("next_gate", None)
+            row.setdefault("recorded_next_action", row["next_action"])
+            row["next_action"] = "先处理整读复核中的正文和逐页待办，保留原审修记录"
+
+
 def all_queues(data, root, local_facts=()):
     workflow, orders = validated_workflow(data)
     images = {image["image_id"]: image for image in data["images"]}
@@ -809,6 +870,7 @@ def all_queues(data, root, local_facts=()):
             for row in story["pending_pages"]:
                 if row["action"] == "prepare_initial_references":
                     row.update(action="await_initial_batch", resume_when="按本工单参考批和正页批顺序接续")
+    attach_reader_rechecks(data, [*stories, *independent], images, orders, ledger_for)
     return {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"],
             "scopes": scopes, "active_stories": stories, "independent_initial_stories": independent,
             "dispatch_plan": dispatch_plan(scopes)}

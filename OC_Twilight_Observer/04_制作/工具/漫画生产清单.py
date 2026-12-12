@@ -91,6 +91,42 @@ def reassessment_declaration_errors(record) -> list[str]:
     return errors
 
 
+def reader_recheck_errors(data):
+    if "reader_recheck" not in data:
+        return []
+    task = data["reader_recheck"]
+    if (not isinstance(task, dict) or not repo_path(task.get("evidence"))
+            or not review_time(task.get("opened_at")) or not isinstance(task.get("stories"), list)):
+        return ["整读复核须登记来源、带时区的发单时间和逐篇清单"]
+    stories = {s["story_id"]: s for s in data["stories"]}
+    images = {i["image_id"]: i for i in data["images"]}
+    seen, errors = set(), []
+    for entry in task["stories"]:
+        sid = entry.get("story_id") if isinstance(entry, dict) else None
+        if not text_value(sid) or sid in seen or sid not in stories:
+            errors.append("整读复核故事不存在或重复")
+            continue
+        seen.add(sid)
+        if (not repo_path(entry.get("source_story")) or not isinstance(entry.get("pages"), list)
+                or entry.get("text_status") not in ("revision_required", "retained", "revised")):
+            errors.append(f"{sid}: 整读复核缺正文、修订状态或逐页处置")
+            continue
+        page_ids = set()
+        for page in entry["pages"]:
+            iid = page.get("image_id") if isinstance(page, dict) else None
+            if (not text_value(iid) or iid in page_ids or iid not in stories[sid].get("base_image_ids", [])
+                    or images.get(iid, {}).get("story_id") != sid):
+                errors.append(f"{sid}: 整读复核图位重复或不属于本篇基础页")
+                continue
+            page_ids.add(iid)
+            if (page.get("action") not in ("repair", "verify", "keep", "text")
+                    or not text_value(page.get("version")) or not isinstance(page.get("sha256"), str)
+                    or not re.fullmatch("[0-9a-f]{64}", page["sha256"])
+                    or (page["action"] != "keep" and not text_value(page.get("note")))):
+                errors.append(f"{iid}: 整读复核须绑定原版、原图身份、处置方式和原因")
+    return errors
+
+
 def check_manifest(data: dict) -> list[str]:
     errors = []
     if data.get("schema_version") != 1:
@@ -111,6 +147,7 @@ def check_manifest(data: dict) -> list[str]:
         if (not isinstance(rounds, list) or any(not isinstance(w, dict) for w in rounds)
                 or not workflow.get("cycle_id") or workflow["cycle_id"] != data.get("daily_production_policy", {}).get("active_cycle_id")):
             errors.append("活动批缺少对应的整批轮次登记")
+    errors.extend(reader_recheck_errors(data))
     stories = {s["story_id"] for s in data["stories"]}
     images = {i["image_id"] for i in data["images"]}
     for image in data["images"]:
@@ -2268,6 +2305,53 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
     return errors, result
 
 
+def reader_recheck_status(data, story, images):
+    """已入库页也可能有整读问题。保留原审修和发布记录，另核本次处置。"""
+    task = data.get("reader_recheck", {})
+    entry = next((s for s in task.get("stories", []) if s["story_id"] == story["story_id"]), None)
+    if not entry:
+        return {}
+    source, status = entry["source_story"], entry["text_status"]
+    cutoff = review_time(task["opened_at"])
+    blockers = []
+    if source != story.get("source_story"):
+        blockers.append("整读复核正文与当前故事不一致")
+    if status == "revision_required" or (status != "revised" and any(p["action"] == "text" for p in entry["pages"])):
+        blockers.append("整读复核待修订正文")
+    if status == "revised":
+        revised = review_time(entry.get("revised_at"))
+        if not revised or revised <= cutoff:
+            blockers.append("整读复核须登记发单后正文修订时间")
+        else:
+            cutoff = revised
+    result = {"evidence": task["evidence"], "opened_at": task["opened_at"], "source_story": source,
+              "text_status": status, "revised_at": entry.get("revised_at"), "text_blocked": bool(blockers),
+              "pages": [], "blockers": blockers}
+    for page in entry["pages"]:
+        if page["action"] == "keep":
+            continue
+        iid = page["image_id"]
+        image = images[iid]
+        version, digest = image.get("version"), (image.get("identity") or {}).get("sha256")
+        read = image.get("main_review") or {}
+        opened, reviewed = review_time(read.get("opened_at")), review_time(read.get("reviewed_at"))
+        resolution = page.get("resolution")
+        if result["text_blocked"]:
+            reason = "须先确认正文，再按现行正文复读"
+        elif page["action"] == "repair" and (version == page["version"] or digest == page["sha256"]):
+            reason = "须在原图位返修，换版号或沿用原图不能放行"
+        elif (not isinstance(resolution, dict)
+                or (resolution.get("version"), resolution.get("sha256"), resolution.get("source_story"),
+                    resolution.get("evidence")) != (version, digest, source, read.get("evidence"))
+                or not opened or not reviewed or not cutoff < opened <= reviewed or main_review_errors(image)):
+            reason = "须绑定本次整读后针对当版图文的独立复核通过凭据"
+        else:
+            continue
+        result["pages"].append({**page, "reason": reason})
+        blockers.append(f"{iid}: 整读复核未结，{reason}")
+    return result
+
+
 def story_gate(data: dict, story_id: str, root: Path, *, final: bool = False) -> list[str]:
     stories = {s["story_id"]: s for s in data["stories"]}
     if story_id not in stories:
@@ -2275,7 +2359,9 @@ def story_gate(data: dict, story_id: str, root: Path, *, final: bool = False) ->
     story = stories[story_id]
     images = {i["image_id"]: i for i in data["images"]}
     ids = story.get("final_4k_image_ids" if final else "base_image_ids", [])
-    errors = []
+    errors = reader_recheck_status(data, story, images).get("blockers", [])
+    if errors:
+        return errors
     if len(ids) != story.get("page_count") or len(ids) != len(set(ids)):
         return ["整篇最新页图未齐或页号重复"]
     if final:
@@ -2469,6 +2555,32 @@ def staged_work_order_errors(old, data, order, paths, working_originals):
     return errors
 
 
+def staged_reader_recheck_errors(before, after):
+    """防止后来回写旧快照时整读问题消失，允许另补正文修订和逐页回执。"""
+    if any(before[key] != after.get(key) for key in ("opened_at", "evidence")):
+        return ["已登记的整读复核来源或时间不可移除或重置"]
+    stories = {s["story_id"]: s for s in after["stories"]}
+    errors = []
+    for original in before["stories"]:
+        sid = original["story_id"]
+        current = stories.get(sid, {})
+        if original["text_status"] != "retained" and current.get("text_status") == "retained":
+            errors.append(f"{sid}: 正文修订不可改回沿用旧稿")
+        if original.get("revised_at") and current.get("text_status") == "revised":
+            revised = review_time(current.get("revised_at"))
+            previous = review_time(original["revised_at"])
+            if not revised or (previous and revised < previous):
+                errors.append(f"{sid}: 整读复核的正文修订时间不可回退")
+        pages = {p["image_id"]: p for p in current.get("pages", [])}
+        for page in original["pages"]:
+            iid = page["image_id"]
+            if any(pages.get(iid, {}).get(key) != page.get(key) for key in ("version", "sha256", "action", "note")):
+                errors.append(f"{iid}: 不可移除或改写整读复核原页及处置，请补充 resolution")
+        if not current:
+            errors.append(f"{sid}: 整读复核记录不可移除")
+    return errors
+
+
 def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> list[str]:
     changes = subprocess.check_output(["git", "diff", "--cached", "--no-renames", "--name-status", "-z"], cwd=root)
     fields = changes.split(b"\0")
@@ -2512,6 +2624,8 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
                     errors.append("暂存清单丢失或更换了已固定的逐次归档切换凭据")
     if work_order in orders:
         errors.extend(staged_work_order_errors(old, data, orders[work_order], set(changed), originals))
+    if old.get("reader_recheck"):
+        errors.extend(staged_reader_recheck_errors(old["reader_recheck"], data.get("reader_recheck", {})))
     old_workflow = old.get("schedule", {}).get("dot", {}).get("batch_workflow", {})
     if old_workflow.get("cycle_id") != workflow.get("cycle_id"):
         old_workflow = {}
@@ -2776,6 +2890,11 @@ def main(argv=None) -> int:
                 if args.gate == "prompt-plan":
                     errors.extend(reader_impact_rereview_gate(ROOT, data, args.image, request))
                     image = next((i for i in data["images"] if i["image_id"] == args.image), {})
+                    if image.get("kind") == "4k" and data.get("reader_recheck"):
+                        story = next((s for s in data["stories"] if s["story_id"] == image.get("story_id")), None)
+                        if story:
+                            images = {i["image_id"]: i for i in data["images"]}
+                            errors.extend(reader_recheck_status(data, story, images).get("blockers", []))
                     errors.extend(base_expression_prompt_errors(ROOT, image, request))
                     order_id = (image.get("review_batch") or {}).get("work_order_id")
                     if order_id:
