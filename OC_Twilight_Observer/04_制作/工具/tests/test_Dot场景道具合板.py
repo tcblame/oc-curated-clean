@@ -127,6 +127,18 @@ class BoardTests(unittest.TestCase):
         self.assertEqual(result["draft_reference"]["sha256"], expected["draft_reference"]["sha256"])
         for record in result["draft_reference"]["input_board"]["sources"]:
             self.assertEqual(record["git_blob"], self.git("rev-parse", "HEAD:" + record["path"]).decode().strip())
+        with self.assertRaisesRegex(ValueError, "不能覆盖"):
+            board.prepare(self.root, self.data, "S-P01", scene=self.scene, prop=self.prop)
+        old = deepcopy(self.data)
+        old["stories"][0].pop("reference_image_ids")
+        old["stories"][0]["reference_preparation_queue"] = [{"asset_id": self.scene}]
+        old["images"][0].pop("initial_reference_preparation")
+        old_result, old_path = board.prepare(self.root, old, "S-P01", slot=4, scene=self.scene, prop=self.prop)
+        self.assertEqual((old_result, old_path), (result, Path(path)))
+        for scene, prop in [(None, None), (self.scene, self.scene), (self.scene, "Z-PROP-KEYS"),
+                            ("S-SCENE-ABSENT", self.prop)]:
+            with self.assertRaises(ValueError):
+                board.prepare(self.root, old, "S-P01", scene=scene, prop=prop)
         self.assets[self.scene]["release_eligible"] = False
         with self.assertRaisesRegex(ValueError, "审齐"):
             board.prepare(self.root, self.data, "S-P01")

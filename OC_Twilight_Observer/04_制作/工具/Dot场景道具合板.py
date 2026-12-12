@@ -155,12 +155,26 @@ def verify_board(root, page, story, assets, ref, *, repair, private=True, read=r
     check_cache(root, expected, raw)
 
 
-def prepare(root, data, iid, second=None, slot=5):
+def prepare(root, data, iid, second=None, slot=5, *, scene=None, prop=None):
     images = {r["image_id"]: r for r in data["images"]}
     page = images[iid]
     story, = [s for s in data["stories"] if s["story_id"] == page["story_id"]]
+    legacy = "initial_reference_preparation" not in page
+    if legacy:
+        # 旧页只有篇级资产队列。显式选当页场景和道具，仍以实际同篇入库图位为准。
+        sid = story["story_id"]
+        require(not story.get("reference_image_ids") and story.get("reference_preparation_queue")
+                and scene and prop and scene.startswith(sid + "-SCENE-") and prop.startswith(sid + "-PROP-"),
+                "旧页须按分镜显式提供同篇已入库的 --scene 和 --prop")
+        keys = [scene, prop] + ([second] if second else [])
+        require(all(k in images and images[k]["story_id"] == sid and images[k]["kind"] == "reference"
+                    for k in keys), "旧页参考必须是本篇真实图位")
+        page = dict(page, initial_reference_preparation={"required_image_ids": [scene, prop]})
+        story = dict(story, reference_image_ids=keys)
+    else:
+        require(scene is None and prop is None, "不能覆盖新页已登记的场景与物件")
     ids = page_ids(page, story, second)
-    archive = private_reference_batch(data, root, story["cycle_id"])
+    archive = {} if legacy else private_reference_batch(data, root, story["cycle_id"])
     refs = archive or {key: images[key] for key in story["reference_image_ids"]}
     if not archive:
         _, published = published_versions(refs, root)
@@ -176,12 +190,14 @@ def prepare(root, data, iid, second=None, slot=5):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True, help="生产清单中的基础页图位")
+    parser.add_argument("--scene", help="仅旧页使用，明确当页的场景图位")
+    parser.add_argument("--prop", help="仅旧页使用，明确当页的道具图位")
     parser.add_argument("--second-scene", help="另需的同篇第二场景图位，已在本页登记两个场景时不用传")
     parser.add_argument("--slot", type=int, choices=(3, 4, 5), default=5, help="实际上传序号，默认 5")
     args = parser.parse_args()
     try:
         data = json.loads(read_bytes(ROOT / MANIFEST_PATH))
-        result, path = prepare(ROOT, data, args.image, args.second_scene, args.slot)
+        result, path = prepare(ROOT, data, args.image, args.second_scene, args.slot, scene=args.scene, prop=args.prop)
     except (OSError, KeyError, ValueError, TypeError, AttributeError, ImportError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False))
