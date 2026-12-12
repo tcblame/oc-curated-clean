@@ -1,0 +1,91 @@
+{
+  "policy_version": "reader-impact-v1",
+  "scope_basis": "主控转述用户确认 97f3c303",
+  "review_scope": "P01→P03 全图正常连读中的 P02 G5 换座嫌疑；非正式范围诊断",
+  "formal_confirmation": false,
+  "formal_pass_credit": 0,
+  "no_backfill": true,
+  "reader": "/root/r04_vase_seat_diagnose",
+  "context_mode": "fresh_subagent",
+  "history_inherited": true,
+  "memory_attached": true,
+  "kb_used": false,
+  "prior_verdict_used_as_evidence": false,
+  "evidence": [
+    {
+      "image_id": "DS20261211-03-P01",
+      "version": "v003",
+      "identity": {
+        "bytes": 2360532,
+        "sha256": "425a75547f8fc01e3a163ab1659fadf05a81e7abee3d3b8c482b1f004ee83f74",
+        "git_blob": "ec3cc1984c495371859dffac71709072ed6f73a0"
+      },
+      "opened_at": "2026-12-12T08:14:11.310868905Z",
+      "returned_at": "2026-12-12T08:14:12.635323581Z",
+      "decided_at": "2026-12-12T08:14:16.087503221Z",
+      "opened_image": true,
+      "image_identity_verified": true,
+      "observation": "P01 G1–G4：星饰马尾未央与短发朋友候车；朋友抱装有歪口花瓶的纸袋，未央指袖口的泥，最后只托袋底，朋友仍握袋，公交驶来。"
+    },
+    {
+      "image_id": "DS20261211-03-P02",
+      "version": "v004",
+      "identity": {
+        "bytes": 2397777,
+        "sha256": "f4449dbe034bc26e0906ff08ab02ab83bd064c6c4b36391df396823a38ca77c0",
+        "git_blob": "78fab2044f88b90881e9cc6492d5b7e74c7670b5"
+      },
+      "opened_at": "2026-12-12T08:14:16.327295523Z",
+      "returned_at": "2026-12-12T08:14:17.185537133Z",
+      "decided_at": "2026-12-12T08:14:20.854746078Z",
+      "opened_image": true,
+      "image_identity_verified": true,
+      "observation": "P02 G1–G4：上车，空双座；G2 可借右窗、左侧过道扶杆确认短发朋友靠窗，未央外侧；G3 未央因浅衣容易沾泥索袋，G4 两人一问一答，接走的纸袋在未央膝前。G5 只留未央奶黄袖、膝、同一纸袋与歪口瓶、粉蓝包，窗框与她显得贴近。"
+    },
+    {
+      "image_id": "DS20261211-03-P03",
+      "version": "v004",
+      "identity": {
+        "bytes": 2443820,
+        "sha256": "625615178e4c3849909c3ae722cfa9987168fc9d9586aa0cb2d709a45a8839f6",
+        "git_blob": "ec9dc1836056ee80c061ed1e588c753cc17952be"
+      },
+      "opened_at": "2026-12-12T08:14:21.086681219Z",
+      "returned_at": "2026-12-12T08:14:21.872916533Z",
+      "decided_at": "2026-12-12T08:14:26.137878746Z",
+      "opened_image": true,
+      "image_identity_verified": true,
+      "observation": "P03 G1–G6：G1 仍是短发朋友靠窗、未央外侧，朋友碰未央肩，窗外是弯道。未央面前仍是同一纸袋、歪口瓶与横包。朋友说歪瓶会找地方赖着，未央误解后听到“我说它”，笑答到站归还。随后先挎回自己的包，末格再递纸袋回朋友。"
+    }
+  ],
+  "challenge_checks": [
+    {
+      "question": "G5 能判断未央坐哪儿或坐谁旁边吗？",
+      "location": "P02 G5 底部横格",
+      "observation": "奶黄袖和粉蓝包可辨未央，右窗框紧邻她的粉蓝包和蓝色椅背，单格确实有未央靠窗的几何印象。短发朋友、过道及完整双座都裁掉，无法单靠此格确认两人座次、未央坐谁旁边或是否换座。",
+      "result": "uncertain",
+      "severity": "advisory",
+      "user_required": false,
+      "reader_impact": "留意空间的读者可能有一瞬间的方位疑问，但可认出纸袋在未央膝上。"
+    },
+    {
+      "question": "普通连读会误解为真实换座吗？",
+      "location": "P02 G2/G4→G5→P03 G1/G4",
+      "observation": "前后可定位的双人画面都明确短发朋友靠窗、未央在她外侧。中间只有膝前道具特写，纸袋随未央接手而来；没有起身、换位、矛盾对白或新座次镜头。",
+      "result": "pass",
+      "severity": "advisory",
+      "user_required": false,
+      "reader_impact": "普通连读自然读成膝前道具特写，而非剧情换座。画面本身不足证明裁切的空间完全无误，宜留备注，不因此返修。"
+    },
+    {
+      "question": "转弯后歪瓶被稳住的因果可读吗？",
+      "location": "P02 G5→P03 G1/G3",
+      "observation": "P02 歪瓶的纸袋与横包紧贴；P03 弯道在窗外，未央扶着同一纸袋，纸袋仍贴横包，朋友说会找地方赖着。只画稳住的瞬间；纸袋遮着瓶身下半，没明确画出直接接触点或滑动轨迹。",
+      "result": "pass",
+      "severity": "advisory",
+      "user_required": false,
+      "reader_impact": "可读懂车转弯、歪瓶仍稳在未央膝前，并引出玩笑；未发现新增核心阻断。"
+    }
+  ],
+  "conclusion": "G5 单格有靠窗假象，但前后连读仍清楚是短发朋友靠窗，未央在她外侧。仅记局部空间备注，不建议以换座开返修，不计正式确认票，不回填。"
+}
