@@ -1,0 +1,84 @@
+{
+  "context_id": "/root/r02_keys_formal",
+  "opened_at": "2026-12-12T07:38:06.065930608Z",
+  "reviewed_at": "2026-12-12T07:38:50.055007+00:00",
+  "tool_returned_at": "2026-12-12T07:38:06.890139609Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1：未央与朋友探向柜台，灰围裙店主在里面举原金钥匙和紫牌、空手指向齿槽。由未央「那是锁芯涩？我前两天还拿铅笔芯蹭过。」到店主「蹭铅笔芯得看地方。你这槽里粘了东西。」延续前页灯下验钥匙。",
+    "G2：手部近景，一手扶环，另一手用小铜刷清理钥匙槽；带白纤维的透明薄片在刷头左侧，无文字；钥匙直，紫牌还挂在圈上。",
+    "G3：店主从左举残胶与钥匙供两人看。左「看见没？插不到底，当然拧着费劲。」到短发朋友探身反问「就这？」，再下方店主应「就这。」未央在旁看。",
+    "G4：店主从柜内递回金钥匙和紫牌，柜外未央伸手，有回动线；展示锁在下方，未插钥匙。先店主「回去先试自己的门。别在店里拿样品锁试，那锁跟家门不是一回事。」后未央「差点。」",
+    "G5：短发朋友左侧打趣「你判断了半天，结果是钥匙兜里揣了张纸。」未央右侧手捻透明纸状小片，放在台边铁桶口正上方、下方画落点动线，答「我以为门跟我闹脾气。」此页尚未对朋友道歉，下一页能接。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "能否看出问题是槽内残胶，不是钥匙弯折或锁坏？",
+      "location": "G1–G3",
+      "observation": "台灯提示位置，铜刷旁单独出现薄片；再见薄片和仍直的钥匙并列。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "修理原因与动作有可读因果。"
+    },
+    {
+      "question": "「就这？」和「就这。」会不会交换顺序或归属？",
+      "location": "G3",
+      "observation": "大泡在左，两个短泡上问下答；上泡朝短发朋友，下泡向店主一侧，问号和句号也明确。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "不需要按泡尾像素判定即可正常读成来回问答。"
+    },
+    {
+      "question": "柜台样品锁是否被误试？",
+      "location": "G4",
+      "observation": "钥匙一直高于独立展示锁，未见插入；返还、未央回答和动线共同说明只是差点。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "不会让读者误判已经在店里或家门上试开。"
+    }
+  ],
+  "outcome": "pass",
+  "round": 3,
+  "batch_id": "WEIYANG-20261211:DS20261211-01-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R02",
+  "image_id": "DS20261211-01-P02",
+  "image_version": "v002",
+  "image_sha256": "47c216aa156eaeb2be3abe04b09bfb27b6408a93aa0b34552e950c190165524d",
+  "image_git_blob": "57b9cb2a72fe86f6d0f7eeca2b86476a51ccfbf6",
+  "image_bytes": 2455437,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r02_keys_formal; fork_turns=none; original SHA-256 8c124a0d7fc709e67ed8eb2817b79f7a26c76578d95f9762af807be0dab397d1",
+  "review_scope": "full_image",
+  "reviewer": "/root/r02_keys_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-01-P02_v002_batch_rereview.json",
+  "source_report_sha256": "8c124a0d7fc709e67ed8eb2817b79f7a26c76578d95f9762af807be0dab397d1",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-01-P02",
+      "version": "v002",
+      "sha256": "47c216aa156eaeb2be3abe04b09bfb27b6408a93aa0b34552e950c190165524d",
+      "git_blob": "57b9cb2a72fe86f6d0f7eeca2b86476a51ccfbf6",
+      "bytes": 2455437
+    },
+    "target_opens": 1
+  },
+  "issues": [],
+  "issue_ids": []
+}

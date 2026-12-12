@@ -1,0 +1,164 @@
+{
+  "context_id": "/root/r02_vase_formal",
+  "opened_at": "2026-12-12T07:38:23.081Z",
+  "reviewed_at": "2026-12-12T07:39:09.651Z",
+  "tool_returned_at": "2026-12-12T07:38:23.590Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1：短发朋友在门外从自身棕色包袋位提出一枝小黄桂花，未持钥匙；卷口纸袋在两人身前放低。未央粉盖深蓝包从画面左肩线落至左边（两人基本正面，实际为未央右肩右腰）。",
+    "G2：朋友一手已握桂枝，另一手持钥匙开门，她说「本来想拿矿泉水瓶凑合的。」",
+    "G3：玄关朋友一手稳瓶一手插桂枝，花枝顺斜口向右探；同一卷口袋空置在一旁。",
+    "G4：朋友退看，歪花瓶在鞋柜后缘邻墙，花枝与影子延至墙面。两泡均由门边未央说，顺读「你看，」「不占座，占着墙。」未见明确手挪一拍，位置结果可读。",
+    "G5：门还开着，短发朋友一手把钥匙串放柜上，另一手朝未央摊开邀请，笑说「进来吧，它站稳了。」瓶仍稳靠墙边。未央背面清楚看见其右肩带，粉盖包在右后侧。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "桂花和钥匙动作能否分开，且桂花从正确的包来？",
+      "location": "G1→G2",
+      "observation": "先从朋友自己的单色棕包拿枝；再手持已取出的花枝，另一手用钥匙开门。棕包与未央粉盖深蓝包可区分。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "桂花来源和进屋次序能直接读清。"
+    },
+    {
+      "question": "未央包固定在左肩左腰吗？",
+      "location": "G1/G5",
+      "observation": "G1正面朝向下出现在画面左侧，G5背面肩带在画面右侧；两角度均指向本人右侧。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "违反左肩左腰固定设定。"
+    },
+    {
+      "question": "回扣『占着墙』是否由同一瓶完成？",
+      "location": "G3–G5",
+      "observation": "卷口袋旁取出的同一斜口瓶插枝，后两格在柜后墙边停稳；未明确画出瓶身接触墙的物理点。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "花瓶位置和对白回扣成立；若严格验物理接触还不能确认。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 3,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P04:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R02",
+  "image_id": "DS20261211-03-P04",
+  "image_version": "v003",
+  "image_sha256": "642aa44ff68c69e4fea9ad3c95307cf4f4a033d4ef0822efce9b4298c018f113",
+  "image_git_blob": "0a4e41c2b5ea317b9c91c5f69a74351f4eab6e35",
+  "image_bytes": 2150000,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r02_vase_formal; fork_turns=none; original SHA-256 444dd280f62634c89b31d577a7b4e953a686e06e2aab7d5c14b84c8ee8e45357",
+  "review_scope": "full_image",
+  "reviewer": "/root/r02_vase_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_batch_rereview.json",
+  "source_report_sha256": "444dd280f62634c89b31d577a7b4e953a686e06e2aab7d5c14b84c8ee8e45357",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P04",
+      "version": "v003",
+      "bytes": 2150000,
+      "sha256": "642aa44ff68c69e4fea9ad3c95307cf4f4a033d4ef0822efce9b4298c018f113",
+      "git_blob": "0a4e41c2b5ea317b9c91c5f69a74351f4eab6e35"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "identity_outfit",
+      "location": "G1/G5",
+      "observation": "版型仍是粉盖深蓝边包，但未央包带跨右肩、包落右侧。",
+      "severity": "blocking",
+      "reader_impact": "固定左肩单带、左腰不满足。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:formal-01",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_batch_rereview.json",
+      "prompt_problem_key": "identity_outfit"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G4",
+      "observation": "看见瓶已摆在柜后邻墙，没有清楚画到移动或贴墙接触点。",
+      "severity": "advisory",
+      "reader_impact": "不影响读懂花枝探墙边和终场回扣。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:formal-02",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "category": "identity_outfit",
+      "location": "G1/G5",
+      "observation": "版型仍是粉盖深蓝边包，但未央包带跨右肩、包落右侧。",
+      "severity": "blocking",
+      "reader_impact": "固定左肩单带、左腰不满足。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:FOLLOW-01",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_batch_rereview.json",
+      "prompt_problem_key": "identity_outfit",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:R02-I01"
+    },
+    {
+      "category": "identity_outfit",
+      "location": "G1/G5",
+      "observation": "版型仍是粉盖深蓝边包，但未央包带跨右肩、包落右侧。",
+      "severity": "blocking",
+      "reader_impact": "固定左肩单带、左腰不满足。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:FOLLOW-02",
+      "image_ids": [
+        "DS20261211-03-P04"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P04_v003_batch_rereview.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:FOLLOW-02"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:R02-I01": {
+      "result": "still_present",
+      "location": "G1/G5",
+      "observation": "版型仍是粉盖深蓝边包，但未央包带跨右肩、包落右侧。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-03-P04:FOLLOW-02": {
+      "result": "still_present",
+      "location": "G1/G5",
+      "observation": "版型仍是粉盖深蓝边包，但未央包带跨右肩、包落右侧。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:formal-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:formal-02",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P04:FOLLOW-02"
+  ]
+}

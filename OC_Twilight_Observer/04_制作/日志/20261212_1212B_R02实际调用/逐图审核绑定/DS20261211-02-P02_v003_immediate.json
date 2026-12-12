@@ -1,0 +1,127 @@
+{
+  "context_id": "/root/r02_soup_immediate",
+  "opened_at": "2026-12-12T07:36:43.470Z",
+  "reviewed_at": "2026-12-12T07:37:19.256Z",
+  "tool_returned_at": "2026-12-12T07:36:43.972Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1 未央蜷膝坐窗边，窗留缝，右手贴白汤碗，蓝灰盘留桌，包在邻近椅背；膝和窗台接触并非明确接点。",
+    "G2 左小格是桌面动作插入：碗在蓝灰盘上滑，旁有白勺；更远粉棕盘黄瓜筷子仍在。右小格朋友转向未央问「风大？」（问话单独成格）。",
+    "G3 下一横格未央望朋友答「还行，汤在锻炼。」汤与蓝灰盘在她眼前，可见她压笑。",
+    "G4 朋友举筷，两人各有盘；左泡未央「你不是要坐外头？」与右泡朋友「你腿都顶桌沿了，换吧。」的水平关系逆于对话因果；右泡稍高但自然左到右会先看到反问。",
+    "G5 朋友端有黄瓜的粉棕盘退向过道，说「我腿短，里边正好。」未央起身，画面已经用右手拎住包把、左手端白碗；蓝灰盘和勺留在桌上。主角星饰红结、朋友紫短发绿开衫，未见可辨男性。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "按自然顺序能先读朋友提议再读未央反问？",
+      "location": "G4",
+      "observation": "朋友提议泡靠右、未央反问泡靠左且两泡纵向重叠，按本页左到右易先读反问。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "反问先于提议，破坏笑点与换位因果。"
+    },
+    {
+      "question": "退到过道时是否只移动朋友的盘？",
+      "location": "G5",
+      "observation": "朋友端走粉棕盘，未央蓝灰盘仍在原桌面，盘上还有勺。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "能清楚看出换位没有把未央托盘带入过道。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 3,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R02",
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v003",
+  "image_sha256": "6dd4871a9ec236fca430db2d05a69d3e1bd93561fda035f21b57d93f83d290b9",
+  "image_git_blob": "fac408e50c4d8d9ca7c09a4ca27b74a7c0754b81",
+  "image_bytes": 2252965,
+  "review_phase": "immediate",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r02_soup_immediate; fork_turns=none; original SHA-256 f064037ad3af68750950143970b52e6296799a49ff7c977d08454be015c4e0b3",
+  "review_scope": "full_image",
+  "reviewer": "/root/r02_soup_immediate",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_immediate.json",
+  "source_report_sha256": "f064037ad3af68750950143970b52e6296799a49ff7c977d08454be015c4e0b3",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v003",
+      "bytes": 2252965,
+      "sha256": "6dd4871a9ec236fca430db2d05a69d3e1bd93561fda035f21b57d93f83d290b9",
+      "git_blob": "fac408e50c4d8d9ca7c09a4ca27b74a7c0754b81"
+    },
+    "target_opens": 1
+  },
+  "release_eligible": false,
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "location": "G4",
+      "observation": "朋友提议泡靠右、未央反问泡靠左且两泡纵向重叠，按本页左到右易先读反问。",
+      "severity": "blocking",
+      "reader_impact": "反问先于提议，破坏笑点与换位因果。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:immediate-01",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_immediate.json",
+      "prompt_problem_key": "balloons_reading"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G5",
+      "observation": "未央已取起碗，右手拎包柄，左手端碗，不是仅准备取；并与下一页规定右碗左包相反。",
+      "severity": "blocking",
+      "reader_impact": "跨页换位的固定物件分手动作不成立，蓝灰盘仍留桌则是清楚的。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:immediate-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G2→G3",
+      "observation": "蓝灰盘特写、问风、未央答话有三格，第二排的问句与托盘近景拆开；全页六格而非规定五格。",
+      "severity": "advisory",
+      "reader_impact": "不妨碍读顺这组问答，但排布偏离固定分镜。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:immediate-03",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_immediate.json",
+      "prompt_problem_key": "continuity_regression"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:immediate-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:immediate-02",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:immediate-03"
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "context_id": "/root/r02_soup_formal",
+  "opened_at": "2026-12-12T07:38:10.888Z",
+  "reviewed_at": "2026-12-12T07:38:57.926891935Z",
+  "tool_returned_at": "2026-12-12T07:38:11.412Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1 未央缩膝、右手贴碗，窗扇留开口；粉盖包在她旁椅背处且包底近桌沿。蓝灰盘里同一汤碗及白勺。膝盖与窗台非常近，画面不足以肯定实接触。",
+    "G2 左半格为桌面特写：奶油袖手推碗，有摇动线，蓝灰盘有碗和白勺，后方粉盘有黄瓜和筷子；右半格短发朋友回头问『风大？』，顺读为先见碗动再听问。",
+    "G3 未央看向朋友微笑答『还行，汤在锻炼。』，汤在前景可见。",
+    "G4 朋友拿起自己粉盘上的筷子；她的『你腿都顶桌沿了，换吧。』排在右上，未央的『你不是要坐外头？』在左边略低，两泡垂直覆盖相当，按本篇同排左到右先扫到反问，归属本身无歧义。",
+    "G5 朋友端粉盘走向过道，说『我腿短，里边正好。』；蓝灰托盘与勺留桌，未央右手已提起粉包、左手已经端碗，并非只是起身将取。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "不依赖语意倒读，能先看到朋友提议换位吗？",
+      "location": "G4",
+      "observation": "两泡分左右但纵向重叠，右泡虽略高，常规同排阅读左泡先于右泡。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "未央会先反问，再出现导致反问的提议。"
+    },
+    {
+      "question": "两托盘是否各自留在正确的动线上？",
+      "location": "G5",
+      "observation": "短发朋友拿走粉盘，蓝灰盘确实留桌，未央只拿碗和包，没有第三盘。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "换位未出现把蓝灰盘一起拿走的错误。"
+    },
+    {
+      "question": "页末留的是准备状态还是已经完成取物？",
+      "location": "G5",
+      "observation": "碗悬空被左手托住，右手提住粉包顶带，已实际取物。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "比冻结页尾提前，且把下一页明确规定的双手分工画反。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 3,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P02:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R02",
+  "image_id": "DS20261211-02-P02",
+  "image_version": "v003",
+  "image_sha256": "6dd4871a9ec236fca430db2d05a69d3e1bd93561fda035f21b57d93f83d290b9",
+  "image_git_blob": "fac408e50c4d8d9ca7c09a4ca27b74a7c0754b81",
+  "image_bytes": 2252965,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r02_soup_formal; fork_turns=none; original SHA-256 4912a7eb1538588363c70c0ad50db5286c93cf379ce8f6ad86697f2ac9933a2d",
+  "review_scope": "full_image",
+  "reviewer": "/root/r02_soup_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_batch_rereview.json",
+  "source_report_sha256": "4912a7eb1538588363c70c0ad50db5286c93cf379ce8f6ad86697f2ac9933a2d",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P02",
+      "version": "v003",
+      "bytes": 2252965,
+      "sha256": "6dd4871a9ec236fca430db2d05a69d3e1bd93561fda035f21b57d93f83d290b9",
+      "git_blob": "fac408e50c4d8d9ca7c09a4ca27b74a7c0754b81"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "balloons_reading",
+      "location": "G4",
+      "observation": "左侧反问和右侧提议明显同排重叠，读序与本篇规则相反。",
+      "severity": "blocking",
+      "reader_impact": "打断换位提议→反问→朋友自嘲的因果与包袱。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-01",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_batch_rereview.json",
+      "prompt_problem_key": "balloons_reading"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G5",
+      "observation": "小说分镜要求起身将取，图中左手已端碗、右手已提包，与下一页的指定右碗左包手序相反。",
+      "severity": "blocking",
+      "reader_impact": "页尾姿态和下一页硬动作的接续不合。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "category": "balloons_reading",
+      "location": "G4",
+      "observation": "左侧反问和右侧提议明显同排重叠，读序与本篇规则相反。",
+      "severity": "blocking",
+      "reader_impact": "打断换位提议→反问→朋友自嘲的因果与包袱。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-01",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_batch_rereview.json",
+      "prompt_problem_key": "balloons_reading",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I01"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G5",
+      "observation": "小说分镜要求起身将取，图中左手已端碗、右手已提包，与下一页的指定右碗左包手序相反。",
+      "severity": "blocking",
+      "reader_impact": "页尾姿态和下一页硬动作的接续不合。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-02",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I02"
+    },
+    {
+      "category": "balloons_reading",
+      "location": "G4",
+      "observation": "左侧反问和右侧提议明显同排重叠，读序与本篇规则相反。",
+      "severity": "blocking",
+      "reader_impact": "打断换位提议→反问→朋友自嘲的因果与包袱。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-03",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_batch_rereview.json",
+      "prompt_problem_key": "dialogue-order",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:FOLLOW-03"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G5",
+      "observation": "小说分镜要求起身将取，图中左手已端碗、右手已提包，与下一页的指定右碗左包手序相反。",
+      "severity": "blocking",
+      "reader_impact": "页尾姿态和下一页硬动作的接续不合。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-04",
+      "image_ids": [
+        "DS20261211-02-P02"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P02_v003_batch_rereview.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:FOLLOW-04"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I01": {
+      "result": "still_present",
+      "location": "G4",
+      "observation": "左侧反问和右侧提议明显同排重叠，读序与本篇规则相反。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:R02-I02": {
+      "result": "still_present",
+      "location": "G5",
+      "observation": "小说分镜要求起身将取，图中左手已端碗、右手已提包，与下一页的指定右碗左包手序相反。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:FOLLOW-03": {
+      "result": "still_present",
+      "location": "G4",
+      "observation": "左侧反问和右侧提议明显同排重叠，读序与本篇规则相反。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P02:FOLLOW-04": {
+      "result": "still_present",
+      "location": "G5",
+      "observation": "小说分镜要求起身将取，图中左手已端碗、右手已提包，与下一页的指定右碗左包手序相反。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:formal-02",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-02",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-03",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P02:FOLLOW-04"
+  ]
+}

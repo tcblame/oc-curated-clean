@@ -1,0 +1,93 @@
+{
+  "context_id": "/root/r02_vase_formal",
+  "opened_at": "2026-12-12T07:38:13.921Z",
+  "reviewed_at": "2026-12-12T07:39:09.651Z",
+  "tool_returned_at": "2026-12-12T07:38:14.415Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1：星饰高马尾未央在左，浅开衫红蝴蝶结；短发朋友在右，绿开衫敞露浅衬衫。朋友双手拢卷口纸袋，斜瓶口探出；右端有另一个装菜白袋，未画持有者。朋友气泡顺读「别看了，」「歪脖子似的，我都不好意思拿回家。」未央正面可辨粉盖藏蓝包带在本人左肩。",
+    "G2：未央看朋友浅袖上的泥点，食指只向袖口，没有探袋；她说「我又没看它。」",
+    "G3：朋友一惊缩手遮袖，卷口纸袋斜在身前，瓶口仍露着；无字。",
+    "G4：公交从右侧到站，朋友仍双手抓卷口，未央手从下面托袋，并说「得，还是我看着吧。」粉盖包仍是未央的，但画在其右侧腰，连接带沿画面朝镜头的右侧躯干落下。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "是否只是托底，不抢先接过？",
+      "location": "G4",
+      "observation": "未央掌心在袋底，短发朋友双手继续拢袋口。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "明确还没交接，下页由朋友持袋上车。"
+    },
+    {
+      "question": "是否始终为未央原设左肩、左腰？",
+      "location": "G1/G4",
+      "observation": "首格左肩左腰；尾格未央朝右画出右侧面，包贴可见右胯，侧换无动作。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "同页固定随身物状态无因换侧。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 3,
+  "batch_id": "WEIYANG-20261211:DS20261211-03-P01:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R02",
+  "image_id": "DS20261211-03-P01",
+  "image_version": "v002",
+  "image_sha256": "259c20ba5bb510f12e00823bc33408c1122678a7e076e919049cfceffc286e76",
+  "image_git_blob": "dfe1d1a8a601a8d4d485907f84e521b377e597bd",
+  "image_bytes": 2436057,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r02_vase_formal; fork_turns=none; original SHA-256 9ca48e1e49a8c3eb3163bebba46523f5c5d7439e25e7fda66a210bc00bffd354",
+  "review_scope": "full_image",
+  "reviewer": "/root/r02_vase_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P01_v002_batch_rereview.json",
+  "source_report_sha256": "9ca48e1e49a8c3eb3163bebba46523f5c5d7439e25e7fda66a210bc00bffd354",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-03-P01",
+      "version": "v002",
+      "bytes": 2436057,
+      "sha256": "259c20ba5bb510f12e00823bc33408c1122678a7e076e919049cfceffc286e76",
+      "git_blob": "dfe1d1a8a601a8d4d485907f84e521b377e597bd"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "continuity_regression",
+      "location": "G1→G4",
+      "observation": "正面G1包在未央本人左侧，到G4包画在右侧可见髋部，未交代移动。",
+      "severity": "blocking",
+      "reader_impact": "未维持固定左肩单带、左腰要求。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P01:formal-01",
+      "image_ids": [
+        "DS20261211-03-P01"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-03-P01_v002_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    }
+  ],
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-03-P01:formal-01"
+  ]
+}

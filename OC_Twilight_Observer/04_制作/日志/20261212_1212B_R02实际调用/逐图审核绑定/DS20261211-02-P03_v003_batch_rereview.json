@@ -1,0 +1,226 @@
+{
+  "context_id": "/root/r02_soup_formal",
+  "opened_at": "2026-12-12T07:38:14.598Z",
+  "reviewed_at": "2026-12-12T07:38:57.926891935Z",
+  "tool_returned_at": "2026-12-12T07:38:15.074Z",
+  "full_image_open_count": 1,
+  "history_inherited": true,
+  "memory_attached": true,
+  "previous_reviews_visible": true,
+  "kb_used": false,
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "G1 未央从画面左侧错身，靠观者的身体右肩挂包、近侧右手攥带，远侧左掌托汤碗；朋友举粉盘，两器皿极近，橙色短线在两者之间。粉盘靠碗的边明显低于碗口，碗中见黄色汤但无清楚的涌到碗口或洒落；蓝灰空盘留桌。",
+    "G2 短发朋友把粉盘落到靠窗，未央在外侧落碗，包挂外椅，蓝灰空盘仍在桌面并与粉盘分离。",
+    "G3 短发朋友在窗旁坐下伸手拨窗把，粉盘在前，图未明确画出关闭后的那条小缝；特写未纳入另一盘所在桌域。",
+    "G4 未央吹勺，左泡『你早说里边能关窗啊。』；朋友右泡『我刚发现。』，伸手轻推汤碗，粉盘在她面前。上格／末格可找回的蓝灰盘，在此格空出的同一桌面找不到。",
+    "G5 未央在外座捧碗喝，外椅后粉盖包仍在，短发朋友在靠窗座从粉盘夹黄瓜，蓝灰盘又在两人之间偏未央。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "交错时的靠近是否明确为粉盘边碰碗沿，汤到碗口仍不洒？",
+      "location": "G1",
+      "observation": "盘缘对着较低的碗身，特效只提示很近；没有画清碗沿与盘边接触或汤上涌至碗口。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读成汤和盘差点撞，不一定读成已相碰。"
+    },
+    {
+      "question": "未央右持碗、左手拎包是否成立？",
+      "location": "G1",
+      "observation": "近侧右肩挂袋，右手攥肩带，远侧左手托碗。包不在左手单拎。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "指定手与动作都没有完成。"
+    },
+    {
+      "question": "换位过程中蓝灰空盘能否连续定位？",
+      "location": "G1–G5",
+      "observation": "G1留桌、G2可辨；G3近景外难判断；G4同桌空间看不到；G5又出现。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "两托盘的监控点在碗推向中间时断开。"
+    },
+    {
+      "question": "交换后的落座与对白是否读得清？",
+      "location": "G2–G5",
+      "observation": "粉盘到窗侧，粉包到外椅，未央在外侧喝汤；G4两句准确按未央左→朋友右。",
+      "result": "pass",
+      "severity": "blocking",
+      "reader_impact": "窗边关窗改变的笑点和落座结果清楚。"
+    }
+  ],
+  "outcome": "fail",
+  "round": 3,
+  "batch_id": "WEIYANG-20261211:DS20261211-02-P03:v001",
+  "batch_round_id": "WEIYANG-20261211-DRAFT-R02",
+  "image_id": "DS20261211-02-P03",
+  "image_version": "v003",
+  "image_sha256": "a26718166f345c11b3f993effec2e3ae81e7f79a3917653a57c3e7efec8e0819",
+  "image_git_blob": "7fb7518175c552cfec0abd401b26b1e6cc4a4594",
+  "image_bytes": 2263115,
+  "review_phase": "batch_rereview",
+  "context_mode": "fresh_subagent",
+  "context_evidence": "collaboration.spawn_agent: /root/r02_soup_formal; fork_turns=none; original SHA-256 28fe8e4382aee4f9b556d05c1762748f464fa777ee9e113ec54e2a9a159169a5",
+  "review_scope": "full_image",
+  "reviewer": "/root/r02_soup_formal",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "policy_version": "reader-impact-v1",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P03_v003_batch_rereview.json",
+  "source_report_sha256": "28fe8e4382aee4f9b556d05c1762748f464fa777ee9e113ec54e2a9a159169a5",
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261211-02-P03",
+      "version": "v003",
+      "bytes": 2263115,
+      "sha256": "a26718166f345c11b3f993effec2e3ae81e7f79a3917653a57c3e7efec8e0819",
+      "git_blob": "7fb7518175c552cfec0abd401b26b1e6cc4a4594"
+    },
+    "target_opens": 1
+  },
+  "issues": [
+    {
+      "category": "anatomy_position",
+      "location": "G1",
+      "observation": "未央右肩挂包且右手攥带，左手托碗；与右手端碗、左手拎包相反。",
+      "severity": "blocking",
+      "reader_impact": "未完成错身动作硬约束。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-01",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P03_v003_batch_rereview.json",
+      "prompt_problem_key": "anatomy_position"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "盘边没有在碗口高度形成明确接触，汤面未明确到碗口。",
+      "severity": "blocking",
+      "reader_impact": "易被读成险些碰到，而非碰碗后保持不洒。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-02",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P03_v003_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G4",
+      "observation": "蓝灰色空盘在两次可辨落点之间从同一桌面构图中失去踪迹。",
+      "severity": "blocking",
+      "reader_impact": "不满足蓝灰盘留桌并可持续定位的要求。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-03",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P03_v003_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G1–G2",
+      "observation": "仍可追认粉盖深蓝包和圆挂件，正面图样相对P1/P2被省去。",
+      "severity": "advisory",
+      "reader_impact": "不影响认出是同一只包。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-04",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P03_v003_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression"
+    },
+    {
+      "category": "anatomy_position",
+      "location": "G1",
+      "observation": "未央右肩挂包且右手攥带，左手托碗；与右手端碗、左手拎包相反。",
+      "severity": "blocking",
+      "reader_impact": "未完成错身动作硬约束。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-01",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P03_v003_batch_rereview.json",
+      "prompt_problem_key": "anatomy_position",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:R02-I01"
+    },
+    {
+      "category": "continuity_regression",
+      "location": "G1",
+      "observation": "盘边没有在碗口高度形成明确接触，汤面未明确到碗口。",
+      "severity": "blocking",
+      "reader_impact": "易被读成险些碰到，而非碰碗后保持不洒。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-02",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P03_v003_batch_rereview.json",
+      "prompt_problem_key": "continuity_regression",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:R02-I02"
+    },
+    {
+      "category": "anatomy_position",
+      "location": "G1",
+      "observation": "未央右肩挂包且右手攥带，左手托碗；与右手端碗、左手拎包相反。",
+      "severity": "blocking",
+      "reader_impact": "未完成错身动作硬约束。",
+      "issue_id": "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-03",
+      "image_ids": [
+        "DS20261211-02-P03"
+      ],
+      "status": "open",
+      "policy_version": "reader-impact-v1",
+      "evidence": "OC_Twilight_Observer/04_制作/日志/20261212_1212B_R02实际调用/逐图审核绑定/DS20261211-02-P03_v003_batch_rereview.json",
+      "prompt_problem_key": "bag-side-and-participant",
+      "previous_issue_id": "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:FOLLOW-03"
+    }
+  ],
+  "prompt_issue_results": {
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:R02-I01": {
+      "result": "still_present",
+      "location": "G1",
+      "observation": "未央右肩挂包且右手攥带，左手托碗；与右手端碗、左手拎包相反。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:R02-I02": {
+      "result": "still_present",
+      "location": "G1",
+      "observation": "盘边没有在碗口高度形成明确接触，汤面未明确到碗口。"
+    },
+    "WEIYANG-20261211-DRAFT-R01:DS20261211-02-P03:FOLLOW-03": {
+      "result": "still_present",
+      "location": "G1",
+      "observation": "未央右肩挂包且右手攥带，左手托碗；与右手端碗、左手拎包相反。"
+    }
+  },
+  "issue_ids": [
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-02",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-03",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:formal-04",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-01",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-02",
+    "WEIYANG-20261211-DRAFT-R02:DS20261211-02-P03:FOLLOW-03"
+  ]
+}
