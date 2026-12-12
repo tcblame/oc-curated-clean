@@ -1,0 +1,96 @@
+{
+  "image_id": "DS20261126-10-P06",
+  "target_id": "DS20261126-10-P06",
+  "budget_id": "DS20261126-10-P06",
+  "task_id": "DS20261126-10",
+  "target_kind": "base_page",
+  "policy_version": "reader-impact-v1",
+  "route": "MODEL_FULL_PAGE",
+  "tool": "OpenAI built-in imagegen",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 10,
+  "image_version": "v010",
+  "work_order_id": "READER-20261212-NINE",
+  "batch_round_id": "READER-20261212-NINE-R01",
+  "review_batch_id": "READER-20261212-NINE:DS20261126-10-P06",
+  "review_round": 1,
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/DS20261126-10-P06_v007_读图原证.json",
+  "dependencies_repairing": [],
+  "repair_candidate_slot": 3,
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/分镜TaskSpec.json",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/地图R01拟发/DS20261126-10-P06_v010_待发全文.txt",
+  "prompt_sha256": "994b6226f10358050c64e4ad755cf076e03bb0ce0fef8b595475b5bcd37adc77",
+  "ordered_references": [
+    {
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P06_v007_阅读审核.png",
+      "role": "edit-target",
+      "purpose": "只改已定位的阻断格；原页格序、正文、服装、表演、其余格的动作及地点保持",
+      "do_not_inherit": "不沿用本页实读确认的错误",
+      "source_commit": "f89deb14a3f69536a3693fba0fc12f89d34b9c3a",
+      "git_blob": "70fd70174191e511a3e03d9a233b4bebc700e9ed",
+      "sha256": "2b463f73d3339d15d56ffdfaf8540f36e1b5bb3df55ba423698a935b6aae7d95",
+      "bytes": 3071166,
+      "index": 1
+    },
+    {
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "role": "identity-reference",
+      "purpose": "未央的脸、头身与发型星饰",
+      "do_not_inherit": "白底、姿势、服装与三视图布局",
+      "source_commit": "f89deb14a3f69536a3693fba0fc12f89d34b9c3a",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "bytes": 4869780,
+      "index": 2
+    },
+    {
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_地图上没画台阶/友人A_推车衣装_v002.png",
+      "role": "identity-and-wardrobe-reference",
+      "purpose": "朋友灰紫短发、脸和本篇外套",
+      "do_not_inherit": "白底、取景、站姿",
+      "source_commit": "f89deb14a3f69536a3693fba0fc12f89d34b9c3a",
+      "git_blob": "3f7b70e8d71a9d3a6ad6dabba69305d467a9d0c5",
+      "sha256": "e1d02f9bed277fc679c65d13bdfa155340e8099a2ac9d36d40370da604b6ffeb",
+      "bytes": 1286579,
+      "index": 3
+    },
+    {
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_地图上没画台阶/未央_搬运全身_v002.png",
+      "role": "outfit-only",
+      "purpose": "未央米白开衫、浅灰运动裤、鞋袜",
+      "do_not_inherit": "人物脸、发型和动作",
+      "source_commit": "f89deb14a3f69536a3693fba0fc12f89d34b9c3a",
+      "git_blob": "ac240ae4766e5520dcf8a131326cba772436eaed",
+      "sha256": "c31b8e0d26106faeef4ee1c2ec0442535438eb373dbc532b9e212cef263411ae",
+      "bytes": 1631818,
+      "index": 4
+    },
+    {
+      "path": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/10_地图上没画台阶/AI同意/P05_v004_阅读审核.png",
+      "role": "continuity-reference",
+      "purpose": "同一杯敞口、可见浅色柠檬饮料，属于未央，下一页借给友人喝",
+      "do_not_inherit": "P05分格、对白、相机和另一杯",
+      "source_commit": "f89deb14a3f69536a3693fba0fc12f89d34b9c3a",
+      "git_blob": "8aab9ec2f2638374264487338cba3b217384f022",
+      "sha256": "ce572ac24676b9b8cf9dccd586547e7c35515dcc73208540e4a7e5918da410b4",
+      "bytes": 2725160,
+      "index": 5
+    }
+  ],
+  "prompt_change": {
+    "input_version": "v007",
+    "input_sha256": "2b463f73d3339d15d56ffdfaf8540f36e1b5bb3df55ba423698a935b6aae7d95",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261129_十篇原生重绘/接手审修/第05轮返修/DS20261126-10-P06_v007_attempt07_实发.txt",
+    "previous_prompt_sha256": "e11f0fd28f2260082a5ce9d4b3c2b887f2996ff24e6f466126c2ccb36b31b528",
+    "edits": [
+      {
+        "issue_id": "RIN-DS20261126-10-P06-20261212-R01-01",
+        "before": "第1排左为第1格。手杯近景。未央快跟两步赶到朋友右身侧，把自己杯递到她嘴边，朋友右手掌仍落车把，俯头就杯渍饮。",
+        "after": "G1不改人物身体轮廓，以稍侧看的近景清晰区分嘴、裸杯沿、未央托杯的手；G2用同侧视角看见柠檬片仍在开口杯，拿回后贯通G3。没有新增杯、杯盖或吸管。",
+        "reason": "关键动作是两人分享未央手里同一杯，会读成换杯或遗漏了一次换饮具。",
+        "changed_approach": "G1不改人物身体轮廓，以稍侧看的近景清晰区分嘴、裸杯沿、未央托杯的手；G2用同侧视角看见柠檬片仍在开口杯，拿回后贯通G3。没有新增杯、杯盖或吸管。"
+      }
+    ]
+  }
+}
