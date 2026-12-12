@@ -29,6 +29,12 @@ python3 OC_Twilight_Observer/04_制作/工具/Dot私档返修预检.py --work-or
 
 本机有未回写调用须一并传入 `--local-facts`。核对返回的 `executor`、`checked_commit`、每页 `request_blob`、`ledger_blob` 和实际预检结果。只取当轮 `passed` 且仍无在途的项，不以单独的提示词验证代替私档原件检查。每次实际调用前再次核对新增事实。若基线或输入变化，刷新当前生产头重查剩余项。真实终态全部回收后再安排整批复审。仅复用原工单冻结、记录和预算，不能直接发布。
 
+### 私档返修后封账
+
+Dot 在含私档的真实工作树根目录执行 `export OC_DOT_REPAIR_CACHE="$(pwd -P)/.cache/dot-private"`。保持此进程环境运行 `Dot准备清单回写.py` 和固定单引用消费者。隔离检出按独立工单的 `Dot私档返修预检` 终态，从该绝对目录只读同图同版原 PNG。清单变更前后均核实启动、终态、工具回执、SHA-256、Git blob、字节数与逐图实读。路径、文件或身份冲突时恢复原件后继续，不能靠文字回执补过。原件只留在私档，不进入补丁、暂存或事务归档。
+
+以消费者实际验证结果和同一生产提交回读为准。只生成了本机候选时保留原工单、原请求和实读，不把它视为远端封账。重启恢复时先核验当前头及该请求既有结果，已通过的同版只补缺少的确认，未决页合并到后继轮。
+
 ## 原件和 Git 检查
 
 启动时先用当前仓的 `Dot本轮待办.py --all` 读取队列。固定 SHA 原生审核使用本仓的 `run_pinned_history_gate.py`。已验收的单引用消费者接受显式新请求，并在真实预期头下回读事务。首笔生产验证在同一个提交收录原生请求、请求的归档副本和结构检查退出 0 的回执。 [已固定的单引用消费者](https://github.com/tcblame/oc-curated/tree/afbd8f55b80056b6b489dc3417584a773689fdb7/prototype/single-authority-consumer) [生产验证回执](https://github.com/tcblame/oc-curated-clean/blob/51344291126d1626a438f035fcd558f8627527c4/transactions/oc-next-dot-1210-structure-01.json)

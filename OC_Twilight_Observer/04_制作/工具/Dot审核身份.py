@@ -4,6 +4,7 @@ import argparse
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
@@ -25,8 +26,10 @@ def record(root, path):
     return json.loads(repository_file(root, path).read_bytes())
 
 
-def file_identity(root, path):
+def file_identity(root, path, *, png=False):
     raw = repository_file(root, path).read_bytes()
+    if png:
+        require(raw.startswith(b"\x89PNG\r\n\x1a\n"), "私档缺少原 PNG")
     blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
     return hashlib.sha256(raw).hexdigest(), blob, len(raw)
 
@@ -44,6 +47,26 @@ def preceding_repair(image, review):
     ]
     require(len(repairs) <= 1, "同图同轮存在多个修复结果")
     return repairs[0] if repairs else None
+
+
+def repair_identity(root, end):
+    """隔离检出不带私档。只从执行端指定的目录读同名原件，不向索引写图。"""
+    name = end["output_path_or_error"]
+    cache = os.environ.get("OC_DOT_REPAIR_CACHE")
+    if not (cache and end.get("preflight_executor") == "Dot私档返修预检"
+            and end.get("output_git_present") is False and end.get("work_order_id")):
+        return file_identity(root, name)
+    require(name == f"{end['target_id']}_{end['image_version']}.png"
+            and re.fullmatch(r"[A-Za-z0-9_-]+_v[0-9]+[.]png", name), "私档终态须为同图同版 PNG 文件名")
+    folder = Path(cache)
+    require(folder.is_absolute() and folder.is_dir() and not folder.is_symlink(), "私档目录须为本机实际绝对目录")
+    source = folder / name
+    require(not source.is_symlink() and source.is_file(), "私档缺少同版原 PNG 或路径为符号链接")
+    actual = file_identity(folder, name, png=True)
+    # 若检出中也存在对应底图，不能用另一份缓存掩盖冲突。
+    if (root / name).exists() or (root / name).is_symlink():
+        require(actual == file_identity(root, name), "私档与工作树原件身份冲突")
+    return actual
 
 
 def actual_output(root, image, fix):
@@ -66,7 +89,7 @@ def actual_output(root, image, fix):
             and (end.get("sha256"), end.get("completed_at"), end.get("tool_receipt")) ==
             (fix["output_sha256"], fix["completed_at"], fix["tool_receipt"]), "返修输出与真实终态不符")
     require(record(root, fix["tool_receipt"]).get("result") == end, "实际终态与原图凭据不符")
-    require(file_identity(root, end["output_path_or_error"]) == (end["sha256"], end["git_blob"], end["bytes"]),
+    require(repair_identity(root, end) == (end["sha256"], end["git_blob"], end["bytes"]),
             "返修原图与实际输出摘要、Git blob 或字节数不符")
     return end
 

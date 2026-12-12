@@ -8,7 +8,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from Dot审核身份 import bind_review, verify_new_reviews
+from unittest.mock import patch
+from Dot审核身份 import bind_review, verify_new_reviews, repair_identity
 from Dot准备清单回写 import prepare
 from 漫画生产清单 import FOCUSES, READER_IMPACT_POLICY
 
@@ -55,6 +56,37 @@ class ReviewIdentityTests(unittest.TestCase):
     def apply(self, row):
         verify_new_reviews(self.root, {"images": [self.image]},
                            {"images": [{**self.image, "dot_reviews": [row]}]})
+
+    def test_private_repair_cache_is_qualified_and_read_only(self):
+        folder = self.root / "private"
+        folder.mkdir()
+        name = "page_v018.png"
+        end = dict(output_path_or_error=name, target_id="page", image_version="v018", work_order_id="order",
+                   preflight_executor="Dot私档返修预检", output_git_present=False)
+        raw = b"\x89PNG\r\n\x1a\n" + (self.root / "output.png").read_bytes()
+        with patch.dict("os.environ", OC_DOT_REPAIR_CACHE=str(folder)):
+            with self.assertRaisesRegex(ValueError, "缺少同版"):
+                repair_identity(self.root, end)
+            (folder / name).write_bytes(b"not png")
+            with self.assertRaisesRegex(ValueError, "缺少原 PNG"):
+                repair_identity(self.root, end)
+            (folder / name).write_bytes(raw)
+            self.assertEqual(repair_identity(self.root, end)[0], hashlib.sha256(raw).hexdigest())
+            self.assertFalse((self.root / name).exists())
+            for invalid in ({"image_version": "v019"}, {"output_path_or_error": "../" + name},
+                            {"target_id": "../page", "output_path_or_error": "../" + name}):
+                with self.assertRaisesRegex(ValueError, "同图同版"):
+                    repair_identity(self.root, {**end, **invalid})
+            for legacy in ({"work_order_id": None}, {"output_git_present": True}, {"preflight_executor": None}):
+                with self.assertRaises(FileNotFoundError):
+                    repair_identity(self.root, {**end, **legacy})
+            (self.root / name).write_bytes(b"conflicting")
+            with self.assertRaisesRegex(ValueError, "冲突"):
+                repair_identity(self.root, end)
+            (folder / name).unlink()
+            (folder / name).symlink_to(self.root / "output.png")
+            with self.assertRaisesRegex(ValueError, "符号链接"):
+                repair_identity(self.root, end)
 
     def test_same_original_recovers_only_version_and_evidence(self):
         with self.assertRaisesRegex(ValueError, "旧版本标签"):
