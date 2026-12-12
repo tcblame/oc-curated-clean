@@ -2072,6 +2072,9 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
             errors.append("该图不属于此补充暂存轮")
         result["deferred_publication_sources"] = sources
         errors.extend(deferred_publication_gate(data, orders[work_order], wave, images, root, history=history))
+        if step == "submit":
+            for iid in sources:
+                errors.extend(reader_recheck_release_errors(data, images[iid], images))
         if not errors and step == "submit":
             result["submit_image_ids"] = sorted(sources)
             result["already_tracked_image_ids"] = sorted(published_pixels.intersection(sources))
@@ -2194,7 +2197,13 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
                 if thresholds_are_advisory(image):
                     result.setdefault("presentation_change_required_image_ids", []).append(i)
             elif not work_order or not abandoned_work_order_presentation(image):
-                result["repair_image_ids"].append(i)
+                blockers = reader_recheck_generation_errors(data, image, images, identity)
+                if blockers:
+                    result.setdefault("reader_recheck_repair_blockers", {})[i] = blockers
+                    if step == "repair" and requested_image == i:
+                        errors.extend(blockers)
+                else:
+                    result["repair_image_ids"].append(i)
     if requested_image and (requested_image not in inputs or (step == "repair" and
             (requested_image not in result["repair_image_ids"] or inputs[requested_image][2]))):
         errors.append("该图不属于本阶段尚可执行的范围")
@@ -2298,8 +2307,20 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
             errors.append("该图不属于尚待整批复审的范围")
         return errors, result
     if not errors:
-        result["submit_image_ids"] = sorted(i for i in inputs if not image_record_errors(data, images[i], root=root))
-        result["already_tracked_image_ids"] = sorted(published_pixels.intersection(result["submit_image_ids"]))
+        ready = []
+        for iid in inputs:
+            image = images[iid]
+            if image_record_errors(data, image, root=root):
+                continue
+            # 已跟踪像素可留作历史，未发布的工作候选仍可收轮后完成主审。
+            if iid not in published_pixels and image.get("release_eligible") is not False:
+                blockers = reader_recheck_release_errors(data, image, images)
+                if blockers:
+                    result.setdefault("reader_recheck_submit_blockers", {})[iid] = blockers
+                    continue
+            ready.append(iid)
+        result["submit_image_ids"] = sorted(ready)
+        result["already_tracked_image_ids"] = sorted(published_pixels.intersection(ready))
     if "closed_at" in wave and (not review_time(wave["closed_at"]) or review_time(wave["closed_at"]) < last_event):
         errors.append("轮末时间早于本轮最后的真实处理或复审")
     return errors, result
@@ -2350,6 +2371,60 @@ def reader_recheck_status(data, story, images):
         result["pages"].append({**page, "reason": reason})
         blockers.append(f"{iid}: 整读复核未结，{reason}")
     return result
+
+
+def reader_recheck_image_status(data, image, images):
+    if not data.get("reader_recheck"):
+        return {}, None
+    story = next((s for s in data["stories"] if s["story_id"] == image.get("story_id")), None)
+    if not story or (image.get("kind") != "4k" and image["image_id"] not in story.get("base_image_ids", [])):
+        return {}, None
+    status = reader_recheck_status(data, story, images)
+    return status, next((p for p in status.get("pages", []) if p["image_id"] == image["image_id"]), None)
+
+
+def reader_recheck_release_errors(data, image, images):
+    status, page = reader_recheck_image_status(data, image, images)
+    if image.get("kind") == "4k":
+        return status.get("blockers", [])
+    if status.get("text_blocked"):
+        return [f'{image["image_id"]}: 整读复核须先确认正文']
+    return [f'{image["image_id"]}: 整读复核未结，{page["reason"]}'] if page else []
+
+
+def reader_recheck_newer_candidates(image, version, digest, terminal=None):
+    candidate = image.get("work_order_candidate") or {}
+    handoff = image.get("latest_candidate_handoff") or {}
+    end = terminal or {}
+    outputs = (("work_order_candidate", candidate.get("version"), candidate.get("sha256")),
+               ("latest_candidate_handoff", handoff.get("image_version"), handoff.get("image_sha256")),
+               ("latest_terminal", end.get("image_version") if end.get("state") == "completed" else None,
+                end.get("sha256")))
+    newer = {}
+    for key, other, sha in outputs:
+        if not other or (other == version and (not sha or sha == digest)):
+            continue
+        if (re.fullmatch("v[0-9]{1,9}", str(other)) and re.fullmatch("v[0-9]{1,9}", str(version))
+                and int(other[1:]) < int(version[1:])):
+            continue
+        newer[key] = {"version": other, "sha256": sha}
+    return newer
+
+
+def reader_recheck_generation_errors(data, image, images, identity=None):
+    status, page = reader_recheck_image_status(data, image, images)
+    if image.get("kind") == "4k":
+        return status.get("blockers", [])
+    iid = image["image_id"]
+    if status.get("text_blocked"):
+        return [f"{iid}: 整读复核须先确认正文，再发基础图请求"]
+    if not page:
+        return []
+    if page["action"] != "repair":
+        return [f"{iid}: 整读复核待当版图文独立复读"]
+    if identity and reader_recheck_newer_candidates(image, *identity):
+        return [f"{iid}: 整读复核须先对账原图位的候选输出"]
+    return []
 
 
 def story_gate(data: dict, story_id: str, root: Path, *, final: bool = False) -> list[str]:
@@ -2644,6 +2719,12 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
     if work_order is not None and any(owners.get(i) != work_order for i in batch_images):
         errors.append("暂存图片不属于指定工单")
     old_images = {i["image_id"]: i for i in old.get("images", [])}
+    if manifest_changed:
+        for iid, image in images.items():
+            before = old_images.get(iid, {})
+            if (before.get("release_eligible") is False and image.get("release_eligible") is True
+                    and image.get("path") not in image_paths):
+                errors.extend(reader_recheck_release_errors(data, image, images))
     for oid, lane in [(None, workflow), *orders.items()]:
         old_lane = old_workflow if oid is None else old_orders.get(oid, {})
         previous_rounds, rounds = old_lane.get("rounds", []), lane.get("rounds", [])
@@ -2725,6 +2806,8 @@ def staged_gate(data: dict, root: Path, *, work_order=None, history=None) -> lis
         errors += [f"{path}: {e}" for e in image_gate(data, image, root)]
         if image.get("kind") == "4k":
             errors += [f"{path}: {e}" for e in story_gate(data, image.get("story_id", ""), root)]
+        elif image.get("release_eligible") is not False or "AI同意" in Path(path).parts:
+            errors += [f"{path}: {e}" for e in reader_recheck_release_errors(data, image, images)]
     return errors
 
 
@@ -2889,12 +2972,14 @@ def main(argv=None) -> int:
                     raise ValueError("拟发请求须为 JSON 对象")
                 if args.gate == "prompt-plan":
                     errors.extend(reader_impact_rereview_gate(ROOT, data, args.image, request))
-                    image = next((i for i in data["images"] if i["image_id"] == args.image), {})
-                    if image.get("kind") == "4k" and data.get("reader_recheck"):
-                        story = next((s for s in data["stories"] if s["story_id"] == image.get("story_id")), None)
-                        if story:
-                            images = {i["image_id"]: i for i in data["images"]}
-                            errors.extend(reader_recheck_status(data, story, images).get("blockers", []))
+                    images = {i["image_id"]: i for i in data["images"]}
+                    image = images.get(args.image, {})
+                    if image:
+                        change = request.get("prompt_change")
+                        identity = (image.get("version"), (image.get("identity") or {}).get("sha256"))
+                        if isinstance(change, dict) and change.get("input_version") and change.get("input_sha256"):
+                            identity = change["input_version"], change["input_sha256"]
+                        errors.extend(reader_recheck_generation_errors(data, image, images, identity))
                     errors.extend(base_expression_prompt_errors(ROOT, image, request))
                     order_id = (image.get("review_batch") or {}).get("work_order_id")
                     if order_id:

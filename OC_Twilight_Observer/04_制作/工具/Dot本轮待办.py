@@ -11,8 +11,9 @@ from 漫画提示词留档 import (MANIFEST_PATH, REPAIR_CANDIDATE_COUNT, effect
                       repair_candidate_group, repo_path, rows_from, signature, timestamp)
 from 漫画清单存储 import read_bytes
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
-                      pending_base_publications, published_versions, reader_recheck_status,
-                      thresholds_are_advisory, work_order_read_stages)
+                      pending_base_publications, published_versions, reader_recheck_generation_errors,
+                      reader_recheck_image_status, reader_recheck_newer_candidates, reader_recheck_release_errors,
+                      reader_recheck_status, thresholds_are_advisory, work_order_read_stages)
 
 
 def repository_file(root, name):
@@ -359,6 +360,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
             if pending:
                 result.update(stage="initial", pending_initial_image_ids=pending,
                               pages=list(initial_rows(data, order, root, set(pending), images, ledger_for)))
+                apply_reader_recheck_to_scope(data, result, images)
                 result["review_preparation"] = review_preparation(data["stories"], images, result["pages"])
                 return result
         if work_order and wave.get("closed_at"):
@@ -373,6 +375,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
         result["pages"] = list(planned_pages(result, images, ledger_for))
         for row in result["pages"]:
             attach_comparisons(row)
+        apply_reader_recheck_to_scope(data, result, images)
         return result
 
     # 优先取最靠后的实际阶段；退回时仍让所有无依赖的同阶段页一起进队。
@@ -439,7 +442,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
                 row.update(action="verify_registered_review", evidence=read.get("evidence"))
         elif fix:
             row.update(action="verify_disposition", disposition=fix.get("action"), evidence=fix.get("evidence"))
-        elif iid in detail["repair_image_ids"]:
+        elif iid in detail["repair_image_ids"] or iid in detail.get("reader_recheck_repair_blockers", {}):
             round_start = timestamp(wave.get("opened_at"))
             actual = [r for r in calls if r.get("batch_round_id") == rid or (
                 not r.get("batch_round_id") and round_start and timestamp(r.get("started_at"))
@@ -452,6 +455,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
         else:
             row.update(action="record_disposition", outcome=read.get("outcome"))
         attach_comparisons(row)
+    apply_reader_recheck_to_scope(data, result, images)
     if stage == "repair":
         result["review_preparation"] = review_preparation(data["stories"], images, result["pages"])
     if (stage == "rereview" and not problems and not detail["pending_rereview_image_ids"]
@@ -756,26 +760,49 @@ def independent_initial_stories(stories, active_cycle, root, owned, blocked, ima
     return pending
 
 
+def apply_reader_recheck_to_scope(data, scope, images):
+    if not data.get("reader_recheck"):
+        return
+    publication = scope.get("publish_base", {}).get("sources", {})
+    # 原工单的补充发布事务要求整组已验收图片，不能静默缩小原范围。
+    blockers = {iid: errors for iid in publication
+                if (errors := reader_recheck_release_errors(data, images[iid], images))}
+    if blockers:
+        scope.pop("publish_base")
+        scope["reader_recheck_submit_blockers"] = blockers
+    for row in scope["pages"]:
+        iid, action = row["image_id"], row["action"]
+        if action == "publish_base" and blockers:
+            row.update(action="await_reader_recheck_publication",
+                       resume_when="原工单待发布的整读问题结清后再集中入库")
+            continue
+        if action not in ("prepare_batch_preflight", "prepare_initial_prompt", "prepare_initial_preflight"):
+            continue
+        image = images[iid]
+        status, page = reader_recheck_image_status(data, image, images)
+        if not status:
+            continue
+        identity = row.get("image_version"), row.get("image_sha256")
+        # 多候选返修的正式补位依旧由原轮派发；其他已出了新原件的情形先对账。
+        candidates = reader_recheck_newer_candidates(
+            image, *identity, None if row.get("repair_candidate_slot") else row["ledger"].get("latest_terminal"))
+        if page and candidates:
+            row.update(action="reconcile_reader_candidate", candidate_versions=candidates,
+                       resume_when="核对冻结版之后的候选原件及实发回执，不重发")
+        elif errors := reader_recheck_generation_errors(data, image, images, identity):
+            row.update(action="await_reader_recheck", reader_recheck_blockers=errors,
+                       resume_when="按本篇整读待办处理正文或复读，再核对原图位的实发条件")
+
+
 def reader_recheck_page(page, image, ledger, work_order, text_blocked):
     """整读处置是读稿和对账入口，不派发第二份生成请求。"""
     version, digest = image.get("version"), (image.get("identity") or {}).get("sha256")
     row = {**page, "work_order": work_order, "budget_id": image.get("budget_id"),
            "current_version": version, "current_sha256": digest, "current_path": image.get("path"),
            "ledger": ledger}
-    candidate = image.get("work_order_candidate") or {}
-    handoff = image.get("latest_candidate_handoff") or {}
-    last = ledger.get("latest_terminal") or {}
-    outputs = (("work_order_candidate", candidate.get("version"), candidate.get("sha256")),
-               ("latest_candidate_handoff", handoff.get("image_version"), handoff.get("image_sha256")),
-               ("latest_terminal", last.get("image_version") if last.get("state") == "completed" else None,
-                last.get("sha256")))
-    for key, other, sha in outputs:
-        if not other or (other == version and (not sha or sha == digest)):
-            continue
-        if (re.fullmatch("v[0-9]{1,9}", str(other)) and re.fullmatch("v[0-9]{1,9}", str(version))
-                and int(other[1:]) < int(version[1:])):
-            continue
-        row.setdefault("candidate_versions", {})[key] = {"version": other, "sha256": sha}
+    candidates = reader_recheck_newer_candidates(image, version, digest, ledger.get("latest_terminal"))
+    if candidates:
+        row["candidate_versions"] = candidates
     wait = ledger_wait(ledger)
     if wait:
         row.update(next_action=wait["action"], resume_when=wait["resume_when"])
@@ -848,6 +875,8 @@ def all_queues(data, root, local_facts=()):
                 scope["submit_blockers"] = errors
             else:
                 scope["submit_image_ids"] = detail["submit_image_ids"]
+                if detail.get("reader_recheck_submit_blockers"):
+                    scope["reader_recheck_submit_blockers"] = detail["reader_recheck_submit_blockers"]
         for row in scope["pages"]:
             if row["action"] == "blocked" and "resume_when" not in row:
                 row["resume_when"] = row["blocker"].get("resume_when")

@@ -2,6 +2,7 @@
 import copy
 import json
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 from unittest.mock import patch
@@ -20,6 +21,7 @@ class ReaderRecheckTests(unittest.TestCase):
         self.data, self.root, self.image = self.base.data, self.base.root, self.base.image
         self.story = self.data["stories"][0]
         self.story["source_story"] = "story.md"
+        self.image["kind"] = "comic"
         self.page = {"image_id": "page", "version": "v2", "sha256": self.image["identity"]["sha256"],
                      "action": "verify", "note": "fixture"}
         self.entry = {"story_id": "story", "source_story": "story.md", "text_status": "retained", "pages": [self.page]}
@@ -93,6 +95,110 @@ class ReaderRecheckTests(unittest.TestCase):
         self.assertTrue(gate.check_manifest(self.data))
         self.entry["pages"] = [dict(self.page, image_id="unknown")]
         self.assertTrue(gate.check_manifest(self.data))
+
+    def test_frozen_base_repair_and_prompt_respect_story_revision(self):
+        _, order, records = self.base.incremental_pair()
+        members = self.base.order_gate("plan")[1]["suggested_members"]
+        order["rounds"].append({"round_id": "reader-1", "opened_at": "2026-11-28T09:05:00+08:00",
+                                "members": members})
+        for image in self.data["images"]:
+            image["kind"] = "comic"
+            read = records[image["image_id"]][0][0]
+            read.update(outcome="fail", issues=[{"location": "panel 1", "observation": "发言对象会被误认",
+                                                "severity": "blocking", "reader_impact": "读者会误认说话人"}])
+            image["dot_reviews"].append(read)
+        self.page["action"] = "repair"
+        request = {"target_id": "page", "prompt_use": "repair", "prompt_change": {
+            "input_version": self.image["version"], "input_sha256": self.image["identity"]["sha256"]}}
+        self.assertEqual(self.base.order_gate("repair", "page")[0], [])
+        self.assertEqual(self.base.prompt_cli(request)[0], 0)
+        self.entry["text_status"] = "revision_required"
+        errors, result = self.base.order_gate("repair")
+        self.assertEqual(errors, [])
+        self.assertEqual(result["repair_image_ids"], [])
+        self.assertIn("先确认正文", self.base.order_gate("repair", "page")[0][0])
+        status, response, archive = self.base.prompt_cli(request)
+        self.assertEqual(status, 1)
+        self.assertIn("先确认正文", str(response))
+        archive.assert_not_called()
+        self.entry["text_status"] = "retained"
+        self.page["action"] = "verify"
+        self.assertIn("独立复读", self.base.order_gate("repair", "page")[0][0])
+
+    def test_dispatch_does_not_send_while_candidate_or_text_is_pending(self):
+        self.page["action"] = "repair"
+        images = {"page": self.image}
+        version, digest = self.image["version"], self.image["identity"]["sha256"]
+        ledger = {"inflight": [], "latest_terminal": {}}
+        row = {"image_id": "page", "image_version": version, "image_sha256": digest,
+               "action": "prepare_batch_preflight", "ledger": ledger}
+        scope = {"ok": True, "work_order": "reader", "round_id": "reader-1", "stage": "repair", "pages": [row]}
+
+        def dispatched(expected_action):
+            row["action"] = "prepare_batch_preflight"
+            planner.apply_reader_recheck_to_scope(self.data, scope, images)
+            self.assertEqual(row["action"], expected_action)
+            return planner.dispatch_plan([scope])["scopes"]
+
+        self.assertTrue(dispatched("prepare_batch_preflight"))
+        ledger["latest_terminal"] = {"image_version": "v9", "sha256": "a" * 64, "state": "completed"}
+        self.assertFalse(dispatched("reconcile_reader_candidate"))
+        ledger["latest_terminal"] = {}
+        self.entry["text_status"] = "revision_required"
+        self.assertFalse(dispatched("await_reader_recheck"))
+        self.entry["text_status"] = "retained"
+        row["action"] = "formal_rereview"
+        planner.apply_reader_recheck_to_scope(self.data, scope, images)
+        self.assertEqual(row["action"], "formal_rereview")
+
+    def test_batch_submit_excludes_unresolved_formal_page_but_can_close_internal_candidate(self):
+        self.base.reader_impact_batch_pair()
+        errors, detail = self.base.check_batch("submit")
+        self.assertEqual(errors, [])
+        self.assertEqual(detail["submit_image_ids"], ["second"])
+        self.assertIn("整读复核未结", detail["reader_recheck_submit_blockers"]["page"][0])
+        self.image["release_eligible"] = False
+        errors, detail = self.base.check_batch("submit")
+        self.assertEqual(errors, [])
+        self.assertEqual(detail["submit_image_ids"], ["page", "second"])
+        self.assertNotIn("reader_recheck_submit_blockers", detail)
+
+    def test_staged_formal_base_rejects_old_recheck_but_working_version_can_be_reviewed(self):
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=self.root)
+
+        def stage_manifest():
+            manifest.write_text(json.dumps(self.data))
+            git("add", "--", manifest.relative_to(self.root))
+
+        git("init", "-q")
+        manifest = self.root / gate.MANIFEST_PATH
+        manifest.parent.mkdir(parents=True)
+        self.image["release_eligible"] = False
+        stage_manifest()
+        git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "source")
+        git("add", "--", self.image["path"])
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+        self.image["release_eligible"] = True
+        stage_manifest()
+        self.assertIn("整读复核未结", "\n".join(gate.staged_gate(self.data, self.root)))
+        self.resolve()
+        stage_manifest()
+        self.assertEqual(gate.staged_gate(self.data, self.root), [])
+
+    def test_pending_scope_does_not_dispatch_old_base_publication(self):
+        images = {"page": self.image}
+        row = {"image_id": "page", "action": "publish_base", "ledger": {"inflight": []}}
+        scope = {"ok": True, "work_order": "reader", "round_id": "reader-1", "stage": "plan",
+                 "publish_base": {"sources": {"page": "reader-1"}}, "pages": [row]}
+        planner.apply_reader_recheck_to_scope(self.data, scope, images)
+        self.assertNotIn("publish_base", scope)
+        self.assertEqual(row["action"], "await_reader_recheck_publication")
+        self.assertFalse(planner.dispatch_plan([scope])["scopes"])
+        self.resolve()
+        scope["publish_base"] = {"sources": {"page": "reader-1"}}
+        planner.apply_reader_recheck_to_scope(self.data, scope, images)
+        self.assertIn("publish_base", planner.dispatch_plan([scope])["scopes"][0])
 
     def test_independent_story_receives_reader_work_without_redirecting_main_cycle(self):
         self.data["schedule"] = {"dot": {"batch_workflow": {"cycle_id": "main", "rounds": []}}}
