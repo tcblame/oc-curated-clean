@@ -120,13 +120,35 @@ def private_review_root(root, data, image):
         yield scratch
 
 
+def verify_completed_batch_preflight(root, end):
+    """核实已完成调用的原预检身份；不据旧预检授权再次发图。"""
+    import Dot复核批量预检 as guard
+
+    job, commit = end.get("preflight_job"), end.get("preflight_commit")
+    require(isinstance(job, str) and re.fullmatch(r"oc-next-[A-Za-z0-9_-]+", job)
+            and isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit)
+            and end.get("state") == "completed" and end.get("prompt_use") == "repair",
+            "私档返修缺少真实单引用批量预检身份")
+    guard._git(root, "merge-base", "--is-ancestor", commit, "HEAD")
+    path = f"transactions/{job}.json"
+    receipt = json.loads(guard._git(root, "cat-file", "blob", guard._object(root, commit, path)))
+    checked = guard.verify_transaction(receipt, end["target_id"], commit, [], None, root, commit)
+    plan = json.loads(guard._git(root, "cat-file", "blob", checked["request_blob"]))
+    require(all(end.get(key) == value for key, value in plan.items()),
+            "私档返修终态与已核验的冻结拟发稿不符")
+
+
 def repair_identity(root, end):
     """隔离检出不带私档。只从执行端指定的目录读同名原件，不向索引写图。"""
     name = end["output_path_or_error"]
     cache = os.environ.get("OC_DOT_REPAIR_CACHE")
-    if not (cache and end.get("preflight_executor") == "Dot私档返修预检"
-            and end.get("output_git_present") is False and end.get("work_order_id")):
+    private = cache and end.get("output_git_present") is False and end.get("work_order_id")
+    if not private:
         return file_identity(root, name)
+    if end.get("preflight_executor") != "Dot私档返修预检":
+        if not (end.get("preflight_job") or end.get("preflight_commit")):
+            return file_identity(root, name)
+        verify_completed_batch_preflight(root, end)
     require(name == f"{end['target_id']}_{end['image_version']}.png"
             and re.fullmatch(r"[A-Za-z0-9_-]+_v[0-9]+[.]png", name), "私档终态须为同图同版 PNG 文件名")
     source = private_cache_file(cache, name)

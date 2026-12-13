@@ -1,5 +1,8 @@
 import copy
 import json
+import hashlib
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from pathlib import Path
 import subprocess
 import sys
@@ -105,6 +108,59 @@ class TransactionRecheckTests(unittest.TestCase):
                 node[location[-1]] = value
                 with self.assertRaises(ValueError):
                     self.verify(changed)
+
+
+class SingleRefRepairCacheTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from Dot审核身份 import repair_identity, actual_output
+        cls.identity = staticmethod(repair_identity)
+        cls.actual_output = staticmethod(actual_output)
+        path = REPO / "OC_Twilight_Observer/04_制作/日志/20261212_九页正式复读/地图R01实际调用/DS20261126-10-P02_v016_内置模型终态.json"
+        if not path.is_file():
+            raise unittest.SkipTest("本地仓库没有地图单引用实发终态")
+        cls.end = json.loads(path.read_bytes())["result"]
+
+    def cache(self, folder):
+        name = self.end["output_path_or_error"]
+        raw = b"\x89PNG\r\n\x1a\n" + b"private-batch-output-fixture"
+        (Path(folder) / name).write_bytes(raw)
+        return raw
+
+    def test_cached_batch_preflight_output_does_not_need_legacy_relabel(self):
+        self.assertNotIn("preflight_executor", self.end)
+        with TemporaryDirectory() as folder, patch.dict("os.environ", OC_DOT_REPAIR_CACHE=folder):
+            raw = self.cache(folder)
+            actual = self.identity(REPO, self.end)
+            self.assertEqual(actual, (hashlib.sha256(raw).hexdigest(),
+                             guard.blob(raw), len(raw)))
+            self.assertFalse((REPO / self.end["output_path_or_error"]).exists())
+
+    def test_cached_batch_preflight_requires_the_same_frozen_request(self):
+        for fields in ({"attempt": 17}, {"image_version": "v017"},
+                       {"work_order_id": "other"}, {"prompt_sha256": "0" * 64},
+                       {"ordered_references": []},
+                       {"preflight_job": "oc-next-missing"},
+                       {"preflight_commit": PRODUCTION_BASE}):
+            with self.subTest(fields=fields), TemporaryDirectory() as folder:
+                self.cache(folder)
+                with patch.dict("os.environ", OC_DOT_REPAIR_CACHE=folder), self.assertRaises(ValueError):
+                    self.identity(REPO, {**self.end, **fields})
+
+    def test_cached_bytes_still_have_to_match_the_completed_output(self):
+        import 漫画清单存储 as storage
+        data = json.loads(storage.read_bytes(REPO / storage.MANIFEST))
+        image = next(i for i in data["images"] if i["image_id"] == self.end["target_id"])
+        e = self.end
+        fix = {"image_id": e["target_id"], "budget_id": e["budget_id"],
+               "batch_id": e["review_batch_id"], "batch_round_id": e["batch_round_id"],
+               "round": e["review_round"], "output_version": e["image_version"],
+               "output_sha256": e["sha256"], "started_at": e["started_at"],
+               "completed_at": e["completed_at"], "tool_receipt": e["tool_receipt"]}
+        with TemporaryDirectory() as folder, patch.dict("os.environ", OC_DOT_REPAIR_CACHE=folder):
+            self.cache(folder)
+            with self.assertRaisesRegex(ValueError, "返修原图"):
+                self.actual_output(REPO, image, fix)
 
 
 if __name__ == "__main__":
