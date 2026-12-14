@@ -1,0 +1,75 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 66011cd8683deec2489c8125723026100f8efdb1..a9e5c22c02b453e8f1a16c5fdc7e66cec88bb2a1 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -190115,7 +190115,10 @@
+               "sha256": "f2a9af3763fac2b74d593c19bdf88760eecd84cdd1fc064a1de3a9d69cae3443"
+             },
+             "target_opens": 1
+-          }
++          },
++          "issue_ids": [
++            "RIN-DS20261126-07-P02-20261212-R01-01"
++          ]
+         }
+       ],
+       "dot_repairs": [
+@@ -194144,7 +194147,10 @@
+               "sha256": "bb203a1aad79d817829da9a7d9d13b3607938eef7e991316a74ef36d83598e3b"
+             },
+             "target_opens": 1
+-          }
++          },
++          "issue_ids": [
++            "RIN-DS20261126-07-P04-20261212-R01-01"
++          ]
+         }
+       ],
+       "dot_repairs": [
+@@ -456010,6 +456016,46 @@
+       "prompt_problem_key": "shared_open_cup_state_continuity",
+       "source_image_version": "v007",
+       "source_image_sha256": "2b463f73d3339d15d56ffdfaf8540f36e1b5bb3df55ba423698a935b6aae7d95"
++    },
++    {
++      "issue_id": "RIN-DS20261126-07-P02-20261212-R01-01",
++      "severity": "blocking",
++      "category": "dialogue_read_order",
++      "location": "G3",
++      "observation": "四格顺序清楚，G3却把问句放右、答句放左，两泡垂直范围重叠、都占上方同一阅读区。右问稍高虽提示先问，按同排左至右扫会先读到自答，真正颠倒问答。G4未央同一竖组续说，顺序正常。",
++      "detail": "四格顺序清楚，G3却把问句放右、答句放左，两泡垂直范围重叠、都占上方同一阅读区。右问稍高虽提示先问，按同排左至右扫会先读到自答，真正颠倒问答。G4未央同一竖组续说，顺序正常。",
++      "reader_impact": "同排左至右会先看到短发朋友的回答，再看到未央发问。",
++      "expected": "让未央问句与朋友回答明确分上下阅读层，保持原句和说话人。",
++      "story_id": "DS20261126-07",
++      "image_ids": [
++        "DS20261126-07-P02"
++      ],
++      "status": "open",
++      "policy_version": "reader-impact-v1",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261213_九页原轮正式复审/DS20261126-07-P02_v008_正式复审绑定.json",
++      "prompt_problem_key": "dialogue_question_answer_order",
++      "source_image_version": "v008",
++      "source_image_sha256": "f2a9af3763fac2b74d593c19bdf88760eecd84cdd1fc064a1de3a9d69cae3443"
++    },
++    {
++      "issue_id": "RIN-DS20261126-07-P04-20261212-R01-01",
++      "severity": "blocking",
++      "category": "continuity_regression",
++      "location": "G1",
++      "observation": "G1纸放进文件夹且手按袋卷边，对应P03敞口，G2夹、画夹、书包的归属清楚。义卖用标签与本次自用布丁由台词明确分开。G1仍让强金色直射落在窗边桌上，和此处光彻底退场的核心动作不一致。",
++      "detail": "G1纸放进文件夹且手按袋卷边，对应P03敞口，G2夹、画夹、书包的归属清楚。义卖用标签与本次自用布丁由台词明确分开。G1仍让强金色直射落在窗边桌上，和此处光彻底退场的核心动作不一致。",
++      "reader_impact": "看成还在直射阳光下就开始收拾，读不出光退场后才收拾。",
++      "expected": "移开窗边桌面直射光，保留退光后的室内照明、收标签和卷袋口。",
++      "story_id": "DS20261126-07",
++      "image_ids": [
++        "DS20261126-07-P04"
++      ],
++      "status": "open",
++      "policy_version": "reader-impact-v1",
++      "evidence": "OC_Twilight_Observer/04_制作/日志/20261213_九页原轮正式复审/DS20261126-07-P04_v008_正式复审绑定.json",
++      "prompt_problem_key": "clear_window_light_before_cleanup",
++      "source_image_version": "v008",
++      "source_image_sha256": "bb203a1aad79d817829da9a7d9d13b3607938eef7e991316a74ef36d83598e3b"
+     }
+   ],
+   "handoffs": [
