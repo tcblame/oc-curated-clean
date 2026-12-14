@@ -1,0 +1,100 @@
+{
+  "image_id": "DS20261126-10-P02",
+  "image_version": "v019",
+  "image_sha256": "5e2877bccdfd0fd660577bc3e4dff07ad40e63d7b2912b91056e78a079afb1e7",
+  "review_phase": "immediate",
+  "round": 3,
+  "batch_id": "READER-20261212-NINE:DS20261126-10-P02",
+  "batch_round_id": "READER-20261212-NINE-R02",
+  "policy_version": "reader-impact-v1",
+  "context_mode": "fresh_subagent",
+  "context_id": "nine_map_v019_independent",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-10-P02_v019_候选实审绑定.json#nine_map_v019_independent",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "nine_map_v019_independent",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-14T06:50:45.089979699Z",
+  "reviewed_at": "2026-12-14T06:51:01.747758858Z",
+  "full_image_open_count": 1,
+  "source_report_sha256": "f5f654ef8bc09ec8a3b72c7f3dc8d24a26d34fd9048bce4428dd2bb11d0d7713",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-10-P02_v019_候选实审绑定.json",
+  "outcome": "fail",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": {
+    "dialogue": "与固定TaskSpec逐格逐句一致，气泡上下分层，人物归属正确，G4无字。",
+    "identity_anatomy": "未央长深发高马尾与星饰、浅开衫、浅灰裤；朋友灰紫短发与紫外套、深裤，身份服装稳定。未见打断自然阅读的脸部或肢体异常；拿手机、试脚、托箱动作清楚。相同墙窗、空调和折叠车帮助定位。",
+    "action_prop_causality": "G1三箱，G3朋友手上一箱、车内两箱；G4两人各一箱，而敞开的车斗看不见剩余箱子。画面没有交代第三箱移去哪里；这是可见连续性疑点，未另造问题编号。",
+    "composition": "不通过：G1近侧横沿像观察者前方的较高边沿，而人物和车出现在它后方、正对阶梯的受光立面；这些横阶从近处到绿棚像逐级升高。G2试向低一级，G4绿棚是下行的目标，需事后推翻G1初读。此为同一上下端空间逻辑问题，不是阶数或角度本身。",
+    "cross_page": "通过：G3车轮与两人脚同在平整面，右下有低一级的阶面；G4车轮仍在左侧平层，两人一前一后下阶；卸车并非在底端。"
+  },
+  "challenge_checks": [
+    {
+      "issue_id": "RIN-DS20261126-10-P02-20261212-R01-01",
+      "location": "G1→G2/G4",
+      "severity": "blocking",
+      "observation": "G3与G4同一上平台已读清，但G1初读像从台阶下向上看绿棚，与G2试脚向下和G4向绿棚下行的方向相反。",
+      "reader_impact": "读者须回看才能知道两人原本站在楼梯哪一端，这改变了卸车和下楼的空间因果。",
+      "question": "从第一格开始能否读清一直在同一上平台、之后才下楼？",
+      "result": "fail"
+    },
+    {
+      "location": "G3→G4",
+      "severity": "advisory",
+      "observation": "G3朋友拿一箱、车里两箱；到G4两人各拿一箱，敞开的车中没有看清第三箱。",
+      "reader_impact": "未能确认剩箱去向；报告不据此断定箱子真的消失，也未另设阻断。",
+      "question": "第三只箱可否从本页直接确认去向？",
+      "result": "uncertain"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "RIN-DS20261126-10-P02-20261212-R01-01",
+      "location": "G1→G2/G4",
+      "severity": "blocking",
+      "observation": "G3与G4同一上平台已读清，但G1初读像从台阶下向上看绿棚，与G2试脚向下和G4向绿棚下行的方向相反。",
+      "reader_impact": "读者须回看才能知道两人原本站在楼梯哪一端，这改变了卸车和下楼的空间因果。"
+    },
+    {
+      "location": "G3→G4",
+      "severity": "advisory",
+      "observation": "G3朋友拿一箱、车里两箱；到G4两人各拿一箱，敞开的车中没有看清第三箱。",
+      "reader_impact": "未能确认剩箱去向；报告不据此断定箱子真的消失，也未另设阻断。"
+    }
+  ],
+  "input_manifest": {
+    "target_opens": 1,
+    "target": {
+      "image_id": "DS20261126-10-P02",
+      "version": "v019",
+      "sha256": "5e2877bccdfd0fd660577bc3e4dff07ad40e63d7b2912b91056e78a079afb1e7",
+      "git_blob": "9481c7095909665c14b4b813114ba053930196c7",
+      "bytes": 2849740
+    }
+  },
+  "prompt_issue_results": {
+    "RIN-DS20261126-10-P02-20261212-R01-01": {
+      "location": "G1→G2/G4",
+      "observation": "G3与G4同一上平台已读清，但G1初读像从台阶下向上看绿棚，与G2试脚向下和G4向绿棚下行的方向相反。",
+      "result": "still_present"
+    }
+  },
+  "issue_ids": [
+    "RIN-DS20261126-10-P02-20261212-R01-01"
+  ],
+  "release_eligible": false,
+  "natural_read": "两人推三箱车走到台阶。第一格视觉上像站在一段台阶脚下向上看绿棚，第二格却说推不下去并往下试脚。朋友随后在顶端平台抬起箱子，未央提醒托住底，最后两人各抱一箱下楼，车留在上面；我读不到第三箱在哪里。",
+  "read_scope_note": "全页自然读在查看原规格及提示词前完成；委派提供了本轮要核对的问题，未提供既有读图结果。"
+}
