@@ -1,0 +1,230 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 75c3a64b89adbc59b17824d3f52a3bc6064bc7d6..6c85212d4f8e0d9241131d19223bf38cf3fd426c 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -191179,6 +191179,23 @@
+           "reason": "R03 本图确切冻结版本已正式全页通过，原画保留，不另发调用。",
+           "addressed_issue_ids": [],
+           "model_call_count": 0
++        },
++        {
++          "batch_id": "READER-20261212-NINE:DS20261126-07-P02",
++          "batch_round_id": "READER-20261212-NINE-R05",
++          "round": 5,
++          "image_id": "DS20261126-07-P02",
++          "action": "no_repair_needed",
++          "input_version": "v011",
++          "output_version": "v011",
++          "input_sha256": "d3c8076115fc45fc274c188cbdfd76c6a7dac5e2b120865c0cf8e575a7f4fd17",
++          "output_sha256": "d3c8076115fc45fc274c188cbdfd76c6a7dac5e2b120865c0cf8e575a7f4fd17",
++          "completed_at": "2026-12-14T11:42:05.104406+00:00",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R04_正式复审/DS20261126-07-P02_v011_正式复审绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R04_正式复审/DS20261126-07-P02_v011_正式复审绑定.json",
++          "reason": "本轮所用的原件完整全图回执通过，保留原像素；此处不覆盖旧结论，不单独放行。",
++          "addressed_issue_ids": [],
++          "model_call_count": 0
+         }
+       ],
+       "next_action": "READER-20261212-NINE-R01 按整读反馈复读原版与相邻页，整批审毕再修。",
+@@ -195867,6 +195884,96 @@
+               "result": "still_present"
+             }
+           }
++        },
++        {
++          "image_id": "DS20261126-07-P04",
++          "image_version": "v013",
++          "image_sha256": "65bdedb11a33efcc0c9a0210a67b2743e0a01598a1f092936d0b1ace7c8d9727",
++          "batch_id": "READER-20261212-NINE:DS20261126-07-P04:EXPRESSION-02",
++          "batch_round_id": "READER-20261212-NINE-R05",
++          "round": 1,
++          "policy_version": "reader-impact-v1",
++          "context_mode": "fresh_subagent",
++          "context_id": "r05_window_baseline",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R05_首轮独立读图/DS20261126-07-P04_v013_基线读图绑定.json#r05_window_baseline",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "reviewer": "r05_window_baseline",
++          "reviewer_role": "independent_reviewer",
++          "opened_image": true,
++          "opened_at": "2026-12-14T10:48:39.723730523Z",
++          "reviewed_at": "2026-12-14T10:48:44.721786688Z",
++          "full_image_open_count": 1,
++          "source_report_sha256": "97369cb610ce03a2b56e160b3bc97f08bb88118563d0b663d45d9abe0945b4cb",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R05_首轮独立读图/DS20261126-07-P04_v013_基线读图绑定.json",
++          "outcome": "fail",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "observations": {
++            "actual_open_full_page_observations": [
++              "G1 星饰马尾女生把签放进文件夹并捏住牛肉干袋卷口。顶灯已亮，窗形暖光落在远墙，符合P04场景。",
++              "G2 她抱文件夹邀吃布丁，短发同伴把绿画夹收进包，本子留在原桌。",
++              "G3 未央问半尺是谁的功劳，短发同伴看窗答是光自己走得好，未央右下回一个字，位置和尾巴归属清楚，但不能可靠辨成「嘁。」。",
++              "G4 两人携同一文件夹和包走向暮色下亮灯的走廊，与抱书女生相向，仍未错身。人物及肢体自然，道具和空间连贯。"
++            ]
++          },
++          "transcription": [
++            "走啊，",
++            "去买布丁。义卖的标签我贴完了，明天她们来收就行。现在买的是咱自己吃的。",
++            "今天光还行。",
++            "我挪的那半尺功劳？",
++            "是光自己走得好。",
++            "右下独字回话无法可靠辨成「嘁。」"
++          ],
++          "issues": [
++            {
++              "location": "G3 右下未央的单字对白",
++              "severity": "blocking",
++              "observation": "右下未央的最后一泡不能稳定识读为原定「嘁。」；读者能看懂她的反应，但无法确定说的是哪个字。",
++              "reader_impact": "右下未央的最后一泡不能稳定识读为原定「嘁。」；读者能看懂她的反应，但无法确定说的是哪个字。",
++              "issue_id": "RIN-DS20261126-07-P04-20261214-R02-01"
++            }
++          ],
++          "challenge_checks": [
++            {
++              "question": "这处是否影响读出关键对白或搬运因果？",
++              "location": "G3 右下未央的单字对白",
++              "observation": "右下未央的最后一泡不能稳定识读为原定「嘁。」；读者能看懂她的反应，但无法确定说的是哪个字。",
++              "reader_impact": "右下未央的最后一泡不能稳定识读为原定「嘁。」；读者能看懂她的反应，但无法确定说的是哪个字。",
++              "severity": "blocking",
++              "result": "fail"
++            }
++          ],
++          "input_manifest": {
++            "target_opens": 1,
++            "target": {
++              "image_id": "DS20261126-07-P04",
++              "version": "v013",
++              "bytes": 2268842,
++              "sha256": "65bdedb11a33efcc0c9a0210a67b2743e0a01598a1f092936d0b1ace7c8d9727",
++              "git_blob": "f3f53d575e5624abeab9d3bfebc6a9edb88b5105"
++            }
++          },
++          "issue_ids": [
++            "RIN-DS20261126-07-P04-20261214-R02-01"
++          ],
++          "prompt_issue_results": {
++            "RIN-DS20261126-07-P04-20261214-R02-01": {
++              "location": "G3 右下未央的单字对白",
++              "observation": "右下未央的最后一泡不能稳定识读为原定「嘁。」；读者能看懂她的反应，但无法确定说的是哪个字。",
++              "result": "still_present"
++            }
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -209679,6 +209786,80 @@
+               "result": "still_present"
+             }
+           }
++        },
++        {
++          "image_id": "DS20261126-10-P02",
++          "image_version": "v020",
++          "image_sha256": "fbb02fe13d753a3b230df434d58c26c110f0917cb85a37087b33e32bb63c0233",
++          "batch_id": "READER-20261212-NINE:DS20261126-10-P02:EXPRESSION-02",
++          "batch_round_id": "READER-20261212-NINE-R05",
++          "round": 1,
++          "policy_version": "reader-impact-v1",
++          "context_mode": "fresh_subagent",
++          "context_id": "r05_map_baseline",
++          "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R05_首轮独立读图/DS20261126-10-P02_v020_基线读图绑定.json#r05_map_baseline",
++          "history_inherited": false,
++          "memory_attached": null,
++          "previous_reviews_visible": false,
++          "kb_used": false,
++          "reviewer": "r05_map_baseline",
++          "reviewer_role": "independent_reviewer",
++          "opened_image": true,
++          "opened_at": "2026-12-14T10:48:41Z",
++          "reviewed_at": "2026-12-14T10:48:50Z",
++          "full_image_open_count": 1,
++          "source_report_sha256": "9d2d3e52b71475131f46560dc69855a3dd0979438c1f58875632e6af0da6b619",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R05_首轮独立读图/DS20261126-10-P02_v020_基线读图绑定.json",
++          "outcome": "pass",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "anatomy_position",
++            "balloons_reading",
++            "continuity_regression",
++            "exact_text",
++            "identity_outfit"
++          ],
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "observations": {
++            "actual_open_full_page_observations": [
++              "星饰高马尾浅杏外套的未央与紫衣短发朋友贯穿四格。",
++              "G1 车和三箱在上平台，绿棚在下方。G2 朋友握把试探下一阶，未央插回手机。",
++              "G3 朋友双手托箱、未央在平地观察，车斗里的箱体相邻边线稍难区分；右下可见往下的阶缘。",
++              "G4 两人各抱一箱沿原方向下行，短发友人在下方先行，车及剩下那一箱留在原平台。结合G1和G4能看清三箱去向，第三格的边线没有阻断阅读。",
++              "七句准确，依次读出各说话人；第四格无字。"
++            ]
++          },
++          "transcription": [
++            "未央：没写有台阶。",
++            "朋友：导航什么时候写过台阶。",
++            "朋友：推不下去。",
++            "未央：搬吧。",
++            "朋友：嚯",
++            "未央：托着点，快递箱底软。",
++            "朋友：托着呢。"
++          ],
++          "issues": [],
++          "challenge_checks": [
++            {
++              "question": "这处是否影响读出关键对白或搬运因果？",
++              "location": "G1、G3、G4 三箱去向",
++              "observation": "G3 车中箱体相邻边线略难区分；前后同读能确认两人各抱一箱、归车留一箱，不构成阻断。",
++              "reader_impact": "G3 车中箱体相邻边线略难区分；前后同读能确认两人各抱一箱、归车留一箱，不构成阻断。",
++              "severity": "advisory",
++              "result": "pass"
++            }
++          ],
++          "input_manifest": {
++            "target_opens": 1,
++            "target": {
++              "image_id": "DS20261126-10-P02",
++              "version": "v020",
++              "bytes": 2906174,
++              "sha256": "fbb02fe13d753a3b230df434d58c26c110f0917cb85a37087b33e32bb63c0233",
++              "git_blob": "e8518c8909e9c9430cc34950f7a82de83bfe850d"
++            }
++          }
+         }
+       ],
+       "dot_repairs": [
+@@ -210146,6 +210327,23 @@
+             "RIN-DS20261126-10-P02-20261212-R01-01",
+             "RIN-DS20261126-10-P02-20261214-R02-01"
+           ]
++        },
++        {
++          "batch_id": "READER-20261212-NINE:DS20261126-10-P02:EXPRESSION-02",
++          "batch_round_id": "READER-20261212-NINE-R05",
++          "round": 1,
++          "image_id": "DS20261126-10-P02",
++          "action": "no_repair_needed",
++          "input_version": "v020",
++          "output_version": "v020",
++          "input_sha256": "fbb02fe13d753a3b230df434d58c26c110f0917cb85a37087b33e32bb63c0233",
++          "output_sha256": "fbb02fe13d753a3b230df434d58c26c110f0917cb85a37087b33e32bb63c0233",
++          "completed_at": "2026-12-14T11:42:05.104406+00:00",
++          "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R05_首轮独立读图/DS20261126-10-P02_v020_基线读图绑定.json",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R05_首轮独立读图/DS20261126-10-P02_v020_基线读图绑定.json",
++          "reason": "本轮所用的原件完整全图回执通过，保留原像素；此处不覆盖旧结论，不单独放行。",
++          "addressed_issue_ids": [],
++          "model_call_count": 0
+         }
+       ],
+       "next_action": "READER-20261212-NINE-R01 按整读反馈复读原版与相邻页，整批审毕再修。",
