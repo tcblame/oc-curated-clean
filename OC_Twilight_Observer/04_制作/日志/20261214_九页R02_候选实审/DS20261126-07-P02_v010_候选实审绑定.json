@@ -1,0 +1,85 @@
+{
+  "image_id": "DS20261126-07-P02",
+  "image_version": "v010",
+  "image_sha256": "485ab2aaf3871593c3c9d52e103a7d4a6fda7ff6bba04c1fb8e911e17a6cd89f",
+  "review_phase": "immediate",
+  "round": 3,
+  "batch_id": "READER-20261212-NINE:DS20261126-07-P02",
+  "batch_round_id": "READER-20261212-NINE-R02",
+  "repair_candidate_slot": 2,
+  "policy_version": "reader-impact-v1",
+  "context_mode": "fresh_subagent",
+  "context_id": "window_p02_v010_read",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-07-P02_v010_候选实审绑定.json#window_p02_v010_read",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "window_p02_v010_read",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-14T04:00:57.990227428Z",
+  "reviewed_at": "2026-12-14T04:01:16.894113Z",
+  "full_image_open_count": 1,
+  "source_report_sha256": "4efe69b5c126e881d9b46048d0d00b5e23fba0431078212b0b87017d1ffe1d53",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-07-P02_v010_候选实审绑定.json",
+  "outcome": "pass",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": {
+    "dialogue": "六条台词与原文、TaskSpec一致；G1短发朋友在先，G3未央发问在先，G4两句连泡由未央说。",
+    "identity_anatomy": "星饰黑马尾、米色针织衫红领结与短发灰紫开衫稳定，写字、握笔、举画、伸展动作均可辨。",
+    "action_prop_causality": "G2叶脉收尾/过道与椅腿斜光，G3展示同一叶图，G4插进绿色画夹；未央边写标签，完成后伸懒腰。",
+    "composition": "整页按左上、右上、左下、右下，G3左上问泡明显先于右下答泡。",
+    "cross_page": "窗格、黄叶、木桌排连贯；P01腾空桌角，P02保留王婉缺席和牛肉干，P03她回来发现两人位置；P02收起的绿色画夹接P03末格。"
+  },
+  "challenge_checks": [
+    {
+      "question": "原阻断是否仍妨碍自然阅读？",
+      "location": "G3",
+      "observation": "明确先读左高位未央「画完了？」再读右低位短发朋友「嗯。你可以挪回去了。」两条尾巴分别归属。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "明确先读左高位未央「画完了？」再读右低位短发朋友「嗯。你可以挪回去了。」两条尾巴分别归属。"
+    }
+  ],
+  "issues": [
+    {
+      "location": "G1/G3/G4",
+      "severity": "advisory",
+      "observation": "P01标签是带边框的纸片，P02变成系绳纸签；牛肉干包装也从较透明变成印字袋。",
+      "reader_impact": "标签仍然是同一写字工作，包装仍明确识别为牛肉干，不改变为什么挪位或王婉回来时的对白。"
+    }
+  ],
+  "input_manifest": {
+    "target_opens": 1,
+    "target": {
+      "image_id": "DS20261126-07-P02",
+      "version": "v010",
+      "sha256": "485ab2aaf3871593c3c9d52e103a7d4a6fda7ff6bba04c1fb8e911e17a6cd89f",
+      "git_blob": "e3fbfd3f01c5c25b3ab35a599722bef9cc4263dd",
+      "bytes": 2561165
+    }
+  },
+  "prompt_issue_results": {
+    "RIN-DS20261126-07-P02-20261212-R01-01": {
+      "location": "G3",
+      "observation": "明确先读左高位未央「画完了？」再读右低位短发朋友「嗯。你可以挪回去了。」两条尾巴分别归属。",
+      "result": "resolved"
+    }
+  },
+  "release_eligible": false,
+  "blind_read": "短发朋友说缺席的同学在打排球。未央低头写纸签，说不是给她让位，是给光。朋友勾完叶脉，未央先问画完没，朋友亮出图并让她挪回去；未央不想动，伸懒腰享受阳光，朋友收画。",
+  "reported_challenges": {
+    "G3_question_before_answer": "明确先读左高位未央「画完了？」再读右低位短发朋友「嗯。你可以挪回去了。」两条尾巴分别归属。",
+    "G4_sun": "斜窗光仍入室打在桌面和后靠伸展的未央衣面；不与台词冲突。"
+  }
+}

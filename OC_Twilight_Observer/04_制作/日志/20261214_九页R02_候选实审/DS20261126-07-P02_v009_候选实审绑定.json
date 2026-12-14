@@ -1,0 +1,92 @@
+{
+  "image_id": "DS20261126-07-P02",
+  "image_version": "v009",
+  "image_sha256": "28b49edf078b822f4d830484c431aa055ad69f1ad9683b5bdaab3019a5a8bc6f",
+  "review_phase": "immediate",
+  "round": 3,
+  "batch_id": "READER-20261212-NINE:DS20261126-07-P02",
+  "batch_round_id": "READER-20261212-NINE-R02",
+  "repair_candidate_slot": 1,
+  "policy_version": "reader-impact-v1",
+  "context_mode": "fresh_subagent",
+  "context_id": "window_p02_v009_read",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-07-P02_v009_候选实审绑定.json#window_p02_v009_read",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "window_p02_v009_read",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-14T04:00:52.831853526Z",
+  "reviewed_at": "2026-12-14T04:01:13.999897508Z",
+  "full_image_open_count": 1,
+  "source_report_sha256": "aa41b6da2107f3cf399f2f24aa920da9feccaf5bbbf0c84583b7d586dc6f4b9b",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-07-P02_v009_候选实审绑定.json",
+  "outcome": "pass",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "G1 两句准确可读，左上短发朋友先交代排球和二十分钟，右侧较低未央回应；两人服装和身份标记与前后页一致。",
+    "G2 无台词，笔尖收叶脉；斜光延伸到过道和旁边的椅腿，接住给光让位。",
+    "G3 右上未央的『画完了？』独占高位，左下朋友『嗯。你可以挪回去了。』低一层；尾部分别朝对应角色，朋友举画、未央停笔抬眼能独立印证问答。",
+    "G4 两个由上往下相连的气泡共同归属未央，『现在不想挪了。』『光晒背挺舒服。你明天早点画，别老追着光跑。』与伸懒腰倚背及朋友把同一张叶画装进绿画夹同步。全页未见动作阅读受异常肢体阻碍。",
+    "P01 的窗景、两人、写标签和牛肉干接入本页；P03 王婉回到座位并发现牛肉干被挤动，短发朋友趴桌、绿画夹及晒背接得上。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "原阻断是否仍妨碍自然阅读？",
+      "location": "G3",
+      "observation": "G3 按气泡高度先读问句再读答句，不是同一横带左右抢读；尾巴和行动均支持确切归属。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "G3 按气泡高度先读问句再读答句，不是同一横带左右抢读；尾巴和行动均支持确切归属。"
+    }
+  ],
+  "issues": [
+    {
+      "location": "G1/G3/G4",
+      "severity": "advisory",
+      "observation": "本页桌上带绳标签写『义卖』，与P01近景印框的焦糖标签外观不完全相同；本页TaskSpec未规定须显示口味文字。",
+      "reader_impact": "仍可认出未央在做义卖标签，未打断P03整理的一贯动作。"
+    },
+    {
+      "location": "G1/G2",
+      "severity": "advisory",
+      "observation": "未直接画出推椅脚过程，牛肉干在未央写字的桌角近旁而桌面归属靠前后页交代。",
+      "reader_impact": "P01已有空座、桌角与左挪的铺垫，P02台词及P03返场认出牛肉干可补足，不致误读。"
+    }
+  ],
+  "input_manifest": {
+    "target_opens": 1,
+    "target": {
+      "image_id": "DS20261126-07-P02",
+      "version": "v009",
+      "sha256": "28b49edf078b822f4d830484c431aa055ad69f1ad9683b5bdaab3019a5a8bc6f",
+      "git_blob": "6eca6007bdc2c5225028dd4db84248d71ab7a8ae",
+      "bytes": 2541732
+    }
+  },
+  "prompt_issue_results": {
+    "RIN-DS20261126-07-P02-20261212-R01-01": {
+      "location": "G3",
+      "observation": "G3 按气泡高度先读问句再读答句，不是同一横带左右抢读；尾巴和行动均支持确切归属。",
+      "result": "resolved"
+    }
+  },
+  "release_eligible": false,
+  "blind_read": "短发朋友说另一位女生还在打排球，未央边写边说给光让位；无字近景完成叶脉；未央问画完没有，朋友举画让她挪回去；未央说不想挪，伸懒腰享受晒背，朋友把画收进绿画夹。",
+  "reported_challenges": {
+    "frozen_text": "六句正文/TaskSpec 台词可逐句对应，G2 无新增气泡。",
+    "previous_failure": "G3 按气泡高度先读问句再读答句，不是同一横带左右抢读；尾巴和行动均支持确切归属。",
+    "preservation_and_regressions": "修顺序后仍保留逐光、画叶、标签、收画、晒背和王婉缺席至返场的因果。未发现新增阻断；仅下面两处非关键连续性弱化。"
+  }
+}

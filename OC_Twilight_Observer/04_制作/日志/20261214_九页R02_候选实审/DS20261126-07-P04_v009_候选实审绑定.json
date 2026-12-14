@@ -1,0 +1,104 @@
+{
+  "image_id": "DS20261126-07-P04",
+  "image_version": "v009",
+  "image_sha256": "b2ccf0f17b4b956c15e90b126aed8525f3d61e331bc1193d302f9826d4a86f7a",
+  "review_phase": "immediate",
+  "round": 3,
+  "batch_id": "READER-20261212-NINE:DS20261126-07-P04",
+  "batch_round_id": "READER-20261212-NINE-R02",
+  "repair_candidate_slot": 1,
+  "policy_version": "reader-impact-v1",
+  "context_mode": "fresh_subagent",
+  "context_id": "window_p04_v009_read",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-07-P04_v009_候选实审绑定.json#window_p04_v009_read",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "window_p04_v009_read",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-14T04:01:08.009978703Z",
+  "reviewed_at": "2026-12-14T04:01:27.879841Z",
+  "full_image_open_count": 1,
+  "source_report_sha256": "ce3978e6a1caa9f853f8c7306878a3e0b1b9e9766185664f6367d5328acc6b8e",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-07-P04_v009_候选实审绑定.json",
+  "outcome": "fail",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "人物身份与主衣装稳定，星饰、发型、校裙、手部动作及站姿没有影响读图的问题。",
+    "P03阳光和花窗投影显著，P04教室转为灰白人工照明，P05走廊/校门黄昏成立。P03绿画夹沿到P04 G2；牛肉干从敞袋到卷边；G4抱本女生到P05 G1错身因果成立。",
+    "P04朋友的蓝包到P05变浅米色、绿画夹又露出；未央文件夹随后不显眼且多出肩包。非剧情核心，不单独阻断。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "原阻断是否仍妨碍自然阅读？",
+      "location": "G1",
+      "observation": "PASS：灰白顶灯、窗外昏暗、没有明确的窗格投下的太阳条纹或暖色直晒。桌面反光是柔和高光，不读成太阳还照着。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "PASS：灰白顶灯、窗外昏暗、没有明确的窗格投下的太阳条纹或暖色直晒。桌面反光是柔和高光，不读成太阳还照着。"
+    },
+    {
+      "question": "G3 末泡是否可读为冻结正文的「嘁。」？",
+      "location": "G3",
+      "observation": "未央末泡目标为「嘁。」，全页正常阅读时实际口旁后结构显著不同，不能稳定识为「嘁」；不是气泡尾问题。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "读者能猜到在回嘴，却读不出指定的轻嗤收尾；本来一句明确对白变成不可可靠辨认的字。",
+      "issue_id": "RIN-DS20261126-07-P04-20261214-R02-01"
+    }
+  ],
+  "issues": [
+    {
+      "location": "G3",
+      "severity": "blocking",
+      "observation": "未央末泡目标为「嘁。」，全页正常阅读时实际口旁后结构显著不同，不能稳定识为「嘁」；不是气泡尾问题。",
+      "reader_impact": "读者能猜到在回嘴，却读不出指定的轻嗤收尾；本来一句明确对白变成不可可靠辨认的字。",
+      "issue_id": "RIN-DS20261126-07-P04-20261214-R02-01"
+    },
+    {
+      "location": "G2/G4→P05 G1",
+      "severity": "advisory",
+      "observation": "朋友书包蓝变浅米色、画夹由塞入到部分露出，未央文件夹转场后不显眼且肩包新增。",
+      "reader_impact": "道具观感不完全一致，但不改变布丁用途、错身或后续动作。"
+    }
+  ],
+  "input_manifest": {
+    "target_opens": 1,
+    "target": {
+      "image_id": "DS20261126-07-P04",
+      "version": "v009",
+      "sha256": "b2ccf0f17b4b956c15e90b126aed8525f3d61e331bc1193d302f9826d4a86f7a",
+      "git_blob": "c5f5efecb2a6d23e19f342f0f3c2ed15ea9f045d",
+      "bytes": 2380903
+    }
+  },
+  "prompt_issue_results": {
+    "RIN-DS20261126-07-P04-20261212-R01-01": {
+      "location": "G1",
+      "observation": "PASS：灰白顶灯、窗外昏暗、没有明确的窗格投下的太阳条纹或暖色直晒。桌面反光是柔和高光，不读成太阳还照着。",
+      "result": "resolved"
+    }
+  },
+  "release_eligible": false,
+  "blind_read": "天暗后教室亮着灯，未央收义卖标签、卷牛肉干袋口，招呼短发朋友出门买自己吃的布丁。朋友边收画夹边评价光线；未央邀功，朋友把功劳还给光。未央末句只看出在作短促回应，气泡字不像正常的「嘁」。最后两人出门遇见抱一摞本子的女生。",
+  "reported_challenges": {
+    "G1": "PASS：灰白顶灯、窗外昏暗、没有明确的窗格投下的太阳条纹或暖色直晒。桌面反光是柔和高光，不读成太阳还照着。",
+    "G2": "PASS：短引导泡与未央主泡相连，未央说明自用布丁和义卖的区别，朋友最后发言；文字和读序对。",
+    "G3": "前两句的高度和气泡所属可读，未央问→朋友答→未央底部回嘴；最后气泡目标字未成。",
+    "G4": "PASS：静默接续，迎面女生与下一页错身接上。"
+  },
+  "issue_ids": [
+    "RIN-DS20261126-07-P04-20261214-R02-01"
+  ]
+}

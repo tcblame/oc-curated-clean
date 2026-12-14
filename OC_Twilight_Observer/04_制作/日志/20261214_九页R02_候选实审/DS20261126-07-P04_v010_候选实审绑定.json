@@ -1,0 +1,105 @@
+{
+  "image_id": "DS20261126-07-P04",
+  "image_version": "v010",
+  "image_sha256": "9f36d25a324d279a46e58bf456d51bf0457537b302880c152092309d3279e381",
+  "review_phase": "immediate",
+  "round": 3,
+  "batch_id": "READER-20261212-NINE:DS20261126-07-P04",
+  "batch_round_id": "READER-20261212-NINE-R02",
+  "repair_candidate_slot": 2,
+  "policy_version": "reader-impact-v1",
+  "context_mode": "fresh_subagent",
+  "context_id": "window_p04_v010_read",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-07-P04_v010_候选实审绑定.json#window_p04_v010_read",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "window_p04_v010_read",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-14T04:01:13.351823591Z",
+  "reviewed_at": "2026-12-14T04:01:33.158935Z",
+  "full_image_open_count": 1,
+  "source_report_sha256": "2da69d37b79f057425e3e37134812bc67e2b56476a34bd02c0eafeaef0e074f6",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_候选实审/DS20261126-07-P04_v010_候选实审绑定.json",
+  "outcome": "fail",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": [
+    "G1 桌面灰白均匀，窗外晚霞，顶灯已亮；没有P03清楚的斜向窗格直射，冷亮反光不等于直射。未央按住标签并捏袋口，文件夹在手边，尚未明确画到纸夹入。",
+    "G2 未央招手并抱同一灰文件夹；短发朋友把同色同系绳绿画夹收进背包，桌上留本子；两句招呼借相连气泡可读成未央连说，短发朋友接今天光还行，文字符合。",
+    "G3 问句在最上，答句左下，末泡单独在更下方，归未央；前三拍阅读顺序清楚，但末字不符。",
+    "G4 无字，星饰高马尾和紫短发从背面仍可辨；持练习本的女生迎面走来，肢体和行进关系清楚。",
+    "P03 到P04 由明显直射下写画换成晚霞和顶灯下收拾；P04 到P05 抱本女生从迎面转到错身，短发朋友包色、文件夹携带状态有差异但不破坏动作链。"
+  ],
+  "challenge_checks": [
+    {
+      "question": "原阻断是否仍妨碍自然阅读？",
+      "location": "G1",
+      "observation": "pass；P03桌上鲜明暖窗格/斜光已消失，P04只见淡反光、浅窗沿光及顶灯，桌面没有可辨直射光束。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "pass；P03桌上鲜明暖窗格/斜光已消失，P04只见淡反光、浅窗沿光及顶灯，桌面没有可辨直射光束。"
+    },
+    {
+      "question": "G3 末泡是否可读为冻结正文的「嘁。」？",
+      "location": "G3",
+      "observation": "末泡有口旁，但其余笔画不像规定的「嘁」，全页读不成可靠的「嘁。」；尾巴归未央本身无歧义。",
+      "result": "fail",
+      "severity": "blocking",
+      "reader_impact": "原作是未央带调侃的不服气一声；错字使读者只能猜，损失这段半尺问答的明确收口。",
+      "issue_id": "RIN-DS20261126-07-P04-20261214-R02-01"
+    }
+  ],
+  "issues": [
+    {
+      "location": "G3",
+      "severity": "blocking",
+      "observation": "末泡有口旁，但其余笔画不像规定的「嘁」，全页读不成可靠的「嘁。」；尾巴归未央本身无歧义。",
+      "reader_impact": "原作是未央带调侃的不服气一声；错字使读者只能猜，损失这段半尺问答的明确收口。",
+      "issue_id": "RIN-DS20261126-07-P04-20261214-R02-01"
+    },
+    {
+      "location": "G4→P05 G1",
+      "severity": "advisory",
+      "observation": "短发朋友深色背包到P05成浅色，绿画夹又露在包前；未央灰文件夹到P05不明显。",
+      "reader_impact": "未挡住错身、拉扶、道谢主线。"
+    }
+  ],
+  "input_manifest": {
+    "target_opens": 1,
+    "target": {
+      "image_id": "DS20261126-07-P04",
+      "version": "v010",
+      "sha256": "9f36d25a324d279a46e58bf456d51bf0457537b302880c152092309d3279e381",
+      "git_blob": "8c3495b02195af3cabc188c5a496a892f2748b91",
+      "bytes": 2344945
+    }
+  },
+  "prompt_issue_results": {
+    "RIN-DS20261126-07-P04-20261212-R01-01": {
+      "location": "G1",
+      "observation": "pass；P03桌上鲜明暖窗格/斜光已消失，P04只见淡反光、浅窗沿光及顶灯，桌面没有可辨直射光束。",
+      "result": "resolved"
+    }
+  },
+  "release_eligible": false,
+  "blind_read": "天色转暗，星饰女孩整理标签、捏紧牛肉干袋；她叫短发朋友去买自己吃的布丁，朋友一边收绿画夹一边说光还行。星饰女孩问是不是自己挪半尺的功劳，朋友说是光自己走得好；星饰女孩回一个短声，二人到走廊迎面遇上抱本子的女生。",
+  "reported_challenges": {
+    "G1_direct_sunlight": "pass；P03桌上鲜明暖窗格/斜光已消失，P04只见淡反光、浅窗沿光及顶灯，桌面没有可辨直射光束。",
+    "G3_read_order_and_ownership": "pass；未央问、朋友答、未央短收尾。",
+    "frozen_text": "fail；六段气泡中前五准确，G3末泡可见字符的右部形状不符「嘁」。"
+  },
+  "issue_ids": [
+    "RIN-DS20261126-07-P04-20261214-R02-01"
+  ]
+}
