@@ -1,0 +1,127 @@
+{
+  "image_id": "DS20261126-10-P02",
+  "image_version": "v019",
+  "image_sha256": "5e2877bccdfd0fd660577bc3e4dff07ad40e63d7b2912b91056e78a079afb1e7",
+  "review_phase": "batch_rereview",
+  "round": 3,
+  "batch_id": "READER-20261212-NINE:DS20261126-10-P02",
+  "batch_round_id": "READER-20261212-NINE-R02",
+  "policy_version": "reader-impact-v1",
+  "context_mode": "fresh_subagent",
+  "context_id": "r02_formal_map02",
+  "context_evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_正式复审/DS20261126-10-P02_v019_正式复审绑定.json#r02_formal_map02",
+  "history_inherited": false,
+  "memory_attached": null,
+  "previous_reviews_visible": false,
+  "kb_used": false,
+  "reviewer": "r02_formal_map02",
+  "reviewer_role": "independent_reviewer",
+  "opened_image": true,
+  "opened_at": "2026-12-14T06:57:26.955077089Z",
+  "reviewed_at": "2026-12-14T06:57:49.133147Z",
+  "full_image_open_count": 1,
+  "source_report_sha256": "810f8c926c1610f7607b8789502cf5962cf38bb8a4aa02b05cfd0d1a7461c726",
+  "evidence": "OC_Twilight_Observer/04_制作/日志/20261214_九页R02_正式复审/DS20261126-10-P02_v019_正式复审绑定.json",
+  "outcome": "fail",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "anatomy_position",
+    "balloons_reading",
+    "continuity_regression",
+    "exact_text",
+    "identity_outfit"
+  ],
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "observations": {
+    "actual_open_full_page_observations": [
+      "G1：未央持手机，短发朋友握车把，车内三箱，人物和车处于台阶近侧。正对镜头的一连串立面与踏面读成前方上行，绿棚在远巷。",
+      "G2：短发朋友一手拉住把、后脚留上一级、前脚探下一阶，车轮留在高处；未央把手机收向裤兜。",
+      "G3：短发朋友双手托第一箱、车内可见两箱，未央在右看。两人和车在同一平面，画面右下有向下的台阶入口。",
+      "G4：短发朋友比未央低，二人同向各抱一箱往下，车留高处；绿棚与阶脚之间有下巷。车内可见暗色内壁，未画出可识别的第三箱。",
+      "两人身份、发型、服装清楚且四格连续；未见影响动作理解的肢体问题。"
+    ]
+  },
+  "challenge_checks": [
+    {
+      "question": "自然读及TaskSpec对照：所述因果或对白能否成立？",
+      "location": "整页及所述格位",
+      "observation": "按同排左至右、逐排读，七条台词可顺读，对话归属和文字符合 P02；末格无台词。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "仅作本次实读记录；具体阻断另按读者报告列出。"
+    },
+    {
+      "observation": "G1 台阶立面朝向近处人物和车，台阶读成自前景往绿棚方向上行，G2–G4 才改成同路向下。",
+      "location": "G1 对照 G2–G4",
+      "severity": "blocking",
+      "reader_impact": "同一段台阶的高低关系翻转，读者无法把开场停车处和后面留车的上平台连成一处。",
+      "issue_id": "RIN-DS20261126-10-P02-20261212-R01-01",
+      "question": "本页自然阅读是否会在此处出现实际误读？",
+      "result": "fail"
+    },
+    {
+      "observation": "G3 托出一箱后车内还有两箱，G4 各人带走一箱、停在高处的车却呈空厢。",
+      "location": "G3→G4 车斗",
+      "severity": "blocking",
+      "reader_impact": "第三箱去向丢失，不能自然接到下一页回来取车和末箱。",
+      "issue_id": "RIN-DS20261126-10-P02-20261214-R02-01",
+      "question": "本页自然阅读是否会在此处出现实际误读？",
+      "result": "fail"
+    }
+  ],
+  "issues": [
+    {
+      "observation": "G1 台阶立面朝向近处人物和车，台阶读成自前景往绿棚方向上行，G2–G4 才改成同路向下。",
+      "location": "G1 对照 G2–G4",
+      "severity": "blocking",
+      "reader_impact": "同一段台阶的高低关系翻转，读者无法把开场停车处和后面留车的上平台连成一处。",
+      "issue_id": "RIN-DS20261126-10-P02-20261212-R01-01"
+    },
+    {
+      "observation": "G3 托出一箱后车内还有两箱，G4 各人带走一箱、停在高处的车却呈空厢。",
+      "location": "G3→G4 车斗",
+      "severity": "blocking",
+      "reader_impact": "第三箱去向丢失，不能自然接到下一页回来取车和末箱。",
+      "issue_id": "RIN-DS20261126-10-P02-20261214-R02-01"
+    }
+  ],
+  "input_manifest": {
+    "target_opens": 1,
+    "target": {
+      "image_id": "DS20261126-10-P02",
+      "version": "v019",
+      "sha256": "5e2877bccdfd0fd660577bc3e4dff07ad40e63d7b2912b91056e78a079afb1e7",
+      "git_blob": "9481c7095909665c14b4b813114ba053930196c7",
+      "bytes": 2849740
+    }
+  },
+  "natural_read": "两人推着载有三箱的车，看导航才发现台阶；短发朋友试下一级后决定不推车，改成搬箱。她先托起一箱，随后两人各抱一箱往下走，车留在后面的上端平台。不过开场看成台阶向远处上升，和后面的下降冲突；末格车厢看起来已经空了。",
+  "transcription": [
+    [
+      "未央：没写有台阶。",
+      "短发朋友：导航什么时候写过台阶。"
+    ],
+    [
+      "短发朋友：推不下去。",
+      "未央：搬吧。"
+    ],
+    [
+      "短发朋友：嚯",
+      "未央：托着点，快递箱底软。",
+      "短发朋友：托着呢。"
+    ],
+    []
+  ],
+  "issue_ids": [
+    "RIN-DS20261126-10-P02-20261212-R01-01",
+    "RIN-DS20261126-10-P02-20261214-R02-01"
+  ],
+  "prompt_issue_results": {
+    "RIN-DS20261126-10-P02-20261212-R01-01": {
+      "location": "G1 对照 G2–G4",
+      "observation": "G1 台阶立面朝向近处人物和车，读成往绿棚上行；G2–G4 是下行，不能从头连成同一上下端。G3 的上平台本身已可读。",
+      "result": "still_present"
+    }
+  }
+}
