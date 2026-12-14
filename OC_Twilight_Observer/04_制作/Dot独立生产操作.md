@@ -225,6 +225,8 @@ PYTHONPATH=OC_Twilight_Observer/04_制作/工具 python3 -c 'from 漫画清单�
 
 原工单开轮后，若该页冻结输入是上一已封轮次的 Git 外修后原件，可在该页的 `batch_preflight.pages[]` 上加 `private_edit_target`，填写 `version`、`release_id` 和 `asset_id`。拟发请求仍用唯一 `edit-target` 项登记账本根相对文件名和 Git blob，以私库草稿为实际来源。其余参考沿用已提交原件。成功回执内的 `private_edit_target` 记录来源轮次、参考序号及已验身份。
 
+离线执行器（`local=True`）也可把同一冻结模型底图放进 `OC_DOT_REPAIR_CACHE`，在 `private_edit_target` 只填 `version`、`git_blob`。远端草稿仍须真实附件 ID。私有底图参考不要填写生产 `source_commit` 或 `entryId`，其余参考照常核对生产对象。批检、修后审核按原终态的 `<图位>_<版本>.png` 或 `<图位>_<版本>_模型原图.png` 读取，候选路径、编辑底图引用和账本原名须一致。禁止改名、补造 ID 或把私图附进生产事务。复核从预检基线核准上一封账轮、候选、原终态与检查回执。
+
 洗衣 P06 的单页鞋面合成沿用原工单。首次登记用 `apply_manifest`，在候选审读批固定 `deterministic_composition` 及 `deterministic_composition_blob`，请求的 `private_composite` 中填 `base`、`donor`、`output`，每项记录草稿的 `release_id` 和 `asset_id`。后续正式审核回写只需在 `private_composite` 填 `output`。冻结前的读图仅作历史旁证。新冻结后的同版三次连续独立完整通过后，按现有工作原图暂存和 `publish` 发布，工作原图名用 `<image_id>_<version>_合成原图.png`。
 
 ## 隔离验收私档原件

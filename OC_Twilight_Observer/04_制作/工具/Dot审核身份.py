@@ -149,8 +149,8 @@ def repair_identity(root, end):
         if not (end.get("preflight_job") or end.get("preflight_commit")):
             return file_identity(root, name)
         verify_completed_batch_preflight(root, end)
-    require(name == f"{end['target_id']}_{end['image_version']}.png"
-            and re.fullmatch(r"[A-Za-z0-9_-]+_v[0-9]+[.]png", name), "私档终态须为同图同版 PNG 文件名")
+    from Dot仓库执行器 import model_original_name
+    model_original_name(end["target_id"], end["image_version"], name)
     source = private_cache_file(cache, name)
     actual = file_identity(source.parent, name, png=True)
     # 若检出中也存在对应底图，不能用另一份缓存掩盖冲突。

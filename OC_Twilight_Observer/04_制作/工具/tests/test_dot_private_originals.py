@@ -244,12 +244,15 @@ class PrivateOriginalsTest(unittest.TestCase):
         )
 
     def run_edit_preflight(self, *, wrong_input=None, wrong_role=None, other_terminal=False,
-                           duplicate_path=False, wrong_attachment=False):
+                           duplicate_path=False, wrong_attachment=False, cache=False, local=False):
         item = self.items[0]
         iid, version = item["image_id"], item["version"]
         rid, source_round = "TEST-R19", "TEST-R18"
         filename = self.destination_name(item)
         terminal = self.terminals[item["asset_id"]]
+        if cache:
+            filename = f"{iid}_{version}.png"
+            terminal["output_path_or_error"] = filename
         terminal.update(batch_round_id="TEST-R17" if other_terminal else source_round, review_batch_id="B1",
                         review_round=2, prompt_use="repair", tool_receipt=executor.AREA + "/日志/terminal.json")
         self.ledger.write_text("\n".join(map(json.dumps, self.terminals.values())), encoding="utf-8")
@@ -312,14 +315,44 @@ class PrivateOriginalsTest(unittest.TestCase):
         }]}
         if wrong_attachment:
             self.raw[item["asset_id"]] = b"x" * identity["bytes"]
+        if cache:
+            spec["pages"][0]["private_edit_target"] = {"version": version, "git_blob": identity["git_blob"]}
+            (self.root / filename).write_bytes(self.raw[item["asset_id"]])
         receipt = {"checks": []}
-        with executor.checkout(self.main, tip) as work:
+        with executor.checkout(self.main, tip) as work, patch.dict(os.environ, OC_DOT_REPAIR_CACHE=str(self.root)):
             with patch.object(executor, "read_work_queue", side_effect=read_queue), \
                     patch.object(executor, "run_checks", side_effect=checks) as run:
-                executor.batch_preflight(work, tip, spec, receipt, False)
+                executor.batch_preflight(work, tip, spec, receipt, local)
+                if cache and receipt["status"] == "passed":
+                    from Dot复核批量预检 import verify_private_target
+                    plan = json.loads((work / request_path).read_bytes())
+                    page = receipt["pages"][0]
+                    args = (plan, spec["pages"][0]["private_edit_target"], ordered[-1])
+                    verify_private_target(work, tip, spec, page, *args)
+                    bad = {**page, "private_edit_target": {**page["private_edit_target"], "bytes": 1}}
+                    with self.assertRaisesRegex(ValueError, "上一轮终态"):
+                        verify_private_target(work, tip, spec, bad, *args)
             self.assertEqual(executor.git(work, "ls-files", "--", filename), b"")
             calls = [call.args[3][0]["gate"] for call in run.call_args_list]
         return receipt["pages"][0], calls
+
+    def test_local_preflight_verified_short_name_and_recheck(self):
+        page, calls = self.run_edit_preflight(cache=True, local=True)
+        self.assertEqual(page["status"], "passed", page)
+        self.assertEqual(calls, ["batch", "prompt-plan"])
+        self.remote.assert_not_called()
+
+    def test_remote_preflight_rejects_cache_descriptor(self):
+        page, calls = self.run_edit_preflight(cache=True)
+        self.assertIn("字段不合规", page["error"])
+        self.assertEqual(calls, ["batch"])
+        self.remote.assert_not_called()
+
+    def test_local_cache_requires_original_content(self):
+        page, calls = self.run_edit_preflight(cache=True, local=True, wrong_attachment=True)
+        self.assertIn("SHA-256", page["error"])
+        self.assertEqual(calls, ["batch"])
+        self.remote.assert_not_called()
 
     def test_preflight_accepts_only_the_true_closed_round_edit_target(self):
         page, calls = self.run_edit_preflight()

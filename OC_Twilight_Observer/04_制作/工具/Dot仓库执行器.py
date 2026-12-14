@@ -289,7 +289,10 @@ def batch_preflight(work, tip, spec, receipt, local):
             private = candidate.get("private_edit_target")
             private_ref = None
             if "private_edit_target" in candidate:
-                check_fields(private, ("version", "release_id", "asset_id"))
+                if local and isinstance(private, dict) and "git_blob" in private:
+                    check_fields(private, ("version", "git_blob"))
+                else:
+                    check_fields(private, ("version", "release_id", "asset_id"))
                 targets = [ref for ref in references if ref.get("role") == "edit-target"]
                 require(len(targets) == 1, "私有底图必须是唯一的 edit-target")
                 private_ref = targets[0]
@@ -702,6 +705,14 @@ def materialize_private_original(work, tip, raw_input, manifest, required, local
     return {**identity, **scope}
 
 
+def model_original_name(iid, version, name):
+    # 两代模型终态分别使用短名和带后缀的长名。只沿用账本原名，不猜路径或改写历史。
+    require(matches(iid, ID) and matches(version, r"v[0-9]{3,6}")
+            and name in (f"{iid}_{version}.png", f"{iid}_{version}_模型原图.png"),
+            "终态不是可核验的 Git 外原图：须为同图同版 PNG 文件名")
+    return name
+
+
 def private_terminal_identity(terminal, filename):
     size, sha, git_blob = (terminal.get(key) for key in ("bytes", "sha256", "git_blob"))
     require(terminal.get("output_git_present") is False and terminal.get("output_path_or_error") == filename
@@ -711,12 +722,20 @@ def private_terminal_identity(terminal, filename):
 
 
 def materialize_original_bytes(work, tip, terminal, image_id, version, release_id, asset_id, local, *, filename=None):
-    filename = filename or f"{image_id}_{version}_模型原图.png"
+    if filename is None:
+        filename = model_original_name(image_id, version, terminal.get("output_path_or_error"))
     size, sha, git_blob = private_terminal_identity(terminal, filename)
     destination = work / filename
     require(tree_entry(work, tip, filename) is None and not destination.exists()
             and not destination.is_symlink(), "原图仅可写入隔离树的空闲未跟踪路径")
-    if local:
+    if local and release_id is None:
+        from Dot审核身份 import private_cache_file
+        directory = os.environ.get("OC_DOT_REPAIR_CACHE")
+        require(directory, "离线私档底图缺少 OC_DOT_REPAIR_CACHE")
+        path = private_cache_file(directory, filename)
+        require(path.stat().st_size == size, "私档底图大小不符")
+        raw = path.read_bytes()
+    elif local:
         directory = os.environ.get("DOT_PRIVATE_ORIGINALS_DIR")
         require(directory, "隔离本地验证需要 DOT_PRIVATE_ORIGINALS_DIR")
         path = Path(directory) / filename
@@ -788,7 +807,8 @@ def stage_private_original(work, tip, request):
                  (iid, version, "completed")]
     require(len(terminals) == 1, "暂存需要该图位版本唯一的已提交完成终态")
     terminal = terminals[0]
-    size, sha, blob = private_terminal_identity(terminal, f"{iid}_{version}_模型原图.png")
+    name = model_original_name(iid, version, terminal.get("output_path_or_error"))
+    size, sha, blob = private_terminal_identity(terminal, name)
     require(blob == source and terminal.get("tool") in ("OpenAI built-in imagegen", "imagegen"),
             "源 blob 或生图工具与模型原图终态不符")
     verify_terminal_receipt(work, tip, terminal)
@@ -830,11 +850,9 @@ def stage_private_original(work, tip, request):
     return {"image_id": iid, "version": version, "release_id": release_id, "asset_id": asset_id, **identity}
 
 
-def materialize_private_edit_target(work, tip, order, rid, row, request, private, ref, local):
-    version, release_id, asset_id = (private[k] for k in ("version", "release_id", "asset_id"))
-    require(matches(version, r"v[0-9]{3,6}")
-            and all(type(value) is int and 0 < value < 2**63 for value in (release_id, asset_id)),
-            "私有底图的版本或 GitHub ID 不合规")
+def private_edit_source(work, tip, order, rid, row, request, version, ref):
+    """预检与回执复核共用上一轮的冻结候选、账本、工具终态三方身份。"""
+    require(matches(version, r"v[0-9]{3,6}"), "私有底图版本不合规")
     iid = row["image_id"]
     manifest = json.loads(store.read_git(work, tip))
     workflow = manifest["schedule"]["dot"]["batch_workflow"]
@@ -865,15 +883,13 @@ def materialize_private_edit_target(work, tip, order, rid, row, request, private
     batch = image["review_batch"]
     is_composite = (composite.KEY in batch and identity ==
                     (batch.get("start_image_version"), batch.get("start_image_sha256")))
-    filename = composite.archive_name(version, iid) if is_composite else f"{iid}_{version}_模型原图.png"
+    filename = (composite.archive_name(version, iid) if is_composite else
+                model_original_name(iid, version, candidate.get("path")))
     require(candidate.get("path") == ref.get("path") == filename and ref.get("git_blob") == candidate.get("git_blob")
             and ref.get("sha256", sha) == sha and ref.get("bytes", candidate.get("bytes")) == candidate.get("bytes")
             and not ({"entryId", "source_commit"} & ref.keys()), "私有 edit-target 的来源与原件身份不符")
     if is_composite:
-        result = private_composite_request(work, tip, manifest, manifest, {
-            "image_id": iid, "output": {"release_id": release_id, "asset_id": asset_id},
-        }, local)
-        return {**result, "reference_index": ref["index"]}
+        return None, manifest
     expected = (iid, version, order, prior["round_id"], prior_member["batch_id"], prior_member["round"], "repair")
     completed = [entry for entry in committed_original_ledger(work, tip, manifest, image)
                  if entry.get("state") == "completed"
@@ -884,8 +900,31 @@ def materialize_private_edit_target(work, tip, order, rid, row, request, private
     require(all(terminal.get(k) == candidate.get(k) for k in ("bytes", "sha256", "git_blob")),
             "私有底图清单与真实终态身份不符")
     verify_terminal_receipt(work, tip, terminal)
+    private_terminal_identity(terminal, filename)
+    return terminal, manifest
+
+
+def materialize_private_edit_target(work, tip, order, rid, row, request, private, ref, local):
+    iid, version = row["image_id"], private["version"]
+    if local and "git_blob" in private:
+        check_fields(private, ("version", "git_blob"))
+        require(matches(private["git_blob"], SHA1) and private["git_blob"] == ref.get("git_blob"),
+                "离线私档底图与拟发对象不符")
+        release_id = asset_id = None
+    else:
+        check_fields(private, ("version", "release_id", "asset_id"))
+        release_id, asset_id = private["release_id"], private["asset_id"]
+        require(all(type(v) is int and 0 < v < 2**63 for v in (release_id, asset_id)),
+                "私有底图的版本或 GitHub ID 不合规")
+    terminal, manifest = private_edit_source(work, tip, order, rid, row, request, version, ref)
+    if terminal is None:
+        require(release_id is not None, "合成原件必须提供草稿附件")
+        result = private_composite_request(work, tip, manifest, manifest, {
+            "image_id": iid, "output": {"release_id": release_id, "asset_id": asset_id},
+        }, local)
+        return {**result, "reference_index": ref["index"]}
     result = materialize_original_bytes(work, tip, terminal, iid, version, release_id, asset_id, local)
-    return {**result, "source_round_id": prior["round_id"], "reference_index": ref["index"]}
+    return {**result, "source_round_id": terminal["batch_round_id"], "reference_index": ref["index"]}
 
 
 def private_composite_request(work, tip, before, after, supplied, local):

@@ -153,6 +153,20 @@ class ReviewIdentityTests(unittest.TestCase):
         verify_new_reviews(self.root, {"images": [self.image]},
                            {"images": [{**self.image, "dot_reviews": [row]}]})
 
+    def test_long_name_keeps_actual_terminal_identity(self):
+        name = "page_v018_模型原图.png"
+        end = dict(output_path_or_error=name, target_id="page", image_version="v018", work_order_id="order",
+                   preflight_executor="Dot私档返修预检", output_git_present=False)
+        folder = self.root / "cache"
+        folder.mkdir()
+        raw = b"\x89PNG\r\n\x1a\n" + b"fixture"
+        (folder / name).write_bytes(raw)
+        with patch.dict("os.environ", OC_DOT_REPAIR_CACHE=str(folder)):
+            self.assertEqual(repair_identity(self.root, end)[0], hashlib.sha256(raw).hexdigest())
+            for other in ["../" + name, "page_v019_模型原图.png", "page_v018_合成原图.png"]:
+                with self.assertRaisesRegex(ValueError, "同图同版"):
+                    repair_identity(self.root, {**end, "output_path_or_error": other})
+
     def test_private_repair_cache_is_qualified_and_read_only(self):
         folder = self.root / "private"
         folder.mkdir()

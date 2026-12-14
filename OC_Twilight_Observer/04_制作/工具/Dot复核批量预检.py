@@ -50,6 +50,22 @@ def _changes(repo, parent, child):
     return {name.decode(): state.decode() for state, name in zip(diff[::2], diff[1::2])}
 
 
+def verify_private_target(repo, base, native, page, plan, private, ref):
+    # 私档像素不在生产树中。复核时以同一基线的冻结图位、原轮终态及当时的逐字节验收为准。
+    from Dot仓库执行器 import private_edit_source, tree_entry
+    version = private["version"]
+    require(private.get("git_blob", ref["git_blob"]) == ref["git_blob"]
+            and tree_entry(repo, base, ref["path"]) is None, "私档底图对象或路径不符")
+    row = {"image_id": page["image"], "image_version": page["input_version"],
+           "image_sha256": page["input_sha256"]}
+    terminal, _ = private_edit_source(repo, base, native["work_order"], native["round_id"],
+                                      row, plan, version, ref)
+    require(terminal is not None and page.get("private_edit_target") == {
+        "image_id": row["image_id"], "version": version, "source_round_id": terminal["batch_round_id"],
+        "reference_index": ref["index"], **{k: terminal[k] for k in ("bytes", "sha256", "git_blob")},
+    }, "私档底图验收与上一轮终态不符")
+
+
 def verify_transaction(receipt, image, head, compares, ledger_root, repo, receipt_commit):
     """隔离预检提交只证明原生请求身份；生产链从保存完整事务的提交开始。"""
     commit = _oid(receipt_commit)
@@ -100,8 +116,15 @@ def verify_transaction(receipt, image, head, compares, ledger_root, repo, receip
                 _git(repo, "cat-file", "blob", _object(repo, base, plan["prompt_path"]))).hexdigest(),
             "提示词或候选身份不符")
     require(plan["ordered_references"], "缺少本次有序参考")
+    target = None
+    item, = [p for p in request["pages"] if p["image"] == image]
+    if "private_edit_target" in item:
+        target, = [ref for ref in plan["ordered_references"] if ref.get("role") == "edit-target"]
+        verify_private_target(repo, base, native, page, plan, item["private_edit_target"], target)
+    else:
+        require("private_edit_target" not in page, "私有底图不在原始请求中")
     for index, ref in enumerate(plan["ordered_references"], 1):
-        require(ref["index"] == index and _object(repo, base, ref["path"]) == ref["git_blob"],
+        require(ref["index"] == index and (ref is target or _object(repo, base, ref["path"]) == ref["git_blob"]),
                 f"第 {index} 份参考与固定生产提交不符")
 
     parent = commit
