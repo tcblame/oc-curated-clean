@@ -1,0 +1,94 @@
+{
+  "image_id": "DS20261126-07-P04",
+  "target_id": "DS20261126-07-P04",
+  "budget_id": "DS20261126-07-P04",
+  "task_id": "DS20261126-07",
+  "target_kind": "base_page",
+  "policy_version": "reader-impact-v1",
+  "route": "MODEL_FULL_PAGE",
+  "tool": "OpenAI built-in imagegen",
+  "execution": "batch_review_repair",
+  "prompt_use": "repair",
+  "attempt": 15,
+  "image_version": "v015",
+  "work_order_id": "READER-20261212-NINE",
+  "batch_round_id": "READER-20261212-NINE-R06",
+  "review_batch_id": "READER-20261212-NINE:DS20261126-07-P04:EXPRESSION-02",
+  "review_round": 2,
+  "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261215_九页R05_正式复审/DS20261126-07-P04_v014_正式复审绑定.json",
+  "dependencies_repairing": [],
+  "source_taskspec": "OC_Twilight_Observer/02_故事/每日DS短篇_20261126/07_窗边挪半尺/分镜TaskSpec.json",
+  "prompt_path": "OC_Twilight_Observer/04_制作/日志/20261215_九页R06_待正式预检/DS20261126-07-P04_v015_待发全文.txt",
+  "prompt_sha256": "3942f8f7977e38045ac4931f68605862cc5600b41ba6d9fc5e2b40fad2edeec4",
+  "ordered_references": [
+    {
+      "index": 1,
+      "path": "DS20261126-07-P04_v014_模型原图.png",
+      "role": "edit-target",
+      "purpose": "唯一编辑底图，保留四格及已经读清的人物、衣装、动作和道具",
+      "bytes": 2226085,
+      "sha256": "6a96f0c4f1cbb83573c1b7ee0c292f314d7021b50427550dbbd81f792bdfd8e9",
+      "git_blob": "10657be6e0daacb75ba1091fb88c77ac962f1f25",
+      "do_not_inherit": "只不继承第三格未经辨清的末泡及错误字形"
+    },
+    {
+      "index": 2,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/主用参考图/未央_固定像素4K三视图_BOFT_用户指定主用_v002.png",
+      "role": "identity-reference",
+      "purpose": "仅未央面貌、发型、星饰与比例；不继承三视图、服装、白底或站姿",
+      "bytes": 4869780,
+      "sha256": "5dd2946f475bba78079420cf798de928bdb011684d9b90862ec9b992134a763c",
+      "git_blob": "fd8ce7aec1fdb4740e48298df0a0caed4f171718",
+      "source_commit": "2c7e43903fb20ca12ab050d11da102aa48af3039",
+      "do_not_inherit": "三视图、服装、白底或站姿"
+    },
+    {
+      "index": 3,
+      "path": "OC_Twilight_Observer/03_资产/角色/未央/本篇服装/DS20261126_黑板右下角/未央_擦板全身服装_v001.png",
+      "role": "wardrobe-reference",
+      "purpose": "仅沿用本页同款制服；不继承背景、表情、手持物或立绘动作",
+      "bytes": 1789865,
+      "sha256": "dbb8a8cf6e0dd9cb3898b3ae716f78f97bf8279ce22ac7016437b49c51f6179a",
+      "git_blob": "2bd0af3c03a24d80b1be656030a643a97f717c59",
+      "source_commit": "2c7e43903fb20ca12ab050d11da102aa48af3039",
+      "do_not_inherit": "背景、表情、手持物或立绘动作"
+    },
+    {
+      "index": 4,
+      "path": "OC_Twilight_Observer/03_资产/角色/友人A/本篇服装/DS20261126_窗边挪半尺/友人A_灰蓝薄开衫全身_v001.png",
+      "role": "identity-and-wardrobe-reference",
+      "purpose": "仅短发友人身份和衣装；不继承构图、姿势或背景",
+      "bytes": 1430661,
+      "sha256": "8ca705f5dd0aa0cb92db001a91b71ae43b521d5965ef4f310be255b30a6edd0f",
+      "git_blob": "a99e7305e7e6a7aa0c67e647858418e8e3096f81",
+      "source_commit": "2c7e43903fb20ca12ab050d11da102aa48af3039",
+      "do_not_inherit": "构图、姿势或背景"
+    },
+    {
+      "index": 5,
+      "path": "OC_Twilight_Observer/03_资产/场景/本篇临时/DS20261126_窗边挪半尺/三楼窗边桌角空景_v002.png",
+      "role": "scene-reference",
+      "purpose": "同窗、三席、过道的地标；不用它的布光、旧天气或画面裁切",
+      "bytes": 2231355,
+      "sha256": "dea40dd3826ee4587fb9538798649674f93d3882c2b838a860013ea83373d4e0",
+      "git_blob": "d3f4e110567c8c16df1755f80f74e455e2c69a73",
+      "source_commit": "2c7e43903fb20ca12ab050d11da102aa48af3039",
+      "do_not_inherit": "布光、旧天气或裁切"
+    }
+  ],
+  "prompt_change": {
+    "input_version": "v014",
+    "input_sha256": "6a96f0c4f1cbb83573c1b7ee0c292f314d7021b50427550dbbd81f792bdfd8e9",
+    "previous_prompt_path": "OC_Twilight_Observer/04_制作/日志/20261214_九页换画法验证/DS20261126-07-P04_换画法_完整提示词.txt",
+    "previous_prompt_sha256": "b83374a4a500dc2c8bb9f7c526ebdd22afd7b73a31411c210d7b0f5d8677710c",
+    "edits": [
+      {
+        "issue_id": "RIN-DS20261126-07-P04-20261214-R02-01",
+        "before": "G3：用宽格从桌的对面平视，隔着桌两个人错位，一边抿嘴看窗，一边歪头比让过的半尺。前两泡在靠窗光淡区域，从上往下先是未央「我挪的那半尺功劳？」再是短发朋友「是光自己走得好。」。最后一泡留在未央面侧的独立宽留白，不接进人物衣服、透视和阴影；读者在正常整页阅读时可一眼看清原句「嘁。」。字写成端正的现代印刷汉字，左口右戚，只有这一个汉字加一个句号，不写「嘘。」「噫。」或替代性语气词。未央视线和抬手体现俏皮不服气，不捂嘴、不做噤声动作。",
+        "after": "G3 其余内容沿 v014，原先独立末泡不要描着旧字修：在未央面侧原净空内完整重绘这一枚末泡，泡身为无纹理白底，短尾连到未央嘴边。先在泡内以一行端正黑色印刷字完整写出「嘁。」（U+5601、U+3002；仅一个汉字、一个句号），再画周围细线；末字与前两个气泡同样正常可读，不缩成旁注。汉字的右半是完整的「戚」，上内有小、斜钩与撇点明确分开；不描旧字，不改成嘻、嘘，不把辅助说明或引号画入页面。不要挪动前两泡或人物，俏皮不服气的反应不变。",
+        "reason": "R05 正式独立首遍看似嘻，不能可靠读作原文嘁；其余格、对白和退光已读清。",
+        "changed_approach": "不再重新布置下排或扩大对白区。只取消并重画旧末泡的字与泡轮廓，在原清晰留白内先排字再画泡，完整保留已经正确的 v014 全页。"
+      }
+    ]
+  }
+}
