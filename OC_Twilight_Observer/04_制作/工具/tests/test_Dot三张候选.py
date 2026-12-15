@@ -29,25 +29,22 @@ class RepairCandidateTests(unittest.TestCase):
                               "completed_at": f"2026-12-09T08:0{slot}:30+00:00",
                               "git_blob": f"blob-{slot}", "bytes": 100})
 
-    def test_third_actual_edit_enables_three_candidates_on_any_comic_page(self):
-        image = {**self.image, "dot_repairs": self.image["dot_repairs"][:2] + [
-            {"action": "repaired", "target": "acceptance", "tool_receipt": "no-pixels", "output_sha256": "4"}
-        ]}
-        self.assertNotIn("repair_candidate_slot", repair_action(image, self.ledger, [], [], "old-review"))
-        plan = repair_action(self.image, self.ledger, [], [], "old-review")
-        self.assertEqual(plan["repair_candidate_slot"], 1)
-        self.assertEqual(plan["action"], "prepare_batch_preflight")
+    def test_third_actual_edit_still_requests_only_one_version(self):
+        plan = repair_action(self.ledger, [], {"evidence": "old-review"})
+        self.assertEqual(plan, {"action": "prepare_batch_preflight", "review_evidence": "old-review"})
 
-    def test_resume_only_next_missing_candidate_and_pick_after_three(self):
+    def test_reconcile_only_existing_candidates_without_filling_slots(self):
         calls = [{**start, "terminal": end} for start, end in zip(self.starts, self.ends)]
-        pending = repair_action(self.image, self.ledger, calls[:2], calls[:2], "old-review")
-        self.assertEqual(pending["repair_candidate_slot"], 3)
-        self.assertEqual(pending["prior_candidate_versions"], ["v5", "v6"])
-        failed = {**calls[2], "terminal": {"state": "failed"}}
-        retry = repair_action(self.image, self.ledger, calls, [*calls[:2], failed], "old-review")
-        self.assertEqual(retry["repair_candidate_slot"], 3)
-        pick = repair_action(self.image, self.ledger, calls, calls, "old-review")
-        self.assertEqual(pick["repair_candidate_attempts"], [1, 2, 3])
+        for n in (1, 2, 3):
+            result = repair_action(self.ledger, calls[:n], {})
+            self.assertEqual(result["action"], "reconcile_actual_call")
+            self.assertEqual(result["repair_candidate_attempts"], list(range(1, n + 1)))
+        calls[-1]["terminal"] = {"state": "failed"}
+        self.assertEqual(repair_action(self.ledger, calls, {})["repair_candidate_attempts"], [1, 2])
+
+    def test_returned_single_version_only_reconciles(self):
+        self.assertEqual(repair_action(self.ledger, [{"attempt": 15}], {}),
+                         {"action": "reconcile_actual_call", "attempts": [15]})
 
     def test_chosen_earlier_version_stays_current_without_discarding_calls(self):
         self.image["dot_repairs"].append({"action": "repaired", "target": "image", "tool_receipt": "call-1",
@@ -58,15 +55,7 @@ class RepairCandidateTests(unittest.TestCase):
         ledger, calls = page_ledger(self.image, budget, self.starts + self.ends)
         self.assertEqual(ledger["used"], 3)
         self.assertEqual(ledger["latest_terminal"]["image_version"], "v5")
-        self.assertNotIn("repair_candidate_slot", repair_action(self.image, ledger, calls, [], "or-next"))
-
-    def test_confirmed_followup_can_start_after_a_prior_group_has_a_selected_repair(self):
-        self.image["dot_repairs"].append({"action": "repaired", "target": "image", "tool_receipt": "call-1",
-                                          "input_sha256": "source", "output_sha256": "output-1",
-                                          "started_at": self.starts[0]["started_at"]})
-        self.assertNotIn("repair_candidate_slot", repair_action(self.image, self.ledger, self.starts, [], "old-review"))
-        self.assertEqual(repair_action(self.image, self.ledger, self.starts, [], "old-review",
-                                       approved_followup=True)["repair_candidate_slot"], 1)
+        self.assertNotIn("repair_candidate_slot", repair_action(ledger, [], {"evidence": "or-next"}))
 
     def test_receipts_require_three_different_originals_and_independent_reviews(self):
         attempts, states, reports = {}, {}, {}

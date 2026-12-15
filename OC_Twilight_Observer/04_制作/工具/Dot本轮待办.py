@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-from 漫画提示词留档 import (MANIFEST_PATH, REPAIR_CANDIDATE_COUNT, effective_candidate_fact,
+from 漫画提示词留档 import (MANIFEST_PATH, effective_candidate_fact,
                       repair_candidate_group, repo_path, rows_from, signature, timestamp)
 from 漫画清单存储 import read_bytes
 from 漫画生产清单 import (ROOT, batch_gate, check_manifest, formal_reviews, identity_errors,
@@ -456,8 +456,7 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
                 not r.get("batch_round_id") and round_start and timestamp(r.get("started_at"))
                 and timestamp(r["started_at"]) >= round_start)]
 
-            followup = approved_laundry_followup(root, iid, work_order, rid, calls)
-            row.update(repair_action(image, ledger, calls, actual, read.get("evidence"), approved_followup=followup))
+            row.update(repair_action(ledger, actual, read))
             if row["action"] == "prepare_batch_preflight":
                 row["repair_issue_groups"] = repair_issue_groups(read)
         else:
@@ -473,52 +472,17 @@ def scoped_queue(data, root, workflow, orders, images, ledger_for, attach_compar
     return result
 
 
-def approved_laundry_followup(root, image_id, work_order, round_id, calls):
-    # 用户仅授权追加这一页的一组。原 R07 的候选与在途仍走各自已登记的轮次。
-    original = "READER-20261209-LAUNDRY-P04-R07"
-    if (image_id, work_order) != ("DS20261126-05-P04", "READER-20261209-LAUNDRY-P04") or round_id == original:
-        return False
-    if any(r.get("repair_candidate_slot") and r.get("batch_round_id") != original for r in calls):
-        return False
-    path = "OC_Twilight_Observer/04_制作/日志/20261209_2043洗衣P04三候选/洗衣P04_左手与后提手_追加三张_用户确认.json"
-    try:
-        approval = json.loads(repository_file(root, path).read_bytes())
-    except (ValueError, OSError):
-        return False
-    return (isinstance(approval, dict) and approval.get("user_confirmed") is True
-            and (approval.get("image_id"), approval.get("work_order_id"), approval.get("after_round_id"),
-                 approval.get("candidate_count")) == (image_id, work_order, original, REPAIR_CANDIDATE_COUNT))
-
-
-def repair_action(image, ledger, calls, actual, review_evidence, *, approved_followup=False):
-    repairs = [r for r in image.get("dot_repairs", []) if r.get("target") == "image"
-               and r.get("action") == "repaired" and r.get("tool_receipt") and r.get("output_sha256")
-               and r.get("input_sha256") != r["output_sha256"]]
-    edited_images = {r["output_sha256"] for r in repairs}
-    selected = {r.get("started_at") for r in repairs}
-    already_used = any(r.get("repair_candidate_slot") and r.get("started_at") in selected for r in calls)
-    ready = [r for r in actual if r.get("repair_candidate_slot")
-             and (r.get("terminal") or {}).get("state") == "completed"]
-    slots = {r["repair_candidate_slot"] for r in ready}
-    group_started = bool(actual) and all(r.get("repair_candidate_slot") for r in actual)
-    needs_candidates = (image.get("kind") == "comic" and len(edited_images) >= REPAIR_CANDIDATE_COUNT
-                        and (not already_used or approved_followup))
-    if actual and (not group_started or len(slots) >= REPAIR_CANDIDATE_COUNT):
+def repair_action(ledger, actual, read):
+    # 已发请求优先对账。旧组只回收真实候选，不能为补齐三个槽再次生成。
+    if actual:
         result = {"action": "reconcile_actual_call", "attempts": [r["attempt"] for r in actual]}
-        if group_started:
-            result["repair_candidate_attempts"] = [r["attempt"] for r in ready]
+        if all(r.get("repair_candidate_slot") for r in actual):
+            result["repair_candidate_attempts"] = [
+                r["attempt"] for r in actual if (r.get("terminal") or {}).get("state") == "completed"]
         return result
     if budget_blocks_attempt(ledger):
         return {"action": "record_exhausted_budget"}
-    result = {"action": "prepare_batch_preflight", "review_evidence": review_evidence}
-    if group_started or needs_candidates:
-        remaining = REPAIR_CANDIDATE_COUNT - len(slots)
-        if not ledger.get("historical_limit_only") and ledger["limit"] - ledger["used"] < remaining:
-            return {"action": "record_exhausted_budget", "resume_when": "核对本图可用额度后续做未完成候选"}
-        result["repair_candidate_slot"] = next(n for n in range(1, REPAIR_CANDIDATE_COUNT + 1) if n not in slots)
-        result["prior_candidate_prompts"] = [r["prompt_sha256"] for r in ready]
-        result["prior_candidate_versions"] = [r["image_version"] for r in ready]
-    return result
+    return {"action": "prepare_batch_preflight", "review_evidence": read.get("evidence")}
 
 
 def ledger_wait(ledger):
@@ -792,9 +756,9 @@ def apply_reader_recheck_to_scope(data, scope, images):
         if not status:
             continue
         identity = row.get("image_version"), row.get("image_sha256")
-        # 多候选返修的正式补位依旧由原轮派发；其他已出了新原件的情形先对账。
+        # 已出了新原件先对账，不重复派发。
         candidates = reader_recheck_newer_candidates(
-            image, *identity, None if row.get("repair_candidate_slot") else row["ledger"].get("latest_terminal"))
+            image, *identity, row["ledger"].get("latest_terminal"))
         if page and candidates:
             row.update(action="reconcile_reader_candidate", candidate_versions=candidates,
                        resume_when="核对冻结版之后的候选原件及实发回执，不重发")
@@ -969,6 +933,11 @@ def all_queues(data, root, local_facts=()):
     progress = [*stories, *independent]
     attach_reader_rechecks(data, progress, images, orders, ledger_for)
     plan = dispatch_plan(scopes)
+    plan["generation_policy"] = {
+        "draft": "dot_builtin_1k", "candidates_per_page": 1, "repair_only_blocking": True,
+        "after_4k_gate": "handoff_local_openai_4k", "inputs_4k": ["prompt", "ordered_character_templates"],
+        "allow_base_image_4k": False,
+    }
     attach_storyboard_revisions(data, progress, images, plan)
     return {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"],
             "scopes": scopes, "active_stories": stories, "independent_initial_stories": independent,
