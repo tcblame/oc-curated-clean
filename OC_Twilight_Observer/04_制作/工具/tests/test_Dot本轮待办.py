@@ -8,6 +8,34 @@ import Dot本轮待办 as planner
 import test_漫画生产清单 as fixtures
 
 
+class HourlyWorkTests(unittest.TestCase):
+    def test_zero_preflight_still_shows_read_and_prep_without_double_dispatch(self):
+        pages = [{"image_id": i, "action": "independent_reader_review", "work_order": None}
+                 for i in ("read", "unknown", "busy", "dup", "conflict", "publish", "read")]
+        pages.extend([{"image_id": "draft", "action": "prepare_reader_repair", "work_order": None},
+                      {"image_id": "unknown", "action": "reconcile_actual_call", "work_order": None}])
+        plan = {"conflicting_image_ids": ["conflict"],
+                "scopes": [{"parallel_review": [{"image_id": "dup"}]},
+                           {"publish_base": {"sources": {"publish": "R07"}}}],
+                "revision_visuals": [{"story_id": "s", "pages": pages}]}
+        scopes = [{"pages": [{"image_id": "busy", "action": "blocked", "ledger": {"inflight": [1]}}]}]
+        snapshot = json.dumps([plan, scopes])
+        summary = planner.hourly_work(plan, scopes)
+        self.assertEqual(summary["scope_counts"], {"publish_base": 1, "parallel_review": 1})
+        self.assertEqual(summary["independent_reader_review"], ["read"])
+        self.assertEqual(summary["prepare_reader_repair_by_story"], {"s": 1})
+        self.assertEqual(summary["reconcile_count"], 2)
+        self.assertEqual(json.dumps([plan, scopes]), snapshot)
+
+    def test_inflight_only_is_not_review_or_preparation(self):
+        plan = {"scopes": [], "conflicting_image_ids": [], "revision_visuals": [
+            {"story_id": "s", "pages": [{"image_id": "x", "action": "reconcile_inflight"}]}]}
+        summary = planner.hourly_work(plan, [])
+        self.assertEqual(summary["independent_reader_review"], [])
+        self.assertEqual(summary["prepare_reader_repair_by_story"], {})
+        self.assertEqual(summary["reconcile_count"], 1)
+
+
 class WakeQueueTests(unittest.TestCase):
     def setUp(self):
         self.gates = fixtures.GateTests()

@@ -874,6 +874,51 @@ def attach_storyboard_revisions(data, progress, images, plan):
         plan["storyboard_revisions"].append({**entry["author_handoff"], "base_image_ids": story["base_image_ids"]})
 
 
+def hourly_work(plan, scopes):
+    """把分散的非发图工作提到回执首屏，不改变原工单派发范围或授权。"""
+    counts = defaultdict(int)
+    occupied = set(plan["conflicting_image_ids"])
+    reconcile = set()
+    for scope in scopes:
+        for page in scope["pages"]:
+            ledger = page["ledger"]
+            if (ledger.get("inflight") or ledger.get("error")
+                    or page["action"].startswith("reconcile_")):
+                reconcile.add(page["image_id"])
+    for group in plan["scopes"]:
+        for key in ("publish_base", "collect_initial_outputs", "collect_repair_outputs",
+                    "parallel_review", "batch_preflight", "initial_preflight",
+                    "initial_preparation", "round_preparation"):
+            rows = group.get(key)
+            if not rows:
+                continue
+            ids = set(rows["sources"]) if key == "publish_base" else {row["image_id"] for row in rows}
+            counts[key] += len(ids)
+            occupied.update(ids)
+
+    # 整读队列和工单可能引用同一页。先对账，同页走唯一工单，未冻结仅可备料。
+    review, prepare = [], defaultdict(int)
+    for story in plan.get("revision_visuals", []):
+        for page in story["pages"]:
+            if page["action"].startswith("reconcile_"):
+                reconcile.add(page["image_id"])
+    for story in plan.get("revision_visuals", []):
+        for page in story["pages"]:
+            iid = page["image_id"]
+            if iid in occupied or iid in reconcile:
+                continue
+            if page["action"] == "independent_reader_review":
+                review.append(iid)
+            elif page["action"] == "prepare_reader_repair":
+                prepare[story["story_id"]] += 1
+            occupied.add(iid)
+    return {
+        "instruction": "先对账及核销原报告，再按原工单并行推进其他篇。零预检仍须复读或备稿。索引不授权发图，空项也须查全队列与本机事实。",
+        "reconcile_count": len(reconcile), "scope_counts": dict(counts),
+        "independent_reader_review": review, "prepare_reader_repair_by_story": dict(prepare),
+    }
+
+
 def all_queues(data, root, local_facts=()):
     workflow, orders = validated_workflow(data)
     images = {image["image_id"]: image for image in data["images"]}
@@ -940,6 +985,7 @@ def all_queues(data, root, local_facts=()):
     }
     attach_storyboard_revisions(data, progress, images, plan)
     return {"ok": True, "send_authorized": False, "cycle_id": workflow["cycle_id"],
+            "hourly_work": hourly_work(plan, scopes),
             "scopes": scopes, "active_stories": stories, "independent_initial_stories": independent,
             "dispatch_plan": plan}
 
