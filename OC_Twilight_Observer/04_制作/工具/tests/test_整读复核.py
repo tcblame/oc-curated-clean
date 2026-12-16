@@ -81,6 +81,38 @@ class ReaderRecheckTests(unittest.TestCase):
         self.story["source_story"] = "other.md"
         self.assertTrue(self.gate())
 
+    def test_failed_revision_read_routes_only_matching_page_to_repair(self):
+        rev = dict(commit="a"*40, story_sha256="b"*64, task_spec_sha256="c"*64,
+                   story_path="s.md", storyboard_path="b.md", task_spec_path="t.json",
+                   reviewed_at="2026-11-26T12:00:00Z")
+        self.entry.update(text_status="revised", revised_at=rev["reviewed_at"],
+                          author_handoff=rev.copy(), verified_revision=rev)
+        self.page["action"] = "keep"
+        read = dict(image_id="page", version="v2", sha256=self.page["sha256"],
+                    commit=rev["commit"], story_sha256=rev["story_sha256"],
+                    task_spec_sha256=rev["task_spec_sha256"], outcome="fail", opened_image=True,
+                    opened_at="2026-11-26T13:00:00Z", reviewed_at="2026-11-26T13:01:00Z",
+                    evidence_commit="d"*40, evidence_blob="e"*40, reason="text mismatch")
+        images = {"page": self.image}
+        def blocked():
+            return gate.reader_recheck_generation_errors(self.data, self.image, images)
+        self.assertTrue(blocked())
+        self.page["revision_read_failures"] = [read]
+        self.assertEqual(gate.reader_recheck_errors(self.data), [])
+        self.assertFalse(blocked())
+        self.assertTrue(gate.reader_recheck_release_errors(self.data, self.image, images))
+        self.assertEqual(self.page["action"], "keep")
+        before = copy.deepcopy(self.task)
+        for key, value in (("sha256", "0"*64), ("version", "v3"), ("commit", "0"*40),
+                           ("task_spec_sha256", "f"*64), ("story_sha256", "0"*64),
+                           ("outcome", "pass"), ("opened_image", False), ("evidence_blob", ""),
+                           ("opened_at", rev["reviewed_at"])):
+            with self.subTest(key=key), patch.dict(read, {key:value}):
+                self.assertTrue(blocked())
+                self.assertTrue(gate.staged_reader_recheck_errors(before, self.task))
+        self.page.pop("revision_read_failures")
+        self.assertTrue(gate.staged_reader_recheck_errors(before, self.task))
+
     def test_invalid_or_removed_scope_cannot_hide_issues(self):
         before = copy.deepcopy(self.task)
         self.resolve()

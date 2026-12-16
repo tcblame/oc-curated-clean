@@ -143,6 +143,29 @@ def reassessment_declaration_errors(record) -> list[str]:
     return errors
 
 
+def revision_failure_valid(page, read):
+    if not isinstance(read, dict):
+        return False
+    opened, reported = review_time(read.get("opened_at")), review_time(read.get("reviewed_at"))
+    return bool(read.get("outcome") == "fail" and read.get("opened_image") is True
+                and read.get("image_id") == page["image_id"]
+                and read.get("version") == page.get("version") and read.get("sha256") == page.get("sha256")
+                and all(re.fullmatch("[0-9a-f]{64}", str(read.get(k)))
+                        for k in ("story_sha256", "task_spec_sha256"))
+                and all(re.fullmatch("[0-9a-f]{40}", str(read.get(k)))
+                        for k in ("commit", "evidence_commit", "evidence_blob"))
+                and text_value(read.get("reason")) and opened and reported and opened <= reported)
+
+
+def failed_revision_read(page, revision, cutoff):
+    # 只将本次新稿与原图不符的留用页转入待修，绝不计作批次审核或发布凭据。
+    reads = page.get("revision_read_failures", [])
+    return isinstance(reads, list) and any(
+        revision_failure_valid(page, read) and review_time(read["opened_at"]) > cutoff
+        and all(revision.get(k) == read[k] for k in ("commit", "story_sha256", "task_spec_sha256"))
+        for read in reads)
+
+
 def reader_recheck_errors(data):
     if "reader_recheck" not in data:
         return []
@@ -171,6 +194,10 @@ def reader_recheck_errors(data):
                 errors.append(f"{sid}: 整读复核图位重复或不属于本篇基础页")
                 continue
             page_ids.add(iid)
+            failures = page.get("revision_read_failures", [])
+            if (not isinstance(failures, list) or (failures and page.get("action") not in ("keep", "verify"))
+                    or any(not revision_failure_valid(page, row) for row in failures)):
+                errors.append(f"{iid}: 新稿复读未过须绑定原页、新稿、实读时间及私档凭据")
             if (page.get("action") not in ("repair", "verify", "keep", "text")
                     or not text_value(page.get("version")) or not isinstance(page.get("sha256"), str)
                     or not re.fullmatch("[0-9a-f]{64}", page["sha256"])
@@ -2428,7 +2455,8 @@ def reader_recheck_status(data, story, images):
         if page["action"] == "keep" and not revision:
             continue
         # 旧整读裁决保留。换题后所有旧画面均需更新，同题留用页也须依新稿复读。
-        if revision and revision.get("new_story"):
+        if revision and (revision.get("new_story") or (
+                page["action"] in ("keep", "verify") and failed_revision_read(page, revision, cutoff))):
             page = {**page, "action": "repair"}
         elif page["action"] == "keep":
             page = {**page, "action": "verify"}
@@ -2733,6 +2761,10 @@ def staged_reader_recheck_errors(before, after):
         pages = {p["image_id"]: p for p in current.get("pages", [])}
         for page in original["pages"]:
             iid = page["image_id"]
+            prior = page.get("revision_read_failures", [])
+            current_reads = pages.get(iid, {}).get("revision_read_failures", [])
+            if not isinstance(current_reads, list) or current_reads[:len(prior)] != prior:
+                errors.append(f"{iid}: 不可改写或移除既有新稿复读未过记录")
             if any(pages.get(iid, {}).get(key) != page.get(key) for key in ("version", "sha256", "action", "note")):
                 errors.append(f"{iid}: 不可移除或改写整读复核原页及处置，请补充 resolution")
         if not current:
