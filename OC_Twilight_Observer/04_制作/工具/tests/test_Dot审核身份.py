@@ -101,6 +101,21 @@ class PrivateGateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "暂存"), self.open_copy():
             self.fail()
 
+    def test_long_terminal_name_and_short_publication_cache(self):
+        end = dict(self.end, output_path_or_error="page_v001_模型原图.png")
+        self.archive([end], {"result": end})
+        with self.open_copy() as temp:
+            self.assertEqual((temp / self.image["path"]).read_bytes(), self.raw)
+        for name in ("other_v001_模型原图.png", "page_v002_模型原图.png",
+                     "../page_v001_模型原图.png", "page_v001_合成原图.png"):
+            bad = dict(end, output_path_or_error=name)
+            self.archive([bad], {"result": bad})
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "同图同版"), self.open_copy():
+                self.fail()
+        self.archive([end], {"result": self.end})
+        with self.assertRaisesRegex(ValueError, "工具回执"), self.open_copy():
+            self.fail()
+
     def test_rejects_duplicate_or_different_committed_terminal(self):
         self.archive([self.end, self.end], {"result": self.end})
         with self.assertRaisesRegex(ValueError, "唯一"), self.open_copy():

@@ -64,7 +64,7 @@ def private_cache_file(directory, name):
 def private_review_root(root, data, image):
     """仅给 dot-review 的原件检查提供临时根，证据与发布目录仍从生产树读取。"""
     from Dot仓库执行器 import (AREA, ID, bounded_blob, committed_original_ledger, git, oid,
-                          private_terminal_identity, tree_entry)
+                          model_original_name, private_terminal_identity, tree_entry)
 
     cache = os.environ.get("OC_DOT_REPAIR_CACHE")
     relative = image.get("path") or ""
@@ -89,7 +89,9 @@ def private_review_root(root, data, image):
     require(len(terminals) == 1, "私档验收须有唯一已提交的当版调用终态")
     end, = terminals
     require((end.get("work_order_id") or end.get("cycle_id")) == order, "私档终态工单不一致")
-    size, digest, blob = private_terminal_identity(end, name)
+    # 发布缓存统一使用短名。账本及工具回执保持实发原名，只认同图同版的两种模型文件名。
+    terminal_name = model_original_name(iid, version, end.get("output_path_or_error"))
+    size, digest, blob = private_terminal_identity(end, terminal_name)
     identity = image.get("identity") or {}
     require((size, digest, blob) == tuple(identity.get(field) for field in ("bytes", "sha256", "git_blob"))
             and end.get("dimensions") == [image.get("width"), image.get("height")]
