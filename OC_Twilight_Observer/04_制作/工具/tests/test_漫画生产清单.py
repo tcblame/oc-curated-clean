@@ -1219,6 +1219,29 @@ class GateTests(unittest.TestCase):
             with patch.dict(last, image_version="v3"):
                 self.assertFalse(ok())
 
+    def test_qualification_follows_committed_disposition_without_republishing(self):
+        _, order, records = self.incremental_pair()
+        order["rounds"].extend([{"round_id": "reader-3"}, {"round_id": "published",
+                                 "deferred_publication": {"sources": {"second": "reader-1"}}}])
+        image = self.image
+        image["kind"] = "comic"
+        iid, version = image["image_id"], image["version"]
+        identity = {"sha256": "a"*64, "git_blob": "b"*40, "bytes": 5}
+        image["work_order_candidate"] = dict(identity, version=version)
+        image["dot_repairs"] = [dict(records[iid][1][-1], batch_round_id="reader-3")]
+        base = copy.deepcopy(self.data)
+        images = {i["image_id"]: i for i in self.data["images"]}
+        self.assertEqual(gate.qualification_sources(base, order, images), {})
+        image.update(state="dot_review_passed_working_candidate", release_eligible=False,
+                     path=f".cache/dot-private/{iid}_{version}.png", identity=identity)
+        image["review_batch"]["status"] = "completed"
+        self.assertEqual(gate.qualification_sources(base, order, images), {iid: "reader-3"})
+        for obj, changes in [(identity, {"git_blob": "c"*40}), (image, {"dot_repairs": []}),
+                             (order, {"rounds": order["rounds"][:-1]}), (image, {"release_eligible": True}),
+                             (image, {"path": "AI同意/anything.png"}), (images["second"], {"state": "changed"})]:
+            with patch.dict(obj, changes):
+                self.assertEqual(gate.qualification_sources(base, order, images), {})
+
     def test_deferred_publication_stages_only_unchanged_approved_pages(self):
         _, order, records = self.incremental_pair()
         manifest = self.root / gate.MANIFEST.relative_to(gate.ROOT)

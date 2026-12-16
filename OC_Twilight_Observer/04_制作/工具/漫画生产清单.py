@@ -1632,6 +1632,50 @@ def sealed_confirmation_disposition(root, revision, order_id, source, member, la
             and fix.get("action") == "no_repair_needed" and fix.get("review_evidence") == last.get("evidence"))
 
 
+def sealed_page_pass(root, revision, order, source, original, stages, opened, live):
+    iid, batch = original["image_id"], original["review_batch"]
+    member = source["members"][iid]
+    source_id, closed = source["round_id"], review_time(source["closed_at"])
+    rounds = formal_reviews(original, stages)
+    last = max(rounds, key=lambda r: r["round"], default={})
+    fixes = [f for f in original.get("dot_repairs", []) if f.get("batch_id") == batch.get("batch_id")
+             and f.get("round") == member.get("round")]
+    disposition = fixes[0] if len(fixes) == 1 else {}
+    end = review_time(disposition.get("completed_at"))
+    recorded = (last.get("round") == member.get("round") and disposition.get("action") == "no_repair_needed"
+                and end and end <= closed and disposition.get("batch_round_id") == source_id
+                and disposition.get("review_evidence") == last.get("evidence"))
+    if live and last.get("round") == member["round"] + 1:
+        recorded = sealed_confirmation_disposition(root, revision, order["work_order_id"], source,
+                                                    member, last, original, opened)
+    return last.get("outcome") == "pass" and recorded
+
+
+def qualification_sources(base, order, images):
+    """只识别已提交补发轮之后的私档资格变更。实际发布仍匹配完整的补发基线。"""
+    previous = base["schedule"]["dot"]["batch_workflow"]["incremental_work_orders"]
+    if order not in previous:
+        return {}
+    old = {i["image_id"]: i for i in base["images"]}
+    pending = pending_base_publications(order, images)
+    changed = {iid for iid in order["image_ids"] if images[iid] != old.get(iid)}
+    if not changed or not changed <= pending.keys():
+        return {}
+    for iid in changed:
+        image, prior = images[iid], old.get(iid, {})
+        batch = prior.get("review_batch") or {}
+        candidate = prior.get("work_order_candidate") or {}
+        if (batch.get("status") != "in_progress" or batch.get("batch_id") != image["review_batch"].get("batch_id")
+                or image.get("path") != f".cache/dot-private/{iid}_{image.get('version')}.png"
+                or image.get("state") != "dot_review_passed_working_candidate"
+                or image.get("version") != candidate.get("version")
+                or any((image.get("identity") or {}).get(k) != candidate.get(k) or not candidate.get(k)
+                       for k in ("sha256", "git_blob", "bytes"))
+                or any(image.get(k) != prior.get(k) for k in ("dot_reviews", "dot_repairs", "work_order_candidate"))):
+            return {}
+    return {iid: pending[iid] for iid in sorted(changed)}
+
+
 def deferred_publication_gate(data, order, wave, images, root, *, history=None):
     """Release unchanged candidates using the completed dispositions of their original rounds."""
     publication = wave["deferred_publication"]
@@ -1689,19 +1733,7 @@ def deferred_publication_gate(data, order, wave, images, root, *, history=None):
                 or identity != (member.get("image_version"), member.get("image_sha256"))):
             errors.append(f"{iid}: 补充暂存须绑定已封账的原轮可执行成员及同版身份")
             continue
-        rounds = formal_reviews(original, stages)
-        last = max(rounds, key=lambda r: r["round"], default={})
-        fixes = [f for f in original.get("dot_repairs", []) if f.get("batch_id") == batch.get("batch_id")
-                 and f.get("round") == member.get("round")]
-        disposition = fixes[0] if len(fixes) == 1 else {}
-        end = review_time(disposition.get("completed_at"))
-        recorded = (last.get("round") == member.get("round") and disposition.get("action") == "no_repair_needed"
-                    and end and end <= closed and disposition.get("batch_round_id") == source_id
-                    and disposition.get("review_evidence") == last.get("evidence"))
-        if live and last.get("round") == member["round"] + 1:
-            recorded = sealed_confirmation_disposition(root, revision, order["work_order_id"], source,
-                                                        member, last, original, review_time(wave["opened_at"]))
-        if last.get("outcome") != "pass" or not recorded:
+        if not sealed_page_pass(root, revision, order, source, original, stages, review_time(wave["opened_at"]), live):
             errors.append(f"{iid}: 补充暂存缺少原轮已完成的同版通过及处置")
             continue
         private = live and (original.get("path") or "").startswith(".cache/dot-private/")
@@ -2138,6 +2170,37 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
         return errors, result
     if not isinstance(rounds, list) or not rounds or any(not isinstance(r, dict) for r in rounds):
         return errors + ["先用 plan 核对全批并登记本轮范围"], result
+    # 补发轮无审修成员。只有原工单完全未动、旧补发轮已落库且本次只核资格时，
+    # 逐页核真实来源，再照常检查最后一轮完整审修；不产生任何发布授权。
+    if (step == "submit" and work_order and not independent and not requested_image
+            and rounds[-1].get("deferred_publication", {}).get("source_kind") == "production_base"):
+        try:
+            base = json.loads(storage.read_git(root, "HEAD"))
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            return errors + [f"无法核实资格检查基线：{exc}"], result
+        qualifying = qualification_sources(base, order, images)
+        if qualifying:
+            by_id = {r["round_id"]: r for r in rounds}
+            for iid, rid in qualifying.items():
+                image = images[iid]
+                batch = image["review_batch"]
+                source = by_id.get(rid, {})
+                member = source.get("members", {}).get(iid, {})
+                closed, finished = review_time(source.get("closed_at")), review_time(batch.get("completed_at"))
+                if (not closed or not finished or closed > finished or iid in source.get("blocked", {})
+                        or member.get("batch_id") != batch.get("batch_id")
+                        or (member.get("image_version"), member.get("image_sha256")) !=
+                           (image["version"], image["identity"]["sha256"])
+                        or not sealed_page_pass(root, "HEAD", order, source, image, stages, finished, True)):
+                    errors.append(f"{iid}: 资格检查缺原轮同版通过及处置")
+                errors.extend(f"{iid}: {e}" for e in image_record_errors(data, image, root=root) + main_review_errors(image))
+                errors.extend(reader_recheck_release_errors(data, image, images))
+            result["qualification_sources"] = qualifying
+            while rounds and "deferred_publication" in rounds[-1]:
+                rounds = rounds[:-1]
+            if not rounds or not rounds[-1].get("closed_at") or "recovery" in rounds[-1]:
+                return errors + ["资格检查缺已封账的整轮审修"], result
+            prior = rounds[-2] if len(rounds) > 1 else {}
     wave = rounds[-1]
     deferred_publication = work_order is not None and "deferred_publication" in wave
     # The worker runs the whole-round review check before submit when atomically appending a closed round.
@@ -2406,6 +2469,8 @@ def batch_gate(data: dict, step: str, requested_image=None, *, root=ROOT, work_o
                     result.setdefault("reader_recheck_submit_blockers", {})[iid] = blockers
                     continue
             ready.append(iid)
+        if "qualification_sources" in result:
+            ready = []
         result["submit_image_ids"] = sorted(ready)
         result["already_tracked_image_ids"] = sorted(published_pixels.intersection(ready))
     if "closed_at" in wave and (not review_time(wave["closed_at"]) or review_time(wave["closed_at"]) < last_event):
