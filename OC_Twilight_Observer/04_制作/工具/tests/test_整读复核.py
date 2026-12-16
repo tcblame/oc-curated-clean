@@ -102,6 +102,17 @@ class ReaderRecheckTests(unittest.TestCase):
         self.assertFalse(blocked())
         self.assertTrue(gate.reader_recheck_release_errors(self.data, self.image, images))
         self.assertEqual(self.page["action"], "keep")
+        with patch.dict(self.page, action="text"):
+            self.assertEqual(gate.reader_recheck_errors(self.data), [])
+            self.assertFalse(blocked())
+            self.assertTrue(gate.reader_recheck_release_errors(self.data, self.image, images))
+            self.assertEqual(self.page["action"], "text")
+            with patch.dict(self.entry, text_status="revision_required"):
+                self.assertTrue(blocked())
+            with patch.dict(self.entry, verified_revision=None):
+                self.assertTrue(blocked())
+            with patch.dict(read, task_spec_sha256="0"*64):
+                self.assertTrue(blocked())
         before = copy.deepcopy(self.task)
         for key, value in (("sha256", "0"*64), ("version", "v3"), ("commit", "0"*40),
                            ("task_spec_sha256", "f"*64), ("story_sha256", "0"*64),

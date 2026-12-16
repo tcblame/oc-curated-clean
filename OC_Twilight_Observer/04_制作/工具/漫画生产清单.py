@@ -158,7 +158,7 @@ def revision_failure_valid(page, read):
 
 
 def failed_revision_read(page, revision, cutoff):
-    # 只将本次新稿与原图不符的留用页转入待修，绝不计作批次审核或发布凭据。
+    # 新稿核验后，留用、待核或原待改文页实读不符才转入待修，绝不计作批次审核或发布凭据。
     reads = page.get("revision_read_failures", [])
     return isinstance(reads, list) and any(
         revision_failure_valid(page, read) and review_time(read["opened_at"]) > cutoff
@@ -195,7 +195,7 @@ def reader_recheck_errors(data):
                 continue
             page_ids.add(iid)
             failures = page.get("revision_read_failures", [])
-            if (not isinstance(failures, list) or (failures and page.get("action") not in ("keep", "verify"))
+            if (not isinstance(failures, list) or (failures and page.get("action") not in ("keep", "verify", "text"))
                     or any(not revision_failure_valid(page, row) for row in failures)):
                 errors.append(f"{iid}: 新稿复读未过须绑定原页、新稿、实读时间及私档凭据")
             if (page.get("action") not in ("repair", "verify", "keep", "text")
@@ -2521,7 +2521,7 @@ def reader_recheck_status(data, story, images):
             continue
         # 旧整读裁决保留。换题后所有旧画面均需更新，同题留用页也须依新稿复读。
         if revision and (revision.get("new_story") or (
-                page["action"] in ("keep", "verify") and failed_revision_read(page, revision, cutoff))):
+                page["action"] in ("keep", "verify", "text") and failed_revision_read(page, revision, cutoff))):
             page = {**page, "action": "repair"}
         elif page["action"] == "keep":
             page = {**page, "action": "verify"}
