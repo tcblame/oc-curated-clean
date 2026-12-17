@@ -1,0 +1,120 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index 111108b932e1c7e41b6b53545ec3746a1e9244d6..e913f96911bcd7638118f8d7735cfa42bfc11a88 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -226656,31 +226656,37 @@
+         }
+       ],
+       "presentation_iteration": {
+-        "status": "description_ready",
+-        "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-REVERSE-THRESHOLD",
+-        "abandoned_at": "2026-12-09T11:48:29Z",
+-        "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-独立绑定.json",
+-        "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/DS20261126-10-P04_v024_候选3_完整拟发.txt",
+-        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_门槛俯看与巷底仰看_完整提示词_未发.txt#git-blob:e342f535c6bb8178c234b9d6bf3a7f445d6797fc",
++        "status": "pending",
++        "abandoned_at": "2026-12-17T03:07:19.911161Z",
++        "abandoned_batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
++        "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_R55_隔巷长焦固定镜位_完整草案_未发.txt#git-blob:3f41e8a5942636042d02b125e87a34e5399bf15c",
++        "evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-formal-独立绑定.json",
++        "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-formal-独立绑定.json",
++        "trigger": "repeated_observed_issue",
++        "issue_family": "same-flight-eight-visible-risers",
++        "repeated_issues": [
++          {
++            "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-独立绑定.json",
++            "issue_id": "DOT-1209-R56-MAP-V024-READ-05"
++          },
++          {
++            "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R56-Map-v025-formal-独立绑定.json",
++            "issue_id": "DOT-1209-R56-MAP-V024-READ-06"
++          },
++          {
++            "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-formal-独立绑定.json",
++            "issue_id": "DOT-1209-R56-MAP-V024-READ-05"
++          },
++          {
++            "review_evidence": "OC_Twilight_Observer/04_制作/日志/20261210_0043接续/R57-map-v026-formal-独立绑定.json",
++            "issue_id": "DOT-1209-R56-MAP-V024-READ-06"
++          }
++        ],
+         "issue_ids": [
+-          "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS",
+-          "DOT-1209-R51-MAP-V021-G1-SECOND-TAIL",
+-          "DOT-1209-MAP-R46-V014-MOUTH-TAILS"
++          "DOT-1209-R56-MAP-V024-READ-05",
++          "DOT-1209-R56-MAP-V024-READ-06"
+         ],
+-        "trigger": "five_real_failed_outputs",
+-        "release_eligible": false,
+-        "iterated_at": "2026-12-09T11:57:03.458Z",
+-        "iterated_by": "dot",
+-        "workflow_policy": "dot-independent-v1",
+-        "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_R55_隔巷长焦固定镜位_完整草案_未发.txt#git-blob:3f41e8a5942636042d02b125e87a34e5399bf15c",
+-        "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_五实图后换为隔巷固定镜位凭据.json",
+-        "presentation_shift": {
+-          "axis": "camera",
+-          "panel": "G1/G2",
+-          "before": "从学生车旁的下端仰看",
+-          "after": "摄影机退到巷对面的开口，在楼梯对边用长焦近正侧面看",
+-          "expected_read": "上排改为隔巷长焦固定镜位，梯子逐级同位置，人物动而梯子不动；八次升高都可直接沿同一清楚轮廓数，不靠墙板或不同角度的透视细线补证。"
+-        }
++        "release_eligible": false
+       },
+       "review_batch": {
+         "work_order_id": "READER-20261201-SEVEN",
+@@ -226692,8 +226698,8 @@
+         "batch_id": "DS20261126-10-P04:20261209-FIXED-TELEPHOTO",
+         "presentation_id": "DS20261126-10-P04-PRESENTATION-20261209-FIXED-TELEPHOTO",
+         "opened_at": "2026-12-09T11:57:03.458Z",
+-        "status": "in_progress",
+-        "presentation_status": "in_progress",
++        "status": "abandoned",
++        "presentation_status": "abandoned",
+         "start_image_version": "v024",
+         "start_image_sha256": "ff39f01134f92f282072f96bf8792388770fc2f4dd3a517bfe80722f1e3e7fda",
+         "image_version": "v026",
+@@ -226702,7 +226708,8 @@
+         "description_iteration_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_五实图后换为隔巷固定镜位凭据.json",
+         "prior_actual_generation_rounds_in_same_presentation": 0,
+         "remaining_actual_presentation_generations": 5,
+-        "current_round": 3
++        "current_round": 3,
++        "abandoned_at": "2026-12-17T03:07:19.911161Z"
+       },
+       "layout_source_revision": "v002",
+       "latest_candidate_handoff": {
+@@ -227294,6 +227301,33 @@
+           ],
+           "trigger": "five_real_failed_outputs",
+           "release_eligible": false
++        },
++        {
++          "status": "description_ready",
++          "abandoned_batch_id": "READER-20261201-SEVEN:DS20261126-10-P04:20261209-REVERSE-THRESHOLD",
++          "abandoned_at": "2026-12-09T11:48:29Z",
++          "abandonment_evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/R54-map-v024-formal-独立绑定.json",
++          "previous_dispatched_description": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/DS20261126-10-P04_v024_候选3_完整拟发.txt",
++          "source_revision_before": "OC_Twilight_Observer/04_制作/日志/20261209_1543基础页接续/地图P04_v019_门槛俯看与巷底仰看_完整提示词_未发.txt#git-blob:e342f535c6bb8178c234b9d6bf3a7f445d6797fc",
++          "issue_ids": [
++            "DOT-1207-DS20261126-10-P04-v009-R41-STAIRS",
++            "DOT-1209-R51-MAP-V021-G1-SECOND-TAIL",
++            "DOT-1209-MAP-R46-V014-MOUTH-TAILS"
++          ],
++          "trigger": "five_real_failed_outputs",
++          "release_eligible": false,
++          "iterated_at": "2026-12-09T11:57:03.458Z",
++          "iterated_by": "dot",
++          "workflow_policy": "dot-independent-v1",
++          "source_revision_after": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_R55_隔巷长焦固定镜位_完整草案_未发.txt#git-blob:3f41e8a5942636042d02b125e87a34e5399bf15c",
++          "evidence": "OC_Twilight_Observer/04_制作/日志/20261209_1943接续/地图P04_v024_五实图后换为隔巷固定镜位凭据.json",
++          "presentation_shift": {
++            "axis": "camera",
++            "panel": "G1/G2",
++            "before": "从学生车旁的下端仰看",
++            "after": "摄影机退到巷对面的开口，在楼梯对边用长焦近正侧面看",
++            "expected_read": "上排改为隔巷长焦固定镜位，梯子逐级同位置，人物动而梯子不动；八次升高都可直接沿同一清楚轮廓数，不靠墙板或不同角度的透视细线补证。"
++          }
+         }
+       ],
+       "latest_candidate_handoff_history": [
