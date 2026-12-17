@@ -1,0 +1,133 @@
+diff --git a/OC_Twilight_Observer/04_制作/漫画生产清单.json b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+index ef81d64021888e8276aaf105394e6d4c218749e7..623e43c0fc80749b1ca75631af94be4709cabde6 100644
+--- a/OC_Twilight_Observer/04_制作/漫画生产清单.json
++++ b/OC_Twilight_Observer/04_制作/漫画生产清单.json
+@@ -226124,6 +226124,128 @@
+               "observation": "保守至少可分出5个阶面/竖面分界；阶列横切左边框，远端的低处交界受车辆和人物遮挡。前景高处平地和远处低巷均可辨，但不能逐级证明恰好8、两端完整。"
+             }
+           }
++        },
++        {
++          "opened_at": "2026-12-17T10:45:21Z",
++          "reviewed_at": "2026-12-17T10:45:26Z",
++          "reviewer": "/root/map_p04_r61_opening_reader",
++          "context_id": "/root/map_p04_r61_opening_reader",
++          "actual_reader": "/root/map_p04_r61_opening_reader",
++          "memory_attached": true,
++          "previous_reviews_visible": true,
++          "observations": [
++            "G1 两人把三箱货放在车上，遇到坐门口择菜的阿姨。阿姨问‘小姑娘，你们从哪儿搬过来的？’，未央指向上方说‘上面那条街。’ G2 阿姨指路：‘那边有坡道啊。’‘绕一下，多走五十米。’ 接下来‘……现在知道了。’按泡尾是未央说。G3 两人推车到首次出现的绿棚侧门，接收姐姐说‘来了来了，辛苦。你们走的哪边？’，短发友人答‘台阶那边。’ 姐姐再说‘哎呀，那边有坡道，绕一下就行。’ G4 未央答‘刚知道。’ 姐姐说‘没事，搬都搬来了。进来喝杯水。’三箱仍在同一推车。",
++            "PASS：遇到台阶、得知有坡道、到门口再次被提醒的因果顺畅；G1/G2 借择菜阿姨、门、墙和倒转视角可读为同一楼梯，并无换场误解。",
++            "FAIL：从高处平台边数到巷底，清晰竖立面超过八级；底端左段和巷底平地可见，但人物/推车遮住低处中右段，无法让低端全幅无遮挡。",
++            "FAIL：高处前景平地与低处巷地都可辨认，但远端落脚线左侧被画框切出，靠车与两人一侧亦有遮挡，无法连续独立确认恰八个真实竖立面与完整两端；不把平台铺砖线计作楼梯。",
++            "FAIL：第三泡‘……现在知道了。’的泡尾向左下落在左侧星饰马尾未央头边，而非右边紫衣短发友人。",
++            "PASS：首见绿棚门；第一、第三泡都指向门口接收姐姐，第二泡由短发友人说。",
++            "PASS：仍为相同红棕交叉框布车，后一大箱与前两小箱可辨。"
++          ],
++          "challenge_checks": [
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-05",
++              "location": "G1 楼梯全段",
++              "observation": "FAIL：从高处平台边数到巷底，清晰竖立面超过八级；底端左段和巷底平地可见，但人物/推车遮住低处中右段，无法让低端全幅无遮挡。",
++              "severity": "blocking",
++              "reader_impact": "从高处平台边数到巷底，清晰竖立面超过八级；底端左段和巷底平地可见，但人物/推车遮住低处中右段，无法让低端全幅无遮挡。",
++              "user_required": true,
++              "user_requirement_source": "oc-1217-map-p04-resume：各格需同一楼梯完整八个立面及两端",
++              "question": "本格能独立点数恰八个立面并看到两端？",
++              "result": "fail"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-06",
++              "location": "G2 楼梯全段",
++              "observation": "FAIL：高处前景平地与低处巷地都可辨认，但远端落脚线左侧被画框切出，靠车与两人一侧亦有遮挡，无法连续独立确认恰八个真实竖立面与完整两端；不把平台铺砖线计作楼梯。",
++              "severity": "blocking",
++              "reader_impact": "高处前景平地与低处巷地都可辨认，但远端落脚线左侧被画框切出，靠车与两人一侧亦有遮挡，无法连续独立确认恰八个真实竖立面与完整两端；不把平台铺砖线计作楼梯。",
++              "user_required": true,
++              "user_requirement_source": "oc-1217-map-p04-resume：各格需同一楼梯完整八个立面及两端",
++              "question": "本格能独立点数恰八个立面并看到两端？",
++              "result": "fail"
++            },
++            {
++              "issue_id": "DOT-1217-R60-MAP-P04-V028-READ-G2-SPEAKER",
++              "location": "G2 末泡",
++              "observation": "FAIL：第三泡‘……现在知道了。’的泡尾向左下落在左侧星饰马尾未央头边，而非右边紫衣短发友人。",
++              "severity": "blocking",
++              "reader_impact": "第三泡‘……现在知道了。’的泡尾向左下落在左侧星饰马尾未央头边，而非右边紫衣短发友人。",
++              "question": "最后一句是否归短发友人？",
++              "result": "fail"
++            }
++          ],
++          "issues": [
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-05",
++              "location": "G1 楼梯全段",
++              "observation": "FAIL：从高处平台边数到巷底，清晰竖立面超过八级；底端左段和巷底平地可见，但人物/推车遮住低处中右段，无法让低端全幅无遮挡。",
++              "severity": "blocking",
++              "reader_impact": "从高处平台边数到巷底，清晰竖立面超过八级；底端左段和巷底平地可见，但人物/推车遮住低处中右段，无法让低端全幅无遮挡。",
++              "user_required": true,
++              "user_requirement_source": "oc-1217-map-p04-resume：各格需同一楼梯完整八个立面及两端"
++            },
++            {
++              "issue_id": "DOT-1209-R56-MAP-V024-READ-06",
++              "location": "G2 楼梯全段",
++              "observation": "FAIL：高处前景平地与低处巷地都可辨认，但远端落脚线左侧被画框切出，靠车与两人一侧亦有遮挡，无法连续独立确认恰八个真实竖立面与完整两端；不把平台铺砖线计作楼梯。",
++              "severity": "blocking",
++              "reader_impact": "高处前景平地与低处巷地都可辨认，但远端落脚线左侧被画框切出，靠车与两人一侧亦有遮挡，无法连续独立确认恰八个真实竖立面与完整两端；不把平台铺砖线计作楼梯。",
++              "user_required": true,
++              "user_requirement_source": "oc-1217-map-p04-resume：各格需同一楼梯完整八个立面及两端"
++            },
++            {
++              "issue_id": "DOT-1217-R60-MAP-P04-V028-READ-G2-SPEAKER",
++              "location": "G2 末泡",
++              "observation": "FAIL：第三泡‘……现在知道了。’的泡尾向左下落在左侧星饰马尾未央头边，而非右边紫衣短发友人。",
++              "severity": "blocking",
++              "reader_impact": "第三泡‘……现在知道了。’的泡尾向左下落在左侧星饰马尾未央头边，而非右边紫衣短发友人。"
++            }
++          ],
++          "issue_ids": [
++            "DOT-1209-R56-MAP-V024-READ-05",
++            "DOT-1209-R56-MAP-V024-READ-06",
++            "DOT-1217-R60-MAP-P04-V028-READ-G2-SPEAKER"
++          ],
++          "outcome": "fail",
++          "image_id": "DS20261126-10-P04",
++          "batch_round_id": "READER-20261201-SEVEN-R61",
++          "batch_id": "DS20261126-10-P04:20261217-LOW-APPROACH-TWO-ANGLE",
++          "round": 1,
++          "image_version": "v028",
++          "image_sha256": "5f38b8db533ca3b672717002824fafa1b4c363daee03d480f83319e4ceebadec",
++          "opened_image": true,
++          "reviewer_role": "independent_reviewer",
++          "context_mode": "fresh_subagent",
++          "history_inherited": false,
++          "kb_used": false,
++          "decision_basis": "current_image_and_acceptance",
++          "prior_verdict_used_as_evidence": false,
++          "policy_version": "reader-impact-v1",
++          "review_scope": "full_image",
++          "checked_categories": [
++            "identity_outfit",
++            "anatomy_position",
++            "exact_text",
++            "balloons_reading",
++            "continuity_regression"
++          ],
++          "focus": "continuity_regression",
++          "full_image_open_count": 1,
++          "source_report_sha256": "a733dc6dd95758d62192335af5808ce63759583a43e44fc6db81f2d35d41b226",
++          "context_evidence": "OC_Twilight_Observer/04_制作/Dot执行请求/候选/oc-next-1217-map-p04-r61-first-read-01/reader-context-creation.json",
++          "evidence": "OC_Twilight_Observer/04_制作/Dot执行请求/候选/oc-next-1217-map-p04-r61-first-read-01/r61-v028-opening-binding.json",
++          "input_manifest": {
++            "target": {
++              "image_id": "DS20261126-10-P04",
++              "version": "v028",
++              "sha256": "5f38b8db533ca3b672717002824fafa1b4c363daee03d480f83319e4ceebadec",
++              "git_blob": "a786e1445fcf86a77a0fefbb8652cedfdfa51691",
++              "bytes": 2830667
++            },
++            "target_opens": 1,
++            "frozen_production": "d981caf3a520a48db67e5b6f5f623803bc7d0a5f"
++          }
+         }
+       ],
+       "dot_repairs": [
