@@ -136,6 +136,18 @@ class SingleRefRepairCacheTests(unittest.TestCase):
                              guard.blob(raw), len(raw)))
             self.assertFalse((REPO / self.end["output_path_or_error"]).exists())
 
+    def test_cached_batch_preflight_accepts_target_id_without_image_id_alias(self):
+        end = dict(self.end)
+        self.assertEqual(end.pop("image_id"), end["target_id"])
+        with TemporaryDirectory() as folder, patch.dict("os.environ", OC_DOT_REPAIR_CACHE=folder):
+            raw = self.cache(folder)
+            self.assertEqual(self.identity(REPO, end), (hashlib.sha256(raw).hexdigest(),
+                                                       guard.blob(raw), len(raw)))
+            self.assertNotIn("image_id", end)
+            for wrong_alias in ("DS20261126-10-P04", None):
+                with self.subTest(wrong_alias=wrong_alias), self.assertRaises(ValueError):
+                    self.identity(REPO, {**end, "image_id": wrong_alias})
+
     def test_cached_batch_preflight_requires_the_same_frozen_request(self):
         for fields in ({"attempt": 17}, {"image_version": "v017"},
                        {"work_order_id": "other"}, {"prompt_sha256": "0" * 64},

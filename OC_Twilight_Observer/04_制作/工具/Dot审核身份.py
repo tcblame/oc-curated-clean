@@ -136,7 +136,11 @@ def verify_completed_batch_preflight(root, end):
     receipt = json.loads(guard._git(root, "cat-file", "blob", guard._object(root, commit, path)))
     checked = guard.verify_transaction(receipt, end["target_id"], commit, [], None, root, commit)
     plan = json.loads(guard._git(root, "cat-file", "blob", checked["request_blob"]))
-    require(all(end.get(key) == value for key, value in plan.items()),
+    # 批量预检已核对请求中的两个图位字段，原生终态可能只记录 target_id。
+    observed = end
+    if "image_id" in plan and "image_id" not in end and plan["image_id"] == end["target_id"]:
+        observed = {**end, "image_id": end["target_id"]}
+    require(all(observed.get(key) == value for key, value in plan.items()),
             "私档返修终态与已核验的冻结拟发稿不符")
 
 
