@@ -1,0 +1,136 @@
+{
+  "image_id": "DS20261126-10-P04",
+  "batch_round_id": "READER-20261201-SEVEN-R59",
+  "batch_id": "DS20261126-10-P04:20261217-ALLEY-UPPER-REVERSE",
+  "round": 1,
+  "image_version": "v026",
+  "image_sha256": "58adb8d52bb48ffc73190fbb7943a9fbc49cbefd462e454c5f3b45a70361f665",
+  "opened_image": true,
+  "opened_at": "2026-12-17T03:52:04.079241581Z",
+  "reviewed_at": "2026-12-17T03:52:10.106101085Z",
+  "reviewer": "/root/map_p04_r59_reader",
+  "actual_reader": "/root/map_p04_r59_reader",
+  "reviewer_role": "independent_reviewer",
+  "context_mode": "fresh_subagent",
+  "context_id": "/root/map_p04_r59_reader",
+  "context_evidence": "OC_Twilight_Observer/04_制作/Dot执行请求/候选/oc-next-1217-map-p04-r59-read-01/reader-context-creation.json",
+  "history_inherited": false,
+  "memory_attached": true,
+  "previous_reviews_visible": null,
+  "kb_used": false,
+  "decision_basis": "current_image_and_acceptance",
+  "prior_verdict_used_as_evidence": false,
+  "policy_version": "reader-impact-v1",
+  "review_scope": "full_image",
+  "checked_categories": [
+    "identity_outfit",
+    "anatomy_position",
+    "exact_text",
+    "balloons_reading",
+    "continuity_regression"
+  ],
+  "observations": [
+    "两人把三只纸箱搬到巷口，坐在楼梯上方的阿姨告诉她们不必走台阶；到绿遮棚侧门后，接货姐姐又提坡道，最后请她们进去喝水。通读无因果或说话人误解。",
+    "上左，巷道贴地的第一道起，沿连续踏步逐一数到阿姨脚下平台的最后一道上升；不另计平台自身非踏步边线或门槛。底、顶可读，实际可辨不是八道。",
+    "上右，还是同一段楼梯；从巷道起步的立面数到阿姨脚下平台，按踏面之间的实际高差数，不另计平台边线或门槛。底、顶可读，同样不是八道。",
+    "阿姨：小姑娘，你们从哪儿搬过来的？；未央：上面那条街。",
+    "阿姨：那边有坡道啊。；阿姨：绕一下，多走五十米。；朋友：……现在知道了。；第二泡独立无明显尾巴，但紧接阿姨第一泡、在她指路的位置上方，归属不混。",
+    "接货姐姐：来了来了，辛苦。你们走的哪边？；朋友：台阶那边。；接货姐姐：哎呀，那边有坡道，绕一下就行。；下左绿遮棚侧门首次出现；右下第三泡尾巴明确伸向门口姐姐。",
+    "未央：刚知道。；接货姐姐：没事，搬都搬来了。进来喝杯水。；同样的红棕X形车架与深色车斗，三箱齐全，后一大、前两小。",
+    "星饰黑马尾、浅色上衣的未央及紫短发紫上衣朋友前后一致；阿姨和接货姐姐的动作、比例、视线和空间关系清楚，绿棚侧门与车箱在下两格衔接自然；仅限本页。"
+  ],
+  "challenge_checks": [
+    {
+      "location": "G1 楼梯全段",
+      "observation": "上左，巷道贴地的第一道起，沿连续踏步逐一数到阿姨脚下平台的最后一道上升；不另计平台自身非踏步边线或门槛。底、顶可读，实际可辨不是八道。",
+      "severity": "blocking",
+      "reader_impact": "同一段完整楼梯在本格实读为十道，无法满足用户明确指定的八道；路线故事本身仍读得通。",
+      "question": "能从平巷到上平台独立数清同一楼梯八个实际立面吗？",
+      "result": "fail"
+    },
+    {
+      "location": "G2 楼梯全段",
+      "observation": "上右，还是同一段楼梯；从巷道起步的立面数到阿姨脚下平台，按踏面之间的实际高差数，不另计平台边线或门槛。底、顶可读，同样不是八道。",
+      "severity": "blocking",
+      "reader_impact": "同一段完整楼梯在本格实读为十道，无法满足用户明确指定的八道；路线故事本身仍读得通。",
+      "question": "能从平巷到上平台独立数清同一楼梯八个实际立面吗？",
+      "result": "fail"
+    },
+    {
+      "question": "G1 两句顺序和说话人是否清楚？",
+      "location": "G1_dialogue",
+      "observation": "阿姨：小姑娘，你们从哪儿搬过来的？；未央：上面那条街。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本项观察未发现阅读阻断。"
+    },
+    {
+      "question": "G2 三句顺序和说话人是否清楚？",
+      "location": "G2_dialogue",
+      "observation": "阿姨：那边有坡道啊。；阿姨：绕一下，多走五十米。；朋友：……现在知道了。；第二泡独立无明显尾巴，但紧接阿姨第一泡、在她指路的位置上方，归属不混。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本项观察未发现阅读阻断。"
+    },
+    {
+      "question": "绿棚侧门首次出现且 G3 第三泡归接收姐姐？",
+      "location": "G3",
+      "observation": "接货姐姐：来了来了，辛苦。你们走的哪边？；朋友：台阶那边。；接货姐姐：哎呀，那边有坡道，绕一下就行。；下左绿遮棚侧门首次出现；右下第三泡尾巴明确伸向门口姐姐。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本项观察未发现阅读阻断。"
+    },
+    {
+      "question": "同一车上的三箱都留到 G4？",
+      "location": "G4",
+      "observation": "未央：刚知道。；接货姐姐：没事，搬都搬来了。进来喝杯水。；同样的红棕X形车架与深色车斗，三箱齐全，后一大、前两小。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本项观察未发现阅读阻断。"
+    },
+    {
+      "question": "本页身份、衣着、比例、站位和动作是否连贯？",
+      "location": "continuity",
+      "observation": "星饰黑马尾、浅色上衣的未央及紫短发紫上衣朋友前后一致；阿姨和接货姐姐的动作、比例、视线和空间关系清楚，绿棚侧门与车箱在下两格衔接自然；仅限本页。",
+      "result": "pass",
+      "severity": "advisory",
+      "reader_impact": "本项观察未发现阅读阻断。"
+    }
+  ],
+  "issues": [
+    {
+      "location": "G1 楼梯全段",
+      "observation": "上左，巷道贴地的第一道起，沿连续踏步逐一数到阿姨脚下平台的最后一道上升；不另计平台自身非踏步边线或门槛。底、顶可读，实际可辨不是八道。",
+      "severity": "blocking",
+      "reader_impact": "同一段完整楼梯在本格实读为十道，无法满足用户明确指定的八道；路线故事本身仍读得通。",
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-05"
+    },
+    {
+      "location": "G2 楼梯全段",
+      "observation": "上右，还是同一段楼梯；从巷道起步的立面数到阿姨脚下平台，按踏面之间的实际高差数，不另计平台边线或门槛。底、顶可读，同样不是八道。",
+      "severity": "blocking",
+      "reader_impact": "同一段完整楼梯在本格实读为十道，无法满足用户明确指定的八道；路线故事本身仍读得通。",
+      "issue_id": "DOT-1209-R56-MAP-V024-READ-06"
+    }
+  ],
+  "issue_ids": [
+    "DOT-1209-R56-MAP-V024-READ-05",
+    "DOT-1209-R56-MAP-V024-READ-06"
+  ],
+  "outcome": "fail",
+  "focus": "continuity_regression",
+  "evidence": "OC_Twilight_Observer/04_制作/Dot执行请求/候选/oc-next-1217-map-p04-r59-read-01/r59-v026-binding.json",
+  "full_image_open_count": 1,
+  "source_report_sha256": "90221fa3645b3e591ac1e42ae16e5504144cadd7787da66996dd737ec2feb23a",
+  "input_manifest": {
+    "target": {
+      "image_id": "DS20261126-10-P04",
+      "version": "v026",
+      "sha256": "58adb8d52bb48ffc73190fbb7943a9fbc49cbefd462e454c5f3b45a70361f665",
+      "git_blob": "72c68e88ec1120044db4f8abf89ca57915046aff",
+      "bytes": 2709943
+    },
+    "target_opens": 1,
+    "frozen_production": "4284721a92a03fd585154db3eb4650c827444131"
+  }
+}
